@@ -6,7 +6,7 @@ Students predict the daughter of alpha and beta decay and write the nuclear equa
 **Web version (GitHub Pages, once merged into `main`):**
 https://coachcherry1.github.io/Chemistry/chemistry/nuclear/alpha-beta-decay-scorm/src/index.html
 
-**Schoology:** upload `dist/alpha-beta-decay-v1.zip` as a SCORM package. It reports a score from 0 to 100
+**Schoology:** upload `dist/alpha-beta-decay-v2.zip` as a SCORM package. It reports a score from 0 to 100
 (`cmi.core.score.raw`) and marks itself completed at the results screen; no mastery score. Retakes keep the best score.
 
 ## What students do
@@ -22,7 +22,8 @@ https://coachcherry1.github.io/Chemistry/chemistry/nuclear/alpha-beta-decay-scor
    Three more equations, faded the same way. **Checkpoint 1** (4 graded questions).
 4. **Mixed and backwards:** alpha or beta? from a parent and its daughter (6 cards); missing pieces (a parent worked
    backwards, a missing particle); the uranium-238 chain to radon-222, link by link on a chart of mass number against
-   atomic number, then the rest of the chain to lead-206.
+   atomic number, then the rest of the chain to lead-206; then count the decays from the first and last symbols alone (only
+   alpha changes the mass number, 4 each; then betas make up the atomic number).
 5. **Graded:** 4 questions (the atom included) and 10 equations.
 6. **Results.**
 
@@ -33,7 +34,7 @@ atomic numbers add up, the atomic number decides the element. A right equation p
 
 ## Grading
 
-41 items: checkpoint 1 (4), the graded questions (4), 10 equations × 3 (mass number, atomic number, symbol: the symbol
+41 items: checkpoint 1 (4), the graded questions (4; one is always a decay series to count, thorium-232 to lead-208), 10 equations × 3 (mass number, atomic number, symbol: the symbol
 counts when it is the element of the atomic number typed, so one slip is not charged twice) and 3 counts (neutrons, or
 electrons in a neutral atom, of the nuclide just built). The first Submit on each counts. A wrong choice is struck out
 with its own message and the student picks again; a wrong equation is fixed before going on (Show me after three
@@ -45,7 +46,9 @@ recorded as a `cmi.interactions` entry.
 
 ## Teacher's choices
 
-- Notation: the alpha particle is ⁴₂He and the beta particle ⁰₋₁β. Words: parent and daughter.
+- Notation: the alpha particle is ⁴₂He and the beta particle ⁰₋₁β. Words: parent and daughter. After the 2025 exam audit the
+  alpha particle may also be written ⁴₂α: the builder has He, α and β tiles and accepts either for alpha.
+- Radioactive is defined as an unstable nucleus that gives off a particle to become more stable.
 - Alpha and beta (an electron leaves) only. Explanation kept to a minimum: no strong or weak force, band of stability,
   binding energy, gamma, positron emission or electron capture. Beta decay gets one line: a neutron becomes a proton and
   the electron leaves. The validator fails on any of those words in student text.

@@ -32,7 +32,7 @@ var Arrows = (function () {
       work.v = [];
       for (var i = 0; i <= k0; i++) {
         var giv = spec.worked || (spec.dir === 'down' ? i <= (spec.pre || 0) : i >= k0 - (spec.pre || 0));
-        work.v.push(giv ? HL.mass(exact(spec, i, k0)) : '');
+        work.v.push(giv ? (spec.fmt || HL.mass)(exact(spec, i, k0)) : '');
       }
     }
     var root = h('div', { class: 'arrows' + (spec.worked ? ' worked' : ''), role: 'group', 'aria-label': 'The arrows: one arrow per half-life' });
@@ -69,7 +69,7 @@ var Arrows = (function () {
           h('span', { class: 'arrow-label', text: spec.label || '1 half-life' }), h('span', { class: 'arrow-shaft', text: '⟶' })]));
         var given = isGiven(i);
         var inp = h('input', { class: 'abox-in', inputmode: 'decimal', autocomplete: 'off', value: work.v[i] || '',
-          'aria-label': (i === 0 ? 'Start' : 'After ' + i + ' half-li' + (i === 1 ? 'fe' : 'ves')) + ', ' + (spec.unit === '%' ? 'percent left' : 'grams left') });
+          'aria-label': (i === 0 ? 'Start' : 'After ' + i + ' half-li' + (i === 1 ? 'fe' : 'ves')) + ', ' + ({ '%': 'percent', g: 'grams', atoms: 'atoms', mol: 'moles' }[spec.unit || 'g']) + ' left' });
         if (given || locked) { inp.readOnly = true; inp.classList.add('given'); }
         inp.addEventListener('input', function () { work.v[i] = inp.value.trim(); changed(); });
         inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); if (inputs[i + 1]) inputs[i + 1].focus(); else if (!locked && spec.dir === 'down') { add(); } } });
@@ -126,7 +126,7 @@ var Arrows = (function () {
       lock: function () { locked = true; root.classList.add('locked'); inputs.forEach(function (i) { i.readOnly = true; }); addBtn.disabled = remBtn.disabled = true; },
       fillRight: function (n) {
         work.k = n; work.v = [];
-        for (var i = 0; i <= n; i++) work.v.push(HL.mass(exact(spec, i, n)));
+        for (var i = 0; i <= n; i++) work.v.push((spec.fmt || HL.mass)(exact(spec, i, n)));
         paint();
       }
     };

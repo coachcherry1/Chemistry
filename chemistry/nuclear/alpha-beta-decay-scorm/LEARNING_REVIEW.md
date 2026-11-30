@@ -1,5 +1,16 @@
 # Learning review: Alpha and Beta Decay
 
+## 2026-11-30, v2 (audit against the 2025 nuclear chemistry test)
+
+- **Check 1:** radioactive is now defined as an unstable nucleus that gives off a particle to become more stable (the test's
+  question 4). The alpha particle may be written ⁴₂He or ⁴₂α (the test writes α), named in Vocabulary and accepted by the builder.
+- **Check 2:** a new idea the test asks for, counting the decays in a series (question 12c), is taught on the chain step's last
+  card (worked from the two symbols, then checked against the chain the student built) and retrieved in the graded questions on a
+  different series (thorium-232 to lead-208, always asked). Each wrong choice names the slip (used the atomic numbers only, forgot
+  the betas, used the drops themselves).
+- **Check 3:** the count card sits beside the chain chart, so the counted decays can be seen as arrows.
+- **Still out of scope (the teacher's choice):** gamma and penetrating power, fission, two-reactant reactions.
+
 ## 2026-11-30, v1 (built from the approved plan)
 
 Reviewed against the three checks in `CLAUDE.md` (Learning design).

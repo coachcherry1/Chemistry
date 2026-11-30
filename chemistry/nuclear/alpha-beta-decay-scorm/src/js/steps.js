@@ -39,6 +39,11 @@ var Steps = (function () {
     }
     if (spec.sym) row.appendChild(Nucleus.symbolPic(spec.sym, { charge: spec.charge, bare: spec.bare }));
     if (spec.mini) row.appendChild(h('div', { class: 'mini-key' }, [Nucleus.mini(spec.mini[0], spec.mini[1]), key()]));
+    if (spec.two) {
+      row.appendChild(Nucleus.still(spec.two[0], { role: 'Start' }));
+      row.appendChild(h('span', { class: 'fig-arrow', 'aria-hidden': 'true', text: '→ … →' }));
+      row.appendChild(Nucleus.still(spec.two[1], { role: 'End' }));
+    }
     if (spec.particle) row.appendChild(Nucleus.particlePic(spec.particle));
     return h('div', { class: 'q-pic' }, [row]);
   }
@@ -230,8 +235,8 @@ var Steps = (function () {
         [String(p.Z + 2), false, 'The protons leave the nucleus, so there are fewer, not more. Press Play and watch the count.']
       ]; },
       done: function (p) { var d = Nuc.daughter(p); return p.Z + ' protons became ' + d.Z + ', and element ' + d.Z + ' is ' + Nuc.el(d.Z).name + ', ' + d.sym + ': a new element. The mass number went from ' + p.A + ' to ' + d.A + '.'; },
-      vocab: [['Radioactive', 'a nucleus that changes by giving off a particle. This change is called decay.'], ['Parent', 'the isotope that decays.'], ['Daughter', 'the isotope it becomes.'],
-              ['Alpha particle', '2 protons and 2 neutrons: a helium nucleus, written ⁴₂He.']] },
+      vocab: [['Radioactive', 'an unstable nucleus that gives off a particle to become more stable. This change is called decay.'], ['Parent', 'the isotope that decays.'], ['Daughter', 'the isotope it becomes.'],
+              ['Alpha particle', '2 protons and 2 neutrons: a helium nucleus, written ⁴₂He (or ⁴₂α).']] },
     b: { key: function () { return Gen.LESSON.betaWatch; },
       ask: function (p) { return 'When ' + Nuc.text(p.A, p.Z, p.sym) + ' gives off a beta particle (an electron), what happens to its mass number, ' + p.A + '?'; },
       tiles: function (p) { return [
@@ -402,7 +407,10 @@ var Steps = (function () {
       note.hidden = done < keys.length;
     }
     var side = panel('The chain so far', 'each link you build is drawn', [chartBox, note]);
-    var c = cards(host, keys.length, st, function (body, k, done, next) {
+    /* the last card: count the decays from the first parent to the last daughter, without the links */
+    var first = Nuc.get(keys[0]), last = Nuc.daughter(Nuc.get(keys[keys.length - 1]));
+    var c = cards(host, keys.length + 1, st, function (body, k, done, next) {
+      if (k === keys.length) return countCard(body, first, last, st, done, side, cb);
       var p = Nuc.get(keys[k]);
       body.appendChild(h('div', { class: 'card-tag' }, [h('b', { text: 'Link ' + (k + 1) + ' of ' + keys.length + ': ' }), p.name + ' gives off ' + (p.mode === 'a' ? 'an alpha particle.' : 'a beta particle.')]));
       var b = Builder.create(body, { parent: keys[k], mode: p.mode, unknown: 'd' }, st.w[k], {
@@ -415,6 +423,46 @@ var Steps = (function () {
     }, cb);
     paintChart();
     return c;
+  }
+
+  /* How many alpha and beta decays take one isotope to another? Alpha decays first: only they change the
+     mass number (down 4 each). Then the betas: each alpha took 2 from the atomic number, each beta adds 1. */
+  function seriesCount(p, d) { var a = (p.A - d.A) / 4; return { a: a, b: d.Z - (p.Z - 2 * a) }; }
+  function countCard(body, p, d, st, done, side, cb) {
+    var want = seriesCount(p, d), v = st.count || (st.count = {});
+    var fb = fbEl();
+    var ia = h('input', { class: 'in-c in-alpha', inputmode: 'numeric', autocomplete: 'off', 'aria-label': 'number of alpha decays', value: v.a || '' });
+    var ib = h('input', { class: 'in-c in-beta', inputmode: 'numeric', autocomplete: 'off', 'aria-label': 'number of beta decays', value: v.b || '' });
+    [ia, ib].forEach(function (i) {
+      i.addEventListener('input', function () { v.a = ia.value.trim(); v.b = ib.value.trim(); cb.save(); });
+      i.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); check(); } });
+    });
+    var btn = h('button', { type: 'button', class: 'primary count-check', text: 'Check', onclick: function () { check(); } });
+    var why = 'Mass number: ' + p.A + ' − ' + d.A + ' = ' + (p.A - d.A) + ', and only alpha decay changes it (4 each): ' + (p.A - d.A) + ' ÷ 4 = ' + want.a + ' alpha decays. ' +
+      'They take ' + want.a + ' × 2 = ' + 2 * want.a + ' from the atomic number: ' + p.Z + ' − ' + 2 * want.a + ' = ' + (p.Z - 2 * want.a) + '. The daughter has ' + d.Z + ', so ' + want.b + ' beta decay' + (want.b === 1 ? '' : 's') + ' (each adds 1).';
+    function finish(msg, kind) { ia.readOnly = ib.readOnly = true; btn.hidden = true; show(fb, msg, kind); done(); }
+    function check() {
+      var a = intOf(ia.value), b = intOf(ib.value);
+      if (a == null || b == null) { show(fb, 'Type a whole number in both boxes, then Check.', 'tip'); return; }
+      if (a === want.a && b === want.b) { finish('Right. ' + why, 'good'); return; }
+      v.m = (v.m || 0) + 1;
+      var msg = a === p.A - d.A ? 'That is the drop in the mass number. Each alpha decay takes 4 of it.'
+        : a !== want.a ? 'Start with the mass numbers: only alpha decay changes them, by 4 each.'
+        : b === 0 ? 'Count the alphas\' effect on the atomic number: ' + p.Z + ' − ' + 2 * a + ' = ' + (p.Z - 2 * a) + ', not ' + d.Z + '. Beta decays make up the difference.'
+        : 'Each alpha took 2 from the atomic number and each beta adds 1. Compare ' + (p.Z - 2 * a) + ' with ' + d.Z + '.';
+      show(fb, msg + ' Try again.', 'bad');
+      if (v.m >= 3) finish('Here it is. ' + why, 'tip');
+      cb.save();
+    }
+    body.appendChild(h('div', { class: 'card-tag' }, [h('b', { text: 'Count the decays: ' }), 'from ' + p.name + ' to ' + Nuc.el(d.Z).name + '-' + d.A + ', from the two symbols alone. Then check it against the chain.']));
+    var main = panel('How many of each?', 'use the two numbers only', [
+      h('div', { class: 'eqline small' }, [Nuc.html(p.A, p.Z, p.sym), h('span', { class: 'op', text: '→ … →' }), Nuc.html(d.A, d.Z, d.sym)]),
+      h('ul', { class: 'rules' }, [h('li', { text: 'Only alpha decay changes the mass number: 4 each.' }), h('li', { text: 'Each alpha takes 2 from the atomic number; each beta adds 1.' })]),
+      h('div', { class: 'count-fields' }, [h('label', { class: 'count-field' }, [h('span', { text: 'Alpha decays' }), ia]), h('label', { class: 'count-field' }, [h('span', { text: 'Beta decays' }), ib])]),
+      h('div', { class: 'btnrow' }, [btn]), fb]);
+    body.appendChild(h('div', { class: 'grid2' }, [main, side]));
+    if (st.ok[st.i]) { ia.value = want.a; ib.value = want.b; ia.readOnly = ib.readOnly = true; btn.hidden = true; show(fb, 'Right. ' + why, 'good'); }
+    return null;
   }
 
   /* ------------------------------------------------------------------ quiz */
@@ -491,5 +539,5 @@ var Steps = (function () {
     return { show: showQ };
   }
 
-  return { review: review, identity: identity, watchA: watch('a'), watchB: watch('b'), builds: builds, which: which, chain: chain, quiz: quiz, fig: fig, chainChart: chainChart, WATCH: WATCH };
+  return { seriesCount: seriesCount, review: review, identity: identity, watchA: watch('a'), watchB: watch('b'), builds: builds, which: which, chain: chain, quiz: quiz, fig: fig, chainChart: chainChart, WATCH: WATCH };
 })();

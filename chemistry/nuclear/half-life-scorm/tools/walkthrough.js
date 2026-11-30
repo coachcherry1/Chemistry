@@ -79,10 +79,35 @@ const fakeLMS = () => {
   async function cardNext() { await page.click('.card-next'); await page.waitForTimeout(20); }
 
   /* the problem on screen and its answers */
+  /* the problem being worked: the innermost one (atoms-to-grams problems hold the arrows problem inside) */
   const prob = () => page.evaluate(() => {
-    const p = document.querySelector('.calc').__prob, w = Gen.want(p);
-    return { kind: p.kind, sub: p.sub, n: p.n, m0: p.m0, end: p.end, time: p.time, h: p.h, ans: w.text, v: w.v, key: p.key, worked: !!p.worked, pre: !!p.pre, unit: Calc.chainSpec(p).unit, dir: Calc.chainSpec(p).dir };
+    const all = document.querySelectorAll('.calc'), p = all[all.length - 1].__prob, w = Gen.want(p);
+    const out = { kind: p.kind, sub: p.sub, q: p.q, n: p.n, m0: p.m0, end: p.end, time: p.time, h: p.h, conv: p.conv, ans: w.text, v: w.v, key: p.key, worked: !!p.worked, pre: !!p.pre };
+    if (p.kind === 'fromAtoms') { out.g = HL.sig(p.g, 3); out.A = Nuc.get(p.key).A; return out; }
+    out.unit = Calc.chainSpec(p).unit; out.dir = Calc.chainSpec(p).dir;
+    if (p.kind === 'daughter') { const D = Gen.daughterOf(p); out.dA = D.A; out.dg = HL.mass(D.g); }
+    return out;
   });
+  /* atoms to grams first (a slip on the grams first if asked), then the problem inside */
+  async function fromAtoms(p, slip) {
+    if (slip) {
+      await page.fill('.calc .in-mm', String(p.A)); await page.fill('.calc .in-g0', String(+p.g * 1000));
+      await page.click('.calc .f-check');
+    }
+    await page.fill('.calc .in-mm', String(p.A)); await page.fill('.calc .in-g0', p.g);
+    await page.click('.calc .f-check');
+    return prob();
+  }
+  async function daughterPart(p, slip) {
+    if (slip) {
+      await page.fill('.calc .in-mm', String(p.dA)); await page.fill('.calc .in-dg', String(+p.m0 / Math.pow(2, p.n) * p.dA));
+      await page.click('.calc .d2-check');
+      expect(/LEFT/.test(await fbText('.calc .part')), 'the daughter slip (using what is left) is not named');
+    }
+    await page.fill('.calc .in-mm', String(p.dA)); await page.fill('.calc .in-dg', p.dg);
+    await page.click('.calc .d2-check');
+    expect(/Right|Now it is right/.test(await fbText('.calc .part')), 'the daughter grams are not accepted: ' + p.key);
+  }
   /* draw the arrows as a student would: one arrow at a time, typing each box */
   async function arrows(p) {
     if (p.worked || p.kind === 'graph') return;
@@ -91,7 +116,7 @@ const fakeLMS = () => {
     for (let i = have - 1; i < p.n; i++) await page.click(addSel);
     const vals = await page.evaluate((p) => {
       const out = [];
-      for (let i = 0; i <= p.n; i++) out.push(HL.mass(p.dir === 'down' ? +p.m0 / Math.pow(2, i) : +p.end * Math.pow(2, p.n - i)));
+      for (let i = 0; i <= p.n; i++) out.push(Gen.qty(p.dir === 'down' ? +p.m0 / Math.pow(2, i) : +p.end * Math.pow(2, p.n - i), p.unit === '%' ? 'g' : p.q));
       return out;
     }, p);
     const boxes = page.locator('.calc .abox-in');
@@ -198,6 +223,17 @@ const fakeLMS = () => {
     await page.fill('.d-m >> nth=2', String(p.m0 / 4));
     await page.click('.draw-check');
     expect((await page.locator('.g-curve').count()) === 1, 'the curve is not drawn after the points are right');
+    await cardNext();
+    const q = await page.evaluate(() => { const p = Gen.LESSON.draw2; return { n: p.n, m0: +p.m0, h: p.h.v }; });
+    expect((await page.locator('.g-ghost').count()) === 1, 'the first curve is not drawn on the second card');
+    for (let i = 1; i <= q.n; i++) {
+      await page.fill('.d-t >> nth=' + i, String(+(i * q.h).toFixed(4)));
+      await page.fill('.d-m >> nth=' + i, String(q.m0 / Math.pow(2, i)));
+    }
+    await page.click('.draw-check');
+    await page.locator('.compare .tile').nth(1).click();
+    expect(/LONGER/.test(await fbText('.compare')), 'the comparison slip is not named');
+    await page.locator('.compare .tile').nth(0).click();
     await snap('draw');
     await next();
   }
@@ -231,7 +267,12 @@ const fakeLMS = () => {
     orig: (p) => ({ a: (+p.end / Math.pow(2, p.n)).toFixed(4), re: /BIGGER/ }),
     time: (p) => ({ n: p.n + 1, a: ((p.n + 1) * p.h.v).toFixed(2), re: /Count the arrows, not the masses/ }),
     hl: (p) => ({ a: (+p.time * p.n).toFixed(2), re: /Divide, do not multiply/ }),
-    pct: (p) => p.sub === 'pctLeft' ? { a: (100 - 100 / Math.pow(2, p.n)).toFixed(3), re: /decayed/ } : p.sub === 'pctDecayed' ? { a: (100 / Math.pow(2, p.n)).toFixed(3), re: /LEFT/ } : { a: '1/' + Math.pow(2, p.n), re: /LEFT/ }
+    pct: (p) => ({
+      pctLeft: { a: (100 - 100 / Math.pow(2, p.n)).toFixed(3), re: /decayed/ },
+      pctDecayed: { a: (100 / Math.pow(2, p.n)).toFixed(3), re: /LEFT/ },
+      fracLeft: { a: (Math.pow(2, p.n) - 1) + '/' + Math.pow(2, p.n), re: /DECAYED/ },
+      pctAge: { a: String(p.n), re: /number of half-lives/ },
+      fracDecayed: { a: '1/' + Math.pow(2, p.n), re: /LEFT/ } }[p.sub])
   };
   for (const id of ['left', 'orig', 'time', 'hl', 'frac']) {
     expect((await stepId()) === id, 'expected step ' + id + ', at ' + (await stepId()));
@@ -274,6 +315,20 @@ const fakeLMS = () => {
   }
   await next();
 
+  /* ---- atoms, moles and other units: an answer left in the half-life's own unit, atoms to grams both ways, the daughter */
+  expect((await stepId()) === 'more', 'expected the atoms, moles and units step');
+  for (let k = 0; k < 4; k++) {
+    if (k) await cardNext();
+    let p = await prob();
+    if (p.kind === 'fromAtoms') p = await fromAtoms(p, k === 1);
+    await arrows(p);
+    await answer(p, p.conv ? { a: String(p.v / p.conv.f), re: /The question asks for/ } : null);
+    if (p.kind === 'daughter') await daughterPart(p, true);
+    if (k === 1) await snap('more-atoms');
+    if (k === 3) await snap('more-daughter');
+  }
+  await next();
+
   /* ---- graded problems */
   const before = await page.evaluate(() => App.rightItems());
   expect(before === 3, 'checkpoint 1 should give 3 of 4, gives ' + before);
@@ -281,15 +336,22 @@ const fakeLMS = () => {
   expect(/not an answer/.test(await fbText('.calc .answers')), 'an empty problem should not be an answer');
   const total = await page.evaluate(() => App.totalItems());
   let missed = 0;
-  for (let i = 0; i < 12; i++) {
+  const COUNT = await page.evaluate(() => Gen.COUNT);
+  for (let i = 0; i < COUNT; i++) {
     if (i === 5) {
+      const saved = (await lms())['cmi.suspend_data'] || '';
+      expect(saved.length <= 4000, 'the save is ' + saved.length + ' characters, over the SCORM 1.2 limit');
       await page.reload();
       await page.click('#screen .primary');
       expect((await stepId()) === 'set', 'the reload did not come back to the problems');
     }
-    const p = await prob();
+    let p = await prob();
+    if (p.kind === 'fromAtoms') {
+      if (i === 2 || i === 7) missed += 1;
+      p = await fromAtoms(p, i === 2 || i === 7);
+    }
     if (i % 2 === 0) await arrows(p);
-    if (i === 2 || i === 7) {
+    if ((i === 2 || i === 7) && !(await page.isVisible('.calc .part .f-check')) && (await page.locator('.calc .in-g0').count()) === 0) {
       /* a slip on purpose: the wrong answer with the right count */
       if (p.kind !== 'graph') await page.fill('.calc .in-n', String(p.n));
       await page.fill('.calc .in-a', p.kind === 'graph' ? String(p.h.v * 3) : String(p.v * 7 + 1));
@@ -299,6 +361,7 @@ const fakeLMS = () => {
     }
     await answer(p, null);
     if (p.kind === 'atoms') await atomsPart(p, false);
+    if (p.kind === 'daughter') await daughterPart(p, false);
     if (i === 0) await snap('set-1');
     if (p.kind === 'atoms') await snap('set-atoms');
     await page.waitForSelector('.calc .c-next', { state: 'visible' });

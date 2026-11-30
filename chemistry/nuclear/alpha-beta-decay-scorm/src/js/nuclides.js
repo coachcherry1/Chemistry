@@ -169,6 +169,7 @@ var Nuc = (function () {
   function say(A, Z, sym) {
     sym = sym || symOf(Z);
     if (sym === 'β') return 'beta particle, mass number 0, atomic number minus 1';
+    if (sym === 'α') return 'alpha particle, mass number 4, atomic number 2';
     if (sym === 'He' && A === 4) return 'helium-4, mass number 4, atomic number 2';
     var e = EL[zOf(sym)];
     return (e ? e.name : sym) + '-' + A + ', mass number ' + A + ', atomic number ' + Z;
@@ -176,7 +177,7 @@ var Nuc = (function () {
 
   /* Sentences with nuclear symbols in them: each run like ²³⁵₉₂U becomes the
      stacked symbol, the rest stays text. Returns nodes for UI.h. */
-  var RICH = /([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)([₀₁₂₃₄₅₆₇₈₉₋]+)(β|[A-Z][a-z]?)/g;
+  var RICH = /([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)([₀₁₂₃₄₅₆₇₈₉₋]+)(β|α|[A-Z][a-z]?)/g;
   function back(str, set) { return parseInt(str.replace(/[⁻₋]/g, '-').replace(/./g, function (c) { var k = set.indexOf(c); return k >= 0 ? String(k) : c; }), 10); }
   function rich(str) {
     var out = [], last = 0, m;
@@ -195,11 +196,13 @@ var Nuc = (function () {
     rich(str).forEach(function (n) { el.appendChild(typeof n === 'string' ? document.createTextNode(n) : n); });
   }
 
-  /* 'pb' -> 'Pb'; 'b', 'beta' or 'β' -> 'β' only where a particle may be meant. */
+  /* 'pb' -> 'Pb'; 'beta' or 'β' -> 'β' and 'alpha' or 'α' -> 'α' only where a particle may be meant
+     (the alpha particle may be written ⁴₂He or ⁴₂α: both count). */
   function normSym(s, particleOk) {
     s = String(s || '').replace(/\s+/g, '');
     if (!s) return '';
     if (particleOk && /^(β|beta|ß)$/i.test(s)) return 'β';
+    if (particleOk && /^(α|alpha)$/i.test(s)) return 'α';
     return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
   }
 

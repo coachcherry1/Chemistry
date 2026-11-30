@@ -217,10 +217,17 @@ var Steps = (function () {
   }
 
   /* --------------------------------------------------------------- draw */
+  /* card 1: sodium-24 from words to points; card 2: actinium-228 on the same graph, sodium-24's curve still drawn,
+     then which falls faster (the exam's second curve on one graph) */
   function draw(host, st, cb) {
-    var p = Gen.LESSON.draw, ax = Graph.forDecay(+p.m0, p.h, false);
+    var L = Gen.LESSON, list = [L.draw, L.draw2];
+    st.c = st.c || [{}, {}];
+    return cards(host, 2, st, function (body, k, done, next) { drawCard(body, list[k], k ? list[0] : null, st.c[k], cb, done, next); return null; }, cb);
+  }
+  function drawCard(body, p, ghost, st, cb, done, next) {
+    var ax = Graph.forDecay(+(ghost || p).m0, (ghost || p).h, false);
     st.v = st.v || [];
-    var rows = [], fb = fbEl(), gBox = h('div', { class: 'calc-graph' });
+    var rows = [], fb = fbEl(), gBox = h('div', { class: 'calc-graph' }), ask = h('div', { class: 'compare' });
     var tbl = h('table', { class: 'draw-table' }, [h('tr', null, [h('th', { text: 'Half-lives' }), h('th', { text: 'Time (' + HL.unitShort(p.h.unit) + ')' }), h('th', { text: 'Mass left (g)' })])]);
     for (var i = 0; i <= p.n; i++) (function (i) {
       st.v[i] = st.v[i] || (i === 0 ? { t: '0', m: p.m0 } : { t: '', m: '' });
@@ -237,8 +244,28 @@ var Steps = (function () {
         var t = HL.num(r.t), m = HL.num(r.m), ok = t != null && m != null && Math.abs(t - i * p.h.v) < 1e-6 + 0.01 * p.h.v && HL.near(m, +p.m0 / Math.pow(2, i));
         return [t, m, st.checked ? (ok ? 'ok' : 'no') : ''];
       });
-      gBox.appendChild(Graph.draw({ x: ax.x, y: ax.y, points: pts, curve: st.done ? { m0: +p.m0, h: p.h } : null, title: Nuc.get(p.key).name,
-        xlabel: 'time (hours)', ylabel: 'mass left (g)', aria: 'Your points: ' + st.v.map(function (r) { return r.t + ' h, ' + r.m + ' g'; }).join('; ') }));
+      gBox.appendChild(Graph.draw({ x: ax.x, y: ax.y, points: pts, curve: st.done ? { m0: +p.m0, h: p.h } : null,
+        ghost: ghost ? { m0: +ghost.m0, h: ghost.h, label: Nuc.get(ghost.key).name } : null, title: Nuc.get(p.key).name + (ghost ? ' and ' + Nuc.get(ghost.key).name : ''),
+        xlabel: 'time (hours)', ylabel: 'mass left (g)', aria: 'Your points: ' + st.v.map(function (r) { return r.t + ' h, ' + r.m + ' g'; }).join('; ') + (ghost ? '; the grey curve is ' + Nuc.get(ghost.key).name : '') }));
+    }
+    function compare() {
+      if (!ghost) { done(); return; }
+      ask.innerHTML = '';
+      var mine = Nuc.get(p.key).name, other = Nuc.get(ghost.key).name, fb2 = fbEl();
+      st.pick = st.pick || [];
+      var TILES = [[cap(mine) + ': its half-life is shorter, so it halves sooner', true],
+                   [cap(other) + ': it has the longer half-life', false, 'A longer half-life means it takes LONGER to halve: its curve falls more slowly.'],
+                   ['Neither: both halve, so the curves fall the same way', false, 'Both halve, but not in the same time: compare where each curve reaches 40 g.']];
+      var tiles = h('div', { class: 'tiles stack', role: 'group', 'aria-label': 'Which falls faster?' }, TILES.map(function (t, i) {
+        return h('button', { type: 'button', class: 'tile' + (st.pick.indexOf(i) >= 0 ? (t[1] ? ' on' : ' wrong') : ''), disabled: st.pick.indexOf(i) >= 0 || st.cmp, text: t[0], onclick: function (ev) {
+          st.pick.push(i); cb.save();
+          if (t[1]) { st.cmp = 1; ev.currentTarget.classList.add('on'); Array.prototype.forEach.call(tiles.children, function (x) { x.disabled = true; }); show(fb2, 'Right: ' + mine + ' (' + Gen.hlText(p) + ') reaches half in less time than ' + other + ' (' + Gen.hlText(ghost) + '), so its curve drops faster.', 'good'); done(); }
+          else { ev.currentTarget.classList.add('wrong'); ev.currentTarget.disabled = true; show(fb2, t[2] + ' Pick again.', 'bad'); }
+        } });
+      }));
+      ask.appendChild(h('p', { class: 'prompt', text: 'Which curve falls faster?' }));
+      ask.appendChild(tiles); ask.appendChild(fb2);
+      if (st.cmp) { show(fb2, 'Right: ' + mine + ' has the shorter half-life, so its curve drops faster.', 'good'); done(); }
     }
     var check = h('button', { type: 'button', class: 'primary draw-check', text: 'Check my points', hidden: !!st.done, onclick: function () {
       st.checked = 1;
@@ -254,7 +281,7 @@ var Steps = (function () {
         check.hidden = true;
         drawG();
         show(fb, 'Right: a point every ' + Gen.hlText(p) + ', the mass halving each time. The curve goes through them all and never reaches zero.', 'good');
-        cb.complete();
+        compare();
       } else {
         var t = HL.num(st.v[bad].t), m = HL.num(st.v[bad].m);
         var msg = t == null || Math.abs(t - bad * p.h.v) > 0.01 * p.h.v ? 'Row ' + bad + ': the time. Each half-life adds ' + Gen.hlText(p) + ': after ' + bad + ' half-lives it is ' + bad + ' × ' + p.h.s + '.'
@@ -263,14 +290,15 @@ var Steps = (function () {
         cb.save();
       }
     } });
-    host.appendChild(h('div', { class: 'calc-grid' }, [
-      panel('Draw the curve', 'words to picture', [h('p', { class: 'prompt', text: 'Sodium-24 has a half-life of ' + Gen.hlText(p) + '. A sample starts with ' + p.m0 + ' g. Fill in the time and the mass after each half-life; each row is plotted as you type.' }),
-        tbl, h('div', { class: 'btnrow' }, [check]), fb]),
+    var name = cap(Nuc.get(p.key).name);
+    body.appendChild(h('div', { class: 'calc-grid' }, [
+      panel(ghost ? 'A second isotope on the same graph' : 'Draw the curve', 'words to picture', [h('p', { class: 'prompt', text: name + ' has a half-life of ' + Gen.hlText(p) + '. A sample starts with ' + p.m0 + ' g. Fill in the time and the mass after each half-life; each row is plotted as you type.' + (ghost ? ' The grey curve is ' + Nuc.get(ghost.key).name + ' from the last card.' : '') }),
+        tbl, h('div', { class: 'btnrow' }, [check]), fb, ask, h('div', { class: 'btnrow' }, [next])]),
       gBox]));
     drawG();
-    if (st.done) show(fb, 'Right: a point every ' + Gen.hlText(p) + ', the mass halving each time.', 'good');
-    return { done: !!st.done };
+    if (st.done) { show(fb, 'Right: a point every ' + Gen.hlText(p) + ', the mass halving each time.', 'good'); compare(); }
   }
+  function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
 
   /* ------------------------------------------------- a run of problems */
   function calcs(list) {
@@ -280,7 +308,8 @@ var Steps = (function () {
         var p = list[k];
         body.appendChild(h('div', { class: 'card-tag' }, [h('b', { text: 'Problem ' + (k + 1) + ' of ' + list.length + ': ' }), p.worked ? 'the arrows are worked for you' : p.pre ? 'the first arrow is given' : 'your turn']));
         var c = Calc.create(body, p, st.w[k], { graded: false, onSave: cb.save, onDone: function () { done(); } });
-        body.querySelector('.calc-main').appendChild(h('div', { class: 'btnrow' }, [next]));
+        var m = body.querySelector('.calc-main');
+        if (m) m.appendChild(h('div', { class: 'btnrow' }, [next]));
         return c;
       }, cb);
     };

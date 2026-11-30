@@ -25,24 +25,47 @@ var Calc = (function () {
   function items(p) {
     if (p.kind === 'graph') return ['a'];
     if (p.kind === 'atoms') return ['n', 'a', 'mm', 'at', 'A', 'Z', 'S'];
+    if (p.kind === 'fromAtoms') return ['mm', 'g0', 'n', 'a'];
+    if (p.kind === 'daughter') return ['n', 'a', 'mm', 'dg'];
     return ['n', 'a'];
+  }
+  /* how many items a saved piece of work got right the first time, and whether it is finished */
+  function rightOf(p, w) {
+    if (!w) return 0;
+    if (p.kind === 'fromAtoms') return (w.f && w.f.g ? (w.f.g.mm || 0) + (w.f.g.g0 || 0) : 0) + rightOf(p.inner, w.in);
+    var n = 0;
+    if (w.g) n += (w.g.n || 0) + (w.g.a || 0);
+    if (w.b && w.b.g) n += (w.b.g.mm || 0) + (w.b.g.at || 0) + (w.b.g.dg || 0);
+    if (w.e && w.e.g) n += (w.e.g.A || 0) + (w.e.g.Z || 0) + (w.e.g.S || 0);
+    return n;
+  }
+  function solved(p, w) {
+    if (!w) return false;
+    if (p.kind === 'fromAtoms') return !!(w.f && w.f.r) && solved(p.inner, w.in);
+    if (p.kind === 'atoms') return !!w.r && !!(w.e && w.e.r);
+    if (p.kind === 'daughter') return !!w.r && !!(w.b && w.b.r);
+    return !!w.r;
   }
   function chainSpec(p) {
     var lbl = p.kind === 'hl' ? null : Gen.hlText(p);
-    if (p.kind === 'orig') return { dir: 'up', given: p.end, label: lbl, unit: 'g', n: p.n, pre: p.pre ? 1 : 0, worked: !!p.worked };
+    var U = { g: 'g', atoms: 'atoms', mol: 'mol' }[p.q || 'g'], fmt = function (x) { return Gen.qty(x, p.q); };
+    if (p.kind === 'orig') return { dir: 'up', given: p.end, label: lbl, unit: U, fmt: fmt, n: p.n, pre: p.pre ? 1 : 0, worked: !!p.worked };
     var pctChain = p.kind === 'pct' && p.sub !== 'fracDecayed';
-    return { dir: 'down', given: p.m0, label: lbl, unit: pctChain ? '%' : 'g', n: p.n, pre: p.pre ? 1 : 0, worked: !!p.worked,
-             target: p.kind === 'time' || p.kind === 'hl' || p.sub === 'fracDecayed' ? p.end : null };
+    return { dir: 'down', given: p.m0, label: lbl, unit: pctChain ? '%' : U, fmt: fmt, n: p.n, pre: p.pre ? 1 : 0, worked: !!p.worked,
+             target: p.kind === 'time' || p.kind === 'hl' || p.sub === 'fracDecayed' || p.sub === 'pctAge' ? p.end : null };
   }
 
   /* the messages: the slip named, then the next move */
   function slipN(p, n) {
     if (n === p.n + 1) return p.kind === 'time' || p.kind === 'hl' || p.sub === 'fracDecayed' ? 'Count the arrows, not the masses: each arrow is one half-life.' : 'One too many: each arrow is one half-life.';
-    if (p.kind === 'hl' || p.sub === 'fracDecayed' || p.kind === 'time') return 'Halve until you reach ' + p.end + ' g, then count the arrows.';
+    if (p.kind === 'hl' || p.sub === 'fracDecayed' || p.kind === 'time') return 'Halve until you reach ' + Gen.amt(p, p.end) + ', then count the arrows.';
+    if (p.sub === 'pctAge') return 'Halve 100% until you reach ' + p.end + '%, then count the arrows.';
     return 'Half-lives = time ÷ half-life: ' + p.time + ' ÷ ' + p.h.s + '.';
   }
   function slipA(p, a, nUsed) {
     var w = Gen.want(p).v, k = nUsed;
+    /* the right number in the half-life's own unit, when a smaller unit is asked */
+    if (p.conv && HL.near(a, w / p.conv.f)) return 'That is in ' + HL.unitWord(p.h.unit, 2) + '. The question asks for ' + p.conv.word + ': there are ' + p.conv.f + ' ' + p.conv.word + ' in one ' + HL.unitWord(p.h.unit, 1) + '.';
     switch (p.kind) {
       case 'graph':
         if (HL.near(a, 2 * p.h.v, 0.04)) return 'That is where a quarter is left: two half-lives. Read the time where HALF of the start is left.';
@@ -51,21 +74,33 @@ var Calc = (function () {
         if (HL.near(a, +p.m0 / k)) return 'You divided by the number of half-lives. Halve once for each arrow instead.';
         if (HL.near(a, +p.m0 - w)) return 'That is how much DECAYED. The question asks what is left: the last box.';
         if (HL.near(a, +p.m0 / Math.pow(2, k - 1)) || HL.near(a, +p.m0 / Math.pow(2, k + 1))) return 'One halving too few or too many: one halving per arrow.';
-        return 'Halve once for each arrow, starting from ' + p.m0 + ' g.';
+        return 'Halve once for each arrow, starting from ' + Gen.amt(p, p.m0) + '.';
       case 'orig':
         if (HL.near(a, +p.end / Math.pow(2, k))) return 'Going back in time the sample was BIGGER: double for each arrow, do not halve.';
         if (HL.near(a, +p.end * k)) return 'Double once for each arrow, rather than multiplying by the number of half-lives.';
-        return 'Start from ' + p.end + ' g and double once for each arrow.';
+        return 'Start from ' + Gen.amt(p, p.end) + ' and double once for each arrow.';
       case 'time':
         if (a === k) return 'That is the number of half-lives. Multiply it by the half-life, ' + Gen.hlText(p) + '.';
-        if (HL.near(a, +p.h.v * (k + 1))) return 'Count the arrows, not the masses.';
+        if (HL.near(a, +p.h.v * (k + 1) * (p.conv ? p.conv.f : 1))) return 'Count the arrows, not the masses.';
         return 'Time = half-lives × the half-life: ' + k + ' × ' + p.h.s + '.';
       case 'hl':
-        if (HL.near(a, +p.time * k)) return 'Divide, do not multiply: the half-life is the time ÷ the number of half-lives.';
-        if (HL.near(a, +p.time)) return 'That is the whole time. It took ' + k + ' half-lives: share the time between them.';
+        if (HL.near(a, +p.time * k * (p.conv ? p.conv.f : 1))) return 'Divide, do not multiply: the half-life is the time ÷ the number of half-lives.';
+        if (HL.near(a, +p.time * (p.conv ? p.conv.f : 1))) return 'That is the whole time. It took ' + k + ' half-lives: share the time between them.';
         return 'Half-life = time ÷ half-lives: ' + p.time + ' ÷ ' + k + '.';
+      case 'daughter':
+        if (HL.near(a, +p.m0 / Math.pow(2, k))) return 'That is what is LEFT. The daughter forms from what decayed: the start minus what is left.';
+        return 'Decayed = the start − the last box: ' + p.m0 + ' mol − what is left.';
     }
     var left = 100 / Math.pow(2, k);
+    if (p.sub === 'fracLeft') {
+      if (HL.near(a, 1 - left / 100)) return 'That is the fraction that DECAYED. The question asks what is left.';
+      if (HL.near(a, 1 / k) || HL.near(a, 1 / (2 * k))) return 'Left after ' + k + ' half-lives is ' + HL.halves(k) + '.';
+      return 'Multiply 1/2 once for each arrow. Type it as a fraction such as 1/8.';
+    }
+    if (p.sub === 'pctAge') {
+      if (a === k) return 'That is the number of half-lives. Multiply it by the half-life, ' + Gen.hlText(p) + '.';
+      return 'Halve 100% until you reach ' + p.end + '%, count the arrows, then multiply by the half-life.';
+    }
     if (p.sub === 'pctLeft') {
       if (HL.near(a, 100 - left)) return 'That is the percent that decayed. The question asks what is left.';
       if (HL.near(a, 100 / k)) return 'Halve once for each arrow: 100% → 50% → 25% ..., not 100 ÷ ' + k + '.';
@@ -95,14 +130,88 @@ var Calc = (function () {
     return svg;
   }
 
+  /* atoms given: first atoms to grams (the mole conversion), then the arrows on those grams */
+  function fromAtoms(host, p, work, opts) {
+    var graded = !!opts.graded, N = Nuc.get(p.key), iso = N.sym + '-' + N.A, gText = HL.sig(p.g, 3);
+    work.f = work.f || {};
+    work.in = work.in || {};
+    var root = h('div', { class: 'calc' });
+    root.__prob = p;
+    host.appendChild(root);
+    root.appendChild(h('p', { class: 'prompt calc-prompt' }, Nuc.rich(Gen.prompt(p))));
+    var mm = h('input', { class: 'ans-in in-mm', inputmode: 'numeric', autocomplete: 'off', 'aria-label': 'molar mass in grams per mole', value: work.f.mm || '' });
+    var g0 = h('input', { class: 'ans-in in-g0', inputmode: 'decimal', autocomplete: 'off', 'aria-label': 'grams', value: work.f.g0 || '' });
+    var fb = h('p', { class: 'fb', role: 'status' });
+    var cb = h('button', { type: 'button', class: 'primary f-check' + (graded ? ' submit-answer' : ''), text: graded ? 'Submit answer' : 'Check', onclick: function () { chk(); } });
+    var sb = h('button', { type: 'button', class: 'ghostbtn', hidden: true, text: 'Show me', onclick: function () { show(); } });
+    [['mm', mm], ['g0', g0]].forEach(function (x) {
+      x[1].addEventListener('input', function () { work.f[x[0]] = x[1].value.trim(); if (opts.onSave) opts.onSave(); });
+      x[1].addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); chk(); } });
+    });
+    var frac = function (top, bot) { return h('span', { class: 'da-frac' }, [h('span', { class: 'da-top' }, top), h('span', { class: 'da-bot' }, bot)]); };
+    var sci = h('span', { class: 'da-given' }, Nuc.rich(Gen.sciText(p.ac, p.ae) + ' atoms ' + iso));
+    root.appendChild(h('div', { class: 'part' }, [
+      h('p', { class: 'prompt' }, [h('b', { text: 'First: ' }), 'atoms to grams (the mole conversions).']),
+      h('p', { class: 'note', text: 'One isotope: its molar mass is its mass number, in grams per mole.' }),
+      h('div', { class: 'da' }, [sci, h('span', { class: 'da-x', text: '×' }), frac(['1 mol ' + iso], ['6.02 × 10', h('sup', { text: '23' }), ' atoms ' + iso]),
+        h('span', { class: 'da-x', text: '×' }), frac([mm, ' g ' + iso], ['1 mol ' + iso]), h('span', { class: 'da-x', text: '=' }), h('span', { class: 'da-ans' }, [g0, ' g ' + iso])]),
+      h('div', { class: 'btnrow' }, [cb, sb]), fb]));
+    var rest = h('div', { class: 'calc-rest' });
+    root.appendChild(rest);
+    var inner = null;
+    function say(t, k) { Nuc.setRich(fb, t); fb.className = 'fb show ' + k; }
+    function why() { return Gen.sciText(p.ac, p.ae) + ' ÷ 6.02 × 10²³ × ' + N.A + ' g/mol = ' + gText + ' g. ' + (p.sub === 'left' ? 'That is the start: now halve it.' : 'That is what must ARRIVE: now go back in time.'); }
+    function go(msg, kind) {
+      mm.readOnly = g0.readOnly = true; cb.hidden = sb.hidden = true; say(msg, kind);
+      rest.innerHTML = '';
+      rest.appendChild(h('p', { class: 'prompt' }, [h('b', { text: 'Then: ' }), p.sub === 'left' ? 'the arrows from ' + gText + ' g.' : 'the arrows back from ' + gText + ' g.']));
+      inner = create(rest, p.inner, work.in, { graded: graded, onSave: opts.onSave, noPrompt: true, onItem: opts.onItem, onDone: opts.onDone, next: opts.next });
+    }
+    function chk() {
+      if (work.f.r) return;
+      if (!mm.value.trim() || !g0.value.trim()) { say('Fill in the molar mass and the grams. An empty box is not an answer.', 'tip'); return; }
+      var m = HL.num(mm.value), g = HL.num(g0.value);
+      var okM = m != null && Math.abs(m - N.A) < 0.51;
+      var okG = g != null && (HL.near(g, p.g) || (!okM && m && HL.near(g, +p.ac * Math.pow(10, p.ae) / HL.AVOGADRO * m)));
+      var first = !work.f.g;
+      if (first) {
+        work.f.g = { mm: okM ? 1 : 0, g0: okG ? 1 : 0 };
+        if (opts.onItem) { opts.onItem('mm', okM, mm.value, String(N.A)); opts.onItem('g0', okG, g0.value, gText); }
+      }
+      if (okM && okG) { work.f.r = 1; go((first ? 'Right. ' : 'Now it is right. ') + why(), 'good'); }
+      else {
+        work.f.m = (work.f.m || 0) + 1;
+        var atoms = +p.ac * Math.pow(10, p.ae);
+        var msg = !okM ? 'One isotope: its molar mass is its mass number, the top number of ' + N.name + '.'
+          : g != null && HL.near(g, atoms * HL.AVOGADRO * N.A) ? 'Divide by 6.02 × 10²³: the atoms go on the bottom so they cancel.'
+          : g != null && HL.near(g, atoms / HL.AVOGADRO) ? 'That is the number of moles. Multiply by the molar mass to get grams.'
+          : 'Atoms ÷ 6.02 × 10²³ gives moles; moles × the mass number gives grams. Check the power of ten.';
+        say((first && graded ? 'Not this time (that first answer counts). ' : '') + msg + ' Fix it and ' + (graded ? 'submit' : 'check') + ' again.', 'bad');
+        cb.textContent = 'Check';
+        if (work.f.m >= 3) sb.hidden = false;
+      }
+      if (opts.onSave) opts.onSave();
+    }
+    function show() {
+      mm.value = String(N.A); g0.value = gText; work.f.mm = mm.value; work.f.g0 = gText;
+      if (!work.f.g) work.f.g = { mm: 0, g0: 0 };
+      work.f.r = 1; work.f.shown = 1; go('Here it is: ' + why(), 'tip');
+      if (opts.onSave) opts.onSave();
+    }
+    if (work.f.r) go('Done: ' + why(), 'good');
+    return { root: root, problem: p, destroy: function () { if (inner) inner.destroy(); } };
+  }
+
   function create(host, p, work, opts) {
     opts = opts || {};
+    if (p.kind === 'fromAtoms') return fromAtoms(host, p, work, opts);
     var graded = !!opts.graded, W = Gen.want(p);
     work.a = work.a || {};
     var root = h('div', { class: 'calc' });
     root.__prob = p;
     host.appendChild(root);
-    root.appendChild(h('p', { class: 'prompt calc-prompt' }, Nuc.rich(Gen.prompt(p))));
+    if (!opts.noPrompt) root.appendChild(h('p', { class: 'prompt calc-prompt' }, Nuc.rich(Gen.prompt(p))));
+    else root.classList.add('inner');
 
     var chain = null, gHost = h('div', { class: 'calc-graph' });
     var main = h('div', { class: 'calc-main' });
@@ -137,7 +246,7 @@ var Calc = (function () {
       if (done && p.kind === 'pct') gHost.appendChild(bar(p));
       gHost.appendChild(Graph.draw({ x: x, y: y, points: pts, width: 330, height: 240, pct: chainSpec(p).unit === '%',
         curve: done ? { m0: vals[0], h: { v: 1 } } : null,
-        xlabel: 'half-lives (one per arrow)', ylabel: chainSpec(p).unit === '%' ? 'percent left' : 'mass left (g)',
+        xlabel: 'half-lives (one per arrow)', ylabel: { '%': 'percent left', g: 'mass left (g)', atoms: 'atoms left', mol: 'moles left' }[chainSpec(p).unit],
         aria: 'Your arrows as a graph: ' + vals.map(function (v, i) { return 'after ' + i + ': ' + (v == null ? 'blank' : v); }).join(', ') }));
     }
 
@@ -150,7 +259,7 @@ var Calc = (function () {
       return { i: i, el: h('label', { class: 'ans-field' }, [h('span', { class: 'ans-label', text: label }), h('span', { class: 'ans-row' }, [i, unit ? h('span', { class: 'ans-unit', text: unit }) : null])]) };
     }
     var bN = p.kind === 'graph' ? null : box('n', 'Half-lives (arrows)', '');
-    var bA = box('a', W.label, W.unit, W.frac ? 'e.g. 3/4' : '');
+    var bA = box('a', W.label, W.unit, W.frac ? (p.sub === 'fracLeft' ? 'e.g. 1/8' : 'e.g. 3/4') : '');
     var checkBtn = h('button', { type: 'button', class: 'primary c-check' + (graded ? ' submit-answer' : ''), text: graded ? 'Submit answer' : 'Check', onclick: function () { check(); } });
     var showBtn = h('button', { type: 'button', class: 'ghostbtn c-show', hidden: true, text: 'Show me', onclick: function () { showMe(); } });
     var hintBtn = p.kind === 'graph' && !graded ? h('button', { type: 'button', class: 'ghostbtn c-guide', text: 'Show the guide lines', onclick: function () { work.guides = 1; drawGraph(); hintBtn.hidden = true; } }) : null;
@@ -232,8 +341,60 @@ var Calc = (function () {
     /* ---- the atoms problem goes on: grams to atoms, then the equation */
     var built = null;
     function after() {
+      if (p.kind === 'daughter') return daughterPart();
       if (p.kind !== 'atoms') return finish();
       atomsPart();
+    }
+    /* the daughter formed: every atom that decayed became the daughter; moles × its mass number */
+    function daughterPart() {
+      var D = Gen.daughterOf(p), dn = Nuc.el(D.d.Z).name + '-' + D.A, iso = Nuc.symOf(D.d.Z) + '-' + D.A;
+      var dec = HL.num(bA.i.value);
+      work.b = work.b || {};
+      var mm = h('input', { class: 'ans-in in-mm', inputmode: 'numeric', autocomplete: 'off', 'aria-label': 'molar mass of the daughter in grams per mole', value: work.b.mm || '' });
+      var dg = h('input', { class: 'ans-in in-dg', inputmode: 'decimal', autocomplete: 'off', 'aria-label': 'grams of the daughter', value: work.b.dg || '' });
+      [['mm', mm], ['dg', dg]].forEach(function (x) {
+        x[1].addEventListener('input', function () { work.b[x[0]] = x[1].value.trim(); if (opts.onSave) opts.onSave(); });
+        x[1].addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); chk(); } });
+      });
+      var fb2 = h('p', { class: 'fb', role: 'status' });
+      var cb = h('button', { type: 'button', class: 'primary d2-check' + (graded ? ' submit-answer' : ''), text: graded ? 'Submit answer' : 'Check', onclick: function () { chk(); } });
+      var sb = h('button', { type: 'button', class: 'ghostbtn', hidden: true, text: 'Show me', onclick: function () { show(); } });
+      var frac = function (top, bot) { return h('span', { class: 'da-frac' }, [h('span', { class: 'da-top' }, top), h('span', { class: 'da-bot' }, bot)]); };
+      more.appendChild(h('div', { class: 'part' }, [
+        h('p', { class: 'prompt' }, [h('b', { text: 'Next: ' }), 'how many grams of ' + dn + ' formed?']),
+        h('p', { class: 'note', text: 'Every atom that decayed became ' + dn + ', so its moles are the moles decayed. One isotope: its molar mass is its mass number.' }),
+        h('div', { class: 'da' }, [h('span', { class: 'da-given', text: HL.mass(dec) + ' mol ' + iso }), h('span', { class: 'da-x', text: '×' }),
+          frac([mm, ' g ' + iso], ['1 mol ' + iso]), h('span', { class: 'da-x', text: '=' }), h('span', { class: 'da-ans' }, [dg, ' g ' + iso])]),
+        h('div', { class: 'btnrow' }, [cb, sb]), fb2]));
+      function why() { return HL.mass(dec) + ' mol × ' + D.A + ' g/mol = ' + HL.mass(dec * D.A) + ' g of ' + dn + '.'; }
+      function done(msg, kind) { mm.readOnly = dg.readOnly = true; cb.hidden = sb.hidden = true; say(fb2, msg, kind); finish(); }
+      function chk() {
+        if (work.b.r) return;
+        if (!mm.value.trim() || !dg.value.trim()) { say(fb2, 'Fill in the molar mass and the grams. An empty box is not an answer.', 'tip'); return; }
+        var m = HL.num(mm.value), g = HL.num(dg.value);
+        var okM = m != null && Math.abs(m - D.A) < 0.51;
+        var okG = g != null && (HL.near(g, dec * D.A) || (!okM && m && HL.near(g, dec * m)));
+        var first = !work.b.g;
+        if (first) { work.b.g = { mm: okM ? 1 : 0, dg: okG ? 1 : 0 }; rec('mm', okM, mm.value, String(D.A)); rec('dg', okG, dg.value, HL.mass(dec * D.A)); }
+        if (okM && okG) { work.b.r = 1; done((first ? 'Right. ' : 'Now it is right. ') + why(), 'good'); }
+        else {
+          work.b.m = (work.b.m || 0) + 1;
+          var P = Nuc.get(p.key);
+          var msg = !okM ? (m === P.A ? 'That is the parent\'s mass number. The grams asked for are of the daughter, ' + dn + ': its mass number.' : 'One isotope: its molar mass is its mass number, the top number of ' + dn + '.')
+            : HL.near(g, (+p.m0 - dec) * D.A) ? 'That used what is LEFT. The daughter formed from what decayed.' : 'Moles × grams per mole: ' + HL.mass(dec) + ' × ' + D.A + '.';
+          say(fb2, (first && graded ? 'Not this time (that first answer counts). ' : '') + msg + ' Fix it and ' + (graded ? 'submit' : 'check') + ' again.', 'bad');
+          cb.textContent = 'Check';
+          if (work.b.m >= 3) sb.hidden = false;
+        }
+        if (opts.onSave) opts.onSave();
+      }
+      function show() {
+        mm.value = String(D.A); dg.value = HL.mass(dec * D.A); work.b.mm = mm.value; work.b.dg = dg.value;
+        if (!work.b.g) work.b.g = { mm: 0, dg: 0 };
+        work.b.r = 1; work.b.shown = 1; done('Here it is: ' + why(), 'tip');
+        if (opts.onSave) opts.onSave();
+      }
+      if (work.b.r) { mm.value = work.b.mm || String(D.A); dg.value = work.b.dg || HL.mass(dec * D.A); done('Done: ' + why(), 'good'); }
     }
     function atomsPart() {
       var N = Nuc.get(p.key), g = HL.num(bA.i.value), gText = bA.i.value.trim();
@@ -349,5 +510,5 @@ var Calc = (function () {
     return { root: root, problem: p, check: check, destroy: function () { if (built) built.destroy(); } };
   }
 
-  return { create: create, items: items, chainSpec: chainSpec, slipN: slipN, slipA: slipA };
+  return { create: create, items: items, rightOf: rightOf, solved: solved, chainSpec: chainSpec, slipN: slipN, slipA: slipA };
 })();

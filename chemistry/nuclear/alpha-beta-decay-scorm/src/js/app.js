@@ -19,7 +19,7 @@ var App = (function () {
 
   /* Bump whenever the steps, the pools or the isotopes change: a save from an
      older release is then discarded. */
-  var SCHEMA = 1;
+  var SCHEMA = 2;
 
   var h = UI.h;
   var L = Gen.LESSON;
@@ -40,7 +40,7 @@ var App = (function () {
     { id: 'identity', part: 1, kind: 'identity', title: 'The protons decide the element',
       text: 'Each nucleus is drawn with its counts. Write its nuclear symbol: type the symbol or tap it on the periodic table. Not graded.' },
     { id: 'watchA', part: 2, kind: 'watchA', title: 'Watch alpha decay',
-      text: 'A radioactive nucleus changes by giving off a particle. Predict first, then press Play.' },
+      text: 'A radioactive nucleus is unstable: it changes by giving off a particle. Predict first, then press Play.' },
     { id: 'buildA', part: 2, kind: 'buildA', title: 'Write alpha decay',
       text: 'A nuclear equation: parent → daughter + particle. The mass numbers add up and the atomic numbers add up. The first is worked for you (press Play), then less help each time. Not graded.' },
     { id: 'watchB', part: 3, kind: 'watchB', title: 'Watch beta decay',
@@ -54,7 +54,7 @@ var App = (function () {
     { id: 'backwards', part: 4, kind: 'backwards', title: 'Missing pieces',
       text: 'Now the parent or the particle is missing. The same two rows add up: parent = daughter + particle. Not graded.' },
     { id: 'chain', part: 4, kind: 'chain', title: 'The uranium-238 chain',
-      text: 'Uranium-238 decays, then its daughter decays, and so on. Build six links: each daughter is the next parent. Not graded.' },
+      text: 'Uranium-238 decays, then its daughter decays, and so on. Build six links: each daughter is the next parent. Then count the decays from the first and last alone. Not graded.' },
     { id: 'quizF', part: 5, kind: 'quizF', title: 'Graded questions',
       text: Gen.QUIZ + ' questions on everything so far, the atom included. Select, then Submit answer. Your first Submit counts.' },
     { id: 'set', part: 5, kind: 'set', title: 'Graded equations',
@@ -68,10 +68,10 @@ var App = (function () {
     ['Mass number', 'protons + neutrons (top number).'],
     ['Isotope', 'atoms of one element with different numbers of neutrons, named by mass number: carbon-14.'],
     ['Ion', 'an atom with a charge: 2+ has lost 2 electrons, 1− has gained 1.'],
-    ['Radioactive', 'a nucleus that changes by giving off a particle (it decays).'],
+    ['Radioactive', 'an unstable nucleus that gives off a particle to become more stable (it decays).'],
     ['Parent', 'the isotope that decays.'],
     ['Daughter', 'the isotope the parent becomes.'],
-    ['Alpha particle', '2 protons and 2 neutrons, ⁴₂He.'],
+    ['Alpha particle', '2 protons and 2 neutrons, ⁴₂He (also written ⁴₂α).'],
     ['Beta particle', 'an electron given off by the nucleus, ⁰₋₁β. A neutron becomes a proton.'],
     ['Nuclear equation', 'parent → daughter + particle. Mass numbers add up; atomic numbers add up.']
   ];
@@ -107,7 +107,21 @@ var App = (function () {
   function problems() { return Gen.set(state.seed); }
   function questions(which) { return Gen.quiz(state.seed, which); }
 
-  function persist() { if (!preview) SCORM.saveState(state); }
+  /* SCORM 1.2 keeps at most 4096 characters. If the save would pass 3900, the details of the oldest finished
+     lesson steps are left out of it (the step stays done; going back to it later starts it fresh). The graded
+     work and the current step are always kept. */
+  function persist() {
+    if (preview) return;
+    var snap = state;
+    if (JSON.stringify(state).length > 3900) {
+      snap = JSON.parse(JSON.stringify(state));
+      for (var i = 0; i < STEPS.length && JSON.stringify(snap).length > 3900; i++) {
+        var id = STEPS[i].id;
+        if (snap.d[id] && state.done[id] && i !== state.step) delete snap.d[id];
+      }
+    }
+    SCORM.saveState(snap);
+  }
 
   function itemsOf(p) { return 3 + (p.follow ? 1 : 0); }
   function totalItems() { return 2 * Gen.QUIZ + problems().reduce(function (t, p) { return t + itemsOf(p); }, 0); }

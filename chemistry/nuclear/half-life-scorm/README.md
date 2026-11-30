@@ -7,25 +7,29 @@ unit (`../PLAN.md`); package 1 is `../alpha-beta-decay-scorm/`. About 45 minutes
 **Web version (GitHub Pages, once merged into `main`):**
 https://coachcherry1.github.io/Chemistry/chemistry/nuclear/half-life-scorm/src/index.html
 
-**Schoology:** upload `dist/half-life-v1.zip` as a SCORM package. It reports a score from 0 to 100
+**Schoology:** upload `dist/half-life-v2.zip` as a SCORM package. It reports a score from 0 to 100
 (`cmi.core.score.raw`) and marks itself completed at the results screen; no mastery score. Retakes keep the best score.
 
 ## What students do
 
-14 steps in 5 parts.
+15 steps in 5 parts.
 
 1. **What a half-life is:** what iodine-131 becomes (package 1 again, from memory); then 64.0 g of iodine-131 drawn as 64
    dots: predict how much is left after two half-lives, then let one half-life pass at a time. Half of what is left turns
    into xenon-131 (which dots is random), the arrows gain a box and the graph a point, together.
 2. **Graphs:** read a half-life off a graph, guided (start, half of it, across to the curve, down to the time axis; then
    check that half to a quarter takes the same time), then a percent graph (guide lines on request). Draw the curve: type the
-   time and mass after each half-life and watch them plot. **Checkpoint 1** (4 graded questions).
+   time and mass after each half-life and watch them plot, then a second isotope on the same graph (which curve falls faster?).
+   **Checkpoint 1** (4 graded questions).
 3. **The arrows:** one run each, worked (the arrows done; read them), the first arrow given, then alone: mass left, mass at
    the start (double going back in time; new boxes go on the left), time elapsed, length of a half-life; fractions and percents;
    find the mistake (divided by the number of half-lives; counted the masses instead of the arrows); grams to atoms (the
-   worksheet's thorium-234 example worked) with the decay equation.
-4. **Graded:** 12 problems in mixed order: 2 graphs (grams and percent), 2 each of the four calculations, 1 percent or
-   fraction, and last the worksheet's three-part problem (mass left, atoms, the nuclear equation).
+   worksheet's thorium-234 example worked) with the decay equation. Then **atoms, moles and other units**: atoms halved and the
+   half-life asked in milliseconds, atoms to grams then the arrows (forward and back in time), and the grams of daughter formed.
+   Fractions and percents also has a fraction left and an age (percent left → time).
+4. **Graded:** 13 problems in mixed order: 2 graphs (grams and percent), 2 amounts left (one in atoms or moles), 1 amount at
+   the start, 2 times elapsed (one in atoms or moles), 2 half-lives (one asked in a smaller unit), 1 percent, fraction or age,
+   atoms to grams, the daughter formed, and last the worksheet's three-part problem (mass left, atoms, the nuclear equation).
 5. **Results.**
 
 **The arrows:** `64.0 g --8.03 days--> 32.0 g --8.03 days--> 16.0 g`. Buttons add or remove an arrow; each box is typed.
@@ -34,8 +38,9 @@ the one before, or double the one after); in graded problems the marks appear af
 
 ## Grading
 
-31 items: checkpoint 1 (4) and the 12 problems: a graph reading is 1 item; each calculation is 2 (the number of half-lives
-and the answer); the last problem is 7 (half-lives, mass left, the molar mass, the atoms, and the equation's mass number,
+37 items: checkpoint 1 (4) and the 13 problems: a graph reading is 1 item; each calculation is 2 (the number of half-lives
+and the answer); atoms to grams is 4 (molar mass, grams, half-lives, answer); the daughter formed is 4 (half-lives, moles
+decayed, the daughter's molar mass, its grams); the last problem is 7 (half-lives, mass left, the molar mass, the atoms, and the equation's mass number,
 atomic number and symbol). The first answer to each item counts; a wrong answer is put right before going on (Show me after
 three misses); a box left empty is not an answer. An answer that follows from the student's own count of half-lives counts,
 so a miscount is charged once.
@@ -47,6 +52,9 @@ significant figures (1.1, 1.13 and 1.125 all count for 1.125 g). A graph reading
 
 - The arrows, not a table and not an equation; every problem is a whole number of half-lives. The validator fails on
   exponents, logarithms, N₀ or a decay constant anywhere in student text.
+- Added after the 2025 exam audit: atoms or moles as the amount, atoms to grams (both directions), an answer in a smaller unit
+  (s to ms, min to s, h to min, days to h), percent left to age, fraction left, the grams of daughter formed, two curves on one
+  graph. The save stays under SCORM 1.2's 4096 characters by leaving out the details of the oldest finished lesson steps.
 - The molar mass of one isotope is its mass number in g/mol (234 g/mol for thorium-234), not the periodic table's average.
   Avogadro's number is 6.02 × 10²³.
 - Parent and daughter; the beta particle is ⁰₋₁β and the alpha particle ⁴₂He (as in package 1).
@@ -63,8 +71,8 @@ significant figures (1.1, 1.13 and 1.125 all count for 1.125 g). A graph reading
 ## Teacher links
 
 - `src/index.html?step=<id or number>` opens any step (ids: decay, watch, graphs, draw, quizA, left, orig, time, hl, frac,
-  mistake, atoms, set, results).
-- `?step=set&seed=<n>&problem=<1 to 12>` opens a student's problem (the seed is in their saved state); add `&done` for it
+  mistake, atoms, more, set, results).
+- `?step=set&seed=<n>&problem=<1 to 13>` opens a student's problem (the seed is in their saved state); add `&done` for it
   finished.
 
 ## Files

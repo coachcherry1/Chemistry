@@ -16,8 +16,12 @@ function problem(p, n) {
   const W = Gen.want(p);
   w((n ? n + '. ' : '- ') + Gen.prompt(p));
   if (p.kind === 'graph') w('   - Graph: ' + (p.pct ? '100%' : p.m0 + ' g') + ' at the start; accepted readings within ' + HL.mass(Graph.tol(p.h)) + ' ' + HL.unitShort(p.h.unit) + ' of **' + W.text + ' ' + W.unit + '**.');
-  else w('   - **' + p.n + ' half-lives; ' + W.label.toLowerCase() + ' ' + W.text + (W.unit ? ' ' + W.unit : '') + '**. ' + Gen.explain(p));
+  else if (p.kind === 'fromAtoms') {
+    const N = Nuc.get(p.key), I = Gen.want(p.inner);
+    w('   - Atoms to grams: molar mass **' + N.A + ' g/mol**, **' + HL.sig(p.g, 3) + ' g**. Then **' + p.n + ' half-lives; ' + I.label.toLowerCase() + ' ' + I.text + ' g**. ' + Gen.explain(p));
+  } else w('   - **' + p.n + ' half-lives; ' + W.label.toLowerCase() + ' ' + W.text + (W.unit ? ' ' + W.unit : '') + '**. ' + Gen.explain(p));
   if (p.kind === 'atoms') w('   - Atoms: ' + atomsText(p));
+  if (p.kind === 'daughter') { const D = Gen.daughterOf(p); w('   - Daughter formed: ' + W.text + ' mol × **' + D.A + ' g/mol** = **' + HL.mass(D.g) + ' g**.'); }
 }
 
 w('# Half-Life: answer key');
@@ -34,10 +38,13 @@ w('- No equations: every problem is a whole number of half-lives, worked with **
 w('  halving each time (doubling going back in time). Half-lives = time ÷ half-life; time = half-lives × half-life; half-life = time ÷ half-lives.');
 w('- Sig figs are not judged: an answer counts if it is within 1% or is the exact value rounded to 2 or more significant figures. A graph reading');
 w('  counts within half a minor gridline of the half-life.');
-w('- Graded: checkpoint 1 (' + Gen.QUIZ + ' questions) and ' + Gen.COUNT + ' problems: 2 half-lives read from graphs (one grams, one percent), 2 each of mass left,');
-w('  mass at the start, time elapsed and length of a half-life (half-lives and answer, 2 items each), 1 percent or fraction (2 items), and last the');
-w('  worksheet\'s three-part problem: half-lives, mass left, molar mass (the mass number), atoms, and the decay equation (mass number, atomic number,');
-w('  symbol): 7 items. The first answer to each item counts; an answer that follows from the student\'s own count of half-lives counts.');
+w('- Graded: checkpoint 1 (' + Gen.QUIZ + ' questions) and ' + Gen.COUNT + ' problems: 2 half-lives read from graphs (one grams, one percent); 2 amounts left (one in');
+w('  atoms or moles); 1 amount at the start; 2 times elapsed (one in atoms or moles); 2 lengths of a half-life (one asked in a smaller unit: s to ms,');
+w('  min to s, h to min, days to h); 1 percent left, fraction left, fraction or percent decayed, or age (each 2 items: half-lives and answer);');
+w('  atoms to grams, then the arrows (molar mass, grams, half-lives, answer: 4 items); the daughter formed (half-lives, moles decayed, the daughter\'s');
+w('  molar mass, its grams: 4 items); and last the worksheet\'s three-part problem (half-lives, mass left, molar mass, atoms, and the decay equation\'s');
+w('  mass number, atomic number and symbol: 7 items). The first answer to each item counts; an answer that follows from the student\'s own count of');
+w('  half-lives counts.');
 w('- Graded isotopes (none from the lesson): ' + Gen.pool().join(', ') + '.');
 w('- Half-lives are NNDC values rounded to 3 significant figures (carbon-14: the textbook 5730 years).');
 w();
@@ -54,10 +61,13 @@ w();
 L.graphs.forEach((p) => problem(p));
 w('   - (Guided card: start ' + L.graphs[0].m0 + ' g, half ' + HL.mass(+L.graphs[0].m0 / 2) + ' g, read about ' + L.graphs[0].h.s + ' days, then ' + HL.mass(+L.graphs[0].m0 / 2) + ' g to ' + HL.mass(+L.graphs[0].m0 / 4) + ' g takes the same.)');
 w();
-const dr = L.draw;
-w('**Draw the curve** (' + Nuc.get(dr.key).name + ', ' + Gen.hlText(dr) + ', ' + dr.m0 + ' g): ' + Array.apply(null, { length: dr.n + 1 }).map((x, i) => HL.times(i, dr.h) + ' h, ' + HL.mass(+dr.m0 / Math.pow(2, i)) + ' g').join('; ') + '.');
+[L.draw, L.draw2].forEach((dr, k) => {
+  w('**Draw the curve' + (k ? ', a second isotope on the same graph' : '') + '** (' + Nuc.get(dr.key).name + ', ' + Gen.hlText(dr) + ', ' + dr.m0 + ' g): ' + Array.apply(null, { length: dr.n + 1 }).map((x, i) => HL.times(i, dr.h) + ' h, ' + HL.mass(+dr.m0 / Math.pow(2, i)) + ' g').join('; ') + '.' +
+    (k ? ' Which falls faster: ' + Nuc.get(dr.key).name + ', the shorter half-life.' : ''));
+  w();
+});
 w();
-[['The arrows: mass left', L.left], ['Mass at the start', L.orig], ['Time elapsed', L.time], ['How long is a half-life?', L.hl], ['Fractions and percents', L.frac], ['From grams to atoms', L.atoms]].forEach(([t, list]) => {
+[['The arrows: mass left', L.left], ['Mass at the start', L.orig], ['Time elapsed', L.time], ['How long is a half-life?', L.hl], ['Fractions, percents and age', L.frac], ['From grams to atoms', L.atoms], ['Atoms, moles and other units', L.more]].forEach(([t, list]) => {
   w('**' + t + '** (worked, then faded, then alone):');
   w();
   list.forEach((p) => problem(p));

@@ -69,6 +69,8 @@ var Builder = (function () {
   function judge(prob, raw) {
     var q = parts(prob), w = q.want;
     var a = intOf(raw.A), z = intOf(raw.Z), s = raw.S;
+    /* the alpha particle may be written ⁴₂α as well as ⁴₂He */
+    if (s === 'α' && prob.unknown === 'x') s = 'He';
     var ok = { A: a === w.A ? 1 : 0, Z: z === w.Z ? 1 : 0, S: 0 };
     var zs = z != null ? Nuc.symOf(z) : null;
     ok.S = (s === w.sym || (zs && z !== w.Z && s === zs && !(prob.unknown === 'x' && z !== 2 && z !== -1))) ? 1 : 0;
@@ -112,7 +114,7 @@ var Builder = (function () {
     }
     /* the numbers are right: the symbol */
     var sz = Nuc.zOf(s);
-    if (u === 'x') return z === 2 ? 'Atomic number 2 is helium: the alpha particle is ⁴₂He.' : 'Mass number 0 and atomic number −1 is the beta particle, β.';
+    if (u === 'x') return z === 2 ? 'Atomic number 2 is helium: the alpha particle is ⁴₂He (also written ⁴₂α).' : 'Mass number 0 and atomic number −1 is the beta particle, β.';
     if (!sz) return '"' + s + '" is not an element symbol. Find atomic number ' + z + ' on the periodic table.';
     if (s === P.sym && u === 'd') return 'That is the parent\'s symbol. The atomic number decides the element, and it changed: find ' + z + ' on the periodic table.';
     return s + ' is element ' + sz + '. The atomic number decides the element: find ' + z + ' on the periodic table.';
@@ -146,7 +148,7 @@ var Builder = (function () {
       var b = h('span', { class: 'nbox', role: 'group', 'aria-label': isParticle ? 'The particle' : prob.unknown === 'p' ? 'The parent' : 'The daughter' },
         [h('span', { class: 'nbox-az' }, [inA, inZ]), inS]);
       if (!isParticle) return b;
-      var tiles = h('span', { class: 'ptiles', role: 'group', 'aria-label': 'Particle symbol' }, ['He', 'β'].map(function (t) {
+      var tiles = h('span', { class: 'ptiles', role: 'group', 'aria-label': 'Particle symbol' }, ['He', 'α', 'β'].map(function (t) {
         return h('button', { type: 'button', class: 'tile ptile', text: t, onclick: function () { if (!inS.readOnly) { inS.value = t; read(); paint(); if (opts.onSave) opts.onSave(); } } });
       }));
       return h('span', { class: 'nbox-wrap' }, [b, tiles]);
@@ -245,7 +247,7 @@ var Builder = (function () {
       paint();
       if (j.all) {
         work.r = 1;
-        say(first ? 'Right: both rows add up and ' + (q.want.sym === 'β' ? 'the particle is ⁰₋₁β.' : q.want.sym === 'He' && prob.unknown === 'x' ? 'the particle is ⁴₂He.' : 'element ' + q.want.Z + ' is ' + Nuc.el(q.want.Z).name + ', ' + q.want.sym + '.') : 'Now it is right.', 'good');
+        say(first ? 'Right: both rows add up and ' + (q.want.sym === 'β' ? 'the particle is ⁰₋₁β.' : q.want.sym === 'He' && prob.unknown === 'x' ? 'the particle is ⁴₂He (or ⁴₂α).' : 'element ' + q.want.Z + ' is ' + Nuc.el(q.want.Z).name + ', ' + q.want.sym + '.') : 'Now it is right.', 'good');
         lock();
         afterRight();
       } else {

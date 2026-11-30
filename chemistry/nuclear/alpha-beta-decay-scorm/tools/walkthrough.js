@@ -248,6 +248,12 @@ const fakeLMS = () => {
     if (k) await cardNext();
     await build(null);
   }
+  /* the last card: count the decays */
+  await cardNext();
+  await page.fill('.in-alpha', '16'); await page.fill('.in-beta', '0'); await page.click('.count-check');
+  expect(/drop in the mass number/.test(await fbText()), 'the decay-count slip is not named');
+  await page.fill('.in-alpha', '4'); await page.fill('.in-beta', '2'); await page.click('.count-check');
+  expect(/Right/.test(await fbText()), 'the decay count is not accepted');
   expect(await page.isVisible('.chart-box + .note'), 'the radon note does not show after the chain');
   const nodes = await page.locator('.chart-svg .cnode').count();
   expect(nodes === 15, 'the chain chart should show 15 nuclei from uranium-238 to lead-206, shows ' + nodes);
@@ -267,6 +273,8 @@ const fakeLMS = () => {
   let missed = 0;
   for (let i = 0; i < 10; i++) {
     if (i === 4) {
+      const saved = (await lms())['cmi.suspend_data'] || '';
+      expect(saved.length <= 4000, 'the save is ' + saved.length + ' characters, over the SCORM 1.2 limit');
       await page.reload();
       await page.click('#screen .primary');
       expect((await stepId()) === 'set', 'the reload did not come back to the equations');
@@ -275,8 +283,8 @@ const fakeLMS = () => {
     }
     const w = await want();
     if (i === 1 || i === 6) {
-      /* a slip on purpose: the atomic number off by one, so one item of three is lost */
-      await fill(w.A, w.Z + 1, await page.evaluate((z) => Nuc.symOf(z) || 'He', w.Z + 1));
+      /* a slip on purpose: the mass number off by two, so one item of three is lost whatever the kind */
+      await fill(w.A + 2, w.Z, w.S);
       await page.click('.builder .b-check');
       missed += 1;
       expect(/first answer counts/.test(await fbText('.builder')), 'a graded miss does not say the first answer counts');

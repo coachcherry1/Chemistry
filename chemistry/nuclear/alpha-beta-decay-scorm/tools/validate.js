@@ -43,7 +43,7 @@ textFiles.forEach((f) => { if (fs.readFileSync(f, 'utf8').indexOf(String.fromCha
 const srcFiles = walk(SRC).filter((f) => /\.(js|html|css)$/.test(f));
 const srcText = srcFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
 [/strong force/i, /weak force/i, /band of stability/i, /binding energy/i, /gamma/i, /positron/i, /electron capture/i, /spontaneous/i,
- /⁰₋₁e/, /α/, /neutron[- ]to[- ]proton ratio/i].forEach((re) => {
+ /⁰₋₁e/, /neutron[- ]to[- ]proton ratio/i].forEach((re) => {
   srcFiles.forEach((f) => {
     const lines = fs.readFileSync(f, 'utf8').split('\n');
     lines.forEach((ln, i) => {
@@ -53,7 +53,7 @@ const srcText = srcFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
   });
 });
 (srcText.match(/⁰₋₁./g) || []).forEach((m) => { if (m !== '⁰₋₁β') fail('the beta particle must be written ⁰₋₁β, found ' + m); });
-(srcText.match(/⁴₂./g) || []).forEach((m) => { if (m !== '⁴₂H') fail('the alpha particle must be written ⁴₂He, found ' + m); });
+(srcText.match(/⁴₂./g) || []).forEach((m) => { if (m !== '⁴₂H' && m !== '⁴₂α') fail('the alpha particle must be written ⁴₂He or ⁴₂α, found ' + m); });
 const html = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8');
 if (/(src|href)="\//.test(html)) fail('index.html has an absolute path');
 const manifest = fs.readFileSync(path.join(SRC, 'imsmanifest.xml'), 'utf8');
@@ -263,6 +263,19 @@ for (let seed = 1; seed <= 400; seed++) {
   chk('f-ion', '18');
   chk('f-picture-symbol', t({ A: 11, Z: 5 }));
   chk('f-backwards', t({ A: 212, Z: 84 }));
+  chk('f-series', '6 alpha and 4 beta');
+}
+/* the decay count: U-238 to Rn-222 is 4 alpha and 2 beta, and the formula agrees with the chain itself */
+{
+  const c = A.Steps.seriesCount(Nuc.get('U-238'), Nuc.daughter(Nuc.get(L.chain[L.chain.length - 1])));
+  const modes = L.chain.map((k) => Nuc.get(k).mode);
+  if (c.a !== modes.filter((m) => m === 'a').length || c.b !== modes.filter((m) => m === 'b').length) fail('the decay count does not match the chain');
+  if (!Gen.poolF().core.some((q) => q.id === 'f-series')) fail('the decay-series question must be core');
+}
+/* the alpha particle may be written ⁴₂α */
+{
+  const p = { parent: Gen.pool('a')[0], mode: 'a', unknown: 'x' };
+  if (!Builder.judge(p, { A: '4', Z: '2', S: Nuc.normSym('α', true) }).all || !Builder.judge(p, { A: '4', Z: '2', S: 'He' }).all) fail('⁴₂α and ⁴₂He must both count');
 }
 
 /* a missing particle is never named on screen before it is answered */

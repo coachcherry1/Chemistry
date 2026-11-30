@@ -400,7 +400,7 @@ h3 { font-size: 0.74rem; margin: 0; text-transform: uppercase; letter-spacing: 0
 .abox.given, .abox.static { border-style: solid; border-color: var(--tile-line); background: var(--box); }
 .abox.ok { border-style: solid; border-color: var(--good); background: var(--good-bg); }
 .abox.no { border-style: solid; border-color: var(--bad); background: var(--bad-bg); }
-.abox-in { font: 700 1rem system-ui, sans-serif; width: 4.6em; text-align: right; padding: 3px 4px; border: 1.5px solid var(--tile-line); border-radius: 5px; background: var(--paper); color: var(--ink); }
+.abox-in { font: 700 1rem system-ui, sans-serif; width: 5.2em; text-align: right; padding: 3px 4px; border: 1.5px solid var(--tile-line); border-radius: 5px; background: var(--paper); color: var(--ink); }
 .abox-in.given { background: transparent; border-color: transparent; color: var(--ink); }
 .abox-unit { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
 .abox-mark { min-width: 0.9em; font-weight: 700; font-size: 0.9rem; }
@@ -441,7 +441,7 @@ h3 { font-size: 0.74rem; margin: 0; text-transform: uppercase; letter-spacing: 0
 .da-top { padding: 0 6px 2px; border-bottom: 2px solid var(--ink); white-space: nowrap; }
 .da-bot { padding: 2px 6px 0; white-space: nowrap; }
 .da-x { color: var(--muted); font-size: 1.1rem; }
-.da .ans-in { width: 4.2em; }
+.da .ans-in { width: 5.4em; }
 .da .in-ex { width: 3em; font-size: 0.85rem; padding: 2px 4px; }
 .da-ans { white-space: nowrap; }
 
@@ -506,3 +506,7 @@ h3 { font-size: 0.74rem; margin: 0; text-transform: uppercase; letter-spacing: 0
 .bar-label { font: 700 13px system-ui, sans-serif; fill: var(--muted); }
 .bar-label.left { fill: var(--proton-line); }
 .bar-note { font: 600 13px system-ui, sans-serif; fill: var(--muted); }
+
+.g-ghost { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 6 4; }
+.g-glabel.ghost { fill: var(--muted) !important; }
+.compare { margin-top: 6px; }

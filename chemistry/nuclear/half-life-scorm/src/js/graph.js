@@ -65,6 +65,17 @@ var Graph = (function () {
         svg.appendChild(s('path', { d: 'M' + (a1 + 2) + ' ' + (by - 5) + 'V' + by + 'H' + (a2 - 2) + 'V' + (by - 5), class: 'g-bracket' }));
       }
     }
+    /* another isotope's curve for comparison, grey and dashed, named at its end */
+    if (opts.ghost) {
+      var gc = opts.ghost, gd = '';
+      for (var gi = 0; gi <= 160; gi++) {
+        var gt = gi / 160 * x.max, gm = gc.m0 * Math.pow(2, -gt / gc.h.v);
+        gd += (gi ? 'L' : 'M') + X(gt).toFixed(1) + ' ' + Y(gm).toFixed(1);
+      }
+      svg.appendChild(s('path', { d: gd, class: 'g-ghost' }));
+      var lt = Math.min(x.max * 0.55, 2 * gc.h.v);
+      svg.appendChild(s('text', { x: X(lt) + 6, y: Y(gc.m0 * Math.pow(2, -lt / gc.h.v)) - 6, class: 'g-glabel ghost' }, [gc.label]));
+    }
     /* the decay curve: halving every half-life, drawn smoothly */
     if (opts.curve) {
       var c = opts.curve, d = '', steps = 160;

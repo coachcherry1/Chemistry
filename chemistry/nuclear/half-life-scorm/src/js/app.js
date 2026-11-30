@@ -18,7 +18,7 @@ var App = (function () {
 
   /* Bump whenever the steps, the pools or the isotopes change: a save from an
      older release is then discarded. */
-  var SCHEMA = 1;
+  var SCHEMA = 2;
 
   var h = UI.h;
   var L = Gen.LESSON;
@@ -32,7 +32,7 @@ var App = (function () {
     { id: 'graphs', part: 2, kind: 'graphs', title: 'Half-life from a graph',
       text: 'Start mass, half of it, across to the curve, down to the time axis. The first graph walks you through it; the second is a percent graph. Not graded.' },
     { id: 'draw', part: 2, kind: 'draw', title: 'Draw the curve',
-      text: 'Words to picture: the time and the mass after each half-life. Not graded.' },
+      text: 'Words to picture: the time and the mass after each half-life. Then a second isotope on the same graph. Not graded.' },
     { id: 'quizA', part: 2, kind: 'quizA', title: 'Checkpoint 1',
       text: Gen.QUIZ + ' graded questions on half-lives and graphs. Click a choice to select it, then press Submit answer. Your first Submit counts; a wrong answer is put right before you go on.' },
     { id: 'left', part: 3, kind: 'left', title: 'The arrows: mass left',
@@ -49,13 +49,15 @@ var App = (function () {
       text: 'Each student made one mistake. Find the first wrong line, then say why. Not graded.' },
     { id: 'atoms', part: 3, kind: 'atoms', title: 'From grams to atoms',
       text: 'The mass left, then how many atoms that is (the mole conversions again), then the decay equation. Not graded.' },
+    { id: 'more', part: 3, kind: 'more', title: 'Atoms, moles and other units',
+      text: 'The arrows work for atoms and moles too. Sometimes the answer is asked in a smaller unit, the amount is given in atoms, or the question is about the daughter that formed. Not graded.' },
     { id: 'set', part: 4, kind: 'set', title: 'Graded problems',
       text: Gen.COUNT + ' problems, none from the lesson, in mixed order. Your first Submit on each part counts. Any sensible rounding is fine.' },
     { id: 'results', part: 5, kind: 'results', title: 'Results', text: '' }
   ];
 
   var VOCAB = [
-    ['Radioactive', 'a nucleus that changes by giving off a particle (it decays).'],
+    ['Radioactive', 'an unstable nucleus that gives off a particle to become more stable (it decays).'],
     ['Parent', 'the isotope that decays.'],
     ['Daughter', 'the isotope the parent becomes.'],
     ['Half-life', 'the time for half of the radioactive atoms in a sample to decay. Every half-life is the same length.'],
@@ -63,6 +65,8 @@ var App = (function () {
     ['Half-lives', 'time ÷ half-life.'],
     ['Decayed', 'what has changed into the daughter: the start minus what is left.'],
     ['Molar mass of one isotope', 'its mass number in grams per mole (234 g/mol for thorium-234).'],
+    ['Daughter formed', 'every atom that decayed became the daughter: its moles are the moles decayed.'],
+    ['Smaller units', '1 s = 1000 ms; 1 min = 60 s; 1 h = 60 min; 1 day = 24 h.'],
     ['Avogadro\'s number', '6.02 × 10²³ atoms in a mole.']
   ];
 
@@ -97,23 +101,30 @@ var App = (function () {
   function problems() { return Gen.set(state.seed); }
   function questions() { return Gen.quiz(state.seed); }
 
-  function persist() { if (!preview) SCORM.saveState(state); }
+  /* SCORM 1.2 keeps at most 4096 characters. If the save would pass 3900, the details of the oldest finished
+     lesson steps are left out of it (the step stays done; going back to it later starts it fresh). The graded
+     work and the current step are always kept. */
+  function persist() {
+    if (preview) return;
+    var snap = state;
+    if (JSON.stringify(state).length > 3900) {
+      snap = JSON.parse(JSON.stringify(state));
+      for (var i = 0; i < STEPS.length && JSON.stringify(snap).length > 3900; i++) {
+        var id = STEPS[i].id;
+        if (snap.d[id] && state.done[id] && i !== state.step) delete snap.d[id];
+      }
+    }
+    SCORM.saveState(snap);
+  }
 
   function itemsOf(p) { return Calc.items(p).length; }
   function totalItems() { return Gen.QUIZ + problems().reduce(function (t, p) { return t + itemsOf(p); }, 0); }
   function rightQ(st) { return st.a.filter(function (a) { return a && a.ok; }).length; }
-  function rightOf(i) {
-    var w = state.p[i], n = 0;
-    if (!w) return 0;
-    if (w.g) n += (w.g.n || 0) + (w.g.a || 0);
-    if (w.b && w.b.g) n += (w.b.g.mm || 0) + (w.b.g.at || 0);
-    if (w.e && w.e.g) n += (w.e.g.A || 0) + (w.e.g.Z || 0) + (w.e.g.S || 0);
-    return n;
-  }
+  function rightOf(i) { return Calc.rightOf(problems()[i], state.p[i]); }
   function rightEq() { var n = 0; for (var i = 0; i < Gen.COUNT; i++) n += rightOf(i); return n; }
   function rightItems() { return rightQ(state.qa) + rightEq(); }
   function qDone(st) { for (var i = 0; i < Gen.QUIZ; i++) if (!(st.a[i] && st.a[i].r)) return false; return true; }
-  function solved(i) { var w = state.p[i], p = problems()[i]; return !!w && !!w.r && (p.kind !== 'atoms' || (!!w.e && !!w.e.r)); }
+  function solved(i) { return Calc.solved(problems()[i], state.p[i]); }
   function solvedCount() { var n = 0; for (var i = 0; i < Gen.COUNT; i++) if (solved(i)) n++; return n; }
   function current() { for (var i = 0; i < Gen.COUNT; i++) if (!solved(i)) return i; return Gen.COUNT; }
   function clean(i) { return rightOf(i) === itemsOf(problems()[i]); }
@@ -202,6 +213,7 @@ var App = (function () {
   lesson('frac', Steps.calcs(L.frac));
   lesson('mistake', Steps.mistake);
   lesson('atoms', Steps.calcs(L.atoms));
+  lesson('more', Steps.calcs(L.more));
 
   /* ---- graded choice questions */
   RENDER.quizA = function () {
@@ -265,7 +277,8 @@ var App = (function () {
   };
 
   /* ---- results */
-  var KIND = { graph: 'Half-life from a graph', left: 'Mass left', orig: 'Mass at the start', time: 'Time elapsed', hl: 'Length of a half-life', pct: 'Fraction or percent', atoms: 'Mass, atoms and equation' };
+  var KIND = { graph: 'Half-life from a graph', left: 'Amount left', orig: 'Amount at the start', time: 'Time elapsed', hl: 'Length of a half-life', pct: 'Fraction, percent or age',
+    fromAtoms: 'Atoms to grams', daughter: 'Daughter formed', atoms: 'Mass, atoms and equation' };
   RENDER.results = function () {
     if (!state.fin) {
       state.fin = 1;
@@ -301,6 +314,7 @@ var App = (function () {
     el.stage.appendChild(panel('Your problems', '★ every part right the first time', [h('ol', { class: 'q-review' }, list.map(function (p, i) {
       var w = Gen.want(p);
       var extra = '';
+      if (p.kind === 'daughter') extra = '';
       if (p.kind === 'atoms') {
         var N = Nuc.get(p.key), sc = HL.sci(HL.atoms(w.v, N.A));
         extra = ' Atoms: ' + w.text + ' g ÷ ' + N.A + ' g/mol × 6.02 × 10²³ = ' + sc[0] + ' × 10' + Nuc.sup(sc[1]) + '. Equation: ' + Builder.text({ parent: p.key, mode: N.mode, unknown: 'd' }) + '.';
@@ -390,9 +404,16 @@ var App = (function () {
       state.step = Math.max(0, Math.min(STEPS.length - 1, idx < 0 ? 0 : idx));
       if (params.get('problem')) {
         state.view = Math.max(0, Math.min(Gen.COUNT - 1, +params.get('problem') - 1));
-        var full = { r: 1, g: { n: 1, a: 1 }, b: { r: 1, g: { mm: 1, at: 1 } }, e: { r: 1, g: { A: 1, Z: 1, S: 1 } } };
-        for (var k = 0; k < state.view; k++) state.p[k] = JSON.parse(JSON.stringify(full));
-        if (params.get('done') != null) state.p[state.view] = JSON.parse(JSON.stringify(full));
+        /* a finished problem, every part right, for each kind */
+        var full = function (p) {
+          if (p.kind === 'fromAtoms') return { f: { r: 1, g: { mm: 1, g0: 1 } }, in: { r: 1, g: { n: 1, a: 1 } } };
+          var w = { r: 1, g: p.kind === 'graph' ? { a: 1 } : { n: 1, a: 1 } };
+          if (p.kind === 'atoms') { w.b = { r: 1, g: { mm: 1, at: 1 } }; w.e = { r: 1, g: { A: 1, Z: 1, S: 1 } }; }
+          if (p.kind === 'daughter') w.b = { r: 1, g: { mm: 1, dg: 1 } };
+          return w;
+        };
+        for (var k = 0; k < state.view; k++) state.p[k] = full(problems()[k]);
+        if (params.get('done') != null) state.p[state.view] = full(problems()[state.view]);
       }
     } else {
       state = restore(SCORM.loadState()) || newState();

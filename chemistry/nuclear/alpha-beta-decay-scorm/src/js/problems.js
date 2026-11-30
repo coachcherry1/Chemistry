@@ -146,6 +146,16 @@ var Gen = (function () {
           [t(nuc(a1.A, a1.Z - 2)), 'Each beta decay raises the atomic number by one (⁰₋₁β has −1 on the bottom), not lowers it.'],
           [t(nuc(a1.A - 2, a1.Z + 2)), 'Beta decay does not change the mass number (⁰₋₁β has 0 on top).']
         ], 'Alpha: ' + t(th) + ' → ' + t(a1) + '. Beta: → ' + t(b1) + '. Beta: → ' + t(b2) + '.'),
+        (function () {
+          /* only alpha changes the mass number (4 each); then betas make up the atomic number */
+          var end = nuc(208, 82), a = (th.A - end.A) / 4, b = end.Z - (th.Z - 2 * a);
+          return Q('f-series', t(th) + ' decays in a series of alpha and beta decays until it is ' + t(end) + ', which is stable. How many of each?', { two: [th, end] }, [
+            [a + ' alpha and ' + b + ' beta', null],
+            [(th.Z - end.Z) / 2 + ' alpha and 0 beta', 'Start with the mass numbers: only alpha decay changes them. ' + th.A + ' − ' + end.A + ' = ' + (th.A - end.A) + ', and ' + (th.A - end.A) + ' ÷ 4 = ' + a + '.'],
+            [a + ' alpha and 0 beta', a + ' alphas take ' + 2 * a + ' from the atomic number: ' + th.Z + ' − ' + 2 * a + ' = ' + (th.Z - 2 * a) + ', but lead is ' + end.Z + '. Beta decays (each adds 1) make up the difference.'],
+            [(th.A - end.A) + ' alpha and ' + (th.Z - end.Z) + ' beta', 'Those are the drops in the two numbers. Each alpha decay takes 4 from the mass number.']
+          ], 'Mass number ' + th.A + ' − ' + end.A + ' = ' + (th.A - end.A) + ' = ' + a + ' alpha decays. They take ' + 2 * a + ' from the atomic number: ' + th.Z + ' − ' + 2 * a + ' = ' + (th.Z - 2 * a) + '; lead is ' + end.Z + ', so ' + b + ' beta decays.');
+        })(),
         Q('f-neutrons', 'How many neutrons are in one nucleus of ' + t(u) + '?', { sym: nuc(u.A, u.Z) }, [
           [String(u.A - u.Z), null],
           [String(u.Z), 'That is the atomic number, the protons.'],
@@ -191,7 +201,7 @@ var Gen = (function () {
   function quiz(seed, which) {
     var rand = UI.rng(UI.hash('quiz' + which + ':' + seed));
     var p = which === 'A' ? poolA() : poolF();
-    var list = p.core.concat(UI.shuffle(p.more, rand).slice(0, 4 - p.core.length));
+    var list = p.core.concat(UI.shuffle(p.more, rand).slice(0, Math.max(0, 4 - p.core.length)));
     list = UI.shuffle(list, rand);
     return list.map(function (q) {
       var order = UI.shuffle(q.choices.map(function (c, i) { return i; }), rand);

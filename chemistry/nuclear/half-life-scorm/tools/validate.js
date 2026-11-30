@@ -45,7 +45,7 @@ walk(ROOT).filter((f) => /\.(js|html|css|xml|md|sh)$/.test(f)).forEach((f) => {
 });
 const srcFiles = walk(SRC).filter((f) => /\.(js|html|css)$/.test(f));
 const srcText = srcFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
-[/strong force/i, /weak force/i, /band of stability/i, /gamma/i, /positron/i, /electron capture/i, /spontaneous/i, /⁰₋₁e/, /α/,
+[/strong force/i, /weak force/i, /band of stability/i, /gamma/i, /positron/i, /electron capture/i, /spontaneous/i, /⁰₋₁e/,
  /N₀|N0\b/, /\(1\/2\)\s*\^/, /½\s*\^/, /\bln\s*\(/, /\blog\b/i, /decay constant/i, /λ/, /e\^/, /6\.022/].forEach((re) => {
   srcFiles.forEach((f) => {
     fs.readFileSync(f, 'utf8').split('\n').forEach((ln, i) => {
@@ -122,6 +122,17 @@ if (HL.num('15/16') !== 15 / 16 || HL.num('6.25%') !== 6.25 || Math.abs(HL.num('
 function checkProblem(p, where) {
   const h = HL.hl(p.key);
   if (!h) { fail(where + ': ' + p.key + ' has no half-life'); return; }
+  if (p.kind === 'fromAtoms') {
+    /* atoms ÷ 6.02 × 10²³ × the mass number, then the arrows on those grams */
+    const g = +p.ac * Math.pow(10, p.ae) / 6.02e23 * Nuc.get(p.key).A;
+    if (Math.abs(p.g - g) > 0.005 * g) fail(where + ': atoms to grams gives ' + p.g + ', not ' + g);
+    if (g < 0.001 || g > 1000) fail(where + ': ' + g + ' g is an odd amount');
+    if (p.inner.kind !== p.sub || p.inner.key !== p.key || p.inner.n !== p.n) fail(where + ': the problem inside does not match');
+    p.inner.inside = true;
+    checkProblem(p.inner, where + ' (arrows)');
+    if (Calc.items(p).length !== 4) fail(where + ': atoms to grams is 4 items');
+    return;
+  }
   if (p.kind === 'graph') {
     const ax = Graph.forDecay(+p.m0, h, p.pct), per = ax.x.max / ax.x.minor;
     if (per < 10 || per > 40 || ax.x.max < 4 * h.v) fail(where + ': the graph of ' + p.key + ' is hard to read (' + per + ' minor steps)');
@@ -131,13 +142,18 @@ function checkProblem(p, where) {
   }
   if (!(p.n >= 1 && p.n <= 7 && Number.isInteger(p.n))) fail(where + ': not a whole number of half-lives');
   if (Math.abs(+p.time - p.n * h.v) > 1e-6 * p.n * h.v) fail(where + ': time is not half-lives × half-life');
-  if (Math.abs(+p.end - +p.m0 / Math.pow(2, p.n)) > 1e-9 * +p.m0) fail(where + ': the end mass is not the start halved n times');
-  const given = p.kind === 'orig' ? [p.end] : p.kind === 'time' || p.kind === 'hl' || p.sub === 'fracDecayed' ? [p.m0, p.end] : [p.m0];
-  given.forEach((g) => { if (!Gen.clean(+g, 0)) fail(where + ': a given mass ' + g + ' is not exact to 3 significant figures'); });
+  /* (an end amount is written to at most 6 significant figures) */
+  if (Math.abs(+p.end - +p.m0 / Math.pow(2, p.n)) > 1e-5 * +p.m0) fail(where + ': the end mass is not the start halved n times');
+  if (p.q === 'atoms' && (!Number.isInteger(+p.m0) || !Number.isInteger(+p.end) || +p.end < 1)) fail(where + ': atoms must be whole numbers');
+  if (p.conv && (!/^(ms|s|min|h)$/.test(p.conv.u) || Gen.CONV[h.unit] !== p.conv)) fail(where + ': a unit conversion that does not fit ' + h.unit);
+  const given = p.kind === 'orig' ? [p.end] : p.kind === 'time' || p.kind === 'hl' || p.sub === 'fracDecayed' || p.kind === 'daughter' ? [p.m0, p.end] : [p.m0];
+  if (!p.inside && p.q !== 'atoms') given.forEach((g) => { if (!Gen.clean(+g, 0)) fail(where + ': a given mass ' + g + ' is not exact to 3 significant figures'); });
   /* the answer, worked again */
   const w = Gen.want(p), left = 100 / Math.pow(2, p.n);
-  const again = { left: +p.m0 / Math.pow(2, p.n), atoms: +p.m0 / Math.pow(2, p.n), orig: +p.end * Math.pow(2, p.n), time: p.n * h.v, hl: h.v,
-    pct: p.sub === 'pctLeft' ? left : p.sub === 'pctDecayed' ? 100 - left : 1 - left / 100 }[p.kind];
+  const f = p.conv ? p.conv.f : 1;
+  const again = { left: +p.m0 / Math.pow(2, p.n), atoms: +p.m0 / Math.pow(2, p.n), orig: +p.end * Math.pow(2, p.n), time: p.n * h.v * f, hl: h.v * f,
+    daughter: +p.m0 - +p.m0 / Math.pow(2, p.n),
+    pct: { pctLeft: left, fracLeft: left / 100, pctDecayed: 100 - left, pctAge: p.n * h.v, fracDecayed: 1 - left / 100 }[p.sub] }[p.kind];
   if (Math.abs(w.v - again) > 1e-9 * Math.abs(again)) fail(where + ': the answer ' + w.v + ' should be ' + again);
   if (!HL.near(HL.num(w.text), w.v)) fail(where + ': the shown answer ' + w.text + ' is not accepted');
   /* the slips each get their own message */
@@ -145,16 +161,22 @@ function checkProblem(p, where) {
     left: [[+p.m0 / p.n, /divided by the number/], [+p.m0 - again, /DECAYED/]],
     atoms: [[+p.m0 / p.n, /divided by the number/]],
     orig: [[+p.end / Math.pow(2, p.n), /BIGGER/]],
-    time: [[(p.n + 1) * h.v, /Count the arrows/], [p.n, /number of half-lives/]],
-    hl: [[+p.time * p.n, /Divide/], [+p.time, /whole time/]],
-    pct: p.sub === 'pctLeft' ? [[100 - left, /decayed/]] : p.sub === 'pctDecayed' ? [[left, /LEFT/]] : [[left / 100, /LEFT/]]
+    time: [[(p.n + 1) * h.v * f, /Count the arrows/], [p.n, /number of half-lives/]],
+    hl: [[+p.time * p.n * f, /Divide/], [+p.time * f, /whole time/]],
+    daughter: [[+p.m0 / Math.pow(2, p.n), /LEFT/]],
+    pct: { pctLeft: [[100 - left, /decayed/]], pctDecayed: [[left, /LEFT/]], fracDecayed: [[left / 100, /LEFT/]], fracLeft: [[1 - left / 100, /DECAYED/]], pctAge: [[p.n, /number of half-lives/]] }[p.sub]
   }[p.kind];
+  if (p.conv) slips.push([again / f, /The question asks for/]);
   slips.forEach(([a, re]) => {
     if (HL.near(a, w.v)) return;
     const m = Calc.slipA(p, a, p.n);
     if (!re.test(m)) fail(where + ': slip ' + a + ' gets "' + m + '", expected ' + re);
   });
   if (p.kind === 'time' || p.kind === 'hl') { const m = Calc.slipN(p, p.n + 1); if (!/Count the arrows/.test(m)) fail(where + ': counting the masses is not named'); }
+  if (p.kind === 'daughter') {
+    const D = Gen.daughterOf(p), d = Nuc.daughter(Nuc.get(p.key));
+    if (D.A !== d.A || Math.abs(D.g - again * d.A) > 1e-9 * D.g) fail(where + ': the daughter formed should be ' + again * d.A + ' g');
+  }
   if (p.kind === 'atoms') {
     const N = Nuc.get(p.key);
     if (!N.mode) fail(where + ': the atoms problem needs a decay mode');
@@ -163,8 +185,21 @@ function checkProblem(p, where) {
   }
 }
 const L = Gen.LESSON;
-['graphs', 'left', 'orig', 'time', 'hl', 'frac', 'atoms', 'mistake'].forEach((g) => L[g].forEach((p, i) => checkProblem(p, 'lesson ' + g + ' ' + (i + 1))));
+['graphs', 'left', 'orig', 'time', 'hl', 'frac', 'atoms', 'more', 'mistake'].forEach((g) => L[g].forEach((p, i) => checkProblem(p, 'lesson ' + g + ' ' + (i + 1))));
 checkProblem(L.draw, 'lesson draw');
+checkProblem(L.draw2, 'lesson draw 2');
+if (!(L.draw2.h.v < L.draw.h.v)) fail('the second curve must have the shorter half-life');
+/* the old exam's numbers, worked again: Kr-85 atoms to grams, the P-32 bonus, Po-216 in milliseconds, carbon-14 dating */
+{
+  const [po, kr, sr, ph] = L.more;
+  if (Gen.want(po).text !== '145' || po.conv.u !== 'ms') fail('polonium-216: 145 ms');
+  if (HL.sig(kr.g, 3) !== '0.0706' || !HL.near(Gen.want(kr).v, 0.0706 / 8)) fail('krypton-85: 0.0706 g, then 0.00883 g after 3 half-lives');
+  if (sr.sub !== 'orig' || !HL.near(Gen.want(sr).v, 0.739 * 4)) fail('strontium-89: 0.739 g arriving means 2.96 g shipped');
+  if (HL.mass(Gen.daughterOf(ph).g) !== '60.0') fail('the phosphorus-32 bonus: 60.0 g of sulfur-32');
+  const age = L.frac.find((p) => p.sub === 'pctAge');
+  if (!age || Gen.want(age).text !== '22920' || age.end !== '6.25') fail('carbon-14 with 6.25% left is 22920 years old');
+  if (!L.frac.some((p) => p.sub === 'fracLeft')) fail('a fraction-left card is needed');
+}
 ['left', 'orig', 'time', 'hl'].forEach((g) => {
   if (!L[g][0].worked || !L[g][1].pre || L[g][2].worked || L[g][2].pre) fail('lesson ' + g + ': worked, then faded, then alone');
 });
@@ -180,7 +215,7 @@ Steps.mistakeCards().forEach((c, i) => {
 }
 
 const no = Gen.lessonKeys();
-const PLAN = { graph: 2, left: 2, orig: 2, time: 2, hl: 2, pct: 1, atoms: 1 };
+const PLAN = { graph: 2, left: 2, orig: 1, time: 2, hl: 2, pct: 1, fromAtoms: 1, daughter: 1, atoms: 1 };
 for (let seed = 1; seed <= 400; seed++) {
   const set = Gen.set(seed);
   if (set.length !== Gen.COUNT) { fail('seed ' + seed + ': ' + set.length + ' problems'); continue; }
@@ -189,6 +224,8 @@ for (let seed = 1; seed <= 400; seed++) {
   Object.keys(PLAN).forEach((k) => { if (count[k] !== PLAN[k]) fail('seed ' + seed + ': ' + (count[k] || 0) + ' of kind ' + k); });
   if (set.filter((p) => p.kind === 'graph' && p.pct).length !== 1) fail('seed ' + seed + ': one percent graph');
   if (set[set.length - 1].kind !== 'atoms') fail('seed ' + seed + ': the three-part problem must be last');
+  if (set.filter((p) => p.conv).length !== 1) fail('seed ' + seed + ': one answer in a smaller unit');
+  if (set.filter((p) => (p.kind === 'left' || p.kind === 'time') && p.q !== 'g').length !== 2) fail('seed ' + seed + ': one amount left and one time in atoms or moles');
   if (set[0].kind !== 'left' && set[0].kind !== 'graph') fail('seed ' + seed + ': must start with a graph or a mass left');
   const keys = set.map((p) => p.key);
   if (new Set(keys).size !== keys.length) fail('seed ' + seed + ': an isotope repeats');

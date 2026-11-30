@@ -21,6 +21,14 @@ the graded set asks some of those counts about the nuclides students build (10 e
 particle is ⁰₋₁β everywhere; package 2 replaces the half-life table with **the arrows** (each arrow is one half-life,
 labelled with its time; count the arrows), and its answers are not judged on sig figs.
 
+## Audit against the 2025 test (the teacher asked, Nov 2026; items 1 to 6 and ⁴₂α added in v2)
+
+1. Atoms to grams (package 2), both directions. 2. Atoms or moles as the amount. 3. Percent left to age; fraction left. 4. The
+grams of daughter formed. 5. Counting the decays in a series (package 1). 6. "Unstable" in the definition of radioactive; an answer
+in a smaller unit (s to ms); two curves on one graph. The alpha particle may also be written ⁴₂α. Still out of scope: gamma and
+penetrating power, fission, two-reactant reactions. The test's errors (question 1's "highest", the Fr-224 and U-235 modes, Th-234's
+half-life and a rock older than the universe, Og-294's half-life, no question 3) were reported to the teacher.
+
 ## The set
 
 | # | Folder (in `chemistry/nuclear/`) | Activity | Time |

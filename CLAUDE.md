@@ -38,7 +38,7 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `chemistry/reactions/predicting-products-scorm/` | Predicting products: single replacement by the activity series (salts, acids, cold water, halogens; no state symbols), double replacement by the solubility rules (a solid, or no reaction; states asked); each problem worked step by step beside the reference; 4 questions and 10 problems (about 40 min). Package 3 of 4. `chemistry/reactions/reference-sheet/` has the printable PDFs of the same reference (a full sheet, and an assessment sheet without the rules for using the tables) |
 | `chemistry/reactions/net-ionic-equations-scorm/` | Net ionic equations: two solutions poured together in a beaker drawn to scale (Shannon radii), the solid sinking, H⁺ + OH⁻ becoming HOH, spectators moving; every problem from the unbalanced molecular equation in five steps (balance, states, complete ionic, strike the spectators, net ionic or no reaction); 4 questions and 8 problems ending with Ba(OH)₂ + H₂SO₄ (about 45 min). Package 4 of 4 |
 | `chemistry/nuclear/alpha-beta-decay-scorm/` | Alpha and beta decay: review of protons, neutrons and electrons; predict, then watch the nucleus give off ⁴₂He or ⁰₋₁β; nuclear equations on a builder with the tally under the arrow (worked, faded, alone); alpha or beta, missing pieces, the uranium-238 chain; checkpoint 1, 4 questions and 10 graded equations (about 40 min). Package 1 of 2; the plan is `chemistry/nuclear/PLAN.md` |
-| `chemistry/nuclear/half-life-scorm/` | Half-life at whole half-lives, no equations: a sample decaying (dots, arrows and graph together), a half-life read off a graph, the curve drawn from words; the teacher's arrows for mass left, mass at the start, time elapsed and the length of a half-life, fractions and percents, find the mistake, grams to atoms with the decay equation; 12 graded problems, the worksheet's three-part problem last (about 45 min). Package 2 of 2 |
+| `chemistry/nuclear/half-life-scorm/` | Half-life at whole half-lives, no equations: a sample decaying (dots, arrows and graph together), a half-life read off a graph, two curves on one graph; the teacher's arrows for amount left, amount at the start, time elapsed and the length of a half-life (grams, atoms or moles; answers in smaller units), fractions, percents and age, find the mistake, grams to atoms both ways, the daughter formed, with the decay equation; 13 graded problems, the worksheet's three-part problem last (about 50 min). Package 2 of 2 |
 
 **AP chemistry**
 
@@ -863,10 +863,11 @@ not the full page.
   `?step=set&seed=<n>&problem=<1 to 8>&rung=<1 to 5>` (or `&done`), `?step=quiz&seed=<n>`. Walkthrough: `MOTION=1` plays
   the beaker instead of reduced motion.
 
-## alpha-beta-decay-scorm (zip v1, SCHEMA 1) and half-life-scorm (zip v1, SCHEMA 1): the nuclear unit
+## alpha-beta-decay-scorm (zip v2, SCHEMA 2) and half-life-scorm (zip v2, SCHEMA 2): the nuclear unit
 
 - **The plan and the teacher's answers** are in `chemistry/nuclear/PLAN.md` (the answers win). Notation: the alpha particle
-  ⁴₂He, the beta particle ⁰₋₁β (never ⁰₋₁e or ⁴₂α); parent and daughter. Alpha and beta (an electron leaves) only, the
+  ⁴₂He (⁴₂α also accepted and shown, since the class's tests write it), the beta particle ⁰₋₁β (never ⁰₋₁e); parent and
+  daughter. Radioactive: an unstable nucleus that gives off a particle to become more stable. Alpha and beta (an electron leaves) only, the
   explanation kept to a minimum: no strong or weak force, band of stability, binding energy, gamma, positron emission or
   electron capture (both validators ban them in student text). Beta decay gets one line: a neutron becomes a proton and the
   electron leaves.
@@ -875,6 +876,12 @@ not the full page.
   decay played), `ptable.js` (atomic numbers and symbols, no masses), `builder.js` (one nuclear equation), `util.js` and
   `scorm.js` are identical in both packages; each validator fails if they differ. Package 1's validator checks every decay
   against a list of known decays typed again; package 2's checks every half-life against NNDC values typed again.
+- **v2 (the teacher's audit against the 2025 test, items 1 to 6 of `PLAN.md`'s audit):** package 1 counts the decays in a series
+  (the chain step's last card; the graded question `f-series`, thorium-232 to lead-208, always core); package 2 adds atoms and
+  moles as amounts, atoms to grams both ways (`fromAtoms`, an arrows problem inside), an answer in a smaller unit (`conv`), age
+  from a percent and fraction left (`pctAge`, `fracLeft`), the grams of daughter formed (`daughter`), a second curve on the draw
+  graph, and the `more` lesson step. **Saves stay under 4096 characters:** `persist()` leaves out the details of the oldest
+  finished lesson steps when the save would pass 3900 (both walkthroughs check the size).
 - **Package 1 (alpha and beta decay):** 13 steps in 6 parts; 41 graded items: checkpoint 1 (4 questions), 4 more questions
   (the atom included) and 10 equations × 3 (mass number, atomic number, symbol; the symbol counts when it is the element of
   the atomic number typed) + 3 counts (neutrons, or electrons in a neutral atom, of the nuclide just built). The 10: 3
@@ -886,9 +893,9 @@ not the full page.
   on screen; a right equation plays its decay. A missing particle is never named under its box. The uranium-238 chain step
   (the teacher: keep it) builds six links to radon-222 on a chart of mass number against atomic number, then draws the rest
   to lead-206.
-- **Package 2 (half-life):** 14 steps in 5 parts; 31 graded items: checkpoint 1 (4) and 12 problems (2 graph readings, 2
-  each of mass left, mass at the start, time elapsed and length of a half-life, 1 percent or fraction, and last the
-  worksheet's three parts: half-lives, mass left, molar mass, atoms, and the decay equation on package 1's builder).
+- **Package 2 (half-life):** 15 steps in 5 parts; 37 graded items: checkpoint 1 (4) and 13 problems (2 graph readings, 2
+  amounts left, 1 at the start, 2 times elapsed, 2 half-lives (one in a smaller unit), 1 percent, fraction or age, atoms to
+  grams (4 items), the daughter formed (4 items), and last the worksheet's three parts: half-lives, mass left, molar mass, atoms, and the decay equation on package 1's builder).
   **The arrows** are the teacher's method (`arrows.js`): one box per mass, one arrow per half-life labelled with it; going
   back in time, boxes are added on the left and double. Every problem is a whole number of half-lives; no equation is ever
   shown (the validator bans exponents, logarithms, N₀ and a decay constant). **Sig figs are not judged** (the teacher):

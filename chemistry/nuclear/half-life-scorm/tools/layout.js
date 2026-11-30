@@ -77,7 +77,17 @@ const shots = process.env.SHOTS;
     }
     const PROB = ['.calc .calc-prompt', '.calc .answers .ans-in', '.calc .c-check', '.calc .calc-graph svg'];
     async function problem(v) {
-      const kind = await page.evaluate(() => document.querySelector('.calc').__prob.kind);
+      let kind = await page.evaluate(() => document.querySelector('.calc').__prob.kind);
+      if (kind === 'fromAtoms') {
+        /* atoms to grams first: the setup, its boxes and Check together; then the arrows problem inside */
+        await fits(v, 'atoms-to-grams', ['.calc .calc-prompt', '.calc .da', '.calc .f-check'], '.calc');
+        const f = await page.evaluate(() => { const p = document.querySelector('.calc').__prob; return { A: Nuc.get(p.key).A, g: HL.sig(p.g, 3) }; });
+        await page.fill('.calc .in-mm', String(f.A)); await page.fill('.calc .in-g0', f.g); await page.click('.calc .f-check');
+        kind = await page.evaluate(() => { const a = document.querySelectorAll('.calc'); return a[a.length - 1].__prob.kind; });
+        const INNER = ['.calc.inner .answers .ans-in', '.calc.inner .c-check', '.calc.inner .calc-graph svg', '.calc.inner .arrows'];
+        await fits(v, 'arrows', INNER, '.calc-rest');
+        return;
+      }
       if (kind !== 'graph') {
         /* the longest row of arrows a problem needs */
         const pre = await page.locator('.calc .abox').count();
@@ -88,6 +98,11 @@ const shots = process.env.SHOTS;
       if (kind !== 'graph') await page.fill('.calc .in-n', '1');
       await page.click('.calc .c-check');
       await fits(v, 'message', PROB.concat(['.calc .answers .fb.show']), '.calc');
+      if (kind === 'daughter') {
+        const ans = await page.evaluate(() => { const p = document.querySelector('.calc').__prob; return { n: p.n, a: Gen.want(p).text }; });
+        await page.fill('.calc .in-n', String(ans.n)); await page.fill('.calc .in-a', ans.a); await page.click('.calc .c-check');
+        await fits(v, 'daughter', ['.calc .part .da', '.calc .d2-check'], '.calc .part');
+      }
       if (kind === 'atoms') {
         const ans = await page.evaluate(() => { const p = document.querySelector('.calc').__prob; return { n: p.n, a: Gen.want(p).text }; });
         await page.fill('.calc .in-n', String(ans.n)); await page.fill('.calc .in-a', ans.a); await page.click('.calc .c-check');
@@ -124,6 +139,16 @@ const shots = process.env.SHOTS;
         await fits(v, 'table', ['.draw-table', '.draw-check', '.calc-graph svg'], '.calc-grid');
         await page.click('.draw-check');
         await fits(v, 'message', ['.draw-table', '.draw-check', '.calc-grid .fb.show'], '.calc-grid');
+        /* the second card: the table, the graph with both curves, then the question */
+        const d = await page.evaluate(() => { const p = Gen.LESSON.draw; return { n: p.n, m0: +p.m0, h: p.h.v }; });
+        for (let i = 1; i <= d.n; i++) { await page.fill('.d-t >> nth=' + i, String(+(i * d.h).toFixed(4))); await page.fill('.d-m >> nth=' + i, String(d.m0 / Math.pow(2, i))); }
+        await page.click('.draw-check');
+        await page.click('.card-next');
+        await fits(v, 'second', ['.draw-table', '.draw-check', '.calc-graph svg'], '.calc-grid');
+        const e = await page.evaluate(() => { const p = Gen.LESSON.draw2; return { n: p.n, m0: +p.m0, h: p.h.v }; });
+        for (let i = 1; i <= e.n; i++) { await page.fill('.d-t >> nth=' + i, String(+(i * e.h).toFixed(4))); await page.fill('.d-m >> nth=' + i, String(e.m0 / Math.pow(2, i))); }
+        await page.click('.draw-check');
+        await fits(v, 'compare', ['.compare .tile', '.calc-graph svg'], '.compare');
       } else if (v.kind === 'quizA') {
         for (let k = 0; k < 4; k++) {
           await fits(v, 'question-' + (k + 1), ['.quiz .prompt', '.quiz .choice', '.quiz .submit-answer', '.quiz .q-pic'], '.quiz');

@@ -1,5 +1,19 @@
 # Learning review: Half-Life
 
+## 2026-11-30, v2 (audit against the 2025 nuclear chemistry test)
+
+- **Check 1:** each new idea has its own lesson card before it is graded: atoms or moles halved and an answer in a smaller unit
+  (worked), atoms to grams (forward, then back in time), the daughter formed (every atom that decayed became the daughter), a
+  fraction left and an age from a percent. Smaller units are in Vocabulary. Feedback names the new slips: the answer left in the
+  half-life's unit, what is left used for the daughter, the parent's mass number for the daughter's, the moles not multiplied by
+  the molar mass, the atoms not divided by 6.02 × 10²³.
+- **Check 2:** the graded set grew to 13 problems and interleaves the new kinds with the old ones; the mole conversions come back
+  twice more (atoms to grams, the daughter's grams). The draw step adds a comparison (which curve falls faster?), answered from
+  the picture, with no opt out.
+- **Check 3:** the second curve is drawn on the same axes as the first (the test's question 13b); atoms and moles get their own
+  arrows and graph labels.
+- **Missing:** a graded drawing item is still lesson-only.
+
 ## 2026-11-30, v1 (built from the approved plan)
 
 Reviewed against the three checks in `CLAUDE.md` (Learning design).
