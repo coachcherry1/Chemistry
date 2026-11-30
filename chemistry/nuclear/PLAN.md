@@ -1,6 +1,7 @@
 # Nuclear unit: plan for two SCORM packages (honors chemistry)
 
-Status: **approved by the teacher (answers below); package 1 is built first, then package 2.** Where this plan and "The
+Status: **approved by the teacher (answers below); both packages are built (zip v1 each).** See each package's README
+and the section in `CLAUDE.md` for what was built. Where this plan and "The
 teacher's answers" disagree, the answers win.
 
 ## The teacher's answers (review of this plan)

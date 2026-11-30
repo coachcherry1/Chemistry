@@ -37,6 +37,8 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `chemistry/reactions/balancing-reaction-types-scorm/` | Balancing and reaction types: the same workbench with six type buttons, every reaction balanced and classified by one Check (synthesis, decomposition, single and double replacement, combustion, neutralization), 4 questions and 10 reactions ending with nitroglycerin (about 35 min). Package 2 of 4, one code base with package 1 |
 | `chemistry/reactions/predicting-products-scorm/` | Predicting products: single replacement by the activity series (salts, acids, cold water, halogens; no state symbols), double replacement by the solubility rules (a solid, or no reaction; states asked); each problem worked step by step beside the reference; 4 questions and 10 problems (about 40 min). Package 3 of 4. `chemistry/reactions/reference-sheet/` has the printable PDFs of the same reference (a full sheet, and an assessment sheet without the rules for using the tables) |
 | `chemistry/reactions/net-ionic-equations-scorm/` | Net ionic equations: two solutions poured together in a beaker drawn to scale (Shannon radii), the solid sinking, H⁺ + OH⁻ becoming HOH, spectators moving; every problem from the unbalanced molecular equation in five steps (balance, states, complete ionic, strike the spectators, net ionic or no reaction); 4 questions and 8 problems ending with Ba(OH)₂ + H₂SO₄ (about 45 min). Package 4 of 4 |
+| `chemistry/nuclear/alpha-beta-decay-scorm/` | Alpha and beta decay: review of protons, neutrons and electrons; predict, then watch the nucleus give off ⁴₂He or ⁰₋₁β; nuclear equations on a builder with the tally under the arrow (worked, faded, alone); alpha or beta, missing pieces, the uranium-238 chain; checkpoint 1, 4 questions and 10 graded equations (about 40 min). Package 1 of 2; the plan is `chemistry/nuclear/PLAN.md` |
+| `chemistry/nuclear/half-life-scorm/` | Half-life at whole half-lives, no equations: a sample decaying (dots, arrows and graph together), a half-life read off a graph, the curve drawn from words; the teacher's arrows for mass left, mass at the start, time elapsed and the length of a half-life, fractions and percents, find the mistake, grams to atoms with the decay equation; 12 graded problems, the worksheet's three-part problem last (about 45 min). Package 2 of 2 |
 
 **AP chemistry**
 
@@ -64,11 +66,11 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `organic-chemistry/reactivity-mechanisms/arrow-pushing-scorm/` | Klein 6, before SN1/SN2: bond breaking and making, ΔG, energy diagrams, nucleophiles and electrophiles, drawing curved arrows, the four patterns, a final check (about 55 min) |
 | `organic-chemistry/substitution-elimination/substitution-elimination-scorm/` | SN1, SN2, E1 and E2: reagent function, mechanisms with curved arrows, regio- and stereochemistry, rings, predicting products (about 50 min) |
 
-**Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products and net ionic equations contains em
+**Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations and the two nuclear packages contains em
 dashes (the Lewis, resonance and drawing-tool validators allow them). The mass spec, IR + mass spec, NMR,
 naming, acids and ionization energy packages still load a browser save inside an LMS when
 `cmi.suspend_data` is empty (fixed in IR, Newman, chairs, chirality, Lewis and resonance). Only Newman,
-chairs, chirality, SN1/SN2, arrow pushing, mole conversions, the formula packages, the two balancing packages, predicting products and net ionic equations have `tools/layout.js`. The acetone kinetics lab still grades a choice on the
+chairs, chirality, SN1/SN2, arrow pushing, mole conversions, the formula packages, the two balancing packages, predicting products, net ionic equations and the two nuclear packages have `tools/layout.js`. The acetone kinetics lab still grades a choice on the
 click, with no Submit answer button. Bring a package up to the rules when you next change it.
 
 ## House rules
@@ -860,3 +862,45 @@ not the full page.
   `beaker.js`, `bench.js`, `ladder.js`, `steps.js`, `scorm.js`, `app.js`. Teacher links: `?step=<id or number>`,
   `?step=set&seed=<n>&problem=<1 to 8>&rung=<1 to 5>` (or `&done`), `?step=quiz&seed=<n>`. Walkthrough: `MOTION=1` plays
   the beaker instead of reduced motion.
+
+## alpha-beta-decay-scorm (zip v1, SCHEMA 1) and half-life-scorm (zip v1, SCHEMA 1): the nuclear unit
+
+- **The plan and the teacher's answers** are in `chemistry/nuclear/PLAN.md` (the answers win). Notation: the alpha particle
+  ⁴₂He, the beta particle ⁰₋₁β (never ⁰₋₁e or ⁴₂α); parent and daughter. Alpha and beta (an electron leaves) only, the
+  explanation kept to a minimum: no strong or weak force, band of stability, binding energy, gamma, positron emission or
+  electron capture (both validators ban them in student text). Beta decay gets one line: a neutron becomes a proton and the
+  electron leaves.
+- **Shared code:** `nuclides.js` (elements 1 to 118 and 59 real alpha or beta emitters with NNDC half-lives and a use; the
+  daughter is computed), `nucleus.js` (the nucleus drawn from its counts, protons with +, the atom with its electrons, the
+  decay played), `ptable.js` (atomic numbers and symbols, no masses), `builder.js` (one nuclear equation), `util.js` and
+  `scorm.js` are identical in both packages; each validator fails if they differ. Package 1's validator checks every decay
+  against a list of known decays typed again; package 2's checks every half-life against NNDC values typed again.
+- **Package 1 (alpha and beta decay):** 13 steps in 6 parts; 41 graded items: checkpoint 1 (4 questions), 4 more questions
+  (the atom included) and 10 equations × 3 (mass number, atomic number, symbol; the symbol counts when it is the element of
+  the atomic number typed) + 3 counts (neutrons, or electrons in a neutral atom, of the nuclide just built). The 10: 3
+  alpha and 3 beta daughters, a missing alpha and a missing beta particle, a parent worked backwards from each; no lesson
+  or question isotope. The teacher asked for a review of protons, neutrons and electrons (atoms and ions) at the start and
+  in the graded set; no mole problems in this package. The builder: parent → daughter + particle, one unknown in a box
+  (mass number, atomic number, symbol typed or tapped on the periodic table), the tally under the arrow (mass numbers add
+  up, atomic numbers add up) live, marked in the lesson and only after the first Check in graded work; the three moves stay
+  on screen; a right equation plays its decay. A missing particle is never named under its box. The uranium-238 chain step
+  (the teacher: keep it) builds six links to radon-222 on a chart of mass number against atomic number, then draws the rest
+  to lead-206.
+- **Package 2 (half-life):** 14 steps in 5 parts; 31 graded items: checkpoint 1 (4) and 12 problems (2 graph readings, 2
+  each of mass left, mass at the start, time elapsed and length of a half-life, 1 percent or fraction, and last the
+  worksheet's three parts: half-lives, mass left, molar mass, atoms, and the decay equation on package 1's builder).
+  **The arrows** are the teacher's method (`arrows.js`): one box per mass, one arrow per half-life labelled with it; going
+  back in time, boxes are added on the left and double. Every problem is a whole number of half-lives; no equation is ever
+  shown (the validator bans exponents, logarithms, N₀ and a decay constant). **Sig figs are not judged** (the teacher):
+  within 1% or the exact value rounded to 2 or more significant figures (`HL.near`). The molar mass of one isotope is its
+  **mass number** (234 g/mol for thorium-234); Avogadro's number 6.02 × 10²³. An answer that follows from the student's
+  own count of half-lives counts. A graph reading counts within half a minor gridline (`Graph.tol`, 4% to 15% of the
+  half-life). Beside every set of arrows a graph plots each box as it is typed; a fraction or percent problem, once
+  answered, shows the whole cut into 2ⁿ parts.
+- **The worksheet the teacher shared** had two errors, kept out: polonium-214's half-life is 164 microseconds (not
+  seconds), and the hospital isotope is technetium-99m (technetium-99 lasts 211,000 years). Iodine-125 (electron capture)
+  is not used.
+- **Files (package 1):** `nuclides.js`, `nucleus.js`, `ptable.js`, `builder.js`, `problems.js`, `steps.js`, `app.js`.
+  **(package 2):** the shared four, `halflife.js` (model), `graph.js`, `arrows.js`, `calc.js` (one problem), `problems.js`,
+  `steps.js`, `app.js`. Teacher links: `?step=<id or number>`, `?step=set&seed=<n>&problem=<n>` (add `&done`).
+
