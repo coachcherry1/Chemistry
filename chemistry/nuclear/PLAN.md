@@ -1,7 +1,24 @@
 # Nuclear unit: plan for two SCORM packages (honors chemistry)
 
-Status: **plan, waiting for the teacher's review.** Nothing is built yet. Decisions marked **(default)** are my
-recommendations; the questions at the end ask about each one.
+Status: **approved by the teacher (answers below); package 1 is built first, then package 2.** Where this plan and "The
+teacher's answers" disagree, the answers win.
+
+## The teacher's answers (review of this plan)
+
+1. **Notation:** the alpha particle is ⁴₂He and the beta particle is ⁰₋₁β (not ⁰₋₁e, not ⁴₂α).
+2. **Beta picture:** yes, one line ("a neutron becomes a proton, and the electron leaves") with the animation.
+3. **Words:** parent and daughter (parent isotope, daughter isotope).
+4. **Half-life method: arrows** (600 g → 300 g → 150 g), one arrow per half-life. Not the table.
+5. **Sig figs:** not judged in the half-life package; any reasonable rounding counts.
+6. **Atomic structure review** in package 1: counting protons, neutrons and electrons (atoms and ions), at the start and
+   interleaved in the graded set (no mole problems in package 1). In package 2's atoms problem the molar mass of one isotope
+   is its **mass number** in g/mol (234 g/mol for Th-234), not the periodic table's atomic mass.
+7. **The uranium chain step stays** in package 1.
+
+**What changes because of the answers:** package 1 opens with a review of protons, neutrons and electrons (with ions) and
+the graded set asks some of those counts about the nuclides students build (10 equations, 3 of them with a count); the beta
+particle is ⁰₋₁β everywhere; package 2 replaces the half-life table with **the arrows** (each arrow is one half-life,
+labelled with its time; count the arrows), and its answers are not judged on sig figs.
 
 ## The set
 
