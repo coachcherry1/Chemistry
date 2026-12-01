@@ -233,4 +233,26 @@ p = os.path.join(HERE, "SIMULATIONS.md")
 t = open(p).read()
 a, b = t.index("<!-- INVENTORY START -->"), t.index("<!-- INVENTORY END -->")
 open(p, "w").write(t[:a] + "<!-- INVENTORY START -->\n" + "\n".join(inv) + "\n" + t[b:])
+
+# ---------------------------------------------------------------- 6. the schedule table inside SCHEDULE.md
+sched = ["| Week | Dates (2027) | Unit and topics | Students do (core) | Milestone |", "| --- | --- | --- | --- | --- |"]
+for w in plan["schedule"]:
+    sched.append("| %d | %s | %s | %s | %s |" % (w["week"], w["dates"], w["topics"], w["do"], w["milestone"]))
+p = os.path.join(HERE, "SCHEDULE.md")
+t = open(p).read()
+a, b = t.index("<!-- SCHEDULE START -->"), t.index("<!-- SCHEDULE END -->")
+open(p, "w").write(t[:a] + "<!-- SCHEDULE START -->\n" + "\n".join(sched) + "\n" + t[b:])
+
+# ---------------------------------------------------------------- 7. the data for the "AP Prep" tab of the index page (tools/build_index.py reads this)
+used = set()
+for u in plan["units"]:
+    for t_ in u["topics"]:
+        used.update(t_["learn"])
+        used.update(k for k in t_["practice"] if k in res)
+    used.update(EXTRAS.get(u["n"], []))
+data = {"base": "ap-chemistry-prep/", "docx": "AP-Prep-Outline.docx", "units": plan["units"], "gaps": plan["gaps"], "schedule": plan["schedule"],
+        "resources": {k: res[k] for k in sorted(used)},
+        "sims": [dict(key=s["key"], unit=s["unit"], tier=s["tier"], title=s["title"], what=s["what"], min=s["min"], est=bool(s.get("est")), grade=s["grade"],
+                      file=s["file"], link=s["web"], mine=(not s["src"].startswith("to-merge"))) for s in sims]}
+json.dump(data, open(os.path.join(HERE, "apprep-data.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 print("ok: %d zips, %d KB in schoology-upload/" % (len(sims), round(total / 1024)))

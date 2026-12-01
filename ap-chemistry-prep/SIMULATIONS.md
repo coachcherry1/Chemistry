@@ -90,7 +90,6 @@ from `sims.json` by `build.py`, so the zip names here always match the files in 
 | Core | Predicting Products | Single replacement by the activity series; double replacement by the solubility rules (a solid forms, or no reaction). Reference drawn beside every problem. | 40 | Score + completion | `U3-05-predicting-products.zip` | [open](https://coachcherry1.github.io/Chemistry/chemistry/reactions/predicting-products-scorm/src/index.html) |
 | Stretch | Net Ionic Equations | Two solutions poured together in a beaker drawn to scale; five steps from the unbalanced molecular equation. AP Unit 4 content; stretch only. | 45 | Score + completion | `U3-S01-net-ionic-equations.zip` | [open](https://coachcherry1.github.io/Chemistry/chemistry/reactions/net-ionic-equations-scorm/src/index.html) |
 | Stretch | Redox Reaction Identification | Decide whether a reaction is oxidation-reduction and what is oxidized and reduced. Stretch only. | est. 20 | Completion | `U3-S02-redox-identification.zip` | [open](https://coachcherry1.github.io/Chemistry/to-merge/Honors%20Chemistry/Reactions/redox-reaction-identification/redox-reaction-identification.html) |
-| Stretch | Potion Lab: Balancing and Reaction Types | The Halloween sub-day lab: balance 8 equations and classify 18 reactions. Fun review if time allows. | est. 40 | Completion | `U3-S03-potion-lab.zip` | [open](https://coachcherry1.github.io/Chemistry/to-merge/Honors%20Chemistry/Reactions/balancing-and-reaction-types/balancing-and-reaction-types.html) |
 
 ### Unit 4: Stoichiometry
 

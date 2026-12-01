@@ -612,7 +612,7 @@ not the full page.
 - **One source, generated documents:** `sims.json` (every package used, with its source zip, minutes and grading), `resources.json` (the links) and `plan.json`
   (units, topics, targets) feed `build.py`, which writes `OUTLINE.md`, `RESOURCES.md`, `SCHOOLOGY-COURSE-MAP.md`, the inventory tables inside `SIMULATIONS.md`,
   `upload-manifest.csv` and `schoology-upload/`. Hand-written: `README.md`, `SCHEDULE.md`, `ENTRANCE-EXAM.md` and the gap text in `SIMULATIONS.md`.
-  `make-docx.sh` (pandoc) builds `AP-Prep-Outline.docx`. **After rebuilding any zip used there, run `python3 ap-chemistry-prep/build.py`** so `schoology-upload/` holds the newest one.
+  `make-docx.sh` (pandoc) builds `AP-Prep-Outline.docx`. `build.py` also writes `apprep-data.json` (units, schedule, resources, sims), which `tools/build_index.py` inlines into the root index as the **AP Prep** tab (`tools/apprep.js`, `tools/apprep.css`): Outline, Schedule, and Test simulations (preview at Chromebook size, mark Works or Needs fixing, notes kept in the browser, copy or download a report). **After any change to the prep folder run `build.py`, then `python3 tools/build_index.py`.** **After rebuilding any zip used there, run `python3 ap-chemistry-prep/build.py`** so `schoology-upload/` holds the newest one.
 - **Teacher's course details used:** stoichiometry uses **BCA tables** for limiting reactants (no online source matches; gap G1); nomenclature covers ionic, transition metals,
   polyatomic ions, covalent and acids; moles are atoms, particles, liters at STP and grams; reactions are writing, predicting, types, solubility rules and the activity series.
   Net ionic equations, empirical and molecular formulas, hydrates, molarity and the virtual labs are **stretch** only.

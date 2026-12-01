@@ -45,7 +45,7 @@ A suggested layout so the course is quick to build. Suggested course name: **AP 
 5. **Topic 3.4: Predicting products: synthesis, decomposition, combustion.** **GAP G5** (to be built)
 6. **Topic 3.5: The activity series and single replacement.** video link: Predicting Products of Single Replacement Reactions; video link: Single Replacement Reactions with Activity Series: Predicting Products; `U3-05-predicting-products.zip`
 7. **Topic 3.6: Solubility rules and double replacement.** video link: Solubility Rules and Predicting Reactions; video link: How to predict products for double replacement (precipitate) reactions; video link: Double Replacement Reactions with a Solubility Chart: Predicting Products; `U3-05-predicting-products.zip`
-8. **Topic 3.7: Stretch: net ionic equations and redox.** reading link: 4.2 Classifying Chemical Reactions (precipitation, acid-base, redox: different categories from our five types); `U3-S01-net-ionic-equations.zip` (stretch, optional); `U3-S02-redox-identification.zip` (stretch, optional); `U3-S03-potion-lab.zip` (stretch, optional)
+8. **Topic 3.7: Stretch: net ionic equations and redox.** reading link: 4.2 Classifying Chemical Reactions (precipitation, acid-base, redox: different categories from our five types); `U3-S01-net-ionic-equations.zip` (stretch, optional); `U3-S02-redox-identification.zip` (stretch, optional)
 9. **Quiz: Unit 3 checkpoint.** Unit 3 checkpoint, scored; 10 to 12 questions from the unit bank.
 
 ## 04 Unit 4: Stoichiometry (Weeks 9 and 10)

@@ -241,9 +241,17 @@ def main():
     tpl = open(os.path.join(ROOT, 'tools', 'index_template.html'), encoding='utf-8').read()
     payload = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     ws_js = open(os.path.join(ROOT, 'tools', 'worksheet.js'), encoding='utf-8').read()
-    out = (tpl.replace('__DATA__', payload(data)).replace('__TAX__', payload(tax)).replace('__DOCS__', payload(docs_))
+    ap = json.load(open(os.path.join(ROOT, 'ap-chemistry-prep', 'apprep-data.json'), encoding='utf-8'))
+    for sim in ap['sims']:
+        for rel in (urllib.parse.unquote(sim['link']), 'schoology-upload/' + sim['file']):
+            base = 'ap-chemistry-prep/' if rel.startswith('schoology-upload') else ''
+            if not os.path.exists(os.path.join(ROOT, base + rel)):
+                missing.append(('ap-prep ' + sim['key'], rel))
+    out = (tpl.replace('__APPREP__', payload(ap)).replace('__DATA__', payload(data)).replace('__TAX__', payload(tax)).replace('__DOCS__', payload(docs_))
               .replace('__SECLABEL__', payload(SEC_LABEL))
               .replace('/*__WS_CSS__*/', open(os.path.join(ROOT, 'tools', 'worksheet.css'), encoding='utf-8').read())
+              .replace('/*__AP_CSS__*/', open(os.path.join(ROOT, 'tools', 'apprep.css'), encoding='utf-8').read())
+              .replace('//__AP_JS__', open(os.path.join(ROOT, 'tools', 'apprep.js'), encoding='utf-8').read())
               .replace('//__WS_JS__', ws_js).replace('__COURSES__', payload(COURSE_LABEL)))
     assert '\u2014' not in out, 'em dash in generated page'
     open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(out)

@@ -4,7 +4,7 @@ Every SCORM package the plan uses, copied from the repository and renamed so the
 
 - `U0-` skills check (prerequisites), `U1-` to `U4-` the four units, an `S` after the unit number marks a **stretch** package (for students who finish early).
 - Upload each `.zip` to Schoology as a SCORM package, the way you did for the other units. The two `.pdf` files are handouts (the activity series and solubility rules), not SCORM.
-- Total size: about 1014 KB. Whenever a package is rebuilt in the repository, run `python3 ../build.py` to refresh this folder, then replace that item in Schoology.
+- Total size: about 1002 KB. Whenever a package is rebuilt in the repository, run `python3 ../build.py` to refresh this folder, then replace that item in Schoology.
 
 ## Upload checklist
 
@@ -54,7 +54,6 @@ Every SCORM package the plan uses, copied from the repository and renamed so the
 | [ ] | `U3-05-predicting-products.zip` | Predicting Products | Score + completion | 40 |
 | [ ] | `U3-S01-net-ionic-equations.zip` | Net Ionic Equations (stretch) | Score + completion | 45 |
 | [ ] | `U3-S02-redox-identification.zip` | Redox Reaction Identification (stretch) | Completion | est. 20 |
-| [ ] | `U3-S03-potion-lab.zip` | Potion Lab: Balancing and Reaction Types (stretch) | Completion | est. 40 |
 | [ ] | `U3-ref-Activity_Series_and_Solubility_Rules.pdf` | Full reference sheet: activity series and solubility rules, with the rules for using them (hand out while learning). | Handout | |
 | [ ] | `U3-ref-Activity_Series_and_Solubility_Rules_Assessment.pdf` | Same two tables without the rules for using them (for quizzes and the entrance exam). | Handout | |
 
