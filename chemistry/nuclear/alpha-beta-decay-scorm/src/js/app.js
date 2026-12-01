@@ -3,7 +3,7 @@
  * Part 1 reviews the atom (protons, neutrons, electrons; the protons decide
  * the element). Parts 2 and 3 are alpha and beta decay: predict, watch, then
  * write the equation (worked, faded, alone), and checkpoint 1. Part 4 mixes
- * them: alpha or beta, missing pieces, the uranium-238 chain. Part 5 is
+ * them: alpha or beta, missing pieces (ending with counting a decay series). Part 5 is
  * graded: 4 questions and 10 equations. Graded choices are selected and then
  * submitted; the first Submit counts, and a wrong answer is put right before
  * Next. On an equation the first Submit counts three items (mass number,
@@ -19,7 +19,7 @@ var App = (function () {
 
   /* Bump whenever the steps, the pools or the isotopes change: a save from an
      older release is then discarded. */
-  var SCHEMA = 2;
+  var SCHEMA = 3;
 
   var h = UI.h;
   var L = Gen.LESSON;
@@ -52,13 +52,11 @@ var App = (function () {
     { id: 'which', part: 4, kind: 'which', title: 'Alpha or beta?',
       text: 'Compare the parent and the daughter: what happened to each number? Not graded.' },
     { id: 'backwards', part: 4, kind: 'backwards', title: 'Missing pieces',
-      text: 'Now the parent or the particle is missing. The same two rows add up: parent = daughter + particle. Not graded.' },
-    { id: 'chain', part: 4, kind: 'chain', title: 'The uranium-238 chain',
-      text: 'Uranium-238 decays, then its daughter decays, and so on. Build six links: each daughter is the next parent. Then count the decays from the first and last alone. Not graded.' },
+      text: 'Now the parent or the particle is missing. The same two rows add up: parent = daughter + particle. Then count the decays in a series. Not graded.' },
     { id: 'quizF', part: 5, kind: 'quizF', title: 'Graded questions',
       text: Gen.QUIZ + ' questions on everything so far, the atom included. Select, then Submit answer. Your first Submit counts.' },
     { id: 'set', part: 5, kind: 'set', title: 'Graded equations',
-      text: Gen.COUNT + ' equations, none from the lesson. Your first Submit on each counts: the mass number, the atomic number and the symbol are a point each. Three end with a count.' },
+      text: Gen.COUNT + ' equations, none from the lesson. Your first Submit on each counts: the mass number, the atomic number and the symbol are a point each.' },
     { id: 'results', part: 6, kind: 'results', title: 'Results', text: '' }
   ];
 
@@ -123,7 +121,7 @@ var App = (function () {
     SCORM.saveState(snap);
   }
 
-  function itemsOf(p) { return 3 + (p.follow ? 1 : 0); }
+  function itemsOf(p) { return 3; }
   function totalItems() { return 2 * Gen.QUIZ + problems().reduce(function (t, p) { return t + itemsOf(p); }, 0); }
   function rightQ(st) { return st.a.filter(function (a) { return a && a.ok; }).length; }
   function rightOf(i) {
@@ -220,8 +218,7 @@ var App = (function () {
   lesson('buildA', Steps.builds(BUILD_A));
   lesson('buildB', Steps.builds(BUILD_B));
   lesson('which', Steps.which);
-  lesson('backwards', Steps.builds(BACK));
-  lesson('chain', Steps.chain);
+  lesson('backwards', Steps.builds(BACK, { count: [L.chain[0], L.chain[L.chain.length - 1]] }));
 
   /* ---- graded choice questions */
   function quizStep(which, st, lastLabel, title) {
@@ -302,8 +299,6 @@ var App = (function () {
     var list = problems(), total = totalItems();
     var right = rightItems(), pct = Math.round(100 * right / total), best = Math.round(state.best || 0);
     var part = function (k) { var ok = 0; list.forEach(function (p, i) { var w = state.p[i]; if (w && w.g && w.g[k]) ok++; }); return ok + ' / ' + list.length; };
-    var follows = list.filter(function (p) { return p.follow; }).length;
-    var fok = list.filter(function (p, i) { return p.follow && state.p[i] && state.p[i].fg; }).length;
     var box = panel(state.att > 1 ? 'Attempt ' + state.att : 'Your score', null, [
       h('p', { class: 'big-score', text: right + ' / ' + total + '  (' + pct + '%)' }),
       h('table', { class: 'ref-table' }, [
@@ -311,8 +306,7 @@ var App = (function () {
         h('tr', null, [h('td', { text: 'Graded questions, right on the first Submit' }), h('td', { class: 'num', text: rightQ(state.qf) + ' / ' + Gen.QUIZ })]),
         h('tr', null, [h('td', { text: 'Mass numbers' }), h('td', { class: 'num', text: part('A') })]),
         h('tr', null, [h('td', { text: 'Atomic numbers' }), h('td', { class: 'num', text: part('Z') })]),
-        h('tr', null, [h('td', { text: 'Symbols' }), h('td', { class: 'num', text: part('S') })]),
-        h('tr', null, [h('td', { text: 'Counts (neutrons or electrons)' }), h('td', { class: 'num', text: fok + ' / ' + follows })])
+        h('tr', null, [h('td', { text: 'Symbols' }), h('td', { class: 'num', text: part('S') })])
       ]),
       state.att > 1 ? h('p', { class: 'best-line', text: 'Best attempt: ' + best + '%' + (best > pct ? '. That is the score the gradebook keeps.' : '') }) : null,
       h('p', { class: 'muted', text: SCORM.isConnected()
@@ -331,12 +325,11 @@ var App = (function () {
     el.stage.appendChild(panel('Your equations', '★ every part right the first time', [h('ol', { class: 'q-review' }, list.map(function (p, i) {
       var w = state.p[i] || {};
       var parts = ['A', 'Z', 'S'].map(function (k) { return Builder.NAMES[k] + ' ' + (w.g && w.g[k] ? '★' : '✓'); });
-      if (p.follow) parts.push((p.follow === 'n' ? 'neutrons' : 'electrons') + ' ' + (w.fg ? '★' : '✓'));
       return h('li', { class: clean(i) ? 'right' : 'wrong' }, [
         h('span', { class: 'mark', text: clean(i) ? '★' : '✓' }),
         h('div', { class: 'review-body' }, [h('b', { class: 'eq-line' }, Nuc.rich(Builder.text(p))),
           h('span', { class: 'muted', text: '  ' + parts.join(', ') }),
-          h('p', { class: 'muted', text: Builder.explain(p) + (p.follow ? ' ' + Builder.followText(p) + ' ' + Builder.followWant(p) + '.' : '') })])
+          h('p', { class: 'muted', text: Builder.explain(p) })])
       ]);
     }))]));
     var qlist = [['Checkpoint 1', questions('A'), state.qa], ['Graded questions', questions('F'), state.qf]];

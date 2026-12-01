@@ -3,7 +3,7 @@
  *   node tools/answer-key.js > ANSWER_KEY.md
  */
 const { load } = require('./load');
-const { Nuc, Gen, Builder, App, CONFIG } = load();
+const { Nuc, Gen, Builder, Steps, App, CONFIG } = load();
 
 const out = [];
 const w = (s) => out.push(s == null ? '' : s);
@@ -22,9 +22,8 @@ w('## Scope and notation');
 w();
 w('- Alpha decay gives off ⁴₂He; beta decay gives off ⁰₋₁β (a neutron becomes a proton and the electron leaves). No gamma, positron emission or electron capture; nothing about why a nucleus is unstable.');
 w('- In every equation the mass numbers add up and the atomic numbers add up; the atomic number decides the element.');
-w('- Graded: checkpoint 1 (' + Gen.QUIZ + ' questions), ' + Gen.QUIZ + ' more questions and ' + Gen.COUNT + ' equations (3 alpha daughters, 3 beta daughters, a missing alpha and a missing beta particle, a parent worked backwards from each kind).');
-w('  Each equation\'s first Submit counts 3 items (mass number, atomic number, symbol; the symbol counts when it is the element of the atomic number typed). Three equations end with a count (2 neutrons, 1 electrons in a neutral atom), one item each.');
-w('  ' + (2 * Gen.QUIZ) + ' + ' + Gen.COUNT + ' × 3 + 3 = ' + (2 * Gen.QUIZ + Gen.COUNT * 3 + 3) + ' items.');
+w('- Graded: ' + (2 * Gen.QUIZ + Gen.COUNT) + ' questions (the teacher\'s limit): checkpoint 1 (' + Gen.QUIZ + ' questions), ' + Gen.QUIZ + ' more questions and ' + Gen.COUNT + ' equations (2 alpha daughters, 2 beta daughters, a missing particle, a parent worked backwards from each kind).');
+w('  Each equation\'s first Submit counts 3 points (mass number, atomic number, symbol; the symbol counts when it is the element of the atomic number typed): ' + (2 * Gen.QUIZ) + ' + ' + Gen.COUNT + ' × 3 = ' + (2 * Gen.QUIZ + Gen.COUNT * 3) + ' points.');
 w('- Graded parents (lesson and question isotopes left out): alpha ' + Gen.pool('a').join(', ') + '; beta ' + Gen.pool('b').join(', ') + '.');
 w();
 w('## The lesson (not graded)');
@@ -54,13 +53,12 @@ eqList('Write beta decay', App.BUILD_B);
 w('**Alpha or beta?** ' + Gen.LESSON.which.map((k) => { const p = Nuc.get(k); return name(p) + ' → ' + name(Nuc.daughter(p)) + ': ' + (p.mode === 'a' ? 'alpha' : 'beta'); }).join('; ') + '.');
 w();
 eqList('Missing pieces', App.BACK);
-w('**The uranium-238 chain** (the student builds six links; the rest is drawn):');
-w();
-Gen.LESSON.chain.concat(Gen.LESSON.chainRest).forEach((k, i) => {
-  const p = Nuc.get(k);
-  w((i + 1) + '. ' + t(p) + ' → ' + t(Nuc.daughter(p)) + ' + ' + Nuc.ptext(p.mode) + (i === 5 ? '  (the last link the student builds)' : ''));
-});
-w();
+{
+  const a = Nuc.get(Gen.LESSON.chain[0]), z = Nuc.daughter(Nuc.get(Gen.LESSON.chain[Gen.LESSON.chain.length - 1])), c = Steps.seriesCount(a, z);
+  w('**Count the decays** (the last card of Missing pieces): ' + t(a) + ' → … → ' + t(z) + ': mass number ' + a.A + ' − ' + z.A + ' = ' + (a.A - z.A) + ', ÷ 4 = **' + c.a + ' alpha**; ' +
+    a.Z + ' − ' + 2 * c.a + ' = ' + (a.Z - 2 * c.a) + ', and radon is ' + z.Z + ', so **' + c.b + ' beta**.');
+  w();
+}
 w('## Checkpoint 1 and the graded questions');
 w();
 w('Each checkpoint shows the core questions and two more drawn from the rest, in a random order with the choices shuffled. A wrong first Submit counts, is struck out with its own message, and the student picks again.');
@@ -83,7 +81,6 @@ w();
   Gen.set(seed).forEach((p, i) => {
     const ask = { d: 'the daughter', p: 'the parent', x: 'the particle' }[p.unknown];
     w((i + 1) + '. Given ' + Builder.given(p) + ', write ' + ask + ': **' + Builder.text(p) + '**');
-    if (p.follow) w('   - ' + Builder.followText(p) + ' **' + Builder.followWant(p) + '**');
   });
   w();
 });

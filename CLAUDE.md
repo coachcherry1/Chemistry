@@ -37,7 +37,7 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `chemistry/reactions/balancing-reaction-types-scorm/` | Balancing and reaction types: the same workbench with six type buttons, every reaction balanced and classified by one Check (synthesis, decomposition, single and double replacement, combustion, neutralization), 4 questions and 10 reactions ending with nitroglycerin (about 35 min). Package 2 of 4, one code base with package 1 |
 | `chemistry/reactions/predicting-products-scorm/` | Predicting products: single replacement by the activity series (salts, acids, cold water, halogens; no state symbols), double replacement by the solubility rules (a solid, or no reaction; states asked); each problem worked step by step beside the reference; 4 questions and 10 problems (about 40 min). Package 3 of 4. `chemistry/reactions/reference-sheet/` has the printable PDFs of the same reference (a full sheet, and an assessment sheet without the rules for using the tables) |
 | `chemistry/reactions/net-ionic-equations-scorm/` | Net ionic equations: two solutions poured together in a beaker drawn to scale (Shannon radii), the solid sinking, H⁺ + OH⁻ becoming HOH, spectators moving; every problem from the unbalanced molecular equation in five steps (balance, states, complete ionic, strike the spectators, net ionic or no reaction); 4 questions and 8 problems ending with Ba(OH)₂ + H₂SO₄ (about 45 min). Package 4 of 4 |
-| `chemistry/nuclear/alpha-beta-decay-scorm/` | Alpha and beta decay: review of protons, neutrons and electrons; predict, then watch the nucleus give off ⁴₂He or ⁰₋₁β; nuclear equations on a builder with the tally under the arrow (worked, faded, alone); alpha or beta, missing pieces, the uranium-238 chain; checkpoint 1, 4 questions and 10 graded equations (about 40 min). Package 1 of 2; the plan is `chemistry/nuclear/PLAN.md` |
+| `chemistry/nuclear/alpha-beta-decay-scorm/` | Alpha and beta decay: review of protons, neutrons and electrons; predict, then watch the nucleus give off ⁴₂He or ⁰₋₁β; nuclear equations on a builder with the tally under the arrow (worked, faded, alone); alpha or beta, missing pieces, counting the decays of a series; 15 graded questions: checkpoint 1, 4 questions and 7 equations (about 30 min). Package 1 of 2; the plan is `chemistry/nuclear/PLAN.md` |
 | `chemistry/nuclear/half-life-scorm/` | Half-life at whole half-lives, no equations: a sample decaying (dots, arrows and graph together), a half-life read off a graph, two curves on one graph; the teacher's arrows for amount left, amount at the start, time elapsed and the length of a half-life (grams, atoms or moles; answers in smaller units), fractions, percents and age, find the mistake, grams to atoms both ways, the daughter formed, with the decay equation; 13 graded problems, the worksheet's three-part problem last (about 50 min). Package 2 of 2 |
 
 **AP chemistry**
@@ -863,7 +863,7 @@ not the full page.
   `?step=set&seed=<n>&problem=<1 to 8>&rung=<1 to 5>` (or `&done`), `?step=quiz&seed=<n>`. Walkthrough: `MOTION=1` plays
   the beaker instead of reduced motion.
 
-## alpha-beta-decay-scorm (zip v2, SCHEMA 2) and half-life-scorm (zip v2, SCHEMA 2): the nuclear unit
+## alpha-beta-decay-scorm (zip v3, SCHEMA 3) and half-life-scorm (zip v2, SCHEMA 2): the nuclear unit
 
 - **The plan and the teacher's answers** are in `chemistry/nuclear/PLAN.md` (the answers win). Notation: the alpha particle
   ⁴₂He (⁴₂α also accepted and shown, since the class's tests write it), the beta particle ⁰₋₁β (never ⁰₋₁e); parent and
@@ -882,17 +882,17 @@ not the full page.
   from a percent and fraction left (`pctAge`, `fracLeft`), the grams of daughter formed (`daughter`), a second curve on the draw
   graph, and the `more` lesson step. **Saves stay under 4096 characters:** `persist()` leaves out the details of the oldest
   finished lesson steps when the save would pass 3900 (both walkthroughs check the size).
-- **Package 1 (alpha and beta decay):** 13 steps in 6 parts; 41 graded items: checkpoint 1 (4 questions), 4 more questions
-  (the atom included) and 10 equations × 3 (mass number, atomic number, symbol; the symbol counts when it is the element of
-  the atomic number typed) + 3 counts (neutrons, or electrons in a neutral atom, of the nuclide just built). The 10: 3
-  alpha and 3 beta daughters, a missing alpha and a missing beta particle, a parent worked backwards from each; no lesson
-  or question isotope. The teacher asked for a review of protons, neutrons and electrons (atoms and ions) at the start and
+- **v3 (package 1, the teacher: it took too long):** the uranium-238 chain step is gone (the decay-count card moved to the
+  end of Missing pieces, beside drawings of both ends of the series) and the graded part is **15 questions**: checkpoint 1
+  (4), the graded questions (4) and 7 equations; no count questions after the equations. The validator holds both limits.
+- **Package 1 (alpha and beta decay):** 12 steps in 6 parts; 15 graded questions, 29 points: checkpoint 1 (4 questions), 4
+  more questions (the atom included) and 7 equations × 3 (mass number, atomic number, symbol; the symbol counts when it is
+  the element of the atomic number typed). The 7: 2 alpha and 2 beta daughters, a missing particle (either kind), a parent
+  worked backwards from each kind; no lesson or question isotope. The teacher asked for a review of protons, neutrons and electrons (atoms and ions) at the start and
   in the graded set; no mole problems in this package. The builder: parent → daughter + particle, one unknown in a box
   (mass number, atomic number, symbol typed or tapped on the periodic table), the tally under the arrow (mass numbers add
   up, atomic numbers add up) live, marked in the lesson and only after the first Check in graded work; the three moves stay
-  on screen; a right equation plays its decay. A missing particle is never named under its box. The uranium-238 chain step
-  (the teacher: keep it) builds six links to radon-222 on a chart of mass number against atomic number, then draws the rest
-  to lead-206.
+  on screen; a right equation plays its decay. A missing particle is never named under its box.
 - **Package 2 (half-life):** 15 steps in 5 parts; 37 graded items: checkpoint 1 (4) and 13 problems (2 graph readings, 2
   amounts left, 1 at the start, 2 times elapsed, 2 half-lives (one in a smaller unit), 1 percent, fraction or age, atoms to
   grams (4 items), the daughter formed (4 items), and last the worksheet's three parts: half-lives, mass left, molar mass, atoms, and the decay equation on package 1's builder).

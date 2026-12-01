@@ -12,7 +12,7 @@
  * locked until then) and watches both decays; works every lesson equation
  * with a slip first (the alpha numbers swapped, the beta atomic number taken
  * down, the parent's symbol kept, a backwards one subtracted) and reads the
- * message each gets; builds the uranium chain. In the graded part it checks
+ * message each gets; counts the decays of a series. In the graded part it checks
  * that a choice is only selected until Submit answer, that a wrong answer is
  * struck out and must be put right, that an equation with an empty box is not
  * counted, misses some on purpose, reloads in the middle, and then checks what
@@ -240,24 +240,15 @@ const fakeLMS = () => {
   await build((w) => ({ A: w.A - 0 - 0 - 214 + 214 - 0, Z: w.Z - 2, S: 'Pb', re: /backwards, add/ }));
   await cardNext();
   await build((w) => ({ A: 4, Z: 2, S: 'He', re: /already match/ }));
-  await snap('backwards');
-  await next();
-
-  /* ---- chain */
-  for (let k = 0; k < 6; k++) {
-    if (k) await cardNext();
-    await build(null);
-  }
-  /* the last card: count the decays */
+  /* the last card: count the decays of a series (uranium-238 to radon-222) */
   await cardNext();
   await page.fill('.in-alpha', '16'); await page.fill('.in-beta', '0'); await page.click('.count-check');
   expect(/drop in the mass number/.test(await fbText()), 'the decay-count slip is not named');
   await page.fill('.in-alpha', '4'); await page.fill('.in-beta', '2'); await page.click('.count-check');
   expect(/Right/.test(await fbText()), 'the decay count is not accepted');
-  expect(await page.isVisible('.chart-box + .note'), 'the radon note does not show after the chain');
-  const nodes = await page.locator('.chart-svg .cnode').count();
-  expect(nodes === 15, 'the chain chart should show 15 nuclei from uranium-238 to lead-206, shows ' + nodes);
-  await snap('chain');
+  expect((await page.locator('.still-svg').count()) === 2, 'the count card should draw both ends of the series');
+  await snap('backwards');
+  expect(!(await page.evaluate(() => App.STEPS.some((s) => s.id === 'chain'))), 'the uranium chain step should be gone');
   await next();
 
   /* ---- graded questions */
@@ -271,7 +262,8 @@ const fakeLMS = () => {
   expect(Object.keys(await lms()).filter((k) => /interactions\.\d+\.id/.test(k)).length === 8, 'an empty Check was recorded');
   const total = await page.evaluate(() => App.totalItems());
   let missed = 0;
-  for (let i = 0; i < 10; i++) {
+  const COUNT = await page.evaluate(() => Gen.COUNT);
+  for (let i = 0; i < COUNT; i++) {
     if (i === 4) {
       const saved = (await lms())['cmi.suspend_data'] || '';
       expect(saved.length <= 4000, 'the save is ' + saved.length + ' characters, over the SCORM 1.2 limit');
@@ -312,7 +304,7 @@ const fakeLMS = () => {
   await page.click('text=Yes, start again');
   expect((await page.evaluate(() => App.state().att)) === 2, 'no second attempt');
   expect(+(await lms())['cmi.core.score.raw'] === raw, 'the best score was not kept');
-  expect((await page.evaluate(() => App.state().max)) >= 12, 'parts reached are not kept open');
+  expect((await page.evaluate(() => App.state().max >= App.STEPS.length - 1)), 'parts reached are not kept open');
 
   /* ---- standalone */
   const solo = await browser.newPage();

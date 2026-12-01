@@ -3,9 +3,9 @@
  *   Steps.review     protons, neutrons and electrons from a nuclear symbol (atoms and ions); the atom drawn
  *   Steps.identity   a nucleus drawn with its counts: write its nuclear symbol (picture to words)
  *   Steps.watchA/B   predict, then watch alpha (polonium-210) or beta (carbon-14) decay
- *   Steps.builds     a run of equations on the builder: worked, then faded, then alone
+ *   Steps.builds     a run of equations on the builder: worked, then faded, then alone (Missing pieces ends with
+ *                    counting the alpha and beta decays of a series, uranium-238 to radon-222)
  *   Steps.which      parent and daughter drawn: alpha or beta?
- *   Steps.chain      uranium-238 to radon-222, link by link, on a chart of mass number against atomic number
  *   Steps.quiz       graded choice questions: select, Submit answer (first Submit counts); a wrong answer is
  *                    struck out with its own feedback and the student picks again (no opt out)
  */
@@ -279,10 +279,18 @@ var Steps = (function () {
   }
 
   /* -------------------------------------------------- a run of equations */
-  function builds(list, intro) {
+  /* opts.count: [first, last] keys of a decay series: one more card at the end counts its alpha and beta decays */
+  function builds(list, opts) {
+    opts = opts || {};
     return function (host, st, cb) {
       st.w = st.w || list.map(function () { return {}; });
-      return cards(host, list.length, st, function (body, k, done, next) {
+      return cards(host, list.length + (opts.count ? 1 : 0), st, function (body, k, done, next) {
+        if (k === list.length) {
+          var a = Nuc.get(opts.count[0]), z = Nuc.daughter(Nuc.get(opts.count[1]));
+          var side = panel('The two ends of the series', null, [h('div', { class: 'fig-row' }, [Nucleus.still(a, { role: 'Start' }),
+            h('span', { class: 'fig-arrow', 'aria-hidden': 'true', text: '→ … →' }), Nucleus.still(z, { role: 'End' })])]);
+          return countCard(body, a, z, st, done, side, cb);
+        }
         var prob = list[k];
         var tag = prob.worked ? 'worked for you: press Play' : prob.given ? 'the ' + (prob.given[0] === 'A' ? 'mass number is' : 'atomic number is') + ' given' : 'your turn';
         var top = h('div', { class: 'card-tag' }, [h('b', { text: 'Equation ' + (k + 1) + ' of ' + list.length + ': ' }), tag]);
@@ -342,89 +350,7 @@ var Steps = (function () {
     }, cb);
   }
 
-  /* ---------------------------------------------------------------- chain */
-  /* where each label of the uranium chain sits: [dx, dy, anchor]; unlisted nodes are drawn without a label */
-  var CHAIN_LABEL = { 'U-238': [-8, 4, 'end'], 'Th-234': [-8, 4, 'end'], 'Pa-234': [0, 19, 'middle'], 'U-234': [0, -10, 'middle'],
-    'Th-230': [-8, 4, 'end'], 'Ra-226': [-8, 4, 'end'], 'Rn-222': [-8, 4, 'end'], 'Pb-206': [-8, 4, 'end'] };
-  /* built: how many links the student has made; rest: draw the rest of the chain, dashed, to lead-206 */
-  function chainChart(built, rest) {
-    var s = Nucleus.svgEl;
-    var W = 340, H = 330, x0 = 44, y0 = 290, zMin = 81, zMax = 93, aMin = 204, aMax = 240;
-    var X = function (z) { return x0 + (z - zMin) * (W - x0 - 14) / (zMax - zMin); };
-    var Y = function (a) { return y0 - (a - aMin) * (y0 - 20) / (aMax - aMin); };
-    var keys = Gen.LESSON.chain.concat(rest ? Gen.LESSON.chainRest : []);
-    var seq = keys.map(function (k) { return Nuc.get(k); });
-    var nodes = [seq[0]].concat(seq.map(function (p) { return Nuc.daughter(p); }));
-    var shownNodes = rest ? nodes.length : built + 1;
-    var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'nuc-svg chart-svg', role: 'img',
-      'aria-label': 'Chart of mass number against atomic number: ' + nodes.slice(0, shownNodes).map(function (o) { return Nuc.el(o.Z).name + '-' + o.A; }).join(', then ') });
-    svg.appendChild(s('defs', null, ['a', 'b'].map(function (m) {
-      return s('marker', { id: 'carr-' + m, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 8, markerHeight: 8, markerUnits: 'userSpaceOnUse', orient: 'auto' },
-        [s('path', { d: 'M0 0L10 5L0 10z', class: 'head-' + m })]);
-    })));
-    for (var z = zMin; z <= zMax; z++) {
-      svg.appendChild(s('line', { x1: X(z), y1: 20, x2: X(z), y2: y0, class: 'grid' }));
-      if (z % 2 === 0) svg.appendChild(s('text', { x: X(z), y: y0 + 15, 'text-anchor': 'middle', class: 'tick' }, [String(z)]));
-    }
-    for (var a = aMin; a <= aMax; a += 4) {
-      svg.appendChild(s('line', { x1: x0, y1: Y(a), x2: W - 14, y2: Y(a), class: 'grid' }));
-      svg.appendChild(s('text', { x: x0 - 5, y: Y(a) + 4, 'text-anchor': 'end', class: 'tick' }, [String(a)]));
-    }
-    svg.appendChild(s('text', { x: (x0 + W) / 2, y: H - 4, 'text-anchor': 'middle', class: 'axis' }, ['atomic number (protons)']));
-    svg.appendChild(s('text', { x: 12, y: (20 + y0) / 2, 'text-anchor': 'middle', class: 'axis', transform: 'rotate(-90 12 ' + ((20 + y0) / 2) + ')' }, ['mass number']));
-    seq.forEach(function (p, i) {
-      if (i + 1 >= shownNodes) return;
-      var d = nodes[i + 1], cls = i < built ? '' : 'rest';
-      /* from the edge of one dot to the edge of the next */
-      var x1 = X(p.Z), y1 = Y(p.A), x2 = X(d.Z), y2 = Y(d.A), L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L;
-      svg.appendChild(s('line', { x1: x1 + ux * 6, y1: y1 + uy * 6, x2: x2 - ux * 6, y2: y2 - uy * 6, class: 'cedge ' + p.mode + ' ' + cls, 'marker-end': 'url(#carr-' + p.mode + ')' }));
-    });
-    nodes.forEach(function (o, i) {
-      if (i >= shownNodes) return;
-      var cls = i <= built ? '' : 'rest', key = Nuc.symOf(o.Z) + '-' + o.A, at = CHAIN_LABEL[key];
-      svg.appendChild(s('circle', { cx: X(o.Z), cy: Y(o.A), r: i <= built ? 5 : 3.5, class: 'cnode ' + cls }));
-      if (at && (i <= built || key === 'Pb-206')) svg.appendChild(s('text', { x: X(o.Z) + at[0], y: Y(o.A) + at[1], 'text-anchor': at[2], class: 'clabel' }, [key]));
-    });
-    /* key, bottom right where the chain never goes */
-    var ky = y0 - 12;
-    svg.appendChild(s('line', { x1: W - 140, y1: ky, x2: W - 122, y2: ky, class: 'cedge a' }));
-    svg.appendChild(s('text', { x: W - 118, y: ky + 4, class: 'tick' }, ['alpha']));
-    svg.appendChild(s('line', { x1: W - 76, y1: ky, x2: W - 58, y2: ky, class: 'cedge b' }));
-    svg.appendChild(s('text', { x: W - 54, y: ky + 4, class: 'tick' }, ['beta']));
-    return svg;
-  }
-
-  function chain(host, st, cb) {
-    var keys = Gen.LESSON.chain;
-    st.w = st.w || keys.map(function () { return {}; });
-    var chartBox = h('div', { class: 'chart-box' });
-    var note = h('p', { class: 'note', hidden: true, text: 'Radon-222 is a gas. It seeps out of the ground into basements, where it keeps decaying: 8 alpha decays and 6 beta decays in all, from uranium-238 to lead-206, which is stable (it does not decay).' });
-    function paintChart() {
-      var done = 0;
-      while (done < keys.length && st.ok && st.ok[done]) done++;
-      chartBox.innerHTML = '';
-      chartBox.appendChild(chainChart(done, done >= keys.length));
-      note.hidden = done < keys.length;
-    }
-    var side = panel('The chain so far', 'each link you build is drawn', [chartBox, note]);
-    /* the last card: count the decays from the first parent to the last daughter, without the links */
-    var first = Nuc.get(keys[0]), last = Nuc.daughter(Nuc.get(keys[keys.length - 1]));
-    var c = cards(host, keys.length + 1, st, function (body, k, done, next) {
-      if (k === keys.length) return countCard(body, first, last, st, done, side, cb);
-      var p = Nuc.get(keys[k]);
-      body.appendChild(h('div', { class: 'card-tag' }, [h('b', { text: 'Link ' + (k + 1) + ' of ' + keys.length + ': ' }), p.name + ' gives off ' + (p.mode === 'a' ? 'an alpha particle.' : 'a beta particle.')]));
-      var b = Builder.create(body, { parent: keys[k], mode: p.mode, unknown: 'd' }, st.w[k], {
-        graded: false, scene: false, compact: true, onSave: cb.save,
-        onDone: function () { done(); paintChart(); }
-      });
-      b.root.querySelector('.bwork').appendChild(side);
-      body.querySelector('.bcol').appendChild(h('div', { class: 'btnrow' }, [next]));
-      return b;
-    }, cb);
-    paintChart();
-    return c;
-  }
-
+  /* ------------------------------------------------------- count a series */
   /* How many alpha and beta decays take one isotope to another? Alpha decays first: only they change the
      mass number (down 4 each). Then the betas: each alpha took 2 from the atomic number, each beta adds 1. */
   function seriesCount(p, d) { var a = (p.A - d.A) / 4; return { a: a, b: d.Z - (p.Z - 2 * a) }; }
@@ -454,7 +380,7 @@ var Steps = (function () {
       if (v.m >= 3) finish('Here it is. ' + why, 'tip');
       cb.save();
     }
-    body.appendChild(h('div', { class: 'card-tag' }, [h('b', { text: 'Count the decays: ' }), 'from ' + p.name + ' to ' + Nuc.el(d.Z).name + '-' + d.A + ', from the two symbols alone. Then check it against the chain.']));
+    body.appendChild(h('div', { class: 'card-tag' }, [h('b', { text: 'Count the decays: ' }), 'a series of alpha and beta decays takes ' + p.name + ' to ' + Nuc.el(d.Z).name + '-' + d.A + '. How many of each? Use the two symbols alone.']));
     var main = panel('How many of each?', 'use the two numbers only', [
       h('div', { class: 'eqline small' }, [Nuc.html(p.A, p.Z, p.sym), h('span', { class: 'op', text: '→ … →' }), Nuc.html(d.A, d.Z, d.sym)]),
       h('ul', { class: 'rules' }, [h('li', { text: 'Only alpha decay changes the mass number: 4 each.' }), h('li', { text: 'Each alpha takes 2 from the atomic number; each beta adds 1.' })]),
@@ -539,5 +465,5 @@ var Steps = (function () {
     return { show: showQ };
   }
 
-  return { seriesCount: seriesCount, review: review, identity: identity, watchA: watch('a'), watchB: watch('b'), builds: builds, which: which, chain: chain, quiz: quiz, fig: fig, chainChart: chainChart, WATCH: WATCH };
+  return { seriesCount: seriesCount, review: review, identity: identity, watchA: watch('a'), watchB: watch('b'), builds: builds, which: which, quiz: quiz, fig: fig, WATCH: WATCH };
 })();

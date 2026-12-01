@@ -1,5 +1,16 @@
 # Learning review: Alpha and Beta Decay
 
+## 2026-12-01, v3 (shortened at the teacher's request: it took too long)
+
+- **Removed:** the uranium-238 chain step (six links on a chart). Counting the decays of a series stays, as the last card of
+  Missing pieces with both ends of the series drawn beside it (check 3), so the exam's series question is still taught before
+  it is graded.
+- **Graded part cut to 15 questions:** checkpoint 1 (4), the graded questions (4) and 7 equations (2 alpha, 2 beta, a missing
+  particle, a parent worked backwards from each kind). The neutron and electron counts after equations are gone; the atom is
+  still retrieved in the graded questions (neutrons in uranium-235 always, electrons in an ion or reading a nucleus sometimes).
+- **What is weaker now (check 2):** fewer interleaved equations (7, not 10), so each kind is practised once or twice graded; a
+  missing particle is now one problem of either kind. Proposed fix if needed: none; the lesson still works each kind three times.
+
 ## 2026-11-30, v2 (audit against the 2025 nuclear chemistry test)
 
 - **Check 1:** radioactive is now defined as an unstable nucleus that gives off a particle to become more stable (the test's

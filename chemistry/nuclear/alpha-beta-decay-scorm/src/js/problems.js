@@ -44,18 +44,17 @@ var Gen = (function () {
     return Nuc.LIST.filter(function (n) { return n.mode === mode && !no[n.key]; }).map(function (n) { return n.key; });
   }
 
-  var COUNT = 10;
-  var KINDS = [['d', 'a'], ['d', 'a'], ['d', 'a'], ['d', 'b'], ['d', 'b'], ['d', 'b'], ['x', 'a'], ['x', 'b'], ['p', 'a'], ['p', 'b']];
+  /* 7 equations (the teacher: 15 graded questions in all, with the 4 of checkpoint 1 and the 4 graded questions) */
+  var COUNT = 7;
+  var KINDS = [['d', 'a'], ['d', 'a'], ['d', 'b'], ['d', 'b'], ['x', null], ['p', 'a'], ['p', 'b']];
 
   function set(seed) {
     var rand = UI.rng(UI.hash('set:' + seed));
     var pa = UI.shuffle(pool('a'), rand), pb = UI.shuffle(pool('b'), rand);
     var list = KINDS.map(function (k) {
-      return { unknown: k[0], mode: k[1], parent: (k[1] === 'a' ? pa : pb).shift(), follow: null };
+      var mode = k[1] || (rand() < 0.5 ? 'a' : 'b');
+      return { unknown: k[0], mode: mode, parent: (mode === 'a' ? pa : pb).shift(), follow: null };
     });
-    /* three counts, on equations where a nuclide is built */
-    var built = UI.shuffle(list.filter(function (p) { return p.unknown !== 'x'; }), rand);
-    built[0].follow = 'n'; built[1].follow = 'n'; built[2].follow = 'e';
     var order;
     do { order = UI.shuffle(list, rand); } while (order[0].unknown !== 'd');
     order.forEach(function (p, i) { p.id = 'p' + (i + 1); });

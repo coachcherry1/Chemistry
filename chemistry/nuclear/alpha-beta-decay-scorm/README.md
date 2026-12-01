@@ -1,17 +1,17 @@
 # Alpha and Beta Decay (honors chemistry, SCORM 1.2)
 
 Students predict the daughter of alpha and beta decay and write the nuclear equation. Part of the nuclear unit
-(`../PLAN.md`); package 2 is `../half-life-scorm/`. About 40 minutes.
+(`../PLAN.md`); package 2 is `../half-life-scorm/`. About 30 minutes.
 
 **Web version (GitHub Pages, once merged into `main`):**
 https://coachcherry1.github.io/Chemistry/chemistry/nuclear/alpha-beta-decay-scorm/src/index.html
 
-**Schoology:** upload `dist/alpha-beta-decay-v2.zip` as a SCORM package. It reports a score from 0 to 100
+**Schoology:** upload `dist/alpha-beta-decay-v3.zip` as a SCORM package. It reports a score from 0 to 100
 (`cmi.core.score.raw`) and marks itself completed at the results screen; no mastery score. Retakes keep the best score.
 
 ## What students do
 
-13 steps in 6 parts.
+12 steps in 6 parts.
 
 1. **The atom (review):** protons, neutrons and electrons from a nuclear symbol, atoms and ions (worked, then the protons
    given, then alone); the atom is drawn from the counts. Then picture to symbol: a nucleus drawn with its counts, write
@@ -21,10 +21,10 @@ https://coachcherry1.github.io/Chemistry/chemistry/nuclear/alpha-beta-decay-scor
 3. **Beta decay:** predict carbon-14's mass number, watch a neutron become a proton and the electron leave as ⁰₋₁β.
    Three more equations, faded the same way. **Checkpoint 1** (4 graded questions).
 4. **Mixed and backwards:** alpha or beta? from a parent and its daughter (6 cards); missing pieces (a parent worked
-   backwards, a missing particle); the uranium-238 chain to radon-222, link by link on a chart of mass number against
-   atomic number, then the rest of the chain to lead-206; then count the decays from the first and last symbols alone (only
-   alpha changes the mass number, 4 each; then betas make up the atomic number).
-5. **Graded:** 4 questions (the atom included) and 10 equations.
+   backwards, a missing particle), ending with counting the decays of a series from its first and last symbols
+   (uranium-238 to radon-222: only alpha changes the mass number, 4 each; then betas make up the atomic number).
+   The uranium-238 chain step was removed in v3 (the teacher: the activity took too long).
+5. **Graded:** 4 questions (the atom included) and 7 equations.
 6. **Results.**
 
 **The builder:** parent → daughter + particle, the unknown typed in a box (mass number on top, atomic number below, the
@@ -34,15 +34,15 @@ atomic numbers add up, the atomic number decides the element. A right equation p
 
 ## Grading
 
-41 items: checkpoint 1 (4), the graded questions (4; one is always a decay series to count, thorium-232 to lead-208), 10 equations × 3 (mass number, atomic number, symbol: the symbol
-counts when it is the element of the atomic number typed, so one slip is not charged twice) and 3 counts (neutrons, or
-electrons in a neutral atom, of the nuclide just built). The first Submit on each counts. A wrong choice is struck out
+15 graded questions (the teacher's limit, v3): checkpoint 1 (4), the graded questions (4; one is always a decay series to
+count, thorium-232 to lead-208) and 7 equations. Each equation is worth 3 points (mass number, atomic number, symbol: the
+symbol counts when it is the element of the atomic number typed, so one slip is not charged twice), so the score is out of
+29 points. The first Submit on each counts. A wrong choice is struck out
 with its own message and the student picks again; a wrong equation is fixed before going on (Show me after three
 misses). An equation with an empty box is not an answer and is not counted.
 
-The 10 equations: 3 alpha daughters, 3 beta daughters, a missing alpha particle, a missing beta particle, a parent
-worked backwards from each. No isotope from the lesson or the questions is used. Every equation and every count is
-recorded as a `cmi.interactions` entry.
+The 7 equations: 2 alpha daughters, 2 beta daughters, a missing particle (alpha or beta), a parent worked backwards from
+each kind. No isotope from the lesson or the questions is used. Every point is recorded as a `cmi.interactions` entry.
 
 ## Teacher's choices
 
@@ -54,13 +54,13 @@ recorded as a `cmi.interactions` entry.
   the electron leaves. The validator fails on any of those words in student text.
 - A review of protons, neutrons and electrons opens the activity and comes back in the graded set. No mole problems here
   (they are in the half-life package).
-- The uranium-238 chain step stays.
+- The uranium-238 chain step was removed in v3, and the graded part cut to 15 questions (the teacher: too long).
 
 ## Teacher links
 
 - `src/index.html?step=<id or number>` opens any step (ids: review, identity, watchA, buildA, watchB, buildB, quizA,
-  which, backwards, chain, quizF, set, results).
-- `?step=set&seed=<n>&problem=<1 to 10>` opens a student's equation (the seed is in their saved state); add `&done`
+  which, backwards, quizF, set, results).
+- `?step=set&seed=<n>&problem=<1 to 7>` opens a student's equation (the seed is in their saved state); add `&done`
   for it finished.
 
 ## Files

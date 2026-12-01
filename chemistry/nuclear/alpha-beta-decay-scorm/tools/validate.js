@@ -218,20 +218,21 @@ function slipsFor(p) {
 /* ----------------------------------------------------------------- the sets */
 const no = Gen.lessonKeys();
 Gen.QUIZ_USES.forEach((k) => { no[k] = 1; if (!Nuc.get(k)) fail('question isotope ' + k + ' is not in the model'); });
-const want = { 'd:a': 3, 'd:b': 3, 'x:a': 1, 'x:b': 1, 'p:a': 1, 'p:b': 1 };
+const want = { 'd:a': 2, 'd:b': 2, 'p:a': 1, 'p:b': 1 };
 for (let seed = 1; seed <= 400; seed++) {
   const set = Gen.set(seed);
   if (set.length !== Gen.COUNT) { fail('seed ' + seed + ': ' + set.length + ' equations'); continue; }
   const count = {};
   set.forEach((p) => { const k = p.unknown + ':' + p.mode; count[k] = (count[k] || 0) + 1; });
   Object.keys(want).forEach((k) => { if (count[k] !== want[k]) fail('seed ' + seed + ': ' + (count[k] || 0) + ' of kind ' + k); });
+  if ((count['x:a'] || 0) + (count['x:b'] || 0) !== 1) fail('seed ' + seed + ': one missing particle');
   if (set[0].unknown !== 'd') fail('seed ' + seed + ': starts with a backwards or missing-particle equation');
   const parents = set.map((p) => p.parent);
   if (new Set(parents).size !== parents.length) fail('seed ' + seed + ': a parent is repeated');
   parents.forEach((k) => { if (no[k]) fail('seed ' + seed + ': ' + k + ' is used in the lesson or the questions'); });
   set.forEach((p) => { if (Nuc.get(p.parent).mode !== p.mode) fail('seed ' + seed + ': ' + p.parent + ' does not decay by ' + p.mode); });
   const f = set.filter((p) => p.follow);
-  if (f.length !== 3 || f.some((p) => p.unknown === 'x') || f.filter((p) => p.follow === 'n').length !== 2) fail('seed ' + seed + ': counts must be 2 neutrons and 1 electrons, on built nuclides');
+  if (f.length) fail('seed ' + seed + ': no count questions after the equations (the teacher cut the graded part to 15 questions)');
   if (new Set(set.map((p) => p.id)).size !== set.length) fail('seed ' + seed + ': ids repeat');
   ['A', 'F'].forEach((w) => {
     const qs = Gen.quiz(seed, w);
@@ -283,6 +284,8 @@ if (!/prob\.unknown === 'x' \? 'particle'/.test(fs.readFileSync(path.join(SRC, '
 
 /* ------------------------------------------------------------------ steps */
 const ids = App.STEPS.map((s) => s.id);
+if (ids.indexOf('chain') >= 0) fail('the uranium chain step was removed at the teacher\'s request');
+if (Gen.COUNT + 2 * Gen.QUIZ !== 15) fail('15 graded questions in all: checkpoint 1, the graded questions and the equations');
 if (new Set(ids).size !== ids.length) fail('step ids repeat');
 if (App.STEPS[App.STEPS.length - 1].kind !== 'results') fail('the last step is the results');
 
