@@ -53,8 +53,8 @@
      "title": "Transition metals and Roman numerals",
      "tier": "core",
      "learn": [
-      "yt_steph_multi",
-      "khan_ionic"
+      "yt_dewitt_trans",
+      "yt_dewitt_trans2"
      ],
      "practice": [
       "tm-builder",
@@ -67,9 +67,7 @@
      "title": "Polyatomic ions: learn the class list, then use it",
      "tier": "core",
      "learn": [
-      "yt_oct_poly",
-      "yt_balc_poly1",
-      "yt_balc_poly2"
+      "yt_oct_poly"
      ],
      "practice": [
       "gap:G3",
@@ -83,8 +81,7 @@
      "tier": "core",
      "learn": [
       "yt_dewitt_cov",
-      "yt_sci_cov",
-      "yt_berkey_cov"
+      "yt_sci_cov"
      ],
      "practice": [
       "ionic-covalent"
@@ -95,7 +92,7 @@
      "title": "Ionic or covalent? Choosing the rules",
      "tier": "core",
      "learn": [
-      "yt_mrj_mixed"
+      "yt_causey_naming"
      ],
      "practice": [
       "ionic-covalent",
@@ -108,8 +105,7 @@
      "title": "Acids: binary acids and oxyacids",
      "tier": "core",
      "learn": [
-      "yt_oct_acids",
-      "yt_chad_acids"
+      "yt_oct_acids"
      ],
      "practice": [
       "acids"
@@ -121,7 +117,7 @@
      "title": "Mixed naming of all four kinds",
      "tier": "core",
      "learn": [
-      "yt_causey_acids"
+      "yt_maribel_naming"
      ],
      "practice": [
       "acids"
@@ -162,7 +158,8 @@
      "title": "Molar mass of elements and compounds",
      "tier": "core",
      "learn": [
-      "yt_khan_mole",
+      "yt_dewitt_mm",
+      "yt_breslyn_mm",
       "os_3_1"
      ],
      "practice": [
@@ -186,8 +183,7 @@
      "title": "Grams, moles and particles",
      "tier": "core",
      "learn": [
-      "yt_dewitt_atoms",
-      "yt_cash_conv"
+      "yt_dewitt_atoms"
      ],
      "practice": [
       "mole-single",
@@ -199,8 +195,7 @@
      "title": "Liters of a gas at STP",
      "tier": "core",
      "learn": [
-      "yt_dewitt_stp",
-      "yt_cash_stp"
+      "yt_dewitt_stp"
      ],
      "practice": [
       "mole-conv"
@@ -212,7 +207,7 @@
      "title": "The mole map: multi-step conversions",
      "tier": "core",
      "learn": [
-      "yt_siebert_multi"
+      "yt_breslyn_map"
      ],
      "practice": [
       "mole-conv"
@@ -282,8 +277,8 @@
      "title": "The five reaction types",
      "tier": "core",
      "learn": [
-      "yt_bruck_types",
-      "yt_boss_types"
+      "yt_teacherspet_types",
+      "yt_isaacs_types"
      ],
      "practice": [
       "balance-types",
@@ -304,8 +299,7 @@
      "title": "The activity series and single replacement",
      "tier": "core",
      "learn": [
-      "yt_oct_single",
-      "yt_jd_single"
+      "yt_oct_single"
      ],
      "practice": [
       "predict"
@@ -318,8 +312,7 @@
      "tier": "core",
      "learn": [
       "yt_causey_sol",
-      "yt_crash_double",
-      "yt_jd_double"
+      "yt_crash_double"
      ],
      "practice": [
       "predict"
@@ -361,7 +354,6 @@
      "tier": "core",
      "learn": [
       "yt_oct_stoich",
-      "yt_cash_ratio",
       "os_4_3"
      ],
      "practice": [
@@ -397,8 +389,8 @@
      "title": "BCA tables in moles",
      "tier": "core",
      "learn": [
-      "yt_bca1",
-      "yt_bca2",
+      "yt_swartz_bca",
+      "yt_kent_ice",
       "chemedx_bca"
      ],
      "practice": [
@@ -411,7 +403,7 @@
      "title": "BCA tables starting from grams",
      "tier": "core",
      "learn": [
-      "yt_bca3",
+      "yt_chad_lr",
       "os_4_4"
      ],
      "practice": [

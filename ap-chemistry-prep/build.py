@@ -18,6 +18,11 @@ CHECKED = "December 1, 2026"
 
 sims = json.load(open(os.path.join(HERE, "sims.json")))
 res = json.load(open(os.path.join(HERE, "resources.json")))
+def _views(n):
+    return "%.1fM" % (n / 1e6) if n >= 1e6 else "%dk" % round(n / 1e3)
+for _r in res.values():   # every video shows its view count beside the channel (all are at least 25,000)
+    if _r.get("type") == "video" and _r.get("views"):
+        _r["by"] = "%s, %s views" % (_r["by"], _views(_r["views"]))
 plan = json.load(open(os.path.join(HERE, "plan.json")))
 bykey = {s["key"]: s for s in sims}
 EXTRAS = {4: ["yt_khan_lr", "yt_dewitt_lr", "yt_oct_lr"]}
@@ -151,15 +156,15 @@ open(os.path.join(HERE, "OUTLINE.md"), "w").write("\n".join(L))
 
 # ---------------------------------------------------------------- 3. RESOURCES.md
 R = ["# Videos, reading and simulations to link", "",
-     "Every link below was checked on %s: the page loads, and each YouTube video's title and channel were read back from YouTube. "
+     "Every link below was checked on %s: the page loads, and each YouTube video's title and channel were read back from YouTube, and its view count was read on December 1, 2026 (every video listed has at least 25,000 views). "
      "I did not watch the videos, so **preview before you assign one**; channels differ in pace and style. Where two videos teach the same "
      "thing, the first is my first pick." % CHECKED, "",
      "- **Reading:** OpenStax Chemistry 2e is a free online textbook (Chapter 2 formulas and nomenclature, 3 the mole, 4 reactions and "
      "stoichiometry). It is written for a college course, so use it as a reference page, not as required reading.",
      "- **Naming conventions differ.** Online videos often use Roman numerals for different metals than your class does (you count Sn and Pb as "
      "transition metals; Ag and Zn never take one), and some teach a polyatomic ion list that is longer than yours. Say so on the Schoology page.",
-     "- **No online video matches your BCA tables exactly.** The three BCA videos use the same Before, Change, After layout; check the notation "
-     "against yours. This is the strongest reason to build G1.",
+     "- **No online video matches your BCA tables exactly, and few BCA videos have 25,000 views.** Only one true BCA video clears the bar (Swartz Creek); "
+     "the others are ICE-box or general limiting-reactant videos with the same idea. Check the notation against yours. This is the strongest reason to build G1.",
      "- **Gaps in this list:** no video yet for ion charges from the periodic table (1.1), and nothing for predicting synthesis, decomposition "
      "or combustion products (3.4). I would rather ask you for your favourites than guess.", ""]
 for u in plan["units"]:
