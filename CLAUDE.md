@@ -604,6 +604,22 @@ not the full page.
 - **Files:** `data.js` (`Lab.make`, `Lab.run`), `scene.js` (bench, boat, bottle, crystals), `lens.js` (the lattice), `app.js`, `picker.js`, `scorm.js`, `util.js`. Teacher links:
   `?seed=<n>`, `?step=<n>` and `?step=<n>&k=<heating>`. Walkthrough, layout and validator in `tools/`.
 
+## ap-chemistry-prep (a materials folder, not a package; version 0.1, for the teacher's review)
+
+- **What it is:** the plan for the spring program that prepares freshmen to take AP Chemistry as sophomores (early February to an entrance exam in the second half of
+  April, mostly self-paced): four units (nomenclature, moles, reactions, stoichiometry), a 12-week schedule, an entrance exam blueprint, a Schoology course map, a numbered
+  `schoology-upload/` folder of the zips and handouts to upload, and verified links (videos, OpenStax Chemistry 2e pages, PhET sims). It is not on the index page.
+- **One source, generated documents:** `sims.json` (every package used, with its source zip, minutes and grading), `resources.json` (the links) and `plan.json`
+  (units, topics, targets) feed `build.py`, which writes `OUTLINE.md`, `RESOURCES.md`, `SCHOOLOGY-COURSE-MAP.md`, the inventory tables inside `SIMULATIONS.md`,
+  `upload-manifest.csv` and `schoology-upload/`. Hand-written: `README.md`, `SCHEDULE.md`, `ENTRANCE-EXAM.md` and the gap text in `SIMULATIONS.md`.
+  `make-docx.sh` (pandoc) builds `AP-Prep-Outline.docx`. `build.py` also writes `apprep-data.json` (units, schedule, resources, sims), which `tools/build_index.py` inlines into the root index as the **AP Prep** tab (`tools/apprep.js`, `tools/apprep.css`): Outline, Schedule, and Test simulations (preview at Chromebook size, mark Works or Needs fixing, notes kept in the browser, copy or download a report). **After any change to the prep folder run `build.py`, then `python3 tools/build_index.py`.** **After rebuilding any zip used there, run `python3 ap-chemistry-prep/build.py`** so `schoology-upload/` holds the newest one.
+- **Teacher's course details used:** stoichiometry uses **BCA tables** for limiting reactants (no online source matches; gap G1); nomenclature covers ionic, transition metals,
+  polyatomic ions, covalent and acids; moles are atoms, particles, liters at STP and grams; reactions are writing, predicting, types, solubility rules and the activity series.
+  Net ionic equations, empirical and molecular formulas, hydrates, molarity and the virtual labs are **stretch** only.
+- **Gaps (simulations not built yet):** G1 BCA tables (top priority), G2 mole ratio chains, G3 polyatomic ion drill, G4 writing equations from words, G5 predicting synthesis,
+  decomposition and combustion products, G6 percent yield. The packages' zips are never edited here, only copied.
+- Videos were checked by reading their titles and channels back from YouTube, not watched; the README of the folder lists the decisions waiting on the teacher.
+
 ## mole-conversions-scorm (zip v4, SCHEMA 2) and mole-conversions-molarity-scorm (zip v3, SCHEMA 2)
 
 - **Key objective:** fluency with mole conversions by dimensional analysis (no story problems), in the style of the

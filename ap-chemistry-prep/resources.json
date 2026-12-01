@@ -1,0 +1,310 @@
+{
+ "yt_dave_ionic": {
+  "type": "video",
+  "by": "Professor Dave Explains",
+  "title": "Naming Ionic Compounds",
+  "url": "https://www.youtube.com/watch?v=mKo72RnN37E",
+  "views": 1264329
+ },
+ "yt_crash_ionic": {
+  "type": "video",
+  "by": "Crash Chemistry Academy",
+  "title": "Naming Ionic Compounds, a tutorial",
+  "url": "https://www.youtube.com/watch?v=dzjkBan26tQ",
+  "views": 27087
+ },
+ "yt_oct_poly": {
+  "type": "video",
+  "by": "The Organic Chemistry Tutor",
+  "title": "How to Memorize The Polyatomic Ions - Formulas, Charges, Naming",
+  "url": "https://www.youtube.com/watch?v=FXBEh7nd9KQ",
+  "views": 2219557
+ },
+ "yt_dewitt_cov": {
+  "type": "video",
+  "by": "Tyler DeWitt",
+  "title": "Naming Covalent Molecular Compounds",
+  "url": "https://www.youtube.com/watch?v=DejkvR4pvRw",
+  "views": 2072317
+ },
+ "yt_sci_cov": {
+  "type": "video",
+  "by": "The Science Classroom",
+  "title": "How to Name Covalent Compounds",
+  "url": "https://www.youtube.com/watch?v=g6DVK-oaTvM",
+  "views": 42484
+ },
+ "yt_oct_acids": {
+  "type": "video",
+  "by": "The Organic Chemistry Tutor",
+  "title": "How To Name Acids - The Fast & Easy Way!",
+  "url": "https://www.youtube.com/watch?v=VhgpkmAaiAk",
+  "views": 1199747
+ },
+ "yt_oct_mole": {
+  "type": "video",
+  "by": "The Organic Chemistry Tutor",
+  "title": "Avogadro's Number, The Mole, Grams, Atoms, Molar Mass Calculations - Introduction",
+  "url": "https://www.youtube.com/watch?v=74-X94OP2XI",
+  "views": 4159530
+ },
+ "yt_causey_mole": {
+  "type": "video",
+  "by": "Mr. Causey",
+  "title": "How to Use the Mole and Avogadro's Number",
+  "url": "https://www.youtube.com/watch?v=wrGhyhgwODo",
+  "views": 185632
+ },
+ "yt_dewitt_atoms": {
+  "type": "video",
+  "by": "Tyler DeWitt",
+  "title": "Converting Between Moles, Atoms, and Molecules",
+  "url": "https://www.youtube.com/watch?v=HMAOrGpkTsQ",
+  "views": 2505044
+ },
+ "yt_dewitt_stp": {
+  "type": "video",
+  "by": "Tyler DeWitt",
+  "title": "Converting Between Moles and Liters of a Gas at STP",
+  "url": "https://www.youtube.com/watch?v=Y8e7T09SKZ0",
+  "views": 942724
+ },
+ "yt_oct_balance": {
+  "type": "video",
+  "by": "The Organic Chemistry Tutor",
+  "title": "How To Balance Chemical Equations",
+  "url": "https://www.youtube.com/watch?v=iUARzSxcKzk",
+  "views": 1138541
+ },
+ "yt_oct_single": {
+  "type": "video",
+  "by": "The Organic Chemistry Tutor",
+  "title": "Predicting Products of Single Replacement Reactions",
+  "url": "https://www.youtube.com/watch?v=s4OFBa7Uans",
+  "views": 73792
+ },
+ "yt_causey_sol": {
+  "type": "video",
+  "by": "Mr. Causey",
+  "title": "Solubility Rules and Predicting Reactions",
+  "url": "https://www.youtube.com/watch?v=2XRGrBvQTU8",
+  "views": 83037
+ },
+ "yt_crash_double": {
+  "type": "video",
+  "by": "Crash Chemistry Academy",
+  "title": "How to predict products for double replacement (precipitate) reactions",
+  "url": "https://www.youtube.com/watch?v=kAXEhd6DhLM",
+  "views": 30346
+ },
+ "yt_oct_stoich": {
+  "type": "video",
+  "by": "The Organic Chemistry Tutor",
+  "title": "Stoichiometry Basic Introduction, Mole to Mole, Grams to Grams, Mole Ratio Practice Problems",
+  "url": "https://www.youtube.com/watch?v=7Cfq0ilw7ps",
+  "views": 5878703
+ },
+ "yt_crash_stoich": {
+  "type": "video",
+  "by": "Crash Chemistry Academy",
+  "title": "Stoichiometry Tutorial: Step by Step Video + review problems explained",
+  "url": "https://www.youtube.com/watch?v=XnfATaoubzA",
+  "views": 1774488
+ },
+ "yt_khan_lr": {
+  "type": "video",
+  "by": "Khan Academy",
+  "title": "Stoichiometry: Limiting reagent (older Sal Khan lesson, not a BCA table)",
+  "url": "https://www.youtube.com/watch?v=rESzyhPOJ7I",
+  "views": 1791201
+ },
+ "yt_dewitt_lr": {
+  "type": "video",
+  "by": "Tyler DeWitt",
+  "title": "Limiting Reactant Practice Problem (Advanced) (not a BCA table)",
+  "url": "https://www.youtube.com/watch?v=N0dTXcoHI-I",
+  "views": 892677
+ },
+ "yt_oct_lr": {
+  "type": "video",
+  "by": "The Organic Chemistry Tutor",
+  "title": "Stoichiometry - Limiting & Excess Reactant, Theoretical & Percent Yield",
+  "url": "https://www.youtube.com/watch?v=CK2yK_JTUH4",
+  "views": 3030214
+ },
+ "yt_bens_yield": {
+  "type": "video",
+  "by": "Ben's Chem Videos",
+  "title": "Limiting Reagent, Theoretical Yield, and Percent Yield",
+  "url": "https://www.youtube.com/watch?v=P2TKgSiPj1U",
+  "views": 258263
+ },
+ "os_2_4": {
+  "type": "text",
+  "by": "OpenStax Chemistry 2e",
+  "title": "2.4 Chemical Formulas",
+  "url": "https://openstax.org/books/chemistry-2e/pages/2-4-chemical-formulas"
+ },
+ "os_2_6": {
+  "type": "text",
+  "by": "OpenStax Chemistry 2e",
+  "title": "2.6 Ionic and Molecular Compounds",
+  "url": "https://openstax.org/books/chemistry-2e/pages/2-6-ionic-and-molecular-compounds"
+ },
+ "os_2_7": {
+  "type": "text",
+  "by": "OpenStax Chemistry 2e",
+  "title": "2.7 Chemical Nomenclature",
+  "url": "https://openstax.org/books/chemistry-2e/pages/2-7-chemical-nomenclature"
+ },
+ "os_3_1": {
+  "type": "text",
+  "by": "OpenStax Chemistry 2e",
+  "title": "3.1 Formula Mass and the Mole Concept",
+  "url": "https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept"
+ },
+ "os_3_2": {
+  "type": "text",
+  "by": "OpenStax Chemistry 2e",
+  "title": "3.2 Determining Empirical and Molecular Formulas (stretch)",
+  "url": "https://openstax.org/books/chemistry-2e/pages/3-2-determining-empirical-and-molecular-formulas"
+ },
+ "os_4_1": {
+  "type": "text",
+  "by": "OpenStax Chemistry 2e",
+  "title": "4.1 Writing and Balancing Chemical Equations",
+  "url": "https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations"
+ },
+ "os_4_2": {
+  "type": "text",
+  "by": "OpenStax Chemistry 2e",
+  "title": "4.2 Classifying Chemical Reactions (precipitation, acid-base, redox: different categories from our five types)",
+  "url": "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions"
+ },
+ "os_4_3": {
+  "type": "text",
+  "by": "OpenStax Chemistry 2e",
+  "title": "4.3 Reaction Stoichiometry",
+  "url": "https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry"
+ },
+ "os_4_4": {
+  "type": "text",
+  "by": "OpenStax Chemistry 2e",
+  "title": "4.4 Reaction Yields (limiting reactant and percent yield)",
+  "url": "https://openstax.org/books/chemistry-2e/pages/4-4-reaction-yields"
+ },
+ "os_9_3": {
+  "type": "text",
+  "by": "OpenStax Chemistry 2e",
+  "title": "9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions (optional, for gas volumes)",
+  "url": "https://openstax.org/books/chemistry-2e/pages/9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions"
+ },
+ "phet_balance": {
+  "type": "ext",
+  "by": "PhET Interactive Simulations, University of Colorado",
+  "title": "Balancing Chemical Equations",
+  "url": "https://phet.colorado.edu/en/simulations/balancing-chemical-equations"
+ },
+ "phet_rpl": {
+  "type": "ext",
+  "by": "PhET Interactive Simulations, University of Colorado",
+  "title": "Reactants, Products and Leftovers",
+  "url": "https://phet.colorado.edu/en/simulations/reactants-products-and-leftovers"
+ },
+ "chemedx_bca": {
+  "type": "teacher",
+  "by": "ChemEd Xchange",
+  "title": "Using Visual BCA Tables to Teach Limiting Reactants",
+  "url": "https://www.chemedx.org/blog/using-visual-bca-tables-teach-limiting-reactants"
+ },
+ "chemedx_rethink": {
+  "type": "teacher",
+  "by": "ChemEd Xchange",
+  "title": "Rethinking Stoichiometry",
+  "url": "https://www.chemedx.org/blog/rethinking-stoichiometry"
+ },
+ "yt_dewitt_trans": {
+  "type": "video",
+  "by": "Tyler DeWitt",
+  "title": "Naming Ionic Compounds with Transition Metals Introduction",
+  "url": "https://www.youtube.com/watch?v=Rq0A-AHdB74",
+  "views": 2506679
+ },
+ "yt_dewitt_trans2": {
+  "type": "video",
+  "by": "Tyler DeWitt",
+  "title": "Naming Ionic Compounds with Transition Metals Practice Problems",
+  "url": "https://www.youtube.com/watch?v=8KSWRy2MMyM",
+  "views": 989971
+ },
+ "yt_causey_naming": {
+  "type": "video",
+  "by": "Mr. Causey",
+  "title": "The Easiest Way to Name Ionic & Covalent Compounds",
+  "url": "https://www.youtube.com/watch?v=9XUsOLaz3zY",
+  "views": 791955
+ },
+ "yt_maribel_naming": {
+  "type": "video",
+  "by": "Melissa Maribel",
+  "title": "Naming Ionic and Molecular Compounds | How to Pass Chem",
+  "url": "https://www.youtube.com/watch?v=nijb6UMvZuE",
+  "views": 3432608
+ },
+ "yt_dewitt_mm": {
+  "type": "video",
+  "by": "Tyler DeWitt",
+  "title": "How to Calculate Molar Mass Practice Problems",
+  "url": "https://www.youtube.com/watch?v=Qflq48Foh2w",
+  "views": 1712338
+ },
+ "yt_breslyn_mm": {
+  "type": "video",
+  "by": "Wayne Breslyn (Dr. B.)",
+  "title": "How to Calculate Molar Mass (Molecular Weight)",
+  "url": "https://www.youtube.com/watch?v=o3MMBO8WxjY",
+  "views": 2633755
+ },
+ "yt_breslyn_map": {
+  "type": "video",
+  "by": "Wayne Breslyn (Dr. B.)",
+  "title": "Convert from Moles to Grams, Liters, and Molecules",
+  "url": "https://www.youtube.com/watch?v=1U6BnjlVaLk",
+  "views": 63468
+ },
+ "yt_teacherspet_types": {
+  "type": "video",
+  "by": "Teacher's Pet",
+  "title": "Types of Chemical Reactions",
+  "url": "https://www.youtube.com/watch?v=M96tUDiZ5DQ",
+  "views": 293191
+ },
+ "yt_isaacs_types": {
+  "type": "video",
+  "by": "IsaacsTEACH",
+  "title": "Chemistry 6.4 Types of Chemical Reactions",
+  "url": "https://www.youtube.com/watch?v=aAWcCQB75d0",
+  "views": 159232
+ },
+ "yt_swartz_bca": {
+  "type": "video",
+  "by": "Swartz Creek Chemistry",
+  "title": "Limiting Reactant BCA",
+  "url": "https://www.youtube.com/watch?v=zTunuEO40ZU",
+  "views": 33868
+ },
+ "yt_kent_ice": {
+  "type": "video",
+  "by": "kentchemistry.com",
+  "title": "Stoichiometry- Limiting Reagent (ICE Box)",
+  "url": "https://www.youtube.com/watch?v=HQ4ZMWcGK1g",
+  "views": 27771
+ },
+ "yt_chad_lr": {
+  "type": "video",
+  "by": "Chad's Prep",
+  "title": "Limiting Reactant Problems | Stoichiometry | 3.4 General Chemistry",
+  "url": "https://www.youtube.com/watch?v=k0pd4KhxvyQ",
+  "views": 49654
+ }
+}

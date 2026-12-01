@@ -1,0 +1,31 @@
+file in schoology-upload,unit,tier,title,grading,student minutes,source in the repository,bytes,sha256 (first 12)
+U0-01-periodic-table-speed-drill-36.zip,0,Skills check,Periodic Table Speed Drill (elements 1-36),Completion,8,to-merge/Honors Chemistry/Atomic Structure and History/periodic-table-speed-drill-36-scorm.zip,9742,e4c8945dc2dd
+U0-02-sig-fig-counting.zip,0,Skills check,Significant Figures: Counting,Completion,10,to-merge/Honors Chemistry/Math and Measurements/sig-fig-counting-scorm.zip,5982,d1bc7cbfd337
+U0-03-sig-fig-calculations-simple.zip,0,Skills check,Significant Figures: Calculations (simple),Completion,15,to-merge/Honors Chemistry/Math and Measurements/sig-fig-calculations-simple-scorm.zip,7023,f35ecd44e01d
+U0-04-dimensional-analysis-student-picks.zip,0,Skills check,Dimensional Analysis: student picks the level,Completion,20,to-merge/Honors Chemistry/Math and Measurements/DimAnalysis-0-All-Levels-Student-Picks-scorm.zip,25844,6e7c7f35336a
+U1-01-ion-formation-practice.zip,1,Core,Ion Formation Practice,Completion,10,to-merge/Honors Chemistry/Electrons/ion-formation-practice-scorm.zip,11599,ff01dd7415ef
+U1-02-ion-charge-compound-ratio-practice.zip,1,Core,Ion Charge and Compound Ratio Practice,Completion,10,to-merge/Honors Chemistry/Electrons/ion-charge-compound-ratio-practice-scorm.zip,12547,5ba0cb35a29c
+U1-03-binary-ionic-compound-builder.zip,1,Core,Binary Ionic Compound Builder,Completion,20,to-merge/Honors Chemistry/Bonding/Binary-Ionic-Compound-Builder-scorm.zip,30684,56cc6304ed11
+U1-04-transition-metal-compound-builder.zip,1,Core,Transition Metal Compound Builder,Completion,20,to-merge/Honors Chemistry/Bonding/Transition-Metal-Compound-Builder-scorm.zip,31414,5a0fe598b6ae
+U1-05-ionic-naming.zip,1,Core,Naming Ionic Compounds,Completion,est. 30,chemistry/nomenclature/ionic-naming-scorm/dist/ionic-naming-v2.zip,41709,8eda7d355d3f
+U1-06-ionic-or-covalent.zip,1,Core,Ionic or Covalent?,Completion,est. 30,chemistry/nomenclature/ionic-covalent-scorm/dist/ionic-covalent-v1.zip,50367,fec69f50eb27
+U1-07-acids.zip,1,Core,"Acids, Ionic and Covalent",Completion,est. 30,chemistry/nomenclature/acids-scorm/dist/acids-v1.zip,57082,0b1d9b75555b
+U1-S01-chemical-bonding-prediction.zip,1,Stretch,Chemical Bonding Type Prediction,Completion,est. 15,to-merge/Honors Chemistry/Bonding/chemical-bonding-prediction-scorm.zip,11822,e0a1d77b1c9b
+U2-01-molar-mass-of-compounds.zip,2,Core,Molar Mass of Compounds,Completion,est. 20,to-merge/Honors Chemistry/Moles/molar-mass-of-compounds-scorm.zip,11211,b14a5629364f
+U2-02-mole-conversions-single-element.zip,2,Core,"Mole Conversions: Grams, Moles and Atoms (one element)",Completion,est. 15,to-merge/Honors Chemistry/Moles/mole-conversions-single-element-scorm.zip,27082,9560e5af8726
+U2-03-mole-conversions.zip,2,Core,Mole Conversions: Dimensional Analysis,Score + completion,25,chemistry/moles/mole-conversions-scorm/dist/mole-conversions-v4.zip,52120,157d1174e749
+U2-S01-mole-conversions-molarity.zip,2,Stretch,Mole Conversions with Molarity,Score + completion,30,chemistry/moles/mole-conversions-molarity-scorm/dist/mole-conversions-molarity-v3.zip,52146,83946aa4f717
+U2-S02-empirical-molecular-formula.zip,2,Stretch,Empirical and Molecular Formulas,Score + completion,35,chemistry/moles/empirical-molecular-formula-scorm/dist/empirical-molecular-formula-v4.zip,72931,dd8fc1c56a2b
+U2-S03-hydrate-formula.zip,2,Stretch,Formula of a Hydrate,Score + completion,25,chemistry/moles/hydrate-formula-scorm/dist/hydrate-formula-v4.zip,72918,e15b633e4073
+U2-S04-virtual-lab-mgo.zip,2,Stretch,Virtual Lab: Empirical Formula of MgO,Completion,20,chemistry/moles/empirical-formula-mgo-scorm/dist/mgo-lab-v1.zip,30832,40d25fd6fed7
+U2-S05-virtual-lab-hydrate.zip,2,Stretch,Virtual Lab: Formula of a Hydrate,Completion,25,chemistry/moles/hydrate-lab-scorm/dist/hydrate-lab-v1.zip,32477,7435a7af9ca5
+U3-01-balancing-particles.zip,3,Core,Balancing with Particle Diagrams,Score + completion,30,chemistry/reactions/balancing-particles-scorm/dist/balancing-particles-v4.zip,50462,4432e74739ba
+U3-02-equation-balancing-practice.zip,3,Core,Chemical Equation Balancing Practice,Completion,est. 20,to-merge/Honors Chemistry/Reactions/equation-balancing-practice-scorm.zip,12418,7ce212656cbd
+U3-03-balancing-and-reaction-types.zip,3,Core,Balancing and Reaction Types,Score + completion,35,chemistry/reactions/balancing-reaction-types-scorm/dist/balancing-reaction-types-v1.zip,50463,f15e633e6b07
+U3-04-reaction-type-identification.zip,3,Core,Reaction Type Identification,Completion,est. 20,to-merge/Honors Chemistry/Reactions/reaction-type-identification-scorm.zip,12202,0ba9ee473d06
+U3-05-predicting-products.zip,3,Core,Predicting Products,Score + completion,40,chemistry/reactions/predicting-products-scorm/dist/predicting-products-v4.zip,62368,ceec4623a4a9
+U3-S01-net-ionic-equations.zip,3,Stretch,Net Ionic Equations,Score + completion,45,chemistry/reactions/net-ionic-equations-scorm/dist/net-ionic-equations-v3.zip,73431,9177eb186df5
+U3-S02-redox-identification.zip,3,Stretch,Redox Reaction Identification,Completion,est. 20,to-merge/Honors Chemistry/Reactions/redox-reaction-identification-scorm.zip,10820,e5853425c158
+U4-01-stoichiometry-conversion-practice.zip,4,Core,Stoichiometry Conversion Practice,Completion,est. 25,to-merge/AP Chemistry/Unit 0 - Honors Review/stoichiometry-conversion-practice-scorm.zip,8803,0827f2523885
+U3-ref-Activity_Series_and_Solubility_Rules.pdf,3,Reference sheet,U3-ref-Activity Series and Solubility Rules,Handout,,chemistry/reactions/reference-sheet/Activity_Series_and_Solubility_Rules.pdf,50610,dcfb8edb7703
+U3-ref-Activity_Series_and_Solubility_Rules_Assessment.pdf,3,Reference sheet,U3-ref-Activity Series and Solubility Rules Assessment,Handout,,chemistry/reactions/reference-sheet/Activity_Series_and_Solubility_Rules_Assessment.pdf,46795,164c53b1d7b5

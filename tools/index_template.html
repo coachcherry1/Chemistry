@@ -94,6 +94,7 @@ select.diff.d1{color:#14703f}select.diff.d2{color:#2a6f97}select.diff.d3{color:#
 @media(max-width:900px){.layout{grid-template-columns:1fr}#side{display:none;position:static;max-height:60vh}#side.open{display:block}.mobile{display:inline-block}.card.wide{grid-column:auto}.bar{flex-wrap:wrap;gap:8px}.brand{width:100%}.search{order:2;flex:1 1 100%}.bar .btn,.bar .menu{order:3}.seg{max-width:100%;overflow-x:auto}.seg button{padding:7px 10px;font-size:13px}.filters{gap:8px}html{scroll-padding-top:200px}}
 @media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:var(--acc)}}
 /*__WS_CSS__*/
+/*__AP_CSS__*/
 </style>
 </head>
 <body>
@@ -104,6 +105,7 @@ select.diff.d1{color:#14703f}select.diff.d2{color:#2a6f97}select.diff.d3{color:#
     <button class="btn mobile" id="topicsToggle">Topics</button>
     <details class="menu" id="dlmenu"><summary class="btn primary">Download Word docs</summary><div class="pop" id="docs"></div></details>
     <button class="btn" id="wsBtn" title="Collect questions into a worksheet or test, arrange them, edit them and export to PDF or Word">Worksheet <span class="badgeN" id="wsN" hidden>0</span></button>
+    <button class="btn" id="apBtn" title="The AP Chemistry prep program: outline, schedule and a place to test every simulation">AP Prep</button>
     <button class="btn" id="editsBtn">Edits<span class="badgeN" id="editsN" hidden>0</span></button>
   </div>
   <div class="filters">
@@ -130,6 +132,17 @@ select.diff.d1{color:#14703f}select.diff.d2{color:#2a6f97}select.diff.d3{color:#
   <div class="actions" style="margin-top:12px"><button class="btn primary" id="dl">Download edits file</button><button class="btn" id="cp">Copy to clipboard</button><button class="btn" id="clr">Clear all edits</button><button class="btn" id="close" style="margin-left:auto">Close</button></div>
 </dialog>
 
+<div id="ap" hidden role="dialog" aria-label="AP Prep">
+  <div class="aphead"><h2>AP Chemistry prep</h2>
+    <div class="seg" role="group" aria-label="View"><button data-ap-tab="outline" aria-pressed="true">Outline</button><button data-ap-tab="schedule" aria-pressed="false">Schedule</button><button data-ap-tab="test" aria-pressed="false">Test simulations</button></div>
+    <span style="flex:1"></span><button class="btn" id="apClose">Close</button></div>
+  <div class="apbody" id="apbody"></div>
+  <div id="aprev" hidden><div class="aphead"><h2 id="aprevT"></h2>
+    <select id="aprevS" aria-label="Window size"><option value="1366x650">Chromebook 1366 x 650</option><option value="1366x520">Schoology frame 1366 x 520</option><option value="fit">Fit this window</option></select>
+    <span class="src" id="aprevZ"></span><span style="flex:1"></span><a class="btn" id="aprevOpen" target="_blank" rel="noopener">Open in new tab</a><button class="btn" id="aprevClose">Back to list</button></div>
+    <div class="apstage"><div class="apframe" id="aprevW"><iframe id="aprevF" title="Simulation preview" src="about:blank"></iframe></div></div></div>
+</div>
+<script>const APREP=__APPREP__;</script>
 <script>
 const DATA=__DATA__,TAX=__TAX__,DOCS=__DOCS__,SEC=__SECLABEL__,COURSES=__COURSES__;
 const KINDS={question:'Questions',molecule:'Molecules',sim:'Simulations'},PAGE=36,KEY='chem-index-edits-v1';
@@ -275,7 +288,8 @@ $('#clr').onclick=()=>{if(confirm('Discard all pending edits in this browser?'))
 $('#close').onclick=()=>$('#dlg').close();
 $('#docs').innerHTML='<div class="dlh">Organic chemistry: one set per chapter</div>'+DOCS.filter(d=>d.g).map(d=>`<div class="dlrow"><span>${esc(d.n)}</span><a href="${esc(d.q)}" download>Questions</a><a href="${esc(d.k)}" download>Answer key</a></div>`).join('')+'<div class="dlh">Other downloads</div>'+DOCS.filter(d=>!d.g).map(d=>`<a class="dlone" href="${esc(d.q)}" download>${esc(d.n)}</a>`).join('');
 //__WS_JS__
-readHash();render();
+//__AP_JS__
+readHash();render();AP.fromHash();
 </script>
 </body>
 </html>
