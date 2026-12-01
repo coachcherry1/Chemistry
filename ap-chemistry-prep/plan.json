@@ -1,0 +1,101 @@
+{
+ "gaps": {
+  "G1": "BCA tables: limiting reactant (new package)",
+  "G2": "Mole ratio chains with particles and liters (new package)",
+  "G3": "Polyatomic ion drill (new package)",
+  "G4": "Writing equations from words (new package)",
+  "G5": "Predicting products for synthesis, decomposition and combustion (new package)",
+  "G6": "Percent yield (new package, or the last part of G1)"
+ },
+ "units": [
+  {
+   "n": 1, "title": "Nomenclature", "weeks": "Weeks 1 to 3",
+   "big": "Every compound has one name and one formula, and the formula tells you which rules to use.",
+   "targets": [
+    "Find the charge of a main-group ion from its place on the periodic table.",
+    "Write the formula of an ionic compound by balancing charges.",
+    "Name binary ionic compounds, using a Roman numeral only for the metals that need one (the transition metals, plus Sn and Pb as the class teaches them).",
+    "Name and write formulas for ionic compounds with polyatomic ions, using parentheses correctly.",
+    "Name covalent compounds with prefixes, and decide whether a formula is ionic or covalent.",
+    "Name and write formulas for binary acids and oxyacids.",
+    "Name or write the formula for any of the four kinds of compound when they are mixed together."
+   ],
+   "topics": [
+    {"id":"1.1","title":"Atoms, ions and charges","tier":"core","learn":["os_2_6"],"practice":["ion-formation","ion-ratio"]},
+    {"id":"1.2","title":"Binary ionic compounds: names and formulas","tier":"core","learn":["yt_dave_ionic","yt_crash_ionic","os_2_7"],"practice":["binary-builder"]},
+    {"id":"1.3","title":"Transition metals and Roman numerals","tier":"core","learn":["yt_steph_multi","khan_ionic"],"practice":["tm-builder","ionic-naming"],"note":"Naming Ionic Compounds Level 1 is the transition metal decision."},
+    {"id":"1.4","title":"Polyatomic ions: learn the class list, then use it","tier":"core","learn":["yt_oct_poly","yt_balc_poly1","yt_balc_poly2"],"practice":["gap:G3","ionic-naming"],"note":"Naming Ionic Compounds Levels 2 and 3 mix polyatomic ions in."},
+    {"id":"1.5","title":"Covalent compounds and prefixes","tier":"core","learn":["yt_dewitt_cov","yt_sci_cov","yt_berkey_cov"],"practice":["ionic-covalent"]},
+    {"id":"1.6","title":"Ionic or covalent? Choosing the rules","tier":"core","learn":["yt_mrj_mixed"],"practice":["ionic-covalent","bond-predict"],"note":"The bonding prediction sim is optional."},
+    {"id":"1.7","title":"Acids: binary acids and oxyacids","tier":"core","learn":["yt_oct_acids","yt_chad_acids"],"practice":["acids"],"note":"Level 1 of the Acids sim is acids only."},
+    {"id":"1.8","title":"Mixed naming of all four kinds","tier":"core","learn":["yt_causey_acids"],"practice":["acids"],"note":"Levels 2 and 3 of the Acids sim mix ionic, transition metal, covalent and acids."}
+   ],
+   "checkpoint": "Unit 1 checkpoint (Schoology quiz, 12 items drawn from the Unit 1 question bank)."
+  },
+  {
+   "n": 2, "title": "Moles", "weeks": "Weeks 4 and 5",
+   "big": "The mole counts particles the way a dozen counts eggs, and molar mass and 22.4 L let you weigh or measure them.",
+   "targets": [
+    "Calculate the molar mass of an element or compound, to the tenths place.",
+    "Convert between grams, moles and particles (atoms or molecules) using molar mass and 6.02 × 10²³.",
+    "Use 22.4 L per mole to convert between liters of a gas at STP and moles.",
+    "Count the atoms of one element inside a compound with the ratio from the formula.",
+    "Plan a multi-step conversion with the mole map and cancel the units.",
+    "Report each answer to the right number of significant figures."
+   ],
+   "topics": [
+    {"id":"2.0","title":"Skills check: dimensional analysis and significant figures","tier":"skills","learn":[],"practice":["dimanalysis","sigfig-count","sigfig-calc"],"note":"Assign only to students who need it; a quick diagnostic in week 3 shows who."},
+    {"id":"2.1","title":"Molar mass of elements and compounds","tier":"core","learn":["yt_khan_mole","os_3_1"],"practice":["molar-mass"]},
+    {"id":"2.2","title":"The mole and Avogadro's number","tier":"core","learn":["yt_oct_mole","yt_causey_mole"],"practice":["mole-single"]},
+    {"id":"2.3","title":"Grams, moles and particles","tier":"core","learn":["yt_dewitt_atoms","yt_cash_conv"],"practice":["mole-single","mole-conv"]},
+    {"id":"2.4","title":"Liters of a gas at STP","tier":"core","learn":["yt_dewitt_stp","yt_cash_stp"],"practice":["mole-conv"],"note":"The L-of-gas road of the mole map in Mole Conversions."},
+    {"id":"2.5","title":"The mole map: multi-step conversions","tier":"core","learn":["yt_siebert_multi"],"practice":["mole-conv"],"note":"The 12 mixed problems are the unit's main graded practice."},
+    {"id":"2.6","title":"Stretch: percent composition, empirical formulas, hydrates, molarity","tier":"stretch","learn":["os_3_2"],"practice":["empirical","hydrate","mgo-lab","hydrate-lab","molarity"],"note":"AP Chemistry teaches these again; stretch only."}
+   ],
+   "checkpoint": "Unit 2 checkpoint (Schoology quiz, 12 items: molar mass, three conversion types, a mole map chain)."
+  },
+  {
+   "n": 3, "title": "Reactions", "weeks": "Weeks 6 to 8",
+   "big": "A chemical equation is a recipe that conserves atoms, and the type of reaction tells you what the products are.",
+   "targets": [
+    "Write a skeleton equation from a description in words (diatomic elements, ion charges).",
+    "Balance an equation by changing coefficients only, keeping polyatomic ions together.",
+    "Classify a reaction: synthesis, decomposition, single replacement, double replacement, combustion (and neutralization).",
+    "Predict the products of each type.",
+    "Use the activity series to decide whether a single replacement happens.",
+    "Use the solubility rules to decide whether a double replacement forms a solid, and write the states."
+   ],
+   "topics": [
+    {"id":"3.1","title":"Writing equations from words","tier":"core","learn":["os_4_1"],"practice":["gap:G4"]},
+    {"id":"3.2","title":"Balancing equations and conservation of mass","tier":"core","learn":["yt_oct_balance","os_4_1","phet_balance"],"practice":["balance-particles","balance-practice"]},
+    {"id":"3.3","title":"The five reaction types","tier":"core","learn":["yt_bruck_types","yt_boss_types"],"practice":["balance-types","type-id"]},
+    {"id":"3.4","title":"Predicting products: synthesis, decomposition, combustion","tier":"core","learn":[],"practice":["gap:G5"]},
+    {"id":"3.5","title":"The activity series and single replacement","tier":"core","learn":["yt_oct_single","yt_jd_single"],"practice":["predict"],"note":"Print the reference sheet (Activity_Series_and_Solubility_Rules.pdf, in the upload folder)."},
+    {"id":"3.6","title":"Solubility rules and double replacement","tier":"core","learn":["yt_causey_sol","yt_crash_double","yt_jd_double"],"practice":["predict"],"note":"Predicting Products does both halves; assign it twice (single first, double second) or once at the end."},
+    {"id":"3.7","title":"Stretch: net ionic equations and redox","tier":"stretch","learn":["os_4_2"],"practice":["net-ionic","redox","potion"],"note":"AP Chemistry teaches net ionic equations again."}
+   ],
+   "checkpoint": "Unit 3 checkpoint (Schoology quiz, 12 items: balance, classify, activity series, solubility, a predict-and-balance)."
+  },
+  {
+   "n": 4, "title": "Stoichiometry", "weeks": "Weeks 9 and 10",
+   "big": "The coefficients of a balanced equation are mole ratios, and a BCA table shows which reactant runs out first.",
+   "targets": [
+    "Read the coefficients of a balanced equation as mole ratios.",
+    "Solve mole-to-mole, mass-to-mass, and particle or liter routes through the mole ratio.",
+    "Build a BCA table (Before, Change, After) in moles.",
+    "Identify the limiting reactant, the excess reactant, and how much excess is left.",
+    "Calculate the amount of product formed, the theoretical yield and the percent yield."
+   ],
+   "topics": [
+    {"id":"4.1","title":"Mole ratios from a balanced equation","tier":"core","learn":["yt_oct_stoich","yt_cash_ratio","os_4_3"],"practice":["stoich-conv"]},
+    {"id":"4.2","title":"Mass-to-mass stoichiometry (and particles, liters)","tier":"core","learn":["yt_crash_stoich"],"practice":["stoich-conv","gap:G2"]},
+    {"id":"4.3","title":"Limiting reactants: the idea (sandwiches first)","tier":"core","learn":["phet_rpl"],"practice":["phet_rpl"],"note":"PhET Reactants, Products and Leftovers, about 15 minutes, before any table."},
+    {"id":"4.4","title":"BCA tables in moles","tier":"core","learn":["yt_bca1","yt_bca2","chemedx_bca"],"practice":["gap:G1"],"note":"The ChemEd Xchange article is for you, not the students."},
+    {"id":"4.5","title":"BCA tables starting from grams","tier":"core","learn":["yt_bca3","os_4_4"],"practice":["gap:G1"]},
+    {"id":"4.6","title":"Percent yield","tier":"core","learn":["yt_bens_yield","os_4_4"],"practice":["gap:G6"]},
+    {"id":"4.7","title":"Mixed review and the practice entrance exam","tier":"core","learn":[],"practice":[],"note":"Week 11; see SCHEDULE.md and ENTRANCE-EXAM.md."}
+   ],
+   "checkpoint": "Unit 4 checkpoint (Schoology quiz, 10 items including one full BCA table)."
+  }
+ ]
+}
