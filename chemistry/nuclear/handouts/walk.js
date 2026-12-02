@@ -73,7 +73,13 @@ module.exports = function walk() {
     if (c.contains('drawbox')) return [{ type: 'box', h: IN(n.offsetHeight), w: IN(n.offsetWidth), indent: IN(parseFloat(cs.marginLeft) || 0), runs: inline(n, f) }];
     if (c.contains('arrows')) return [para(n, inline(n, f))];
     if (cs.display === 'flex' && cs.flexDirection === 'row' && n.children.length > 1) {
-      return [{ type: 'cols', cols: Array.from(n.children).map((k) => ({ w: IN(k.getBoundingClientRect().width), blocks: isBlock(k) ? cellBlocks(k, f) : [para(n, inlineNode(k, f))] })) }];
+      const top = n.getBoundingClientRect().top;
+      return [{ type: 'cols', cols: Array.from(n.children).map((k) => {
+        const bl = isBlock(k) ? cellBlocks(k, f) : [para(n, inlineNode(k, f))];
+        const y0 = k.getBoundingClientRect().top;
+        bl.forEach((b) => { b.y = IN((b.y === undefined ? y0 : b.y) - top); });
+        return { w: IN(k.getBoundingClientRect().width), blocks: bl };
+      }) }];
     }
     if (cs.display === 'grid') {
       const ncol = cs.gridTemplateColumns.split(' ').length;
@@ -86,10 +92,16 @@ module.exports = function walk() {
     const out = []; let pending = [];
     const flush = () => {
       const runs = []; pending.forEach((p) => runs.push(...inlineNode(p, base)));
-      if (runs.some((r) => !r.text || r.text.trim())) out.push(para(el, runs));
+      if (runs.some((r) => !r.text || r.text.trim())) {
+        const rg = document.createRange(); rg.setStartBefore(pending[0]); rg.setEndAfter(pending[pending.length - 1]);
+        out.push(Object.assign(para(el, runs), { y: rg.getBoundingClientRect().top }));
+      }
       pending = [];
     };
-    el.childNodes.forEach((n) => { if (isBlock(n)) { flush(); out.push(...block(n, base)); } else pending.push(n); });
+    el.childNodes.forEach((n) => {
+      if (isBlock(n)) { flush(); const y = n.getBoundingClientRect().top; block(n, base).forEach((b) => { if (b.y === undefined) b.y = y; out.push(b); }); }
+      else pending.push(n);
+    });
     flush();
     return out;
   }

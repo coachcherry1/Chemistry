@@ -207,6 +207,30 @@ def row_height(row, h):
 
 
 WIDTH = [TEXT_W]
+BAND_TOL = 0.2   # inches: blocks that start this close together on the printed page start a new row together
+
+
+def bands_of(cols):
+    """Cut side-by-side columns into rows wherever every column has a block starting at about the same height
+    on the printed page (question 5 beside question 7, and so on). Each row is one table row in Word, so the
+    two columns stay level all the way down instead of drifting apart."""
+    starts = [[b.get("y", 0) for b in c["blocks"]] for c in cols]
+    cuts = [[0] * len(cols)]
+    for j, y in enumerate(starts[0]):
+        if j == 0:
+            continue
+        idx = []
+        for ys in starts[1:]:
+            near = [m for m, v in enumerate(ys) if abs(v - y) <= BAND_TOL and m > 0]
+            if not near:
+                break
+            idx.append(min(near, key=lambda m: abs(ys[m] - y)))
+        else:
+            cand = [j] + idx
+            if all(a > b for a, b in zip(cand, cuts[-1])):
+                cuts.append(cand)
+    ends = cuts[1:] + [[len(c["blocks"]) for c in cols]]
+    return [[cols[k]["blocks"][a[k]:e[k]] for k in range(len(cols))] for a, e in zip(cuts, ends)]
 
 
 def write(box, blocks):
@@ -277,12 +301,17 @@ def write(box, blocks):
             ws = [c["w"] for c in b["cols"]]
             scale = min(1.0, box.width / sum(ws))
             ws = [w * scale for w in ws]
-            tb = box.table(1, len(ws))
+            bands = bands_of(b["cols"])
+            tb = box.table(len(bands), len(ws))
             no_borders(tb)
             cell_margins(tb)
             fixed(tb, ws)
-            for k, c in enumerate(b["cols"]):
-                write(Box(tb.cell(0, k), ws[k] - 0.1, cell=True), c["blocks"])
+            for i, band in enumerate(bands):
+                if i == len(bands) - 1 and len(bands) > 1:
+                    # the last row ends the block: its writing space need not run to the bottom of the page
+                    band = [[dict(x, h=x["h"] * 0.75) if x["type"] == "space" else x for x in bl] for bl in band]
+                for k, bl in enumerate(band):
+                    write(Box(tb.cell(i, k), ws[k] - 0.1, cell=True), bl)
             WIDTH[0] = box.width
         elif t == "grid":
             n = b["ncol"]
