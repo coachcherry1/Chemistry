@@ -924,7 +924,7 @@ not the full page.
   seconds), and the hospital isotope is technetium-99m (technetium-99 lasts 211,000 years). Iodine-125 (electron capture)
   is not used.
 - **Paper handouts** (`chemistry/nuclear/handouts/`, not in either zip): one double-sided practice sheet per package and a key
-  for each, built by `node build.js` from the packages' model; isotopes students have not met (none from the packages, the
+  for each (PDF and Word, the .docx made from the same page by `walk.js` and `build_docx.py`), built by `node build.js` from the packages' model; isotopes students have not met (none from the packages, the
   worksheet or the test; the script checks), every answer computed. See its README.
 - **Files (package 1):** `nuclides.js`, `nucleus.js`, `ptable.js`, `builder.js`, `problems.js`, `steps.js`, `app.js`.
   **(package 2):** the shared four, `halflife.js` (model), `graph.js`, `arrows.js`, `calc.js` (one problem), `problems.js`,

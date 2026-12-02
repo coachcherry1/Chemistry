@@ -136,7 +136,7 @@ const legend = '<span class="legend">' + nucleus(1, 0, { r: 6, w: 14 }) + ' prot
 
 /* a graph of amount against time: exact decay curves (the picture only; no equation is shown) */
 function graph(o) {
-  const W = o.W, H = o.H, L = 46, B = 34, T = o.title ? 24 : 10, Rm = 12, pw = W - L - Rm, ph = H - T - B;
+  const W = o.W, H = o.H, L = 46, B = 34, T = o.title ? 24 : 10, Rm = 16, pw = W - L - Rm, ph = H - T - B;
   const X = (t) => L + t / o.xmax * pw, Y = (v) => T + ph - v / o.ymax * ph;
   let s = '<svg class="graph" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '">';
   for (let t = 0; t <= o.xmax + 1e-9; t += o.xminor) s += '<line x1="' + X(t) + '" y1="' + T + '" x2="' + X(t) + '" y2="' + (T + ph) + '" stroke="' + (Math.abs(t / o.xstep - Math.round(t / o.xstep)) < 1e-6 ? '#5b84c4' : '#a9c1e6') + '" stroke-width="0.7"/>';
@@ -576,7 +576,11 @@ function html(h) {
     if (!/KEY/.test(f)) check(s.indexOf('class="a"') < 0, f + ': an answer in the student copy');
   });
   const browser = await chromium.launch();
-  const page = await browser.newPage();
+  const page = await browser.newPage({ deviceScaleFactor: 3 });
+  const walk = require('./walk.js');
+  const os = require('os');
+  const { execFileSync } = require('child_process');
+  const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'handouts-'));
   for (const [f, s, want] of docs) {
     await page.setContent(s, { waitUntil: 'load' });
     const over = await page.evaluate(() => {
@@ -590,6 +594,24 @@ function html(h) {
     const pages = await page.evaluate(() => document.querySelectorAll('.page').length);
     check(pages === want, f + ': ' + pages + ' pages, want ' + want);
     await page.pdf({ path: path.join(__dirname, f), format: 'Letter', printBackground: true, preferCSSPageSize: true });
+    /* the Word version, from the same page */
+    {
+      const d = await page.evaluate(walk);
+      const dir = path.join(TMP, f.replace(/\W+/g, '_'));
+      fs.mkdirSync(dir);
+      for (const im of d.imgs) await (await page.$('svg[data-img="' + im.k + '"]')).screenshot({ path: path.join(dir, im.k + '.png'), omitBackground: false });
+      fs.writeFileSync(path.join(dir, 'page.json'), JSON.stringify(d));
+      const docx = f.replace(/\.pdf$/, '.docx');
+      execFileSync('python3', [path.join(__dirname, 'build_docx.py'), path.join(dir, 'page.json'), dir, path.join(__dirname, docx)], { stdio: 'inherit' });
+      /* Word must keep the same number of pages: LibreOffice prints it to count them (Liberation Serif has Times' widths) */
+      try {
+        execFileSync('soffice', ['--headless', '--convert-to', 'pdf', '--outdir', dir, path.join(__dirname, docx)], { stdio: 'ignore', timeout: 120000 });
+        const info = execFileSync('pdfinfo', [path.join(dir, docx.replace(/\.docx$/, '.pdf'))]).toString();
+        const n = +info.match(/Pages:\s+(\d+)/)[1];
+        check(n === want, docx + ': ' + n + ' pages in Word, want ' + want);
+        if (process.env.SHOTS) execFileSync('pdftoppm', ['-r', '60', '-png', path.join(dir, docx.replace(/\.docx$/, '.pdf')), path.join(process.env.SHOTS, 'docx-' + docx.replace(/\.docx$/, ''))]);
+      } catch (e) { console.warn('Could not count the Word pages (needs LibreOffice and pdfinfo): ' + e.message.split('\n')[0]); }
+    }
     if (process.env.SHOTS) {
       await page.setViewportSize({ width: 816, height: 1056 });
       const els = await page.$$('.page');
@@ -598,5 +620,5 @@ function html(h) {
   }
   await browser.close();
   if (FAIL.length) { console.error('FAILED:\n  ' + FAIL.join('\n  ')); process.exit(1); }
-  console.log('Wrote ' + docs.map((d) => d[0]).join(', ') + '. All checks passed.');
+  console.log('Wrote ' + docs.map((d) => d[0] + ' (and .docx)').join(', ') + '. All checks passed.');
 })();
