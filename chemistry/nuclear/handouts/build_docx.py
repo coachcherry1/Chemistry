@@ -4,7 +4,8 @@ walk.js makes of each printed handout (run by build.js; not on its own).
     python3 build_docx.py <description.json> <images folder> <out.docx>
 
 Text, blanks, tables and writing spaces are ordinary Word content the teacher can edit.
-Nuclear symbols are Word equations (mass number over atomic number, editable).
+The math (nuclear symbols, fractions, powers of ten), typeset from LaTeX on the PDF, is
+written as Word equations the teacher can edit.
 Graphs and nucleus drawings are pictures.
 """
 import json
@@ -52,14 +53,21 @@ def style_run(r, f):
         r.font.subscript = True
 
 
-def math_run(text, f, upright=False):
+def math_run(text, f, upright=False, bold=False, plain=False):
+    """One run of an equation. plain: "normal text" in Times (numbers, units, element symbols), upright in
+    every program, so the equations match the body text as on the PDF; operators stay in Cambria Math."""
     r = OxmlElement("m:r")
-    if upright:
+    if upright or bold or plain:
         mpr = OxmlElement("m:rPr")
-        mpr.append(el("m:sty", **{"m:val": "p"}))
+        if plain:
+            mpr.append(OxmlElement("m:nor"))
+        mpr.append(el("m:sty", **{"m:val": ("b" if upright or plain else "bi") if bold else "p"}))
         r.append(mpr)
     rpr = OxmlElement("w:rPr")
-    rpr.append(el("w:rFonts", **{"w:ascii": "Cambria Math", "w:hAnsi": "Cambria Math"}))
+    font = FONT if plain else "Cambria Math"
+    rpr.append(el("w:rFonts", **{"w:ascii": font, "w:hAnsi": font, "w:cs": font}))
+    if bold:
+        rpr.append(OxmlElement("w:b"))
     if f.get("color"):
         rpr.append(el("w:color", **{"w:val": f["color"].upper()}))
     if f.get("size"):
@@ -72,23 +80,71 @@ def math_run(text, f, upright=False):
     return r
 
 
-def symbol(p, f):
-    """A nuclear symbol as a Word equation: a pre-sub-superscript (mass number on top, atomic number below)."""
-    s = f["sym"]
-    om = OxmlElement("m:oMath")
-    pre = OxmlElement("m:sPre")
-    pp = OxmlElement("m:sPrePr")
-    pp.append(OxmlElement("m:ctrlPr"))
-    pre.append(pp)
-    for tag, txt in (("m:sub", s["Z"]), ("m:sup", s["A"])):
-        part = OxmlElement(tag)
-        part.append(math_run(txt, f, upright=True))
-        pre.append(part)
-    e = OxmlElement("m:e")
-    e.append(math_run(s["el"], f, upright=True))
-    pre.append(e)
-    om.append(pre)
-    p._p.append(om)
+def wrap(tag, kids):
+    e = OxmlElement(tag)
+    for k in kids:
+        e.append(k)
+    return e
+
+
+def omml(n, f, bold=False):
+    """A MathML tree (from walk.js) as a list of Word equation elements (OMML), nearly one to one."""
+    t, bold = n["t"], bold or n.get("b", False)
+    kids = n.get("c", [])
+    seq = lambda m: [x for k in ([m] if isinstance(m, dict) else m) for x in omml(k, f, bold)]
+    if t in ("mi", "mn", "mo", "mtext"):
+        txt = n["x"]
+        if t == "mo":
+            return [math_run(txt, f, True, bold)]
+        return [math_run(txt, f, True, bold, plain=True)]
+    if t == "mspace":
+        return [math_run("\u00a0", f, True)]
+    if t == "none":
+        return [math_run("\u200b", f, True)]
+    if t in ("math", "mrow", "mstyle"):
+        return seq(kids)
+    if t == "mfrac":
+        return [wrap("m:f", [wrap("m:num", seq(kids[0])), wrap("m:den", seq(kids[1]))])]
+    if t == "msup":
+        return [wrap("m:sSup", [wrap("m:e", seq(kids[0])), wrap("m:sup", seq(kids[1]))])]
+    if t == "msub":
+        return [wrap("m:sSub", [wrap("m:e", seq(kids[0])), wrap("m:sub", seq(kids[1]))])]
+    if t == "msubsup":
+        return [wrap("m:sSubSup", [wrap("m:e", seq(kids[0])), wrap("m:sub", seq(kids[1])), wrap("m:sup", seq(kids[2]))])]
+    if t == "mmultiscripts":
+        # base, [post sub, post sup], mprescripts, pre sub, pre sup: a nuclear symbol (and an ion's charge)
+        k = [x["t"] for x in kids].index("mprescripts")
+        base, post, pre = kids[0], kids[1:k], kids[k + 1:]
+        e = seq(base)
+        if post:
+            sub, sup = post[0], post[1]
+            if sub["t"] != "none":
+                raise ValueError("a post-subscript in a nuclear symbol")
+            e = [wrap("m:sSup", [wrap("m:e", e), wrap("m:sup", seq(sup))])]
+        return [wrap("m:sPre", [wrap("m:sPrePr", [OxmlElement("m:ctrlPr")]), wrap("m:sub", seq(pre[0])), wrap("m:sup", seq(pre[1])), wrap("m:e", e)])]
+    raise ValueError("no Word equation for <%s>" % t)
+
+
+def tall(n):
+    """How much taller than a line of text an equation is, in lines: a fraction, or a nuclear symbol."""
+    if n["t"] == "mfrac":
+        return 1.3
+    return max([0.6 if n["t"] == "mmultiscripts" else 0] + [tall(k) for k in n.get("c", [])])
+
+
+def math(p, f):
+    """An equation. An operator at either end (a piece beside a blank: "249 = ___ + 4") is written as plain
+    text outside it, since an equation cannot end in an operator in every program."""
+    kids = list(f["math"].get("c", []))
+    lead = kids.pop(0)["x"] + " " if kids and kids[0]["t"] == "mo" and kids[0]["x"] not in "(" else ""
+    trail = " " + kids.pop()["x"] if kids and kids[-1]["t"] == "mo" and kids[-1]["x"] not in ")" else ""
+    tf = {k: v for k, v in f.items() if k not in ("math", "mw")}
+    if lead:
+        style_run(p.add_run(" " + lead), tf)
+    if kids:
+        p._p.append(wrap("m:oMath", omml(dict(f["math"], c=kids), f)))
+    if trail:
+        style_run(p.add_run(trail + " "), tf)
 
 
 def text_width(runs):
@@ -97,8 +153,8 @@ def text_width(runs):
     for r in runs:
         if "text" in r:
             w += 0.5 * len(r["text"])
-        elif "sym" in r:
-            w += 0.6 * len(r["sym"]["el"]) + 0.4 * max(len(r["sym"]["A"]), len(r["sym"]["Z"])) + 0.2
+        elif "math" in r:
+            w += r.get("mw", 0) * 72 / (r.get("size") or 10.5)
     return w
 
 
@@ -110,8 +166,8 @@ def write_runs(p, runs, base=None):
             p.add_run().add_break()
         elif "img" in f:
             p.add_run().add_picture(os.path.join(imgdir, "%d.png" % f["img"]), width=Inches(min(f["w"], WIDTH[0])))
-        elif "sym" in f:
-            symbol(p, f)
+        elif "math" in f:
+            math(p, {k: v for k, v in f.items() if k != "u"})
         elif "blank" in f:
             size = f.get("size") or 10.5
             em = size / 72.0                                    # inches
@@ -276,6 +332,7 @@ def write(box, blocks):
             runs = strip_lead(b["runs"])
             write_runs(p, runs)
             lines = max(1, round(text_width(runs) * 10.5 / 72 / max(1.0, box.width - 0.2))) if runs else 1
+            lines += sum(tall(r["math"]) for r in runs if "math" in r)       # fractions and nuclear symbols make lines taller
             p.paragraph_format.space_after = Inches(max(0.0, SPACE * b["h"] - lines * LINE))
         elif t == "box":
             tb = box.table(1, 1)
@@ -346,8 +403,9 @@ body = Box(doc, TEXT_W)
 body.fresh = False
 for i, page in enumerate(desc["pages"]):
     if i:
+        # a tiny paragraph that starts the next page (a break at the end of a full page would leave a blank one)
         brk = doc.add_paragraph()
         brk.paragraph_format.line_spacing = Pt(1)
-        brk.add_run().add_break(WD_BREAK.PAGE)
+        brk.paragraph_format.page_break_before = True
     write(body, page)
 doc.save(out)

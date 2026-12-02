@@ -925,7 +925,9 @@ not the full page.
   is not used.
 - **Paper handouts** (`chemistry/nuclear/handouts/`, not in either zip): one double-sided practice sheet per package and a key
   for each (PDF and Word, the .docx made from the same page by `walk.js` and `build_docx.py`), built by `node build.js` from the packages' model; isotopes students have not met (none from the packages, the
-  worksheet or the test; the script checks), every answer computed. See its README.
+  worksheet or the test; the script checks), every answer computed. Math is LaTeX in `build.js`, typeset to MathML by the handouts'
+  own `tex.js` (a copy of the mole packages' renderer, extended; theirs stays as it is) and written to Word as editable equations.
+  The Word page count needs libreoffice-math (the build stops without it). See its README.
 - **Files (package 1):** `nuclides.js`, `nucleus.js`, `ptable.js`, `builder.js`, `problems.js`, `steps.js`, `app.js`.
   **(package 2):** the shared four, `halflife.js` (model), `graph.js`, `arrows.js`, `calc.js` (one problem), `problems.js`,
   `steps.js`, `app.js`. Teacher links: `?step=<id or number>`, `?step=set&seed=<n>&problem=<n>` (add `&done`).

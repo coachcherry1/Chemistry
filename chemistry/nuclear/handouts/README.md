@@ -14,13 +14,21 @@ They go with the two nuclear packages but are **not** part of either SCORM zip.
 **Look:** made to match the class's own worksheet and test (Times-style type, a Name line, one running question number,
 plain bold part headings, Excel-style graphs with blue gridlines), not the look of the simulations.
 
-**Word versions** (`.docx`, same names): made from the same pages as the PDFs (`walk.js` describes each page, `build_docx.py`
-writes it with python-docx). Text, blanks, tables and writing spaces are ordinary Word text; nuclear symbols are Word
-equations (mass number over atomic number), as in the class's 2025 test; graphs and nucleus drawings are pictures. Word,
-not Google Docs or LibreOffice, shows those equations (the others leave them blank). Editing the .docx does not change the
-PDFs, and rebuilding overwrites the .docx files.
+**Math is written in LaTeX** in `build.js` (nuclear symbols `{}^{229}_{90}\mathrm{Th}`, equations, tallies, `\frac`, `\times 10^{23}`,
+the key's calculations and dimensional analysis) and typeset by `tex.js` (a copy of the mole packages' LaTeX to MathML
+renderer, extended for prescripts, ion charges, `\mathrm`, `\mathbf`, arrows and `\div`; anything it does not know stops the
+build). Chromium prints the MathML; prose stays text, and a blank is never inside an equation.
 
-Rebuild with `node build.js` (needs Playwright, python-docx, and LibreOffice to count the Word pages). The script:
+**Word versions** (`.docx`, same names): made from the same pages as the PDFs (`walk.js` reads each page, the MathML included,
+and `build_docx.py` writes it with python-docx). Text, blanks, tables and writing spaces are ordinary Word text; the math is
+editable Word equations (nuclear symbols as in the class's 2025 test, fractions, powers of ten), with numbers, units and
+symbols in Times; graphs and nucleus drawings are pictures. Two side-by-side columns are cut into table rows so they stay
+level. LibreOffice shows the equations only with its math module (libreoffice-math) installed, and then in black. Editing
+the .docx does not change the PDFs, and rebuilding overwrites the .docx files.
+
+Rebuild with `node build.js` (needs Playwright, python-docx, and LibreOffice **with libreoffice-math** to count the Word pages:
+without it the equations are not drawn and the count passes when it should not, so the script stops. It counts in its own
+LibreOffice profile with equations at 10 pt, about Word's size; LibreOffice's default, 12 pt, overstates them). The script:
 
 - uses only real isotopes that students have not met: none is in the packages' isotope list, the half-life worksheet
   or the 2025 test (the script fails if one is);

@@ -29,6 +29,7 @@ const ctx = { console, Math };
 vm.createContext(ctx);
 vm.runInContext(['nuclides.js', 'halflife.js'].map((f) => fs.readFileSync(path.join(JS, f), 'utf8')).join('\n;') + '\nthis.Nuc = Nuc; this.HL = HL;', ctx);
 const { Nuc, HL } = ctx;
+const Tex = require('./tex.js');
 
 /* Isotopes used on the handouts: [mode, half-life (NNDC NuDat 3, ENSDF), unit, use]. A half-life is
  * printed to 3 significant figures, and only where a problem needs it (null: not printed). */
@@ -86,20 +87,36 @@ const hlText = (o) => commas(o.hs) + ' ' + UNIT[o.unit];
 /* n half-lives of time, written with the half-life's decimals */
 const times = (o, n) => commas((n * o.hv).toFixed(HL.decimals(o.hs)));
 const g = (x) => HL.mass(x);
-const sci = (x) => { const [c, e] = HL.sci(x); return c + ' × 10<sup>' + e + '</sup>'; };
+/* ------------------------------------------------------------ math, written as LaTeX and typeset as MathML */
+class Tx { constructor(t) { this.tex = String(t); } toString() { return '<span class="m">' + Tex.toMathML(this.tex) + '</span>'; } }
+const T = (t) => new Tx(t);
+/* math with blanks in it: Tx pieces are joined into one equation, HTML (a blank) sits between them */
+function mix(...parts) {
+  const out = []; let run = [];
+  const flush = () => { if (run.length) out.push(String(T(run.join(' ')))); run = []; };
+  parts.forEach((x) => { if (x instanceof Tx) run.push(x.tex); else { flush(); out.push(String(x)); } });
+  flush();
+  return out.join(' ');
+}
+const sciT = (x) => { const [c, e] = HL.sci(x); return c + ' \\times 10^{' + e + '}'; };
+const sci = (x) => T(sciT(x));
+const un = (w) => '\\ \\text{' + w + '}';             /* a unit after a number */
+const frac = (a, b) => '\\frac{' + a + '}{' + b + '}';
+const halvesT = (n) => Array(n).fill(frac(1, 2)).join(' \\times ') + ' = ' + frac(1, Math.pow(2, n));
 const AV = HL.AVOGADRO;
 
 /* ------------------------------------------------------------ HTML pieces */
 let KEY = false;                                       /* set per build: student copy or key */
 const MINUS = '−';
 const num = (n) => String(n).replace(/-/g, MINUS);
-function sym(A, Z, s) {
-  return '<span class="ns"><span class="nn"><span>' + num(A) + '</span><span>' + num(Z) + '</span></span><span class="el">' + s + '</span></span>';
-}
+const GR = { 'α': '\\alpha', 'β': '\\beta' };
+/* a nuclear symbol: {}^{A}_{Z}X, the element upright */
+const sym = (A, Z, s) => T('{}^{' + A + '}_{' + Z + '}\\mathrm{' + (GR[s] || s) + '}');
 const nsym = (o) => sym(o.A, o.Z, o.sym || Nuc.symOf(o.Z));
 const ALPHA = sym(4, 2, 'He'), BETA = sym(0, -1, 'β');
 const part = (m) => (m === 'a' ? ALPHA : BETA);
-const eq = (l, r) => '<span class="eq">' + l.join(' + ') + ' <span class="arr">→</span> ' + r.join(' + ') + '</span>';
+const side = (xs) => xs.reduce((a, x, i) => a.concat(i ? [T('+'), x] : [x]), []);
+const eq = (l, r) => '<span class="eq">' + mix(...side(l), T('\\rightarrow'), ...side(r)) + '</span>';
 /* a blank: a line in the student copy, the answer in red in the key */
 const bl = (ans, w) => '<span class="bl" style="min-width:' + (w || 4) + 'em">' + (KEY ? '<span class="a">' + ans + '</span>' : '&#8203;') + '</span>';
 /* a box for a missing nuclear symbol */
@@ -186,7 +203,7 @@ function handout1() {
   ].map((c) => {
     const Z = Nuc.zOf(c.sym);
     const ch = c.q ? (Math.abs(c.q) > 1 ? Math.abs(c.q) : '') + (c.q > 0 ? '+' : MINUS) : '';
-    const label = c.show === 'sym' ? '<sup>' + c.A + '</sup>' + c.sym + (ch ? '<sup>' + ch + '</sup>' : '') :
+    const label = c.show === 'sym' ? String(T('{}^{' + c.A + '}\\mathrm{' + c.sym + '}' + (c.q ? '^{' + ch.replace(MINUS, '-') + '}' : ''))) :
       elName(Z) + '-' + c.A + (c.q ? ' ion, ' + ch + ' charge' : ' atom (neutral)');
     return { label, p: Z, n: c.A - Z, e: Z - c.q };
   });
@@ -196,7 +213,7 @@ function handout1() {
     '<table class="grid"><tr><th></th><th>Nuclear symbol</th><th>Mass number</th><th>Atomic number</th><th>What it is</th></tr>' +
     '<tr><th>Alpha particle</th><td>' + (KEY ? '<span class="a">' + ALPHA + ' (or ' + sym(4, 2, 'α') + ')</span>' : '') + '</td><td>' + keyOnly('<span class="a">4</span>') + '</td><td>' + keyOnly('<span class="a">2</span>') +
     '</td><td class="wide">' + keyOnly('<span class="a">2 protons and 2 neutrons (a helium nucleus)</span>') + '</td></tr>' +
-    '<tr><th>Beta particle</th><td>' + keyOnly('<span class="a">' + BETA + '</span>') + '</td><td>' + keyOnly('<span class="a">0</span>') + '</td><td>' + keyOnly('<span class="a">' + MINUS + '1</span>') +
+    '<tr><th>Beta particle</th><td>' + keyOnly('<span class="a">' + BETA + '</span>') + '</td><td>' + keyOnly('<span class="a">0</span>') + '</td><td>' + keyOnly('<span class="a">' + T('-1') + '</span>') +
     '</td><td class="wide">' + keyOnly('<span class="a">an electron (a neutron became a proton)</span>') + '</td></tr></table>');
   P1.push('<div class="q">' + qn() + 'In every nuclear equation, the ' + bl('mass numbers', 8) + ' add up and the ' + bl('atomic numbers', 8) +
     ' add up. The ' + bl('atomic number', 8) + ' decides which element it is.</div>');
@@ -225,9 +242,9 @@ function handout1() {
   /* Part C: worked, finish one, on your own (fading) */
   const tally = (o, d, m, blanks) => {
     const pa = Nuc.PARTICLE[m];
-    const A = blanks ? bl(d.A, 2.6) : d.A, Z = blanks ? bl(d.Z, 2.6) : num(d.Z);
-    const zp = pa.Z < 0 ? '(' + MINUS + '1)' : pa.Z;
-    return '<div class="tally">Mass numbers: ' + o.A + ' = ' + A + ' + ' + pa.A + '<br>Atomic numbers: ' + o.Z + ' = ' + Z + ' + ' + zp +
+    const A = blanks ? bl(d.A, 2.6) : T(d.A), Z = blanks ? bl(d.Z, 2.6) : T(d.Z);
+    const zp = pa.Z < 0 ? '(-1)' : pa.Z;
+    return '<div class="tally">Mass numbers: ' + mix(T(o.A + ' ='), A, T('+ ' + pa.A)) + '<br>Atomic numbers: ' + mix(T(o.Z + ' ='), Z, T('+ ' + zp)) +
       '<br>Atomic number ' + (blanks ? bl(d.Z, 2.6) + ' is ' + bl(elName(d.Z) + ' (' + d.sym + ')', 7) : d.Z + ' is ' + elName(d.Z) + ' (' + d.sym + ')') + '.</div>';
   };
   const col = (m, w, f, o) => {
@@ -239,7 +256,7 @@ function handout1() {
       '<div class="center">' + eq([nsym(W)], [nsym(dW), part(m)]) + '</div>' + tally(W, dW, m, false) +
       '<div class="q explain">' + (m === 'a' ? 'Why is the daughter ' + elName(dW.Z) + ' and not ' + elName(W.Z) + '?' : 'Why does the atomic number go <i>up</i> when a particle leaves?') +
       work(0.34, m === 'a' ? 'It has 2 fewer protons (atomic number ' + dW.Z + '), and the atomic number decides the element.' :
-        'The β counts as ' + MINUS + '1, so the daughter needs one more: a neutron became a proton.') + '</div>' +
+        'The β counts as ' + T('-1') + ', so the daughter needs one more: a neutron became a proton.') + '</div>' +
       '<div class="q">' + qn() + cap(F.name) + use(F) + ' gives off ' + word + ' particle. Finish the equation.</div>' +
       '<div class="center">' + eq([nsym(F)], [sq(nsym(dF)), part(m)]) + '</div>' + tally(F, dF, m, true) +
       '<div class="q">' + qn() + cap(O.name) + use(O) + ' gives off ' + word + ' particle. Write the nuclear equation. How many neutrons does the daughter have?' +
@@ -252,11 +269,11 @@ function handout1() {
   /* ---- page 2 */
   /* D1: alpha or beta (the changes are the evidence) */
   const pairs = ['Pa-233', 'Es-253', 'Ac-227', 'Po-213'].map((k) => { const o = iso(k); return { o, d: daughter(o) }; });
-  const ch = (x) => (x > 0 ? '+' + x : x === 0 ? '0' : num(x));
+  const ch = (x) => T(x > 0 ? '+' + x : String(x));
   P2.push(partHead('Part D. Mixed practice', 'the kinds are mixed on purpose: decide what is missing before you start'));
   P2.push('<div class="q">' + qn() + 'Alpha or beta? Fill in how each number changed, then decide.</div>' +
     '<table class="grid d1"><tr><th>Parent → daughter</th><th>Change in mass number</th><th>Change in atomic number</th><th>Alpha or beta?</th></tr>' +
-    pairs.map(({ o, d }) => '<tr><th>' + nsym(o) + ' → ' + nsym(d) + '</th><td>' + keyOnly('<span class="a">' + ch(d.A - o.A) + '</span>') + '</td><td>' + keyOnly('<span class="a">' + ch(d.Z - o.Z) + '</span>') +
+    pairs.map(({ o, d }) => '<tr><th>' + eq([nsym(o)], [nsym(d)]) + '</th><td>' + keyOnly('<span class="a">' + ch(d.A - o.A) + '</span>') + '</td><td>' + keyOnly('<span class="a">' + ch(d.Z - o.Z) + '</span>') +
       '</td><td>' + keyOnly('<span class="a">' + (o.mode === 'a' ? 'alpha' : 'beta') + '</span>') + '</td></tr>').join('') + '</table>');
   /* D2: a box in each: particle, parent or daughter, both kinds, mixed */
   const miss = [['Th-231', 'x'], ['Ba-140', 'p'], ['Po-211', 'x'], ['K-42', 'd'], ['Fr-221', 'p'], ['Rn-219', 'd']].map(([k, u]) => {
@@ -272,7 +289,7 @@ function handout1() {
     { who: 'Student 1', what: cap(u233.name) + ' gives off an alpha particle.', wrong: eq([nsym(u233)], [sym(u233.A - 2, u233.Z - 4, Nuc.symOf(u233.Z - 4)), ALPHA]),
       ans: 'Took 2 from the mass number and 4 from the atomic number (swapped). Right: ' + eq([nsym(u233)], [nsym(th229), ALPHA]) },
     { who: 'Student 2', what: cap(hg.name) + ' gives off a beta particle.', wrong: eq([nsym(hg)], [sym(hg.A, hg.Z - 1, Nuc.symOf(hg.Z - 1)), BETA]),
-      ans: 'Atomic numbers do not add up: 79 + (' + MINUS + '1) = 78, not 80. It goes up one. Right: ' + eq([nsym(hg)], [nsym(tl), BETA]) },
+      ans: 'Atomic numbers do not add up: ' + T((hg.Z - 1) + ' + (-1) = ' + (hg.Z - 2)) + ', not ' + hg.Z + '. It goes up one. Right: ' + eq([nsym(hg)], [nsym(tl), BETA]) },
     { who: 'Student 3', what: cap(br.name) + ' gives off a beta particle.', wrong: eq([nsym(br)], [sym(kr.A, kr.Z, br.sym), BETA]),
       ans: 'Kept the parent\'s symbol; atomic number ' + kr.Z + ' is ' + elName(kr.Z) + '. Right: ' + eq([nsym(br)], [nsym(kr), BETA]) }
   ];
@@ -288,7 +305,7 @@ function handout1() {
   { let o = { A: pa.A, Z: pa.Z }; 'abaaaabab'.split('').forEach((m) => { o = Nuc.daughter({ A: o.A, Z: o.Z, mode: m }); }); check(o.A === 207 && o.Z === 82, 'Pa-231 series ends at Pb-207'); }
   items.D += 1;
   P2.push('<div class="q">' + qn() + '' + cap(pa.name) + ' decays step by step, by alpha and beta decays, until it is stable lead-207 (' + nsym(pb) + '). How many alpha decays and how many beta decays?</div>' +
-    '<div class="tally wide">The mass number goes down ' + bl(pa.A - pb.A, 3) + '. Only alpha decay changes it, by 4: ' + bl(pa.A - pb.A, 3) + ' ÷ 4 = ' + bl(nA, 2.6) + ' alpha decays.<br>' +
+    '<div class="tally wide">The mass number goes down ' + bl(pa.A - pb.A, 3) + '. Only alpha decay changes it, by 4: ' + mix(bl(pa.A - pb.A, 3), T('\\div 4 ='), bl(nA, 2.6)) + ' alpha decays.<br>' +
     'Those alpha decays alone would take the atomic number from ' + pa.Z + ' to ' + bl(zAfter, 3) + '. Lead is ' + bl(pb.Z, 3) + ', so there are ' + bl(nB, 2.6) + ' beta decays.</div>');
   /* D5: why and how */
   items.D += 2;
@@ -325,10 +342,10 @@ function handout2() {
   P1.push(partHead('Part A. From memory', 'no notes'));
   P1.push('<div class="q">' + qn() + 'A half-life is ' + bl('the time it takes for half of the radioactive atoms in a sample to decay', 32) + '.</div>');
   const a2 = [160, 80, 40, 20, 10].map((v) => v.toFixed(v < 100 ? 1 : 0).replace(/\.0$/, '.0') + ' g');
-  P1.push('<div class="q">' + qn() + 'A sample starts with 160 g. Fill in the arrows for 4 half-lives. Then: what fraction of the sample is left? ' + bl('1/16', 3) + '</div>' +
+  P1.push('<div class="q">' + qn() + 'A sample starts with 160 g. Fill in the arrows for 4 half-lives. Then: what fraction of the sample is left? ' + bl(T(frac(1, 16)), 3) + '</div>' +
     arrows(['160 g', '80.0 g', '40.0 g', '20.0 g', '10.0 g'], '1 half-life', [0]));
   P1.push('<div class="q">' + qn() + 'True or false: after two half-lives, the sample is all gone. Explain.' +
-    work(0.3, 'False: each half-life halves what is left. After two, 1/4 is left.') + '</div>');
+    work(0.25, 'False: each half-life halves what is left. After two, ' + T(frac(1, 4)) + ' is left.') + '</div>');
   P1.push('<div class="q">' + qn() + '' + cap(sc.name) + ' (' + sc.use + ') gives off a beta particle. Write the nuclear equation.' +
     work(0.36, eq([nsym(sc)], [nsym(ti), BETA])) + '</div>');
 
@@ -346,7 +363,7 @@ function handout2() {
     '<div class="q">(b) The half-life of ' + elName(th.Z) + '-' + th.A + ': ' + bl('about ' + th.hs + ' days', 7) + '</div>' +
     '<div class="q">(c) Which one decays faster? How does the graph show it?' + work(0.42, cap(elName(th.Z)) + '-' + th.A + ': its curve falls faster and reaches 50% sooner (shorter half-life).') + '</div>' +
     '<div class="q">(d) What percent of the ' + elName(th.Z) + '-' + th.A + ' is left after ' + times(th, nTh) + ' days? Use the arrows, then mark the point on its curve.' +
-    work(0.36, times(th, nTh) + ' ÷ ' + th.hs + ' = ' + nTh + ' half-lives: 100% → 50% → 25% → 12.5% → <b>6.25%</b>') + '</div></div></div>');
+    work(0.36, T(times(th, nTh) + ' \\div ' + th.hs + ' = ' + nTh) + ' half-lives: ' + T('100\\% \\rightarrow 50\\% \\rightarrow 25\\% \\rightarrow 12.5\\% \\rightarrow \\mathbf{6.25\\%}')) + '</div></div></div>');
   const auN = 3, au0 = 80;
   const gB2 = graph({ W: 330, H: 188, title: 'Decay of ' + cap(au.name), xmax: 14, xstep: 2, xminor: 0.5, ymax: 80, ystep: 20, yminor: 5, xlabel: 'Time (days)', ylabel: 'Mass left (g)',
     marks: KEY ? [curveMark(au0, au.hlv, 14)].concat([0, 1, 2, 3, 4].map((k) => dot(k * au.hlv, au0 / Math.pow(2, k)))) : [] });
@@ -363,12 +380,12 @@ function handout2() {
   const sbChain = []; for (let k = nSb; k >= 0; k--) sbChain.push(g(sbEnd * Math.pow(2, k)) + ' g');
   P1.push(partHead('Part C. The arrows', 'a worked example, then finish one'));
   P1.push('<div class="row"><div class="col"><div class="q"><i>Example (worked for you):</i> ' + cap(tb.name) + ' has a half-life of ' + hlText(tb) + '. How much of a ' + g(tb0) + ' g sample is left after ' + times(tb, nTb) + ' days?</div>' +
-    '<div class="tally">1. How many half-lives? ' + times(tb, nTb) + ' days ÷ ' + tb.hs + ' days = ' + nTb + ' half-lives<br>2. One arrow per half-life, halving:</div>' +
+    '<div class="tally">1. How many half-lives? ' + T(times(tb, nTb) + un('days') + ' \\div ' + tb.hs + un('days') + ' = ' + nTb) + ' half-lives<br>2. One arrow per half-life, halving:</div>' +
     '<div class="arrows small">' + tbChain.map((v) => '<span class="abox">' + v + '</span>').join('<span class="arw">→</span>') + '</div>' +
     '<div class="tally">3. ' + tbChain[nTb] + ' of ' + elName(tb.Z) + '-' + tb.A + ' is left.</div>' +
-    '<div class="q explain">Why is the answer not ' + g(tb0) + ' g ÷ ' + nTb + ' = ' + g(tb0 / nTb) + ' g?' + work(0.3, nTb + ' half-lives means halving ' + nTb + ' times, not dividing by ' + nTb + '.') + '</div></div>' +
+    '<div class="q explain">Why is the answer not ' + T(g(tb0) + un('g') + ' \\div ' + nTb + ' = ' + g(tb0 / nTb) + un('g')) + '?' + work(0.3, nTb + ' half-lives means halving ' + nTb + ' times, not dividing by ' + nTb + '.') + '</div></div>' +
     '<div class="col"><div class="q">' + qn() + cap(sb.name) + ' has a half-life of ' + hlText(sb) + '. After ' + times(sb, nSb) + ' years, ' + g(sbEnd) + ' g is left. How much was there at the start? (Started for you.)</div>' +
-    '<div class="tally">1. ' + times(sb, nSb) + ' years ÷ ' + sb.hs + ' years = ' + bl(nSb, 2.6) + ' half-lives<br>2. Going back in time, each arrow doubles:</div>' +
+    '<div class="tally">1. ' + mix(T(times(sb, nSb) + un('years') + ' \\div ' + sb.hs + un('years') + ' ='), bl(nSb, 2.6)) + ' half-lives<br>2. Going back in time, each arrow doubles:</div>' +
     arrows(sbChain, '', [nSb, nSb - 1], true) +
     '<div class="tally">3. At the start there were ' + bl(sbChain[0], 4) + ' of ' + elName(sb.Z) + '-' + sb.A + '.</div></div></div>');
 
@@ -380,31 +397,33 @@ function handout2() {
   /* D1 time elapsed */
   { const n = 4, m0 = 64, m1 = m0 / 16;
     P.push(prob(1, 'A ' + g(m0) + ' mg sample of ' + mn.name + ' (half-life ' + hlText(mn) + ') decays until ' + g(m1) + ' mg is left. How much time has passed?', 'time elapsed',
-      g(m0) + ' → 32.0 → 16.0 → 8.00 → ' + g(m1) + ' mg: ' + n + ' half-lives<br>' + n + ' × ' + mn.hs + ' h = <b>' + times(mn, n) + ' hours</b>')); }
+      T([m0, m0 / 2, m0 / 4, m0 / 8, m1].map(g).join(' \\rightarrow ') + un('mg')) + ': ' + n + ' half-lives<br>' + T(n + ' \\times ' + mn.hs + un('h') + ' = \\mathbf{' + times(mn, n) + un('hours') + '}'))); }
   /* D2 a half-life from atoms, in a smaller unit */
   { const n = 4, a0 = 2048, a1 = a0 / 16, sec = HL.sig(cu.hv * 60, 3);
     check(Math.abs(cu.hv * 60 - 307.2) < 1e-9, 'Cu-66 in seconds');
     P.push(prob(2, 'A detector counts ' + commas(a0) + ' atoms of ' + cu.name + '. After ' + times(cu, n) + ' minutes, ' + a1 + ' atoms are left. What is the half-life of ' + cu.name + ' in <b>seconds</b>?', 'half-life',
-      commas(a0) + ' → 1024 → 512 → 256 → ' + a1 + ' atoms: ' + n + ' half-lives<br>' + times(cu, n) + ' min ÷ ' + n + ' = ' + cu.hs + ' min × 60 s/min = <b>' + (cu.hv * 60).toFixed(1) + ' s</b> (about ' + sec + ' s)')); }
+      T([a0, a0 / 2, a0 / 4, a0 / 8, a1].map(commas).join(' \\rightarrow ') + un('atoms')) + ': ' + n + ' half-lives<br>' +
+      T(times(cu, n) + un('min') + ' \\div ' + n + ' = ' + cu.hs + un('min') + ' \\times ' + frac('60' + un('s'), '1' + un('min')) + ' = \\mathbf{' + (cu.hv * 60).toFixed(1) + un('s') + '}') + ' (about ' + sec + ' s)')); }
   /* D3 age from a percent */
   { const n = 3, pct = 100 / 8;
     P.push(prob(3, 'Water deep under a desert holds ' + pct + '% of the ' + cl.name + ' (half-life ' + hlText(cl) + ', ' + cl.use + ') it had when it fell as rain. How old is the water?', 'time elapsed (age)',
-      '100% → 50% → 25% → 12.5%: ' + n + ' half-lives<br>' + n + ' × ' + commas(cl.hs) + ' years = <b>' + times(cl, n) + ' years</b>')); }
+      T('100\\% \\rightarrow 50\\% \\rightarrow 25\\% \\rightarrow 12.5\\%') + ': ' + n + ' half-lives<br>' + T(n + ' \\times ' + commas(cl.hs) + un('years') + ' = \\mathbf{' + times(cl, n) + un('years') + '}'))); }
   /* D4 atoms left to grams at the start */
   { const n = 3, ac = 3.01e22, a0 = ac * 8, mol = a0 / AV, mass = mol * re.A;
     check(Math.abs(mass - 75.2) < 0.05, 'Re-188 mass ' + mass);
     P.push(prob(4, 'A sample of ' + re.name + ' (half-life ' + hlText(re) + ', ' + re.use + ') has ' + sci(ac) + ' atoms left after ' + times(re, n) + ' hours. What mass of ' + re.name + ' was there at the start? (The molar mass of one isotope is its mass number: ' + re.A + ' g/mol.)', 'mass at the start',
-      times(re, n) + ' ÷ ' + re.hs + ' = ' + n + ' half-lives; going back: ' + sci(ac) + ' × 2 × 2 × 2 = ' + sci(a0) + ' atoms<br>' +
-      sci(a0) + ' atoms × (1 mol / 6.02 × 10<sup>23</sup> atoms) × (' + re.A + ' g / 1 mol) = <b>' + g(mass) + ' g</b>', 0.85)); }
+      T(times(re, n) + ' \\div ' + re.hs + ' = ' + n) + ' half-lives; going back: ' + T(sciT(ac) + ' \\times 2 \\times 2 \\times 2 = ' + sciT(a0)) + ' atoms<br>' +
+      T(sciT(a0) + un('atoms') + ' \\times ' + frac('1' + un('mol'), '6.02 \\times 10^{23}' + un('atoms')) + ' \\times ' + frac(re.A + un('g'), '1' + un('mol')) + ' = \\mathbf{' + g(mass) + un('g') + '}'), 0.85)); }
   /* D5 grams to atoms left */
   { const n = 3, m0 = 112, m1 = m0 / 8, mol = m1 / mg.A, at = mol * AV;
     P.push(prob(5, 'A ' + g(m0) + ' g sample of ' + mg.name + ' has a half-life of ' + hlText(mg) + '. How many atoms of ' + mg.name + ' are left after ' + times(mg, n) + ' hours?', 'atoms left',
-      g(m0) + ' → 56.0 → 28.0 → ' + g(m1) + ' g (' + n + ' half-lives)<br>' + g(m1) + ' g × (1 mol / ' + mg.A + ' g) × (6.02 × 10<sup>23</sup> atoms / 1 mol) = <b>' + sci(at) + ' atoms</b>', 0.85)); }
+      T([m0, m0 / 2, m0 / 4, m1].map(g).join(' \\rightarrow ') + un('g')) + ' (' + n + ' half-lives)<br>' +
+      T(g(m1) + un('g') + ' \\times ' + frac('1' + un('mol'), mg.A + un('g')) + ' \\times ' + frac('6.02 \\times 10^{23}' + un('atoms'), '1' + un('mol')) + ' = \\mathbf{' + sciT(at) + un('atoms') + '}'), 0.85)); }
   /* D6 the daughter formed */
   { const n = 2, m0 = 3, left = m0 / 4, formed = m0 - left, gr = formed * er.A;
     P.push(prob(6, cap(ho.name) + ' (half-life ' + hlText(ho) + ') gives off a beta particle. (a) Write the nuclear equation. (b) A sample starts with ' + m0.toFixed(2) + ' mol of ' + ho.name + '. How many grams of the daughter have formed after ' + times(ho, n) + ' hours?', 'grams of daughter',
-      eq([nsym(ho)], [nsym(er), BETA]) + '<br>' + n + ' half-lives: ' + m0.toFixed(2) + ' → 1.50 → ' + left.toFixed(3) + ' mol left, so ' + formed.toFixed(2) + ' mol of ' + elName(er.Z) + '-' + er.A + ' formed<br>' +
-      formed.toFixed(2) + ' mol × ' + er.A + ' g/mol = <b>' + gr.toFixed(1) + ' g</b> (about ' + HL.sig(gr, 3) + ' g)', 0.85)); }
+      eq([nsym(ho)], [nsym(er), BETA]) + '<br>' + n + ' half-lives: ' + T([m0.toFixed(2), (m0 / 2).toFixed(2), left.toFixed(3)].join(' \\rightarrow ') + un('mol')) + ' left, so ' + T(m0.toFixed(2) + ' - ' + left.toFixed(3) + ' = ' + formed.toFixed(2) + un('mol')) + ' of ' + elName(er.Z) + '-' + er.A + ' formed<br>' +
+      T(formed.toFixed(2) + un('mol') + ' \\times ' + frac(er.A + un('g'), '1' + un('mol')) + ' = \\mathbf{' + gr.toFixed(1) + un('g') + '}') + ' (about ' + HL.sig(gr, 3) + ' g)', 0.85)); }
   items.D = 6 * 2;
   P2.push(partHead('Part D. Mixed practice', 'the kinds are mixed on purpose: first write what you are finding'));
   P2.push('<div class="probs">' + P.join('') + '</div>');
@@ -414,11 +433,11 @@ function handout2() {
   items.E = 2;
   P2.push(partHead('Part E. Find the mistake', 'circle the mistake, say what is wrong, and give the right answer'));
   P2.push('<div class="row"><div class="col"><div class="q">' + qn() + '' + cap(ru.name) + ' has a half-life of ' + hlText(ru) + '. How much of an 80.0 g sample is left after ' + times(ru, 3) + ' days?</div>' +
-    '<div class="student">Student\'s work: ' + times(ru, 3) + ' ÷ ' + ru.hs + ' = 3 half-lives. &nbsp; 80.0 g ÷ 3 = 26.7 g left.</div>' +
-    work(0.45, 'Divided by 3 instead of halving 3 times: 80.0 → 40.0 → 20.0 → <b>10.0 g</b>') + '</div>' +
+    '<div class="student">Student\'s work: ' + T(times(ru, 3) + ' \\div ' + ru.hs + ' = 3') + ' half-lives. &nbsp; ' + T('80.0' + un('g') + ' \\div 3 = 26.7' + un('g')) + ' left.</div>' +
+    work(0.45, 'Divided by 3 instead of halving 3 times: ' + T('80.0 \\rightarrow 40.0 \\rightarrow 20.0 \\rightarrow \\mathbf{10.0' + un('g') + '}')) + '</div>' +
     '<div class="col"><div class="q">' + qn() + '' + cap(sc.name) + ' has a half-life of ' + hlText(sc) + '. What fraction of a sample has <i>decayed</i> after ' + times(sc, 4) + ' days?</div>' +
-    '<div class="student">Student\'s work: ' + times(sc, 4) + ' ÷ ' + sc.hs + ' = 4 half-lives. &nbsp; ' + HL.halves(4) + ' has decayed.</div>' +
-    work(0.45, '1/16 is what is <i>left</i>. Decayed: 1 ' + MINUS + ' 1/16 = <b>15/16</b>') + '</div></div>');
+    '<div class="student">Student\'s work: ' + T(times(sc, 4) + ' \\div ' + sc.hs + ' = 4') + ' half-lives. &nbsp; ' + T(halvesT(4)) + ' has decayed.</div>' +
+    work(0.45, T(frac(1, 16)) + ' is what is <i>left</i>. Decayed: ' + T('1 - ' + frac(1, 16) + ' = \\mathbf{' + frac(15, 16) + '}')) + '</div></div>');
 
   /* Part F: why and how */
   items.F = 2;
@@ -426,7 +445,7 @@ function handout2() {
   P2.push('<div class="row"><div class="col"><div class="q">' + qn() + 'Two samples of the same isotope: one is 10.0 g, the other 100. g. Which one takes longer to lose half of its mass? Explain.' +
     work(0.45, 'Neither: the same isotope has the same half-life, whatever the amount. Each loses half in one half-life.') + '</div></div>' +
     '<div class="col"><div class="q">' + qn() + 'Why is a sample never all gone after a whole number of half-lives?' +
-    work(0.45, 'Each half-life halves what is left; half of an amount is never zero (1/2, 1/4, 1/8 ... of the start is still there).') + '</div></div></div>');
+    work(0.45, 'Each half-life halves what is left; half of an amount is never zero (' + T(frac(1, 2) + ', ' + frac(1, 4) + ', ' + frac(1, 8)) + ' ... of the start is still there).') + '</div></div></div>');
   P2.push(checkYourself(items));
   return { pages: [P1.join('\n'), P2.join('\n')], title: 'Half-Life Practice Problems', n: 2, notes: notes2() };
 }
@@ -443,7 +462,7 @@ function notes1() {
 <li><b>Worked example, then fading (Part C).</b> Each kind goes worked (with a self-explanation question), finish it (the tally given with blanks), then on your own; alpha and beta side by side so they can be compared.</li>
 <li><b>Interleaving (Part D).</b> The first two questions mix alpha with beta and the three unknowns (particle, parent, daughter), so the student must choose the method. The alpha-or-beta table asks for the changes as the evidence (elaboration).</li>
 <li><b>Plan for error.</b> The find-the-mistake question's three slips are the common misconceptions: alpha's 4 and 2 swapped, beta taking the atomic number down, the parent's symbol kept.</li>
-<li><b>Desirable difficulty.</b> Counting the decays (, protactinium-231 to lead-207) is a faded scaffold for a harder problem; the last questions ask why and how.</li>
+<li><b>Desirable difficulty.</b> Counting the decays (protactinium-231 to lead-207) is a faded scaffold for a harder problem; the last questions ask why and how.</li>
 <li><b>Notation</b> as in the packages: ⁴₂He (⁴₂α also accepted), ⁰₋₁β, parent and daughter.</li>
 </ul>
 <h3>Isotopes (decay mode at least 90%, NNDC NuDat 3)</h3>
@@ -495,11 +514,9 @@ h3 { font-size: 11pt; margin: 2px 0 2px; text-decoration: underline; font-weight
 .gcol { flex: 0 0 auto; }
 .center { text-align: center; margin: 2px 0; }
 .small { font-size: 9.5pt; }
-.ns { display: inline-flex; align-items: center; vertical-align: middle; white-space: nowrap; }
-.nn { display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 0.68em; line-height: 1.02; margin-right: 0.05em; }
-.el { font-size: 1.05em; }
-.eq { white-space: nowrap; font-size: 1.05em; }
-.arr { margin: 0 0.15em; }
+math { font-family: "Times New Roman", "Liberation Serif", Tinos, Times, serif; font-size: 1.05em; }
+.m { white-space: nowrap; }
+.eq { white-space: nowrap; }
 .bl { display: inline-block; border-bottom: 1px solid #000; text-align: center; min-height: 1.2em; vertical-align: bottom; padding: 0 2px; }
 .sq { display: inline-flex; align-items: flex-end; justify-content: center; min-width: 3.4em; height: 2.1em; border-bottom: 1px solid #000; vertical-align: middle; padding: 0 2px; }
 .work { position: relative; margin: 1px 0 2px; }
@@ -569,6 +586,7 @@ function html(h) {
     KEY = false; const s = html(make());
     KEY = true; const k = html(make());
     docs.push([name + '.pdf', s, 2], [name + ' - KEY.pdf', k, 3]);
+    if (process.env.HTML) { fs.writeFileSync(path.join(process.env.HTML, name + '.html'), s); fs.writeFileSync(path.join(process.env.HTML, name + ' - KEY.html'), k); }
   });
   const EM = String.fromCharCode(0x2014);
   docs.forEach(([f, s]) => {
@@ -581,6 +599,16 @@ function html(h) {
   const os = require('os');
   const { execFileSync } = require('child_process');
   const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'handouts-'));
+  /* LibreOffice (with libreoffice-math: without it the Word equations are not drawn at all and the page count is
+   * too kind) counts the Word pages. Its own profile sets imported equations at 10 pt, about the text size as in Word;
+   * its default, 12 pt, overstates every equation line. */
+  const LO = path.join(TMP, 'lo');
+  check(['/usr/lib/libreoffice/program/libsmlo.so', '/opt/libreoffice/program/libsmlo.so'].some((f) => fs.existsSync(f)),
+    'libreoffice-math is not installed: the Word page counts would not see the equations (apt-get install libreoffice-math)');
+  fs.mkdirSync(path.join(LO, 'user'), { recursive: true });
+  fs.writeFileSync(path.join(LO, 'user', 'registrymodifications.xcu'), '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<oor:items xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">\n' +
+    '<item oor:path="/org.openoffice.Office.Math/StandardFormat"><prop oor:name="BaseSize" oor:op="fuse"><value>10</value></prop></item>\n</oor:items>\n');
   for (const [f, s, want] of docs) {
     await page.setContent(s, { waitUntil: 'load' });
     const over = await page.evaluate(() => {
@@ -605,7 +633,7 @@ function html(h) {
       execFileSync('python3', [path.join(__dirname, 'build_docx.py'), path.join(dir, 'page.json'), dir, path.join(__dirname, docx)], { stdio: 'inherit' });
       /* Word must keep the same number of pages: LibreOffice prints it to count them (Liberation Serif has Times' widths) */
       try {
-        execFileSync('soffice', ['--headless', '--convert-to', 'pdf', '--outdir', dir, path.join(__dirname, docx)], { stdio: 'ignore', timeout: 120000 });
+        execFileSync('soffice', ['-env:UserInstallation=file://' + LO, '--headless', '--convert-to', 'pdf', '--outdir', dir, path.join(__dirname, docx)], { stdio: 'ignore', timeout: 120000 });
         const info = execFileSync('pdfinfo', [path.join(dir, docx.replace(/\.docx$/, '.pdf'))]).toString();
         const n = +info.match(/Pages:\s+(\d+)/)[1];
         check(n === want, docx + ': ' + n + ' pages in Word, want ' + want);

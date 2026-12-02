@@ -1,7 +1,8 @@
 /* walk.js: runs in the browser on a printed handout and describes it for the Word
  * version (build_docx.py): paragraphs with their runs, tables, two-column rows,
  * writing spaces, pictures (each SVG is tagged data-img and screenshot by
- * build.js) and nuclear symbols (written as Word equations). The Word file is
+ * build.js) and math (the MathML that build.js typeset from LaTeX, written
+ * as Word equations: nuclear symbols, fractions, powers). The Word file is
  * made from the same page as the PDF, so the two never disagree.
  */
 module.exports = function walk() {
@@ -36,13 +37,19 @@ module.exports = function walk() {
     if (tag === 'svg') return [img(n)];
     if (tag === 'br') return [{ br: true }];
     const f = fmtOf(n, base);
-    if (c.contains('ns')) {
-      const sp = n.querySelectorAll('.nn > span');
-      return [Object.assign({ sym: { A: sp[0].textContent, Z: sp[1].textContent, el: n.querySelector('.el').textContent } }, f)];
-    }
+    if (tag === 'math') return [Object.assign({ math: mtree(n), mw: IN(n.getBoundingClientRect().width) }, f)];
     if (c.contains('bl') || c.contains('sq') || c.contains('abox') || c.contains('line')) return [{ blank: IN(n.getBoundingClientRect().width), runs: inline(n, f), size: f.size }];
     if (c.contains('arw')) return [Object.assign({ text: ' → ' }, f)];
     return inline(n, f);
+  }
+  /* a MathML element as a small tree: tag, upright or not, bold, text, children */
+  function mtree(m) {
+    const t = m.tagName.toLowerCase(), o = { t };
+    if (m.getAttribute('mathvariant') === 'normal') o.v = 'normal';
+    if (/bold/.test(m.getAttribute('style') || '')) o.b = true;
+    if (/^(mi|mn|mo|mtext)$/.test(t)) o.x = m.textContent;
+    else o.c = Array.from(m.children).map(mtree);
+    return o;
   }
   function inline(el, base) { const out = []; el.childNodes.forEach((n) => out.push(...inlineNode(n, base))); return out; }
   function para(el, runs, extra) {
