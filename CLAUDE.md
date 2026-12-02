@@ -923,6 +923,9 @@ not the full page.
 - **The worksheet the teacher shared** had two errors, kept out: polonium-214's half-life is 164 microseconds (not
   seconds), and the hospital isotope is technetium-99m (technetium-99 lasts 211,000 years). Iodine-125 (electron capture)
   is not used.
+- **Paper handouts** (`chemistry/nuclear/handouts/`, not in either zip): one double-sided practice sheet per package and a key
+  for each, built by `node build.js` from the packages' model; isotopes students have not met (none from the packages, the
+  worksheet or the test; the script checks), every answer computed. See its README.
 - **Files (package 1):** `nuclides.js`, `nucleus.js`, `ptable.js`, `builder.js`, `problems.js`, `steps.js`, `app.js`.
   **(package 2):** the shared four, `halflife.js` (model), `graph.js`, `arrows.js`, `calc.js` (one problem), `problems.js`,
   `steps.js`, `app.js`. Teacher links: `?step=<id or number>`, `?step=set&seed=<n>&problem=<n>` (add `&done`).
