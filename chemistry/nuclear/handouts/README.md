@@ -10,6 +10,9 @@ They go with the two nuclear packages but are **not** part of either SCORM zip.
 | `Half-Life - Practice Handout.pdf` | Handout 2 (2 pages): half-life at whole half-lives, with the arrows |
 | `Half-Life - Practice Handout - KEY.pdf` | The same 2 pages with the answers in red, and a page of teacher notes |
 
+**Look:** made to match the class's own worksheet and test (Times-style type, a Name line, one running question number,
+plain bold part headings, Excel-style graphs with blue gridlines), not the look of the simulations.
+
 Rebuild with `node build.js` (needs Playwright). The script:
 
 - uses only real isotopes that students have not met: none is in the packages' isotope list, the half-life worksheet

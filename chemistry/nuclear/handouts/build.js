@@ -36,7 +36,7 @@ const ISO = {
   /* handout 1 */
   'B-12': ['b', null, 'ms'], 'Pu-240': ['a', null, 'y'],
   'Th-229': ['a', null, 'y'], 'Cf-249': ['a', null, 'y'], 'Cm-245': ['a', null, 'y'],
-  'Lu-177': ['b', null, 'd', 'used to treat some cancers'], 'Ir-192': ['b', null, 'd', 'used to X-ray welds in pipelines'],
+  'Lu-177': ['b', null, 'd', 'used to treat some cancers'], 'Ir-192': ['b', null, 'd', 'used to X-ray welds'],
   'Sm-153': ['b', null, 'h', 'used to ease bone cancer pain'],
   'Pa-233': ['b', null, 'd'], 'Es-253': ['a', null, 'd'], 'Ac-227': ['b', null, 'y'], 'Po-213': ['a', null, 'us'],
   'Th-231': ['b', null, 'h'], 'Po-211': ['a', null, 's'], 'Ba-140': ['b', null, 'd'], 'Fr-221': ['a', null, 'min'],
@@ -106,8 +106,10 @@ const bl = (ans, w) => '<span class="bl" style="min-width:' + (w || 4) + 'em">' 
 const sq = (ans) => '<span class="sq">' + (KEY ? '<span class="a">' + ans + '</span>' : '') + '</span>';
 /* writing space of a fixed height (inches); the key writes in it */
 const work = (h, ans, cls) => '<div class="work' + (cls ? ' ' + cls : '') + '" style="height:' + h + 'in">' + (KEY && ans ? '<div class="a">' + ans + '</div>' : '') + '</div>';
-const sure = '<span class="sure">How sure? <b>1</b> <b>2</b> <b>3</b></span>';
-const partHead = (t, sub) => '<h2>' + t + (sub ? ' <span class="sub">' + sub + '</span>' : '') + sure + '</h2>';
+let QN = 0;
+const qn = () => '<span class="qn">' + (++QN) + '.</span> ';
+const sure = '<span class="sure">How sure are you? (circle) &nbsp;1 &nbsp; 2 &nbsp; 3</span>';
+const partHead = (t, sub) => '<h2><span>' + t + (sub ? ' <span class="sub">(' + sub + ')</span>' : '') + '</span>' + sure + '</h2>';
 const keyOnly = (s) => (KEY ? s : '');
 
 /* ------------------------------------------------------------ pictures (SVG, drawn from the model) */
@@ -134,22 +136,23 @@ const legend = '<span class="legend">' + nucleus(1, 0, { r: 6, w: 14 }) + ' prot
 
 /* a graph of amount against time: exact decay curves (the picture only; no equation is shown) */
 function graph(o) {
-  const W = o.W, H = o.H, L = 46, B = 34, T = 10, Rm = 12, pw = W - L - Rm, ph = H - T - B;
+  const W = o.W, H = o.H, L = 46, B = 34, T = o.title ? 24 : 10, Rm = 12, pw = W - L - Rm, ph = H - T - B;
   const X = (t) => L + t / o.xmax * pw, Y = (v) => T + ph - v / o.ymax * ph;
   let s = '<svg class="graph" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '">';
-  for (let t = 0; t <= o.xmax + 1e-9; t += o.xminor) s += '<line x1="' + X(t) + '" y1="' + T + '" x2="' + X(t) + '" y2="' + (T + ph) + '" stroke="' + (Math.abs(t / o.xstep - Math.round(t / o.xstep)) < 1e-6 ? '#888' : '#cfcfcf') + '" stroke-width="0.7"/>';
-  for (let v = 0; v <= o.ymax + 1e-9; v += o.yminor) s += '<line x1="' + L + '" y1="' + Y(v) + '" x2="' + (L + pw) + '" y2="' + Y(v) + '" stroke="' + (Math.abs(v / o.ystep - Math.round(v / o.ystep)) < 1e-6 ? '#888' : '#cfcfcf') + '" stroke-width="0.7"/>';
+  for (let t = 0; t <= o.xmax + 1e-9; t += o.xminor) s += '<line x1="' + X(t) + '" y1="' + T + '" x2="' + X(t) + '" y2="' + (T + ph) + '" stroke="' + (Math.abs(t / o.xstep - Math.round(t / o.xstep)) < 1e-6 ? '#5b84c4' : '#a9c1e6') + '" stroke-width="0.7"/>';
+  for (let v = 0; v <= o.ymax + 1e-9; v += o.yminor) s += '<line x1="' + L + '" y1="' + Y(v) + '" x2="' + (L + pw) + '" y2="' + Y(v) + '" stroke="' + (Math.abs(v / o.ystep - Math.round(v / o.ystep)) < 1e-6 ? '#5b84c4' : '#a9c1e6') + '" stroke-width="0.7"/>';
   s += '<rect x="' + L + '" y="' + T + '" width="' + pw + '" height="' + ph + '" fill="none" stroke="#000" stroke-width="1.2"/>';
   for (let t = 0; t <= o.xmax + 1e-9; t += o.xstep) s += '<text x="' + X(t) + '" y="' + (T + ph + 13) + '" text-anchor="middle">' + +t.toFixed(3) + '</text>';
   for (let v = 0; v <= o.ymax + 1e-9; v += o.ystep) s += '<text x="' + (L - 5) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + +v.toFixed(3) + '</text>';
+  if (o.title) s += '<text x="' + (L + pw / 2) + '" y="15" text-anchor="middle" class="title">' + o.title + '</text>';
   s += '<text x="' + (L + pw / 2) + '" y="' + (H - 4) + '" text-anchor="middle" class="ax">' + o.xlabel + '</text>';
   s += '<text transform="translate(12 ' + (T + ph / 2) + ') rotate(-90)" text-anchor="middle" class="ax">' + o.ylabel + '</text>';
-  (o.curves || []).forEach((c) => {
+  (o.curves || []).forEach((c, ci) => {
     let d = '';
     for (let i = 0; i <= 240; i++) { const t = o.xmax * i / 240; d += (i ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(c.m0 * Math.pow(0.5, t / c.hl)).toFixed(1); }
-    s += '<path d="' + d + '" fill="none" stroke="#000" stroke-width="2"' + (c.dash ? ' stroke-dasharray="7 4"' : '') + '/>';
+    s += '<path d="' + d + '" fill="none" stroke="' + ['#2f5597', '#c55a11'][ci] + '" stroke-width="2.2"' + (c.dash ? ' stroke-dasharray="7 4"' : '') + '/>';
     const lt = c.at, lv = c.m0 * Math.pow(0.5, lt / c.hl);
-    s += '<text x="' + (X(lt) + (c.dx || 6)) + '" y="' + (Y(lv) + (c.dy || -6)) + '" class="lab">' + c.label + '</text>';
+    s += '<text x="' + (X(lt) + (c.dx || 6)) + '" y="' + (Y(lv) + (c.dy || -6)) + '" class="lab" fill="' + ['#2f5597', '#c55a11'][ci] + '">' + c.label + '</text>';
   });
   (o.marks || []).forEach((m) => { s += m(X, Y); });
   return s + '</svg>';
@@ -172,6 +175,7 @@ function arrows(vals, label, given, back) {
 
 /* ------------------------------------------------------------ handout 1: alpha and beta decay */
 function handout1() {
+  QN = 0;
   const items = {};                                     /* items per part, for the check-yourself table */
   const P1 = [], P2 = [];
 
@@ -187,27 +191,27 @@ function handout1() {
     return { label, p: Z, n: c.A - Z, e: Z - c.q };
   });
   items.A = 2 + 3;
-  P1.push(partHead('Part A. From memory', 'no notes, no periodic table for A1 and A2'));
-  P1.push('<div class="q"><span class="qn">A1</span> Fill in the table.</div>' +
+  P1.push(partHead('Part A. From memory', 'no notes and no periodic table'));
+  P1.push('<div class="q">' + qn() + 'Fill in the table.</div>' +
     '<table class="grid"><tr><th></th><th>Nuclear symbol</th><th>Mass number</th><th>Atomic number</th><th>What it is</th></tr>' +
     '<tr><th>Alpha particle</th><td>' + (KEY ? '<span class="a">' + ALPHA + ' (or ' + sym(4, 2, 'α') + ')</span>' : '') + '</td><td>' + keyOnly('<span class="a">4</span>') + '</td><td>' + keyOnly('<span class="a">2</span>') +
     '</td><td class="wide">' + keyOnly('<span class="a">2 protons and 2 neutrons (a helium nucleus)</span>') + '</td></tr>' +
     '<tr><th>Beta particle</th><td>' + keyOnly('<span class="a">' + BETA + '</span>') + '</td><td>' + keyOnly('<span class="a">0</span>') + '</td><td>' + keyOnly('<span class="a">' + MINUS + '1</span>') +
     '</td><td class="wide">' + keyOnly('<span class="a">an electron (a neutron became a proton)</span>') + '</td></tr></table>');
-  P1.push('<div class="q"><span class="qn">A2</span> In every nuclear equation, the ' + bl('mass numbers', 8) + ' add up and the ' + bl('atomic numbers', 8) +
+  P1.push('<div class="q">' + qn() + 'In every nuclear equation, the ' + bl('mass numbers', 8) + ' add up and the ' + bl('atomic numbers', 8) +
     ' add up. The ' + bl('atomic number', 8) + ' decides which element it is.</div>');
   /* Part B: pictures and words */
   const b12 = iso('B-12'), c12 = daughter(b12), pu = iso('Pu-240'), u = daughter(pu);
   items.B = 6;
-  P1.push(partHead('Part B. Pictures and words', ''));
+  P1.push(partHead('Part B. Pictures and words', 'you may use a periodic table from here on'));
   P1.push('<div class="row b">' +
-    '<div class="col"><div class="q"><span class="qn">B1</span> This is the nucleus of one atom. ' + legend + '</div>' +
+    '<div class="col"><div class="q">' + qn() + 'This is the nucleus of one atom. ' + legend + '</div>' +
     '<div class="pic">' + nucleus(b12.Z, b12.A - b12.Z, { r: 9, seed: 12 }) +
     '<div class="picq">(a) Its nuclear symbol: ' + sq(nsym(b12)) + '<br>(b) It gives off a beta particle. Write the nuclear equation.' +
     work(0.36, eq([nsym(b12)], [nsym(c12), BETA])) + '</div></div>' +
     '<div class="q">(c) Draw the daughter\'s nucleus in the box.</div>' +
     '<div class="drawbox">' + (KEY ? nucleus(c12.Z, c12.A - c12.Z, { r: 8, seed: 5, col: red, ncol: '#e9a3a3' }) + '<span class="a small"> 6 protons, 6 neutrons</span>' : '') + '</div></div>' +
-    '<div class="col"><div class="q"><span class="qn">B2</span> The picture shows a nucleus decaying.</div>' +
+    '<div class="col"><div class="q">' + qn() + 'The picture shows a nucleus decaying.</div>' +
     '<svg class="decay" viewBox="0 0 330 112" width="330" height="112">' +
     '<circle cx="52" cy="54" r="46" fill="#eee" stroke="#000" stroke-width="1.3"/><text x="52" y="50" text-anchor="middle">' + pu.Z + ' protons</text><text x="52" y="66" text-anchor="middle">' + (pu.A - pu.Z) + ' neutrons</text>' +
     '<path d="M104 54h40" stroke="#000" stroke-width="1.6" marker-end="url(#ah)"/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>' +
@@ -231,18 +235,18 @@ function handout1() {
     const word = m === 'a' ? 'an alpha' : 'a beta';
     const use = (x) => (x.use ? ' (' + x.use + ')' : '');
     return '<div class="col"><h3>' + (m === 'a' ? 'Alpha decay' : 'Beta decay') + '</h3>' +
-      '<div class="q"><span class="tag">Worked example</span> ' + cap(W.name) + use(W) + ' gives off ' + word + ' particle.</div>' +
+      '<div class="q"><i>Example (worked for you):</i> ' + cap(W.name) + use(W) + ' gives off ' + word + ' particle.</div>' +
       '<div class="center">' + eq([nsym(W)], [nsym(dW), part(m)]) + '</div>' + tally(W, dW, m, false) +
       '<div class="q explain">' + (m === 'a' ? 'Why is the daughter ' + elName(dW.Z) + ' and not ' + elName(W.Z) + '?' : 'Why does the atomic number go <i>up</i> when a particle leaves?') +
       work(0.34, m === 'a' ? 'It has 2 fewer protons (atomic number ' + dW.Z + '), and the atomic number decides the element.' :
         'The β counts as ' + MINUS + '1, so the daughter needs one more: a neutron became a proton.') + '</div>' +
-      '<div class="q"><span class="tag">Finish it</span> ' + cap(F.name) + use(F) + ' gives off ' + word + ' particle.</div>' +
+      '<div class="q">' + qn() + cap(F.name) + use(F) + ' gives off ' + word + ' particle. Finish the equation.</div>' +
       '<div class="center">' + eq([nsym(F)], [sq(nsym(dF)), part(m)]) + '</div>' + tally(F, dF, m, true) +
-      '<div class="q"><span class="tag">On your own</span> ' + cap(O.name) + use(O) + ' gives off ' + word + ' particle. Write the nuclear equation. How many neutrons does the daughter have?' +
+      '<div class="q">' + qn() + cap(O.name) + use(O) + ' gives off ' + word + ' particle. Write the nuclear equation. How many neutrons does the daughter have?' +
       work(0.5, eq([nsym(O)], [nsym(dO), part(m)]) + ' &nbsp; ' + (dO.A - dO.Z) + ' neutrons') + '</div></div>';
   };
   items.C = 6;
-  P1.push(partHead('Part C. Write the equation', 'a worked example, then finish one, then on your own'));
+  P1.push(partHead('Part C. Write the equation', 'an example, then you finish one, then on your own'));
   P1.push('<div class="row">' + col('a', 'Th-229', 'Cf-249', 'Cm-245') + col('b', 'Lu-177', 'Ir-192', 'Sm-153') + '</div>');
 
   /* ---- page 2 */
@@ -250,7 +254,7 @@ function handout1() {
   const pairs = ['Pa-233', 'Es-253', 'Ac-227', 'Po-213'].map((k) => { const o = iso(k); return { o, d: daughter(o) }; });
   const ch = (x) => (x > 0 ? '+' + x : x === 0 ? '0' : num(x));
   P2.push(partHead('Part D. Mixed practice', 'the kinds are mixed on purpose: decide what is missing before you start'));
-  P2.push('<div class="q"><span class="qn">D1</span> Alpha or beta? Fill in how each number changed, then decide.</div>' +
+  P2.push('<div class="q">' + qn() + 'Alpha or beta? Fill in how each number changed, then decide.</div>' +
     '<table class="grid d1"><tr><th>Parent → daughter</th><th>Change in mass number</th><th>Change in atomic number</th><th>Alpha or beta?</th></tr>' +
     pairs.map(({ o, d }) => '<tr><th>' + nsym(o) + ' → ' + nsym(d) + '</th><td>' + keyOnly('<span class="a">' + ch(d.A - o.A) + '</span>') + '</td><td>' + keyOnly('<span class="a">' + ch(d.Z - o.Z) + '</span>') +
       '</td><td>' + keyOnly('<span class="a">' + (o.mode === 'a' ? 'alpha' : 'beta') + '</span>') + '</td></tr>').join('') + '</table>');
@@ -261,7 +265,7 @@ function handout1() {
     return eq([L], [D, X]);
   });
   items.D = pairs.length + miss.length;
-  P2.push('<div class="q"><span class="qn">D2</span> Fill in each box.</div><div class="miss">' + miss.map((m, i) => '<div>(' + 'abcdef'[i] + ') ' + m + '</div>').join('') + '</div>');
+  P2.push('<div class="q">' + qn() + 'Fill in each blank.</div><div class="miss">' + miss.map((m, i) => '<div>(' + 'abcdef'[i] + ') ' + m + '</div>').join('') + '</div>');
   /* D3: find the mistake (each student's answer is computed from a named slip) */
   const u233 = iso('U-233'), th229 = daughter(u233), hg = iso('Hg-203'), tl = daughter(hg), br = iso('Br-82'), kr = daughter(br);
   const slips = [
@@ -274,8 +278,8 @@ function handout1() {
   ];
   check(th229.Z === 90 && tl.Z === 81 && kr.Z === 36, 'D3 daughters');
   items.D += slips.length;
-  P2.push('<div class="q"><span class="qn">D3</span> Find the mistake. Each student made one. Circle it, say which rule it breaks, and write the right equation.</div>' +
-    slips.map((s) => '<div class="slip"><div><b>' + s.who + ':</b> ' + s.what + ' &nbsp; ' + s.wrong + '</div>' + work(0.38, s.ans) + '</div>').join(''));
+  P2.push('<div class="q">' + qn() + 'Find the mistake. Each student made one. Circle it, say which rule it breaks, and write the right equation.</div>' +
+    slips.map((s) => '<div class="slip"><div><b>' + s.who + ':</b> ' + s.what + ' &nbsp; ' + s.wrong + '</div>' + work(0.34, s.ans) + '</div>').join(''));
   /* D4: count the decays in a series */
   const pa = iso('Pa-231'), pb = { A: 207, Z: 82, sym: 'Pb' };
   const nA = (pa.A - pb.A) / 4, zAfter = pa.Z - 2 * nA, nB = pb.Z - zAfter;
@@ -283,28 +287,28 @@ function handout1() {
   /* the real series, walked with the model: Pa-231 a, Ac-227 b, Th-227 a, Ra-223 a, Rn-219 a, Po-215 a, Pb-211 b, Bi-211 a, Tl-207 b */
   { let o = { A: pa.A, Z: pa.Z }; 'abaaaabab'.split('').forEach((m) => { o = Nuc.daughter({ A: o.A, Z: o.Z, mode: m }); }); check(o.A === 207 && o.Z === 82, 'Pa-231 series ends at Pb-207'); }
   items.D += 1;
-  P2.push('<div class="q"><span class="qn">D4</span> ' + cap(pa.name) + ' decays step by step, by alpha and beta decays, until it is stable lead-207 (' + nsym(pb) + '). How many alpha decays and how many beta decays?</div>' +
+  P2.push('<div class="q">' + qn() + '' + cap(pa.name) + ' decays step by step, by alpha and beta decays, until it is stable lead-207 (' + nsym(pb) + '). How many alpha decays and how many beta decays?</div>' +
     '<div class="tally wide">The mass number goes down ' + bl(pa.A - pb.A, 3) + '. Only alpha decay changes it, by 4: ' + bl(pa.A - pb.A, 3) + ' ÷ 4 = ' + bl(nA, 2.6) + ' alpha decays.<br>' +
     'Those alpha decays alone would take the atomic number from ' + pa.Z + ' to ' + bl(zAfter, 3) + '. Lead is ' + bl(pb.Z, 3) + ', so there are ' + bl(nB, 2.6) + ' beta decays.</div>');
   /* D5: why and how */
   items.D += 2;
-  P2.push('<div class="q"><span class="qn">D5</span> Explain.</div>' +
+  P2.push('<div class="q">' + qn() + 'Explain.</div>' +
     '<div class="q">(a) In beta decay, the mass number stays the same. Explain why, using what happens in the nucleus.' +
-    work(0.5, 'A neutron becomes a proton and an electron (mass number 0) leaves: one more proton, one fewer neutron, so protons + neutrons is the same.') + '</div>' +
+    work(0.44, 'A neutron becomes a proton and an electron (mass number 0) leaves: one more proton, one fewer neutron, so protons + neutrons is the same.') + '</div>' +
     '<div class="q">(b) A student says, "After alpha decay it is the same element, only lighter." Do you agree? Explain.' +
-    work(0.5, 'No. The nucleus loses 2 protons, so its atomic number is 2 less, and the atomic number decides the element: a different element, two places back.') + '</div>');
+    work(0.44, 'No. The nucleus loses 2 protons, so its atomic number is 2 less, and the atomic number decides the element: a different element, two places back.') + '</div>');
   /* Part E: spacing, the atomic structure review */
   items.E = ions.length;
   P2.push(partHead('Part E. Review: protons, neutrons and electrons', 'from earlier in the year'));
-  P2.push('<table class="grid ions"><tr><th></th>' + ions.map((c) => '<th>' + c.label + '</th>').join('') + '</tr>' +
+  P2.push('<div class="q">' + qn() + 'How many protons, neutrons and electrons? Use a periodic table.</div><table class="grid ions"><tr><th></th>' + ions.map((c) => '<th>' + c.label + '</th>').join('') + '</tr>' +
     [['Protons', 'p'], ['Neutrons', 'n'], ['Electrons', 'e']].map(([t, f]) => '<tr><th>' + t + '</th>' + ions.map((c) => '<td>' + keyOnly('<span class="a">' + c[f] + '</span>') + '</td>').join('') + '</tr>').join('') + '</table>');
   P2.push(checkYourself(items));
-  return { pages: [P1.join('\n'), P2.join('\n')], title: 'Alpha and Beta Decay: Practice', n: 1, notes: notes1() };
+  return { pages: [P1.join('\n'), P2.join('\n')], title: 'Alpha and Beta Decay Practice', n: 1, notes: notes1() };
 }
 
 /* the calibration table at the end of each handout */
 function checkYourself(items) {
-  return '<h2>Check yourself <span class="sub">after you check your answers</span></h2>' +
+  return '<h2><span>Check yourself <span class="sub">(after you check your answers)</span></span></h2>' +
     '<table class="grid check"><tr><th>Part</th>' + Object.keys(items).map((k) => '<th>' + k + '</th>').join('') + '</tr>' +
     '<tr><th>How sure I was (1 to 3)</th>' + Object.keys(items).map(() => '<td></td>').join('') + '</tr>' +
     '<tr><th>Number right</th>' + Object.keys(items).map((k) => '<td>___ / ' + items[k] + '</td>').join('') + '</tr></table>' +
@@ -313,40 +317,41 @@ function checkYourself(items) {
 
 /* ------------------------------------------------------------ handout 2: half-life */
 function handout2() {
+  QN = 0;
   const items = {}, P1 = [], P2 = [];
   /* Part A: from memory */
   const sc = iso('Sc-46'), ti = daughter(sc);
   items.A = 5;
   P1.push(partHead('Part A. From memory', 'no notes'));
-  P1.push('<div class="q"><span class="qn">A1</span> A half-life is ' + bl('the time it takes for half of the radioactive atoms in a sample to decay', 32) + '.</div>');
+  P1.push('<div class="q">' + qn() + 'A half-life is ' + bl('the time it takes for half of the radioactive atoms in a sample to decay', 32) + '.</div>');
   const a2 = [160, 80, 40, 20, 10].map((v) => v.toFixed(v < 100 ? 1 : 0).replace(/\.0$/, '.0') + ' g');
-  P1.push('<div class="q"><span class="qn">A2</span> A sample starts with 160 g. Fill in the arrows for 4 half-lives. Then: what fraction of the sample is left? ' + bl('1/16', 3) + '</div>' +
+  P1.push('<div class="q">' + qn() + 'A sample starts with 160 g. Fill in the arrows for 4 half-lives. Then: what fraction of the sample is left? ' + bl('1/16', 3) + '</div>' +
     arrows(['160 g', '80.0 g', '40.0 g', '20.0 g', '10.0 g'], '1 half-life', [0]));
-  P1.push('<div class="q"><span class="qn">A3</span> True or false: after two half-lives, the sample is all gone. Explain.' +
+  P1.push('<div class="q">' + qn() + 'True or false: after two half-lives, the sample is all gone. Explain.' +
     work(0.3, 'False: each half-life halves what is left. After two, 1/4 is left.') + '</div>');
-  P1.push('<div class="q"><span class="qn">A4</span> ' + cap(sc.name) + ' (' + sc.use + ') gives off a beta particle. Write the nuclear equation.' +
+  P1.push('<div class="q">' + qn() + '' + cap(sc.name) + ' (' + sc.use + ') gives off a beta particle. Write the nuclear equation.' +
     work(0.36, eq([nsym(sc)], [nsym(ti), BETA])) + '</div>');
 
   /* Part B: graphs (two curves on one graph; then words to picture) */
   const hg = iso('Hg-203'), th = iso('Th-227'), au = iso('Au-199');
   items.B = 4 + 2;
-  const gB1 = graph({ W: 370, H: 230, xmax: 150, xstep: 25, xminor: 5, ymax: 100, ystep: 25, yminor: 5, xlabel: 'Time (days)', ylabel: 'Percent left (%)',
+  const gB1 = graph({ W: 370, H: 234, title: 'Radioactive Decay of ' + cap(elName(hg.Z)) + '-' + hg.A + ' and ' + cap(elName(th.Z)) + '-' + th.A + '', xmax: 150, xstep: 25, xminor: 5, ymax: 100, ystep: 25, yminor: 5, xlabel: 'Time (days)', ylabel: 'Percent left (%)',
     curves: [{ hl: hg.hlv, m0: 100, label: elName(hg.Z) + '-' + hg.A, at: 95, dx: 4, dy: -8 }, { hl: th.hlv, m0: 100, label: elName(th.Z) + '-' + th.A, at: 30, dx: 4, dy: -6 }],
     marks: KEY ? [readLine(hg.hlv, 50), readLine(th.hlv, 50), dot(4 * th.hlv, 6.25)] : [] });
   const nTh = 4;
   P1.push(partHead('Part B. Graphs', ''));
   P1.push('<div class="row"><div class="gcol">' + gB1 + '</div><div class="col">' +
-    '<div class="q"><span class="qn">B1</span> Two isotopes are on one graph. Draw your readings on the graph.</div>' +
+    '<div class="q">' + qn() + 'Two isotopes are on one graph. Draw your readings on the graph.</div>' +
     '<div class="q">(a) The half-life of ' + elName(hg.Z) + '-' + hg.A + ': ' + bl('about ' + hg.hs + ' days', 7) + '</div>' +
     '<div class="q">(b) The half-life of ' + elName(th.Z) + '-' + th.A + ': ' + bl('about ' + th.hs + ' days', 7) + '</div>' +
     '<div class="q">(c) Which one decays faster? How does the graph show it?' + work(0.42, cap(elName(th.Z)) + '-' + th.A + ': its curve falls faster and reaches 50% sooner (shorter half-life).') + '</div>' +
     '<div class="q">(d) What percent of the ' + elName(th.Z) + '-' + th.A + ' is left after ' + times(th, nTh) + ' days? Use the arrows, then mark the point on its curve.' +
     work(0.36, times(th, nTh) + ' ÷ ' + th.hs + ' = ' + nTh + ' half-lives: 100% → 50% → 25% → 12.5% → <b>6.25%</b>') + '</div></div></div>');
   const auN = 3, au0 = 80;
-  const gB2 = graph({ W: 330, H: 190, xmax: 14, xstep: 2, xminor: 0.5, ymax: 80, ystep: 20, yminor: 5, xlabel: 'Time (days)', ylabel: 'Mass left (g)',
+  const gB2 = graph({ W: 330, H: 188, title: 'Decay of ' + cap(au.name), xmax: 14, xstep: 2, xminor: 0.5, ymax: 80, ystep: 20, yminor: 5, xlabel: 'Time (days)', ylabel: 'Mass left (g)',
     marks: KEY ? [curveMark(au0, au.hlv, 14)].concat([0, 1, 2, 3, 4].map((k) => dot(k * au.hlv, au0 / Math.pow(2, k)))) : [] });
   P1.push('<div class="row"><div class="gcol">' + gB2 + '</div><div class="col">' +
-    '<div class="q"><span class="qn">B2</span> ' + cap(au.name) + ' has a half-life of ' + hlText(au) + '. A sample starts with ' + au0.toFixed(1) + ' g.</div>' +
+    '<div class="q">' + qn() + '' + cap(au.name) + ' has a half-life of ' + hlText(au) + '. A sample starts with ' + au0.toFixed(1) + ' g.</div>' +
     '<div class="q">(a) On the grid, plot the mass at the start and after each of 4 half-lives. Join the points with a smooth curve.</div>' +
     '<div class="q">(b) How long until ' + g(au0 / Math.pow(2, auN)) + ' g is left? ' + bl(auN + ' half-lives = ' + times(au, auN) + ' days', 11) + '</div></div></div>');
 
@@ -357,19 +362,19 @@ function handout2() {
   const tbChain = []; for (let k = 0; k <= nTb; k++) tbChain.push(g(tb0 / Math.pow(2, k)) + ' g');
   const sbChain = []; for (let k = nSb; k >= 0; k--) sbChain.push(g(sbEnd * Math.pow(2, k)) + ' g');
   P1.push(partHead('Part C. The arrows', 'a worked example, then finish one'));
-  P1.push('<div class="row"><div class="col"><div class="q"><span class="tag">Worked example</span> ' + cap(tb.name) + ' has a half-life of ' + hlText(tb) + '. How much of a ' + g(tb0) + ' g sample is left after ' + times(tb, nTb) + ' days?</div>' +
+  P1.push('<div class="row"><div class="col"><div class="q"><i>Example (worked for you):</i> ' + cap(tb.name) + ' has a half-life of ' + hlText(tb) + '. How much of a ' + g(tb0) + ' g sample is left after ' + times(tb, nTb) + ' days?</div>' +
     '<div class="tally">1. How many half-lives? ' + times(tb, nTb) + ' days ÷ ' + tb.hs + ' days = ' + nTb + ' half-lives<br>2. One arrow per half-life, halving:</div>' +
     '<div class="arrows small">' + tbChain.map((v) => '<span class="abox">' + v + '</span>').join('<span class="arw">→</span>') + '</div>' +
     '<div class="tally">3. ' + tbChain[nTb] + ' of ' + elName(tb.Z) + '-' + tb.A + ' is left.</div>' +
     '<div class="q explain">Why is the answer not ' + g(tb0) + ' g ÷ ' + nTb + ' = ' + g(tb0 / nTb) + ' g?' + work(0.3, nTb + ' half-lives means halving ' + nTb + ' times, not dividing by ' + nTb + '.') + '</div></div>' +
-    '<div class="col"><div class="q"><span class="tag">Finish it</span> ' + cap(sb.name) + ' has a half-life of ' + hlText(sb) + '. After ' + times(sb, nSb) + ' years, ' + g(sbEnd) + ' g is left. How much was there at the start?</div>' +
+    '<div class="col"><div class="q">' + qn() + cap(sb.name) + ' has a half-life of ' + hlText(sb) + '. After ' + times(sb, nSb) + ' years, ' + g(sbEnd) + ' g is left. How much was there at the start? (Started for you.)</div>' +
     '<div class="tally">1. ' + times(sb, nSb) + ' years ÷ ' + sb.hs + ' years = ' + bl(nSb, 2.6) + ' half-lives<br>2. Going back in time, each arrow doubles:</div>' +
     arrows(sbChain, '', [nSb, nSb - 1], true) +
     '<div class="tally">3. At the start there were ' + bl(sbChain[0], 4) + ' of ' + elName(sb.Z) + '-' + sb.A + '.</div></div></div>');
 
   /* ---- page 2: mixed practice */
   const mn = iso('Mn-56'), cu = iso('Cu-66'), cl = iso('Cl-36'), re = iso('Re-188'), mg = iso('Mg-28'), ho = iso('Ho-166'), er = daughter(ho);
-  const prob = (n, text, finding, ans, h) => '<div class="prob"><div class="q"><span class="qn">D' + n + '</span> ' + text + '</div>' +
+  const prob = (n, text, finding, ans, h) => '<div class="prob"><div class="q">' + qn() + text + '</div>' +
     '<div class="finding">Finding: ' + bl(finding, 9) + '</div>' + work(h || 0.76, ans) + '</div>';
   const P = [];
   /* D1 time elapsed */
@@ -408,22 +413,22 @@ function handout2() {
   const ru = iso('Ru-106');
   items.E = 2;
   P2.push(partHead('Part E. Find the mistake', 'circle the mistake, say what is wrong, and give the right answer'));
-  P2.push('<div class="row"><div class="col"><div class="q"><span class="qn">E1</span> ' + cap(ru.name) + ' has a half-life of ' + hlText(ru) + '. How much of an 80.0 g sample is left after ' + times(ru, 3) + ' days?</div>' +
-    '<div class="student">' + times(ru, 3) + ' ÷ ' + ru.hs + ' = 3 half-lives. &nbsp; 80.0 g ÷ 3 = 26.7 g left.</div>' +
+  P2.push('<div class="row"><div class="col"><div class="q">' + qn() + '' + cap(ru.name) + ' has a half-life of ' + hlText(ru) + '. How much of an 80.0 g sample is left after ' + times(ru, 3) + ' days?</div>' +
+    '<div class="student">Student\'s work: ' + times(ru, 3) + ' ÷ ' + ru.hs + ' = 3 half-lives. &nbsp; 80.0 g ÷ 3 = 26.7 g left.</div>' +
     work(0.45, 'Divided by 3 instead of halving 3 times: 80.0 → 40.0 → 20.0 → <b>10.0 g</b>') + '</div>' +
-    '<div class="col"><div class="q"><span class="qn">E2</span> ' + cap(sc.name) + ' has a half-life of ' + hlText(sc) + '. What fraction of a sample has <i>decayed</i> after ' + times(sc, 4) + ' days?</div>' +
-    '<div class="student">' + times(sc, 4) + ' ÷ ' + sc.hs + ' = 4 half-lives. &nbsp; ' + HL.halves(4) + ' has decayed.</div>' +
+    '<div class="col"><div class="q">' + qn() + '' + cap(sc.name) + ' has a half-life of ' + hlText(sc) + '. What fraction of a sample has <i>decayed</i> after ' + times(sc, 4) + ' days?</div>' +
+    '<div class="student">Student\'s work: ' + times(sc, 4) + ' ÷ ' + sc.hs + ' = 4 half-lives. &nbsp; ' + HL.halves(4) + ' has decayed.</div>' +
     work(0.45, '1/16 is what is <i>left</i>. Decayed: 1 ' + MINUS + ' 1/16 = <b>15/16</b>') + '</div></div>');
 
   /* Part F: why and how */
   items.F = 2;
   P2.push(partHead('Part F. Explain', ''));
-  P2.push('<div class="row"><div class="col"><div class="q"><span class="qn">F1</span> Two samples of the same isotope: one is 10.0 g, the other 100. g. Which one takes longer to lose half of its mass? Explain.' +
+  P2.push('<div class="row"><div class="col"><div class="q">' + qn() + 'Two samples of the same isotope: one is 10.0 g, the other 100. g. Which one takes longer to lose half of its mass? Explain.' +
     work(0.45, 'Neither: the same isotope has the same half-life, whatever the amount. Each loses half in one half-life.') + '</div></div>' +
-    '<div class="col"><div class="q"><span class="qn">F2</span> Why is a sample never all gone after a whole number of half-lives?' +
+    '<div class="col"><div class="q">' + qn() + 'Why is a sample never all gone after a whole number of half-lives?' +
     work(0.45, 'Each half-life halves what is left; half of an amount is never zero (1/2, 1/4, 1/8 ... of the start is still there).') + '</div></div></div>');
   P2.push(checkYourself(items));
-  return { pages: [P1.join('\n'), P2.join('\n')], title: 'Half-Life: Practice', n: 2, notes: notes2() };
+  return { pages: [P1.join('\n'), P2.join('\n')], title: 'Half-Life Practice Problems', n: 2, notes: notes2() };
 }
 
 /* ------------------------------------------------------------ teacher notes (page 3 of each key) */
@@ -431,14 +436,14 @@ function notes1() {
   return `<h2>Teacher notes: how this sheet is built</h2>
 <ul class="notes">
 <li><b>New to the students.</b> Every isotope is real and is not in either SCORM package (lesson, checkpoints or graded sets), the half-life worksheet or the 2025 test. Daughters are computed by the packages' own model.</li>
-<li><b>Retrieval first (Part A).</b> A1 and A2 are from memory, before any rule appears on the page.</li>
+<li><b>Retrieval first (Part A).</b> From memory, before any rule appears on the page.</li>
 <li><b>Spacing (Part E).</b> The atomic structure review comes back at the end (atoms and ions, from a symbol or a name).</li>
 <li><b>Calibration.</b> Students circle how sure they are for each part before checking; the Check yourself table sets that against the number right ("sure but wrong" is what to study).</li>
-<li><b>Dual coding (Part B).</b> Picture to words (B1: count the drawn nucleus, write its symbol) and words to picture (B1c: draw the daughter; B2: write the daughter's counts on the picture). The legend sits beside the picture.</li>
+<li><b>Dual coding (Part B).</b> Picture to words (count the drawn nucleus, write its symbol) and words to picture (draw the daughter; write the daughter's counts on the decay picture). The legend sits beside the picture.</li>
 <li><b>Worked example, then fading (Part C).</b> Each kind goes worked (with a self-explanation question), finish it (the tally given with blanks), then on your own; alpha and beta side by side so they can be compared.</li>
-<li><b>Interleaving (Part D).</b> D1 and D2 mix alpha with beta and the three unknowns (particle, parent, daughter), so the student must choose the method. D1 asks for the changes as the evidence (elaboration).</li>
-<li><b>Plan for error.</b> D3's three slips are the common misconceptions: alpha's 4 and 2 swapped, beta taking the atomic number down, the parent's symbol kept.</li>
-<li><b>Desirable difficulty.</b> D4 (count the decays, protactinium-231 to lead-207) is a faded scaffold for a harder problem; D5 asks why and how.</li>
+<li><b>Interleaving (Part D).</b> The first two questions mix alpha with beta and the three unknowns (particle, parent, daughter), so the student must choose the method. The alpha-or-beta table asks for the changes as the evidence (elaboration).</li>
+<li><b>Plan for error.</b> The find-the-mistake question's three slips are the common misconceptions: alpha's 4 and 2 swapped, beta taking the atomic number down, the parent's symbol kept.</li>
+<li><b>Desirable difficulty.</b> Counting the decays (, protactinium-231 to lead-207) is a faded scaffold for a harder problem; the last questions ask why and how.</li>
 <li><b>Notation</b> as in the packages: ⁴₂He (⁴₂α also accepted), ⁰₋₁β, parent and daughter.</li>
 </ul>
 <h3>Isotopes (decay mode at least 90%, NNDC NuDat 3)</h3>
@@ -451,9 +456,9 @@ function notes2() {
 <ul class="notes">
 <li><b>New to the students.</b> Every isotope is real and is not in either SCORM package, the half-life worksheet or the 2025 test. Half-lives are NNDC NuDat 3 values to 3 significant figures.</li>
 <li><b>Whole half-lives only, no equations,</b> worked with the arrows as in the package. Sig figs are not judged in the package; the key gives the exact value and a 3-significant-figure rounding.</li>
-<li><b>Retrieval and spacing (Part A).</b> The definition, the arrows and the "all gone after two half-lives" misconception from memory; A4 brings back the first handout (a beta decay equation).</li>
+<li><b>Retrieval and spacing (Part A).</b> The definition, the arrows and the "all gone after two half-lives" misconception from memory; the last question brings back the first handout (a beta decay equation).</li>
 <li><b>Calibration.</b> How sure for each part, then the Check yourself table.</li>
-<li><b>Dual coding (Part B).</b> Picture to words (B1: two curves on one graph, read and compared) and words to picture (B2: plot the curve from a half-life). Curve names are written on the curves, not in a legend.</li>
+<li><b>Dual coding (Part B).</b> Picture to words (two curves on one graph, read and compared) and words to picture (plot the curve from a half-life). Graphs in the style of the class worksheet; curve names are written on the curves, not in a legend.</li>
 <li><b>Worked example, then fading (Part C).</b> Forward (mass left) worked with a self-explanation question; backward (mass at the start) with the half-lives and two boxes given.</li>
 <li><b>Interleaving (Part D).</b> Six kinds in mixed order: time elapsed, a half-life in a smaller unit from atoms, an age from a percent, atoms to grams at the start, grams to atoms left, grams of daughter formed (with its equation). Each starts with "Finding:", so the student names the kind before working.</li>
 <li><b>Plan for error (Part E).</b> Dividing by the number of half-lives instead of halving, and giving the fraction left as the fraction decayed.</li>
@@ -463,92 +468,91 @@ function notes2() {
 <h3>Isotopes and half-lives</h3>
 <p class="small">${['Sc-46', 'Hg-203', 'Th-227', 'Au-199', 'Tb-160', 'Sb-125', 'Mn-56', 'Cu-66', 'Cl-36', 'Re-188', 'Mg-28', 'Ho-166', 'Ru-106']
     .map((k) => { const o = iso(k); return o.name + ' ' + hlText(o) + ' (' + (o.mode === 'a' ? 'alpha' : 'beta') + ')'; }).join('; ')}.</p>
-<p class="small">B1 readings: accept within about 2.5 days (half a small square). B2: 80.0, 40.0, 20.0, 10.0, 5.00 g at 0, ${[1, 2, 3, 4].map((k) => (k * 3.14).toFixed(2)).join(', ')} days.</p>`;
+<p class="small">Graph readings: accept within about 2.5 days (half a small square). Gold-199 curve: 80.0, 40.0, 20.0, 10.0, 5.00 g at 0, ${[1, 2, 3, 4].map((k) => (k * 3.14).toFixed(2)).join(', ')} days.</p>`;
 }
 
 /* ------------------------------------------------------------ the page */
 const CSS = `
 @page { size: Letter; margin: 0; }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: "Liberation Sans", Arimo, Arial, sans-serif; font-size: 9.6pt; color: #000; line-height: 1.28; }
-.page { width: 8.5in; height: 11in; padding: 0.42in 0.5in 0.36in; overflow: hidden; position: relative; page-break-after: always; }
+body { margin: 0; font-family: "Times New Roman", "Liberation Serif", Tinos, Times, serif; font-size: 10.5pt; color: #000; line-height: 1.2; }
+.page { width: 8.5in; height: 11in; padding: 0.4in 0.6in 0.3in; overflow: hidden; position: relative; page-break-after: always; }
 .page:last-child { page-break-after: auto; }
-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #000; padding-bottom: 3px; margin-bottom: 4px; }
-header h1 { font-size: 16pt; margin: 0; white-space: nowrap; }
-header .who { font-size: 10pt; white-space: nowrap; }
-header .who span { display: inline-block; border-bottom: 1px solid #000; width: 2.0in; margin-right: 10px; }
-header .who span.short { width: 0.6in; }
-.keyband { color: ${red}; font-weight: bold; font-size: 11pt; }
-.directions { font-size: 8.8pt; margin: 2px 0 2px; }
-h2 { font-size: 11pt; margin: 7px 0 3px; padding: 2px 5px; background: #e6e6e6; display: flex; align-items: baseline; gap: 8px; }
-h2 .sub { font-weight: normal; font-size: 8.8pt; font-style: italic; }
-h2 .sure { margin-left: auto; font-weight: normal; font-size: 8.8pt; }
-h2 .sure b { display: inline-block; width: 1.4em; text-align: center; border: 1px solid #000; border-radius: 50%; margin-left: 3px; font-weight: normal; }
-h3 { font-size: 10pt; margin: 2px 0 2px; }
+header { display: flex; justify-content: space-between; font-size: 12pt; margin-bottom: 6px; }
+header .line { display: inline-block; border-bottom: 1px solid #000; width: 2.3in; margin-left: 2px; margin-right: 8px; }
+header .line.short { width: 0.6in; margin-right: 0; }
+h1 { font-size: 13pt; text-align: center; margin: 2px 0 3px; letter-spacing: 0.02em; }
+.keyband { color: ${red}; }
+.directions { font-style: italic; margin: 0 0 2px; }
+h2 { font-size: 11pt; margin: 6px 0 1px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+h2 .sub { font-weight: normal; font-style: italic; }
+h2 .sure { font-weight: normal; font-size: 10pt; white-space: nowrap; }
+h3 { font-size: 11pt; margin: 2px 0 2px; text-decoration: underline; font-weight: normal; }
 .q { margin: 3px 0 2px; }
-.qn { font-weight: bold; margin-right: 4px; }
-.tag { font-weight: bold; font-size: 8.4pt; border: 1px solid #000; padding: 0 3px; margin-right: 3px; }
-.row { display: flex; gap: 0.22in; }
+.qn { margin-right: 3px; }
+.row { display: flex; gap: 0.25in; }
 .row > .col { flex: 1 1 0; min-width: 0; }
 .gcol { flex: 0 0 auto; }
 .center { text-align: center; margin: 2px 0; }
-.small { font-size: 8.4pt; }
+.small { font-size: 9.5pt; }
 .ns { display: inline-flex; align-items: center; vertical-align: middle; white-space: nowrap; }
-.nn { display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 0.7em; line-height: 1.02; margin-right: 0.06em; }
+.nn { display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 0.68em; line-height: 1.02; margin-right: 0.05em; }
 .el { font-size: 1.05em; }
-.eq { white-space: nowrap; font-size: 1.08em; }
+.eq { white-space: nowrap; font-size: 1.05em; }
 .arr { margin: 0 0.15em; }
 .bl { display: inline-block; border-bottom: 1px solid #000; text-align: center; min-height: 1.2em; vertical-align: bottom; padding: 0 2px; }
-.sq { display: inline-flex; align-items: center; justify-content: center; min-width: 2.9em; height: 2.15em; border: 1.3px solid #000; vertical-align: middle; padding: 0 2px; }
-.work { position: relative; border-bottom: 1px dotted #999; margin: 1px 0 2px; }
-.work > .a { position: absolute; left: 4px; top: 2px; right: 2px; }
-.a { color: ${red}; font-family: "Liberation Serif", Tinos, serif; font-style: italic; font-size: 1.02em; }
-.a .ns, .a .eq { font-style: normal; }
-table.grid { border-collapse: collapse; margin: 2px 0 3px; }
-table.grid th, table.grid td { border: 1px solid #000; padding: 2px 6px; height: 0.27in; text-align: center; }
-table.grid th { background: #f2f2f2; font-weight: bold; }
-table.grid td { min-width: 0.85in; }
-table.grid td.wide { min-width: 2.7in; }
-table.ions th { font-weight: normal; min-width: 1.3in; }
-table.ions th:first-child { text-align: left; min-width: 0.9in; font-weight: bold; }
-table.d1 th:first-child { min-width: 2.1in; font-weight: normal; }
+.sq { display: inline-flex; align-items: flex-end; justify-content: center; min-width: 3.4em; height: 2.1em; border-bottom: 1px solid #000; vertical-align: middle; padding: 0 2px; }
+.work { position: relative; margin: 1px 0 2px; }
+.work > .a { position: absolute; left: 14px; top: 2px; right: 2px; }
+.a { color: ${red}; font-family: "Liberation Sans", Arial, sans-serif; font-size: 0.92em; }
+table.grid { border-collapse: collapse; margin: 3px 0 3px 14px; }
+table.grid th, table.grid td { border: 1px solid #000; padding: 1px 6px; height: 0.25in; text-align: center; font-weight: normal; }
+table.grid tr:first-child th { font-weight: bold; white-space: nowrap; }
+table.grid th { white-space: nowrap; }
+table.grid td { min-width: 0.75in; }
+table.grid td.wide { min-width: 2.9in; }
+table.ions th { min-width: 1.3in; }
+table.ions th:first-child { text-align: left; min-width: 0.9in; }
+table.d1 th:first-child { min-width: 2.1in; }
 table.d1 td { min-width: 1.3in; }
 table.check td { min-width: 0.7in; }
 table.check th, table.check td { height: 0.22in; padding: 1px 6px; }
 table.check th:first-child { text-align: left; }
-.pic { display: flex; gap: 8px; align-items: flex-start; }
+.pic { display: flex; gap: 8px; align-items: flex-start; margin-left: 14px; }
 .picq { flex: 1; }
-.drawbox { height: 1.0in; width: 2.7in; border: 1.3px solid #000; display: flex; align-items: center; gap: 8px; padding-left: 8px; }
-.legend { white-space: nowrap; font-size: 8.4pt; }
+.drawbox { height: 0.85in; width: 2.7in; border: 1px solid #000; display: flex; align-items: center; gap: 8px; padding-left: 8px; margin-left: 14px; }
+.legend { white-space: nowrap; font-size: 9.5pt; }
 .legend svg { vertical-align: middle; }
 svg text { font-family: "Liberation Sans", Arial, sans-serif; font-size: 10px; }
 svg text.ax { font-size: 10.5px; font-weight: bold; }
-svg text.lab { font-size: 10.5px; font-weight: bold; font-style: italic; }
+svg text.title { font-size: 12px; font-weight: bold; fill: #1f3864; }
+svg text.lab { font-size: 10.5px; font-weight: bold; }
 svg text.small { font-size: 9px; }
-.tally { border-left: 3px solid #999; padding: 1px 6px; margin: 2px 0; font-size: 9.2pt; }
+.tally { padding: 0 0 0 14px; margin: 2px 0; }
 .tally.wide { line-height: 1.9; }
 .explain { font-style: italic; }
-.miss { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px 12px; margin: 2px 0 4px; }
-.slip { margin: 2px 0; }
-.arrows { display: flex; align-items: center; flex-wrap: nowrap; margin: 3px 0; }
-.abox { display: inline-flex; align-items: center; justify-content: center; min-width: 0.78in; height: 0.3in; border: 1.3px solid #000; padding: 0 3px; }
+.miss { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px 12px; margin: 2px 0 4px 14px; }
+.slip { margin: 2px 0 2px 14px; }
+.arrows { display: flex; align-items: center; flex-wrap: nowrap; margin: 3px 0 3px 14px; }
+.abox { display: inline-flex; align-items: flex-end; justify-content: center; min-width: 0.78in; height: 0.3in; border-bottom: 1px solid #000; padding: 0 3px; }
 .col .abox { min-width: 0.56in; }
 .col .arw { margin: 0 2px; }
-.arw { display: inline-flex; flex-direction: column; align-items: center; margin: 0 4px; font-size: 13pt; line-height: 1; }
-.arw small { font-size: 7pt; }
-.probs { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 0.22in; }
-.prob { border: 1px solid #bbb; padding: 3px 5px; }
-.finding { font-size: 8.8pt; }
-.student { font-family: "Liberation Serif", Tinos, serif; font-size: 10.5pt; background: #f4f4f4; padding: 2px 6px; margin: 2px 0; }
+.arw { display: inline-flex; flex-direction: column; align-items: center; margin: 0 5px; font-size: 13pt; line-height: 1; }
+.arw small { font-size: 7.5pt; }
+.probs { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 0.25in; }
+.prob { padding: 2px 0; }
+.finding { padding-left: 14px; }
+.student { font-style: italic; margin: 2px 0 2px 14px; }
 ul.notes { padding-left: 18px; margin: 4px 0; }
 ul.notes li { margin: 3px 0; }
 `;
 
 function html(h) {
-  const head = (k) => '<header><h1>' + h.title + (KEY ? ' <span class="keyband">KEY</span>' : '') + '</h1><div class="who">Name <span></span> Period <span class="short"></span></div></header>';
+  const head = (k) => '<header><span>Honors Chemistry: Nuclear Chemistry</span><span>Name<span class="line"></span> Period<span class="line short"></span></span></header>' +
+    '<h1>' + h.title.toUpperCase() + (KEY ? ' <span class="keyband">ANSWER KEY</span>' : '') + '</h1>';
   const dir = h.n === 1 ?
-    'Honors Chemistry, nuclear unit, practice handout 1 of 2. Do Part A from memory first. Before you check a part, circle how sure you are: 1 = guessing, 2 = fairly sure, 3 = sure.' :
-    'Honors Chemistry, nuclear unit, practice handout 2 of 2. Every problem is a whole number of half-lives: use the arrows, one arrow per half-life. Do Part A from memory first. Before you check a part, circle how sure you are: 1 = guessing, 2 = fairly sure, 3 = sure.';
+    'Do Part A from memory first. Before you check a part, circle how sure you were: 1 = guessing, 2 = fairly sure, 3 = sure.' :
+    'Every problem is a whole number of half-lives: use the arrows (600 g → 300 g → 150 g), one arrow per half-life. Do Part A from memory first. Before you check a part, circle how sure you were: 1 = guessing, 2 = fairly sure, 3 = sure.';
   const pages = h.pages.map((p, i) => '<div class="page">' + (i === 0 ? head() + '<div class="directions">' + dir + '</div>' : '') + p + '</div>');
   if (KEY) pages.push('<div class="page">' + h.notes + '</div>');
   return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>' + h.title + (KEY ? ' (key)' : '') + '</title><style>' + CSS + '</style></head><body' + (KEY ? ' class="key"' : '') + '>' + pages.join('\n') + '</body></html>';
