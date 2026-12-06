@@ -896,7 +896,7 @@ not the full page.
   (the chain step's last card; the graded question `f-series`, thorium-232 to lead-208, always core); package 2 adds atoms and
   moles as amounts, atoms to grams both ways (`fromAtoms`, an arrows problem inside), an answer in a smaller unit (`conv`), age
   from a percent and fraction left (`pctAge`, `fracLeft`), the grams of daughter formed (`daughter`), a second curve on the draw
-  graph, and the `more` lesson step. **Saves stay under 4096 characters:** `persist()` leaves out the details of the oldest
+  graph, and a lesson step for them (merged into `atoms` in v3). **Saves stay under 4096 characters:** `persist()` leaves out the details of the oldest
   finished lesson steps when the save would pass 3900 (both walkthroughs check the size).
 - **v3 (package 1, the teacher: it took too long):** the uranium-238 chain step is gone (the decay-count card moved to the
   end of Missing pieces, beside drawings of both ends of the series) and the graded part is **15 questions**: checkpoint 1

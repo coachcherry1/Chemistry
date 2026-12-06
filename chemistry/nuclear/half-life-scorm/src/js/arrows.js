@@ -100,7 +100,7 @@ var Arrows = (function () {
           'aria-label': (i === 0 ? 'Start' : 'After ' + i + ' half-li' + (i === 1 ? 'fe' : 'ves')) + ', ' + ({ '%': 'percent', g: 'grams', atoms: 'atoms', mol: 'moles' }[spec.unit || 'g']) + ' left' });
         if (given || locked) { inp.readOnly = true; inp.classList.add('given'); }
         else if (isAuto(i)) { inp.readOnly = true; inp.classList.add('auto'); }
-        inp.addEventListener('input', function () { work.v[i] = inp.value.trim(); changed(); });
+        inp.addEventListener('input', function () { work.v[i] = inp.value.trim(); changed(i); });
         inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); if (inputs[i + 1]) inputs[i + 1].focus(); else if (!locked && spec.dir === 'down') { add(); } } });
         inputs.push(inp);
         var m = show ? markOf(i) : '';
@@ -123,8 +123,16 @@ var Arrows = (function () {
       addBtn.disabled = k >= max;
       remBtn.disabled = k <= (spec.pre || 0) || k === 0;
     }
-    function changed() {
-      if (tryAuto()) { paint(); if (opts.onChange) opts.onChange(); return; }
+    function changed(i) {
+      if (tryAuto()) {
+        /* the row is drawn again: keep the student in the box they were typing in, caret at the end */
+        var typed = inputs[i] ? inputs[i].value : null;
+        paint();
+        var f = inputs[i];
+        if (f) { if (typed != null && !f.readOnly) f.value = typed; f.focus(); try { f.setSelectionRange(f.value.length, f.value.length); } catch (e) { /* not a text box */ } }
+        if (opts.onChange) opts.onChange();
+        return;
+      }
       if (opts.onChange) opts.onChange(); count(); refreshMarks();
     }
     function refreshMarks() {

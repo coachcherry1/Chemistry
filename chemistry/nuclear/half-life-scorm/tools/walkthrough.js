@@ -288,6 +288,16 @@ const fakeLMS = () => {
     for (let k = 0; k < count; k++) {
       if (k) await cardNext();
       const p = await prob();
+      if (id === 'count' && k === 2) {
+        /* real keystrokes: the box being typed in keeps the focus when the rest fill in */
+        for (let a = 0; a < p.n; a++) await page.click('.calc .add-arrow');
+        const boxes = page.locator('.calc .abox-in');
+        const v1 = String(+p.m0 / 2), v2 = (+p.m0 / 4).toFixed(1);
+        await boxes.nth(1).pressSequentially(v1);
+        await boxes.nth(2).pressSequentially(v2);
+        const st = await page.evaluate(() => { const a = document.activeElement, all = [...document.querySelectorAll('.calc .abox-in')]; return { at: all.indexOf(a), v: a && a.value }; });
+        expect(st.at === 2 && st.v === v2, 'typing lost the box when the rest filled in: focus on box ' + st.at + ', value ' + st.v);
+      }
       await arrows(p);
       await autoFilled(p, k >= 2);
       if (id === 'count' && k === 2) await snap('autofill');
@@ -353,6 +363,16 @@ const fakeLMS = () => {
       p = await fromAtoms(p, i === 2 || i === 7);
     }
     if (i % 2 === 0) { await arrows(p); await autoFilled(p, true); }
+    if (i === 4 && p.kind !== 'graph') {
+      /* the filled-in boxes survive a reload */
+      const before = await page.locator('.calc .abox.auto').count();
+      await page.reload();
+      await page.click('#screen .primary');
+      const after = await page.locator('.calc .abox.auto').count();
+      const ro = await page.$$eval('.calc .abox.auto .abox-in', (a) => a.every((e) => e.readOnly));
+      expect(after === before && ro, 'filled-in boxes after a reload: ' + after + ' (was ' + before + ')');
+      p = await prob();
+    }
     if ((i === 2 || i === 7) && !(await page.isVisible('.calc .part .f-check')) && (await page.locator('.calc .in-g0').count()) === 0) {
       /* a slip on purpose: the wrong answer with the right count */
       if (p.kind !== 'graph') await page.fill('.calc .in-n', String(p.n));
