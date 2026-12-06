@@ -402,6 +402,8 @@ h3 { font-size: 0.74rem; margin: 0; text-transform: uppercase; letter-spacing: 0
 .abox.no { border-style: solid; border-color: var(--bad); background: var(--bad-bg); }
 .abox-in { font: 700 1rem system-ui, sans-serif; width: 5.2em; text-align: right; padding: 3px 4px; border: 1.5px solid var(--tile-line); border-radius: 5px; background: var(--paper); color: var(--ink); }
 .abox-in.given { background: transparent; border-color: transparent; color: var(--ink); }
+.abox.auto { border-style: solid; }
+.abox-in.auto { background: transparent; border-color: transparent; color: var(--ink); font-style: italic; }
 .abox-unit { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
 .abox-mark { min-width: 0.9em; font-weight: 700; font-size: 0.9rem; }
 .abox.ok .abox-mark { color: var(--good); }

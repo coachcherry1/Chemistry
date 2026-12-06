@@ -18,7 +18,7 @@ var App = (function () {
 
   /* Bump whenever the steps, the pools or the isotopes change: a save from an
      older release is then discarded. */
-  var SCHEMA = 2;
+  var SCHEMA = 3;
 
   var h = UI.h;
   var L = Gen.LESSON;
@@ -38,19 +38,15 @@ var App = (function () {
     { id: 'left', part: 3, kind: 'left', title: 'The arrows: mass left',
       text: 'Half-lives = time ÷ half-life. Draw one arrow per half-life, halving each time; the last box is what is left. Worked, then the first arrow given, then alone. Not graded.' },
     { id: 'orig', part: 3, kind: 'orig', title: 'The arrows: mass at the start',
-      text: 'Going back in time, the sample was bigger: start from what is left and double for each arrow (new boxes go on the left). Not graded.' },
-    { id: 'time', part: 3, kind: 'time', title: 'The arrows: time elapsed',
-      text: 'Halve until you reach the mass that is left, count the arrows, then time = half-lives × half-life. Not graded.' },
-    { id: 'hl', part: 3, kind: 'hl', title: 'The arrows: how long is a half-life?',
-      text: 'Halve until you reach the mass that is left, count the arrows, then half-life = time ÷ half-lives. Not graded.' },
+      text: 'Going back in time, the sample was bigger: start from what is left and double for each arrow (new boxes go on the left). Worked, then alone. Not graded.' },
+    { id: 'count', part: 3, kind: 'count', title: 'The arrows: count them',
+      text: 'Halve until you reach the amount that is left, then count the arrows. Time = half-lives × half-life; half-life = time ÷ half-lives. Not graded.' },
     { id: 'frac', part: 3, kind: 'frac', title: 'Fractions and percents',
       text: 'The same arrows in percent: 100% → 50% → 25%. What decayed is the whole minus what is left. Not graded.' },
     { id: 'mistake', part: 3, kind: 'mistake', title: 'Find the mistake',
       text: 'Each student made one mistake. Find the first wrong line, then say why. Not graded.' },
-    { id: 'atoms', part: 3, kind: 'atoms', title: 'From grams to atoms',
-      text: 'The mass left, then how many atoms that is (the mole conversions again), then the decay equation. Not graded.' },
-    { id: 'more', part: 3, kind: 'more', title: 'Atoms, moles and other units',
-      text: 'The arrows work for atoms and moles too. Sometimes the answer is asked in a smaller unit, the amount is given in atoms, or the question is about the daughter that formed. Not graded.' },
+    { id: 'atoms', part: 3, kind: 'atoms', title: 'Atoms, moles and other units',
+      text: 'The arrows work for atoms and moles too: grams to atoms (the mole conversions again) and the decay equation, an answer in a smaller unit, atoms to grams, and the daughter that formed. Not graded.' },
     { id: 'set', part: 4, kind: 'set', title: 'Graded problems',
       text: Gen.COUNT + ' problems, none from the lesson, in mixed order. Your first Submit on each part counts. Any sensible rounding is fine.' },
     { id: 'results', part: 5, kind: 'results', title: 'Results', text: '' }
@@ -208,12 +204,10 @@ var App = (function () {
   lesson('draw', Steps.draw);
   lesson('left', Steps.calcs(L.left));
   lesson('orig', Steps.calcs(L.orig));
-  lesson('time', Steps.calcs(L.time));
-  lesson('hl', Steps.calcs(L.hl));
+  lesson('count', Steps.calcs(L.count));
   lesson('frac', Steps.calcs(L.frac));
   lesson('mistake', Steps.mistake);
   lesson('atoms', Steps.calcs(L.atoms));
-  lesson('more', Steps.calcs(L.more));
 
   /* ---- graded choice questions */
   RENDER.quizA = function () {

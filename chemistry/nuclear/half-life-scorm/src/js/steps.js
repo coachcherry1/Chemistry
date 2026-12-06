@@ -306,8 +306,8 @@ var Steps = (function () {
       st.w = st.w || list.map(function () { return {}; });
       return cards(host, list.length, st, function (body, k, done, next) {
         var p = list[k];
-        body.appendChild(h('div', { class: 'card-tag' }, [h('b', { text: 'Problem ' + (k + 1) + ' of ' + list.length + ': ' }), p.worked ? 'the arrows are worked for you' : p.pre ? 'the first arrow is given' : 'your turn']));
-        var c = Calc.create(body, p, st.w[k], { graded: false, onSave: cb.save, onDone: function () { done(); } });
+        body.appendChild(h('div', { class: 'card-tag' }, [h('b', { text: 'Problem ' + (k + 1) + ' of ' + list.length + ': ' }), p.worked ? 'the arrows are worked for you' : p.pre ? 'the first arrow is given' : k >= 2 ? 'your turn (after two right boxes the rest fill in)' : 'your turn']));
+        var c = Calc.create(body, p, st.w[k], { graded: false, auto: k >= 2, onSave: cb.save, onDone: function () { done(); } });
         var m = body.querySelector('.calc-main');
         if (m) m.appendChild(h('div', { class: 'btnrow' }, [next]));
         return c;

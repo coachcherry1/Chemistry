@@ -38,13 +38,14 @@ w('- No equations: every problem is a whole number of half-lives, worked with **
 w('  halving each time (doubling going back in time). Half-lives = time ÷ half-life; time = half-lives × half-life; half-life = time ÷ half-lives.');
 w('- Sig figs are not judged: an answer counts if it is within 1% or is the exact value rounded to 2 or more significant figures. A graph reading');
 w('  counts within half a minor gridline of the half-life.');
-w('- Graded: checkpoint 1 (' + Gen.QUIZ + ' questions) and ' + Gen.COUNT + ' problems: 2 half-lives read from graphs (one grams, one percent); 2 amounts left (one in');
-w('  atoms or moles); 1 amount at the start; 2 times elapsed (one in atoms or moles); 2 lengths of a half-life (one asked in a smaller unit: s to ms,');
-w('  min to s, h to min, days to h); 1 percent left, fraction left, fraction or percent decayed, or age (each 2 items: half-lives and answer);');
-w('  atoms to grams, then the arrows (molar mass, grams, half-lives, answer: 4 items); the daughter formed (half-lives, moles decayed, the daughter\'s');
-w('  molar mass, its grams: 4 items); and last the worksheet\'s three-part problem (half-lives, mass left, molar mass, atoms, and the decay equation\'s');
-w('  mass number, atomic number and symbol: 7 items). The first answer to each item counts; an answer that follows from the student\'s own count of');
-w('  half-lives counts.');
+w('- Graded: checkpoint 1 (' + Gen.QUIZ + ' questions) and ' + Gen.COUNT + ' problems: 1 half-life read from a graph (grams or percent); 1 amount left;');
+w('  1 amount at the start; 1 time elapsed (one of the amount left and the time is in atoms or moles); 2 lengths of a half-life (one asked in a');
+w('  smaller unit: s to ms, min to s, h to min, days to h); 1 percent left, fraction left, fraction or percent decayed, or age (each 2 items:');
+w('  half-lives and answer); atoms to grams, then the arrows (molar mass, grams, half-lives, answer: 4 items); the daughter formed (half-lives,');
+w('  moles decayed, the daughter\'s molar mass, its grams: 4 items); and last the worksheet\'s three-part problem (half-lives, mass left, molar');
+w('  mass, atoms, and the decay equation\'s mass number, atomic number and symbol: 7 items). The first answer to each item counts; an answer that');
+w('  follows from the student\'s own count of half-lives counts. Once the first two arrow boxes a student types are right, the rest fill in (graded');
+w('  problems, and the third and later problems of a lesson step); the boxes are never graded.');
 w('- Graded isotopes (none from the lesson): ' + Gen.pool().join(', ') + '.');
 w('- Half-lives are NNDC values rounded to 3 significant figures (carbon-14: the textbook 5730 years).');
 w();
@@ -67,8 +68,10 @@ w();
   w();
 });
 w();
-[['The arrows: mass left', L.left], ['Mass at the start', L.orig], ['Time elapsed', L.time], ['How long is a half-life?', L.hl], ['Fractions, percents and age', L.frac], ['From grams to atoms', L.atoms], ['Atoms, moles and other units', L.more]].forEach(([t, list]) => {
-  w('**' + t + '** (worked, then faded, then alone):');
+[['The arrows: mass left', L.left, 'worked, then faded, then alone'], ['Mass at the start', L.orig, 'worked, then alone'],
+ ['Count the arrows: time elapsed and the length of a half-life', L.count, 'worked, then alone; the third fills in after two right boxes'],
+ ['Fractions, percents and age', L.frac, 'the third fills in after two right boxes'], ['Atoms, moles and other units', L.atoms, 'two worked, then alone; the third and fourth fill in after two right boxes']].forEach(([t, list, how]) => {
+  w('**' + t + '** (' + how + '):');
   w();
   list.forEach((p) => problem(p));
   w();

@@ -14,7 +14,7 @@
  * counts (sig figs are not judged). Show me after three misses.
  *
  *   Calc.create(host, p, work, opts)
- *     opts { graded, onSave, onItem(item, right, typed, want), onDone, next: { label, onClick } }
+ *     opts { graded, auto (lesson: the arrows fill in after two right boxes; always in graded work), onSave, onItem(item, right, typed, want), onDone, next: { label, onClick } }
  *     items: 'n', 'a' (the answer), 'mm' (molar mass), 'at' (atoms), then the equation's A, Z, S
  *   Calc.items(p)   the graded items of a problem
  */
@@ -165,7 +165,7 @@ var Calc = (function () {
       mm.readOnly = g0.readOnly = true; cb.hidden = sb.hidden = true; say(msg, kind);
       rest.innerHTML = '';
       rest.appendChild(h('p', { class: 'prompt' }, [h('b', { text: 'Then: ' }), p.sub === 'left' ? 'the arrows from ' + gText + ' g.' : 'the arrows back from ' + gText + ' g.']));
-      inner = create(rest, p.inner, work.in, { graded: graded, onSave: opts.onSave, noPrompt: true, onItem: opts.onItem, onDone: opts.onDone, next: opts.next });
+      inner = create(rest, p.inner, work.in, { graded: graded, auto: opts.auto, onSave: opts.onSave, noPrompt: true, onItem: opts.onItem, onDone: opts.onDone, next: opts.next });
     }
     function chk() {
       if (work.f.r) return;
@@ -217,7 +217,9 @@ var Calc = (function () {
     var main = h('div', { class: 'calc-main' });
     if (p.kind !== 'graph') {
       work.ch = work.ch || {};
-      chain = Arrows.create(main, chainSpec(p), work.ch, {
+      var spec = chainSpec(p);
+      spec.auto = graded || !!opts.auto;
+      chain = Arrows.create(main, spec, work.ch, {
         marked: function () { return !graded || !!work.g; },
         onChange: function () { drawGraph(); if (opts.onSave) opts.onSave(); }
       });

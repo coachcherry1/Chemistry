@@ -274,13 +274,23 @@ const fakeLMS = () => {
       pctAge: { a: String(p.n), re: /number of half-lives/ },
       fracDecayed: { a: '1/' + Math.pow(2, p.n), re: /LEFT/ } }[p.sub])
   };
-  for (const id of ['left', 'orig', 'time', 'hl', 'frac']) {
+  /* the rest of the arrows fill in after two right boxes: on the third and later lesson cards, and in graded work */
+  async function autoFilled(p, want) {
+    if (p.worked || p.kind === 'graph') return;
+    const own = (p.n + 1) - 1 - (p.pre || 0);
+    const n = await page.locator('.calc .abox.auto').count();
+    if (want && own > 2) expect(n === own - 2, p.key + ': ' + n + ' boxes filled in, expected ' + (own - 2));
+    if (!want) expect(n === 0, p.key + ': boxes filled in on an early card');
+  }
+  for (const id of ['left', 'orig', 'count', 'frac']) {
     expect((await stepId()) === id, 'expected step ' + id + ', at ' + (await stepId()));
     const count = await page.locator('.cardbar .pnum').count();
     for (let k = 0; k < count; k++) {
       if (k) await cardNext();
       const p = await prob();
       await arrows(p);
+      await autoFilled(p, k >= 2);
+      if (id === 'count' && k === 2) await snap('autofill');
       await answer(p, k === count - 1 ? SLIPS[p.kind](p) : null);
       if (k === 1) await snap(id);
     }
@@ -304,27 +314,19 @@ const fakeLMS = () => {
   await snap('mistake');
   await next();
 
-  /* ---- atoms */
-  for (let k = 0; k < 2; k++) {
-    if (k) await cardNext();
-    const p = await prob();
-    await arrows(p);
-    await answer(p, null);
-    await atomsPart(p, k === 0);
-    if (k === 0) await snap('atoms');
-  }
-  await next();
-
-  /* ---- atoms, moles and other units: an answer left in the half-life's own unit, atoms to grams both ways, the daughter */
-  expect((await stepId()) === 'more', 'expected the atoms, moles and units step');
+  /* ---- atoms, moles and other units: grams to atoms and the equation, an answer left in the half-life's own unit, atoms to grams, the daughter */
+  expect((await stepId()) === 'atoms', 'expected the atoms, moles and units step');
   for (let k = 0; k < 4; k++) {
     if (k) await cardNext();
     let p = await prob();
-    if (p.kind === 'fromAtoms') p = await fromAtoms(p, k === 1);
+    if (p.kind === 'fromAtoms') p = await fromAtoms(p, true);
     await arrows(p);
+    await autoFilled(p, k >= 2);
     await answer(p, p.conv ? { a: String(p.v / p.conv.f), re: /The question asks for/ } : null);
+    if (p.kind === 'atoms') await atomsPart(p, true);
     if (p.kind === 'daughter') await daughterPart(p, true);
-    if (k === 1) await snap('more-atoms');
+    if (k === 0) await snap('atoms');
+    if (k === 2) await snap('more-atoms');
     if (k === 3) await snap('more-daughter');
   }
   await next();
@@ -350,7 +352,7 @@ const fakeLMS = () => {
       if (i === 2 || i === 7) missed += 1;
       p = await fromAtoms(p, i === 2 || i === 7);
     }
-    if (i % 2 === 0) await arrows(p);
+    if (i % 2 === 0) { await arrows(p); await autoFilled(p, true); }
     if ((i === 2 || i === 7) && !(await page.isVisible('.calc .part .f-check')) && (await page.locator('.calc .in-g0').count()) === 0) {
       /* a slip on purpose: the wrong answer with the right count */
       if (p.kind !== 'graph') await page.fill('.calc .in-n', String(p.n));

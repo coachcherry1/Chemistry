@@ -1,5 +1,26 @@
 # Learning review: Half-Life
 
+## 2026-12-06, v3 (shortened at the teacher's request: the arrows section was robust but too long)
+
+- **What changed:** 15 steps became 13 and 13 graded problems became 10 (37 items to 32; about 50 minutes to about 35). Mass at
+  the start is worked, then alone (the faded card went). Time elapsed and the length of a half-life are one step, "count the
+  arrows" (time worked, time alone, then a half-life), since both are the same arrows with a different last line. Fractions and
+  percents keeps 3 of its 5 cards (percent left, fraction decayed, an age). The two atoms steps are one step of 4 (the worksheet's
+  thorium-234 example worked, atoms in milliseconds worked, atoms to grams, the daughter formed). The graded set drops the second
+  graph, the second amount left and the second time; every graded kind is still taught first (the validator checks).
+- **Check 1:** still strong. Every kind keeps a worked example before it is asked alone, except the length of a half-life, which
+  follows a worked time elapsed in the same step (same arrows; only the last line, ÷ instead of ×, is new, and its slip message
+  names it). The step's instructions keep both rules on screen.
+- **Check 2:** the new fill-in (once the first two boxes a student types are right, the other boxes fill themselves) is the
+  desirable-difficulty fix: halving a fifth and sixth time was effort in arithmetic, not in the chemistry. It starts only after
+  two problems of a step have been done in full, so the halving is still practised; counting the arrows and reading the answer
+  are still the student's. A wrong first or second box never triggers it. Interleaving is unchanged (the graded set mixes all
+  kinds); retrieval is a little thinner (one graph reading graded instead of two; the checkpoint still asks about graphs).
+- **Check 3:** unchanged: the arrows and the graph beside them update together, filled boxes included (drawn in italics so the
+  student sees which they typed).
+- **Missing:** a fraction-left card and an atoms-to-grams-back-in-time card are no longer in the lesson; both still appear in the
+  graded set as combinations of steps that are taught. Watch the first class's results on those two.
+
 ## 2026-11-30, v2 (audit against the 2025 nuclear chemistry test)
 
 - **Check 1:** each new idea has its own lesson card before it is graded: atoms or moles halved and an answer in a smaller unit

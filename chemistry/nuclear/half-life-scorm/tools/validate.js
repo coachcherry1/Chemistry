@@ -185,24 +185,31 @@ function checkProblem(p, where) {
   }
 }
 const L = Gen.LESSON;
-['graphs', 'left', 'orig', 'time', 'hl', 'frac', 'atoms', 'more', 'mistake'].forEach((g) => L[g].forEach((p, i) => checkProblem(p, 'lesson ' + g + ' ' + (i + 1))));
+['graphs', 'left', 'orig', 'count', 'frac', 'atoms', 'mistake'].forEach((g) => L[g].forEach((p, i) => checkProblem(p, 'lesson ' + g + ' ' + (i + 1))));
 checkProblem(L.draw, 'lesson draw');
 checkProblem(L.draw2, 'lesson draw 2');
 if (!(L.draw2.h.v < L.draw.h.v)) fail('the second curve must have the shorter half-life');
 /* the old exam's numbers, worked again: Kr-85 atoms to grams, the P-32 bonus, Po-216 in milliseconds, carbon-14 dating */
 {
-  const [po, kr, sr, ph] = L.more;
-  if (Gen.want(po).text !== '145' || po.conv.u !== 'ms') fail('polonium-216: 145 ms');
-  if (HL.sig(kr.g, 3) !== '0.0706' || !HL.near(Gen.want(kr).v, 0.0706 / 8)) fail('krypton-85: 0.0706 g, then 0.00883 g after 3 half-lives');
-  if (sr.sub !== 'orig' || !HL.near(Gen.want(sr).v, 0.739 * 4)) fail('strontium-89: 0.739 g arriving means 2.96 g shipped');
-  if (HL.mass(Gen.daughterOf(ph).g) !== '60.0') fail('the phosphorus-32 bonus: 60.0 g of sulfur-32');
+  const [, po, kr, ph] = L.atoms;
+  if (po.kind !== 'hl' || Gen.want(po).text !== '145' || po.conv.u !== 'ms') fail('polonium-216: 145 ms');
+  if (kr.kind !== 'fromAtoms' || HL.sig(kr.g, 3) !== '0.0706' || !HL.near(Gen.want(kr).v, 0.0706 / 8)) fail('krypton-85: 0.0706 g, then 0.00883 g after 3 half-lives');
+  if (ph.kind !== 'daughter' || HL.mass(Gen.daughterOf(ph).g) !== '60.0') fail('the phosphorus-32 bonus: 60.0 g of sulfur-32');
   const age = L.frac.find((p) => p.sub === 'pctAge');
   if (!age || Gen.want(age).text !== '22920' || age.end !== '6.25') fail('carbon-14 with 6.25% left is 22920 years old');
-  if (!L.frac.some((p) => p.sub === 'fracLeft')) fail('a fraction-left card is needed');
+  if (!L.frac.some((p) => p.sub === 'fracDecayed') || !L.frac.some((p) => p.sub === 'pctLeft')) fail('a percent-left and a fraction-decayed card are needed');
 }
-['left', 'orig', 'time', 'hl'].forEach((g) => {
-  if (!L[g][0].worked || !L[g][1].pre || L[g][2].worked || L[g][2].pre) fail('lesson ' + g + ': worked, then faded, then alone');
-});
+/* shortened (v3): worked, faded, alone for mass left; worked then alone for the rest; one new idea per card */
+if (!L.left[0].worked || !L.left[1].pre || L.left[2].worked || L.left[2].pre) fail('lesson left: worked, then faded, then alone');
+if (!L.orig[0].worked || L.orig[1].worked || L.orig[1].pre) fail('lesson orig: worked, then alone');
+if (!L.count[0].worked || L.count[0].kind !== 'time' || L.count[1].kind !== 'time' || L.count[1].worked || L.count[2].kind !== 'hl' || L.count[2].worked) fail('lesson count: time worked, time alone, then a half-life');
+if (L.atoms[0].kind !== 'atoms' || !L.atoms[0].worked) fail('lesson atoms: the worksheet example first, worked');
+/* every graded kind is taught in the lesson first */
+{
+  const taught = {};
+  ['graphs', 'left', 'orig', 'count', 'frac', 'atoms'].forEach((g) => L[g].forEach((p) => { taught[p.kind] = 1; if (p.conv) taught.conv = 1; }));
+  ['graph', 'left', 'orig', 'time', 'hl', 'pct', 'fromAtoms', 'daughter', 'atoms', 'conv'].forEach((k) => { if (!taught[k]) fail('graded kind ' + k + ' is not taught in the lesson'); });
+}
 if (Nuc.get(L.decay).mode !== 'b' || Nuc.daughter(Nuc.get(L.decay)).key !== 'Xe-131') fail('the decay step builds iodine-131 to xenon-131');
 Steps.mistakeCards().forEach((c, i) => {
   if (c.reasons.filter((r) => r[1]).length !== 1) fail('mistake card ' + (i + 1) + ': one right reason');
@@ -214,18 +221,18 @@ Steps.mistakeCards().forEach((c, i) => {
   if (t.key !== 'Th-234' || t.time !== '72.3' || Gen.want(t).text !== '7.50' || HL.sci(HL.atoms(7.5, 234)).join('e') !== '1.93e22') fail('the thorium-234 example should give 7.50 g and 1.93 × 10²² atoms');
 }
 
+if (Gen.COUNT !== 10 || App.STEPS.length !== 13) fail('v3 (the teacher: shorter): 13 steps and 10 graded problems');
 const no = Gen.lessonKeys();
-const PLAN = { graph: 2, left: 2, orig: 1, time: 2, hl: 2, pct: 1, fromAtoms: 1, daughter: 1, atoms: 1 };
+const PLAN = { graph: 1, left: 1, orig: 1, time: 1, hl: 2, pct: 1, fromAtoms: 1, daughter: 1, atoms: 1 };
 for (let seed = 1; seed <= 400; seed++) {
   const set = Gen.set(seed);
   if (set.length !== Gen.COUNT) { fail('seed ' + seed + ': ' + set.length + ' problems'); continue; }
   const count = {};
   set.forEach((p, i) => { count[p.kind] = (count[p.kind] || 0) + 1; checkProblem(p, 'seed ' + seed + ' problem ' + (i + 1)); });
   Object.keys(PLAN).forEach((k) => { if (count[k] !== PLAN[k]) fail('seed ' + seed + ': ' + (count[k] || 0) + ' of kind ' + k); });
-  if (set.filter((p) => p.kind === 'graph' && p.pct).length !== 1) fail('seed ' + seed + ': one percent graph');
   if (set[set.length - 1].kind !== 'atoms') fail('seed ' + seed + ': the three-part problem must be last');
   if (set.filter((p) => p.conv).length !== 1) fail('seed ' + seed + ': one answer in a smaller unit');
-  if (set.filter((p) => (p.kind === 'left' || p.kind === 'time') && p.q !== 'g').length !== 2) fail('seed ' + seed + ': one amount left and one time in atoms or moles');
+  if (set.filter((p) => (p.kind === 'left' || p.kind === 'time') && p.q !== 'g').length !== 1) fail('seed ' + seed + ': the amount left or the time in atoms or moles');
   if (set[0].kind !== 'left' && set[0].kind !== 'graph') fail('seed ' + seed + ': must start with a graph or a mass left');
   const keys = set.map((p) => p.key);
   if (new Set(keys).size !== keys.length) fail('seed ' + seed + ': an isotope repeats');
