@@ -1028,8 +1028,8 @@ not the full page.
   new items against past AP multiple choice for format (see **Writing multiple-choice questions**): a short stimulus, one question, four parallel choices. **No Graham's law** (not in the CED): effusion (g04) is explained by KMT, same temperature so same average KE,
   KE = ½mv², lighter molecules faster and hitting the walls more often; the validator bans "graham" and any square root in a
   gas question. Write any new effusion or diffusion item the same way.
-- **v7, 15 more (Dec 2026, the teacher's request to try the rule for writing multiple choice; for review, v6 stays the upload
-  until approved):** questions 46 to 60 (e16 to e19, a09 to a11, k09, k10, g08, g10, t07, t10, s07, s08), kept after the first 45
+- **v7, 15 more (Dec 2026, the teacher's request to try the rule for writing multiple choice; approved and published on
+  `main` 2026-12-15, the zip to upload):** questions 46 to 60 (e16 to e19, a09 to a11, k09, k10, g08, g10, t07, t10, s07, s08), kept after the first 45
   in `ITEMS` so the teacher copy's numbers 1 to 45 do not change, and grouped by topic there. Checked against past AP multiple
   choice, Dec 2026. **BCA tables** (`bca()`: a10, s08; Before, Change, After, in mmol) for reactions that go to completion; the
   validator checks A = B + C, changes in the ratio of the coefficients and one reactant used up. e17 and a09 add ICE tables (a09

@@ -6,10 +6,10 @@ interleaved, and every question has a picture. Every worked solution is typeset 
 struck through; equilibrium calculations use ICE tables and gas laws use PVnT tables. A calculator is allowed, as on
 today's AP exam. About 60 to 80 minutes.
 
-**Web address (GitHub Pages, once on `main`):** https://coachcherry1.github.io/Chemistry/ap-chemistry/review/midterm-mc-review-scorm/src/index.html
+**Web address (GitHub Pages):** https://coachcherry1.github.io/Chemistry/ap-chemistry/review/midterm-mc-review-scorm/src/index.html
 
-**Zip for Schoology:** `dist/midterm-mc-review-v7.zip` (60 questions, for the teacher's review first: v6, the 45-question
-set, stays the one to upload until v7 is approved; it is in the git history at the v6 commit). See Changes.
+**Zip for Schoology:** `dist/midterm-mc-review-v7.zip` (60 questions; approved by the teacher on 2026-12-15 and published,
+replacing v6, the 45-question set, which is in the git history at the v6 commit). See Changes.
 
 | Topic | Questions 1 to 45 | Added in v7 (46 to 60) | All 60 |
 | --- | --- | --- | --- |
@@ -121,6 +121,9 @@ checked against past AP multiple choice, Dec 2026 (`tools/mc_overlap.py` at the 
 
 ## Changes
 
+- **v7 approved and published (2026-12-15):** the teacher approved v7; it is on `main` (GitHub Pages) and is the zip to
+  upload. Replacing v6 in the same Schoology assignment is safe: a v6 save (`SCHEMA` 5) keeps its best score and starts a
+  new run of all 60 in a random order.
 - **v7 revised (2026-12-15, the teacher's review of 46 to 60):** six questions changed, numbers kept.
   - **a09 (50)** asks only which way the pH and the percent ionization go (four parallel choices, each direction twice),
     as a novice reasons it: the explanation leads with Le Châtelier (dilution shifts toward the side with more aqueous
@@ -140,7 +143,7 @@ checked against past AP multiple choice, Dec 2026 (`tools/mc_overlap.py` at the 
   - **s07 (59)** two masses only: the right one and the anhydrous one, each with the two procedures.
 
   The validator works the new keys again (t10's by playing each choice as a change to q or n) and allows one PVnT table
-  per gas. The player keeps every spacing partner of a question in two pairs (t07 is paired with t06 and with t10). Still `SCHEMA` 6 and zip v7 (not yet uploaded).
+  per gas. The player keeps every spacing partner of a question in two pairs (t07 is paired with t06 and with t10). Still `SCHEMA` 6 and zip v7.
 - **v7 (2026-12-15, the teacher's request: try the rule for writing multiple choice):** 15 more questions, 46 to 60, in
   about the same topic mix (equilibrium 4, acids and bases 3, and 2 each of kinetics, gases, thermochemistry and
   stoichiometry), checked against past AP multiple choice, Dec 2026. Each has a short stimulus (a graph, a particle
