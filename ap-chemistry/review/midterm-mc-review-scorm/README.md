@@ -1,24 +1,24 @@
 # AP Chemistry Midterm Review: Mixed Multiple Choice
 
-A SCORM 1.2 retrieval-practice set for Schoology, for AP Chemistry before the midterm. It has **45 new multiple-choice questions**
+A SCORM 1.2 retrieval-practice set for Schoology, for AP Chemistry before the midterm. It has **60 new multiple-choice questions**
 that practise the skills and topic mix of the teacher's midterm, with new chemistry and new numbers. The topics are
 interleaved, and every question has a picture. Every worked solution is typeset from LaTeX, with the units that cancel
 struck through; equilibrium calculations use ICE tables and gas laws use PVnT tables. A calculator is allowed, as on
-today's AP exam. About 45 to 60 minutes.
+today's AP exam. About 60 to 80 minutes.
 
 **Web address (GitHub Pages, once on `main`):** https://coachcherry1.github.io/Chemistry/ap-chemistry/review/midterm-mc-review-scorm/src/index.html
 
-**Zip for Schoology:** `dist/midterm-mc-review-v6.zip` (upload as is; it replaces v4 and v5: e15 is new and every run is
-in a random order, see Changes).
+**Zip for Schoology:** `dist/midterm-mc-review-v7.zip` (60 questions, for the teacher's review first: v6, the 45-question
+set, stays the one to upload until v7 is approved; it is in the git history at the v6 commit). See Changes.
 
-| Topic | Questions |
-| --- | --- |
-| Equilibrium | 13 |
-| Acids, bases, buffers and titrations | 8 |
-| Kinetics | 7 |
-| Gases and kinetic molecular theory | 6 |
-| Thermochemistry and thermodynamics | 6 |
-| Stoichiometry, solutions and reactions | 5 |
+| Topic | Questions 1 to 45 | Added in v7 (46 to 60) | All 60 |
+| --- | --- | --- | --- |
+| Equilibrium | 13 | 4 | 17 |
+| Acids, bases, buffers and titrations | 8 | 3 | 11 |
+| Kinetics | 7 | 2 | 9 |
+| Gases and kinetic molecular theory | 6 | 2 | 8 |
+| Thermochemistry and thermodynamics | 6 | 2 | 8 |
+| Stoichiometry, solutions and reactions | 5 | 2 | 7 |
 
 ## What students do
 
@@ -27,8 +27,9 @@ in a random order, see Changes).
 - **One question at a time, topics mixed, with no topic label, in a random order of their own.** Every run, the first
   included, draws a new order for each student (`makeOrder()` in `src/player.js`; saved, so a reload keeps it). Any topic
   and any question can come first, and every topic is spread through the whole run. No two questions in a row share a
-  topic, and two pairs that share a figure or system (e15/t04, both N₂O₄ and NO₂; a05/a06) are at least 10 questions
-  apart.
+  topic, and pairs that share a figure, a system or a near idea (e15/t04, both N₂O₄ and NO₂; a05/a06; e04/e19, a reactant
+  added at equilibrium; t06/t07, a salt dissolving; g08/g10, partial pressures; t07/t10, ΔH from a calorimeter of water) are
+  at least 10 questions apart.
 - **Click a choice to select it, then press Submit answer.** The selection can be changed freely before submitting. Keys:
   A to D (or 1 to 4) select a choice, and Enter submits or goes on.
 - **A wrong answer:**
@@ -36,13 +37,16 @@ in a random order, see Changes).
   - the other choices lock for 6 seconds so the feedback gets read;
   - the student keeps going until the right answer.
 - **After the right answer:** the other choices fold away (a **Show all choices** button brings them back) and the worked
-  explanation appears, for 10 questions with a picture of the reasoning:
+  explanation appears, for 18 questions with a picture of the reasoning:
   - **all math in LaTeX**, typeset in the browser (MathML, no library or font): fractions stacked, and the units that
     cancel struck through in red, so the dimensional analysis can be read step by step;
-  - **ICE tables** for the equilibrium calculations (e01, e06, e10, e12, e13): the equation across the top, rows I, C and E,
-    and for e06 the E row again with x filled in;
-  - **PVnT tables** for the gas laws (g01, g03, g06, e09), as in Modeling Chemistry: initial, final and change, then one
-    factor per change, larger or smaller on top by what the particles do (they hit the walls harder or more often).
+  - **ICE tables** for the equilibrium calculations (e01, e06, e10, e12, e13, e17, a09): the equation across the top, rows
+    I, C and E, and for e06 and e17 the E row again with x filled in;
+  - **BCA tables** (Before, Change, After) for reactions that go to completion (a10, a strong acid and a strong base; s08, a
+    precipitate and its limiting reactant), in mmol;
+  - **PVnT tables** for the gas laws (g01, g03, g06, e09, and g10 with one table for each gas), as in Modeling Chemistry:
+    initial, final and change, then one factor per change, larger or smaller on top by what the particles do (they hit
+    the walls harder or more often).
 - **Steps on t05** (signs of ΔH and ΔS on a cooling curve, the teacher's request: a skill the class saw less of): three
   steps to think through sit above the choices, the feedback names the step that went wrong, and the explanation answers
   each step with a picture of freezing.
@@ -61,35 +65,35 @@ in a random order, see Changes).
 **Sized for a Chromebook.** At 1366 x 520 (an LMS frame) and up, while a student is choosing, the question, its table and
 picture, the steps, all four choices, Submit answer and the feedback are on screen together. Pictures shrink to fit. After
 the right answer the key, Show all choices, Next (at the top) and the start of the explanation are on screen; a long worked
-solution may scroll (4 of 45 at 1366 x 520, at most 58 px). Below 980 px the page becomes one column and scrolls.
+solution may scroll (11 of 60 at 1366 x 520, at most 366 px, a09). Below 980 px the page becomes one column and scrolls.
 `tools/layout.js` checks every question at seven window sizes (as it opens, after each wrong choice in turn, after the
 right answer) and the Equations panel, and that no equation or table is cut off at the side. Dark
 mode, reduced motion, offline (no CDN, fonts or WebGL).
 
 ## Saving and the LMS
 
-- Progress is saved in `cmi.suspend_data`, under 1,600 characters even in the worst case: 135 presentations, every one
-  missed once. Outside an LMS it is kept in `localStorage` (`ap-midterm-mc-review-state`).
+- Progress is saved in `cmi.suspend_data`, about 2,100 characters in the worst case (180 presentations, every one missed
+  once), under the 4,096 limit. Outside an LMS it is kept in `localStorage` (`ap-midterm-mc-review-state`).
 - `cmi.core.exit` is always `suspend`.
 - If the LMS starts a new attempt with an empty `suspend_data`, the best score is taken from `cmi.core.score.raw`, so a
   worse retake never lowers it.
 - One interaction per question per run: the first submit of a question's first showing, `a` to `d` in the authored order.
   Ids get `-run2`, `-run3` on retakes.
-- SCORM identifiers `APMIDTERM_MC_*`; `SCHEMA` 5 (in `build/build.py`). A save from an earlier version keeps its best score and starts a new run in a random order (v6 changed the order).
+- SCORM identifiers `APMIDTERM_MC_*`; `SCHEMA` 6 (in `build/build.py`). A save from an earlier version keeps its best score and starts a new run in a random order (v7 added 15 questions).
 
 **Teacher link:** `src/index.html?item=<id or number>` opens one question on its own (for example `?item=k05` or
 `?item=12`). A number is the question's number in the teacher copy and the answer key, which list the questions grouped
-by topic (students never see them in that order). Nothing is saved.
+by topic, the first 45 and then the 15 of v7 (students never see them in that order). Nothing is saved.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `build/items.py` | The 45 questions (grouped by topic: the teacher copy's numbering), the strands and the spacing rules (`APART`, `MIN_GAP`). Every number is computed there; edit questions here. Math is LaTeX (`$...$`, `$$...$$`); `ice()` and `pvnt()` make the worked tables. |
-| `build/figures.py` | Draws the 60 pictures (matplotlib) into `src/img/` from the same numbers. |
+| `build/items.py` | The 60 questions (the first 45 grouped by topic, then the 15 of v7 grouped by topic: the teacher copy's numbering), the strands and the spacing rules (`APART`, `MIN_GAP`). Every number is computed there; edit questions here. Math is LaTeX (`$...$`, `$$...$$`); `ice()`, `bca()` and `pvnt()` make the worked tables. |
+| `build/figures.py` | Draws the 87 pictures (matplotlib) into `src/img/` from the same numbers. |
 | `build/build.py` | Writes `src/data.js` and `src/imsmanifest.xml` (`--check` reports if they are stale); `--key` prints the answer key. |
 | `build/tex.js` | Turns the LaTeX into MathML at build time (from the nuclear handouts' renderer, extended). |
-| `build/review_copy.py` | Writes the teacher's review copy into `review-copy/` (not in the zip): Word, with the math as editable Word equations and the worked tables as Word tables; and a PDF printed by Chromium from the same HTML the students see. |
+| `build/review_copy.py` | Writes the teacher's review copy into `review-copy/` (not in the zip): Word, with the math as editable Word equations and the worked tables as Word tables; a PDF printed by Chromium from the same HTML the students see; and a PDF of questions 46 to 60 alone, with their place in the topic mix. |
 | `src/player.js`, `src/player.css`, `src/index.html` | The player. |
 | `tools/validate.js` | Checks the set; works every key again from numbers typed again. |
 | `tools/answer-key.js` | Writes `ANSWER_KEY.md`. |
@@ -111,11 +115,50 @@ python3 build/review_copy.py        # when questions change
 **Copied wording.** `tools/validate.js` fails if any question copies a run of more than 13 tokens from the two College Board
 practice exams in `ap-chemistry/question-bank/reference/text/`. The teacher's midterm is never stored in this repository,
 which is public. To check against it, keep a plain-text copy outside the repository and run
-`EXAM_TXT=/path/to/midterm.txt node tools/validate.js`. Last checked on 2026-12-15 (v6): passed (no question shares more
-than 13 tokens in a row with the midterm).
+`EXAM_TXT=/path/to/midterm.txt node tools/validate.js`. Last checked on 2026-12-15 (v7): passed (no question shares more
+than 13 tokens in a row with the midterm). The 15 questions of v7, and the six revised after the teacher's review, were
+checked against past AP multiple choice, Dec 2026 (`tools/mc_overlap.py` at the repository root).
 
 ## Changes
 
+- **v7 revised (2026-12-15, the teacher's review of 46 to 60):** six questions changed, numbers kept.
+  - **a09 (50)** asks only which way the pH and the percent ionization go (four parallel choices, each direction twice),
+    as a novice reasons it: the explanation leads with Le Châtelier (dilution shifts toward the side with more aqueous
+    ions, so the percent ionization rises; the ions are spread through ten times the volume, so the pH rises), then
+    keeps the ICE table and the numbers as a check.
+  - **a10 (51)** choices spread out: 1.22 (the acid's volume only), 1.70, 7.00 (taken to neutralize exactly) and 12.30
+    (the volumes compared instead of the moles, so OH⁻ thought left over).
+  - **g10 (56)** replaces g09 at the teacher's request: two flasks joined by a valve, He and Ar, a PVnT table for each gas,
+    then the partial pressures added (pictures g10 and g10x, drawn to the volumes and pressures).
+  - **t07 (57)** two exothermic and two endothermic choices (−44, −2.2, +2.2, +44 kJ/mol_rxn), so the sign must be reasoned.
+  - **t10 (58)** replaces t08 at the teacher's request (t09, a heating curve, was tried in this revision and replaced at
+    the teacher's request too): 1-butanol burned under a can of water gives a value less negative than the accepted
+    ΔH°; which error explains it? Two choices move heat (out to the air and the can, in from sunlight) and two are
+    measurement slips (the cap on the burner at the end only, the thermometer on the hot bottom of the can), so only one
+    makes q too small. Pictures t10 (the setup with its readings) and t10x (the heat released, cut in proportion into
+    what the water gained and the rest).
+  - **s07 (59)** two masses only: the right one and the anhydrous one, each with the two procedures.
+
+  The validator works the new keys again (t10's by playing each choice as a change to q or n) and allows one PVnT table
+  per gas. The player keeps every spacing partner of a question in two pairs (t07 is paired with t06 and with t10). Still `SCHEMA` 6 and zip v7 (not yet uploaded).
+- **v7 (2026-12-15, the teacher's request: try the rule for writing multiple choice):** 15 more questions, 46 to 60, in
+  about the same topic mix (equilibrium 4, acids and bases 3, and 2 each of kinetics, gases, thermochemistry and
+  stoichiometry), checked against past AP multiple choice, Dec 2026. Each has a short stimulus (a graph, a particle
+  diagram, a data table or an experiment), one question and four parallel choices, and each wrong choice is one named
+  error with its own feedback:
+  - **e16** the sign of ΔH from K_P at three temperatures; **e17** K_P read from a pressure-time graph (with an ICE table; generic A₂ + B₂ ⇌ 2 AB, because no real
+    system of that form has K_P near 5 with readable pressures);
+    **e18** halving the volume, Q_P = 4K_P; **e19** rate graphs when SCN⁻ is added at equilibrium (picture choices);
+  - **a09** diluting a weak acid: which way the pH and percent ionization go; **a10** pH after a strong acid and a strong base (BCA table);
+    **a11** a strong and a weak acid titrated: volume and pH at equivalence;
+  - **k09** the order from constant half-lives; **k10** a catalyst on the energy distribution;
+  - **g08** a partial pressure from a particle diagram; **g10** two gases mixed through a valve (g09 until the revision);
+  - **t07** ΔH_soln from coffee-cup data; **t10** a fuel burner: which error explains the value (t08 until the revision);
+  - **s07** making a solution from a hydrate; **s08** the mass of a precipitate from a limiting reactant (BCA table).
+
+  The teacher copy keeps numbers 1 to 45 and adds 46 to 60; `review-copy/` also has a PDF of the 15 alone. The validator
+  works every new key again, checks the BCA tables (A = B + C, the ratio, one reactant used up) and the new ICE tables, and
+  holds the new mix; the walkthrough and layout test take the count from the data. `SCHEMA` 6.
 - **v6 (2026-12-15, the teacher's request):** every run is in a random order, the first included: each student draws
   their own order (any topic and any question can come first; each topic is spread evenly through the run; no two
   neighbours share a topic and the APART pairs stay 10 apart). There is no fixed order any more. The teacher copy and the

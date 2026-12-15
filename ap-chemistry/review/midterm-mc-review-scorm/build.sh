@@ -5,7 +5,7 @@
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-name="${1:-midterm-mc-review-v6}"
+name="${1:-midterm-mc-review-v7}"
 out="$here/dist/$name.zip"
 
 command -v zip >/dev/null || { echo "zip is not installed" >&2; exit 1; }

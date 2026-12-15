@@ -8,7 +8,7 @@
  * Every run, the first included, draws its own random order. Run 1 checks the order keeps the rules, answers 8 or 9
  * questions wrong first (one of them twice, the last question of the run always among them), reloads in the middle of
  * the run and once right after a wrong submit, and checks the lock, the returns, the score, the status and every
- * interaction. Run 2 misses every presentation once (45 questions and 90 returns) and checks the save stays
+ * interaction. Run 2 misses every presentation once (every question and two returns of each) and checks the save stays
  * under 4096 characters and the best score is kept. Then the LMS starts a new attempt with suspend_data wiped: run 3
  * scores lower again and score.raw must not move. Also: 300 generated orders (the rules, any topic and many questions
  * first, every topic spread through the run, the last-resort order), two more new students who must get orders of
@@ -91,11 +91,12 @@ const fakeLMS = () => {
   const DATA = await page.evaluate(() => window.DATA);
   const BY = {};
   DATA.items.forEach((it) => { BY[it.id] = it; });
+  const N = DATA.items.length;
   expect(!("order" in DATA), "data.js still holds a fixed order");
   /* what is wrong with an order, if anything */
   const orderBad = (o) => {
-    if (!o || o.length !== 45 || new Set(o).size !== 45 || !o.every((id) => BY[id])) return "not the 45 ids";
-    for (let i = 1; i < 45; i++) if (BY[o[i]].s === BY[o[i - 1]].s) return o[i - 1] + " and " + o[i] + " share a topic";
+    if (!o || o.length !== N || new Set(o).size !== N || !o.every((id) => BY[id])) return "not the " + N + " ids";
+    for (let i = 1; i < N; i++) if (BY[o[i]].s === BY[o[i - 1]].s) return o[i - 1] + " and " + o[i] + " share a topic";
     for (const g of DATA.apart) if (Math.abs(o.indexOf(g[0]) - o.indexOf(g[1])) < DATA.minGap) return g.join("/") + " too close";
     return "";
   };
@@ -196,7 +197,7 @@ const fakeLMS = () => {
   expect(firstTopics.size === Object.keys(DATA.strands).length, "only " + [...firstTopics].join(", ") + " ever come first");
   expect(firstIds.size >= 30, "only " + firstIds.size + " different questions came first in 300 orders");
   let pile = { share: 0 };
-  for (let i = 0; i < 45; i++) {
+  for (let i = 0; i < N; i++) {
     const per = {};
     gen.out.forEach((o) => { per[BY[o[i]].s] = (per[BY[o[i]].s] || 0) + 1; });
     for (const k in per) if (per[k] / 300 > pile.share) pile = { share: per[k] / 300, k, i };
@@ -222,7 +223,7 @@ const fakeLMS = () => {
   expect(await page.locator(".choice.wrong, .choice.right").count() === 0, "a click graded the choice without Submit answer");
   await snap("selected");
 
-  const lastId = q1[44];
+  const lastId = q1[N - 1];
   const WRONG1 = new Set(["e01", "a03", "k02", "g03", "t02", "s02", "e09", "k05", lastId]);
   const TWICE = "t02";
   let reloadedMid = false, reloadedAfterWrong = false, returnsAt = {};
@@ -266,18 +267,18 @@ const fakeLMS = () => {
     },
   });
   expect(reloadedMid && reloadedAfterWrong, "a reload was not tested");
-  const returned1 = seen1.length - 45;
+  const returned1 = seen1.length - N;
   expect(returned1 === WRONG1.size, `run 1: ${returned1} returns, expected ${WRONG1.size}`);
   let L = await lms();
-  const right1 = 45 - WRONG1.size;
-  const want1 = Math.round(100 * right1 / 45);
+  const right1 = N - WRONG1.size;
+  const want1 = Math.round(100 * right1 / N);
   expect(L["cmi.core.score.raw"] === String(want1), `run 1: score.raw ${L["cmi.core.score.raw"]}, expected ${want1}`);
   expect(L["cmi.core.lesson_status"] === "completed", "run 1: status is not completed");
   expect(L["cmi.core.exit"] === "suspend", "run 1: exit is not suspend");
   expect(L._completions === 1, "run 1 was reported " + L._completions + " times");
   const ints = Object.keys(L).filter((x) => /^cmi\.interactions\.\d+\.id$/.test(x)).length;
-  expect(ints === 45, "run 1 wrote " + ints + " interactions");
-  for (let n = 0; n < 45; n++) {
+  expect(ints === N, "run 1 wrote " + ints + " interactions");
+  for (let n = 0; n < N; n++) {
     const id = L[`cmi.interactions.${n}.id`];
     const res = L[`cmi.interactions.${n}.result`];
     expect(res === (WRONG1.has(id) ? "wrong" : "correct"), `interaction ${n} (${id}) result ${res}`);
@@ -287,7 +288,7 @@ const fakeLMS = () => {
     expect((L[`cmi.interactions.${n}.student_response`] === key) === !WRONG1.has(id), `interaction ${n}: student_response`);
   }
   const sumText = await page.textContent(".summary");
-  expect(sumText.includes(`${right1} of 45`), "the summary does not show the first-try count");
+  expect(sumText.includes(`${right1} of ${N}`), "the summary does not show the first-try count");
   expect(Object.values(DATA.strands).every((s) => sumText.includes(s)), "the summary is missing a topic");
   await snap("summary-1");
   await page.reload();
@@ -300,13 +301,13 @@ const fakeLMS = () => {
   expect(!orderBad(st2.q), "the retake's order: " + orderBad(st2.q));
   expect(st2.n === 1 && st2.b === want1, "a retake lost the best score or the run count");
   const seen2 = await playRun(() => 1);
-  expect(seen2.length === 135, `run 2: ${seen2.length} presentations, expected 135`);
+  expect(seen2.length === 3 * N, `run 2: ${seen2.length} presentations, expected ${3 * N}`);
   L = await lms();
   expect(L["cmi.core.score.raw"] === String(want1), `run 2 (0%) changed score.raw to ${L["cmi.core.score.raw"]}`);
   expect(L._maxSuspend < 4096, "suspend_data reached " + L._maxSuspend + " characters");
-  expect(L["cmi.interactions.45.id"] === L["cmi.interactions.45.id"] && /-run2$/.test(L["cmi.interactions.45.id"] || ""),
+  expect(/-run2$/.test(L[`cmi.interactions.${N}.id`] || ""),
     "run 2's interactions do not continue the numbering");
-  expect(Object.keys(L).filter((x) => /^cmi\.interactions\.\d+\.id$/.test(x)).length === 90, "run 2 did not add 45 interactions");
+  expect(Object.keys(L).filter((x) => /^cmi\.interactions\.\d+\.id$/.test(x)).length === 2 * N, "run 2 did not add " + N + " interactions");
   expect((await page.textContent(".summary")).includes(`best so far: ${want1}%`), "the summary of a retake does not show the best score");
 
   // ---------------------------------------------------------------- a new LMS attempt: suspend_data wiped

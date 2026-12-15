@@ -1,13 +1,14 @@
 /* validate.js: checks the AP midterm review before every commit. Run from the package folder: node tools/validate.js
  *
  * 1. data.js and the manifest are current (build/build.py --check), and the zip in dist/ holds the same files.
- * 2. The set: 45 items in the midterm's topic mix, one right answer and feedback on every wrong choice, a picture for
+ * 2. The set: 60 items in the midterm's topic mix, one right answer and feedback on every wrong choice, a picture for
  *    every item; the spacing rules can be met (the player draws a random order for every run).
  * 3. Wording: no em dashes, "spontaneous", "no calculator", leftover markup or LaTeX; all math typeset (no "=", "×" or
  *    "Δ" outside MathML); AP units (kJ/mol_rxn); the class's spellings (colour, centre, favoured; the AP term "favorable"
  *    stays); the right answer is never the longest sentence choice.
  * 3b. The teacher's methods: an ICE table in every equilibrium explanation that needs one (rows that add up, signs that
- *    follow the equation), a PVnT table with particle collisions in every gas-law explanation, steps on t05.
+ *    follow the equation), a BCA table for every reaction that goes to completion (A = B + C, changes in the ratio of the
+ *    coefficients, one reactant used up), a PVnT table with particle collisions in every gas-law explanation, steps on t05.
  * 4. Every numeric or reasoned key is worked again here from numbers typed again (not read from items.py): the stem
  *    must hold those numbers, and the right choice must hold the answer.
  * 5. No run of the College Board practice exams' wording (in the repository). The teacher's midterm is checked too,
@@ -37,8 +38,8 @@ const DATA = ctx.window.DATA;
 const ITEMS = {};
 DATA.items.forEach((it) => { ITEMS[it.id] = it; });
 
-const zip = path.join(ROOT, "dist", "midterm-mc-review-v6.zip");
-if (!fs.existsSync(zip)) fail("dist/midterm-mc-review-v6.zip is missing (run ./build.sh)");
+const zip = path.join(ROOT, "dist", "midterm-mc-review-v7.zip");
+if (!fs.existsSync(zip)) fail("dist/midterm-mc-review-v7.zip is missing (run ./build.sh)");
 else {
   for (const f of ["data.js", "player.js", "player.css", "index.html", "imsmanifest.xml"]) {
     const inZip = cp.execFileSync("unzip", ["-p", zip, f]);
@@ -101,14 +102,15 @@ const wrongsOf = (id) => ITEMS[id].choices.filter((c) => !c.ok).map((c) => tight
 function sig(x, n) { return Number(x.toPrecision(n)); }
 
 // ---------------------------------------------------------------- 2. the set
-const WANT = { EQ: 13, AB: 8, KI: 7, GA: 6, TH: 6, ST: 5 };
+/* v7: the first 45 in the midterm's mix (EQ 13, AB 8, KI 7, GA 6, TH 6, ST 5) and 15 more in about the same ratio */
+const WANT = { EQ: 17, AB: 11, KI: 9, GA: 8, TH: 8, ST: 7 }, TOTAL = 60;
 const counts = {};
 DATA.items.forEach((it) => { counts[it.s] = (counts[it.s] || 0) + 1; });
-if (DATA.items.length !== 45) fail("expected 45 items, found " + DATA.items.length);
+if (DATA.items.length !== TOTAL) fail("expected " + TOTAL + " items, found " + DATA.items.length);
 for (const k of Object.keys(WANT)) if (counts[k] !== WANT[k]) fail(`strand ${k}: ${counts[k]} items, want ${WANT[k]}`);
 if (Object.keys(counts).some((k) => !WANT[k])) fail("unknown strand in " + JSON.stringify(counts));
 if (new Set(DATA.items.map((i) => i.id)).size !== DATA.items.length) fail("duplicate item ids");
-ok("45 items: " + Object.keys(WANT).map((k) => k + " " + counts[k]).join(", "));
+ok(TOTAL + " items: " + Object.keys(WANT).map((k) => k + " " + counts[k]).join(", "));
 
 const usedImgs = new Set();
 function checkImg(spec, where) {
@@ -212,7 +214,7 @@ function workTables(it, kind) {
       .map((c) => ({ op: classOf(c).includes("op"), t: cellText(c) }))));
 }
 const norm = (x) => x.replace(/\s+/g, "").replace(/−/g, "-");
-const ICE = ["e01", "e06", "e10", "e12", "e13"], PVNT = ["e09", "g01", "g03", "g06"];
+const ICE = ["e01", "e06", "e10", "e12", "e13", "e17", "a09"], PVNT = ["e09", "g01", "g03", "g06", "g10"], BCA = ["a10", "s08"];
 let iceChecked = 0;
 for (const id of ICE) {
   const ts = workTables(ITEMS[id], "ice");
@@ -245,22 +247,51 @@ for (const id of ICE) {
   }
   iceChecked++;
 }
-if (!workTables(ITEMS.e06, "ice")[0] || !workTables(ITEMS.e06, "ice")[0].some((r) => /^E,/.test(r[0].t))) fail("e06: the ICE table needs its numeric E row");
+for (const id of ["e06", "e17"]) if (!workTables(ITEMS[id], "ice")[0] || !workTables(ITEMS[id], "ice")[0].some((r) => /^E,/.test(r[0].t))) fail(id + ": the ICE table needs its numeric E row");
+/* BCA tables (Before, Change, After) for reactions that go to completion: A = B + C in every column, the changes in the
+   ratio of the coefficients (reactants down, products up), and at least one reactant used up (the limiting reactant). */
+const num = (t) => Number(norm(t));
+for (const id of BCA) {
+  const ts = workTables(ITEMS[id], "bca");
+  if (ts.length !== 1) { fail(id + ": wants one BCA table, has " + ts.length); continue; }
+  const [head, ...rows] = ts[0];
+  const arrow = head.findIndex((c) => c.op && c.t === "→");
+  const row = (label) => rows.find((r) => r[0].t === label);
+  const [B, Cr, A] = ["B", "C", "A"].map(row);
+  if (arrow < 0 || !B || !Cr || !A) { fail(id + ": BCA table needs →, and rows B, C and A"); continue; }
+  const per = new Set(), used = [];
+  head.forEach((c, k) => {
+    if (k === 0 || c.op || B[k].t === "") return;
+    const coef = Number((/^(\d+)\s/.exec(c.t) || [0, 1])[1]), side = k < arrow ? -1 : 1;
+    const b = num(B[k].t), ch = num(Cr[k].t), a = num(A[k].t);
+    if (Math.abs(b + ch - a) > 0.005) fail(`${id}: ${c.t} B ${B[k].t} + C ${Cr[k].t} is not A ${A[k].t}`);
+    if (Math.sign(ch) !== side) fail(`${id}: ${c.t} changes the wrong way (${Cr[k].t})`);
+    per.add((Math.abs(ch) / coef).toFixed(3));
+    if (side < 0) used.push(a);
+  });
+  if (per.size !== 1) fail(id + ": the C row is not in the ratio of the coefficients");
+  if (!used.some((a) => Math.abs(a) < 1e-9)) fail(id + ": no reactant is used up in the BCA table");
+  if (used.some((a) => a < -1e-9)) fail(id + ": a reactant goes below zero");
+}
 for (const id of PVNT) {
   const ts = workTables(ITEMS[id], "pvnt");
-  if (ts.length !== 1) { fail(id + ": wants one PVnT table, has " + ts.length); continue; }
-  if (ts[0].map((r) => r[0].t).join("|") !== "|Initial (1)|Final (2)|Change" || ts[0][0].slice(1).map((c) => c.t).join("") !== "PVnT") fail(id + ": PVnT table layout");
+  if (ts.length < 1 || ts.length > 2) { fail(id + ": wants one PVnT table (two for two gases), has " + ts.length); continue; }
+  for (const t of ts) {
+    if (t.map((r) => r[0].t).join("|") !== "|Initial (1)|Final (2)|Change" || t[0].slice(1).map((c) => c.t).join("") !== "PVnT") fail(id + ": PVnT table layout");
+  }
   if (!/\b(hit|hits|collid\w*|collision\w*)\b/.test(plain(ITEMS[id].explain))) fail(id + ": explain the gas law with particles hitting the walls (KMT)");
 }
 for (const it of DATA.items) {
   if (it.s === "GA" && /\bPVnT\b/.test(plain(it.explain)) && !PVNT.includes(it.id)) fail(it.id + ": a PVnT table not in the PVNT list");
-  if (it.s === "EQ" && /ICE table/.test(plain(it.explain)) && !ICE.includes(it.id)) fail(it.id + ": an ICE table not in the ICE list");
+  if (/ICE table/.test(plain(it.explain)) && !ICE.includes(it.id)) fail(it.id + ": an ICE table not in the ICE list");
+  if (/BCA table/.test(plain(it.explain)) && !BCA.includes(it.id)) fail(it.id + ": a BCA table not in the BCA list");
 }
 const t05 = ITEMS.t05;
 if (!t05.steps || t05.steps.length < 3) fail("t05: the scaffold steps are missing");
 else if (!t05.steps.every((x, k) => plain(t05.explain).includes("Step " + (k + 1)))) fail("t05: the explanation should answer each step");
 if (DATA.items.filter((it) => it.steps).some((it) => it.id !== "t05")) fail("steps on an item other than t05: add it to this check");
-ok(iceChecked + " ICE tables worked again (C from the coefficients, E = I + C, e06's numbers at x); " + PVNT.length +
+ok(iceChecked + " ICE tables worked again (C from the coefficients, E = I + C, e06's and e17's numbers at x); " + BCA.length +
+   " BCA tables (A = B + C, the ratio, one reactant used up); " + PVNT.length +
    " PVnT tables with collisions; t05 steps answered in its explanation");
 
 /* The right answer must not give itself away by being the one long, careful sentence. */
@@ -373,6 +404,83 @@ const KEYS = {
     const n = [4.8 / 12.01, 1.0 / 1.008, 2.8 / 14.01], small = Math.min(...n);
     const r = n.map((x) => Math.round(x / small));
     return { needs: ["4.8 g of C", "1.0 g of H", "2.8 g of N"], want: `C${r[0]}H${r[1]}${r[2] === 1 ? "N" : "N" + r[2]}` };
+  },
+  // ---- v7
+  e16: () => {
+    const K = [0.025, 1.3, 18];   // KP at 800, 1000 and 1200 K read again from the graph's model
+    const rising = K[1] > K[0] && K[2] > K[1];
+    return { needs: ["C(s) + H2O(g) ⇌ CO(g) + H2(g)", "three temperatures"], want: rising ? "It is endothermic, because KP rises as the temperature rises" : "?", note: "KP 0.025, 1.3, 18 (figure)" };
+  },
+  e17: () => {
+    const x = 1.00 - 0.60;   // A2 falls from 1.00 to its plateau 0.60 atm (figure); B2 starts at 0.60 atm
+    const a2 = 1.00 - x, b2 = 0.60 - x, ab = 2 * x, f = (v) => v.toFixed(2);
+    return { needs: ["A2(g) + B2(g) ⇌ 2 AB(g)", "evacuated"], want: `KP=((${f(ab)})2)/((${f(a2)})(${f(b2)}))`, note: "plateaus from the graph" };
+  },
+  e18: () => {
+    const dn = (1 + 3) - (1 + 1), factor = 2 ** dn;   // every partial pressure doubles
+    return { needs: ["CH4(g) + H2O(g) ⇌ CO(g) + 3 H2(g)", "half of what it was"], want: (factor > 1 ? "It increases" : "?") + ", because halving the volume makes QP=" + factor + "KP" };
+  },
+  e19: () => {
+    // K = kf/kr = 2 with [Fe3+] = [SCN-] = [FeSCN2+] = 0.5; 1.0 of SCN- added: (0.5 + y)/((0.5 - y)(1.5 - y)) = 2
+    const y = (5 - Math.sqrt(25 - 8)) / 4, before = 0.5 * 0.5, after = 0.5 * (0.5 + y);
+    return { needs: ["Fe3+(aq) + SCN−(aq) ⇌ FeSCN2+(aq)", "KSCN(s)"], want: after > before ? "Forward jumps, then falls; reverse rises; equal at a higher rate" : "?" };
+  },
+  a09: () => {
+    // diluted tenfold: [H+] falls (the pH rises) although a larger fraction of the acid ionizes (the shift toward the ions)
+    const Ka = 1.3e-5, H = (c) => (-Ka + Math.sqrt(Ka * Ka + 4 * Ka * c)) / 2;
+    const pH = H(0.010) < H(0.10) ? "increases" : "decreases", pct = H(0.010) / 0.010 > H(0.10) / 0.10 ? "increases" : "decreases";
+    return { needs: ["10.0 mL", "0.10 M", "Ka=1.3×10−5", "100.0 mL", "0.010 M"], want: `The pH ${pH}, and the percent ionization ${pct}` };
+  },
+  a10: () => {
+    const nH = 30.0 * 0.300, nOH = 60.0 * 0.120, pH = -Math.log10((nH - nOH) / (30.0 + 60.0));
+    return { needs: ["30.0 mL of 0.300 M HBr(aq)", "60.0 mL of 0.120 M KOH(aq)"], want: pH.toFixed(2) };
+  },
+  a11: () => {
+    const same = 25.0 * 0.10 === 25.0 * 0.10;   // equal moles of acid need equal moles of OH-; CHO2- makes the pH > 7
+    return { needs: ["25.0 mL", "0.10 M HCl(aq)", "0.10 M formic acid", "Ka=1.8×10−4", "0.10 M NaOH(aq)"], want: same ? "Same volume of NaOH; the pH is higher for HCHO2" : "?" };
+  },
+  k09: () => {
+    const c = [0.080, 0.040, 0.020, 0.010, 0.005];   // every 40 min (the graph's model)
+    const halves = c.slice(1).every((v, i) => Math.abs(v / c[i] - 0.5) < 1e-9);
+    return { needs: ["SO2Cl2(g) → SO2(g) + Cl2(g)"], want: halves ? "First order, because every half-life is the same length, 40 min" : "?", note: "0.080 M halving every 40 min (figure)" };
+  },
+  k10: () => ({ needs: ["C2H4(g) + H2(g) → C2H6(g)", "at the same temperature"], want: "Platinum provides a path with a lower Ea, so more of the collisions have enough energy" }),
+  g08: () => {
+    const n = { N2: 6, Ar: 3, CO2: 3 };   // the particle diagram
+    return { needs: ["2.40 atm", "CO2(g)"], want: (n.CO2 / (n.N2 + n.Ar + n.CO2) * 2.40).toFixed(2) + " atm", note: "6 N2, 3 Ar, 3 CO2 (figure)" };
+  },
+  g10: () => {
+    const he = 4.00 * 1.00 / (1.00 + 3.00), ar = 0.800 * 3.00 / (1.00 + 3.00);   // each gas spreads into 4.00 L (Boyle)
+    return { needs: ["1.00 L flask holds He(g) at 4.00 atm", "3.00 L flask holds Ar(g) at 0.800 atm", "temperature held constant"],
+      want: (he + ar).toFixed(2) + " atm" };
+  },
+  t07: () => {
+    const q = (50.0 + 2.00) * 4.18 * (31.2 - 21.0), dH = -q / 1000 / (2.00 / 40.00);   // the solution warms: exothermic
+    return { needs: ["2.00 g of NaOH(s)", "40.00 g/mol", "50.0 g of water", "21.0 °C to 31.2 °C", "4.18"], want: "−" + Math.round(-dH) + " kJ/molrxn" };
+  },
+  t10: () => {
+    // the student's value from the table; then each choice played on an ideal run (every kJ the burn releases goes into
+    // the water) as a change to the q or the n the student would use. Exactly one may leave the value less negative.
+    const n = (186.512 - 185.771) / 74.12, q = 200.0 * 4.18 * (40.2 - 21.0) / 1000;
+    const Q = 2676 * n;                                                    // kJ released at the accepted value
+    const played = {
+      "Some of the heat from the flame warmed the air and the can instead of the water": -(Q - 5.0) / n,         // q lower
+      "The can stood in bright sunlight, which also warmed the water while the 1-butanol burned": -(Q + 2.0) / n,   // q higher
+      "The burner was weighed with its cap off at the start and with its cap on at the end": -Q / (n - 0.150 / 74.12), // n lower
+      "The final temperature was read with the thermometer touching the hot bottom of the can": -(Q + 200.0 * 4.18 * 1.5 / 1000) / n, // ΔT higher
+    };
+    const less = Object.keys(played).filter((k) => played[k] > -2676);
+    const ok = Math.round(-q / n / 10) * 10 === -1610 && less.length === 1;
+    return { needs: ["C4H9OH(l) + 6 O2(g) → 4 CO2(g) + 5 H2O(l)", "−2676", "74.12 g/mol", "200. g", "21.0 °C", "40.2 °C",
+      "186.512 g", "185.771 g", "4.18", "−1610"], want: ok ? less[0] : "?" };
+  },
+  s07: () => {
+    const g = 0.2500 * 0.120 * 249.7;
+    return { needs: ["250.0 mL of 0.120 M CuSO4(aq)", "249.7 g/mol", "volumetric flask"], want: `Dissolve ${g.toFixed(2)} g of the solid in some water in the flask, then add water up to the mark` };
+  },
+  s08: () => {
+    const fe = 50.0 * 0.100, oh = 50.0 * 0.240, made = Math.min(fe, oh / 3);   // mmol
+    return { needs: ["50.0 mL of 0.100 M FeCl3(aq)", "50.0 mL of 0.240 M NaOH(aq)", "106.9 g/mol"], want: (made * 106.9 / 1000).toFixed(3) + " g" };
   },
 };
 const squash = (s) => s.replace(/\s+/g, "");

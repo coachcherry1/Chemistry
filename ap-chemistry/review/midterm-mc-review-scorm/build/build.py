@@ -18,7 +18,7 @@ SRC = os.path.join(PKG, "src")
 sys.path.insert(0, HERE)
 import items  # noqa: E402
 
-SCHEMA = 5
+SCHEMA = 6
 STORE_KEY = "ap-midterm-mc-review-state"
 TITLE = "AP Chemistry Midterm Review: Mixed Multiple Choice"
 SUBJECT = "equilibrium, acids and bases, kinetics, gases, thermochemistry and stoichiometry"
@@ -132,23 +132,27 @@ def plain(s):
 
 
 # ---------------------------------------------------------------- worked-solution tables
-def ice_html(t):
-    """An ICE table: the equation across the top, a column under each species, rows I, C and E."""
+OPS = ("⇌", "→", "+")
+
+
+def ice_html(t, kind="ice"):
+    """An ICE table (equilibrium: rows I, C and E) or a BCA table (a reaction that goes to completion: rows B, C and A):
+    the equation across the top, a column under each species."""
     eq = t["eq"]
-    head = "".join("<th>%s</th>" % markup(e) if e not in ("⇌", "+") else '<th class="op">%s</th>' % e for e in eq)
+    head = "".join("<th>%s</th>" % markup(e) if e not in OPS else '<th class="op">%s</th>' % e for e in eq)
     rows = []
     for label, cells in t["rows"]:
         k, tds = 0, []
         for e in eq:
-            if e in ("⇌", "+"):
+            if e in OPS:
                 tds.append('<td class="op"></td>')
             else:
                 tds.append("<td>%s</td>" % markup(cells[k]))
                 k += 1
         assert k == len(cells), "ICE row %s: %d cells for %d species" % (label, len(cells), k)
         rows.append("<tr><th>%s</th>%s</tr>" % (markup(label), "".join(tds)))
-    return ('<table class="work ice"><caption>%s</caption><tr><th></th>%s</tr>%s</table>'
-            % (markup(t["caption"]), head, "".join(rows)))
+    return ('<table class="work %s"><caption>%s</caption><tr><th></th>%s</tr>%s</table>'
+            % (kind, markup(t["caption"]), head, "".join(rows)))
 
 
 def pvnt_html(t):
@@ -161,7 +165,7 @@ def pvnt_html(t):
 
 
 def parts(x):
-    """An explanation: a string, or a list of strings (paragraphs) and tables ({"ice": ...} or {"pvnt": ...})."""
+    """An explanation: a string, or a list of strings (paragraphs) and tables ({"ice": ...}, {"bca": ...} or {"pvnt": ...})."""
     return x if isinstance(x, list) else [x]
 
 
@@ -170,6 +174,8 @@ def explain_html(x):
     for p in parts(x):
         if isinstance(p, dict) and "ice" in p:
             out.append(ice_html(p["ice"]))
+        elif isinstance(p, dict) and "bca" in p:
+            out.append(ice_html(p["bca"], "bca"))
         elif isinstance(p, dict) and "pvnt" in p:
             out.append(pvnt_html(p["pvnt"]))
         else:
@@ -186,7 +192,7 @@ def texts_of(it):
         out += [c["t"], c["fb"]]
     for p in parts(it["explain"]):
         if isinstance(p, dict):
-            t = p.get("ice") or p.get("pvnt")
+            t = p.get("ice") or p.get("bca") or p.get("pvnt")
             out.append(t["caption"])
             for label, cells in t["rows"]:
                 out += [label] + list(cells)
@@ -321,9 +327,9 @@ def md_table(head, rows):
 def md_explain(x):
     out = []
     for p in parts(x):
-        if isinstance(p, dict) and "ice" in p:
-            t = p["ice"]
-            sp = [e for e in t["eq"] if e not in ("⇌", "+")]
+        if isinstance(p, dict) and ("ice" in p or "bca" in p):
+            t = p.get("ice") or p["bca"]
+            sp = [e for e in t["eq"] if e not in OPS]
             out.append("*%s*: %s\n\n" % (md(t["caption"]), md(" ".join(t["eq"]))) +
                        md_table([""] + [md(e) for e in sp], [[md(l)] + [md(c) for c in cells] for l, cells in t["rows"]]))
         elif isinstance(p, dict) and "pvnt" in p:

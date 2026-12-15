@@ -25,12 +25,14 @@ const SHOTS = process.env.SHOTS;
 (async () => {
   const browser = await chromium.launch();
   const problems = [], small = [], scrolls = [];
+  let N_ITEMS = 0;
   for (const [W, H] of SIZES) {
     const page = await browser.newPage({ viewport: { width: W, height: H } });
     page.on("pageerror", (e) => problems.push(`${W}x${H} page error: ${e.message}`));
     await page.clock.install();
     await page.goto(URL + "?item=e01");
     const DATA = await page.evaluate(() => window.DATA);
+    N_ITEMS = DATA.items.length;
     const oneColumn = W <= 980;
     /* the Equations panel: open, inside the window, no equation or table cut off at the side */
     await page.click("#refbtn");
@@ -109,10 +111,10 @@ const SHOTS = process.env.SHOTS;
   if (small.length) console.log("pictures under 70% at 1366x520: " + small.join(", "));
   scrolls.sort((a, b) => b[0] - a[0]);
   console.log("explanations that scroll furthest at 1366x520 (px below the window): " +
-    scrolls.slice(0, 8).map(([px, id]) => id + " " + px).join(", ") + "; " + scrolls.filter(([px]) => px > 0).length + " of 45 scroll");
+    scrolls.slice(0, 8).map(([px, id]) => id + " " + px).join(", ") + "; " + scrolls.filter(([px]) => px > 0).length + " of " + N_ITEMS + " scroll");
   if (problems.length) {
     console.log(problems.join("\n") + `\n${problems.length} problem(s)`);
     process.exit(1);
   }
-  console.log(`layout passed: 45 questions x 5 moments at ${SIZES.map((s) => s.join("x")).join(", ")}`);
+  console.log(`layout passed: ${N_ITEMS} questions x 5 moments at ${SIZES.map((s) => s.join("x")).join(", ")}`);
 })().catch((e) => { console.error(e); process.exit(1); });

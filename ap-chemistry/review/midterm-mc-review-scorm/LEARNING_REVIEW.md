@@ -1,5 +1,69 @@
 # Learning review: AP Chemistry Midterm Review (mixed multiple choice)
 
+## 2026-12-15, v7 revised (the teacher's review of 46 to 60)
+
+The teacher reviewed the 15 new questions. Six changed (numbers kept): a09 (50) is now reasoned the way a novice would,
+a10 (51) has choices spread out, g10 (56) and t10 (58) replace g09 and t08 at the teacher's request (t09, a heating
+curve, was tried for 58 and also replaced at the teacher's request), t07 (57) has two exothermic and two endothermic
+choices, and s07 (59) offers only two masses. Checked against past AP multiple choice again, Dec 2026 (format only; no
+shared phrase longer than 8 tokens in the six). Reviewed against the three checks.
+
+- **Check 1 (novice):** a09 now matches how a novice gets there: the explanation leads with Le Châtelier's principle
+  (one dissolved particle on the left, two on the right, so dilution shifts toward the ions and the percent ionization
+  rises; the ions are spread through ten times the volume, so [H⁺] is still lower and the pH rises), and the ICE table
+  and numbers follow as a check. g10 and t10 are worked in the class's methods: a PVnT table for each gas with the atoms
+  hitting the walls, then the partial pressures added (g10); the student's calculation worked first with the units
+  cancelling, then the heat that never reached the water (t10). **Missing:** a09's worked solution now scrolls about
+  370 px on a Chromebook after the right answer, the longest in the set. **Proposed fix:** none yet; the reasoning comes first, so a student who stops
+  reading at the numbers has the chemistry.
+- **Check 2 (cognitive science):** the choices no longer give away the key. t07 and a09 each show every value twice
+  (two signs and two sizes; two directions for each of pH and percent ionization), so a test-wise guess from the only
+  repeated value is gone; s07 is the same two-by-two (two masses, two procedures). a10's wrong choices are now different
+  ideas, not nearby numbers: 7.00 (taken to neutralize exactly) and 12.30 (volumes compared instead of moles) next to
+  1.22 (the acid's volume only). a09 keeps the key misconception, "more ionization, so a lower pH" (amount against
+  concentration), as its own choice with its own feedback. The double-error choices (a09, t07, s07) name both slips. New
+  spacing pairs: g08/g10 (partial pressures) and t07/t10 (ΔH from a calorimeter of water) stay 10 apart. t10 is error
+  analysis (elaboration: why is the value off?): two choices move heat in opposite directions and two are measurement
+  slips, so the key is not the lone "heat lost" choice; the student has to follow each change through q = mcΔT and
+  ΔH = −q/n to its sign. **Missing:** k09
+  (order from half-lives) was not commented on, so it stands as written.
+- **Check 3 (dual coding):** g10 draws the two flasks with their areas in the ratio of the volumes and the atoms in the
+  ratio of PV, and g10x shows them spread through both flasks (5 He and 3 Ar in the small one, 15 and 9 in the large one),
+  so the partial pressures can be read from the picture. t10 draws the setup with its readings on it (the thermometer,
+  the burner's masses), and t10x cuts the 26.8 kJ the burn released, in proportion, into the 16.1 kJ the water gained
+  and the 10.7 kJ that went to the air, the can and the burner. **Missing:** a09's Le
+  Châtelier step has no picture of its own (the grids show the percent ionization, not the shift).
+
+## 2026-12-15, v7 (15 more questions, 46 to 60)
+
+The teacher asked for 15 more questions in about the same topic mix, to try the new rule for writing multiple choice
+(checked against past AP multiple choice, Dec 2026). Equilibrium 4, acids and bases 3,
+and 2 each of kinetics, gases, thermochemistry and stoichiometry, so the 60 keep the midterm's proportions within 2
+points. Reviewed against the three checks.
+
+- **Check 1 (novice):** each question has one short stimulus and one question; the four choices are parallel (the same
+  claim-and-reason frame, or numbers in order), so the effort goes into the chemistry, not into decoding long choices.
+  Every wrong choice's feedback names the slip and the next move ("Count particles, not atoms", "Divide by the total
+  volume"). The worked explanations follow the class's methods: units that cancel struck through (a10, a11, s07, s08,
+  t07), an ICE table (e17, a09) and a BCA table (a10, s08). **Missing:** retrieval needs something to retrieve:
+  a question on a skill the class has not met yet (percent ionization a09, order from half-lives k09, real gases g09, bond
+  enthalpies t08 are the likeliest) only tests recognition. **Proposed fix:** the teacher confirms these four were taught
+  before the review, or each is swapped for another question on the same topic.
+- **Check 2 (cognitive science):** each wrong choice is a real error, one per choice, with numbers chosen so each wrong
+  method lands on its own choice: molarities subtracted, the base ignored, the acid's volume only (a10); the anhydrous
+  molar mass, water instead of solution, a whole litre (s07); mass or atoms instead of particles (g08); equal pressures
+  read as equilibrium (e17); the shape of the curve as evidence of order (k09). Seven ask why (claim and reason: e16, e18,
+  a09, k09, k10, g09, a11), which is elaboration rather than recall. Pairs with a near idea are kept 10 apart (e04/e19, a
+  reactant added at equilibrium; t06/t07, a salt dissolving), so they test retrieval and not memory of the last question.
+  **Missing:** 60 questions take about 60 to 80 minutes, which is long for one sitting. The save already lets a student
+  stop and come back (the intro says so). **Proposed fix:** the teacher may assign it over two days.
+- **Check 3 (dual coding):** every new question has a picture drawn from its numbers: graphs (e16, e17, k09), particle
+  diagrams (e18, g08, g09, s08), an energy distribution (k10), apparatus (a09, s07, t07), structures (t08) and picture
+  choices (e19, the student turns words into a rate graph). Seven explanations add a picture of the reasoning: a09x
+  (percent ionization as shaded grids), a10x and s08x (the BCA amounts as particles before and after), a11x (the two
+  titration curves), k09x (ln[SO₂Cl₂] against time), k10x (the two paths), t08x (the bonds broken and formed, marked).
+  **Missing:** t07 and s07 have no explanation picture; their stem pictures carry the setup.
+
 ## 2026-12-15, v6 (a random order for every run)
 
 The teacher asked for the order to be random. Until now the first run used one fixed order for every student and only

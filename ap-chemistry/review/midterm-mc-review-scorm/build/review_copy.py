@@ -35,7 +35,8 @@ NAME = "AP Midterm Review - Teacher Copy"
 TITLE = "AP Chemistry Midterm Review: Mixed Multiple Choice"
 FONT = "Times New Roman"
 INTRO = [
-    "Teacher review copy. 45 new questions with the topic mix of the midterm, for practice only: the opening screen tells "
+    "Teacher review copy. 60 new questions with the topic mix of the midterm (questions 46 to 60 were added in v7, in "
+    "about the same ratio), for practice only: the opening screen tells "
     "students it does not count toward their grade. Students see them one at a time, topics mixed, with no topic label, "
     "in a random order of their own (new on every run). They select a choice and press Submit answer. A wrong answer is "
     "struck out, its feedback appears, and the other choices lock for 6 seconds; they keep going until they reach the "
@@ -48,6 +49,20 @@ INTRO = [
     "Below, the questions are grouped by topic and numbered for reference only; a student's own question numbers follow "
     "their random order. Students see the choices shuffled, except where noted; the key is in bold and the feedback for "
     "each wrong choice is under it in italics.",
+]
+
+
+FIRST = 45          # questions 1 to 45 are the first set; 46 to 60 were added in v7
+NEW_NAME = "AP Midterm Review - New Questions 46 to 60"
+NEW_INTRO = [
+    "Questions 46 to 60: the 15 questions added in v7, for the teacher's review. They join the first 45 in about the same "
+    "topic mix (table below). Each has a short stimulus (a graph, a particle diagram, a data table or an experiment), one "
+    "question and four parallel choices, and every wrong choice is built from one named error, with its own feedback. "
+    "Checked against past AP multiple choice, Dec 2026.",
+    "Students meet them mixed in with the other 45, in a random order of their own, with the same player: Submit answer, "
+    "a struck-out wrong choice with its feedback and a 6-second lock, answer until right, missed questions come back. The "
+    "numbers here match the full teacher copy. The key is in bold, the feedback for each wrong choice is under it in "
+    "italics, and the explanation the student sees after the right answer follows.",
 ]
 
 
@@ -350,21 +365,36 @@ table.work .op { border-top-color: transparent; border-bottom-color: transparent
 math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Noto Serif", serif; }
 math .cx { background: linear-gradient(to top right, transparent calc(50% - 1px), #b3261e calc(50% - 1px),
            #b3261e calc(50% + 0.6px), transparent calc(50% + 0.6px)); }
-.eq { margin: 2px 0 4px; } .ep { margin: 0 0 4px; } .nw { white-space: nowrap; } .note { font-style: italic; font-size: 10pt; }
+.eq { margin: 2px 0 4px; } .ep { margin: 0 0 4px; }
+.choice .eq { display: inline-block; vertical-align: middle; margin: 0 6px; }
+section { break-inside: auto; } h2 + div { break-before: avoid; } .nw { white-space: nowrap; } .note { font-style: italic; font-size: 10pt; }
 .explain { margin-top: 4px; } .explain > b { display: block; }
 """
 
 
-def pdf(data, by):
+def pdf(data, by, new_only=False):
+    """The whole teacher copy, or (new_only) questions 46 to 60 with their place in the topic mix."""
     def img(spec, cls):
         return '<img class="%s" src="%s" alt="" width="%d">' % (cls, os.path.join(build.SRC, spec["src"]), spec["w"])
     counts = strand_counts(data)
-    out = ["<!DOCTYPE html><html><head><meta charset='utf-8'><title>%s</title><style>%s</style></head><body>" % (NAME, PDF_CSS),
-           "<h1>%s</h1>" % TITLE]
-    out += ["<p>%s</p>" % build.markup(x) for x in INTRO]
-    out.append("<table class='topics'><tr><th>Topic</th><th>Questions</th></tr>%s</table>"
-               % "".join("<tr><td>%s</td><td>%d</td></tr>" % (name, counts[k]) for k, name in items.STRANDS.items()))
+    name, title, intro = (NEW_NAME, TITLE + ": Questions 46 to 60", NEW_INTRO) if new_only else (NAME, TITLE, INTRO)
+    out = ["<!DOCTYPE html><html><head><meta charset='utf-8'><title>%s</title><style>%s</style></head><body>" % (name, PDF_CSS),
+           "<h1>%s</h1>" % title]
+    out += ["<p>%s</p>" % build.markup(x) for x in intro]
+    if new_only:
+        first = strand_counts([by[it["id"]] for it in items.ITEMS[:FIRST]])
+        new = strand_counts([by[it["id"]] for it in items.ITEMS[FIRST:]])
+        tot = len(items.ITEMS)
+        out.append("<table class='topics'><tr><th>Topic</th><th>Questions 1 to %d</th><th>New, 46 to %d</th><th>All %d</th>"
+                   "<th>Share of all</th></tr>%s</table>" % (FIRST, tot, tot, "".join(
+                       "<tr><td>%s</td><td>%d</td><td>%d</td><td>%d</td><td>%d%%</td></tr>"
+                       % (nm, first[k], new[k], counts[k], round(100 * counts[k] / tot)) for k, nm in items.STRANDS.items())))
+    else:
+        out.append("<table class='topics'><tr><th>Topic</th><th>Questions</th></tr>%s</table>"
+                   % "".join("<tr><td>%s</td><td>%d</td></tr>" % (nm, counts[k]) for k, nm in items.STRANDS.items()))
     for n, it in enumerate(items.ITEMS, 1):
+        if new_only and n <= FIRST:
+            continue
         iid = it["id"]
         it = by[iid]
         q = ["<h2>%d. %s (%s)</h2><div>%s</div>" % (n, items.STRANDS[it["s"]], iid, it["stem"])]
@@ -393,7 +423,7 @@ def pdf(data, by):
             q.append(img(it["eimg"], "eimg"))
         out.append("<section>%s</section>" % "".join(q))
     out.append("</body></html>")
-    path = os.path.join(OUT, NAME + ".pdf")
+    path = os.path.join(OUT, name + ".pdf")
     with tempfile.TemporaryDirectory() as tmp:
         page, js = os.path.join(tmp, "copy.html"), os.path.join(tmp, "print.js")
         with open(page, "w", encoding="utf-8") as fh:
@@ -410,6 +440,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     print("wrote", word(data, by))
     print("wrote", pdf(data, by))
+    print("wrote", pdf(data, by, new_only=True))
 
 
 if __name__ == "__main__":

@@ -49,7 +49,7 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `ap-chemistry/acids-bases/titration-curves-scorm/` | Titration curves: a particle diagram at five points, strong acid (HCl) vs weak acid (HF), why the equivalence point differs, acetic acid review (conceptual) |
 | `ap-chemistry/acids-bases/buffers-scorm/` | Buffer Solution Visualization: an acid or base added to a buffer, particle diagrams of the reaction, why the pH barely moves, the Henderson-Hasselbalch equation (only for buffers) (first draft) |
 | `ap-chemistry/acids-bases/buffer-beaker-demo/` | Buffer Beaker Demo: the teacher's smartboard beaker (no checkpoints, no score): sliders for HA and A⁻, drops of HCl or NaOH with the reaction animated, and the pH vs drops graph (the sliders show how more of each species shrinks the pH change) |
-| `ap-chemistry/review/midterm-mc-review-scorm/` | Midterm review: 45 new mixed multiple-choice questions with the midterm's topic mix (equilibrium 13, acids and bases 8, kinetics 7, gases 6, thermo 6, stoichiometry 5), a picture for every question; Submit answer, struck-out wrong choice with its own feedback and a 6 s lock, answer until right, missed questions come back, first-try score, best kept on retakes; worked solutions in LaTeX with the units cancelling, ICE tables for equilibrium and PVnT tables for gases (about 50 min) |
+| `ap-chemistry/review/midterm-mc-review-scorm/` | Midterm review: 60 new mixed multiple-choice questions with the midterm's topic mix (equilibrium 17, acids and bases 11, kinetics 9, gases 8, thermo 8, stoichiometry 7), a picture for every question; Submit answer, struck-out wrong choice with its own feedback and a 6 s lock, answer until right, missed questions come back, first-try score, best kept on retakes; worked solutions in LaTeX with the units cancelling, ICE tables for equilibrium, BCA tables for reactions that go to completion and PVnT tables for gases (about 70 min) |
 
 **Organic chemistry elective (Klein)**
 
@@ -978,10 +978,10 @@ not the full page.
   **(package 2):** the shared four, `halflife.js` (model), `graph.js`, `arrows.js`, `calc.js` (one problem), `problems.js`,
   `steps.js`, `app.js`. Teacher links: `?step=<id or number>`, `?step=set&seed=<n>&problem=<n>` (add `&done`).
 
-## midterm-mc-review-scorm (zip v6, SCHEMA 5; AP retrieval practice, built from the teacher's midterm, practice only)
+## midterm-mc-review-scorm (zip v7, SCHEMA 6; AP retrieval practice, built from the teacher's midterm, practice only)
 
-- **What it is:** 45 original multiple-choice questions for the skills and topic mix of the teacher's AP midterm (strands EQ 13, AB 8,
-  KI 7, GA 6, TH 6, ST 5), in the player of the teacher's Claude Chat retrieval-practice sets (the `retrieval-practice-scorm`
+- **What it is:** 60 original multiple-choice questions for the skills and topic mix of the teacher's AP midterm (strands EQ 17, AB 11,
+  KI 9, GA 8, TH 8, ST 7: the first 45 in the midterm's mix, EQ 13, AB 8, KI 7, GA 6, TH 6, ST 5, and 15 more in v7), in the player of the teacher's Claude Chat retrieval-practice sets (the `retrieval-practice-scorm`
   skill) brought up to the house rules. Calculators allowed (today's exam allows one on both sections; "no calculator" on old papers).
 - **The midterm is never committed** (the repository is public): no exam text, answer key, item-by-item mapping or hashed
   phrases of it. `tools/validate.js` checks copied wording against the two practice exams in the repository, and against the
@@ -990,7 +990,7 @@ not the full page.
   show what to study; the results screen is "Practice complete", says it is not a grade and never says the best score is the one
   that counts (button "Try the whole set again"). The score is still sent (the teacher sets the Schoology assignment not to count).
 - **Player (`src/player.js`):** a click selects, Submit answer grades; a wrong submit is struck out with its own feedback and the
-  other choices lock for 6 s (`LOCK_MS`); answer until right, then the explanation (and its picture for 10 questions) while the
+  other choices lock for 6 s (`LOCK_MS`); answer until right, then the explanation (and its picture for 18 questions) while the
   other choices fold away (`.folded`, a Show all choices button); `steps` (t05 only) sit above the choices; a missed
   question comes back 4 later (`RETURN_GAP`), at most twice (`MAX_RETURNS`), tagged "Review"; no topic label on new questions.
   Score = first-try percent; one interaction per question per run (ids `-run2` ... on retakes). **Every run, the first included,
@@ -1003,10 +1003,10 @@ not the full page.
   (two-column layout only; a column that cannot fit keeps full-size pictures and scrolls). Teacher link `?item=<id or number>`
   (the teacher copy's number; nothing saved). Test hook `window.MCQ`.
 - **One source:** `build/items.py` holds every question, with every number computed (Decimal half-up rounding in `fmt`);
-  `build/figures.py` draws the 61 PNGs (192 dpi, shown at half size) from the same numbers; `build/build.py` turns the markup
+  `build/figures.py` draws the 87 PNGs (192 dpi, shown at half size) from the same numbers; `build/build.py` turns the markup
   (`_2`, `_{rxn}`, `^{2+}` in text) into HTML in `src/data.js`, writes the manifest (`APMIDTERM_MC_*`) and, with `--key`, the
   answer key; `build/review_copy.py` writes the teacher copy in `review-copy/` (Word with the math as OMML equations, struck
-  units as `m:borderBox`; a PDF printed by Chromium from the students' HTML). The validator works every key again from numbers
+  units as `m:borderBox`; a PDF printed by Chromium from the students' HTML; a PDF of questions 46 to 60 alone). The validator works every key again from numbers
   typed again, and fails on em dashes, "spontaneous", calculator bans, American spellings (favorable stays), kJ/mol without rxn,
   and a right answer that is the longest sentence choice or the only Yes or No.
 - **v2, the teacher's methods (Dec 2026):** **LaTeX on all math** (`$...$`, `$$...$$` in `items.py`), typeset to MathML at build
@@ -1014,7 +1014,7 @@ not the full page.
   `\left( \right)`, `\sqrt`, `\circ`, signed numbers); inline math is kept on one line with the punctuation touching it
   (`.nw`); the validator fails on `=`, `×`, `Δ`, K or Q outside MathML. **ICE tables** (`ice()`: e01, e06 with a numeric E row,
   e10, e12, e13) are worked again by the validator (C from the coefficients, E = I + C, the numbers at x). **PVnT tables**
-  (`pvnt()`, Modeling Chemistry: Initial (1), Final (2), Change; g01, g03, g06, e09) with proportional reasoning, one factor
+  (`pvnt()`, Modeling Chemistry: Initial (1), Final (2), Change; g01, g03, g06, e09, and g10 with one per gas) with proportional reasoning, one factor
   per change, larger or smaller on top by what the particles do; the validator requires collisions ("hit") in each. s06
   (gravimetric analysis) replaced s03 at the teacher's request. t05 has three `steps`, step-based feedback and a picture of
   freezing (`t05x`). After the right answer a long solution may scroll (`tools/layout.js` checks the rest stays in view and
@@ -1028,8 +1028,24 @@ not the full page.
   new items against past AP multiple choice for format (see **Writing multiple-choice questions**): a short stimulus, one question, four parallel choices. **No Graham's law** (not in the CED): effusion (g04) is explained by KMT, same temperature so same average KE,
   KE = ½mv², lighter molecules faster and hitting the walls more often; the validator bans "graham" and any square root in a
   gas question. Write any new effusion or diffusion item the same way.
+- **v7, 15 more (Dec 2026, the teacher's request to try the rule for writing multiple choice; for review, v6 stays the upload
+  until approved):** questions 46 to 60 (e16 to e19, a09 to a11, k09, k10, g08, g10, t07, t10, s07, s08), kept after the first 45
+  in `ITEMS` so the teacher copy's numbers 1 to 45 do not change, and grouped by topic there. Checked against past AP multiple
+  choice, Dec 2026. **BCA tables** (`bca()`: a10, s08; Before, Change, After, in mmol) for reactions that go to completion; the
+  validator checks A = B + C, changes in the ratio of the coefficients and one reactant used up. e17 and a09 add ICE tables (a09
+  with a symbolic start, C). `sci()` writes computed scientific notation for explanations. `APART` adds e04/e19 (a reactant
+  added at equilibrium), t06/t07 (a salt dissolving), g08/g10 (partial pressures) and t07/t10 (ΔH from a calorimeter of water; the player keeps every partner of a question in two pairs).
+  **Revised after the teacher's review (Dec 2026):** a09 asks only the directions of the pH and the percent ionization and
+  leads its explanation with Le Châtelier (dilution shifts toward the side with more aqueous ions; the pH still rises
+  because the ions are spread out), the ICE table and numbers kept as a check; a10's choices are spread out (1.22, 1.70,
+  7.00, 12.30), each a different idea; g10 (two flasks and a valve, a PVnT table per gas, then Dalton) and
+  t10 (a fuel burner of 1-butanol: which error makes ΔH less negative; two heat-flow choices in opposite directions and two measurement slips) replace g09 and t08 at the teacher's request (t09 too); **a choice
+  set with signs has two of each sign** (t07: −44, −2.2, +2.2, +44; the teacher: never let the key be the only repeated
+  value); s07 offers two masses only. Two-by-two sets write each value twice (a09, t07, s07). e17 uses generic
+  A₂ + B₂ ⇌ 2 AB (no real system of that form has K_P near 5 with readable pressures; BrCl is a released free-response system). `build/review_copy.py` also writes `review-copy/AP Midterm Review - New Questions 46 to 60.pdf`. The walkthrough and
+  layout test take the count from `DATA.items`; the validator holds `WANT` and `TOTAL`.
 - **Walkthrough:** three runs against the fake LMS (sessionStorage on every call): wrong answers, the lock (Playwright clock),
-  returns, reloads mid-run and after a wrong submit, every interaction, 135 presentations under 4096 characters of
+  returns, reloads mid-run and after a wrong submit, every interaction, 180 presentations under 4096 characters of
   `suspend_data`, best score kept, a new LMS attempt with `suspend_data` wiped; plus 300 generated orders (rules, any topic and
   many questions first, no topic over 52% at any position, the last-resort order), two more new students with orders of their
   own, the keyboard, the teacher link and the page with no LMS. `Math.random` is seeded (printed; `SEED=n` replays) with a

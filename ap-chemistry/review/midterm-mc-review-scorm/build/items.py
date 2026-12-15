@@ -1,4 +1,4 @@
-"""The 45 items of the AP Chemistry midterm review (mixed multiple choice).
+"""The 60 items of the AP Chemistry midterm review (mixed multiple choice): 45, then 15 more in v7.
 
 Every item is original, written for the skills and topic mix of the
 teacher's midterm.
@@ -17,7 +17,7 @@ are worked with an ICE table (ice()); gas-law problems with a Modeling
 Chemistry PVnT table (pvnt()) and proportional reasoning, each factor chosen by
 what the change does to the collisions of the particles with the walls.
 """
-from math import sqrt, log10
+from math import sqrt, log10, log, exp
 
 STRANDS = {
     "EQ": "Equilibrium",
@@ -44,6 +44,17 @@ def fmt(x, sig=2):
     return str(Decimal(repr(x)).quantize(q, rounding=ROUND_HALF_UP))
 
 
+def sci(x, sig=2):
+    """x in LaTeX scientific notation to sig significant figures, e.g. 1.1 \\times 10^{-3}."""
+    from math import floor
+    e = int(floor(log10(abs(x))))
+    m = fmt(x / 10 ** e, sig)
+    if float(m) >= 10:
+        e += 1
+        m = fmt(float(m) / 10, sig)
+    return r"%s \times 10^{%d}" % (m, e)
+
+
 def L(s, **v):
     """Fill <<name>> slots in a LaTeX string (no f-strings: LaTeX is full of braces)."""
     for k, x in v.items():
@@ -61,7 +72,7 @@ def ice(eq, nu, init, d, caption, num=None):
         c = d * n
         term = ("" if abs(c) == 1 else str(abs(c))) + "x"
         Cr.append("$" + ("+" if c > 0 else "-") + term + "$")
-        if float(i0) == 0:
+        if i0.replace(".", "").strip("0") == "":          # a zero ("0", "0.0"); a symbol such as C is not
             Er.append("$" + ("" if c > 0 else "-") + term + "$")
         else:
             Er.append("$" + i0 + (" + " if c > 0 else " - ") + term + "$")
@@ -74,6 +85,24 @@ def ice(eq, nu, init, d, caption, num=None):
 def pvnt(initial, final, change, caption="PVnT table"):
     """A Modeling Chemistry PVnT table: columns P, V, n, T; rows for the two states and the change."""
     return {"pvnt": dict(caption=caption, rows=[("Initial (1)", initial), ("Final (2)", final), ("Change", change)])}
+
+
+def bca(eq, nu, before, x, caption):
+    """A BCA table (Before, Change, After) for a reaction that goes to completion: eq as in ice() (→ as the arrow); nu the
+    coefficients (negative for reactants); before the starting amounts (None for a species not tracked, such as water: its cells stay
+    empty);
+    x the moles of reaction. The C and A rows are computed."""
+    def num(v):
+        return "0" if abs(v) < 1e-12 else fmt(v, 3)
+    B, Cr, A = [], [], []
+    for n, b0 in zip(nu, before):
+        if b0 is None:
+            B.append(""); Cr.append(""); A.append("")
+            continue
+        B.append("$%s$" % num(b0))
+        Cr.append("$%s%s$" % ("+" if n > 0 else "-", num(abs(n) * x)))
+        A.append("$%s$" % num(b0 + n * x))
+    return {"bca": dict(eq=eq, caption=caption, rows=[("B", B), ("C", Cr), ("A", A)])}
 
 
 ITEMS = []
@@ -1375,8 +1404,647 @@ item(id="s05", s="ST",
      ])
 
 
+# ================================================================ v7 (Dec 2026): 15 more questions, the same topic mix
+# (EQ 4, AB 3, KI 2, GA 2, TH 2, ST 2): a short stimulus, one question, four parallel choices, every wrong choice one
+# named error. Checked against past AP multiple choice, Dec 2026. Kept after the first 45 so the teacher copy's numbers 1 to 45 do not change; grouped by topic here too.
+
+# e16: K at three temperatures, so the sign of delta H (claim and reason)
+E16 = dict(dH=131.3e3, dS=133.6, T=[800, 1000, 1200])
+E16["K"] = [exp(-E16["dH"] / (8.314 * t) + E16["dS"] / 8.314) for t in E16["T"]]
+assert E16["K"][0] < 1 < E16["K"][1] < E16["K"][2]
+item(id="e16", s="EQ",
+     stem="C(s) + H_2O(g) ⇌ CO(g) + H_2(g)<br>"
+          "Steam is passed over hot carbon in a closed reactor, and the system reaches equilibrium. The graph shows the value "
+          "of $K_P$ for the reaction at three temperatures. Which of the following is true about the forward reaction, and why?",
+     img="e16", alt="Bar graph of KP on a logarithmic scale: about 0.026 at 800 K, about 1.3 at 1000 K and about 18 at 1200 K.",
+     choices=[
+         C("It is endothermic, because $K_P$ rises as the temperature rises.", True),
+         C("It is exothermic, because $K_P$ rises as the temperature rises.", False,
+           "Heating favours the direction that absorbs heat. If heating gives more CO and H_2 at equilibrium (a larger "
+           "$K_P$), which direction absorbs the heat?"),
+         C("It is endothermic, because it makes more moles of gas than it uses.", False,
+           r"The moles of gas tell you the sign of $\Delta S^{\circ}$ (more ways to arrange the particles), not the sign of "
+           r"$\Delta H^{\circ}$. Use how $K_P$ changes with temperature to decide about heat."),
+         C("It is exothermic, because $K_P$ is greater than 1 at 1200 K.", False,
+           "Whether $K_P$ is above or below 1 at one temperature says which side is favoured at that temperature, not "
+           "whether heat is absorbed. Compare $K_P$ at the three temperatures."),
+     ],
+     explain=[
+         r"Carbon is a solid, so it is left out: $$K_P = \frac{(P_{\mathrm{CO}})(P_{\mathrm{H}_2})}{P_{\mathrm{H}_2\mathrm{O}}}$$",
+         "$K_P$ grows as the temperature rises, so heating shifts the equilibrium toward CO and H_2. Le Chatelier: adding "
+         "heat favours the direction that uses heat up, so heat behaves like a reactant here:",
+         "heat + C(s) + H_2O(g) ⇌ CO(g) + H_2(g)",
+         r"The forward reaction is endothermic, $\Delta H^{\circ} > 0$ (it is $+131" + RXN + r"$). For an exothermic "
+         r"reaction $K$ falls as the temperature rises. Only temperature changes the value of $K$; adding or removing a "
+         r"substance changes $Q$, not $K$.",
+     ])
+
+# e17: K_P read off a graph of partial pressures; the trap is where two lines cross before equilibrium. The species are
+# generic (A2, B2, AB), as AP questions often write them: no real A + B = 2 C system has K_P near 5 with these pressures
+E17 = dict(A2=1.00, B2=0.60, xe=0.40)
+E17["eq"] = (E17["A2"] - E17["xe"], E17["B2"] - E17["xe"], 2 * E17["xe"])
+E17["Kp"] = E17["eq"][2] ** 2 / (E17["eq"][0] * E17["eq"][1])
+E17["xc"] = E17["B2"] / 3                        # B2 and AB cross where 0.60 - x = 2x
+E17["cross"] = (E17["A2"] - E17["xc"], E17["B2"] - E17["xc"], 2 * E17["xc"])
+assert abs(E17["cross"][1] - E17["cross"][2]) < 1e-9 and abs(E17["xc"] - 0.20) < 1e-9
+
+
+def _kp(top, bottom):
+    return r"$$K_P = \frac{" + top + "}{" + bottom + "}$$"
+
+
+item(id="e17", s="EQ",
+     stem="A_2(g) + B_2(g) ⇌ 2 AB(g)<br>"
+          "A_2(g) and B_2(g) are put into a previously evacuated rigid container at constant temperature. The graph shows "
+          "the partial pressure of each gas as the reaction proceeds. Which expression gives the value of $K_P$ for the "
+          "reaction at this temperature?",
+     img="e17", alt="Partial pressure in atm against time in minutes. A2 falls from 1.00 atm and levels off at 0.60 atm; "
+                    "B2 falls from 0.60 atm and levels off at 0.20 atm; AB rises from 0 and levels off at 0.80 atm. The "
+                    "B2 and AB lines cross at 0.40 atm, while A2 is at 0.80 atm, before the lines level off.",
+     choices=[
+         C(_kp("(0.80)^{2}", "(0.60)(0.20)"), True),
+         C(_kp("0.80", "(0.60)(0.20)"), False,
+           "Each pressure is raised to the power of its coefficient. What is the coefficient of AB?"),
+         C(_kp("(0.60)(0.20)", "(0.80)^{2}"), False,
+           "$K_P$ is products over reactants: the pressure of the product, AB, goes on top."),
+         C(_kp("(0.40)^{2}", "(0.80)(0.40)"), False,
+           "Where the lines cross, the pressures are still changing. Read them where they level off."),
+     ],
+     explain=[
+         "Equilibrium is reached where the lines level off: the pressures stop changing because the forward and reverse "
+         "reactions run at equal rates. Equal pressures, where the B_2 and AB lines cross, do not mean equilibrium.",
+         ice(["A_2(g)", "+", "B_2(g)", "⇌", "2 AB(g)"], [-1, -1, 2], ["1.00", "0.60", "0"], +1,
+             "ICE table, partial pressures in atm (I read at time 0)",
+             num=(L(r"E, $x = <<x>>$", x="%.2f" % E17["xe"]), ["$%.2f$" % v for v in E17["eq"]])),
+         L(r"$$K_P = \frac{(P_{\mathrm{AB}})^{2}}{(P_{\mathrm{A}_2})(P_{\mathrm{B}_2})} = \frac{(0.80)^{2}}{(0.60)(0.20)}"
+           r" = <<K>>$$", K=fmt(E17["Kp"])),
+     ])
+
+# e18: the volume halved at constant temperature; Q is worked from the doubled partial pressures
+E18 = dict(top=1 + 3, bottom=1 + 1)
+E18["f"] = 2 ** (E18["top"] - E18["bottom"])
+assert E18["f"] == 4
+item(id="e18", s="EQ",
+     stem="CH_4(g) + H_2O(g) ⇌ CO(g) + 3 H_2(g)<br>"
+          "The system is at equilibrium in a cylinder with a movable piston. At constant temperature the piston is pushed "
+          "down until the volume is half of what it was, as shown. Which of the following predicts how the amount of "
+          "CH_4(g) changes as equilibrium is re-established, and why?",
+     img="e18", alt="Two cylinders with pistons. Left, at equilibrium: CH4, H2O, CO and H2 molecules spread through the volume. "
+                    "Right, just after the piston is pushed down: the same molecules in half the volume.",
+     choices=[
+         C(r"It increases, because halving the volume makes $Q_P = 4K_P$.", True),
+         C(r"It increases, because halving the volume makes $Q_P = 2K_P$.", False,
+           "Every partial pressure doubles, and each appears in $Q_P$ raised to its coefficient. Count the factors of 2 on "
+           "top (CO and 3 H_2) and on the bottom (CH_4 and H_2O) again."),
+         C(r"It decreases, because halving the volume makes $Q_P = \frac{1}{4}K_P$.", False,
+           "Halving the volume doubles the partial pressures, and the product side has more moles of gas, so $Q_P$ grows, it "
+           "does not shrink. Which way does a reaction go when $Q > K$?"),
+         C(r"It stays the same, because $K_P$ does not change when the volume changes.", False,
+           "$K_P$ does stay the same, but $Q_P$ does not: halving the volume doubles every partial pressure. Work out how "
+           "$Q_P$ changes and compare it with $K_P$."),
+     ],
+     explain=[
+         r"$$Q_P = \frac{(P_{\mathrm{CO}})(P_{\mathrm{H}_2})^{3}}{(P_{\mathrm{CH}_4})(P_{\mathrm{H}_2\mathrm{O}})}$$",
+         "Halving the volume at constant temperature doubles every partial pressure (the same particles hit the walls "
+         "twice as often). Right after the change:",
+         L(r"$$Q_P = \frac{(2P_{\mathrm{CO}})(2P_{\mathrm{H}_2})^{3}}{(2P_{\mathrm{CH}_4})(2P_{\mathrm{H}_2\mathrm{O}})}"
+           r" = \frac{2^{<<t>>}}{2^{<<b>>}}\,K_P = <<f>>K_P$$", t=E18["top"], b=E18["bottom"], f=E18["f"]),
+         r"$Q_P > K_P$, so the reverse reaction runs faster than the forward one until $Q_P$ falls back to $K_P$: more "
+         r"CH_4 and H_2O form. The reverse reaction turns 4 molecules of gas into 2, so fewer particles hit the walls and "
+         r"the pressure partly falls back (Le Chatelier).",
+     ])
+
+# e19: the rates of the forward and reverse reactions when a reactant is added at equilibrium (graph choices)
+E19 = dict(kf=1.0, kr=0.5, Fe=0.5, SCN=0.5, X=0.5, add=1.0)
+_k = E19["kf"] / E19["kr"]
+assert abs(E19["X"] / (E19["Fe"] * E19["SCN"]) - _k) < 1e-12        # at equilibrium before t1
+_b = -(E19["Fe"] + E19["SCN"] + E19["add"] + 1 / _k)
+_c = E19["Fe"] * (E19["SCN"] + E19["add"]) - E19["X"] / _k
+E19["x"] = (-_b - sqrt(_b * _b - 4 * _c)) / 2                         # FeSCN2+ formed after the SCN- is added
+E19["rate0"] = E19["kr"] * E19["X"]
+E19["rate1"] = E19["kr"] * (E19["X"] + E19["x"])
+E19["jump"] = E19["kf"] * E19["Fe"] * (E19["SCN"] + E19["add"])
+assert E19["rate0"] < E19["rate1"] < E19["jump"]
+item(id="e19", s="EQ",
+     stem="Fe^{3+}(aq) + SCN^{-}(aq) ⇌ FeSCN^{2+}(aq)<br>"
+          "The system above is at equilibrium in a test tube. At time $t_1$ a few crystals of KSCN(s) are added and dissolve, "
+          "with no change in volume or temperature. Which graph best shows the rates of the forward and reverse reactions "
+          "before and after $t_1$?",
+     grid=True,
+     choices=[
+         C("Forward jumps, then falls; reverse rises; equal at a higher rate", True, "", img="e19a",
+           alt="Rate against time. Both rates are equal and steady before t1. At t1 the forward rate jumps up, then falls; the "
+               "reverse rate rises; they meet and stay equal at a rate higher than before t1."),
+         C("Forward jumps, then falls back; both end at the rate they had before $t_1$", False,
+           "At the new equilibrium there is more FeSCN^{2+} than before, so the reverse reaction, which uses FeSCN^{2+}, "
+           "runs faster than before. Can both rates end where they started?",
+           img="e19b", alt="Rate against time. At t1 the forward rate jumps up and falls back to its old value; the reverse "
+                           "rate stays where it was the whole time."),
+         C("Forward jumps and reverse drops; equal again later", False,
+           "Adding SCN^{-} takes no FeSCN^{2+} away, so the reverse rate cannot drop at $t_1$. What happens to the reverse "
+           "rate as more FeSCN^{2+} forms?",
+           img="e19c", alt="Rate against time. At t1 the forward rate jumps up and the reverse rate drops; then they move "
+                           "together and meet."),
+         C("Both zero before $t_1$; forward jumps, then falls to zero", False,
+           "At equilibrium both reactions keep going at equal rates (a dynamic equilibrium); neither rate is zero.",
+           img="e19d", alt="Rate against time. Both rates are zero before t1. At t1 the forward rate jumps up, then falls "
+                           "back to zero; the reverse rate stays at zero."),
+     ],
+     explain=[
+         "Before $t_1$ the system is at equilibrium: both reactions go on, at equal rates.",
+         "At $t_1$ the added SCN^{-} makes collisions of Fe^{3+} with SCN^{-} more frequent, so the forward rate jumps at "
+         "once. The reverse rate does not jump: no FeSCN^{2+} was added.",
+         "As FeSCN^{2+} forms, the forward rate falls (Fe^{3+} and SCN^{-} are being used up) and the reverse rate rises "
+         "(there is more FeSCN^{2+} to break apart). When the two rates are equal again the system is at a new equilibrium "
+         "with more FeSCN^{2+} than before, so both rates end higher than before $t_1$ (and the red colour is deeper).",
+     ])
+
+# a09: diluting a weak acid: the pH and the percent ionization, by Le Chatelier (revised at the teacher's request: the
+# directions only, as a novice reasons; the numbers stay in the explanation as a check)
+A09 = dict(Ka=1.3e-5, C1=0.10, C2=0.010)
+for _n in ("1", "2"):
+    _cc = A09["C" + _n]
+    A09["x" + _n] = (-A09["Ka"] + sqrt(A09["Ka"] ** 2 + 4 * A09["Ka"] * _cc)) / 2      # exact
+    A09["a" + _n] = sqrt(A09["Ka"] * _cc)                                               # x small next to C
+    A09["pH" + _n] = -log10(A09["x" + _n])
+    A09["pct" + _n] = 100 * A09["x" + _n] / _cc
+A09["dpH"] = A09["pH2"] - A09["pH1"]
+assert round(A09["dpH"], 1) == 0.5 and A09["pct2"] > A09["pct1"] and A09["pH2"] > A09["pH1"]
+item(id="a09", s="AB",
+     stem="A student pipets 10.0 mL of 0.10 M propanoic acid, HC_3H_5O_2(aq) ($K_a = 1.3 \\times 10^{-5}$), into a "
+          "100.0 mL volumetric flask and adds water up to the mark, so the acid is diluted to 0.010 M. Which of the "
+          "following describes how the pH and the percent ionization of the acid change?",
+     img="a09", alt="A pipet moving 10.0 mL of 0.10 M propanoic acid from a beaker into a 100.0 mL volumetric flask, which "
+                    "is then filled with water up to the mark.",
+     eimg="a09x", ealt="Two grids of 100 propanoic acid molecules each: at 0.10 M about 1 of the 100 is ionized; at 0.010 M "
+                       "about 4 of the 100 are ionized.",
+     choices=[
+         C("The pH increases, and the percent ionization increases.", True),
+         C("The pH increases, and the percent ionization decreases.", False,
+           "Adding water lowers the concentrations on both sides of HC_3H_5O_2 ⇌ H^{+} + C_3H_5O_2^{-}. Count the dissolved "
+           "particles on each side: the equilibrium shifts toward the side with more of them."),
+         C("The pH decreases, and the percent ionization increases.", False,
+           "More of the acid does ionize, but the ions are now spread through ten times the volume, so [H^{+}] is still "
+           "lower than before. What does a lower [H^{+}] do to the pH?"),
+         C("The pH decreases, and the percent ionization decreases.", False,
+           "Two things to check. Adding water spreads the H^{+} ions through ten times the volume: does [H^{+}] go up or "
+           "down? And which side of HC_3H_5O_2 ⇌ H^{+} + C_3H_5O_2^{-} has more dissolved particles?"),
+     ],
+     explain=[
+         "Adding water spreads every particle through ten times the volume, so right after the dilution every "
+         "concentration is a tenth of what it was.",
+         "Le Châtelier's principle: HC_3H_5O_2(aq) ⇌ H^{+}(aq) + C_3H_5O_2^{-}(aq) has one dissolved particle on the left "
+         "and two on the right, so the dilution shifts the equilibrium to the right, toward the side with more aqueous ions "
+         "(as a gas equilibrium given more volume shifts toward more gas particles). More of the acid ionizes: the percent "
+         "ionization increases.",
+         "The shift only partly counteracts the dilution: the ions are spread through ten times the volume, so [H^{+}] is "
+         "still lower than before, and the pH increases.",
+         "A check with numbers:",
+         ice(["HC_3H_5O_2(aq)", "⇌", "H^{+}(aq)", "+", "C_3H_5O_2^{-}(aq)"], [-1, 1, 1], ["C", "0", "0"], +1,
+             "ICE table, concentrations in M (C is 0.10 or 0.010)"),
+         r"$x$ is small next to $C$, so $$K_a = \frac{x^{2}}{C - x} \approx \frac{x^{2}}{C} \qquad x = [\mathrm{H}^{+}]"
+         r" \approx \sqrt{K_a C}$$",
+         L(r"At 0.10 M: $$x = \sqrt{(1.3 \times 10^{-5})(0.10)} = <<x1>>\text{ M}$$ so $\text{pH} = <<p1>>$ and the "
+           r"percent ionization is $\frac{x}{C} \times 100\% = <<c1>>\%$.",
+           x1=sci(A09["a1"]), p1="%.2f" % -log10(A09["a1"]), c1=fmt(100 * A09["a1"] / A09["C1"])),
+         L(r"At 0.010 M: $$x = \sqrt{(1.3 \times 10^{-5})(0.010)} = <<x2>>\text{ M}$$ so $\text{pH} = <<p2>>$ and the "
+           r"percent ionization is $\frac{x}{C} \times 100\% = <<c2>>\%$.",
+           x2=sci(A09["a2"]), p2="%.2f" % -log10(A09["a2"]), c2=fmt(100 * A09["a2"] / A09["C2"])),
+         r"The pH rises by only about 0.5, not a full 1 as for a strong acid: the shift to the right partly makes up for the "
+         r"dilution. (In $Q$ terms: right after dilution $Q = 0.1K_a < K_a$.)",
+     ])
+
+# a10: a strong acid and a strong base mixed: BCA table, then pH from the excess (choices spread out at the teacher's
+# request: each wrong one a different idea, not a nearby number)
+A10 = dict(Va=30.0, Ca=0.300, Vb=60.0, Cb=0.120)
+A10["na"], A10["nb"] = A10["Va"] * A10["Ca"], A10["Vb"] * A10["Cb"]
+A10["ex"] = A10["na"] - A10["nb"]
+A10["V"] = A10["Va"] + A10["Vb"]
+A10["pH"] = -log10(A10["ex"] / A10["V"])
+A10["w_Va"] = -log10(A10["ex"] / A10["Va"])           # the excess over the acid's volume only
+A10["w_OH"] = 14 + log10(A10["ex"] / A10["V"])        # the excess taken to be OH- (volumes compared, not moles)
+A10["w_7"] = 7.00                                     # taken to neutralize each other exactly
+assert A10["na"] > A10["nb"] and A10["Vb"] > A10["Va"]
+_v = sorted(round(v, 2) for v in (A10["pH"], A10["w_Va"], A10["w_OH"], A10["w_7"]))
+assert len(set(_v)) == 4 and min(b - a for a, b in zip(_v, _v[1:])) >= 0.4
+item(id="a10", s="AB",
+     stem="A student mixes 30.0 mL of 0.300 M HBr(aq) with 60.0 mL of 0.120 M KOH(aq). Assuming that the volumes add, "
+          "what is the pH of the mixture?",
+     img="a10", alt="A beaker of 30.0 mL of 0.300 M HBr and a beaker of 60.0 mL of 0.120 M KOH poured together into one "
+                    "beaker of 90.0 mL.",
+     eimg="a10x", ealt="Particles per 0.90 mmol: before mixing 10 H+ and 8 OH- (with Br- and K+); after mixing 8 water "
+                       "molecules, 2 H+ left over, and the Br- and K+ ions unchanged.",
+     fixed=True,
+     choices=[
+         C("%.2f" % A10["w_Va"], False, "After mixing, the leftover H^{+} is spread through the whole mixture, not only the 30.0 mL of "
+                          "acid. Divide by the total volume."),
+         C("%.2f" % A10["pH"], True),
+         C("%.2f" % A10["w_7"], False, "A strong acid and a strong base give a neutral solution only when the moles of H^{+} and "
+                          "OH^{-} are equal. Find the moles of each: is one of them left over?"),
+         C("%.2f" % A10["w_OH"], False, "There is more KOH solution, but that does not mean more OH^{-}: compare moles, not "
+                          "volumes. Which is left over after the neutralization, H^{+} or OH^{-}?"),
+     ],
+     explain=[
+         L(r"$$30.0\,\cancel{\text{mL}} \times \frac{0.300\text{ mmol H}^{+}}{1\,\cancel{\text{mL}}} = <<na>>\text{ mmol H}^{+}$$"
+           r"$$60.0\,\cancel{\text{mL}} \times \frac{0.120\text{ mmol OH}^{-}}{1\,\cancel{\text{mL}}} = <<nb>>\text{ mmol OH}^{-}$$",
+           na="%.2f" % A10["na"], nb="%.2f" % A10["nb"]),
+         L("There is more KOH solution than HBr solution, but fewer moles of OH^{-} (<<nb>> mmol) than of H^{+} (<<na>> mmol). "
+           "Strong acid and strong base react completely, H^{+} + OH^{-} → H_2O, until one runs out:",
+           na="%.2f" % A10["na"], nb="%.2f" % A10["nb"]),
+         bca(["H^{+}(aq)", "+", "OH^{-}(aq)", "→", "H_2O(l)"], [-1, -1, 1], [A10["na"], A10["nb"], None], A10["nb"],
+             "BCA table, amounts in mmol (Before, Change, After)"),
+         L(r"The volumes add: $30.0\text{ mL} + 60.0\text{ mL} = <<V>>\text{ mL}$. $$[\mathrm{H}^{+}] = \frac{<<ex>>\text{ mmol}}{<<V>>\text{ mL}} = "
+           r"<<c>>\text{ M}$$ $$\text{pH} = -\log(<<c>>) = <<pH>>$$", ex="%.2f" % A10["ex"], V="%.1f" % A10["V"],
+           c="%.4f" % (A10["ex"] / A10["V"]), pH="%.2f" % A10["pH"]),
+         "Br^{-} and K^{+} are spectators: neither reacts with water, so only the leftover H^{+} sets the pH. H^{+} is left "
+         "over, so the pH is below 7.",
+     ])
+
+# a11: a strong and a weak acid at the same concentration: the equivalence volume and the pH there
+A11 = dict(V=25.0, C=0.10, Cb=0.10, Ka=1.8e-4)
+A11["Veq"] = A11["V"] * A11["C"] / A11["Cb"]
+A11["cA"] = A11["V"] * A11["C"] / (A11["V"] + A11["Veq"])
+A11["Kb"] = 1.0e-14 / A11["Ka"]
+A11["OH"] = sqrt(A11["Kb"] * A11["cA"])
+A11["pH"] = 14 + log10(A11["OH"])
+assert A11["pH"] > 7.5
+item(id="a11", s="AB",
+     stem="Two flasks each hold 25.0 mL of acid: 0.10 M HCl(aq) in one, 0.10 M formic acid, HCHO_2(aq) "
+          "($K_a = 1.8 \\times 10^{-4}$), in the other. Each is titrated with 0.10 M NaOH(aq). Which of the following "
+          "compares the two titrations at the equivalence point?",
+     img="a11", alt="Two flasks under burets of 0.10 M NaOH: one holds 25.0 mL of 0.10 M HCl, the other 25.0 mL of 0.10 M HCHO2.",
+     eimg="a11x", ealt="The two titration curves on one graph: both have the equivalence point at 25.0 mL; the HCl curve is "
+                       "at pH 7.00 there and the HCHO2 curve at about pH 8.2.",
+     choices=[
+         C("Same volume of NaOH; the pH is higher for HCHO_2.", True),
+         C("Less NaOH for HCHO_2; the pH is higher for HCHO_2.", False,
+           "Every HCHO_2 molecule reacts with OH^{-} during the titration, not only the few that were ionized at the start. "
+           "Compare the moles of acid in the two flasks."),
+         C("Same volume of NaOH; the pH is 7.00 for both.", False,
+           "The moles of NaOH do match the moles of acid, but at equivalence the HCHO_2 flask holds CHO_2^{-}, the "
+           "conjugate base of a weak acid. What does CHO_2^{-} do in water?"),
+         C("More NaOH for HCHO_2; the pH is 7.00 for both.", False,
+           "The equivalence point is where the moles of OH^{-} added equal the moles of acid, not where the pH reaches 7. "
+           "Compare the moles of acid in the two flasks."),
+     ],
+     explain=[
+         L(r"Both flasks hold the same moles of acid, $$25.0\,\cancel{\text{mL}} \times "
+           r"\frac{0.10\text{ mmol acid}}{1\,\cancel{\text{mL}}} = 2.5\text{ mmol acid}$$ and each acid reacts 1 : 1 with OH^{-}, so both need <<v>> mL of NaOH. A weak acid reacts "
+           r"completely with OH^{-} as the base is added, even though few of its molecules are ionized at the start.",
+           v="%.1f" % A11["Veq"]),
+         "At equivalence the HCl flask holds Na^{+} and Cl^{-}. Neither reacts with water, so the pH is 7.00.",
+         L(r"The HCHO_2 flask holds Na^{+} and CHO_2^{-} (<<c>> M). CHO_2^{-} is a weak base: CHO_2^{-} + H_2O ⇌ HCHO_2 + "
+           r"OH^{-}, with $$K_b = \frac{K_w}{K_a} = \frac{1.0 \times 10^{-14}}{1.8 \times 10^{-4}} = 5.6 \times 10^{-11}$$"
+           r"$$[\mathrm{OH}^{-}] \approx \sqrt{K_b C} = \sqrt{(5.6 \times 10^{-11})(<<c>>)} = <<oh>>\text{ M} \qquad "
+           r"\text{pH} \approx <<ph>>$$", c="%.3f" % A11["cA"], oh=sci(A11["OH"]), ph="%.1f" % A11["pH"]),
+     ])
+
+# k09: the order from a concentration-time graph: a constant half-life means first order
+K09 = dict(c0=0.080, th=40.0)
+K09["c"] = lambda t: K09["c0"] * 0.5 ** (t / K09["th"])
+K09["k"] = log(2) / K09["th"]
+assert abs(K09["c"](40) - 0.040) < 1e-12 and abs(K09["c"](80) - 0.020) < 1e-12
+item(id="k09", s="KI",
+     stem="SO_2Cl_2(g) → SO_2(g) + Cl_2(g)<br>"
+          "The graph shows the concentration of SO_2Cl_2 in a rigid container at constant temperature as the reaction "
+          "proceeds. Which of the following gives the order of the reaction with respect to SO_2Cl_2, with evidence from "
+          "the graph?",
+     img="k09", alt="Concentration of SO2Cl2 in M against time in minutes: a curve falling from 0.080 M at time 0 to "
+                    "0.040 M at 40 min, 0.020 M at 80 min and 0.010 M at 120 min, getting flatter.",
+     eimg="k09x", ealt="The natural log of the concentration of SO2Cl2 against time: a straight line falling with slope "
+                       "minus k.",
+     choices=[
+         C("First order, because every half-life is the same length, 40 min.", True),
+         C("Zero order, because the concentration falls by the same amount every 40 min.", False,
+           "Read the graph again: the drop in the first 40 min is twice the drop in the next 40 min. A zero-order "
+           "reaction would lose the same amount in every interval."),
+         C("Second order, because the concentration falls more slowly as time goes on.", False,
+           "Every reaction except a zero-order one slows down as the reactant is used up, so that is not the evidence. "
+           "For a second-order reaction each half-life is twice as long as the one before. Measure the half-lives."),
+         C("First order, because the concentration falls in a straight line.", False,
+           "The graph is a curve; a straight line of concentration against time would mean zero order. Measure how long "
+           "the concentration takes to halve, more than once."),
+     ],
+     explain=[
+         "Read the half-lives: 0.080 M to 0.040 M takes 40 min, 0.040 M to 0.020 M another 40 min, 0.020 M to 0.010 M "
+         "another 40 min. A half-life that stays the same as the concentration falls is the mark of a first-order "
+         r"reaction: rate $= k[\mathrm{SO}_2\mathrm{Cl}_2]$.",
+         L(r"$$k = \frac{0.693}{t_{1/2}} = \frac{0.693}{40\text{ min}} = <<k>>\text{ min}^{-1}$$", k=fmt(K09["k"])),
+         r"A graph of $\ln[\mathrm{SO}_2\mathrm{Cl}_2]$ against time is a straight line with slope $-k$ (zero order: [A] against "
+         r"time is straight; second order: $\frac{1}{[\mathrm{A}]}$ against time is straight).",
+     ])
+
+# k10: a catalyst lowers E_a, so a larger fraction of collisions have enough energy (same temperature, same curve)
+K10 = dict(T=298.0, Ea=1.0, Eac=0.45)        # in units of the drawing; fractions from the distribution in figures.py
+item(id="k10", s="KI",
+     stem="C_2H_4(g) + H_2(g) → C_2H_6(g)<br>"
+          "The reaction is extremely slow at 25 °C unless powdered platinum, a catalyst, is present. The graph shows the "
+          "distribution of the energies of collisions between reactant molecules at 25 °C, with the activation energy of "
+          "the reaction with and without platinum marked. Which of the following best explains why the reaction is faster "
+          "with platinum at the same temperature?",
+     img="k10", alt="Fraction of collisions against collision energy at 25 °C: one curve rising to a peak and tailing off. "
+                    "Two dashed lines cross the tail: Ea with Pt at a lower energy and Ea without Pt at a higher energy. "
+                    "The area beyond Ea with Pt is shaded and is much larger than the area beyond Ea without Pt.",
+     eimg="k10x", ealt="Energy diagram: the path without platinum has one high hill; the dashed path with platinum has two "
+                       "lower hills. Both start at the same reactant energy and end at the same product energy.",
+     choices=[
+         C(r"Platinum provides a path with a lower $E_a$, so more of the collisions have enough energy.", True),
+         C("Platinum raises the average kinetic energy of the molecules, so their collisions have more energy.", False,
+           "The temperature is the same with and without platinum, so the average kinetic energy is the same: the curve "
+           "does not move. Which line on the graph does platinum change?"),
+         C(r"Platinum lowers $\Delta H$ for the reaction, so the products form more easily.", False,
+           r"A catalyst does not change $\Delta H$: the reactants and products have the same energies with or without it. "
+           r"Look at what the two dashed lines on the graph mark."),
+         C(r"Platinum lowers $E_a$, so the molecules move faster at the same temperature.", False,
+           "Molecular speeds depend only on the temperature, which does not change. A lower $E_a$ changes how many "
+           "collisions have enough energy, not how fast the molecules move."),
+     ],
+     explain=[
+         "At one temperature the distribution of collision energies is fixed. A collision can lead to reaction only if its "
+         "energy is at least $E_a$ (and the molecules meet in a suitable orientation): the area under the curve beyond "
+         "$E_a$.",
+         "On the platinum surface the molecules attach and their bonds weaken, which gives the reaction a different path "
+         "with a lower $E_a$. The area beyond the lower $E_a$ is much larger, so many more collisions each second lead to "
+         r"reaction. The reactants and products are the same, so $\Delta H$ does not change, and platinum is not used up.",
+     ])
+
+# g08: partial pressure from a particle diagram: the share of the particles, not of the atoms or of the mass
+G08 = dict(N2=6, Ar=3, CO2=3, P=2.40, M=dict(N2=28.02, Ar=39.95, CO2=44.01), atoms=dict(N2=2, Ar=1, CO2=3))
+_n = G08["N2"] + G08["Ar"] + G08["CO2"]
+G08["right"] = G08["CO2"] / _n * G08["P"]
+G08["w_atoms"] = G08["CO2"] * 3 / sum(G08[g] * G08["atoms"][g] for g in ("N2", "Ar", "CO2")) * G08["P"]
+G08["w_third"] = G08["P"] / 3
+G08["w_mass"] = G08["CO2"] * G08["M"]["CO2"] / sum(G08[g] * G08["M"][g] for g in ("N2", "Ar", "CO2")) * G08["P"]
+_v = [fmt(G08[k]) for k in ("right", "w_mass", "w_third", "w_atoms")]
+assert len(set(_v)) == 4, _v
+item(id="g08", s="GA",
+     stem="A rigid container holds a mixture of N_2(g), Ar(g) and CO_2(g), represented by the particle diagram. The total "
+          "pressure in the container is 2.40 atm. What is the partial pressure of CO_2(g)?",
+     img="g08", alt="A container holding 6 N2 molecules, 3 Ar atoms and 3 CO2 molecules, with a key.",
+     fixed=True,
+     choices=[
+         C("%s atm" % fmt(G08["right"]), True),
+         C("%s atm" % fmt(G08["w_mass"]), False,
+           "Partial pressure follows the number of particles, not their mass: at the same temperature every particle, heavy "
+           "or light, adds the same amount to the pressure. Use the fraction of the particles that are CO_2."),
+         C("%s atm" % fmt(G08["w_third"]), False,
+           "Three gases does not mean a third each: the pressure is shared in proportion to the number of particles of each "
+           "gas. Count the particles of each gas."),
+         C("%s atm" % fmt(G08["w_atoms"]), False,
+           "Count particles, not atoms: a CO_2 molecule moves and hits the walls as one particle, although it has three "
+           "atoms."),
+     ],
+     explain=[
+         "Pressure comes from particles hitting the walls. At the same temperature every particle (molecule or atom) has the "
+         "same average kinetic energy, so each one adds the same amount to the pressure, and each gas's share of the "
+         "pressure is its share of the particles.",
+         L(r"$$\chi_{\mathrm{CO}_2} = \frac{\text{particles of CO}_2}{\text{all particles}} = \frac{<<c>>}{<<a>> + <<b>> + <<c>>}"
+           r" = <<x>>$$"
+           r"$$P_{\mathrm{CO}_2} = \chi_{\mathrm{CO}_2} P_{\text{total}} = (<<x>>)(2.40\text{ atm}) = <<p>>\text{ atm}$$",
+           a=G08["N2"], b=G08["Ar"], c=G08["CO2"], x="%.2f" % (G08["CO2"] / _n), p=fmt(G08["right"])),
+     ])
+
+# g10: two flasks joined by a valve: each gas spreads into the whole volume (PVnT table each), then the partial
+# pressures add (replaced g09 at the teacher's request)
+G10 = dict(V1=1.00, P1=4.00, V2=3.00, P2=0.800, nHe=20, nAr=12)      # He in the small flask, Ar in the large one
+G10["V"] = G10["V1"] + G10["V2"]
+G10["He"] = G10["P1"] * G10["V1"] / G10["V"]
+G10["Ar"] = G10["P2"] * G10["V2"] / G10["V"]
+G10["P"] = G10["He"] + G10["Ar"]
+G10["w_avg"] = (G10["P1"] + G10["P2"]) / 2                           # the two pressures averaged
+G10["w_sum"] = G10["P1"] + G10["P2"]                                 # the starting pressures added
+G10["w_He"] = G10["He"]                                               # the He's partial pressure only
+assert abs(G10["nHe"] / G10["nAr"] - G10["P1"] * G10["V1"] / (G10["P2"] * G10["V2"])) < 1e-12   # the drawing: particles in ratio PV
+_v = sorted(round(G10[k], 2) for k in ("P", "w_avg", "w_sum", "w_He"))
+assert len(set(_v)) == 4 and min(b - a for a, b in zip(_v, _v[1:])) >= 0.5
+item(id="g10", s="GA",
+     stem="Two rigid flasks are joined by a tube with a closed valve, as shown. The 1.00 L flask holds He(g) at 4.00 atm, and "
+          "the 3.00 L flask holds Ar(g) at 0.800 atm. The valve is opened and the gases mix, with the temperature held "
+          "constant. What is the total pressure in the flasks after mixing? (Ignore the volume of the tube.)",
+     img="g10", alt="A small 1.00 L flask with 20 He atoms at 4.00 atm and a large 3.00 L flask with 12 Ar atoms at 0.800 atm, "
+                    "joined by a tube with a closed valve.",
+     eimg="g10x", ealt="The same two flasks with the valve open: the 20 He atoms and 12 Ar atoms spread evenly through the "
+                       "4.00 L, 5 He and 3 Ar in the small flask and 15 He and 9 Ar in the large one; He 1.00 atm, Ar 0.600 "
+                       "atm, total 1.60 atm.",
+     fixed=True,
+     choices=[
+         C("%.2f atm" % G10["w_He"], False,
+           "That is the partial pressure of the He alone, after it spreads into the whole 4.00 L. The Ar atoms still hit the "
+           "walls too: find the Ar's new partial pressure and add it."),
+         C("%.2f atm" % G10["P"], True),
+         C("%.2f atm" % G10["w_avg"], False,
+           "The pressure does even out through both flasks, but not to the average of the two pressures: the larger flask "
+           "counts for more. Follow each gas as it spreads into the whole 4.00 L, then add the partial pressures."),
+         C("%.2f atm" % G10["w_sum"], False,
+           "Each gas now spreads through 4.00 L, not just its own flask, so its atoms hit the walls less often and its "
+           "pressure falls. Find each gas's new partial pressure before adding."),
+     ],
+     explain=[
+         "Opening the valve gives each gas the whole 4.00 L. The atoms of each gas move on their own, so follow each gas "
+         "with its own PVnT table; then add the partial pressures.",
+         pvnt(["4.00 atm", "1.00 L", "constant", "constant"], ["$P_2 = ?$", "4.00 L", "constant", "constant"],
+              ["?", r"$\uparrow \times 4$", "none", "none"], "PVnT table for the He"),
+         L(r"The same He atoms spread through four times the space, so they hit each part of the walls a quarter as often. "
+           r"$P$ gets smaller: the smaller volume on top. $$P_{\mathrm{He}} = 4.00\text{ atm} \times "
+           r"\frac{1.00\,\cancel{\text{L}}}{4.00\,\cancel{\text{L}}} = <<he>>\text{ atm}$$", he="%.2f" % G10["He"]),
+         pvnt(["0.800 atm", "3.00 L", "constant", "constant"], ["$P_2 = ?$", "4.00 L", "constant", "constant"],
+              ["?", r"$\uparrow \times \frac{4}{3}$", "none", "none"], "PVnT table for the Ar"),
+         L(r"The Ar atoms spread from 3.00 L into 4.00 L, so they hit the walls less often. $$P_{\mathrm{Ar}} = 0.800\text{ atm} "
+           r"\times \frac{3.00\,\cancel{\text{L}}}{4.00\,\cancel{\text{L}}} = <<ar>>\text{ atm}$$", ar=fmt(G10["Ar"], 3)),
+         L(r"Every atom adds to the pressure by hitting the walls, so the partial pressures add: $$P_{\text{total}} = "
+           r"P_{\mathrm{He}} + P_{\mathrm{Ar}} = <<he>>\text{ atm} + <<ar>>\text{ atm} = <<p>>\text{ atm}$$",
+           he="%.2f" % G10["He"], ar=fmt(G10["Ar"], 3), p="%.2f" % G10["P"]),
+         "The pressure ends the same everywhere in the two flasks, but it is not the average of 4.00 atm and 0.800 atm: the "
+         "3.00 L flask holds three quarters of the space, so it counts for more.",
+     ])
+
+# t07: coffee-cup calorimetry of dissolving: q = mc(delta T), then per mole (two exothermic and two endothermic choices,
+# at the teacher's request, so the sign has to be reasoned)
+T07 = dict(m=2.00, M=40.00, w=50.0, c=4.18, T1=21.0, T2=31.2)
+T07["dT"] = T07["T2"] - T07["T1"]
+T07["q"] = (T07["m"] + T07["w"]) * T07["c"] * T07["dT"]             # J, absorbed by the solution
+T07["n"] = T07["m"] / T07["M"]
+T07["dH"] = -T07["q"] / 1000 / T07["n"]
+T07["w_kJ"] = -T07["q"] / 1000                                      # never divided by the moles
+_v = [fmt(T07["dH"]), fmt(T07["w_kJ"]), fmt(-T07["w_kJ"]), fmt(-T07["dH"])]
+assert len(set(_v)) == 4 and float(_v[0]) < float(_v[1]) < 0 < float(_v[2]) < float(_v[3]), _v
+item(id="t07", s="TH",
+     stem="NaOH(s) → Na^{+}(aq) + OH^{-}(aq)<br>"
+          "A student dissolves 2.00 g of NaOH(s) (molar mass 40.00 g/mol) in 50.0 g of water in a coffee-cup calorimeter. "
+          "The temperature rises from 21.0 °C to 31.2 °C. The specific heat of the solution is 4.18 J/(g·°C). Which of the "
+          r"following is closest to $\Delta H_{\text{soln}}$ for NaOH?",
+     img="t07", alt="A coffee-cup calorimeter with a lid and thermometer: 2.00 g of NaOH added to 50.0 g of water, the "
+                    "thermometer reading 21.0 °C before and 31.2 °C after the solid dissolves.",
+     fixed=True,
+     choices=[
+         C("$%s" % fmt(T07["dH"]) + RXN + "$", True),
+         C("$%s" % fmt(T07["w_kJ"]) + RXN + "$", False,
+           r"That is the heat for the 2.00 g sample. $\Delta H_{\text{soln}}$ is per mole of reaction: how many moles of "
+           r"NaOH dissolved?"),
+         C("$+%s" % fmt(-T07["w_kJ"]) + RXN + "$", False,
+           r"Two things to check. The solution got warmer: did dissolving release heat or take it in, and what sign does "
+           r"$\Delta H$ have then? And $\Delta H_{\text{soln}}$ is per mole of reaction: how many moles of NaOH dissolved?"),
+         C("$+%s" % fmt(-T07["dH"]) + RXN + "$", False,
+           r"The solution got warmer, so dissolving released heat into it. $q$ for the solution is positive, and "
+           r"$\Delta H$ for the dissolving has the opposite sign."),
+     ],
+     explain=[
+         L(r"$$q_{\text{solution}} = mc\Delta T = (52.0\,\cancel{\text{g}})\left(4.18\,\frac{\text{J}}"
+           r"{\cancel{\text{g}}\cdot\cancel{\text{°C}}}\right)(<<dT>>\,\cancel{\text{°C}}) = <<q>>\text{ J} = <<qk>>\text{ kJ}$$",
+           dT="%.1f" % T07["dT"], q="%.0f" % T07["q"], qk="%.2f" % (T07["q"] / 1000)),
+         r"$$2.00\,\cancel{\text{g NaOH}} \times \frac{1\text{ mol NaOH}}{40.00\,\cancel{\text{g NaOH}}} = 0.0500\text{ mol NaOH}$$",
+         L(r"The solution gained the heat that the dissolving released, so $\Delta H$ is negative (exothermic): "
+           r"$$\Delta H_{\text{soln}} = \frac{-<<qk>>\text{ kJ}}{0.0500\text{ mol}_{\text{rxn}}} = <<dH>>" + RXN + "$$",
+           qk="%.2f" % (T07["q"] / 1000), dH="%.1f" % T07["dH"]),
+     ])
+
+# t10: a fuel calorimeter: q = mc delta T for the water, moles of 1-butanol burned by difference, delta H = -q/n; which
+# error explains a value less negative than the accepted one (replaced t09 at the teacher's request). Two choices move
+# heat (out to the air and the can, or in from sunlight) and two are measurement slips; only heat lost makes q too small.
+T10 = dict(m=200.0, c=4.18, T1=21.0, T2=40.2, before=186.512, after=185.771, M=74.12, dH=-2676.0)
+T10["dT"] = T10["T2"] - T10["T1"]
+T10["g"] = T10["before"] - T10["after"]                              # g of 1-butanol burned
+T10["n"] = T10["g"] / T10["M"]                                       # mol C4H9OH = mol rxn
+T10["q"] = T10["m"] * T10["c"] * T10["dT"] / 1000                    # kJ gained by the water
+T10["calc"] = -T10["q"] / T10["n"]                                   # the student's delta H
+T10["released"] = -T10["dH"] * T10["n"]                              # kJ the burn really released
+T10["lost"] = T10["released"] - T10["q"]
+# 0.009997 mol and 1606 kJ are written by hand: fmt() would give 0.01000 (a power of ten) and 1.61E+3
+_q, _n, _c = fmt(T10["q"], 3), "%.4f" % T10["n"], "%d" % round(T10["calc"], -1)
+assert fmt(T10["g"], 3) == "0.741" and _n == "0.0100" and _q == "16.1"
+assert "%d" % round(-float(_q) / float(_n), -1) == _c == "-1610"      # the rounded chain lands on the stem's value
+assert fmt(T10["released"], 3) == "26.8" and fmt(T10["lost"], 3) == "10.7"
+item(id="t10", s="TH",
+     stem=r"C_4H_9OH(l) + 6 O_2(g) → 4 CO_2(g) + 5 H_2O(l) &nbsp;&nbsp; $\Delta H^{\circ} = -2676" + RXN + "$<br>"
+          "A student burns 1-butanol (molar mass 74.12 g/mol) in a small burner under a metal can that holds 200. g of "
+          "water. The temperature of the water rises from 21.0 °C to 40.2 °C, and the mass of the burner with its 1-butanol "
+          "falls from 186.512 g to 185.771 g. The specific heat of water is 4.18 J/(g·°C). From the data the student "
+          r"calculates $\Delta H = -1610" + RXN + "$. Which of the following could explain why the student's value is "
+          "less negative than the accepted value?",
+     img="t10", alt="A metal can of 200. g of water clamped to a ring stand above a small burner of 1-butanol, with a "
+                    "thermometer in the water reading 21.0 °C at the start and 40.2 °C at the end, and the burner's mass "
+                    "186.512 g at the start and 185.771 g at the end.",
+     eimg="t10x", ealt="A bar for the 26.8 kJ the burning 1-butanol released: 16.1 kJ went into the water and was measured "
+                       "with mcΔT; 10.7 kJ went to the air, the can and the burner and was not measured.",
+     choices=[
+         C("Some of the heat from the flame warmed the air and the can instead of the water.", True),
+         C("The can stood in bright sunlight, which also warmed the water while the 1-butanol burned.", False,
+           r"Sunlight adds heat that did not come from the 1-butanol, so $q = mc\Delta T$ is too large and the value comes "
+           r"out more negative. What would make $q$ too small?"),
+         C("The burner was weighed with its cap off at the start and with its cap on at the end.", False,
+           r"The cap makes the end mass too large, so the mass burned looks too small. Fewer moles makes "
+           r"$\frac{q}{n}$ larger: more negative, not less."),
+         C("The final temperature was read with the thermometer touching the hot bottom of the can.", False,
+           r"The bottom of the can is hotter than the water, so $\Delta T$ is recorded too large, $q$ is too large, and "
+           r"the value comes out more negative, not less."),
+     ],
+     explain=[
+         "The student's calculation:",
+         L(r"$$q_{\text{water}} = mc\Delta T = (200.\,\cancel{\text{g}})\left(4.18\,\frac{\text{J}}{\cancel{\text{g}}\cdot"
+           r"\cancel{\text{°C}}}\right)(<<dT>>\,\cancel{\text{°C}})$$ $$q_{\text{water}} = <<j>>\text{ J} = <<q>>\text{ kJ}$$",
+           dT="%.1f" % T10["dT"], j=sci(T10["q"] * 1000, 3), q=_q),
+         L(r"$$186.512\text{ g} - 185.771\text{ g} = 0.741\text{ g C}_4\text{H}_9\text{OH burned}$$"
+           r"$$0.741\,\cancel{\text{g C}_4\text{H}_9\text{OH}} \times \frac{1\text{ mol C}_4\text{H}_9\text{OH}}{74.12\,"
+           r"\cancel{\text{g C}_4\text{H}_9\text{OH}}} = <<n>>\text{ mol C}_4\text{H}_9\text{OH}$$",
+           n=_n),
+         L(r"1 mol of reaction burns 1 mol of C_4H_9OH. The water gained heat, so the burning released it: "
+           r"$$\Delta H = \frac{-<<q>>\text{ kJ}}{<<n>>\text{ mol}_{\text{rxn}}} = <<c>>" + RXN + "$$", q=_q, n=_n, c=_c),
+         L(r"At the accepted value, <<n>> mol of reaction releases $(<<n>>)(2676\text{ kJ}) = <<r>>\text{ kJ}$, but the water "
+           r"gained only <<q>> kJ. The other <<l>> kJ warmed the air, the can and the burner, and $mc\Delta T$ for the water "
+           r"does not count it. $q$ is too small, so $\Delta H$ comes out less negative.",
+           n=_n, r=fmt(T10["released"], 3), q=_q, l=fmt(T10["lost"], 3)),
+         r"Each of the other choices makes $q$ too large (sunlight, the hot bottom of the can) or $n$ too small (the cap), "
+         r"so each would make the value more negative.",
+     ])
+
+# s07: a solution made from a hydrate: moles from M and V, the hydrate's molar mass, fill to the mark (two masses only,
+# at the teacher's request: the right one and the anhydrous one, each with the two procedures)
+S07 = dict(V=0.2500, M=0.120, mm=249.7, mm_anh=159.6)
+S07["n"] = S07["V"] * S07["M"]
+S07["g"] = S07["n"] * S07["mm"]
+S07["w_anh"] = S07["n"] * S07["mm_anh"]
+_g, _ga = fmt(S07["g"], 3), fmt(S07["w_anh"], 3)
+assert _g != _ga
+_flask = "Dissolve %s g of the solid in some water in the flask, then add water up to the mark."
+_beaker = "Add %s g of the solid to 250.0 mL of water in a beaker and stir until it dissolves."
+item(id="s07", s="ST",
+     stem="A student needs 250.0 mL of 0.120 M CuSO_4(aq). The student has solid copper(II) sulfate pentahydrate, "
+          "CuSO_4·5H_2O (molar mass 249.7 g/mol), a balance, and a 250.0 mL volumetric flask. Which procedure makes the "
+          "solution?",
+     img="s07", alt="A balance with blue crystals of copper(II) sulfate pentahydrate on a weighing boat, and an empty 250.0 mL "
+                    "volumetric flask with the line on its neck labelled 250.0 mL mark.",
+     choices=[
+         C(_flask % _g, True),
+         C(_flask % _ga, False,
+           "That is the mass of CuSO_4 alone, without its water. The solid you weigh is the pentahydrate, and each mole of it "
+           "carries 5 mol of H_2O: use the molar mass given."),
+         C(_beaker % _g, False,
+           "The mass is right, but 250.0 mL must be the volume of the solution, not of the water: the solid adds to the "
+           "volume. How do you make exactly 250.0 mL of solution?"),
+         C(_beaker % _ga, False,
+           "Two things to check: which molar mass goes with the pentahydrate you weigh, and is 250.0 mL the volume of the "
+           "water or of the solution?"),
+     ],
+     explain=[
+         L(r"$$0.2500\,\cancel{\text{L}} \times \frac{0.120\text{ mol CuSO}_4}{1\,\cancel{\text{L}}} = <<n>>\text{ mol CuSO}_4$$",
+           n="%.4f" % S07["n"]),
+         L(r"Each mole of CuSO_4·5H_2O gives 1 mol of CuSO_4 when it dissolves: $$<<n>>\,\cancel{\text{mol}} \times "
+           r"\frac{249.7\text{ g}}{1\,\cancel{\text{mol}}} = <<g>>\text{ g of CuSO}_4\cdot 5\text{H}_2\text{O}$$",
+           n="%.4f" % S07["n"], g=_g),
+         L("<<ga>> g is the mass of CuSO_4 alone (159.6 g/mol): weighing that much of the blue crystals would give too little "
+           "CuSO_4, because part of their mass is water.", ga=_ga),
+         "Dissolve it in less than 250 mL of water in the volumetric flask, then add water up to the mark, so the volume of "
+         "the solution, not of the water, is 250.0 mL. Mix by inverting the stoppered flask.",
+     ])
+
+# s08: a precipitate from two solutions: the limiting reactant by a BCA table, then grams
+S08 = dict(V1=50.0, C1=0.100, V2=50.0, C2=0.240, mm=106.9)
+S08["Fe"], S08["OH"] = S08["V1"] * S08["C1"], S08["V2"] * S08["C2"]      # mmol
+S08["x"] = min(S08["Fe"], S08["OH"] / 3)
+assert S08["x"] == S08["OH"] / 3                                           # NaOH limits
+S08["g"] = S08["x"] / 1000 * S08["mm"]
+S08["w_Fe"] = S08["Fe"] / 1000 * S08["mm"]
+S08["w_11"] = S08["OH"] / 1000 * S08["mm"]
+S08["w_x3"] = 3 * S08["OH"] / 1000 * S08["mm"]
+_v = [fmt(S08[k], 3) for k in ("g", "w_Fe", "w_11", "w_x3")]
+assert len(set(_v)) == 4, _v
+item(id="s08", s="ST",
+     stem="FeCl_3(aq) + 3 NaOH(aq) → Fe(OH)_3(s) + 3 NaCl(aq)<br>"
+          "A student mixes 50.0 mL of 0.100 M FeCl_3(aq) with 50.0 mL of 0.240 M NaOH(aq), and a rust-brown solid forms. "
+          "What mass of Fe(OH)_3(s) (molar mass 106.9 g/mol) can form?",
+     img="s08", alt="A beaker of 50.0 mL of 0.100 M FeCl3 (yellow) poured into a beaker of 50.0 mL of 0.240 M NaOH "
+                    "(colourless); a rust-brown solid forms and settles.",
+     eimg="s08x", ealt="Particles per mmol, with the Na+ and Cl- ions not shown: before mixing 5 Fe3+ ions and 12 OH- ions; "
+                       "after, 4 units of Fe(OH)3 in the solid and 1 Fe3+ ion left over.",
+     fixed=True,
+     choices=[
+         C("%s g" % fmt(S08["g"], 3), True),
+         C("%s g" % fmt(S08["w_Fe"], 3), False,
+           "FeCl_3 is the reactant you have fewer moles of, but the equation uses 3 NaOH for each FeCl_3. Compare what "
+           "each reactant needs, not just the moles you have."),
+         C("%s g" % fmt(S08["w_11"], 3), False,
+           "Check the mole ratio in the balanced equation: how many moles of NaOH make 1 mol of Fe(OH)_3?"),
+         C("%s g" % fmt(S08["w_x3"], 3), False,
+           "Check the direction of the mole ratio: 3 mol NaOH make 1 mol Fe(OH)_3, so there are fewer moles of Fe(OH)_3 "
+           "than of NaOH."),
+     ],
+     explain=[
+         L(r"$$50.0\,\cancel{\text{mL}} \times \frac{0.100\text{ mmol FeCl}_3}{1\,\cancel{\text{mL}}} = <<fe>>\text{ mmol FeCl}_3$$"
+           r"$$50.0\,\cancel{\text{mL}} \times \frac{0.240\text{ mmol NaOH}}{1\,\cancel{\text{mL}}} = <<oh>>\text{ mmol NaOH}$$",
+           fe="%.2f" % S08["Fe"], oh="%.1f" % S08["OH"]),
+         L("<<fe>> mmol FeCl_3 would need <<need>> mmol NaOH, and there are only <<oh>> mmol: NaOH runs out first.",
+           fe="%.2f" % S08["Fe"], need="%.1f" % (3 * S08["Fe"]), oh="%.1f" % S08["OH"]),
+         bca(["FeCl_3(aq)", "+", "3 NaOH(aq)", "→", "Fe(OH)_3(s)", "+", "3 NaCl(aq)"], [-1, -3, 1, 3],
+             [S08["Fe"], S08["OH"], 0, 0], S08["x"], "BCA table, amounts in mmol (Before, Change, After)"),
+         L(r"$$<<x>>\,\cancel{\text{mmol}} \times \frac{1\text{ mol}}{1000\,\cancel{\text{mmol}}} = <<mol>>\text{ mol Fe(OH)}_3$$"
+           r"$$<<mol>>\,\cancel{\text{mol}} \times \frac{106.9\text{ g}}{1\,\cancel{\text{mol}}} = <<g>>\text{ g Fe(OH)}_3$$",
+           x="%.2f" % S08["x"], mol="%.5f" % (S08["x"] / 1000), g=fmt(S08["g"], 3)),
+     ])
+
+
 # Every run, the first included, gets its own random order in the player (makeOrder in src/player.js): no two
 # neighbours share a strand, and items drawn from the same figure or system (APART) are at least MIN_GAP apart.
-# ITEMS above is grouped by topic; that is the numbering of the teacher copy and the answer key.
-APART = [["e15", "t04"], ["a05", "a06"]]
+# ITEMS above is grouped by topic (the first 45, then the 15 of v7); that is the numbering of the teacher copy and the
+# answer key.
+APART = [["e15", "t04"], ["a05", "a06"], ["e04", "e19"], ["t06", "t07"], ["g08", "g10"], ["t07", "t10"]]
 MIN_GAP = 10

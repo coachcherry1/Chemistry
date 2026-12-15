@@ -6,7 +6,7 @@
  * A copy of the nuclear handouts' tex.js (chemistry/nuclear/handouts/), itself the mole packages' renderer extended,
  * with what equilibrium, gases and thermodynamics need:
  *   \cancel{}  a struck unit (CSS draws the stroke: Chrome has no MathML strike of its own)
- *   \sqrt{}  \log  \ln  \Delta  \circ (the degree sign of ΔH°)  [ ] for concentrations  < >
+ *   \sqrt{}  \log  \ln  \Delta \Sigma \chi  \circ (the degree sign of ΔH°)  [ ] for concentrations  < >
  *   \rightleftharpoons \propto \neq \le \ge \uparrow \downarrow, \left( \right) (fences that stretch)
  * and from the handouts: \frac{}{}, \text{} (spaces kept), \mathrm{} (upright letters: element symbols), \mathbf{},
  * \  \, \quad, \times \cdot \div \approx \to \rightarrow \%, ^{} and _{}, an ion's charge (^{2+}), signed numbers.
@@ -20,7 +20,7 @@ const OPS = { '=': '=', '+': '+', '-': '−', '(': '(', ')': ')', '[': '[', ']':
   '<': '<', '>': '>', '?': '?' };
 const CMDS = { times: '×', approx: '≈', rightarrow: '→', to: '→', leftarrow: '←', div: '÷', cdot: '·',
   rightleftharpoons: '⇌', propto: '∝', neq: '≠', le: '≤', ge: '≥', lt: '<', gt: '>', uparrow: '↑', downarrow: '↓', pm: '±' };
-const GREEK = { alpha: 'α', beta: 'β', Delta: 'Δ', Sigma: 'Σ' };
+const GREEK = { alpha: 'α', beta: 'β', chi: 'χ', Delta: 'Δ', Sigma: 'Σ' };
 const FUNCS = { log: 'log', ln: 'ln' };
 
 function toMathML(src, display) {

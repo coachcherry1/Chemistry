@@ -84,7 +84,8 @@
   var lastAttempts = 0;
   function tryOrder(rand, useApart) {
     var partner = {};
-    if (useApart) (DATA.apart || []).forEach(function (g) { g.forEach(function (id) { partner[id] = g; }); });
+    /* an item may sit in more than one group (t07 with t06 and with t10): keep every partner */
+    if (useApart) (DATA.apart || []).forEach(function (g) { g.forEach(function (id) { partner[id] = (partner[id] || []).concat(g); }); });
     var left = {}, out = [];
     DATA.items.forEach(function (it) { (left[it.s] = left[it.s] || []).push(it.id); });
     Object.keys(left).forEach(function (s) { shuffle(left[s], rand); });

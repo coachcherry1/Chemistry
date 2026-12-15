@@ -29,6 +29,12 @@
       <file href="img/a05.png"/>
       <file href="img/a07x.png"/>
       <file href="img/a08.png"/>
+      <file href="img/a09.png"/>
+      <file href="img/a09x.png"/>
+      <file href="img/a10.png"/>
+      <file href="img/a10x.png"/>
+      <file href="img/a11.png"/>
+      <file href="img/a11x.png"/>
       <file href="img/e01.png"/>
       <file href="img/e02.png"/>
       <file href="img/e04.png"/>
@@ -43,12 +49,22 @@
       <file href="img/e13.png"/>
       <file href="img/e15.png"/>
       <file href="img/e15x.png"/>
+      <file href="img/e16.png"/>
+      <file href="img/e17.png"/>
+      <file href="img/e18.png"/>
+      <file href="img/e19a.png"/>
+      <file href="img/e19b.png"/>
+      <file href="img/e19c.png"/>
+      <file href="img/e19d.png"/>
       <file href="img/g01.png"/>
       <file href="img/g03.png"/>
       <file href="img/g04.png"/>
       <file href="img/g05.png"/>
       <file href="img/g06.png"/>
       <file href="img/g07.png"/>
+      <file href="img/g08.png"/>
+      <file href="img/g10.png"/>
+      <file href="img/g10x.png"/>
       <file href="img/k01.png"/>
       <file href="img/k02.png"/>
       <file href="img/k03.png"/>
@@ -63,6 +79,10 @@
       <file href="img/k05d.png"/>
       <file href="img/k06.png"/>
       <file href="img/k08x.png"/>
+      <file href="img/k09.png"/>
+      <file href="img/k09x.png"/>
+      <file href="img/k10.png"/>
+      <file href="img/k10x.png"/>
       <file href="img/s01.png"/>
       <file href="img/s02.png"/>
       <file href="img/s02a.png"/>
@@ -72,6 +92,9 @@
       <file href="img/s04.png"/>
       <file href="img/s05x.png"/>
       <file href="img/s06.png"/>
+      <file href="img/s07.png"/>
+      <file href="img/s08.png"/>
+      <file href="img/s08x.png"/>
       <file href="img/t01.png"/>
       <file href="img/t02.png"/>
       <file href="img/t02x.png"/>
@@ -83,6 +106,9 @@
       <file href="img/t05.png"/>
       <file href="img/t05x.png"/>
       <file href="img/t06.png"/>
+      <file href="img/t07.png"/>
+      <file href="img/t10.png"/>
+      <file href="img/t10x.png"/>
     </resource>
   </resources>
 </manifest>
