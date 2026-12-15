@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="APMIDTERM_MC_MANIFEST" version="1.0"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+  <organizations default="APMIDTERM_MC_ORG">
+    <organization identifier="APMIDTERM_MC_ORG">
+      <title>AP Chemistry Midterm Review: Mixed Multiple Choice</title>
+      <item identifier="APMIDTERM_MC_ITEM" identifierref="APMIDTERM_MC_RES" isvisible="true">
+        <title>AP Chemistry Midterm Review: Mixed Multiple Choice</title>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="APMIDTERM_MC_RES" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="index.html"/>
+      <file href="player.css"/>
+      <file href="player.js"/>
+      <file href="data.js"/>
+      <file href="img/a01.png"/>
+      <file href="img/a02x.png"/>
+      <file href="img/a03.png"/>
+      <file href="img/a04.png"/>
+      <file href="img/a05.png"/>
+      <file href="img/a07x.png"/>
+      <file href="img/a08.png"/>
+      <file href="img/e01.png"/>
+      <file href="img/e02.png"/>
+      <file href="img/e04.png"/>
+      <file href="img/e05.png"/>
+      <file href="img/e06.png"/>
+      <file href="img/e07.png"/>
+      <file href="img/e08.png"/>
+      <file href="img/e09.png"/>
+      <file href="img/e10.png"/>
+      <file href="img/e11x.png"/>
+      <file href="img/e12.png"/>
+      <file href="img/e13.png"/>
+      <file href="img/e15.png"/>
+      <file href="img/e15x.png"/>
+      <file href="img/g01.png"/>
+      <file href="img/g03.png"/>
+      <file href="img/g04.png"/>
+      <file href="img/g05.png"/>
+      <file href="img/g06.png"/>
+      <file href="img/g07.png"/>
+      <file href="img/k01.png"/>
+      <file href="img/k02.png"/>
+      <file href="img/k03.png"/>
+      <file href="img/k03a.png"/>
+      <file href="img/k03b.png"/>
+      <file href="img/k03c.png"/>
+      <file href="img/k03d.png"/>
+      <file href="img/k04x.png"/>
+      <file href="img/k05a.png"/>
+      <file href="img/k05b.png"/>
+      <file href="img/k05c.png"/>
+      <file href="img/k05d.png"/>
+      <file href="img/k06.png"/>
+      <file href="img/k08x.png"/>
+      <file href="img/s01.png"/>
+      <file href="img/s02.png"/>
+      <file href="img/s02a.png"/>
+      <file href="img/s02b.png"/>
+      <file href="img/s02c.png"/>
+      <file href="img/s02d.png"/>
+      <file href="img/s04.png"/>
+      <file href="img/s05x.png"/>
+      <file href="img/s06.png"/>
+      <file href="img/t01.png"/>
+      <file href="img/t02.png"/>
+      <file href="img/t02x.png"/>
+      <file href="img/t03x.png"/>
+      <file href="img/t04a.png"/>
+      <file href="img/t04b.png"/>
+      <file href="img/t04c.png"/>
+      <file href="img/t04d.png"/>
+      <file href="img/t05.png"/>
+      <file href="img/t05x.png"/>
+      <file href="img/t06.png"/>
+    </resource>
+  </resources>
+</manifest>

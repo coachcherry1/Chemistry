@@ -51,7 +51,7 @@ This folder is the reference for writing AP Chemistry questions later. Everythin
   `reference/text/ap-chemistry-ced.txt` is its text. It holds the course framework (all nine units with every topic's learning objectives, essential
   knowledge and suggested skills), the six science practices, the exam overview, sample exam questions, scoring guidelines, and the equations and constants sheet.
 - Use it to write new questions that match the course: pick a unit and topic, copy the learning objective's verb and level, and tag the question with the unit.
-- Exam format: Section I is 60 multiple-choice questions (90 minutes, no calculator). Section II is 7 free-response questions (105 minutes): 3 long (10 points each)
+- Exam format: Section I is 60 multiple-choice questions (90 minutes). A calculator is allowed on both sections of today's exam (the CED: "a scientific or graphing calculator is recommended for use on both sections"); older papers said "no calculator" for Section I. Section II is 7 free-response questions (105 minutes): 3 long (10 points each)
   and 4 short (4 points each).
 - Science practices: 1 Models and Representations, 2 Question and Method, 3 Representing Data and Phenomena, 4 Model Analysis, 5 Mathematical Routines,
   6 Argumentation. Weighting in multiple choice: practice 5 is 35-42%, practice 4 is 23-30%, practices 1, 2 and 6 are 8-12% each (practice 3 is not tested).
@@ -61,7 +61,7 @@ This folder is the reference for writing AP Chemistry questions later. Everythin
 
 ## Multiple-choice practice exams (Section I)
 
-- `reference/mcq-pdfs/ap-chemistry-practice-exam-2013-section1.pdf`: 60 questions, 90 minutes, no calculator (the 2013 College Board practice exam, written for the older course, so check its topics against the CED).
+- `reference/mcq-pdfs/ap-chemistry-practice-exam-2013-section1.pdf`: 60 questions, 90 minutes, written for no calculator (the 2013 College Board practice exam, written for the older course, so check its topics against the CED).
 - `reference/mcq-pdfs/ap-chemistry-practice-exam-2-section1.pdf`: practice exam 2, Section I, 60 questions with an answer sheet.
 - `reference/text/` has the text of both. Neither file has an answer key.
 

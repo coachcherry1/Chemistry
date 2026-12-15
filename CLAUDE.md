@@ -49,6 +49,7 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `ap-chemistry/acids-bases/titration-curves-scorm/` | Titration curves: a particle diagram at five points, strong acid (HCl) vs weak acid (HF), why the equivalence point differs, acetic acid review (conceptual) |
 | `ap-chemistry/acids-bases/buffers-scorm/` | Buffer Solution Visualization: an acid or base added to a buffer, particle diagrams of the reaction, why the pH barely moves, the Henderson-Hasselbalch equation (only for buffers) (first draft) |
 | `ap-chemistry/acids-bases/buffer-beaker-demo/` | Buffer Beaker Demo: the teacher's smartboard beaker (no checkpoints, no score): sliders for HA and A⁻, drops of HCl or NaOH with the reaction animated, and the pH vs drops graph (the sliders show how more of each species shrinks the pH change) |
+| `ap-chemistry/review/midterm-mc-review-scorm/` | Midterm review: 45 new mixed multiple-choice questions with the midterm's topic mix (equilibrium 13, acids and bases 8, kinetics 7, gases 6, thermo 6, stoichiometry 5), a picture for every question; Submit answer, struck-out wrong choice with its own feedback and a 6 s lock, answer until right, missed questions come back, first-try score, best kept on retakes; worked solutions in LaTeX with the units cancelling, ICE tables for equilibrium and PVnT tables for gases (about 50 min) |
 
 **Organic chemistry elective (Klein)**
 
@@ -66,11 +67,11 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `organic-chemistry/reactivity-mechanisms/arrow-pushing-scorm/` | Klein 6, before SN1/SN2: bond breaking and making, ΔG, energy diagrams, nucleophiles and electrophiles, drawing curved arrows, the four patterns, a final check (about 55 min) |
 | `organic-chemistry/substitution-elimination/substitution-elimination-scorm/` | SN1, SN2, E1 and E2: reagent function, mechanisms with curved arrows, regio- and stereochemistry, rings, predicting products (about 50 min) |
 
-**Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations and the two nuclear packages contains em
+**Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages and the AP midterm review contains em
 dashes (the Lewis, resonance and drawing-tool validators allow them). The mass spec, IR + mass spec, NMR,
 naming, acids and ionization energy packages still load a browser save inside an LMS when
 `cmi.suspend_data` is empty (fixed in IR, Newman, chairs, chirality, Lewis and resonance). Only Newman,
-chairs, chirality, SN1/SN2, arrow pushing, mole conversions, the formula packages, the two balancing packages, predicting products, net ionic equations and the two nuclear packages have `tools/layout.js`. The acetone kinetics lab still grades a choice on the
+chairs, chirality, SN1/SN2, arrow pushing, mole conversions, the formula packages, the two balancing packages, predicting products, net ionic equations, the two nuclear packages and the AP midterm review have `tools/layout.js`. The acetone kinetics lab still grades a choice on the
 click, with no Submit answer button. Bring a package up to the rules when you next change it.
 
 ## House rules
@@ -99,6 +100,45 @@ click, with no Submit answer button. Bring a package up to the rules when you ne
 - Answers are computed from the model, never typed twice, and the validator checks them.
 - Every package also runs as a plain web page (see **Web version** below).
 - Built zips are committed in `dist/`. Branch for new work; don't open a PR unless asked.
+- **Study past AP multiple choice before writing any multiple-choice question** (see **Writing multiple-choice
+  questions** below).
+
+## Writing multiple-choice questions (the teacher's rule, Dec 2026)
+
+Before writing any multiple-choice question, in any course and anywhere in this repository (a package's checkpoints or
+pools, a review set, a question bank, a worksheet, a replacement for one question), study past AP Chemistry multiple-choice
+questions first, then write. The past exams set the format and the way wrong choices are built for every course; for AP
+questions they also set the level and the skills. Honors and organic questions keep their own course's level and words.
+
+1. **Find them.** The teacher keeps the past exams in the Google Drive folder **Past AP Chem MCQs**: search Drive for that
+   title with the Google Drive connector, then list every file in it (the teacher adds exams; some files are answer keys
+   with a rationale for every choice). If the connector is off in the session or the folder cannot be read, tell the teacher
+   before writing anything and ask them to turn the connector on. Never skip this step quietly.
+2. **Read the questions on the topics being written,** in every exam in the folder (at least five per topic where the
+   exams have them), and their rationales where an answers file has them: each wrong choice is explained there as one
+   specific error, which is the model for wrong choices and their feedback. `read_file_content` gives the text, but it
+   drops particle diagrams, graphs, structures and pictured tables, mixes the two columns of a page, and stops at 80 pages
+   without saying so (check the last question number read). For pictures and for the check in step 5, download the PDF
+   with `download_file_content` (the session saves it to a file outside the repository and names the path), copy it into
+   the scratchpad, and there run `pdftotext exam.pdf exam.txt` (no `-layout`, so the columns do not break the phrases) and
+   `pdftoppm -r 100 -png -f <page> -l <page> exam.pdf page` to look at a page as an image.
+3. **Take the format, not the questions:** a short stimulus (particle diagram, data table, graph, equation or experiment),
+   one question, four parallel choices of about the same length; claim-and-reason choices ("X, because ..."); choices laid
+   out as a table where the exam does so; every wrong choice built from one named error or misconception, with numbers
+   chosen so each wrong method lands on its own choice; the exams' words ("best explains", "thermodynamically favorable");
+   calculators allowed, the AP equations sheet. Then write new questions for the same skill with different chemistry
+   (another system, other numbers, another context). Never copy, closely paraphrase or rebuild a past question, its picture
+   or its numbers.
+4. **Keep the exams private: the repository is public.** Never commit or push any exam's text, pictures, question numbers,
+   answers, rationales or file names, or a mapping from new questions to past ones. Downloads and extracted text go in the
+   scratchpad only, never inside the repository folder (the stop hook pushes untracked files). Committed files say only
+   "checked against past AP multiple choice" and the date.
+5. **Check after writing:** with each exam's text in the scratchpad (step 2), run
+   `python3 tools/mc_overlap.py <files with the new questions> --against <exam texts>` (it refuses an exam text inside the
+   repository and fails on more than 13 tokens in a row; the midterm review's validator does the same with `EXAM_TXT`).
+   Rewrite any question that fails.
+6. **Report in chat** (not in a committed file): the exams and topics read, the past questions used as models for format,
+   and the longest shared phrase from the check.
 
 ## Learning design (every sim: at the plan, at every change, at every review)
 
@@ -938,3 +978,60 @@ not the full page.
   **(package 2):** the shared four, `halflife.js` (model), `graph.js`, `arrows.js`, `calc.js` (one problem), `problems.js`,
   `steps.js`, `app.js`. Teacher links: `?step=<id or number>`, `?step=set&seed=<n>&problem=<n>` (add `&done`).
 
+## midterm-mc-review-scorm (zip v6, SCHEMA 5; AP retrieval practice, built from the teacher's midterm, practice only)
+
+- **What it is:** 45 original multiple-choice questions for the skills and topic mix of the teacher's AP midterm (strands EQ 13, AB 8,
+  KI 7, GA 6, TH 6, ST 5), in the player of the teacher's Claude Chat retrieval-practice sets (the `retrieval-practice-scorm`
+  skill) brought up to the house rules. Calculators allowed (today's exam allows one on both sections; "no calculator" on old papers).
+- **The midterm is never committed** (the repository is public): no exam text, answer key, item-by-item mapping or hashed
+  phrases of it. `tools/validate.js` checks copied wording against the two practice exams in the repository, and against the
+  midterm only when `EXAM_TXT` names a plain-text copy kept outside the repository; the README records the last such check.
+- **Practice only (v3, the teacher):** the opening screen says it does not count toward the grade and that the first-try results
+  show what to study; the results screen is "Practice complete", says it is not a grade and never says the best score is the one
+  that counts (button "Try the whole set again"). The score is still sent (the teacher sets the Schoology assignment not to count).
+- **Player (`src/player.js`):** a click selects, Submit answer grades; a wrong submit is struck out with its own feedback and the
+  other choices lock for 6 s (`LOCK_MS`); answer until right, then the explanation (and its picture for 10 questions) while the
+  other choices fold away (`.folded`, a Show all choices button); `steps` (t05 only) sit above the choices; a missed
+  question comes back 4 later (`RETURN_GAP`), at most twice (`MAX_RETURNS`), tagged "Review"; no topic label on new questions.
+  Score = first-try percent; one interaction per question per run (ids `-run2` ... on retakes). **Every run, the first included,
+  is a random order of the student's own** (v6, the teacher: no fixed order; `data.js` has none and the validator fails if one
+  returns): `makeOrder()` draws each slot from every allowed strand weighted by (items left)^1.5, so any topic can come first and
+  no strand piles up at the end; no two neighbours share a strand, `APART` pairs at least `MIN_GAP` 10 apart; a strand is forced
+  only when the rest could not be spread out. The teacher copy, answer key and `?item=<number>` use `ITEMS`' order, grouped by
+  topic. `cmi.core.exit` is always `suspend`; the best score is also seeded from `cmi.core.score.raw` when the LMS starts a new
+  attempt with empty `suspend_data`. `fit()` shrinks a column's pictures (to 55% at most) until the column ends inside the window
+  (two-column layout only; a column that cannot fit keeps full-size pictures and scrolls). Teacher link `?item=<id or number>`
+  (the teacher copy's number; nothing saved). Test hook `window.MCQ`.
+- **One source:** `build/items.py` holds every question, with every number computed (Decimal half-up rounding in `fmt`);
+  `build/figures.py` draws the 61 PNGs (192 dpi, shown at half size) from the same numbers; `build/build.py` turns the markup
+  (`_2`, `_{rxn}`, `^{2+}` in text) into HTML in `src/data.js`, writes the manifest (`APMIDTERM_MC_*`) and, with `--key`, the
+  answer key; `build/review_copy.py` writes the teacher copy in `review-copy/` (Word with the math as OMML equations, struck
+  units as `m:borderBox`; a PDF printed by Chromium from the students' HTML). The validator works every key again from numbers
+  typed again, and fails on em dashes, "spontaneous", calculator bans, American spellings (favorable stays), kJ/mol without rxn,
+  and a right answer that is the longest sentence choice or the only Yes or No.
+- **v2, the teacher's methods (Dec 2026):** **LaTeX on all math** (`$...$`, `$$...$$` in `items.py`), typeset to MathML at build
+  time by `build/tex.js` (the nuclear handouts' renderer, extended: `\cancel` struck in red as in the mole packages,
+  `\left( \right)`, `\sqrt`, `\circ`, signed numbers); inline math is kept on one line with the punctuation touching it
+  (`.nw`); the validator fails on `=`, `×`, `Δ`, K or Q outside MathML. **ICE tables** (`ice()`: e01, e06 with a numeric E row,
+  e10, e12, e13) are worked again by the validator (C from the coefficients, E = I + C, the numbers at x). **PVnT tables**
+  (`pvnt()`, Modeling Chemistry: Initial (1), Final (2), Change; g01, g03, g06, e09) with proportional reasoning, one factor
+  per change, larger or smaller on top by what the particles do; the validator requires collisions ("hit") in each. s06
+  (gravimetric analysis) replaced s03 at the teacher's request. t05 has three `steps`, step-based feedback and a picture of
+  freezing (`t05x`). After the right answer a long solution may scroll (`tools/layout.js` checks the rest stays in view and
+  nothing is cut off at the side).
+- **v4, more transfer (Dec 2026, the teacher's request):** g07 (hot copper in cool water: same average
+  kinetic energy at thermal equilibrium, q lost = q gained in LaTeX) and k08 (rate law from initial rates, then the mechanism
+  whose slow step fits; `k08x`) replaced g02 and k07 at the teacher's request; e03 went too and e04 stands alone. **v5:** e15
+  (question 3 of the teacher copy) replaced an isotope-swap item, e14, tried in v4 and dropped: the teacher found it unlike AP questions. It
+  follows the released exams' particle-diagram format: N₂O₄ ⇌ 2 NO₂ drawn at four times, first time at equilibrium and why
+  (pictures `e15`, `e15x`; counts and the rate graph from `e15_run()` in `items.py`; `APART` with t04, same system). Check
+  new items against past AP multiple choice for format (see **Writing multiple-choice questions**): a short stimulus, one question, four parallel choices. **No Graham's law** (not in the CED): effusion (g04) is explained by KMT, same temperature so same average KE,
+  KE = ½mv², lighter molecules faster and hitting the walls more often; the validator bans "graham" and any square root in a
+  gas question. Write any new effusion or diffusion item the same way.
+- **Walkthrough:** three runs against the fake LMS (sessionStorage on every call): wrong answers, the lock (Playwright clock),
+  returns, reloads mid-run and after a wrong submit, every interaction, 135 presentations under 4096 characters of
+  `suspend_data`, best score kept, a new LMS attempt with `suspend_data` wiped; plus 300 generated orders (rules, any topic and
+  many questions first, no topic over 52% at any position, the last-resort order), two more new students with orders of their
+  own, the keyboard, the teacher link and the page with no LMS. `Math.random` is seeded (printed; `SEED=n` replays) with a
+  per-load counter in `window.name`: an init script that touches sessionStorage races the fake LMS's writes on unload. `tools/layout.js`: every question opened, after each of its three wrong submits in
+  turn and after the right answer, plus the Equations panel, at seven window sizes.
