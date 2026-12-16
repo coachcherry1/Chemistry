@@ -1,6 +1,23 @@
 # Learning review
 
-## 2026-11-14 (latest): suggestions 1 to 4 built (zip v6, SCHEMA 3)
+## 2026-12-16 (latest): finding the next move (zip v7, SCHEMA 3)
+
+The teacher reported that many students could not find the button to move on, step 19 (E2 on a ring) more than once,
+and was advised to enlarge the instructions and give the next thing to click its own colour.
+
+- **What went wrong in step 19.** The directions were small grey text in the far-right panel while the chair and slider
+  were on the left; "Now flip the ring" landed off screen; a student who flipped first was still told to click H atoms in a
+  chair that has none to click; at the end both Next buttons were off screen at 1366x520.
+- **Check 1 (novice):** the instructions are 1.1rem (were 0.9), feedback 1.02rem, question text, read-outs and rules larger.
+  Steps 19 and 20 write each direction in orange under the slider, and a student in the wrong chair is told to drag back.
+- **Check 2 (desirable difficulty):** the effort stays in the chemistry, not in hunting for the control: exactly one
+  control at a time has an orange ring, Next turns orange once the step is done, and a pill bottom right points to an
+  off-screen next move or Next and repeats feedback that landed off screen. Nothing gives an answer away: the cue marks
+  where to act, never which choice is right.
+- **Check 3 (dual code):** unchanged; the direction now sits beside the picture it refers to instead of in a far panel.
+- **Still to consider:** the same treatment for the arrow-pushing activity, which shares this shell.
+
+## 2026-11-14: suggestions 1 to 4 built (zip v6, SCHEMA 3)
 
 The teacher chose suggestions 1 to 4 of the full review below. Steps and pool are unchanged (27 steps; 23 graded from 73).
 

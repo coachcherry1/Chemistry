@@ -598,7 +598,7 @@
       area.innerHTML = '';
       if (pr.p == null) return;
       var anti = antiIn(0);
-      var read = h('div');
+      var read = h('div'), dir = h('div');
       var cf = chairFlip(spec, {
         t: pr.f & 1 ? (pr.c2 != null ? 1 : 0) : 0,
         show: ['1t', '1b', '2t', '2b', '6t', '6b'],
@@ -627,7 +627,7 @@
       });
       var m3 = chair3d(spec, cf);
       area.appendChild(h('div', { class: 'work work-3' }, [
-        U.panel('Chair drawing', 'flip with the slider', [cf.node, cf.slider.node]),
+        U.panel('Chair drawing', 'flip with the slider', [cf.node, cf.slider.node, dir]),
         U.panel('Newman projection', null, [cf.newman]),
         U.panel('What can leave', null, [m3.node, read])
       ]));
@@ -646,10 +646,18 @@
           U.say('That H is equatorial: it points out from the ring, not opposite the Cl. Anti-coplanar to an axial Cl means the axial H on the next carbon, on the other face.', 'bad');
         }
       }
+      /* the direction sits under the chair's slider; the slider is cued when it is the next move */
+      function direct(text, slider) {
+        dir.innerHTML = '';
+        if (text) dir.appendChild(U.todo(text));
+        if (slider) cf.slider.node.setAttribute('data-cue', '1'); else cf.slider.node.removeAttribute('data-cue');
+      }
       function paintRead(k) {
         read.innerHTML = '';
-        if (!(pr.f & 1)) { read.appendChild(h('p', { class: 'muted', text: 'Chair 1 has the Cl axial. Click every H that is anti-coplanar to it.' })); return; }
-        if (k !== 1 && pr.c2 == null) { read.appendChild(h('p', { class: 'muted', text: 'Now drag the slider to flip to chair 2.' })); return; }
+        if (!(pr.f & 1) && k !== 0) { direct('The H atoms are clicked in chair 1, where the Cl is axial. Drag the slider back to Chair 1.', true); return; }
+        if (!(pr.f & 1)) { direct('Chair 1 has the Cl axial. Click every H that is anti-coplanar to it.'); return; }
+        if (k !== 1 && pr.c2 == null) { direct('Now drag the slider to Chair 2.', true); return; }
+        direct(pr.c2 === 0 ? '' : 'Chair 2: answer the question beside the 3D model.');
         if (k === 1 || pr.c2 != null) {
           read.appendChild(h('p', { class: 'q-text', text: 'In chair 2 the Cl is equatorial. How many H atoms are anti-coplanar to it?' }));
           read.appendChild(U.choiceRow(['None', 'One', 'Two'], 0, pr.c2, function (i) {
@@ -703,7 +711,7 @@
         return CHAIR.groupAt(spec, CHAIR.carbonOf(p), 'b') === 'H' && ax(p, reactiveK);
       });
       var st = pr.st[k];
-      var read = h('div');
+      var read = h('div'), dir = h('div');
       var cf = chairFlip(spec, {
         t: st >= 1 ? reactiveK : stableK,
         show: ['1t', '1b', '2t', '2b', '6t', '6b'],
@@ -733,7 +741,7 @@
       var chips = U.chipRow('Substrate', s.mols.map(function (id) { return molName(mol(id)); }), k, function (i) { return pr.st[i] >= 3; },
         function (i) { return i === 0 || pr.st[0] >= 3; }, function (i) { k = i; pr.k = k; U.persist(); paint(); });
       area.appendChild(U.panel(molName(m), null, [chips, h('div', { class: 'work work-3' }, [
-        h('div', null, [U.molCard(m), cf.node, cf.slider.node]),
+        h('div', null, [U.molCard(m), cf.node, cf.slider.node, dir]),
         h('div', null, [cf.newman]),
         read
       ])]));
@@ -748,10 +756,17 @@
           U.persist(); paint();
         } else U.say(CHAIR.isAxial(pos, reactiveK) ? 'That H is axial but on the same face as the Cl: it is not opposite it.' : 'That H is equatorial, so it is not anti-coplanar to the axial Cl.', 'bad');
       }
+      function direct(text, slider) {
+        dir.innerHTML = '';
+        if (text) dir.appendChild(U.todo(text));
+        if (slider) cf.slider.node.setAttribute('data-cue', '1'); else cf.slider.node.removeAttribute('data-cue');
+      }
       function paintRead(kk) {
         read.innerHTML = '';
-        if (st === 0) { read.appendChild(h('p', { class: 'muted', text: 'This is the more stable chair. The Cl is ' + (kk === reactiveK ? 'axial' : 'equatorial') + '. Flip the ring until the Cl is axial.' })); return; }
-        if (st === 1) { read.appendChild(h('p', { class: 'muted', text: 'Click every H that is anti-coplanar (trans-diaxial) to the Cl.' })); return; }
+        direct('');
+        if (st === 0) { direct('This is the more stable chair. The Cl is ' + (kk === reactiveK ? 'axial' : 'equatorial') + '. Drag the slider to flip the ring until the Cl is axial.', true); return; }
+        if (st === 1 && kk !== reactiveK) { direct('The H atoms are clicked in the chair with the Cl axial. Drag the slider back to it.', true); return; }
+        if (st === 1) { direct('Click every H that is anti-coplanar (trans-diaxial) to the Cl.'); return; }
         var res = React.predict(m, 'NaOEt').products.filter(function (p) { return p.mech === 'E2'; });
         var cands = [Mol.fromRing({ 1: { t: 'CH3' } }, [1, 2]), Mol.fromRing({ 3: { t: 'CH3' } }, [1, 2])];
         pr.r = pr.r || {};

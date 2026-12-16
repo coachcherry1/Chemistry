@@ -144,7 +144,13 @@ each configuration, cis or trans for each E or Z.
 - Score 0–100 to `cmi.core.score.raw`, `completed` at the results screen, no masteryscore.
 - Saves only in `cmi.suspend_data` (localStorage only when standalone), key `substitution-elimination-state`,
   identifiers `SUBELIM_*`, `SCHEMA` 3 in `app.js`.
-- Zip: `dist/substitution-elimination-v6.zip` (v6: the learning review's suggestions 1 to 4; v5: the four-pattern warm-up from the arrow-pushing activity; v4: checked against Klein's chapter 7, SN1 beside E1 by Klein's rule,
+- **The next move is always marked (zip v7, students could not find what to press, step 19 most of all):** instructions and
+  feedback are larger; the one control to use next has an orange ring (`.cue`, chosen by `findCue()` in `app.js`; a step can
+  name it with `data-cue`), Next turns orange (`.go`) once the step is done, and a small pill bottom right says "Next →" or
+  "Your next move" when that control is off screen, and repeats feedback that landed off screen. Orange directions
+  (`U.todo`) sit under the control they name; steps 19 and 20 put them under the chair slider. `tools/layout.js` fails if the
+  pill covers a control or no Next is reachable once a step is done; the walkthrough checks one cue per new step.
+- Zip: `dist/substitution-elimination-v7.zip` (v7: larger instructions, the next move in orange; v6: the learning review's suggestions 1 to 4; v5: the four-pattern warm-up from the arrow-pushing activity; v4: checked against Klein's chapter 7, SN1 beside E1 by Klein's rule,
   cleaner animations; v2: every reaction played, steric hindrance, the sort drawn out).
 
 ## Before every commit (in this folder)

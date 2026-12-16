@@ -426,7 +426,7 @@ not the full page.
 - **Walkthrough harness (both new packages):** the fake LMS reads and writes sessionStorage on every call and never stages
   the next load's data; staging made the reload check fail at random (still the case in the older packages' walkthroughs).
 
-## substitution-elimination-scorm (branch `claude/compassionate-allen-hwn3ov`, zip v6, SCHEMA 3)
+## substitution-elimination-scorm (branch `claude/compassionate-allen-hwn3ov`, zip v7, SCHEMA 3)
 
 - **Key objective:** Klein's three steps (7.9): the function of the reagent, the substrate and Klein's table, then
   regio- and stereochemistry; major and minor products.
@@ -437,6 +437,12 @@ not the full page.
   student picks again; `state.fix`); reference drawers hidden during checkpoints; every question naming a molecule or
   reagent draws it (`figure` `{ reagent }`, `{ chair }`; DBN/DBU via `Layout` `fused`); Show me shows arrows to copy;
   the Part 4 sort's wrong drop says what the chosen bin means. The validator requires the `wrong` lines and the pictures.
+- **The next move in orange (zip v7, the teacher: students could not find what to press, step 19 most):** larger
+  instructions and feedback; one control at a time has the `.cue` ring (`findCue()` in `app.js`, or `data-cue` set by a
+  step), Next is `.go` once the step is done, a `.cue-pill` bottom right points to an off-screen next move or Next and
+  repeats off-screen feedback; directions as `U.todo` under the control (steps 19 and 20: under the chair slider, and
+  back to chair 1 if flipped first). Layout fails if the pill covers a control or no Next is reachable; the walkthrough
+  wants one cue per new step and Next `.go` when done.
 - **Warm-up first** (`warmup`, from the arrow-pushing learning review): name the pattern, from memory, in four steps of this
   activity's own mechanisms (`MECHFIG` `sn1loss`, `sn1attack`, `sn1pt`, `shiftH`); never graded; the validator checks one of each.
 - **Klein's wording:** SN2 is nucleophilic attack and loss of the leaving group, concerted, back-side attack,

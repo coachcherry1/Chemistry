@@ -12,6 +12,10 @@
   --line:    #dde5ec;
   --grid:    #e2eaf1;
   --accent:  #0f5d8f;
+  --cue:     #c2410c;   /* "do this next": one control at a time */
+  --cue-ink: #ffffff;
+  --cue-bg:  #fff3e8;
+  --cue-glow: rgba(234, 88, 12, 0.45);
   --on-accent: #ffffff;
   --back:    #7a8fa1;
   --alt:     #c0582b;
@@ -56,6 +60,10 @@
     --line:    #243444;
     --grid:    #21303d;
     --accent:  #5fb3e6;
+    --cue:     #fb923c;
+    --cue-ink: #1b1006;
+    --cue-bg:  #34200f;
+    --cue-glow: rgba(251, 146, 60, 0.45);
     --on-accent: #08131c;
     --back:    #7f95a8;
     --alt:     #f08a5d;
@@ -99,6 +107,10 @@
   --line:    #243444;
   --grid:    #21303d;
   --accent:  #5fb3e6;
+  --cue:     #fb923c;
+  --cue-ink: #1b1006;
+  --cue-bg:  #34200f;
+  --cue-glow: rgba(251, 146, 60, 0.45);
   --on-accent: #08131c;
   --back:    #7f95a8;
   --alt:     #f08a5d;
@@ -192,7 +204,7 @@ h3 { font-size: 0.8rem; margin: 0; text-transform: uppercase; letter-spacing: 0.
 /* Back and Next again above the step, so nobody has to scroll down for them */
 .topnav { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .topnav .primary, .topnav .ghostbtn { padding: 5px 12px; font-size: 0.84rem; }
-.instructions { margin: 4px 0 12px; font-size: 0.9rem; max-width: 110ch; }
+.instructions { margin: 4px 0 12px; font-size: 1.1rem; line-height: 1.45; max-width: 110ch; }
 
 /* A short screen (a Chromebook, or the frame the LMS opens it in) gives as
    much of its height as it can to the activity itself. */
@@ -414,7 +426,7 @@ h3 { font-size: 0.8rem; margin: 0; text-transform: uppercase; letter-spacing: 0.
 .rs-row .ghostbtn { min-width: 150px; }
 .rs-row .ghostbtn.right { border-color: var(--good); background: var(--good-bg); color: var(--good); }
 .rs-row .ghostbtn.wrong { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
-.rule { margin: 8px 0 0; padding: 7px 10px; border-radius: var(--radius); font-size: 0.86rem; font-weight: 600;
+.rule { margin: 8px 0 0; padding: 7px 10px; border-radius: var(--radius); font-size: 0.98rem; font-weight: 600;
   border: 1px solid var(--line); background: var(--bg); }
 .rule.ok { border-color: var(--good); color: var(--good); background: var(--good-bg); }
 .rule.wait { border-color: var(--hold); }
@@ -502,8 +514,8 @@ h3 { font-size: 0.8rem; margin: 0; text-transform: uppercase; letter-spacing: 0.
   padding: 9px 12px;
   border-radius: var(--radius);
   border: 1px solid transparent;
-  font-size: 0.88rem;
-  color: var(--muted);
+  font-size: 1.02rem;
+  color: var(--ink);
 }
 .feedback:empty { visibility: hidden; }
 .feedback.good { background: var(--good-bg); border-color: var(--good); color: var(--good); }
@@ -523,7 +535,7 @@ h3 { font-size: 0.8rem; margin: 0; text-transform: uppercase; letter-spacing: 0.
 
 .quiz { max-width: 860px; }
 .q-count { margin: 0; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-.q-text { margin: 4px 0 10px; font-size: 0.98rem; font-weight: 600; }
+.q-text { margin: 4px 0 10px; font-size: 1.06rem; font-weight: 600; }
 .q-fig { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin: 6px 0 12px; }
 .q-fig figure { margin: 0; text-align: center; }
 .q-fig figcaption { font-size: 0.78rem; color: var(--muted); }
@@ -712,7 +724,7 @@ h3 { font-size: 0.8rem; margin: 0; text-transform: uppercase; letter-spacing: 0.
 .nm-label.small { font-size: 14px; }
 .range-row { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
 .turn-range { flex: 1; accent-color: var(--accent); }
-.readout { margin: 6px 0 0; font-size: 0.86rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.readout { margin: 6px 0 0; font-size: 0.98rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* ------------------------------------------------------ bond-line formulas */
 
@@ -895,7 +907,7 @@ h3 { font-size: 0.8rem; margin: 0; text-transform: uppercase; letter-spacing: 0.
 .mol.greek .m-num { font: 700 14px system-ui, sans-serif; fill: var(--accent); }
 /* the sort of Part 4: one reaction at a time, in bond-line formulas */
 .rxn-tray { flex-direction: column; flex-wrap: nowrap; align-items: center; align-content: center; }
-.tray-count { margin: 0; font-size: 0.8rem; color: var(--muted); }
+.tray-count { margin: 0; font-size: 0.95rem; color: var(--ink); }
 .tile.rxn-tile { max-width: 100%; padding: 6px 12px; }
 .rxn-tile .rxn { flex-wrap: nowrap; gap: 6px; }
 .rxn-tile .mol-card .mol { max-height: 110px; }
@@ -913,3 +925,25 @@ h3 { font-size: 0.8rem; margin: 0; text-transform: uppercase; letter-spacing: 0.
 .copy-arrows .muted { margin: 0; font-size: 0.8rem; }
 .copy-arrows .mol-wrap { min-height: 0; }
 .copy-arrows .mol { max-height: 112px; width: auto; max-width: 100%; }
+
+/* ======================================================== the next move */
+/* One control at a time wears the cue colour: the thing to do next. An
+   enabled Next turns that colour once a step is done. */
+.cue { outline: 3px solid var(--cue) !important; outline-offset: 3px; border-radius: var(--radius); animation: cue-pulse 1.8s ease-in-out infinite; }
+svg.cue { border-radius: 4px; }
+@keyframes cue-pulse { 0%, 100% { box-shadow: 0 0 0 0 var(--cue-glow); } 50% { box-shadow: 0 0 0 8px transparent; } }
+.primary.go, .primary.go:hover:not(:disabled) { background: var(--cue); border-color: var(--cue); color: var(--cue-ink); filter: none; animation: cue-pulse 1.8s ease-in-out infinite; }
+/* a direction: what to do now, in words, beside the thing to do it to */
+.todo { margin: 6px 0; padding: 7px 10px 7px 12px; border-left: 4px solid var(--cue); border-radius: var(--radius); background: var(--cue-bg);
+  color: var(--ink); font-size: 1.04rem; font-weight: 600; line-height: 1.35; }
+.todo::before { content: '\25B6\FE0E  '; color: var(--cue); font-size: 0.8em; }
+/* the next move is off screen: a pill that takes you there (or to Next) */
+.cue-pill { position: fixed; right: 14px; bottom: 14px; z-index: 40; max-width: min(380px, calc(100vw - 28px)); display: flex; flex-direction: column;
+  align-items: flex-end; gap: 6px; pointer-events: none; }
+.cue-pill[hidden] { display: none; }
+.cue-pill .cue-msg { pointer-events: auto; margin: 0; padding: 8px 11px; border-radius: var(--radius); background: var(--panel); color: var(--ink);
+  border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); font-size: 0.95rem; }
+.cue-pill .cue-msg.good { border-color: var(--good); } .cue-pill .cue-msg.bad { border-color: var(--bad); }
+.cue-pill button { pointer-events: auto; border: 0; border-radius: 999px; padding: 9px 16px; background: var(--cue); color: var(--cue-ink);
+  font: 700 1rem system-ui, sans-serif; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22); }
+@media (prefers-reduced-motion: reduce) { .cue, .primary.go { animation: none; } }

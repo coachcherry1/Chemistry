@@ -112,16 +112,30 @@ function groups() {
           const top = Math.min(...els.map((e) => e.getBoundingClientRect().top + scrollY));
           window.scrollTo(0, Math.max(0, top - 6));
           const rs = els.map((e) => e.getBoundingClientRect());
-          const ok = rs.every((x) => x.top >= -1 && x.bottom <= innerHeight + 1);
+          let ok = rs.every((x) => x.top >= -1 && x.bottom <= innerHeight + 1);
+          /* the next-move pill (fixed in a corner) must not cover what the student works with */
+          App.U.cueNow();
+          const pill = document.querySelector('.cue-pill:not([hidden])');
+          if (pill) {
+            const pr = pill.getBoundingClientRect();
+            if (rs.some((x) => x.left < pr.right && x.right > pr.left && x.top < pr.bottom && x.bottom > pr.top)) { ok = false; res.covered = (res.covered || []).concat(g.name); }
+          }
           res.fit.push({ name: g.name, y: scrollY, ok, rs: rs.map((x) => Math.round(x.top) + '-' + Math.round(x.bottom)).join(' '),
             span: Math.round(Math.max(...rs.map((x) => x.bottom)) - Math.min(...rs.map((x) => x.top))) });
         });
+        /* a finished step: Next (a button or the pill) is on screen wherever the student is */
+        if (document.getElementById('next').classList.contains('go') || (App.U.isDone(App.STEPS[App.U.stepIndex()].id) && !document.getElementById('next').hidden)) {
+          App.U.cueNow();
+          const inView = (n) => { const r = n.getBoundingClientRect(); return r.bottom > 8 && r.top < innerHeight - 8; };
+          if (!inView(document.getElementById('next')) && !inView(document.getElementById('nextTop')) && !document.querySelector('.cue-pill:not([hidden]) .cue-go')) res.noNext = true;
+        }
         window.scrollTo(0, 0);
         return res;
       }, groups.toString());
       const probs = [];
       if (r.side) probs.push('scrolls sideways');
-      r.fit.forEach((f) => { if (!f.ok) probs.push(`${f.name} needs ${f.span}px, window ${hgt} (${f.rs})`); });
+      r.fit.forEach((f) => { if (!f.ok) probs.push((r.covered || []).indexOf(f.name) >= 0 ? `${f.name} is covered by the next-move pill` : `${f.name} needs ${f.span}px, window ${hgt} (${f.rs})`); });
+      if (r.noNext) probs.push('the step is done but no Next is on screen');
       if (probs.length) { bad++; out.push(`  ${st.id}${['', ' (Show me)', ' (played)'][pass]}: ${probs.join('; ')}`); }
       if (shots && r.fit.length) {
         require('fs').mkdirSync(shots, { recursive: true });

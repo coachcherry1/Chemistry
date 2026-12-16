@@ -167,7 +167,118 @@ var App = (function () {
   function say(text, kind) {
     el.feedback.textContent = text || '';
     el.feedback.className = 'feedback' + (kind ? ' ' + kind : '');
+    said = text ? { text: text, kind: kind || '', at: Date.now() } : null;
+    cueSoon();
   }
+
+  /* ------------------------------------------------------- the next move */
+  /* Students lost their way (the teacher), so one control at a time wears the
+     cue colour: the thing to do next, found from what is on screen. Once a
+     step is done, Next wears it instead. If that control, or the latest
+     feedback, is off screen, a pill in the corner says so and takes you there. */
+  var said = null, cueEl = null, cueQueued = false, pill = null;
+  function cueSoon() {
+    if (cueQueued) return;
+    cueQueued = true;
+    (window.requestAnimationFrame || setTimeout)(function () { cueQueued = false; cue(); });
+  }
+  function shown(n) {
+    if (!n) return false;
+    var r = n.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+  function inView(n) {
+    var r = n.getBoundingClientRect();
+    return r.bottom > 8 && r.top < window.innerHeight - 8;
+  }
+  function firstShown(sel) {
+    var ns = el.stage.querySelectorAll(sel);
+    for (var i = 0; i < ns.length; i++) if (shown(ns[i])) return ns[i];
+    return null;
+  }
+  function findCue() {
+    var s = STEPS[state.step], x;
+    if ((x = firstShown('[data-cue]'))) return x;
+    var preds = el.stage.querySelectorAll('.predict');
+    for (var i = 0; i < preds.length; i++) if (shown(preds[i]) && preds[i].querySelector('.choice:not([disabled])')) return preds[i];
+    if (s.kind === 'quiz') {
+      return firstShown('.quiz .btnrow .primary:not(.submit-answer):not([hidden])') || firstShown('.quiz .submit-answer:not([disabled])') ||
+        firstShown('.quiz .q-choices');
+    }
+    var tool = firstShown('.arrow-tool:not([hidden])');
+    if (tool) {
+      var count = tool.querySelector('.count');
+      return count && !/^0 /.test(count.textContent) ? tool.querySelector('.arrow-tools .primary') : tool.querySelector('svg');
+    }
+    if ((x = firstShown('.substep.open'))) return x;
+    if (firstShown('.newman-host')) {
+      var elim = firstShown('button.primary:not([disabled]):not([hidden])');
+      if (elim) return elim;
+      if ((x = firstShown('.turnbar'))) return x;
+    }
+    if ((x = firstShown('.chdrop'))) return x.closest('.chair-host') || x;
+    if ((x = firstShown('.tray .tile'))) return x.closest('.tray');
+    if ((x = firstShown('.m-pick'))) return x.closest('svg') || x;
+    var ranges = el.stage.querySelectorAll('input.prog-range');
+    for (var j = 0; j < ranges.length; j++) {
+      var r = ranges[j];
+      if (shown(r) && !r.disabled && !r.getAttribute('data-moved') && !r.closest('.player-box')) return r.closest('.range-row') || r;
+    }
+    /* this item is finished: the next one in its row of chips */
+    var cur = firstShown('.chips .chip.current.done');
+    if (cur) { var nx = cur.parentNode.querySelector('.chip:not(.done):not([disabled])'); if (nx) return nx; }
+    if ((x = firstShown('button.primary:not([disabled]):not([hidden])'))) return x;
+    if ((x = firstShown('.choice-row button:not([disabled])'))) return x.closest('.choice-row');
+    return null;
+  }
+  function cue() {
+    var s = STEPS[state.step];
+    if (!s || !el.next) return;
+    var done = !!state.done[s.id] && !el.next.disabled && !el.next.hidden;
+    var target = done ? null : findCue();
+    if (target !== cueEl) {
+      if (cueEl) cueEl.classList.remove('cue');
+      if (target) target.classList.add('cue');
+      cueEl = target;
+    }
+    [el.next, el.nextTop].forEach(function (b) { b.classList.toggle('go', done); });
+    placePill(done, target);
+  }
+  function placePill(done, target) {
+    if (!pill) {
+      pill = h('div', { class: 'cue-pill', hidden: true, 'aria-live': 'polite' });
+      document.body.appendChild(pill);
+    }
+    pill.innerHTML = '';
+    var fbFresh = said && Date.now() - said.at < 9000 && !inView(el.feedback);
+    if (fbFresh) pill.appendChild(h('p', { class: 'cue-msg ' + said.kind, text: said.text }));
+    if (done && !inView(el.next) && !inView(el.nextTop)) {
+      pill.appendChild(h('button', { type: 'button', class: 'cue-go', text: STEPS[state.step + 1] && STEPS[state.step + 1].kind === 'results' ? 'See results →' : 'Next →',
+        onclick: function () { el.next.click(); } }));
+    } else if (target && !inView(target)) {
+      var below = target.getBoundingClientRect().top > 0;
+      pill.appendChild(h('button', { type: 'button', class: 'cue-to', text: 'Your next move ' + (below ? '↓' : '↑'), onclick: function () {
+        try { target.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' }); } catch (e) { target.scrollIntoView(); }
+      } }));
+    }
+    pill.hidden = !pill.children.length;
+    if (fbFresh) setTimeout(cueSoon, 9100 - (Date.now() - said.at));
+  }
+  function watchCues() {
+    var mo = new MutationObserver(cueSoon);
+    mo.observe(el.stage, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled', 'hidden'] });
+    mo.observe(el.next, { attributes: true, attributeFilter: ['disabled', 'hidden'] });
+    document.addEventListener('input', function (ev) {
+      if (ev.target && ev.target.classList && ev.target.classList.contains('prog-range')) ev.target.setAttribute('data-moved', '1');
+      cueSoon();
+    }, true);
+    document.addEventListener('click', cueSoon, true);
+    window.addEventListener('scroll', cueSoon, { passive: true });
+    window.addEventListener('resize', cueSoon);
+  }
+
+  /* a direction: what to do now, beside the thing to do it to */
+  function todo(text) { return h('p', { class: 'todo', text: text }); }
 
   function rng(seed) {
     var a = seed >>> 0;
@@ -596,7 +707,7 @@ var App = (function () {
     help.addEventListener('click', function () {
       tool.set([]);
       copy.innerHTML = '';
-      copy.appendChild(h('p', { class: 'muted', text: 'The right arrows. Copy them onto your drawing, then press Check:' }));
+      copy.appendChild(todo('The right arrows. Copy them onto your drawing, then press Check.'));
       copy.appendChild(h('div', { class: 'mol-wrap small' }, [Arrows.figure(scene, scene.arrows.map(function (a) { return { from: a.from[0], to: a.to[0] }; }),
         { label: scene.title + ': the right curved arrows' })]));
       copy.hidden = false;
@@ -1043,6 +1154,7 @@ var App = (function () {
     }
 
     [el.next, el.nextTop].forEach(function (b) { b.addEventListener('click', function () { goTo(state.step + 1); }); });
+    watchCues();
     [el.back, el.backTop].forEach(function (b) { b.addEventListener('click', function () { goTo(state.step - 1); }); });
 
     if (preview) { goTo(state.step); return; }
@@ -1052,7 +1164,7 @@ var App = (function () {
 
   /* Everything the step files need. */
   var U = {
-    h: h, say: say, panel: panel, carbonName: carbonName, capFirst: capFirst, predictCard: predictCard, reveal: reveal, verdict: verdict, chipRow: chipRow, def: def,
+    h: h, say: say, todo: todo, cue: cueSoon, cueNow: cue, stepIndex: function () { return state.step; }, panel: panel, carbonName: carbonName, capFirst: capFirst, predictCard: predictCard, reveal: reveal, verdict: verdict, chipRow: chipRow, def: def,
     molCard: molCard, rxn: rxn, slider: slider, viewerBox: viewerBox, energyBox: energyBox, arrowBox: arrowBox, playBox: playBox, chainBox: chainBox, scenesFor: scenesFor,
     choiceRow: choiceRow, showArea: showArea, shuffle: shuffle, rng: rng, hash: hash, figure: figure,
     complete: complete, progress: progress, persist: persist,

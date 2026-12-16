@@ -86,9 +86,20 @@ const fakeLMS = () => {
       process.exit(1);
     }
     await snap(id);
+    /* a finished step: Next wears the cue colour, and nothing else does */
+    await page.waitForTimeout(60);
+    expect(await page.$eval('#next', (n) => n.classList.contains('go')), id + ': Next is not in the cue colour once the step is done');
+    expect(!(await page.$('#stage .cue')), id + ': something besides Next is cued once the step is done');
     await page.click(++nexts % 2 ? '#nextTop' : '#next');
     const [bottom, top] = [await page.isDisabled('#next'), await page.isDisabled('#nextTop')];
     expect(bottom === top, 'top and bottom Next disagree on ' + (await stepId()));
+    /* a new step: one thing to do next is cued (results excepted) */
+    await page.waitForTimeout(60);
+    const fresh = await stepId();
+    if (fresh !== 'results' && !(await page.$eval('#next', (n) => n.classList.contains('go')))) {
+      const n = (await page.$$('.cue')).length;
+      expect(n === 1, fresh + ': ' + n + ' controls cued at the start (want 1)');
+    }
   }
   async function good(what) { const c = await fbClass(); expect(c.includes('good'), what + ': ' + (await feedback())); }
   async function bad(what) { const c = await fbClass(); expect(c.includes('bad'), what + ' was accepted: ' + (await feedback())); }
