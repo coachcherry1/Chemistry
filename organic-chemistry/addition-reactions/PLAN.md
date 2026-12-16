@@ -1,6 +1,6 @@
 # Addition reactions of alkenes: plan for six SCORM packages (organic chemistry elective, Klein chapter 8)
 
-Status: **draft for the teacher's review (2026-12-16). Nothing is built yet.** Where this plan and the teacher's answers
+Status: **approved by the teacher with the answers below (2026-12-16); module 2 is built first.** Where this plan and the teacher's answers
 disagree, the answers win.
 
 ## The teacher's answers so far
@@ -9,6 +9,16 @@ disagree, the answers win.
    the way to separate them. The modules follow the intermediate, not Klein's section order.
 2. **Hydroboration-oxidation:** Klein's mechanism for the oxidation step is beyond the scope of the class. Hydroboration
    is explained by the difference in electronegativity between B and H, which explains how the π bond attacks.
+3. **Arrows are graded after the predictions.** A mechanism is met first as a prediction (ungraded, with feedback, Show me
+   after three misses); after that, drawing its arrows is graded (first Check counts) in the checkpoints.
+4. **Catalysts and equilibrium arrows (⇌) are in** this time (the arrow-pushing activity left them out): a catalyst gives a
+   lower hill and is given back; ⇌ where Klein uses it (temperature, dilute or concentrated acid, hydration's mechanism).
+5. **No tosylates** (not covered): synthesis moves a Br or a π bond, never an OH by way of a tosylate.
+6. **The review module counts** (its score is a grade, best of the retakes).
+7. **Hydroboration also gets the steric reason:** electronegativity first, then "B and its groups are bigger than H, so B
+   fits at the less crowded carbon", with the clash drawn.
+8. **The Past AP Chem MCQs folder is for AP questions only.** Organic questions keep the house format (CLAUDE.md updated).
+   Questions 6 to 12 below were not answered: their defaults stand.
 
 ## What the course covers (from the teacher's marked copy of Klein, 4th edition, chapter 8)
 
@@ -42,7 +52,7 @@ homogeneous catalysts and asymmetric hydrogenation (pp. 385 to 388) or in the hy
 | 3 | `bridged-additions-scorm/` | Through a bridge: bromonium ion, halohydrin, mercurinium ion, protonated epoxide; anti, no rearrangement | 9 (4 + 5) from about 30 | about 40 min |
 | 4 | `one-step-additions-scorm/` | In one step: hydroboration-oxidation, hydrogenation, OsO₄ and KMnO₄ (syn), ozonolysis | 9 (4 + 5) from about 30 | about 35 min |
 | 5 | `addition-synthesis-scorm/` | Predicting products and planning a synthesis, with chapter 7 | 10 (5 + 5) from about 32 | about 35 min |
-| 6 | `addition-review-scorm/` | Mixed practice test review: chapters 7 and 8 interleaved | 30 a run from about 90 | about 45 min |
+| 6 | `addition-review-scorm/` | Mixed practice test review: chapters 7 and 8 interleaved (counted) | 30 a run from about 90 | about 45 min |
 
 **Modular:** each package stands alone in Schoology (its own score, about one class period or one homework), and
 together they spiral: every module opens with retrieval of the earlier ones and of chapters 6 and 7. Modules 2, 3 and 4
@@ -289,9 +299,10 @@ ketones (2).
 3. **Hydroboration: B is δ+, H is δ−.** Words: "H (2.1) is more electronegative than B (2.0), so the B–H bond's electrons sit
    toward H: H is δ−, B is δ+ and has an empty p orbital. The π bond attacks the B; at the same moment an H moves, with its
    electrons, to the other carbon. As the π bond leaves, that carbon becomes δ+; the more substituted carbon holds δ+ better, so
-   the H goes there and the B to the less substituted carbon." Picture: the B–H bond shaded toward H with δ labels; the empty p
-   orbital; the step in Klein's brackets with δ+ on the more substituted carbon; played in 3D on one face. Then the same rule
-   as HBr: the electrophile (H⁺ there, B here) goes to the less substituted carbon.
+   the H goes there and the B to the less substituted carbon. Sterics agree: B and its groups are bigger than H, so B fits at the
+   less crowded carbon." Picture: the B–H bond shaded toward H with δ labels; the empty p orbital; the step in Klein's brackets
+   with δ+ on the more substituted carbon; played in 3D on one face; the other orientation tried, its clash glowing red. Then the
+   same rule as HBr: the electrophile (H⁺ there, B here) goes to the less substituted carbon.
 4. **Oxidation: OH where B was.** Words: "H₂O₂, NaOH replaces the B with OH in the same place. Overall: anti-Markovnikov, syn
    addition of H and OH." Picture: B swaps for OH (no mechanism, the teacher's scope); 1-methylcyclohexene gives
    trans-2-methylcyclohexanol, both enantiomers.
@@ -409,28 +420,27 @@ non-Markovnikov. Spelling as elsewhere (colour, centre), "favorable" kept in Kle
 
 ## Multiple-choice questions
 
-Before any checkpoint, pool or review question is written, the teacher's rule applies: read the past AP Chemistry multiple-choice
-exams in the Drive folder **Past AP Chem MCQs** for format and the way wrong choices are built (organic keeps its own level and
-words), check with `tools/mc_overlap.py`, and report in chat. Nothing from the exams is committed.
+The Past AP Chem MCQs folder is for AP questions only (the teacher). These are organic questions in the house format: a short
+drawn stimulus, one question, four parallel choices of about the same length (structures as choices where the answer is a
+structure, as in Klein's ACS-style problems, none copied), every wrong choice one named error with its own feedback line, the
+right answer never the longest sentence.
 
 ## Questions for the teacher (defaults in brackets)
 
 1. **Six modules in this order** (carbocation, bridge, one step), not Klein's? [yes]
-2. **Graded arrow drawings:** one per checkpoint 2 in modules 2 to 4, first Check counts, as in the arrow-pushing activity, or
-   arrows ungraded as in the SN1/SN2 activity? [one each]
+2. **Graded arrow drawings:** answered: graded after the predictions (answer 3).
 3. **Drawn or only shown:** students draw HX, rearrangements, hydration, the bromonium ion and its opening, the mercurinium ion
    and its opening, the protonated epoxide's opening and the hydroboration step; epoxidation, the osmate ester and the ozonide are
    played but not drawn; the oxidation step, NaBH₄ and the peroxide radicals are never shown. [as listed]
-4. **Hydroboration:** electronegativity only, or also Klein's steric reason in one line? [electronegativity only]
-5. **Catalysts and ⇌:** the arrow-pushing activity left both out. Here "acid-catalyzed" and "catalytic" are reaction names. A
-   lower hill with the metal (one picture), and ⇌ only in the temperature and dilute-or-concentrated steps? [yes]
+4. **Hydroboration:** answered: electronegativity and sterics (answer 7).
+5. **Catalysts and ⇌:** answered: in (answer 4).
 6. **Not named:** the Hammond postulate (the more stable carbocation simply has the lower hill). [not named]
 7. **Vocabulary only, never asked:** diborane, homogeneous catalysts, asymmetric hydrogenation. [Vocabulary only]
-8. **Tosylates** (Klein moves an OH by way of a tosylate in 8.15): taught in your chapter 7? [left out: Br and π bonds only]
+8. **Tosylates:** answered: not covered, left out (answer 5).
 9. **Other nucleophiles** (an alcohol opening a bridge, methanol in place of water: Klein 8.15, 8.17, 8.26). [left out]
 10. **Names:** the class style of the earlier activities (pent-2-ene, butan-2-ol), with Klein's 2-pentene shown once? [yes]
-11. **The review module:** practice only like the midterm review, or counted? 30 questions a run, a new draw on each retake,
-    about a third chapter 7, the short lock after a wrong submit? [practice only; yes to the rest]
+11. **The review module:** answered: counted (answer 6); 30 questions a run, a new draw on each retake, about a third chapter 7,
+    the short lock after a wrong submit [defaults].
 12. **Everyday hooks** as short ungraded cards (polystyrene, margarine and trans fats, antifreeze)? [yes]
 
 ## Build order

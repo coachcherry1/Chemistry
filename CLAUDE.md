@@ -100,15 +100,17 @@ click, with no Submit answer button. Bring a package up to the rules when you ne
 - Answers are computed from the model, never typed twice, and the validator checks them.
 - Every package also runs as a plain web page (see **Web version** below).
 - Built zips are committed in `dist/`. Branch for new work; don't open a PR unless asked.
-- **Study past AP multiple choice before writing any multiple-choice question** (see **Writing multiple-choice
-  questions** below).
+- **Study past AP multiple choice before writing any AP chemistry multiple-choice question** (see **Writing
+  multiple-choice questions** below). Honors and organic questions do not use the AP folder.
 
 ## Writing multiple-choice questions (the teacher's rule, Dec 2026)
 
-Before writing any multiple-choice question, in any course and anywhere in this repository (a package's checkpoints or
-pools, a review set, a question bank, a worksheet, a replacement for one question), study past AP Chemistry multiple-choice
-questions first, then write. The past exams set the format and the way wrong choices are built for every course; for AP
-questions they also set the level and the skills. Honors and organic questions keep their own course's level and words.
+Before writing any AP chemistry multiple-choice question, anywhere in this repository (a package's checkpoints or pools,
+a review set, a question bank, a worksheet, a replacement for one question), study past AP Chemistry multiple-choice
+questions first, then write. The past exams set the format, the level, the skills and the way wrong choices are built.
+**The rule is for AP questions only** (the teacher, Dec 2026: the Past AP Chem MCQs folder is for AP multiple choice).
+Honors and organic questions keep the house format (four parallel choices, every wrong choice one named error with its
+own feedback, the right answer never the longest sentence) in their own course's level and words, without the folder.
 
 1. **Find them.** The teacher keeps the past exams in the Google Drive folder **Past AP Chem MCQs**: search Drive for that
    title with the Google Drive connector, then list every file in it (the teacher adds exams; some files are answer keys
