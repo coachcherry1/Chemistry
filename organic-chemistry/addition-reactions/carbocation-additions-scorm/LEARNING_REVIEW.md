@@ -1,0 +1,39 @@
+# Learning review
+
+## 2026-12-16: the build of zip v1 (SCHEMA 1), against the three checks
+
+Read from the code and the step structure as built, not from watching students.
+
+### 1. Write for a novice chemist
+
+- **Strong:** prerequisites named on the intro (module 1, carbocation stability, Klein's four patterns, chapter 5, SN1 and
+  E1, Le Châtelier). Every new word has a card where it is first used, with an example and a non-example, and stays in the
+  Vocabulary drawer. One idea per step: where the Br goes, then why, then the mechanism (worked, faded, alone), then faces.
+  The path questions in the builder are the mechanism in words, in the order it happens. Klein's step names are on every arrow
+  step. Feedback names the slip (the H on the wrong carbon, a missed shift, a wedge on a carbon that is not a chirality centre).
+- **Missing:** the builder's shift question offers every hydride or methyl shift next door, including from a CH₃ (which could
+  never help); a novice may not see at once which letters to consider.
+- **Proposed:** after the first build, the shift question could ask first "what would the carbocation become?" for one shift,
+  before offering the list. Not built: waiting for the teacher.
+
+### 2. Use the best cognitive science
+
+- **Strong:** a warm-up from memory (chapters 5 to 7 and module 1); predictions before every reveal (where the Br goes, which
+  carbocation is faster, faces, the shift, the alcohol, the water, the peroxides); say-it-back sentences after each idea;
+  checkpoints with the drawers hidden; graded arrows only after the predictions and ungraded practice (the teacher's rule);
+  no opt out anywhere; every wrong choice a named misconception with its own line; interleaving inside the module (the sort,
+  the five builds mix HX, H₃O⁺, a shift, peroxides and a symmetric alkene) and with chapter 7 (SN1's either face, E1's
+  dehydration as hydration run backwards); concrete examples on chains and rings.
+- **Missing:** spacing into later modules is planned (modules 3 to 6 warm-ups) but not yet built; the results page does not
+  yet suggest which step to revisit for a missed question.
+- **Proposed:** link each missed question's word card to the step that teaches it.
+
+### 3. Dual-code everything
+
+- **Strong:** every reaction is drawn from the model; the carbocation is drawn at every decision in the builder; the race shows
+  the two hills and where the molecules go; the 3D faces show the empty p orbital and the new bond on each face; the flask
+  shows the counts the slider changes; the chart is the unit's one picture. Students go both ways: words to picture (build the
+  product, decode a word) and picture to words (name the step, the addition, the intermediate).
+- **Missing:** the catalyst cycle is a labelled diagram rather than molecules.
+- **Proposed:** replace the cycle's boxes with the drawn species (H₃O⁺, the carbocation, the oxonium ion) once the bridge
+  module's drawings are in.

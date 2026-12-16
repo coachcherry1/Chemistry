@@ -1,0 +1,187 @@
+/* words.js: the vocabulary of the whole unit, written once.
+ *
+ * The teacher asked for vocabulary taught the way it sticks (robust
+ * vocabulary instruction, Marzano's six steps, the Frayer model, word
+ * parts, dual coding, spaced retrieval). Every word here has:
+ *   t       the word, exactly as Klein writes it
+ *   mod     the module that teaches it (0: a word from chapters 5 to 7, recalled)
+ *   d       its meaning in plain words
+ *   parts   its word parts, where they help (hydro-, -onium, syn, anti ...)
+ *   ex      a picture of an example (an app.js figure, drawn from the model),
+ *           exText what to look at in it
+ *   non     a picture of a non-example, nonText why it is not one
+ *   klein   one sentence in Klein's words
+ * A step shows a word card where the word is first needed (App.U.wordCard);
+ * the Vocabulary drawer lists this module's words first, then earlier
+ * modules', then the recalled ones. tools/validate.js checks every word of a
+ * module has a card in its steps, a picture, and at least four more uses.
+ */
+
+var Words = (function () {
+  'use strict';
+
+  var W = {
+    /* ---------------------------------------- recalled (chapters 5 to 7) */
+    carbocation: { t: 'Carbocation', mod: 0,
+      d: 'A carbon with only three bonds and a + charge. It is flat, with an empty p orbital above and below. 3° is more stable than 2°, and 2° more than 1°, because alkyl groups are electron-donating.',
+      ex: { cation: ['mp', 'HBr'] }, exText: 'The C⁺ has three bonds and an empty p orbital: a 3° carbocation.',
+      non: { smiles: 'CC(C)C', name: '2-methylpropane' }, nonText: 'Every carbon has four bonds: no carbocation.' },
+    nucleophile: { t: 'Nucleophile', mod: 0,
+      d: 'Something electron rich that attacks an electrophile with a pair of electrons: a lone pair, or a π bond.',
+      parts: 'nucleo- (the nucleus, which is positive) + -phile (loving): it seeks out a positive charge.',
+      ex: { smiles: '[Br-]', name: 'Br⁻' }, exText: 'Br⁻ attacks a carbocation with a lone pair.',
+      non: { cation: ['mp', 'HBr'], caption: 'a carbocation' }, nonText: 'A carbocation is electron poor: it is attacked, it does not attack.' },
+    electrophile: { t: 'Electrophile', mod: 0,
+      d: 'Something electron poor that is attacked by a nucleophile: an H⁺, a carbocation.',
+      parts: 'electro- (electrons) + -phile (loving): it seeks out electrons.',
+      ex: { cation: ['mp', 'HBr'], caption: 'a carbocation' }, exText: 'A C⁺ is short of electrons.',
+      non: { smiles: '[Br-]', name: 'Br⁻' }, nonText: 'Br⁻ has electrons to give: it is a nucleophile.' },
+    hydrideShift: { t: 'Hydride shift', mod: 0,
+      d: 'A carbocation rearrangement: an H on the carbon next to the C⁺ moves over with its pair of electrons, making a more stable carbocation.',
+      parts: 'hydride: H with a pair of electrons (H⁻).',
+      ex: { mech: ['m3b1', 'HCl', 1] }, exText: 'The H moves with its pair: the 2° carbocation becomes 3°.',
+      non: { mech: ['dm33b1', 'HBr', 1] }, nonText: 'Here a CH₃ moves instead: a methyl shift.' },
+    methylShift: { t: 'Methyl shift', mod: 0,
+      d: 'A carbocation rearrangement: a CH₃ on the carbon next to the C⁺ moves over with its pair of electrons, making a more stable carbocation.',
+      ex: { mech: ['dm33b1', 'HBr', 1] }, exText: 'A CH₃ moves with its pair: the 2° carbocation becomes 3°.',
+      non: { mech: ['m3b1', 'HCl', 1] }, nonText: 'Here an H moves: a hydride shift.' },
+    regioselective: { t: 'Regioselective', mod: 0,
+      d: 'More than one product could form, differing in where the groups go, and one of them is major.',
+      parts: 'regio- (region: where) + selective (one is chosen over the other).',
+      ex: { rxn: ['propene', 'HBr'], product: true }, exText: 'Br could go on either carbon; it goes on C2.',
+      non: { rxn: ['chx', 'HBr'], product: true }, nonText: 'Both ends of the C=C are alike: only one product can form, so there is nothing to select.' },
+    chiralityCentre: { t: 'Chirality centre', mod: 0,
+      d: 'A carbon with four different groups. Klein calls it a chiral center.',
+      ex: { smiles: 'CC(Br)CC', name: '2-bromobutane' }, exText: 'C2 carries H, Br, CH₃ and CH₂CH₃: four different groups.',
+      non: { smiles: 'CC(C)(C)Br', name: '2-bromo-2-methylpropane' }, nonText: 'C2 carries three CH₃ groups: not four different groups.' },
+    enantiomers: { t: 'Enantiomers', mod: 0,
+      d: 'Two molecules that are mirror images and cannot be laid on top of each other.',
+      ex: { products: ['but1', 'HCl'] }, exText: 'The two 2-chlorobutanes are mirror images.',
+      non: { products: ['mp', 'HCl'] }, nonText: 'No chirality centre: one compound, no mirror-image partner.' },
+    racemic: { t: 'Racemic mixture', mod: 0,
+      d: 'Equal amounts of a pair of enantiomers. A flat carbocation is attacked from either face equally, so a new chirality centre comes out both ways.',
+      ex: { products: ['but1', 'HBr'] }, exText: 'Both enantiomers of 2-bromobutane, in equal amounts.',
+      non: { products: ['mp', 'HBr'] }, nonText: 'No new chirality centre: one product, not a mixture.' },
+    protonTransfer: { t: 'Proton transfer', mod: 0,
+      d: 'Klein’s pattern in which an H moves from one atom to another without its electrons (H⁺). Two curved arrows.',
+      ex: { mech: ['mp', 'HBr', 0] }, exText: 'The π bond takes the H; the H–Br bond’s pair goes to Br.',
+      non: { mech: ['mp', 'HBr', 1] }, nonText: 'One arrow, from a lone pair to a C⁺: a nucleophilic attack.' },
+    nucAttack: { t: 'Nucleophilic attack', mod: 0,
+      d: 'Klein’s pattern in which a nucleophile (a lone pair or a π bond) makes a new bond to an electrophile. One curved arrow.',
+      ex: { mech: ['mp', 'HBr', 1] }, exText: 'A lone pair of Br⁻ makes a new bond to the carbocation.',
+      non: { mech: ['mp', 'HBr', 0] }, nonText: 'An H moves without its electrons: a proton transfer.' },
+    leChatelier: { t: 'Le Châtelier’s principle', mod: 0,
+      d: 'A system at equilibrium shifts to undo a change: add more of a reactant and more product forms; take one away and it re-forms.',
+      ex: { viz: 'eqMini', water: 0.9 }, exText: 'Lots of water: mostly alcohol.',
+      non: { viz: 'eqMini', water: 0.1 }, nonText: 'Little water: mostly alkene.' },
+
+    /* -------------------------------------------- module 1 (alkenes) */
+    addition: { t: 'Addition reaction', mod: 1,
+      d: 'Two groups add across a double bond: the π bond breaks and two new σ bonds form.',
+      ex: { rxn: ['propene', 'HBr'], product: true }, exText: 'H and Br add across the C=C.',
+      non: { text: 'An elimination (chapter 7) is the reverse: two groups leave and a π bond forms.' }, nonText: '' },
+    vinylic: { t: 'Vinylic carbon', mod: 1,
+      d: 'A carbon of the C=C double bond. Every alkene has two.',
+      ex: { alk: 'mp', hot: 'vinylic' }, exText: 'The two carbons of the double bond (blue).',
+      non: { alk: 'mp', hot: 'methyls' }, nonText: 'These carbons are bonded to a vinylic carbon, but they are not in the C=C.' },
+    substitution: { t: 'Degree of substitution', mod: 1,
+      d: 'How many carbons are attached to the two vinylic carbons: monosubstituted (1) up to tetrasubstituted (4). The more substituted alkene is chapter 7’s Zaitsev product.',
+      ex: { alk: 'mb2', hot: 'vinylic' }, exText: '2-methylbut-2-ene: three carbons on the C=C, trisubstituted.',
+      non: { alk: 'propene', hot: 'vinylic' }, nonText: 'Propene: one carbon on the C=C, monosubstituted.' },
+    hydrohalogenation: { t: 'Hydrohalogenation', mod: 1,
+      d: 'Adding H and X (Cl, Br or I) across a C=C, with HX.',
+      parts: 'hydro- (H) + halogen + -ation (a process): adding H and a halogen.',
+      ex: { rxn: ['propene', 'HBr'], product: true }, exText: 'H and Br add.',
+      non: { rxn: ['mb2', 'H3O'], product: true }, nonText: 'H and OH add: hydration, not hydrohalogenation.' },
+    hydration: { t: 'Hydration', mod: 1,
+      d: 'Adding water, H and OH, across a C=C: an alcohol forms.',
+      parts: 'hydr- (water, as in hydrate) + -ation: adding water. Not hydrogenation, which adds H₂.',
+      ex: { rxn: ['mb2', 'H3O'], product: true }, exText: 'H and OH add: an alcohol.',
+      non: { rxn: ['propene', 'HBr'], product: true }, nonText: 'H and Br add: hydrohalogenation.' },
+    intermediate: { t: 'Intermediate', mod: 1,
+      d: 'A species made in one step of a mechanism and used up in a later step. It is never the product. The carbocation is the intermediate of this module.',
+      parts: 'inter- (between): it comes between the reactants and the products.',
+      ex: { cation: ['mp', 'HBr'] }, exText: 'The carbocation: made in step 1, used up in step 2.',
+      non: { iso: ['mp', 'HBr', 0] }, nonText: 'The product: it is what is left at the end.' },
+
+    /* ---------------------------------------- module 2 (carbocations) */
+    regiochemistry: { t: 'Regiochemistry', mod: 2,
+      d: 'Where the groups end up: which carbon of the C=C gets which group.',
+      parts: 'regio- (region: where) + chemistry.',
+      ex: { pair: [{ smiles: 'CC(Br)C', name: '2-bromopropane' }, { smiles: 'BrCCC', name: '1-bromopropane' }], captions: ['Br on C2', 'Br on C1'] },
+      exText: 'The two possible products of propene and HBr differ only in where the Br is.',
+      non: { products: ['but1', 'HBr'] }, nonText: 'These two differ in their faces (wedge or dash), not in where the Br is: that is stereochemistry.' },
+    markovnikov: { t: 'Markovnikov addition', mod: 2,
+      d: 'The halogen (or OH) goes to the more substituted carbon of the C=C, and the H goes to the carbon that already has more H atoms, because that path makes the more stable carbocation.',
+      parts: 'Markovnikov: the Russian chemist who saw the pattern in 1869.',
+      ex: { rxn: ['mp', 'HBr'], product: true }, exText: 'The Br goes to the more substituted carbon.',
+      non: { rxn: ['mp', 'HBrROOR'], product: true }, nonText: 'With peroxides the Br goes to the less substituted carbon: anti-Markovnikov.',
+      klein: 'Hydrohalogenation is regioselective: the halogen is generally installed at the more substituted position (Markovnikov addition).' },
+    antiMarkovnikov: { t: 'Anti-Markovnikov addition', mod: 2,
+      d: 'The halogen (or OH) goes to the less substituted carbon of the C=C: the opposite of Markovnikov.',
+      parts: 'anti- (against) + Markovnikov.',
+      ex: { rxn: ['mp', 'HBrROOR'], product: true }, exText: 'HBr with peroxides: the Br goes to the less substituted carbon.',
+      non: { rxn: ['mp', 'HBr'], product: true }, nonText: 'HBr alone: Markovnikov.',
+      klein: 'In the presence of peroxides, addition of HBr proceeds via an anti-Markovnikov addition.' },
+    peroxide: { t: 'Peroxide (ROOR)', mod: 2,
+      d: 'A compound with two O atoms bonded to each other. Its weak O–O bond starts a different path for HBr (chapter 10), with Br going to the less substituted carbon.',
+      parts: 'per- (extra) + oxide: one O more than usual, O–O.',
+      ex: { smiles: 'CC(C)(C)OOC(C)(C)C', name: 'a peroxide (ROOR)' }, exText: 'Two O atoms bonded to each other.',
+      non: { smiles: 'CCOCC', name: 'an ether (ROR)' }, nonText: 'One O between the carbons: not a peroxide.' },
+    acidHydration: { t: 'Acid-catalyzed hydration', mod: 2,
+      d: 'Water adds across a C=C (H and OH) with an acid catalyst (H₃O⁺, made from H₂O and H₂SO₄): Markovnikov, through a carbocation.',
+      parts: 'acid-catalyzed (sped up by an acid that is given back) + hydration (adding water).',
+      ex: { rxn: ['mb2', 'H3O'], product: true }, exText: 'The OH goes to the more substituted carbon.',
+      non: { rxn: ['mb2', 'HCl'], product: true }, nonText: 'HCl adds H and Cl: hydrohalogenation.' },
+    catalyst: { t: 'Catalyst', mod: 2,
+      d: 'Something that speeds a reaction up and is given back unchanged at the end. In acid-catalyzed hydration, H₃O⁺ gives an H⁺ in step 1 and gets one back in step 3.',
+      ex: { viz: 'cycle' }, exText: 'The H⁺ (red) goes in and comes back out.',
+      non: { text: 'HBr is used up: its H and Br both end up in the product, so it is a reagent, not a catalyst.' }, nonText: '' },
+    oxonium: { t: 'Oxonium ion', mod: 2,
+      d: 'An O with three bonds and a + charge. In hydration, water attacks the carbocation and makes one; a proton transfer then turns it into the alcohol.',
+      parts: 'ox- (oxygen) + -onium (a positive ion, as in ammonium).',
+      ex: { smiles: 'CC(C)(C)[OH2+]', name: 'an oxonium ion', mechStyle: true }, exText: 'The O has three bonds and a + charge.',
+      non: { smiles: 'CC(C)(C)O', name: '2-methylpropan-2-ol' }, nonText: 'The alcohol: the O has two bonds and no charge.' }
+  };
+
+  var ORDER = Object.keys(W);
+
+  function get(id) {
+    var w = W[id];
+    if (!w) throw new Error('No word ' + id);
+    return w;
+  }
+
+  /* The Vocabulary drawer: this module's words, then earlier modules', then
+     the words recalled from chapters 5 to 7. */
+  function glossary(mod) {
+    var box = document.createElement('div');
+    box.className = 'glossary';
+    var groups = [
+      { head: 'This module', ids: ORDER.filter(function (k) { return W[k].mod === mod; }) },
+      { head: 'Earlier modules', ids: ORDER.filter(function (k) { return W[k].mod > 0 && W[k].mod < mod; }) },
+      { head: 'From chapters 5 to 7', ids: ORDER.filter(function (k) { return W[k].mod === 0; }) }
+    ];
+    groups.forEach(function (g) {
+      if (!g.ids.length) return;
+      var h4 = document.createElement('h4');
+      h4.textContent = g.head;
+      box.appendChild(h4);
+      var dl = document.createElement('dl');
+      dl.className = 'vocab';
+      g.ids.forEach(function (k) {
+        var w = W[k];
+        var dt = document.createElement('dt');
+        dt.textContent = w.t;
+        var dd = document.createElement('dd');
+        dd.textContent = w.d + (w.parts ? ' (' + w.parts + ')' : '');
+        dl.appendChild(dt);
+        dl.appendChild(dd);
+      });
+      box.appendChild(dl);
+    });
+    return box;
+  }
+
+  return { W: W, ORDER: ORDER, get: get, glossary: glossary };
+})();

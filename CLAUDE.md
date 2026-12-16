@@ -66,12 +66,13 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `organic-chemistry/configurations-stereoisomerism/chirality-no-meso-scorm/` | Same, without meso compounds, for a weaker group |
 | `organic-chemistry/reactivity-mechanisms/arrow-pushing-scorm/` | Klein 6, before SN1/SN2: bond breaking and making, ΔG, energy diagrams, nucleophiles and electrophiles, drawing curved arrows, the four patterns, a final check (about 55 min) |
 | `organic-chemistry/substitution-elimination/substitution-elimination-scorm/` | SN1, SN2, E1 and E2: reagent function, mechanisms with curved arrows, regio- and stereochemistry, rings, predicting products (about 50 min) |
+| `organic-chemistry/addition-reactions/carbocation-additions-scorm/` | Klein 8.5 to 8.6, module 2 of 6: HX, HBr with peroxides and acid-catalyzed hydration, through a carbocation: Markovnikov by the more stable carbocation (a race over two hills), Mechanisms 8.1 and 8.2 worked, faded and alone, either face in 3D, hydride and methyl shifts, dilute or concentrated acid, the product builder, word cards (about 35 min). The unit's plan is `organic-chemistry/addition-reactions/PLAN.md` |
 
-**Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages and the AP midterm review contains em
+**Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, the addition-reactions packages, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages and the AP midterm review contains em
 dashes (the Lewis, resonance and drawing-tool validators allow them). The mass spec, IR + mass spec, NMR,
 naming, acids and ionization energy packages still load a browser save inside an LMS when
 `cmi.suspend_data` is empty (fixed in IR, Newman, chairs, chirality, Lewis and resonance). Only Newman,
-chairs, chirality, SN1/SN2, arrow pushing, mole conversions, the formula packages, the two balancing packages, predicting products, net ionic equations, the two nuclear packages and the AP midterm review have `tools/layout.js`. The acetone kinetics lab still grades a choice on the
+chairs, chirality, SN1/SN2, arrow pushing, the addition-reactions packages, mole conversions, the formula packages, the two balancing packages, predicting products, net ionic equations, the two nuclear packages and the AP midterm review have `tools/layout.js`. The acetone kinetics lab still grades a choice on the
 click, with no Submit answer button. Bring a package up to the rules when you next change it.
 
 ## House rules
@@ -546,6 +547,39 @@ not the full page.
   after it as the products (`layoutP`), so lone pairs and charges never hop. The Part 1 pictures use the same beats.
 - **Files:** `chem.js`, `scenes.js`, `judge.js`, `render.js`, `arrows.js`, `energy.js`, `picker.js`, `quiz.js`, `scorm.js`,
   `app.js`, `steps1.js` (Parts 1-2), `steps2.js` (Parts 3-4).
+
+## addition-reactions unit (Klein chapter 8; six modules, module 2 built, zip v1, SCHEMA 1)
+
+- **The plan** is `organic-chemistry/addition-reactions/PLAN.md` (approved with the teacher's answers at its top; they win).
+  Six packages: 1 alkenes and addition (8.1 to 8.4), 2 through a carbocation (8.5, 8.6), 3 through a bridge (8.10, 8.7,
+  8.11), 4 in one step (8.8, 8.9, 8.12, 8.13), 5 predicting products and synthesis (8.14, 8.15), 6 a mixed test review of
+  chapters 7 and 8 (counted). Only module 2 (`carbocation-additions-scorm/`) is built so far.
+- **The teacher's organizing idea: carbocation, bridge or one step.** Modules follow the intermediate, not Klein's section
+  order; `chart.js` draws the three-path chart (a drawer on every step, filled to the current module) and the builder asks
+  the path first. HBr with peroxides is the one exception (no carbocation, anti-Markovnikov, radicals left to chapter 10).
+- **Teacher's answers (Dec 2026):** arrows are graded once students have made their predictions (graded drawings in the
+  checkpoints, first Check counts); catalysts and ⇌ are in this time; no tosylates; the review module counts; hydroboration
+  is explained by B and H electronegativity, with sterics too, and Klein's oxidation mechanism is out of scope. The Past AP
+  Chem MCQs folder is for AP questions only.
+- **One code base:** every file in `src/js` except `config.js`, `pkg.js`, `steps.js` and `quiz.js`, and the four tools, are
+  identical across the unit's packages; each validator fails if one differs. Copy a fix to every package.
+- **The model (`add.js`):** from an alkene SMILES (`alkenes.js`, textbook names checked) and a reagent key: the path, the
+  carbon that takes the H (the more substituted carbocation; a tie is flagged and kept out), the shift (`React.bestShift`
+  from the SN1/SN2 activity), the product and every stereoisomer (`isomers`), `same()` and `sameSet()` comparing compounds
+  by graph isomorphism with CIP labels (meso pairs match). `amech.js` builds Klein's mechanism scenes; `play.js` now lets a π
+  bond attack an atom through the scene's `via` end. The validator checks 13 of Klein's examples and plays every mechanism.
+- **Vocabulary (the teacher's emphasis):** `words.js` holds the unit's words (meaning, word parts, example and non-example
+  drawn from the model, Klein's sentence, the module that teaches it). Each module word has a card in its steps
+  (`U.wordCard`), a say-it-back sentence (`U.sayBack`), a vocabulary question in every checkpoint core, and at least four
+  more uses (the validator counts). Results show the cards of the words in missed questions.
+- **The builder (`builder.js`):** the student follows the path (which path, which carbon takes the H, any shift from a
+  lettered carbon, then wedge, dash or in the page and + enantiomer); Check names the slip. Worked, faded, then alone in
+  lessons; graded builds in checkpoints. Wrong choices in checkpoints are named errors (regiochemistry reversed, a shift
+  missed or invented, the enantiomer missing, an enantiomer added to one product, the wrong reagent).
+- **Module 2:** 15 steps in 2 parts; 9 graded (4 + 5) from 35; core groups (one of each list at random): a why question, a
+  vocabulary question and a graded drawing in checkpoint 1; a graded build, a graded drawing, a why and a vocabulary
+  question in checkpoint 2. No lesson reaction (`PKG.LESSON`) is ever asked. SCORM ids `ADDCATION_*`, save key
+  `addition-m2-carbocation-state`.
 
 ## buffer-beaker-demo (zip v1; the teacher's smartboard tool, no score)
 

@@ -1,0 +1,274 @@
+/* tools/validate.js: chemistry, teaching and item-bank checks for one package
+ * of the addition-reactions unit. Run after ANY edit.
+ *
+ *   node tools/validate.js
+ *
+ * Exits non-zero if the package would teach something that disagrees with
+ * its own model or with the textbook, or breaks a house rule:
+ *   - an alkene whose computed name differs from the textbook's;
+ *   - an addition product that differs from Klein's own examples (typed
+ *     again below), a played mechanism whose arrows make something other
+ *     than the model's product, a reaction with an ambiguous regiochemistry
+ *     or (through a carbocation) more than one new chirality centre;
+ *   - a prediction key or a quiz answer the model does not support, a wrong
+ *     choice without its own feedback line, a right answer that is the
+ *     longest sentence, a question naming a molecule without a picture, a
+ *     lesson reaction asked in a checkpoint;
+ *   - a module word without its card in the steps, a picture, or four more uses;
+ *   - an em dash anywhere, or a banned word (spontaneous, hyperconjugation,
+ *     Lewis acid or base, antiperiplanar, backside, Saytzeff, non-Markovnikov,
+ *     Hammond, chiral center outside its one Vocabulary mention);
+ *   - a shared file that differs from the same file in another package of the unit.
+ */
+const fs = require('fs');
+const path = require('path');
+
+global.window = { addEventListener() {}, matchMedia() { return { matches: false }; } };
+global.document = { addEventListener() {} };
+global.localStorage = { getItem() { return null; }, setItem() {}, removeItem() {} };
+const root = path.join(__dirname, '..');
+const src = path.join(root, 'src', 'js');
+const ORDER = ['geom.js', 'mol.js', 'name.js', 'layout.js', 'draw.js', 'react.js', 'build3d.js', 'viewer3d.js', 'mech.js', 'arrows.js', 'play.js',
+               'alkenes.js', 'add.js', 'amech.js', 'words.js', 'chart.js', 'viz.js', 'picker.js', 'config.js', 'scorm.js', 'quiz.js', 'pkg.js', 'app.js', 'builder.js', 'steps.js'];
+for (const f of ORDER) (0, eval)(fs.readFileSync(path.join(src, f), 'utf8'));
+
+const problems = [];
+const fail = (msg) => problems.push(msg);
+const name = (m) => Name.name(m);
+
+/* ------------------------------------------------------- shared files */
+
+const OWN = ['config.js', 'pkg.js', 'steps.js', 'quiz.js'];
+const unit = path.join(root, '..');
+for (const sib of fs.readdirSync(unit)) {
+  const other = path.join(unit, sib, 'src', 'js');
+  if (sib === path.basename(root) || !fs.existsSync(other)) continue;
+  for (const f of fs.readdirSync(src)) {
+    if (OWN.includes(f) || !fs.existsSync(path.join(other, f))) continue;
+    if (fs.readFileSync(path.join(src, f), 'utf8') !== fs.readFileSync(path.join(other, f), 'utf8')) fail(`shared file ${f} differs from ${sib}'s copy`);
+  }
+  for (const f of ['validate.js', 'answer-key.js', 'walkthrough.js', 'layout.js']) {
+    const a = path.join(root, 'tools', f), b = path.join(unit, sib, 'tools', f);
+    if (fs.existsSync(b) && fs.readFileSync(a, 'utf8') !== fs.readFileSync(b, 'utf8')) fail(`tools/${f} differs from ${sib}'s copy`);
+  }
+}
+for (const f of ORDER) if (!fs.existsSync(path.join(src, f))) fail('missing ' + f);
+
+/* ------------------------------------------------------------- names */
+
+for (const id of Object.keys(ALKENES)) {
+  const n = name(alk(id));
+  if (n !== ALKENES[id].name) fail(`${id}: computed name "${n}", textbook "${ALKENES[id].name}"`);
+}
+
+/* ------------------------------------------- the model against Klein */
+
+/* Klein, chapter 8: the products of his own examples, typed again. */
+const KLEIN = [
+  ['C=C(C)C', 'HBr', '2-bromo-2-methylpropane', 'one'],
+  ['C=CC', 'HBr', '2-bromopropane', 'one'],
+  ['C=C(C)C', 'HBrROOR', '1-bromo-2-methylpropane', 'one'],
+  ['C=CCC', 'HCl', '2-chlorobutane', 'racemic'],
+  ['C=CC(C)C', 'HCl', '2-chloro-2-methylbutane', 'one'],
+  ['C=CC(C)(C)C', 'HCl', '2-chloro-2,3-dimethylbutane', 'one'],
+  ['CC1=CCCCC1', 'HCl', '1-chloro-1-methylcyclohexane', 'one'],
+  ['CC=C(C)C', 'H3O', '2-methylbutan-2-ol', 'one'],
+  ['C=CC(C)(C)C', 'H3O', '2,3-dimethylbutan-2-ol', 'one'],
+  ['C=C1CCCCC1', 'H3O', '1-methylcyclohexanol', 'one'],
+  ['CC1=CCCCC1', 'H3O', '1-methylcyclohexanol', 'one'],
+  ['C1=CCCCC1', 'H3O', 'cyclohexanol', 'one'],
+  ['CC/C=C/CC', 'HCl', '3-chlorohexane', 'racemic']
+];
+for (const [s, k, want, outcome] of KLEIN) {
+  const a = Add.analyse(Mol.parse(s), k);
+  const got = name(Add.plain(a.product));
+  if (got !== want) fail(`Klein: ${s} + ${k} gave ${got}, Klein ${want}`);
+  if (a.outcome !== outcome) fail(`Klein: ${s} + ${k} outcome ${a.outcome}, Klein ${outcome}`);
+}
+/* Klein's two shifts, by kind */
+if ((Add.analyse(Mol.parse('C=CC(C)C'), 'HCl').shift || {}).kind !== 'H') fail('3-methylbut-1-ene + HCl should shift a hydride');
+if ((Add.analyse(Mol.parse('C=CC(C)(C)C'), 'HBr').shift || {}).kind !== 'CH3') fail('3,3-dimethylbut-1-ene + HBr should shift a methyl');
+/* a real tie is caught */
+if (!Add.analyse(Mol.parse('CC=CCC'), 'HBr').tie) fail('pent-2-ene + HBr should be flagged as a regiochemistry tie');
+/* same(): a meso pair, enantiomers, and the same compound drawn two ways */
+const rr = Mol.parse('C[C@@H](Br)[C@H](Br)C'), ss = Mol.parse('C[C@H](Br)[C@@H](Br)C'), rs = Mol.parse('C[C@@H](Br)[C@@H](Br)C'), sr = Mol.parse('C[C@H](Br)[C@H](Br)C');
+if (Add.same(rr, ss)) fail('same(): (R,R) and (S,S) are not the same compound');
+if (!Add.same(rs, sr)) fail('same(): the two drawings of meso-2,3-dibromobutane are one compound');
+if (!Add.same(Mol.parse('BrC(C)CC'), Mol.parse('CCC(C)Br'))) fail('same(): 2-bromobutane drawn two ways');
+
+/* ------------------------------------------------ every reaction used */
+
+const used = [];          /* [alk, key, where] */
+PKG.LESSON.forEach((r) => used.push([r[0], r[1], 'lesson']));
+const quizRx = [];
+function figRx(f, where) {
+  if (!f || typeof f !== 'object') return;
+  if (f.pair) f.pair.forEach((x) => figRx(x, where));
+  if (f.rxn) quizRx.push([f.rxn[0], f.rxn[1], where]);
+  if (f.products) quizRx.push([f.products[0], f.products[1], where]);
+  if (f.iso) quizRx.push([f.iso[0], f.iso[1], where]);
+  if (f.mech) quizRx.push([f.mech[0], f.mech[1], where]);
+  if (f.cation && f.cation[1]) quizRx.push([f.cation[0], f.cation[1], where]);
+}
+for (const k of Object.keys(QUIZZES)) {
+  for (const q of QUIZZES[k].pool) {
+    figRx(q.fig, q.id);
+    if (Array.isArray(q.choices)) q.choices.forEach((c) => figRx(c, q.id));
+    if (q.type === 'build') quizRx.push([q.alk, q.reagent, q.id]);
+    if (q.check && q.check.product) quizRx.push([q.check.product[0], q.check.product[1], q.id]);
+  }
+}
+const lessonKey = new Set(PKG.LESSON.map((r) => r[0] + '+' + r[1]));
+/* reactions a figure only shows as a word-card example are fine; questions must be new */
+for (const [a, k, where] of quizRx) {
+  if (lessonKey.has(a + '+' + k)) fail(`${where}: ${a} + ${k} is a lesson reaction asked in a checkpoint`);
+}
+for (const [a, k, where] of used.concat(quizRx)) {
+  if (!ALKENES[a]) { fail(`${where}: unknown alkene ${a}`); continue; }
+  const an = Add.analyse(alk(a), k);
+  if (an.tie) fail(`${where}: ${a} + ${k} has no clear regiochemistry`);
+  if (an.path === 'cation' && an.outcome === 'mixture') fail(`${where}: ${a} + ${k} makes more than one new chirality centre through a carbocation`);
+  /* the mechanism, played, makes the model's product */
+  if (an.path === 'cation') {
+    const chain = AMech.chain(alk(a), k);
+    const outs = chain.map((sc) => Play.outcome(sc));
+    const last = outs[outs.length - 1].products[0];
+    if (!Add.sameSkeleton(last, an.product)) fail(`${where}: the played mechanism of ${a} + ${k} makes ${name(Add.plain(last))}, the model ${name(Add.plain(an.product))}`);
+    /* step 1 makes the model's carbocation */
+    const c1 = outs[0].products[0];
+    if (!Add.sameSkeleton(c1, an.cation)) fail(`${where}: step 1 of ${a} + ${k} makes the wrong carbocation`);
+  }
+}
+
+/* --------------------------------------------------- figure sets */
+
+/* the compounds a choice figure stands for */
+function setOf(f) {
+  if (f.products) return Add.analyse(alk(f.products[0]), f.products[1]).isomers;
+  if (f.iso) return [Add.analyse(alk(f.iso[0]), f.iso[1]).isomers[f.iso[2] || 0]];
+  if (f.twice) { const m = Mol.parse(f.twice); const out = [m, Add.mirror(m)]; out.claimPair = true; return out; }
+  if (f.smiles) return [Mol.parse(f.smiles)];
+  if (f.alk) return [alk(f.alk)];
+  return null;
+}
+function checkProduct(id, choices, answer, target) {
+  const want = Add.analyse(alk(target[0]), target[1]).isomers;
+  choices.forEach((c, i) => {
+    const s = setOf(c);
+    if (!s) { fail(`${id}: choice ${i} is not a compound`); return; }
+    const same = s.claimPair ? want.length === 2 && Add.sameSet(s, want) : Add.sameSet(s, want);
+    if (i === answer && !same) fail(`${id}: the keyed choice is not the model's product of ${target.join(' + ')}`);
+    if (i !== answer && same) fail(`${id}: choice ${i} is also the model's product`);
+  });
+}
+
+/* ---------------------------------------------------- predictions */
+
+for (const k of Object.keys(PKG.PREDICT)) {
+  const p = PKG.PREDICT[k];
+  if (p.answer == null || p.answer < 0 || p.answer >= p.choices.length) fail(`prediction ${k}: bad answer index`);
+  if (p.check && p.check.product) checkProduct('prediction ' + k, p.choices, p.answer, p.check.product);
+}
+
+/* ------------------------------------------------------- quizzes */
+
+const ids = new Set();
+let graded = 0;
+for (const k of Object.keys(QUIZZES)) {
+  const Q = QUIZZES[k];
+  graded += Q.draw;
+  const pool = new Set(Q.pool.map((q) => q.id));
+  if (Q.pool.length < Q.draw) fail(`quiz ${k}: pool smaller than draw`);
+  if (Q.core.length > Q.draw) fail(`quiz ${k}: more core groups than questions drawn`);
+  Q.core.forEach((c) => (Array.isArray(c) ? c : [c]).forEach((id) => { if (!pool.has(id)) fail(`quiz ${k}: core ${id} not in pool`); }));
+  for (const q of Q.pool) {
+    if (ids.has(q.id)) fail('duplicate question id ' + q.id);
+    ids.add(q.id);
+    if (!q.why) fail(`${q.id}: no why`);
+    if (!q.words || !q.words.length) fail(`${q.id}: no words to review`);
+    (q.words || []).forEach((w) => { if (!Words.W[w]) fail(`${q.id}: unknown word ${w}`); });
+    if (q.type === 'arrows') {
+      const sc = q.scene();
+      if (!sc.arrows.length) fail(`${q.id}: no arrows`);
+      continue;
+    }
+    if (q.type === 'build') { if (!ALKENES[q.alk] || !Add.REAGENTS[q.reagent]) fail(`${q.id}: bad build`); continue; }
+    if (!Array.isArray(q.choices) || q.choices.length < 3) { fail(`${q.id}: fewer than three choices`); continue; }
+    if (!q.wrong || q.wrong.length !== q.choices.length - 1) fail(`${q.id}: every wrong choice needs its own feedback line`);
+    if (typeof q.choices[0] === 'string') {
+      const L = q.choices.map((c) => c.length);
+      if (q.choices[0].split(' ').length > 3 && L[0] >= Math.max(...L.slice(1))) fail(`${q.id}: the right answer is the longest choice`);
+    }
+    if (q.check && q.check.product) checkProduct(q.id, q.choices, 0, q.check.product);
+    if (q.check && q.check.pairOf) {
+      q.choices.forEach((c, i) => {
+        const n = Add.analyse(alk(c.rxn[0]), c.rxn[1]).isomers.length;
+        if ((i === 0) !== (n === 2)) fail(`${q.id}: choice ${i} ${n === 2 ? 'gives' : 'does not give'} a pair of enantiomers`);
+      });
+    }
+    if (q.check && q.check.fastest) {
+      const deg = q.choices.map((c) => Add.analyse(alk(c.alk), 'H3O').cationDeg);
+      if (deg.slice(1).some((d) => d >= deg[0])) fail(`${q.id}: choice 0 does not make the most substituted carbocation`);
+    }
+    /* a question that names an alkene draws something */
+    const named = Object.keys(ALKENES).some((id) => q.q.includes(name(alk(id))));
+    if (named && !q.fig && typeof q.choices[0] === 'string') fail(`${q.id}: names a molecule but draws nothing`);
+  }
+}
+if (graded !== App.GRADED) fail('graded count mismatch');
+
+/* ------------------------------------------------------ vocabulary */
+
+const own = ['pkg.js', 'steps.js', 'quiz.js'].map((f) => fs.readFileSync(path.join(src, f), 'utf8')).join('\n');
+const stepsTxt = fs.readFileSync(path.join(src, 'steps.js'), 'utf8');
+for (const w of PKG.WORDS) {
+  const W = Words.W[w];
+  if (!W) { fail('unknown module word ' + w); continue; }
+  if (W.mod !== CONFIG.mod) fail(`word ${w} is taught in module ${W.mod}, not this one`);
+  if (!stepsTxt.includes(`wordCard('${w}'`)) fail(`word ${w} has no card in the steps`);
+  if (!W.ex) fail(`word ${w} has no picture`);
+  const term = W.t.replace(/ \(.*\)$/, '').replace(/ (addition|reaction)$/, '').toLowerCase();
+  const n = own.toLowerCase().split(term).length - 1;
+  if (n < 4) fail(`word ${w} ("${term}") is used only ${n} times in the module's own files (needs 4 or more after its card)`);
+}
+for (const id of Object.keys(Words.W)) {
+  const W = Words.W[id];
+  if (!W.t || !W.d) fail(`word ${id}: missing its word or meaning`);
+  if (W.mod <= CONFIG.mod && !W.ex) fail(`word ${id}: no example picture`);
+}
+
+/* --------------------------------------------------------- wording */
+
+const BANNED = [/spontane/i, /hyperconjugation/i, /Lewis (acid|base)/i, /antiperiplanar/i, /backside/i, /Saytzeff/i, /non-Markovnikov/i, /Hammond/i];
+function scan(dir) {
+  for (const f of fs.readdirSync(dir)) {
+    const p = path.join(dir, f);
+    if (fs.statSync(p).isDirectory()) { scan(p); continue; }
+    if (!/\.(js|html|css|md|xml)$/.test(f)) continue;
+    const t = fs.readFileSync(p, 'utf8');
+    if (t.includes('—')) fail(`em dash in ${path.relative(root, p)}`);
+    if (/\.(js|html)$/.test(f) && dir.includes(path.join('src'))) {
+      for (const b of BANNED) if (b.test(t)) fail(`banned wording ${b} in ${f}`);
+      const cc = (t.match(/chiral center/gi) || []).length;
+      if (cc && !(f === 'words.js' && cc === 1)) fail(`"chiral center" in ${f}: the activity says chirality centre (Klein's term only once, in Vocabulary)`);
+    }
+  }
+}
+scan(path.join(root, 'src'));
+['README.md'].forEach((f) => { const p = path.join(root, f); if (fs.existsSync(p) && fs.readFileSync(p, 'utf8').includes('—')) fail('em dash in ' + f); });
+
+/* ------------------------------------------------------- the shell */
+
+if (!CONFIG.schema || !CONFIG.store || !CONFIG.mod) fail('config needs schema, store and mod');
+const manifest = fs.readFileSync(path.join(root, 'src', 'imsmanifest.xml'), 'utf8');
+for (const f of ORDER) if (!manifest.includes('js/' + f)) fail('imsmanifest.xml does not list js/' + f);
+const html = fs.readFileSync(path.join(root, 'src', 'index.html'), 'utf8');
+for (const f of ORDER) if (!html.includes('js/' + f)) fail('index.html does not load js/' + f);
+PKG.STEPS.forEach((s) => { if (!App.RENDER[s.kind]) fail(`step ${s.id}: no renderer for ${s.kind}`); });
+
+if (problems.length) {
+  console.error(problems.length + ' problem(s):\n' + problems.map((p) => '  - ' + p).join('\n'));
+  process.exit(1);
+}
+console.log(`Validation passed: ${Object.keys(ALKENES).length} alkenes, ${KLEIN.length} of Klein's examples, ${used.length + quizRx.length} reactions checked, ` +
+  `${Object.keys(QUIZZES).reduce((s, k) => s + QUIZZES[k].pool.length, 0)} questions, ${App.GRADED} graded, ${PKG.WORDS.length} module words.`);
