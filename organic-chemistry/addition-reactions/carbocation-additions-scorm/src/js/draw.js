@@ -113,7 +113,8 @@ var Draw = (function () {
       if (lab) labels[i] = lab;
     });
 
-    function shrink(i) { return labels[i] ? 0.34 * sc : 0; }
+    /* a narrow one-letter label (I) needs less room than Br or OH */
+    function shrink(i) { return labels[i] ? (labels[i].text === 'I' ? 0.2 : 0.34) * sc : 0; }
 
     var gb = el('g', { class: 'm-bonds' }, g);
     m.bonds.forEach(function (b, k) {
