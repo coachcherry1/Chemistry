@@ -72,6 +72,7 @@ var Draw = (function () {
   /* opts:
        scale       px per bond (34)
        numbers     carbon numbers (true, or { atom: text })
+       letters     { atom: letter }: a large lettered badge beside the atom
        lp          draw lone pairs on these atoms (array) or all (true)
        hot         { atom: cls }   extra class on an atom's label or vertex
        hotBond     { bond: cls }
@@ -290,6 +291,20 @@ var Draw = (function () {
         if (labels[i]) { x = P[i][0] + d[0] * 18; y = P[i][1] + d[1] * 18 + 4; }
         el('text', { x: x.toFixed(1), y: y.toFixed(1), class: 'm-num', 'text-anchor': 'middle' }, gl, String(num[i]));
         grow(x, y, 7);
+      });
+    }
+
+    /* lettered badges (the carbons a shift could come from) */
+    if (opts.letters) {
+      Object.keys(opts.letters).forEach(function (i) {
+        if (!P[i]) return;
+        var d = freeDir(+i);
+        var off = labels[i] ? 26 : 20;
+        var x = P[i][0] + d[0] * off, y = P[i][1] + d[1] * off;
+        var gb = el('g', { class: 'm-letter' }, gl);
+        el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 11 }, gb);
+        el('text', { x: x.toFixed(1), y: (y + 5).toFixed(1), 'text-anchor': 'middle' }, gb, String(opts.letters[i]));
+        grow(x, y, 13);
       });
     }
 

@@ -1,5 +1,19 @@
 # Learning review
 
+## 2026-12-17: the teacher's notes on zip v2, built into zip v3 (SCHEMA 2)
+
+- **1. Novice:** the worked example in Predict the products was confusing (the teacher): it opened on the carbocation with
+  every answer already chosen, and its problem button read "1 2-methylpent-2-ene + HBr". Now every problem starts from the
+  alkene, the worked example shows one decision at a time with its reason written under the question, and the partly worked
+  problem shows its first two decisions the same way before the student decides the rest. The problem number sits in its own badge.
+- **2. Cognitive science:** the fading is now real: worked (every step shown, with why), partly worked (two shown, two decided),
+  then alone; a novice sees the order of the decisions before having to make them. Missing still: the worked example asks for
+  no prediction before each Show this step (proposed: let the student pick first, then show; not built, waiting for the teacher).
+- **3. Dual coding:** each worked reason appears as the drawing changes (alkene, carbocation, shifted carbocation, product), so
+  words and picture arrive together. The letters for a shift were too small to notice (the teacher): they are now large
+  badges on the drawing, and the same badge is in each shift button. The empty p orbital in the 3D scene is drawn far larger
+  than to scale, on purpose, so the flat carbocation's open faces are seen.
+
 ## 2026-12-17: the teacher's notes on zip v1, built into zip v2 (SCHEMA 2)
 
 - **1. Novice:** chapter and section numbers are gone from every screen (the teacher: they do not help); earlier ideas are

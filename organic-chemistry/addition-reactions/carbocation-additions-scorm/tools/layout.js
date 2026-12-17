@@ -78,7 +78,11 @@ function groups() {
       await page.waitForTimeout(150);
       /* pass 0: as opened; 1: after Show me (three misses); 2: arrows right, played */
       for (let pass = 0; pass < 3; pass++) {
-        if (pass === 1) {
+        if (pass === 1 && await page.$('.b-show-step')) {
+          /* a worked builder: every step shown (the tallest it gets) */
+          while (await page.$('.b-show-step')) await page.click('.b-show-step');
+          await page.waitForTimeout(100);
+        } else if (pass === 1) {
           const tool = await page.$('.arrow-tool:not([hidden])');
           if (!tool) continue;
           for (let n = 0; n < 3; n++) await page.click('.arrow-tool:not([hidden]) button:text-is("Check")');

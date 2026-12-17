@@ -16,6 +16,13 @@
  * centre (Klein's common mistake), the enantiomer missing or added to a
  * single product. Ungraded, each decision is answered at once; graded, the
  * first Check of the finished product is what counts.
+ *
+ * Worked and faded (o.worked: 'all' or a count): the first decisions are
+ * worked for the student one at a time. Each starts as its question with a
+ * Show step button; pressed, the answer is filled in, the drawing moves on
+ * and the reason is written under the question. Nothing is filled in ahead
+ * of time, so every problem starts from the alkene. o.shown and o.onShow
+ * keep the count across a reload.
  */
 
 var Builder = (function () {
@@ -33,6 +40,20 @@ var Builder = (function () {
     var frame = Layout.layout(m).pos;
     var st = { path: null, pick: null, shift: null, mark: null, enan: false };
     var locked = false;
+    /* the decisions in order, and how many are worked (then shown so far) */
+    var DEC = an.path === 'radical' ? ['path', 'pick', 'faces'] : ['path', 'pick', 'shift', 'faces'];
+    var worked = o.worked === 'all' ? DEC.length : Math.min(o.worked || 0, DEC.length);
+    var shown = Math.min(o.shown || 0, worked);
+    var ANS = answerFor(m, key);
+    function apply(d) {
+      if (d === 'path') st.path = ANS.path;
+      if (d === 'pick') { st.pick = ANS.pick; if (ANS.path === 'radical') st.shift = 'none'; }
+      if (d === 'shift') st.shift = ANS.shift;
+      if (d === 'faces') { st.mark = ANS.mark; st.enan = ANS.enan; }
+    }
+    for (var di = 0; di < shown; di++) apply(DEC[di]);
+    function isWorked(d) { return DEC.indexOf(d) >= 0 && DEC.indexOf(d) < worked; }
+    function isShown(d) { return DEC.indexOf(d) >= 0 && DEC.indexOf(d) < shown; }
     var paths = (CONFIG.paths || ['cation', 'radical']).slice();
     var node = h('div', { class: 'builder' });
     node.__builder = true;
@@ -133,6 +154,50 @@ var Builder = (function () {
       return { ok: false, kind: 'stereo', msg: 'Not that set of stereoisomers. Look at which carbons are chirality centres.' };
     }
     function groupText() { return R.X === 'O' ? 'OH' : R.X; }
+
+    /* why each worked decision is what it is, from the model */
+    function reason(d) {
+      var gt = groupText();
+      if (d === 'path') return an.path === 'radical' ? 'ROOR is a peroxide. With peroxides, HBr does not make a carbocation.'
+        : 'There are no peroxides (ROOR), so the π bond takes an H⁺ and a carbocation forms.';
+      if (d === 'pick') {
+        if (an.path === 'radical') return 'With peroxides the Br goes on the less substituted carbon, ' + vinylName(an.at) + ' (anti-Markovnikov). The H goes on the other carbon.';
+        if (an.regio === 'symmetric') return 'Both carbons of the C=C give the same carbocation, so the H can go on either one.';
+        var other = an.proto === e.a ? e.b : e.a;
+        var worse = cationOf(other);
+        return 'The H goes on ' + vinylName(an.proto) + '. That leaves a ' + Chart.degreeWord(cationOf(an.proto), other)
+          + '; on ' + vinylName(other) + ' it would leave only a ' + Chart.degreeWord(worse, worse.plus) + '. The more stable carbocation forms (Markovnikov).';
+      }
+      if (d === 'shift') {
+        if (!an.shift) return an.cationDeg === 3 ? 'It is already a 3° carbocation: no shift makes it more stable, so it stays.'
+          : 'No shift from a carbon next door would make a more stable carbocation, so it stays.';
+        var plus = an.proto === e.a ? e.b : e.a;
+        var L = shiftsFor(cationOf(an.proto), plus).filter(function (x) { return x.from === an.shift.from && x.kind === an.shift.kind; })[0].letter;
+        return 'A ' + (an.shift.kind === 'H' ? 'hydride' : 'methyl') + ' shift from ' + L + ': the ' + (an.shift.kind === 'H' ? 'H' : 'CH₃')
+          + ' on ' + L + ' moves over with its pair of electrons, and the + moves to ' + L + '. That makes a 3° carbocation, which is more stable.';
+      }
+      if (d === 'faces') {
+        if (!an.centres.length) return 'The carbon with the new ' + gt + ' is not a chirality centre (two of its groups are the same), so its bonds are drawn in the page: one product.';
+        return an.path === 'radical'
+          ? 'The carbon with the new Br is a chirality centre, and both configurations form equally: draw a wedge and add the enantiomer (a racemic mixture).'
+          : 'The carbon with the new ' + gt + ' is a chirality centre. The flat carbocation is attacked from either face equally, so both enantiomers form: draw a wedge and add the enantiomer (a racemic mixture).';
+      }
+      return '';
+    }
+    function showStep() {
+      if (locked || shown >= worked) return;
+      apply(DEC[shown]);
+      shown++;
+      if (o.onShow) o.onShow(shown);
+      say('', '');
+      paint();
+      if (shown === DEC.length && o.onCheck) { var r = judge(); r.worked = true; o.onCheck(r); }
+    }
+    function showButton() {
+      return h('div', { class: 'btnrow' }, [h('button', { type: 'button', class: 'primary b-show-step', disabled: locked, text: 'Show this step', onclick: showStep })]);
+    }
+    function why(d) { return h('p', { class: 'b-why' }, [h('b', { text: 'Worked: ' }), reason(d)]); }
+    function letterBadge(t) { return h('span', { class: 'letter-badge', text: t }); }
     function nucWord() { return R.X === 'O' ? 'water' : R.X + '⁻'; }
 
     /* ------------------------------------------------------------ drawing */
@@ -142,9 +207,14 @@ var Builder = (function () {
     function cationFig() {
       var cat = Add.protonate(m, st.pick, { drawH: true });
       var plus = cat.plus, num = {};
-      if (st.shift == null) shiftsFor(cationOf(st.pick), plus).forEach(function (s) { num[s.from] = s.letter; });
-      else if (st.shift !== 'none') { cat = React.doShift(cat, plus, st.shift); plus = st.shift.from; }
-      return h('figure', { class: 'mol-card' }, [Draw.mol(cat, { mech: true, numbers: num, ref: frame, label: 'The carbocation: ' + Chart.degreeWord(cat, plus), cls: 'b-mol' }),
+      var offer = shiftsFor(cationOf(st.pick), plus);
+      if (st.shift == null) offer.forEach(function (s) { num[s.from] = s.letter; });
+      else if (st.shift !== 'none') {
+        /* the letter stays on the carbon the group came from, where the + is now */
+        offer.forEach(function (s) { if (s.from === st.shift.from) num[s.from] = s.letter; });
+        cat = React.doShift(cat, plus, st.shift); plus = st.shift.from;
+      }
+      return h('figure', { class: 'mol-card' }, [Draw.mol(cat, { mech: true, letters: num, ref: frame, label: 'The carbocation: ' + Chart.degreeWord(cat, plus), cls: 'b-mol' }),
         h('figcaption', { class: 'name', text: (st.shift && st.shift !== 'none' ? 'after the shift: ' : '') + Chart.degreeWord(cat, plus) })]);
     }
 
@@ -168,7 +238,7 @@ var Builder = (function () {
         row.appendChild(h('figure', { class: 'mol-card' }, [h('div', { class: 'iso-row' }, prodKids), h('figcaption', { class: 'name', text: 'your product' })]));
       } else if (!(st.path === 'cation' && st.pick != null)) {
         var picks = {};
-        if (st.path) [e.a, e.b].forEach(function (c) { picks[c] = vinylName(c); });
+        if (st.path && !isWorked('pick')) [e.a, e.b].forEach(function (c) { picks[c] = vinylName(c); });
         var fig = h('figure', { class: 'mol-card' }, [Draw.mol(m, { pick: picks, label: 'Bond-line formula of ' + molName(m), cls: 'b-mol' }),
           h('figcaption', { class: 'name', text: molName(m) + ' + ' + R.text })]);
         var d = fig.querySelector('svg');
@@ -191,27 +261,36 @@ var Builder = (function () {
       var ol = h('ol', { class: 'b-steps' });
       /* 0: the path */
       var pathNames = { cation: 'Through a carbocation', radical: 'With peroxides: no carbocation', bridge: 'Through a bridge', onestep: 'In one step' };
-      ol.appendChild(stepRow(1, 'Which path?', st.path != null, [h('div', { class: 'chips' }, paths.map(function (p) {
-        return h('button', { type: 'button', class: 'chip' + (st.path === p ? ' current' : ''), 'aria-pressed': st.path === p ? 'true' : 'false', disabled: locked,
+      /* a worked decision: Show step until shown, then its reason */
+      function kidsFor(d, kids) {
+        if (!isWorked(d)) return kids;
+        if (!isShown(d)) return [showButton()];
+        return (kids || []).concat([why(d)]);
+      }
+      var click = isWorked('pick') ? '' : ' Click it in the drawing.';
+      ol.appendChild(stepRow(1, 'Which path?', st.path != null, kidsFor('path', [h('div', { class: 'chips' }, paths.map(function (p) {
+        return h('button', { type: 'button', class: 'chip' + (st.path === p ? ' current' : ''), 'aria-pressed': st.path === p ? 'true' : 'false', disabled: locked || isWorked('path'),
           onclick: function () { choosePath(p); } }, [pathNames[p]]);
-      }))]));
+      }))])));
       if (!st.path) return ol;
       if (st.path === 'radical') {
-        ol.appendChild(stepRow(2, 'Which carbon of the C=C takes the Br? Click it in the drawing.', st.pick != null,
-          st.pick != null ? [h('p', { class: 'b-a', text: 'Br on ' + vinylName(st.pick) + '; H on the other carbon.' })] : null));
+        ol.appendChild(stepRow(2, 'Which carbon of the C=C takes the Br?' + click, st.pick != null,
+          kidsFor('pick', st.pick != null && !isWorked('pick') ? [h('p', { class: 'b-a', text: 'Br on ' + vinylName(st.pick) + '; H on the other carbon.' })] : null)));
       } else {
-        ol.appendChild(stepRow(2, 'Step 1: the π bond takes an H⁺. Which carbon gets the H? Click it in the drawing.', st.pick != null,
-          st.pick != null ? [h('p', { class: 'b-a', text: 'H on ' + vinylName(st.pick) + ': ' + Chart.degreeWord(cationOf(st.pick), st.pick === e.a ? e.b : e.a) + '.' })] : null));
+        ol.appendChild(stepRow(2, 'Step 1: the π bond takes an H⁺. Which carbon gets the H?' + click, st.pick != null,
+          kidsFor('pick', st.pick != null && !isWorked('pick') ? [h('p', { class: 'b-a', text: 'H on ' + vinylName(st.pick) + ': ' + Chart.degreeWord(cationOf(st.pick), st.pick === e.a ? e.b : e.a) + '.' })] : null)));
         if (st.pick != null) {
           var cat = cationOf(st.pick), plus = st.pick === e.a ? e.b : e.a;
           var opts = shiftsFor(cat, plus);
-          var btns = [h('button', { type: 'button', class: 'chip' + (st.shift === 'none' ? ' current' : ''), disabled: locked, onclick: function () { chooseShift('none'); } }, ['No: it stays'])]
+          var off = locked || isWorked('shift');
+          var btns = [h('button', { type: 'button', class: 'chip' + (st.shift === 'none' ? ' current' : ''), disabled: off, onclick: function () { chooseShift('none'); } }, ['No: it stays'])]
             .concat(opts.map(function (s) {
               var on = st.shift && st.shift !== 'none' && st.shift.from === s.from && st.shift.kind === s.kind;
-              return h('button', { type: 'button', class: 'chip' + (on ? ' current' : ''), disabled: locked, onclick: function () { chooseShift(s); } },
-                [(s.kind === 'H' ? 'Hydride shift from ' : 'Methyl shift from ') + s.letter]);
+              return h('button', { type: 'button', class: 'chip' + (on ? ' current' : ''), disabled: off, onclick: function () { chooseShift(s); },
+                'aria-label': (s.kind === 'H' ? 'Hydride shift from ' : 'Methyl shift from ') + s.letter }, [(s.kind === 'H' ? 'Hydride shift from ' : 'Methyl shift from '), letterBadge(s.letter)]);
             }));
-          ol.appendChild(stepRow(3, 'Can the carbocation rearrange? (The carbons next to it are lettered.)', st.shift != null, [h('div', { class: 'chips' }, btns)]));
+          ol.appendChild(stepRow(3, opts.length ? 'Can the carbocation rearrange? The carbons next to it are lettered in the drawing.' : 'Can the carbocation rearrange?', st.shift != null,
+            kidsFor('shift', [h('div', { class: 'chips' }, btns)])));
         }
       }
       var b = built();
@@ -219,14 +298,16 @@ var Builder = (function () {
       ol.appendChild(stepRow(st.path === 'radical' ? 3 : 4, st.path === 'radical' ? 'The H goes to the other carbon. The product is drawn.'
         : 'Step 2: ' + nucWord() + ' attacks the carbocation' + (R.X === 'O' ? ' (then a second water takes an H⁺ off the O)' : '') + '. The product is drawn.', true));
       var gt = groupText();
+      var foff = locked || isWorked('faces');
       var seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'The bond to the new ' + gt }, [['in the page', null], ['wedge', 'w'], ['dash', 'd']].map(function (x) {
-        return h('button', { type: 'button', class: 'mini', 'aria-pressed': st.mark === x[1] ? 'true' : 'false', disabled: locked,
+        return h('button', { type: 'button', class: 'mini', 'aria-pressed': st.mark === x[1] ? 'true' : 'false', disabled: foff,
           onclick: function () { st.mark = x[1]; paint(); } }, [x[0]]);
       }));
-      var en = h('button', { type: 'button', class: 'mini', 'aria-pressed': st.enan ? 'true' : 'false', disabled: locked,
+      var en = h('button', { type: 'button', class: 'mini', 'aria-pressed': st.enan ? 'true' : 'false', disabled: foff,
         onclick: function () { st.enan = !st.enan; paint(); } }, ['+ enantiomer']);
-      ol.appendChild(stepRow(st.path === 'radical' ? 4 : 5, 'Faces: draw the bond to the ' + gt + ', and add the enantiomer if both form.', false,
-        [h('div', { class: 'b-faces' }, [h('span', { class: 'chips-label', text: gt + ':' }), seg, en])]));
+      ol.appendChild(stepRow(st.path === 'radical' ? 4 : 5, 'Faces: draw the bond to the ' + gt + ', and add the enantiomer if both form.', isShown('faces'),
+        kidsFor('faces', [h('div', { class: 'b-faces' }, [h('span', { class: 'chips-label', text: gt + ':' }), seg, en])])));
+      if (worked === DEC.length) return ol;      /* a worked example has no Check */
       var chk = h('button', { type: 'button', class: 'primary b-check', disabled: locked, text: graded() ? 'Check (counts)' : 'Check' });
       chk.addEventListener('click', function () {
         var r = judge();
@@ -251,7 +332,7 @@ var Builder = (function () {
       paint();
     }
     function pick(c) {
-      if (locked || !st.path || (c !== e.a && c !== e.b)) return;
+      if (locked || !st.path || isWorked('pick') || (c !== e.a && c !== e.b)) return;
       if (!graded()) {
         var want = st.path === 'radical' ? an.at : an.proto;
         if (an.regio !== 'symmetric' && c !== want) {
@@ -287,6 +368,7 @@ var Builder = (function () {
     function lock() { locked = true; paint(); }
     paint();
     var api = { node: node, lock: lock, showMe: showMe, judge: judge, an: an, st: st, m: m, key: key, set: function (s) { Object.assign(st, s); paint(); },
+                worked: function () { return worked; }, shown: function () { return shown; }, decisions: function () { return DEC.length; },
                 shifts: function () { return st.pick == null ? [] : shiftsFor(cationOf(st.pick), st.pick === e.a ? e.b : e.a); } };
     node.__api = api;     /* for tools/walkthrough.js and tools/layout.js */
     return api;

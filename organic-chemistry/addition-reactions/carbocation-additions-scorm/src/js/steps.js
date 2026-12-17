@@ -157,8 +157,8 @@
       var eb = U.energyBox(prof.pts, { p: prof.cuts[j], upto: prof.cuts[j] });
       var chips = U.chipRow('Problem', s.problems.map(function (p) { return molName(alk(p[0])) + ' + ' + rtext(p[1]); }), k,
         doneProb, function (i) { return i === 0 || doneProb(i - 1); }, function (i) { k = i; pr.k = i; U.persist(); paint(); });
-      var stepChips = U.chipRow('Step', scenes.map(function (sc, i) { return (i + 1) + '  ' + sc.title; }), j,
-        function (i) { return !!pr['p' + k + 's' + i]; }, function (i) { return i === 0 || !!pr['p' + k + 's' + (i - 1)]; }, function (i) { j = i; draw(); });
+      var stepChips = U.chipRow('Step', scenes.map(function (sc) { return sc.title; }), j,
+        function (i) { return !!pr['p' + k + 's' + i]; }, function (i) { return i === 0 || !!pr['p' + k + 's' + (i - 1)]; }, function (i) { j = i; draw(); }, true);
       var drawHost = h('div'), after = h('div');
       var fade = spec[2] && j === 0 ? spec[2] : null;
       function draw() {
@@ -507,44 +507,39 @@
     var host = h('div');
     stage().appendChild(host);
     function isDone(i) { return !!pr['ok' + i]; }
+    var MODE = { worked: 'Worked example', faded: 'Partly worked', alone: 'On your own' };
     function paint() {
       host.innerHTML = '';
       var spec = s.problems[k];
       var m = alk(spec[0]);
-      var chips = U.chipRow('Problem', s.problems.map(function (p, i) { return (i + 1) + '  ' + molName(alk(p[0])) + ' + ' + rtext(p[1]); }), k,
-        isDone, function (i) { return i === 0 || isDone(i - 1); }, function (i) { k = i; pr.k = i; U.persist(); paint(); });
-      var b = Builder.make(m, spec[1], { say: U.say, onCheck: function (r) {
-        if (r.ok) {
-          pr['ok' + k] = 1; U.persist();
-          U.say(r.msg, 'good');
-          b.lock();
-          if (s.problems.every(function (p, i) { return isDone(i); })) U.complete(r.msg + ' All five predicted.');
-          else if (k + 1 < s.problems.length) host.appendChild(h('div', { class: 'btnrow' }, [h('button', { type: 'button', class: 'primary', text: 'Next problem →',
-            onclick: function () { k = k + 1; pr.k = k; U.persist(); paint(); } })]));
-          return;
-        }
-        pr['m' + k] = (pr['m' + k] || 0) + 1; U.persist();
-        U.say(r.msg, 'bad');
-        if (pr['m' + k] >= 3) b.showMe();
-      } });
       var mode = spec[2];
-      var A = b.an;
-      var note = null;
-      if (mode === 'worked') {
-        b.set(Builder.answerFor(m, spec[1]));
-        var e = Add.alkene(m), other = A.proto === e.a ? e.b : e.a;
-        note = U.reveal(['Worked for you. Path: HBr has no peroxides, so a carbocation forms.',
-          'Where the H goes: on the end with more H atoms, leaving the ' + Chart.degreeWord(Add.protonate(m, A.proto), other) + '.',
-          'Rearrangement: ' + (A.shift ? 'a ' + (A.shift.kind === 'H' ? 'hydride' : 'methyl') + ' shift.' : 'none makes it more stable, so none.'),
-          'Faces: the Br goes on a carbon that ' + (A.centres.length ? 'is a chirality centre, so both enantiomers.' : 'is not a chirality centre, so one product, in the page.'),
-          'Press Check to see it is right.']);
-      } else if (mode === 'faded') {
-        var ans = Builder.answerFor(m, spec[1]);
-        b.set({ path: ans.path, pick: ans.pick, shift: null });
-        note = U.reveal(['The path and the H are done for you. Decide the rest.']);
+      var chips = U.chipRow('Problem', s.problems.map(function (p) { return molName(alk(p[0])) + ' + ' + rtext(p[1]); }), k,
+        isDone, function (i) { return i === 0 || isDone(i - 1); }, function (i) { k = i; pr.k = i; U.persist(); paint(); }, true);
+      function finished(msg) {
+        pr['ok' + k] = 1; U.persist();
+        U.say(msg, 'good');
+        b.lock();
+        if (s.problems.every(function (p, i) { return isDone(i); })) U.complete(msg + ' All five predicted.');
+        else if (k + 1 < s.problems.length) host.appendChild(h('div', { class: 'btnrow' }, [h('button', { type: 'button', class: 'primary', text: 'Next problem →',
+          onclick: function () { k = k + 1; pr.k = k; U.persist(); paint(); } })]));
       }
+      var b = Builder.make(m, spec[1], {
+        say: U.say,
+        worked: mode === 'worked' ? 'all' : mode === 'faded' ? 2 : 0,
+        shown: pr['s' + k] || 0,
+        onShow: function (n) { pr['s' + k] = n; U.persist(); },
+        onCheck: function (r) {
+          if (r.worked) { finished('That is the worked example: ' + b.an.name + '. Next, a partly worked one.'); return; }
+          if (r.ok) { finished(r.msg); return; }
+          pr['m' + k] = (pr['m' + k] || 0) + 1; U.persist();
+          U.say(r.msg, 'bad');
+          if (pr['m' + k] >= 3) b.showMe();
+        } });
+      var note = mode === 'worked' ? 'Press Show this step to see each decision, the reason for it, and the drawing it makes.'
+        : mode === 'faded' ? 'The first two decisions are worked: press Show this step for each. Then you decide the rest and press Check.'
+        : 'Decide each step in turn, then press Check.';
       host.appendChild(chips);
-      host.appendChild(U.panel('Build the product', molName(m) + ' + ' + rtext(spec[1]), [b.node, note]));
+      host.appendChild(U.panel('Problem ' + (k + 1) + ': ' + MODE[mode], molName(m) + ' + ' + rtext(spec[1]), [h('p', { class: 'muted b-note', text: note }), b.node]));
       if (isDone(k)) b.lock();
       else if ((pr['m' + k] || 0) >= 3) b.showMe();
     }

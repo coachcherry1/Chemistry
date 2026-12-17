@@ -39,6 +39,12 @@ first question of every product the student builds. This module fills the carboc
   names is drawn beside its name; and nothing flips between steps: the carbocation, a shifted carbocation and the product are
   drawn in the alkene's frame (the alkene's atoms stay put, only the new H, Br or OH is added), and every played mechanism step
   keeps the atoms it does not move. The validator checks all four.
+- **The teacher's notes on zip v2 (Dec 2026), built into v3:** the empty p orbital in the either-face 3D scene is drawn far
+  larger than to scale, on purpose, so students see it. In Predict the products, every problem starts from the alkene: the
+  worked example and the partly worked one show their decisions one at a time (Show this step fills in the answer, moves the
+  drawing on and writes the reason under the question), instead of arriving with the answers already filled in. The problem
+  buttons carry their number in a badge (never "1 2-methylpent-2-ene"), and the carbons a shift could come from are lettered
+  with large badges, matched in the shift buttons. The walkthrough checks every worked step starts from the alkene and shows a reason.
 
 ## Vocabulary (the teacher's emphasis)
 

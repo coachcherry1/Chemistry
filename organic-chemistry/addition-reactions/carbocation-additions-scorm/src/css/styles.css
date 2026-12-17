@@ -1066,3 +1066,18 @@ h3 { font-size: 0.8rem; margin: 0; text-transform: uppercase; letter-spacing: 0.
 .mini-rxn .m-num { font-size: 15px; font-weight: 800; fill: var(--accent); }
 .mini-rxn .m-dot.hot { r: 5; }
 .copy-arrows .mol-wrap .mol, .copy-arrows svg { max-height: 108px; } .copy-arrows p { margin: 2px 0; }
+
+/* numbered chips: the number in its own badge, never run into a name */
+.chip-n { display: inline-flex; align-items: center; justify-content: center; min-width: 1.35em; height: 1.35em; margin-right: 6px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 0.78rem; font-weight: 700; }
+.chip.current .chip-n { background: var(--on-accent); color: var(--accent); }
+.chip.done .chip-n { background: var(--good); color: var(--paper); }
+
+/* the carbons a shift could come from: a big lettered badge, matched in the buttons */
+.m-letter circle { fill: var(--alt); }
+.m-letter text { font: 800 15px system-ui, sans-serif; fill: var(--paper); }
+.letter-badge { display: inline-flex; align-items: center; justify-content: center; width: 1.5em; height: 1.5em; margin-left: 5px; border-radius: 50%; background: var(--alt); color: var(--paper); font-weight: 800; }
+.chip.current .letter-badge { box-shadow: 0 0 0 2px var(--on-accent); }
+
+/* a worked decision's reason, under its question */
+.b-why { margin: 4px 0 0; font-size: 0.84rem; line-height: 1.35; padding: 5px 8px; border-left: 3px solid var(--accent); background: var(--note-bg); border-radius: 0 6px 6px 0; }
+.b-note { margin: 0 0 6px; font-size: 0.85rem; }

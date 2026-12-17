@@ -247,10 +247,11 @@ var Viz = (function () {
       if (p > 0.55) bonds.push({ a: root, b: nu, order: 1, partial: p < 0.8 });
       var lobes = [];
       var la = 1 - smooth((p - 0.4) / 0.35);
-      if (la > 0.02) lobes.push({ p: [0, 0, 0], dir: [0, 0, 1], len: 1.15, alpha: 0.42 * la, w: 0.42 });
+      /* drawn far larger than to scale, on purpose (the teacher): students must see it */
+      if (la > 0.02) lobes.push({ p: [0, 0, 0], dir: [0, 0, 1], len: 2.3, alpha: 0.55 * la, w: 0.85 });
       var tags = [];
       if (p < 0.55) tags.push({ p: [0.95, 0.95, 0.4], text: '+' });
-      if (p < 0.3) tags.push({ p: [0, -1.6, face * 1.2], text: 'empty p orbital', cls: 'accent' });
+      if (p < 0.3) tags.push({ p: [1.5, 0, face * 1.9], text: 'empty p orbital', cls: 'accent' });
       return { atoms: atoms, bonds: bonds, lobes: lobes, tags: tags };
     }
     /* the product of each face, its configuration read off the model */

@@ -205,7 +205,8 @@ const fakeLMS = () => {
         if (ans.a.shift === 'none') await chip('No: it stays');
         else {
           const letter = await page.evaluate((s) => [...document.querySelectorAll('.builder')].pop().__api.shifts().find((x) => x.from === s.from && x.kind === s.kind).letter, ans.a.shift);
-          await chip((ans.a.shift.kind === 'H' ? 'Hydride' : 'Methyl') + ' shift from ' + letter);
+          /* the letter is a badge inside the button: find it by its label */
+          await page.click(`${B} >> .chip[aria-label="${(ans.a.shift.kind === 'H' ? 'Hydride' : 'Methyl') + ' shift from ' + letter}"]`);
         }
       }
     }
@@ -265,7 +266,17 @@ const fakeLMS = () => {
     if (kind === 'predict') {
       const n = await page.evaluate(() => App.STEPS.find((x) => x.kind === 'predict').problems.length);
       for (let i = 0; i < n; i++) {
-        await build(i === 2, false);
+        /* worked decisions: one Show this step each, starting from the alkene */
+        const w = await page.evaluate(() => { const a = [...document.querySelectorAll('.builder')].pop().__api; return { worked: a.worked(), dec: a.decisions(), st: a.st }; });
+        if (w.worked && w.st.path != null) throw new Error('problem ' + (i + 1) + ': a worked problem must start from the alkene');
+        let shows = 0;
+        while (await page.$('.builder .b-show-step')) {
+          await page.click('.builder .b-show-step'); shows++;
+          if (!(await page.$$('.builder .b-why')).length) throw new Error('problem ' + (i + 1) + ': a shown step has no reason');
+          if (shows > 5) throw new Error('problem ' + (i + 1) + ': too many worked steps');
+        }
+        if (shows !== w.worked) throw new Error('problem ' + (i + 1) + ': ' + shows + ' steps shown, ' + w.worked + ' worked');
+        if (w.worked < w.dec) await build(i === 2, false);
         await good('a right product');
         const nb = await page.$('button:text-is("Next problem →")');
         if (nb) await nb.click();

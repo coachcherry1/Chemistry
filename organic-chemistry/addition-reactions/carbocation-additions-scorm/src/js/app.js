@@ -265,11 +265,12 @@ var App = (function () {
     if (pr['p' + key] != null) then(false);
   }
 
-  function chipRow(label, items, cur, isDone, isOpen, onPick) {
+  /* numbered: each chip starts with its number in a badge (never "1 2-methyl...") */
+  function chipRow(label, items, cur, isDone, isOpen, onPick, numbered) {
     return h('div', { class: 'chips' }, [label ? h('span', { class: 'chips-label', text: label }) : null].concat(items.map(function (it, k) {
       return h('button', { type: 'button', class: 'chip' + (k === cur ? ' current' : '') + (isDone(k) ? ' done' : ''),
-        disabled: !isOpen(k), 'aria-pressed': k === cur ? 'true' : 'false',
-        onclick: function () { onPick(k); } }, [(isDone(k) ? '✓ ' : '') + it]);
+        disabled: !isOpen(k), 'aria-pressed': k === cur ? 'true' : 'false', 'aria-label': (label ? label + ' ' : '') + (numbered ? (k + 1) + ': ' : '') + it,
+        onclick: function () { onPick(k); } }, [numbered ? h('span', { class: 'chip-n', text: String(k + 1) }) : null, (isDone(k) ? '✓ ' : '') + it]);
     })));
   }
 
@@ -403,8 +404,8 @@ var App = (function () {
       if (cur) cur.slider.stop();
       k = i;
       host.innerHTML = '';
-      if (scenes.length > 1) host.appendChild(chipRow(o.label || 'Step', scenes.map(function (sc, j) { return (j + 1) + '  ' + title(j); }), k,
-        function () { return false; }, function () { return true; }, function (j) { show(j, false); }));
+      if (scenes.length > 1) host.appendChild(chipRow(o.label || 'Step', scenes.map(function (sc, j) { return title(j); }), k,
+        function () { return false; }, function () { return true; }, function (j) { show(j, false); }, true));
       cur = playBox(scenes[i], {
         onInput: o.onInput ? function (p) { o.onInput(i, p); } : null,
         done: function () { if (k < scenes.length - 1) setTimeout(function () { if (k === i) show(i + 1, true); }, reduceMotion ? 0 : 600); else if (o.done) o.done(); }
