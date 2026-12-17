@@ -34,14 +34,19 @@ first question of every product the student builds. This module fills the carboc
 - **HBr with peroxides** adds anti-Markovnikov with no carbocation; the reason (radicals) is left to chapter 10. Only HBr: HCl with peroxides is still Markovnikov.
 - **Catalysts and the equilibrium arrow are in** (the teacher, Dec 2026): acid-catalyzed hydration's H₃O⁺ is a catalyst, given back in step 3; dilute acid gives the alcohol, concentrated acid the alkene, with ⇌.
 - **Words:** chirality centre (Klein's "chiral center" appears once, in Vocabulary), thermodynamically favorable, Klein's patterns by name. Names in the class style (2-methylbutan-2-ol, but-1-ene).
+- **The teacher's notes on zip v1 (Dec 2026), built into v2:** no chapter, section or numbered mechanism anywhere students read
+  (earlier ideas are named by topic); racemic mixture taught as a new word; every compound a prediction, warm-up card or question
+  names is drawn beside its name; and nothing flips between steps: the carbocation, a shifted carbocation and the product are
+  drawn in the alkene's frame (the alkene's atoms stay put, only the new H, Br or OH is added), and every played mechanism step
+  keeps the atoms it does not move. The validator checks all four.
 
 ## Vocabulary (the teacher's emphasis)
 
-Seven new words: regiochemistry, Markovnikov addition, anti-Markovnikov addition, peroxide, acid-catalyzed hydration, catalyst,
-oxonium ion. Each gets a **word card** where it is first needed (meaning in plain words, word parts, a labelled example and a
+Eight new words: regiochemistry, Markovnikov addition, racemic mixture (new to the class, the teacher's note), anti-Markovnikov
+addition, peroxide, acid-catalyzed hydration, catalyst, oxonium ion. Each gets a **word card** where it is first needed (meaning in plain words, word parts, a labelled example and a
 non-example drawn from the model, a sentence in Klein's words), is said back in a word-tile sentence, comes back in the
 checkpoints (every core has a vocabulary question) and is used at least four more times (the validator counts). Words from
-chapters 5 to 7 (carbocation, hydride shift, racemic mixture, Le Châtelier's principle ...) come back as "Word you know" cards.
+earlier topics (carbocation, hydride shift, chirality centre, Le Châtelier's principle ...) come back as "Word you know" cards.
 The Vocabulary drawer lists this module's words, then module 1's, then the recalled ones; it is hidden during checkpoints. The
 results screen shows the cards of the words in the questions a student missed.
 
@@ -58,7 +63,7 @@ same in all of them, and so are the four tools (each validator checks against th
   the carbocation, the shift, every stereoisomer, and `same()` for comparing compounds), `amech.js` (the mechanism scenes),
   `words.js` (the unit's vocabulary), `chart.js` (the three-path chart and the reagent table), `viz.js` (race, flask, cycle,
   3D faces), `builder.js`, `app.js` (the shared shell).
-- This package: `config.js` (ids, save key `addition-m2-carbocation-state`, SCHEMA 1), `pkg.js` (steps, predictions, intro,
+- This package: `config.js` (ids, save key `addition-m2-carbocation-state`, SCHEMA 2), `pkg.js` (steps, predictions, intro,
   lesson reactions, words), `steps.js` (the renderers), `quiz.js` (the checkpoints). SCORM identifiers `ADDCATION_*`.
 
 ## Checks (run in this folder before every commit)
@@ -83,7 +88,7 @@ node tools/walkthrough.js
 node tools/layout.js
 ```
 
-`validate.js` checks the model against 13 of Klein's own examples, plays every mechanism and compares its product with the
+`validate.js` checks the model against 13 of Klein's own examples, that every drawing keeps its alkene's frame, that every named compound is drawn and that no chapter number is on screen, plays every mechanism and compares its product with the
 model's, checks every prediction and question key, the feedback lines, the lesson reactions kept out of the checkpoints, the
 vocabulary rules, the wording and the shared files. `walkthrough.js` plays the whole activity against a fake LMS (wrong
 answers first, a reload halfway, the score, the interactions, the save size, a second attempt). `layout.js` checks every step

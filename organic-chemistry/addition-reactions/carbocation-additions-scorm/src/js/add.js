@@ -296,7 +296,7 @@ var Add = (function () {
     if (!list.length) return '';
     var base = Name.name(plain(list[0]));
     if (list.length === 1) return Name.name(list[0]) || base;
-    if (list.length === 2 && same(list[0], mirror(list[1]))) return base + ' (both enantiomers: a racemic mixture)';
+    if (list.length === 2 && same(list[0], mirror(list[1]))) return base + ' (both enantiomers, in equal amounts)';
     return base + ' (a mixture of stereoisomers)';
   }
 

@@ -106,7 +106,7 @@ var Chart = (function () {
       return h('ul', { class: 'chart-rx' }, c.rx.filter(function (r) { return r.mod <= mod; }).map(function (r) { return h('li', { text: r.text }); }));
     });
     var wrap = h('div', { class: 'chart-wrap' }, [t]);
-    if (mod >= 2) wrap.appendChild(h('p', { class: 'muted', text: 'The exception: HBr with peroxides (ROOR) adds anti-Markovnikov with no carbocation (why is chapter 10).' }));
+    if (mod >= 2) wrap.appendChild(h('p', { class: 'muted', text: 'The exception: HBr with peroxides (ROOR) adds anti-Markovnikov with no carbocation (the reason comes later in the course).' }));
     return wrap;
   }
 

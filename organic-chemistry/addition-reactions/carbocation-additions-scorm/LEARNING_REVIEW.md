@@ -1,5 +1,17 @@
 # Learning review
 
+## 2026-12-17: the teacher's notes on zip v1, built into zip v2 (SCHEMA 2)
+
+- **1. Novice:** chapter and section numbers are gone from every screen (the teacher: they do not help); earlier ideas are
+  named by topic (SN1, carbocations, eliminations), so a student who has the ideas but not the numbers is not lost.
+  "Racemic mixture" is taught as a new word (card, word parts, sentence) in the faces step instead of being assumed.
+- **2. Cognitive science:** the warm-up no longer asks for a word the class has not met (it asks to name enantiomers from a
+  drawn pair instead); the faces step now ends with a say-it-back sentence for the new word before the sort.
+- **3. Dual coding:** every prediction, warm-up card and question that names a compound draws it beside the words (seven
+  predictions, two warm-up cards and two questions gained pictures); the builder and the mechanisms keep one frame from start to end (the
+  alkene's atoms never move, only the new atoms appear), so the picture never flips and the change is the only thing that
+  moves. The validator checks all three.
+
 ## 2026-12-16: the build of zip v1 (SCHEMA 1), against the three checks
 
 Read from the code and the step structure as built, not from watching students.

@@ -53,6 +53,8 @@ var AMech = (function () {
     var plus = proto === e.a ? e.b : e.a;
     var al = m.clone();
     var A = acid(key);
+    /* the frame every later step of this reaction is drawn in */
+    var frame = Layout.layout(al, { orient: [proto, plus, 0], mech: true }).pos;
     var pi = K.bk(0, e.a, e.b);
     var via = {};
     via[pi] = [0, proto];
@@ -60,7 +62,7 @@ var AMech = (function () {
     var Xn = A.xName;
     return {
       title: 'Proton transfer',
-      key: key, proto: proto, plus: plus,
+      key: key, proto: proto, plus: plus, frame: frame,
       species: [
         { mol: al, opts: { mech: true, orient: [proto, plus, 0] } },
         { mol: A.mol, opts: { mech: true, lp: [A.x], orient: [A.h, A.x, 62] }, anchor: { sp: 0, atom: proto, dx: 0.2, dy: 1.5, me: A.h } }
@@ -89,7 +91,7 @@ var AMech = (function () {
   }
 
   /* Nucleophilic attack: X⁻, or water, on the carbocation at c. */
-  function attack(cat, c, key, proto) {
+  function attack(cat, c, key, proto, frame) {
     var R = Add.REAGENTS[key];
     var water = R.acid === 'H3O';
     var nu = water ? species('O', 2) : { mol: Mol.parse('[' + R.X + '-]'), hs: [] };
@@ -99,7 +101,7 @@ var AMech = (function () {
       title: 'Nucleophilic attack',
       key: key, at: c,
       species: [
-        { mol: cat, opts: { mech: true, orient: anchorAt != null ? [anchorAt, c, 0] : null } },
+        { mol: cat, opts: { mech: true, ref: frame || null, orient: !frame && anchorAt != null ? [anchorAt, c, 0] : null } },
         { mol: nu.mol, opts: { mech: true, lp: [0], orient: water ? [0, nu.hs[0], 120] : null }, anchor: { sp: 0, atom: c, dx: 1.35, dy: 1.9, me: 0 } }
       ],
       arrows: [{ from: [K.lk(1, 0)], to: [K.ak(0, c)], pattern: PAT.nuc }],
@@ -127,12 +129,12 @@ var AMech = (function () {
   }
 
   /* Proton transfer: a second water takes an H from the oxonium ion. */
-  function deprotonation(ox, c, proto) {
+  function deprotonation(ox, c, proto, frame) {
     var w = species('O', 2);
     return {
       title: 'Proton transfer',
       species: [
-        { mol: ox.mol, opts: { mech: true, lp: [ox.o], orient: proto != null ? [proto, c, 0] : null } },
+        { mol: ox.mol, opts: { mech: true, lp: [ox.o], ref: frame || null, orient: !frame && proto != null ? [proto, c, 0] : null } },
         { mol: w.mol, opts: { mech: true, lp: [0], orient: [0, w.hs[0], 150] }, anchor: { sp: 0, atom: ox.h, out: ox.o, dist: 1.9, me: 0, back: w.hs[0] } }
       ],
       arrows: [
@@ -152,8 +154,9 @@ var AMech = (function () {
   }
 
   /* A 1,2-shift on the drawn carbocation (mech.js's scene, Klein's pattern). */
-  function shift(cat, c, s) {
+  function shift(cat, c, s, frame) {
     var sc = Mech.shift(cat, c, s);
+    if (frame) sc.species[0].opts.ref = frame;
     sc.anchor = { a: [0, c], b: [0, s.from] };
     return sc;
   }
@@ -165,10 +168,11 @@ var AMech = (function () {
     var an = Add.analyse(m, key);
     var R = Add.REAGENTS[key];
     var list = [protonation(m, key, an.proto)];
+    var frame = list[0].frame;
     var cat = cationDrawn(m, an.proto);
     var at = an.plus;
     if (an.shift) {
-      list.push(shift(cat, an.plus, an.shift));
+      list.push(shift(cat, an.plus, an.shift, frame));
       var after = cat.clone();
       var s = an.shift;
       after.atoms[an.plus].charge = 0;
@@ -181,8 +185,9 @@ var AMech = (function () {
       cat = after;
       at = s.from;
     }
-    list.push(attack(cat, at, key, an.proto));
-    if (R.acid === 'H3O') list.push(deprotonation(oxonium(cat, at), at, an.proto));
+    list.push(attack(cat, at, key, an.proto, frame));
+    if (R.acid === 'H3O') list.push(deprotonation(oxonium(cat, at), at, an.proto, frame));
+    list.forEach(function (sc) { sc.frame = frame; });
     return list;
   }
 

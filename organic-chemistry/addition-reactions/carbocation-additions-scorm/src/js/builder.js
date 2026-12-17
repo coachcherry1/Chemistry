@@ -29,6 +29,8 @@ var Builder = (function () {
     var an = Add.analyse(m, key);
     var R = Add.REAGENTS[key];
     var e = Add.alkene(m);
+    /* one frame for every drawing: the alkene's, so nothing flips between decisions */
+    var frame = Layout.layout(m).pos;
     var st = { path: null, pick: null, shift: null, mark: null, enan: false };
     var locked = false;
     var paths = (CONFIG.paths || ['cation', 'radical']).slice();
@@ -120,7 +122,7 @@ var Builder = (function () {
         if (!an.shift && st.shift !== 'none') return { ok: false, kind: 'shift', msg: 'That shift would not make a more stable carbocation, so it does not happen. The carbocation stays where it is.' };
         return { ok: false, kind: 'shift', msg: 'A different group shifts: the one that makes the most stable (3°) carbocation.' };
       }
-      var L = Layout.layout(b.mol);
+      var L = Layout.layout(b.mol, { ref: frame });
       var centre = Mol.isCentre(b.mol, b.at);
       if (st.mark && !centre) return { ok: false, kind: 'wedge', msg: 'The carbon with the new ' + groupText() + ' is not a chirality centre (two of its groups are the same), so its bonds are drawn in the page: no wedge or dash. That is Klein’s common mistake.' };
       if (centre && !st.mark) return { ok: false, kind: 'stereo', msg: 'The carbon with the new ' + groupText() + ' is a chirality centre. Show its configuration with a wedge or a dash.' };
@@ -142,7 +144,7 @@ var Builder = (function () {
       var plus = cat.plus, num = {};
       if (st.shift == null) shiftsFor(cationOf(st.pick), plus).forEach(function (s) { num[s.from] = s.letter; });
       else if (st.shift !== 'none') { cat = React.doShift(cat, plus, st.shift); plus = st.shift.from; }
-      return h('figure', { class: 'mol-card' }, [Draw.mol(cat, { mech: true, numbers: num, label: 'The carbocation: ' + Chart.degreeWord(cat, plus), cls: 'b-mol' }),
+      return h('figure', { class: 'mol-card' }, [Draw.mol(cat, { mech: true, numbers: num, ref: frame, label: 'The carbocation: ' + Chart.degreeWord(cat, plus), cls: 'b-mol' }),
         h('figcaption', { class: 'name', text: (st.shift && st.shift !== 'none' ? 'after the shift: ' : '') + Chart.degreeWord(cat, plus) })]);
     }
 
@@ -153,7 +155,7 @@ var Builder = (function () {
       var row = h('div', { class: 'b-row' });
       if (st.path === 'cation' && st.pick != null) row.appendChild(cationFig());
       if (b) {
-        var L = Layout.layout(b.mol);
+        var L = Layout.layout(b.mol, { ref: frame });
         L.wedge = {};
         if (st.mark) L.wedge[b.mol.bondBetween(b.at, b.nu)] = { from: b.at, type: st.mark };
         var list = compounds(b, L);
@@ -161,7 +163,7 @@ var Builder = (function () {
         var prodKids = [Draw.mol(b.mol, { layout: L, label: 'Your product: ' + Name.name(Add.plain(b.mol)), cls: 'b-mol' })];
         if (list.length === 2) {
           prodKids.push(h('span', { class: 'plus', text: '+' }));
-          prodKids.push(Draw.mol(list[1], { label: 'its enantiomer', cls: 'b-mol' }));
+          prodKids.push(Draw.mol(list[1], { ref: frame, label: 'its enantiomer', cls: 'b-mol' }));
         }
         row.appendChild(h('figure', { class: 'mol-card' }, [h('div', { class: 'iso-row' }, prodKids), h('figcaption', { class: 'name', text: 'your product' })]));
       } else if (!(st.path === 'cation' && st.pick != null)) {
@@ -279,7 +281,7 @@ var Builder = (function () {
     function showMe() {
       showBox.innerHTML = '';
       showBox.appendChild(h('p', { class: 'muted', text: 'The right product. Build it yourself, then press Check:' }));
-      showBox.appendChild(App.U.productCard(an.isomers));
+      showBox.appendChild(App.U.productCard(an.isomers, { ref: frame }));
       showBox.hidden = false;
     }
     function lock() { locked = true; paint(); }

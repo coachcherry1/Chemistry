@@ -327,7 +327,11 @@ var Play = (function () {
     list.forEach(function (pc) {
       if (pc.length === 1) return;
       var sp = sub(g1, pc);
-      var L1 = Layout.layout(sp.mol, { mech: true });
+      /* the atoms that were already drawn stay where they were; only the
+         ones whose bonds changed move (layout.js pins them) */
+      var refL = {};
+      sp.back.forEach(function (u, k) { if (P0[u]) refL[k] = [P0[u][0] / S, -P0[u][1] / S]; });
+      var L1 = Layout.layout(sp.mol, { mech: true, ref: refL });
       var A = {}, W = {};
       Object.keys(L1.pos).forEach(function (k) { A[sp.back[+k]] = [L1.pos[k][0] * S, -L1.pos[k][1] * S]; });
       /* who the piece is mostly made of */
@@ -338,7 +342,8 @@ var Play = (function () {
       var acid = others.length && others.every(function (u) { return g0.atoms[u].el === 'H'; });
       pc.forEach(function (u) { W[u] = acid || g0.atoms[u].s === major ? 1 : 0.4; });
       var fit;
-      if (anchor && pc.indexOf(anchor.a) >= 0 && A[anchor.a] && A[anchor.b]) {
+      if (L1.pinned) fit = { map: function (q) { return q.slice(); }, mirror: false };
+      else if (anchor && pc.indexOf(anchor.a) >= 0 && A[anchor.a] && A[anchor.b]) {
         var dir = anchor.away != null
           ? Math.atan2(P0[anchor.a][1] - P0[anchor.away][1], P0[anchor.a][0] - P0[anchor.away][0])
           : Math.atan2(P0[anchor.b][1] - P0[anchor.a][1], P0[anchor.b][0] - P0[anchor.a][0]);

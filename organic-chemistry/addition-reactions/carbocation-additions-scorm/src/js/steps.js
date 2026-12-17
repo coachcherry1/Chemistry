@@ -22,7 +22,7 @@
   function stage() { return U.stage(); }
   function an(id, key) { return Add.analyse(alk(id), key); }
   function rtext(key) { return Add.REAGENTS[key].text; }
-  function product(id, key) { return U.productCard(an(id, key).isomers); }
+  function product(id, key) { return U.productCard(an(id, key).isomers, { ref: U.frame(alk(id)) }); }
 
   /* The alkene with its two vinylic carbons marked, and a legend saying how
      many H atoms and carbons each carries. */
@@ -99,8 +99,8 @@
         U.panel('The race over two hills', 'step 1 only', [race.node, h('div', { class: 'btnrow' }, [go]), after]),
         U.panel('The two carbocations step 1 could make', null, [
           h('div', { class: 'pair-row' }, [
-            h('figure', null, [Draw.mol(good, { mech: true, label: 'H on the CH₂ end: a ' + lowW }), h('figcaption', { text: 'H on the CH₂ end: ' + lowW })]),
-            h('figure', null, [Draw.mol(bad, { mech: true, label: 'H on the other end: a ' + highW }), h('figcaption', { text: 'H on the other end: ' + highW })])
+            h('figure', null, [Draw.mol(good, { mech: true, ref: U.frame(m), label: 'H on the CH₂ end: a ' + lowW }), h('figcaption', { text: 'H on the CH₂ end: ' + lowW })]),
+            h('figure', null, [Draw.mol(bad, { mech: true, ref: U.frame(m), label: 'H on the other end: a ' + highW }), h('figcaption', { text: 'H on the other end: ' + highW })])
           ]),
           U.wordCard('carbocation', { recall: true, cls: 'small' })
         ])
@@ -128,9 +128,9 @@
       why: [['A nucleophilic attack is one arrow to a carbon; here two arrows move an H from Br to the carbon.', 'Nothing leaves the alkene; it gains an H.'],
             ['Watch which end the H went to: the + charge is on the carbon with three carbons on it.'],
             ['A proton transfer moves an H. Here Br⁻ makes a bond to the C⁺ with a lone pair.', 'Nothing rearranges here: Br⁻ attacks directly.']]
-    }, pr, 'say', function (f) { if (f || !U.isDone(s.id)) U.complete('Mechanism 8.1: proton transfer, then nucleophilic attack.'); });
+    }, pr, 'say', function (f) { if (f || !U.isDone(s.id)) U.complete('Two steps: proton transfer, then nucleophilic attack.'); });
     stage().appendChild(h('div', { class: 'work work-wide' }, [
-      U.panel('Mechanism 8.1, worked', molName(m) + ' + ' + rtext(s.reagent), [cb.node]),
+      U.panel('The mechanism, worked', molName(m) + ' + ' + rtext(s.reagent), [cb.node]),
       U.panel('Energy', null, [eb.node, U.wordCard('intermediate', { recall: true, cls: 'small' })])
     ]));
     stage().appendChild(U.panel('Say it back', null, [say]));
@@ -178,7 +178,7 @@
       }
       function paintAfter() {
         after.innerHTML = '';
-        after.appendChild(h('div', null, [h('p', { class: 'muted', text: 'The product:' }), U.productCard(A.isomers)]));
+        after.appendChild(h('div', null, [h('p', { class: 'muted', text: 'The product:' }), U.productCard(A.isomers, { ref: scenes[0].frame })]));
       }
       host.appendChild(h('div', { class: 'work work-wide' }, [
         U.panel('Draw the arrows', null, [chips, stepChips, drawHost]),
@@ -244,12 +244,18 @@
       function paintPics() {
         pics.innerHTML = '';
         var list = [];
-        if (pr.f & 1) list.push(h('figure', null, [Draw.mol(F.product(1), { label: 'From the top face: ' + Name.name(F.product(1)) }), h('figcaption', { text: 'From the top: ' + Name.name(F.product(1)) })]));
-        if (pr.f & 2) list.push(h('figure', null, [Draw.mol(F.product(-1), { label: 'From the bottom face: ' + Name.name(F.product(-1)) }), h('figcaption', { text: 'From the bottom: ' + Name.name(F.product(-1)) })]));
+        if (pr.f & 1) list.push(h('figure', null, [Draw.mol(F.product(1), { ref: U.frame(alk(s.alk)), label: 'From the top face: ' + Name.name(F.product(1)) }), h('figcaption', { text: 'From the top: ' + Name.name(F.product(1)) })]));
+        if (pr.f & 2) list.push(h('figure', null, [Draw.mol(F.product(-1), { ref: U.frame(alk(s.alk)), label: 'From the bottom face: ' + Name.name(F.product(-1)) }), h('figcaption', { text: 'From the bottom: ' + Name.name(F.product(-1)) })]));
         pics.appendChild(h('div', { class: 'pair-row' }, list));
         if (pr.f === 3) {
-          pics.appendChild(U.reveal([U.verdict(P.faces, pr.pfaces) + 'The two faces are equally open, so both products form in equal amounts. They are mirror images: a racemic mixture of enantiomers. ' +
+          pics.appendChild(U.reveal([U.verdict(P.faces, pr.pfaces) + 'The two faces are equally open, so both products form in equal amounts. They are mirror images: a pair of enantiomers. ' +
             'Klein draws both, or one with “+ En”.']));
+          pics.appendChild(U.wordCard('racemic'));
+          pics.appendChild(U.sayBack({
+            text: ['The carbocation is ', 0, ', so Br⁻ attacks ', 1, ' equally. Equal amounts of the two enantiomers are a ', 2, '.'],
+            blanks: [['flat', 'crowded on one side'], ['both faces', 'only the top face'], ['racemic mixture', 'meso compound']],
+            why: [['The C⁺ has three bonds in one plane and its empty p orbital above and below.'], ['Nothing blocks either face of a flat carbocation.'], ['A meso compound is one molecule with an internal mirror plane. Two enantiomers in equal amounts are a racemic mixture.']]
+          }, pr, 'say', function () { finishCheck(); }));
           paintSort();
         } else U.say('Now let Br⁻ come in from the other face.', '');
       }
@@ -271,22 +277,28 @@
         var lab = {}; lab[at] = '?';
         var hotAt = {}; hotAt[at] = 'hot';
         var got = pr.s[i] === (pair ? 1 : 0);
-        var row = U.choiceRow(['One product', 'Both enantiomers'], pair ? 1 : 0, pr.s[i], function (c) {
+        var row = U.choiceRow(['One product', 'Racemic mixture'], pair ? 1 : 0, pr.s[i], function (c) {
           pr.s[i] = c; U.persist();
           if (c === (pair ? 1 : 0)) {
-            U.say(pair ? 'Right: the carbon marked ? carries four different groups, so it is a new chirality centre, and the flat carbocation is attacked from both faces.'
+            U.say(pair ? 'Right: the carbon marked ? carries four different groups, so it is a new chirality centre, and the flat carbocation is attacked from both faces: a racemic mixture.'
               : 'Right: the carbon marked ? has two identical groups, so it is not a chirality centre. One product, drawn with no wedge or dash.', 'good');
-            if (s.sort.every(function (x, j) { var p2 = an(x[0], x[1]).isomers.length === 2; return pr.s[j] === (p2 ? 1 : 0); })) U.complete('All six sorted. A new chirality centre from a carbocation always comes out as both enantiomers.');
-          } else U.say(pair ? 'Look at the carbon marked ?: H, the halogen and two different carbon chains. Four different groups: a chirality centre, so both enantiomers form.'
+            finishCheck();
+          } else U.say(pair ? 'Look at the carbon marked ?: H, the halogen and two different carbon chains. Four different groups: a chirality centre, so both enantiomers form, a racemic mixture.'
             : 'Look at the carbon marked ?: two of its groups are the same, so it is not a chirality centre, and there is only one product.', 'bad');
           paintSort();
         });
         grid.appendChild(h('div', { class: 'card' + (got ? ' done' : '') }, [
           h('div', { class: 'rxn mini-rxn' }, [Draw.mol(alk(rx[0]), { label: molName(alk(rx[0])) }), h('div', { class: 'yields' }, [h('span', { class: 'reagent-text', text: rtext(rx[1]) })]),
-            Draw.mol(plainP, { numbers: lab, hot: hotAt, label: 'The product, with the carbon that got the new group marked ?' })]),
+            Draw.mol(plainP, { numbers: lab, hot: hotAt, ref: U.frame(alk(rx[0])), label: 'The product, with the carbon that got the new group marked ?' })]),
           h('p', { class: 'muted', text: molName(alk(rx[0])) + ' + ' + rtext(rx[1]) }), row]));
       });
-      sortArea.appendChild(U.panel('One product, or a pair of enantiomers?', 'is the carbon marked ? a chirality centre?', [grid, U.wordCard('racemic', { recall: true, cls: 'small' })]));
+      sortArea.appendChild(U.panel('One product, or a racemic mixture?', 'is the carbon marked ? a chirality centre?', [grid, U.wordCard('chiralityCentre', { recall: true, cls: 'small' })]));
+    }
+    /* done when the sentence is said back and all six are sorted */
+    function finishCheck() {
+      var sorted = s.sort.every(function (x, j) { var p2 = an(x[0], x[1]).isomers.length === 2; return pr.s && pr.s[j] === (p2 ? 1 : 0); });
+      if (sorted && pr.say && !U.isDone(s.id)) U.complete('All six sorted. A new chirality centre from a carbocation always comes out as a racemic mixture.');
+      else if (!sorted && pr.say) U.say('Now sort the six additions below.', '');
     }
   };
 
@@ -325,7 +337,7 @@
         var a2 = alk(x[0]), A2 = an(x[0], 'H3O');
         var cat = Add.protonate(a2, A2.proto, { drawH: true });
         return h('figure', { class: 'rate-card' }, [Draw.mol(a2, { label: molName(a2) }), h('span', { class: 'yields-small', text: '→' }),
-          Draw.mol(cat, { mech: true, label: Chart.degreeWord(cat, cat.plus) }),
+          Draw.mol(cat, { mech: true, ref: U.frame(a2), label: Chart.degreeWord(cat, cat.plus) }),
           h('figcaption', null, [h('b', { text: molName(a2) + ': ' }), Chart.degreeWord(cat, cat.plus) + ', relative rate ' + x[1]])]);
       }));
       area.appendChild(h('div', { class: 'work' }, [
@@ -366,7 +378,7 @@
       var eb = U.energyBox(prof.pts, { p: 0 });
       var cb = U.chainBox(scenes, { onInput: function (i, p) { eb.draw(prof.cuts[i] + (prof.cuts[i + 1] - prof.cuts[i]) * p); } });
       host.appendChild(h('div', { class: 'work work-wide' }, [
-        U.panel('Mechanism 8.2, worked', molName(m) + ' + H₃O⁺', [cb.node]),
+        U.panel('Hydration, worked', molName(m) + ' + H₃O⁺', [cb.node]),
         U.panel('Energy', null, [eb.node, U.wordCard('oxonium', { cls: 'small' })])
       ]));
       host.appendChild(U.panel('Say it back', null, [U.sayBack({
@@ -406,7 +418,7 @@
         eq.appendChild(Draw.mol(m, { label: molName(m), scale: 26 }));
         eq.appendChild(h('span', { class: 'eq-plus', text: '+ H₂O' }));
         eq.appendChild(h('span', { class: 'eq-arrows' + (k.alcohol > k.alkene ? ' fwd' : k.alcohol < k.alkene ? ' back' : ''), text: '⇌', 'aria-label': 'equilibrium arrows' }));
-        eq.appendChild(Draw.mol(alc, { label: molName(alc), scale: 26 }));
+        eq.appendChild(Draw.mol(alc, { label: molName(alc), scale: 26, ref: U.frame(m) }));
         read.textContent = (v > 0.75 ? 'Dilute acid: lots of water. ' : v < 0.25 ? 'Concentrated acid: very little water. ' : '') +
           'The flask holds ' + k.alcohol + ' alcohol and ' + k.alkene + ' alkene molecules: mostly ' + (k.alcohol > k.alkene ? 'alcohol.' : k.alcohol < k.alkene ? 'alkene.' : 'half and half.');
         if (v > 0.85) pr.hi = 1;
@@ -415,7 +427,7 @@
           U.persist();
           U.complete('Lots of water pushes the equilibrium to the alcohol; little water pulls it back to the alkene.');
           area.appendChild(U.reveal([U.verdict(P.water, pr.pwater) + 'Dilute acid (mostly water) favours the alcohol; concentrated acid (very little water) favours the alkene. ' +
-            'The second is the acid-catalyzed dehydration (E1) of chapter 7: the same equilibrium, run backwards.']));
+            'The second is the acid-catalyzed dehydration (E1) you met with eliminations: the same equilibrium, run backwards.']));
         }
       }
       area.appendChild(h('div', { class: 'work' }, [
@@ -423,7 +435,7 @@
         U.panel('One equilibrium', null, [eq, U.wordCard('leChatelier', { recall: true, cls: 'small' })])
       ]));
       box.set(0.5);
-      if (pr.hi && pr.lo) area.appendChild(U.reveal(['Dilute acid (mostly water) favours the alcohol; concentrated acid (very little water) favours the alkene: the dehydration (E1) of chapter 7.']));
+      if (pr.hi && pr.lo) area.appendChild(U.reveal(['Dilute acid (mostly water) favours the alcohol; concentrated acid (very little water) favours the alkene: the dehydration (E1) you met with eliminations.']));
       if (fresh) U.showArea(area);
     });
     return { destroy: function () { if (box) box.destroy(); } };
@@ -445,7 +457,7 @@
         U.panel('Peroxides switch HBr', null, [
           U.rxn(m, 'HBr', [product(s.alk, 'HBr')]),
           U.rxn(alk(s.alk), 'HBr, ROOR', [product(s.alk, 'HBrROOR')]),
-          U.reveal([U.verdict(P.peroxide, pr.pperoxide) + 'With peroxides, HBr goes by a different path with no carbocation (chapter 10), and the Br goes to the less substituted carbon: anti-Markovnikov. It works for HBr only, not HCl or HI.'])
+          U.reveal([U.verdict(P.peroxide, pr.pperoxide) + 'With peroxides, HBr goes by a different path with no carbocation (the reason comes later in the course), and the Br goes to the less substituted carbon: anti-Markovnikov. It works for HBr only, not HCl or HI.'])
         ]),
         U.panel('Two new words', null, [U.wordCard('antiMarkovnikov'), U.wordCard('peroxide')])
       ]));
@@ -465,7 +477,7 @@
           var btns = order.map(function (o) {
             var mm = o === 0 ? right : wrongP;
             var b = h('button', { type: 'button', class: 'choice' + (got && o === 0 ? ' right' : '') + (pr.c[i] === o && o ? ' wrong' : ''), disabled: got, 'data-choice': o },
-              [Draw.mol(mm, { label: Name.name(mm), cls: 'choice-fig' })]);
+              [Draw.mol(mm, { label: Name.name(mm), cls: 'choice-fig', ref: U.frame(m) })]);
             b.setAttribute('aria-label', Name.name(mm));
             b.addEventListener('click', function () {
               pr.c[i] = o; U.persist();

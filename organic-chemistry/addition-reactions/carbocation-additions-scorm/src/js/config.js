@@ -6,7 +6,7 @@ var CONFIG = {
   mod: 2,
   title: 'Addition Reactions 2: Through a Carbocation',
   store: 'addition-m2-carbocation-state',
-  schema: 1,
+  schema: 2,
   minutes: 35,
   /* the paths the builder offers in this module */
   paths: ['cation', 'radical']

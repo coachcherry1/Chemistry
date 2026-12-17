@@ -19,6 +19,16 @@ disagree, the answers win.
    fits at the less crowded carbon", with the clash drawn.
 8. **The Past AP Chem MCQs folder is for AP questions only.** Organic questions keep the house format (CLAUDE.md updated).
    Questions 6 to 12 below were not answered: their defaults stand.
+9. **No chapter numbers on screen** (the teacher, after module 2: "telling them what chapter is not helpful"). Klein may be
+   named, but no chapter, section, numbered mechanism or figure appears in anything students read; earlier ideas are named
+   by topic (SN1, carbocations, eliminations). The validator checks every string students see.
+10. **"Racemic mixture" is a new word**, not a recalled one (the class has not used it): it gets its card and a sentence in
+    module 2's faces step, and the warm-up never assumes it.
+11. **A drawing beside every named compound** (dual coding): a prediction, a warm-up card or a question that names a
+    compound draws it. The validator fails on a compound named in words only.
+12. **Nothing flips between steps.** A carbocation, a rearranged carbocation and a product are drawn in their alkene's
+    frame: the alkene's atoms stay exactly where they were and only the new atoms are placed (`Layout` `ref`, `pinTo`);
+    a played mechanism step keeps every atom it does not move. The validator checks every drawing of every reaction.
 
 ## What the course covers (from the teacher's marked copy of Klein, 4th edition, chapter 8)
 
@@ -117,7 +127,8 @@ Words introduced (recalled words in brackets):
   thermodynamically favorable).
 - **Module 2:** regiochemistry, Markovnikov addition, anti-Markovnikov addition, peroxide (ROOR), acid-catalyzed
   hydration, catalyst, oxonium ion (carbocation, hydride shift, methyl shift, regioselective, chirality centre,
-  enantiomers, racemic mixture, Le Châtelier's principle).
+  enantiomers, Le Châtelier's principle).
+  Racemic mixture is a new module 2 word (the teacher's answer 10).
 - **Module 3:** bridged intermediate (bridge), induced dipole, bromonium ion, anti addition, halohydrin, bromohydrin,
   chlorohydrin, mercuric acetate, mercurinium ion, oxymercuration-demercuration, peroxy acid (RCO₃H, MCPBA), epoxide,
   protonated epoxide, diol, trans diol (back-side attack, inversion, meso compound, polarizable).

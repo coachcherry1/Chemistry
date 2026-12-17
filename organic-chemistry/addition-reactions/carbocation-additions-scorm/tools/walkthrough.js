@@ -243,9 +243,9 @@ const fakeLMS = () => {
       for (let i = 0; i < n; i++) {
         const right = await page.evaluate((k) => {
           const s = App.STEPS.find((x) => x.kind === 'faces');
-          return Add.analyse(alk(s.sort[k][0]), s.sort[k][1]).isomers.length === 2 ? 'Both enantiomers' : 'One product';
+          return Add.analyse(alk(s.sort[k][0]), s.sort[k][1]).isomers.length === 2 ? 'Racemic mixture' : 'One product';
         }, i);
-        const wrong = right === 'One product' ? 'Both enantiomers' : 'One product';
+        const wrong = right === 'One product' ? 'Racemic mixture' : 'One product';
         await page.click(`.sort-cards .card >> nth=${i} >> button:text-is("${wrong}")`);
         await bad('a wrong sort');
         await page.click(`.sort-cards .card >> nth=${i} >> button:text-is("${right}")`);

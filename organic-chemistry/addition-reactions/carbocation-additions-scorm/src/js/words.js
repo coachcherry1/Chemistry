@@ -58,8 +58,9 @@ var Words = (function () {
       d: 'Two molecules that are mirror images and cannot be laid on top of each other.',
       ex: { products: ['but1', 'HCl'] }, exText: 'The two 2-chlorobutanes are mirror images.',
       non: { products: ['mp', 'HCl'] }, nonText: 'No chirality centre: one compound, no mirror-image partner.' },
-    racemic: { t: 'Racemic mixture', mod: 0,
-      d: 'Equal amounts of a pair of enantiomers. A flat carbocation is attacked from either face equally, so a new chirality centre comes out both ways.',
+    racemic: { t: 'Racemic mixture', mod: 2,
+      d: 'Equal amounts of a pair of enantiomers. A flat carbocation is attacked from either face equally, so a new chirality centre comes out both ways, half and half.',
+      parts: 'racemic: from the Latin for a bunch of grapes, the source of the first known one (racemic acid, in wine). Read it as “both, half and half.”',
       ex: { products: ['but1', 'HBr'] }, exText: 'Both enantiomers of 2-bromobutane, in equal amounts.',
       non: { products: ['mp', 'HBr'] }, nonText: 'No new chirality centre: one product, not a mixture.' },
     protonTransfer: { t: 'Proton transfer', mod: 0,
@@ -79,13 +80,13 @@ var Words = (function () {
     addition: { t: 'Addition reaction', mod: 1,
       d: 'Two groups add across a double bond: the π bond breaks and two new σ bonds form.',
       ex: { rxn: ['propene', 'HBr'], product: true }, exText: 'H and Br add across the C=C.',
-      non: { text: 'An elimination (chapter 7) is the reverse: two groups leave and a π bond forms.' }, nonText: '' },
+      non: { text: 'An elimination is the reverse: two groups leave and a π bond forms.' }, nonText: '' },
     vinylic: { t: 'Vinylic carbon', mod: 1,
       d: 'A carbon of the C=C double bond. Every alkene has two.',
       ex: { alk: 'mp', hot: 'vinylic' }, exText: 'The two carbons of the double bond (blue).',
       non: { alk: 'mp', hot: 'methyls' }, nonText: 'These carbons are bonded to a vinylic carbon, but they are not in the C=C.' },
     substitution: { t: 'Degree of substitution', mod: 1,
-      d: 'How many carbons are attached to the two vinylic carbons: monosubstituted (1) up to tetrasubstituted (4). The more substituted alkene is chapter 7’s Zaitsev product.',
+      d: 'How many carbons are attached to the two vinylic carbons: monosubstituted (1) up to tetrasubstituted (4). The more substituted alkene is the Zaitsev product of eliminations.',
       ex: { alk: 'mb2', hot: 'vinylic' }, exText: '2-methylbut-2-ene: three carbons on the C=C, trisubstituted.',
       non: { alk: 'propene', hot: 'vinylic' }, nonText: 'Propene: one carbon on the C=C, monosubstituted.' },
     hydrohalogenation: { t: 'Hydrohalogenation', mod: 1,
@@ -110,7 +111,7 @@ var Words = (function () {
       parts: 'regio- (region: where) + chemistry.',
       ex: { pair: [{ smiles: 'CC(Br)C', name: '2-bromopropane' }, { smiles: 'BrCCC', name: '1-bromopropane' }], captions: ['Br on C2', 'Br on C1'] },
       exText: 'The two possible products of propene and HBr differ only in where the Br is.',
-      non: { products: ['but1', 'HBr'] }, nonText: 'These two differ in their faces (wedge or dash), not in where the Br is: that is stereochemistry.' },
+      non: { products: ['but1', 'HBr'], name: 'the two enantiomers of 2-bromobutane' }, nonText: 'These two differ in their faces (wedge or dash), not in where the Br is: that is stereochemistry.' },
     markovnikov: { t: 'Markovnikov addition', mod: 2,
       d: 'The halogen (or OH) goes to the more substituted carbon of the C=C, and the H goes to the carbon that already has more H atoms, because that path makes the more stable carbocation.',
       parts: 'Markovnikov: the Russian chemist who saw the pattern in 1869.',
@@ -124,7 +125,7 @@ var Words = (function () {
       non: { rxn: ['mp', 'HBr'], product: true }, nonText: 'HBr alone: Markovnikov.',
       klein: 'In the presence of peroxides, addition of HBr proceeds via an anti-Markovnikov addition.' },
     peroxide: { t: 'Peroxide (ROOR)', mod: 2,
-      d: 'A compound with two O atoms bonded to each other. Its weak O–O bond starts a different path for HBr (chapter 10), with Br going to the less substituted carbon.',
+      d: 'A compound with two O atoms bonded to each other. Its weak O–O bond starts a different path for HBr (the reason comes later in the course), with Br going to the less substituted carbon.',
       parts: 'per- (extra) + oxide: one O more than usual, O–O.',
       ex: { smiles: 'CC(C)(C)OOC(C)(C)C', name: 'a peroxide (ROOR)' }, exText: 'Two O atoms bonded to each other.',
       non: { smiles: 'CCOCC', name: 'an ether (ROR)' }, nonText: 'One O between the carbons: not a peroxide.' },
@@ -153,14 +154,14 @@ var Words = (function () {
   }
 
   /* The Vocabulary drawer: this module's words, then earlier modules', then
-     the words recalled from chapters 5 to 7. */
+     the words recalled from earlier topics. */
   function glossary(mod) {
     var box = document.createElement('div');
     box.className = 'glossary';
     var groups = [
       { head: 'This module', ids: ORDER.filter(function (k) { return W[k].mod === mod; }) },
       { head: 'Earlier modules', ids: ORDER.filter(function (k) { return W[k].mod > 0 && W[k].mod < mod; }) },
-      { head: 'From chapters 5 to 7', ids: ORDER.filter(function (k) { return W[k].mod === 0; }) }
+      { head: 'From earlier topics', ids: ORDER.filter(function (k) { return W[k].mod === 0; }) }
     ];
     groups.forEach(function (g) {
       if (!g.ids.length) return;

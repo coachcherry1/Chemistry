@@ -548,7 +548,7 @@ not the full page.
 - **Files:** `chem.js`, `scenes.js`, `judge.js`, `render.js`, `arrows.js`, `energy.js`, `picker.js`, `quiz.js`, `scorm.js`,
   `app.js`, `steps1.js` (Parts 1-2), `steps2.js` (Parts 3-4).
 
-## addition-reactions unit (Klein chapter 8; six modules, module 2 built, zip v1, SCHEMA 1)
+## addition-reactions unit (Klein chapter 8; six modules, module 2 built, zip v2, SCHEMA 2)
 
 - **The plan** is `organic-chemistry/addition-reactions/PLAN.md` (approved with the teacher's answers at its top; they win).
   Six packages: 1 alkenes and addition (8.1 to 8.4), 2 through a carbocation (8.5, 8.6), 3 through a bridge (8.10, 8.7,
@@ -561,6 +561,11 @@ not the full page.
   checkpoints, first Check counts); catalysts and ⇌ are in this time; no tosylates; the review module counts; hydroboration
   is explained by B and H electronegativity, with sterics too, and Klein's oxidation mechanism is out of scope. The Past AP
   Chem MCQs folder is for AP questions only.
+- **The teacher's notes on module 2 (Dec 2026), for every module:** no chapter, section or numbered mechanism in student
+  text (name earlier ideas by topic; the validator checks the strings); "racemic mixture" is a new module 2 word; every
+  compound named in a prediction, warm-up card or question is drawn beside it (the validator fails otherwise); nothing
+  flips: derived molecules are drawn in the alkene's frame with `Layout.layout(m, { ref })`, which pins shared atoms and
+  places only new ones (`pinTo`, falling back to a turn by 30° steps), and `play.js` pins each played piece the same way.
 - **One code base:** every file in `src/js` except `config.js`, `pkg.js`, `steps.js` and `quiz.js`, and the four tools, are
   identical across the unit's packages; each validator fails if one differs. Copy a fix to every package.
 - **The model (`add.js`):** from an alkene SMILES (`alkenes.js`, textbook names checked) and a reagent key: the path, the
@@ -576,7 +581,7 @@ not the full page.
   lettered carbon, then wedge, dash or in the page and + enantiomer); Check names the slip. Worked, faded, then alone in
   lessons; graded builds in checkpoints. Wrong choices in checkpoints are named errors (regiochemistry reversed, a shift
   missed or invented, the enantiomer missing, an enantiomer added to one product, the wrong reagent).
-- **Module 2:** 15 steps in 2 parts; 9 graded (4 + 5) from 35; core groups (one of each list at random): a why question, a
+- **Module 2:** 15 steps in 2 parts; 9 graded (4 + 5) from 35; eight words; core groups (one of each list at random): a why question, a
   vocabulary question and a graded drawing in checkpoint 1; a graded build, a graded drawing, a why and a vocabulary
   question in checkpoint 2. No lesson reaction (`PKG.LESSON`) is ever asked. SCORM ids `ADDCATION_*`, save key
   `addition-m2-carbocation-state`.

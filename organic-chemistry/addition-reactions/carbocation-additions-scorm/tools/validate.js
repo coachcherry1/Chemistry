@@ -140,6 +140,24 @@ for (const [a, k, where] of used.concat(quizRx)) {
   }
 }
 
+/* ------------------------------------------------------ no flipping */
+
+/* the teacher: a molecule that flips on the page between steps hides what
+   happened. Every carbocation and product is drawn pinned to its alkene's
+   frame (layout.js pinTo): the alkene's atoms stay put and only new atoms are
+   placed. */
+for (const [a, k, where] of used.concat(quizRx)) {
+  if (!ALKENES[a]) continue;
+  const m = alk(a), an = Add.analyse(m, k), frame = Layout.layout(m).pos;
+  const list = an.isomers.slice();
+  if (an.path === 'cation') {
+    const cat = Add.protonate(m, an.proto, { drawH: true });
+    list.push(cat);
+    if (an.shift) list.push(React.doShift(cat, an.plus, an.shift));
+  }
+  list.forEach((x) => { if (!Layout.layout(x, { ref: frame, mech: true }).pinned) fail(`${where}: a drawing of ${a} + ${k} cannot keep the alkene's frame`); });
+}
+
 /* --------------------------------------------------- figure sets */
 
 /* the compounds a choice figure stands for */
@@ -235,6 +253,39 @@ for (const id of Object.keys(Words.W)) {
   const W = Words.W[id];
   if (!W.t || !W.d) fail(`word ${id}: missing its word or meaning`);
   if (W.mod <= CONFIG.mod && !W.ex) fail(`word ${id}: no example picture`);
+}
+
+/* ------------------------------------- a picture beside every name */
+
+/* every compound the package names: its alkenes and the products of every reaction it uses */
+const NAMES = new Set();
+Object.keys(ALKENES).forEach((id) => { NAMES.add(name(alk(id))); NAMES.add(molName(alk(id))); });
+used.concat(quizRx).forEach(([a, k]) => { if (ALKENES[a]) NAMES.add(name(Add.plain(Add.analyse(alk(a), k).product))); });
+const namesIn = (t) => [...NAMES].filter((n) => n && t.includes(n));
+function needsFig(where, text, fig) {
+  const found = namesIn(text || '');
+  if (found.length && !fig) fail(`${where}: names ${found[0]} in words only; draw it (a fig beside the text)`);
+}
+for (const k of Object.keys(PKG.PREDICT)) needsFig('prediction ' + k, PKG.PREDICT[k].q, PKG.PREDICT[k].fig);
+PKG.STEPS.filter((s) => s.items).forEach((s) => s.items.forEach((it, i) => needsFig(`${s.id} card ${i + 1}`, it.q, it.fig)));
+for (const k of Object.keys(QUIZZES)) for (const q of QUIZZES[k].pool) {
+  if (q.type === 'arrows' || q.type === 'build') continue;
+  needsFig(q.id, q.q, q.fig);
+}
+
+/* ------------------------------- no chapter or section numbers on screen */
+
+/* the teacher: telling students which chapter is not helpful. Student text
+   (string literals, comments stripped) never names a chapter, a section or a
+   numbered mechanism or figure. */
+const STUDENT = ['pkg.js', 'steps.js', 'quiz.js', 'words.js', 'chart.js', 'builder.js', 'viz.js', 'app.js', 'amech.js'];
+for (const f of STUDENT) {
+  const code = fs.readFileSync(path.join(src, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  const strs = code.match(/'(?:[^'\\\n]|\\.)*'/g) || [];
+  for (const s of strs) {
+    if (/\bchapters?\b/i.test(s) || /Klein(’s)? (\d|Mechanism \d|Figure|Table \d|section)/i.test(s) || /\bMechanism \d/.test(s) || /\bsections? \d/i.test(s))
+      fail(`${f}: student text names a chapter or section: ${s.slice(0, 90)}`);
+  }
 }
 
 /* --------------------------------------------------------- wording */

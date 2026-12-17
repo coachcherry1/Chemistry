@@ -332,6 +332,29 @@ var Layout = (function () {
       if (opts.mirrorY) Object.keys(pos).forEach(function (j) { pos[j] = [pos[j][0], -pos[j][1]]; });
     }
 
+    /* drawn in another drawing's frame (opts.ref: { atom: [x, y] }, layout
+       units): the atoms the two share land as near as they can to where they
+       were, turned by a multiple of 30° and mirrored if that fits better, so
+       a molecule never flips between one step of a reaction and the next.
+       Wedges are chosen after this, so they always match the configuration. */
+    var pinned = opts.ref ? pinTo(m, T, opts.ref, ring) : null;
+    if (pinned) { Object.keys(pos).forEach(function (k) { delete pos[k]; }); Object.keys(pinned).forEach(function (k) { pos[k] = pinned[k]; }); }
+    else if (opts.ref) {
+      var keys = Object.keys(pos).filter(function (k) { return opts.ref[k]; });
+      if (keys.length >= 2) {
+        var best = null;
+        for (var mir = 0; mir < 2; mir++) for (var k30 = 0; k30 < 12; k30++) {
+          var tf = turner(k30 * 30 * RAD, !!mir);
+          var ax = 0, ay = 0, bx = 0, by = 0;
+          keys.forEach(function (kk) { var q = tf(pos[kk]); ax += q[0]; ay += q[1]; bx += opts.ref[kk][0]; by += opts.ref[kk][1]; });
+          var dx = (bx - ax) / keys.length, dy = (by - ay) / keys.length, e = 0;
+          keys.forEach(function (kk) { var q = tf(pos[kk]); e += Math.pow(q[0] + dx - opts.ref[kk][0], 2) + Math.pow(q[1] + dy - opts.ref[kk][1], 2); });
+          if (!best || e < best.e - 1e-6) best = { e: e, tf: tf, dx: dx, dy: dy };
+        }
+        Object.keys(pos).forEach(function (kk) { var q = best.tf(pos[kk]); pos[kk] = [q[0] + best.dx, q[1] + best.dy]; });
+      }
+    }
+
     /* wedges and dashes: on a ring, the group on the carbon; on a chain,
        the branches off the main chain (two of them: one wedge, one dash) */
     var wedge = {};
@@ -391,7 +414,89 @@ var Layout = (function () {
       return v > 0 ? 1 : -1;
     }
 
-    return { pos: pos, wedge: wedge, abbr: abbr, hidden: T.hidden, adj: T.adj, ring: ring, main: mainPath, handed: handed };
+    return { pos: pos, wedge: wedge, abbr: abbr, hidden: T.hidden, adj: T.adj, ring: ring, main: mainPath, handed: handed, pinned: !!pinned };
+  }
+
+  /* Pinned to another drawing (Klein's way of drawing what an alkene
+     becomes): every atom the two share stays exactly where it was, and only
+     the new atoms (the H, the Br, the OH) are placed, in the most open
+     direction round the atom they join. An atom whose bond would be the
+     wrong length (a CH₃ that shifted to the next carbon) is placed again
+     too. On a ring carbon the groups off the ring splay either side of the
+     outward direction, as a ring is always drawn. null if the result would
+     crowd two atoms together (the caller then turns a fresh layout instead). */
+  function pinTo(m, T, ref, ring) {
+    var pin = {};
+    T.nodes.forEach(function (i) { if (ref[i]) pin[i] = true; });
+    if (Object.keys(pin).length < 2) return null;
+    /* bonds of the wrong length: the smaller side is placed again */
+    m.bonds.forEach(function (b) {
+      if (!pin[b.a] || !pin[b.b] || T.hidden[b.a] || T.hidden[b.b]) return;
+      var d = Math.hypot(ref[b.a][0] - ref[b.b][0], ref[b.a][1] - ref[b.b][1]);
+      if (Math.abs(d - BL) < 0.3) return;
+      var sa = Mol.side(m, b.a, b.b), sb = Mol.side(m, b.b, b.a);
+      (sa.length <= sb.length ? sa : sb).forEach(function (j) { delete pin[j]; });
+    });
+    var P = {};
+    Object.keys(pin).forEach(function (k) { P[k] = ref[k].slice(); });
+    var ringSet = {};
+    (ring || []).forEach(function (r) { ringSet[r] = 1; });
+    var cx = 0, cy = 0, nr = 0;
+    (ring || []).forEach(function (r) { if (P[r]) { cx += P[r][0]; cy += P[r][1]; nr++; } });
+    var todo = T.nodes.filter(function (i) { return !P[i]; });
+    for (var guard = 0; todo.length && guard < 200; guard++) {
+      var i = todo.filter(function (j) { return T.adj[j].some(function (x) { return P[x.j]; }); })[0];
+      if (i == null) return null;
+      var at = T.adj[i].filter(function (x) { return P[x.j]; })[0].j;
+      if (ringSet[at] && nr) {
+        /* off a ring: the groups splay ±32° either side of the outward direction */
+        var out = angOf([cx / nr, cy / nr], P[at]);
+        var offs = T.adj[at].filter(function (x) { return !ringSet[x.j]; }).map(function (x) { return x.j; });
+        var dirs = offs.length === 1 ? [out] : [out + 32, out - 32];
+        offs.slice(0, 2).forEach(function (j, n) {
+          var old = P[j];
+          P[j] = addv(P[at], dir(dirs[n]), BL);
+          /* a pinned group that moved takes its own groups with it */
+          if (old && pin[j]) Mol.side(m, j, at).forEach(function (q) { if (q !== j && P[q]) P[q] = [P[q][0] + P[j][0] - old[0], P[q][1] + P[j][1] - old[1]]; });
+        });
+        if (!P[i]) P[i] = addv(P[at], dir(out), BL);
+      } else {
+        /* the most open direction: of the bisectors of the gaps between the
+           bonds already drawn, the one farthest from every other atom */
+        var used = T.adj[at].filter(function (x) { return P[x.j] && x.j !== i; }).map(function (x) { return angOf(P[at], P[x.j]); });
+        var cands = [];
+        if (!used.length) cands = [0];
+        else if (used.length === 1) cands = [used[0] + 120, used[0] - 120];
+        else {
+          var u = used.map(norm).sort(function (a, b) { return a - b; });
+          for (var q = 0; q < u.length; q++) {
+            var a0 = u[q], a1 = q + 1 < u.length ? u[q + 1] : u[0] + 360;
+            if (a1 - a0 > 50) cands.push((a0 + a1) / 2);
+          }
+        }
+        var bestA = cands[0], bestD = -1;
+        cands.forEach(function (c) {
+          var p = addv(P[at], dir(c), BL), dmin = Infinity;
+          Object.keys(P).forEach(function (k) { if (+k !== at) dmin = Math.min(dmin, Math.hypot(P[k][0] - p[0], P[k][1] - p[1])); });
+          if (dmin > bestD + 1e-6) { bestD = dmin; bestA = c; }
+        });
+        P[i] = addv(P[at], dir(bestA), BL);
+      }
+      todo = T.nodes.filter(function (j) { return !P[j]; });
+    }
+    if (todo.length) return null;
+    /* never two atoms on top of each other */
+    var ks = Object.keys(P);
+    for (var x = 0; x < ks.length; x++) for (var y = x + 1; y < ks.length; y++) {
+      if (Math.hypot(P[ks[x]][0] - P[ks[y]][0], P[ks[x]][1] - P[ks[y]][1]) < 0.55) return null;
+    }
+    return P;
+  }
+
+  /* A turn by th radians, after a mirror across the x axis if asked. */
+  function turner(th, mir) {
+    var cs = Math.cos(th), sn = Math.sin(th);
+    return function (p) { var y = mir ? -p[1] : p[1]; return [p[0] * cs - y * sn, p[0] * sn + y * cs]; };
   }
 
   /* cis or trans for the chain neighbours p (on x) and n (on y) of double

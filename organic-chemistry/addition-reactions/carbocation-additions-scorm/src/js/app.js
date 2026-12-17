@@ -291,7 +291,7 @@ var App = (function () {
     var row = h('div', { class: 'iso-row' });
     list.forEach(function (m, i) {
       if (i) row.appendChild(h('span', { class: 'plus', text: '+' }));
-      row.appendChild(Draw.mol(m, { label: 'Bond-line formula of ' + Name.name(m) }));
+      row.appendChild(Draw.mol(m, { label: 'Bond-line formula of ' + Name.name(m), ref: opts.ref }));
     });
     var nm = opts.name || Add.describe(list);
     return h('figure', { class: 'mol-card' + (opts.cls ? ' ' + opts.cls : '') }, [row,
@@ -581,21 +581,34 @@ var App = (function () {
       return h('figure', { class: 'mol-card' + (cls ? ' ' + cls : '') }, [h('div', { class: 'iso-row' }, [Draw.mol(tm, { label: Name.name(tm) }),
         h('span', { class: 'plus', text: '+' }), h('span', { class: 'en-tag', text: 'enantiomer' })])]);
     }
+    if (spec.eq) {
+      /* alkene + H₂O ⇌ alcohol, the alcohol in the alkene's frame */
+      var em = alk(spec.eq), alc = Add.analyse(em, 'H3O').product;
+      return h('div', { class: 'eq-line' }, [molCard(em), h('span', { class: 'eq-plus', text: '+ H₂O' }), h('span', { class: 'eq-arrows', text: '⇌' }),
+        molCard(alc, { draw: { ref: frame(em) } })]);
+    }
     if (spec.products) {
-      var an = Add.analyse(alk(spec.products[0]), spec.products[1]);
-      return productCard(an.isomers, { cls: cls, name: spec.noName ? ' ' : null });
+      var pa = alk(spec.products[0]);
+      var an = Add.analyse(pa, spec.products[1]);
+      return productCard(an.isomers, { cls: cls, name: spec.name || (spec.noName ? ' ' : null), ref: frame(pa) });
     }
     if (spec.rxn) {
       var m = alk(spec.rxn[0]);
       var R = Add.REAGENTS[spec.rxn[1]];
-      var prods = spec.product ? [productCard(Add.analyse(m, spec.rxn[1]).isomers)] : [];
+      var an2 = Add.analyse(m, spec.rxn[1]);
+      var prods = [];
+      if (spec.product === 'plain') {
+        /* the product with no configuration, the carbon that got the group marked */
+        var mk = {}; if (spec.mark) mk[an2.at] = 'hot';
+        prods = [molCard(Add.plain(an2.product), { draw: { ref: frame(m), hot: mk } })];
+      } else if (spec.product) prods = [productCard(an2.isomers, { ref: frame(m) })];
       return h('div', { class: 'rxn fig-rxn' }, [molCard(m), h('div', { class: 'yields' }, [h('span', { class: 'reagent-text', text: R.text })])].concat(prods));
     }
     if (spec.cation) {
       var am = alk(spec.cation[0]);
       var proto = spec.cation[2] != null ? spec.cation[2] : Add.analyse(am, spec.cation[1]).proto;
       var cat = Add.protonate(am, proto, { drawH: true });
-      return h('figure', { class: 'mol-card' }, [Draw.mol(cat, { mech: true, cls: cls, label: 'A carbocation: ' + Chart.degreeWord(cat, cat.plus) }),
+      return h('figure', { class: 'mol-card' }, [Draw.mol(cat, { mech: true, cls: cls, ref: frame(am), label: 'A carbocation: ' + Chart.degreeWord(cat, cat.plus) }),
         spec.noName ? null : h('figcaption', { class: 'name', text: spec.caption || Chart.degreeWord(cat, cat.plus) })]);
     }
     if (spec.mech) {
@@ -613,16 +626,20 @@ var App = (function () {
       else mm.atoms.forEach(function (a, i) { if (i !== ee.a && i !== ee.b && a.el === 'C') hot[i] = 'hot2'; });
     }
     var s = Draw.mol(mm, { label: 'Bond-line formula' + (nm.trim() ? ' of ' + nm : ''), numbers: spec.numbers, cls: cls, mech: spec.mechStyle, hot: hot,
-      lp: spec.mechStyle ? true : null });
+      lp: spec.mechStyle ? true : null, ref: spec.iso ? frame(alk(spec.iso[0])) : null });
     if (spec.noName) return s;
     return h('figure', { class: 'mol-card' }, [s, h('figcaption', { class: 'name', text: nm })]);
   }
+
+  /* The frame of an alkene's drawing, for drawing what it becomes the same way round. */
+  function frame(m) { return Layout.layout(m).pos; }
 
   function figureText(spec) {
     if (spec.pair) return spec.pair.map(figureText).join(' Beside it: ');
     if (spec.text) return spec.text;
     if (spec.label) return spec.label;
     if (spec.twice) return Name.name(Mol.parse(spec.twice)) + ', drawn with an enantiomer';
+    if (spec.eq) return molName(alk(spec.eq)) + ' and water in equilibrium with ' + Name.name(Add.analyse(alk(spec.eq), 'H3O').product);
     if (spec.viz) return 'a picture';
     if (spec.products) return Add.analyse(alk(spec.products[0]), spec.products[1]).name;
     if (spec.rxn) return molName(alk(spec.rxn[0])) + ' with ' + Add.REAGENTS[spec.rxn[1]].text;
@@ -635,7 +652,7 @@ var App = (function () {
   /* --------------------------------------------------------- warm-up */
 
   /* Retrieval and spacing: a few questions from earlier modules and
-     chapters, from memory, never graded. A wrong answer says what that
+     topics, from memory, never graded. A wrong answer says what that
      choice means; the student answers again until right. */
   RENDER.warmup = function (s) {
     var pr = progress(s.id);
@@ -1016,7 +1033,7 @@ var App = (function () {
     h: h, say: say, panel: panel, capFirst: capFirst, predictCard: predictCard, predictPanel: predictPanel, reveal: reveal, verdict: verdict,
     chipRow: chipRow, def: def, molCard: molCard, productCard: productCard, rxn: rxn, slider: slider, viewerBox: viewerBox, energyBox: energyBox,
     arrowBox: arrowBox, playBox: playBox, chainBox: chainBox, choiceRow: choiceRow, showArea: showArea, shuffle: shuffle, rng: rng, hash: hash,
-    figure: figure, figureText: figureText, wordCard: wordCard, sayBack: sayBack,
+    figure: figure, figureText: figureText, wordCard: wordCard, sayBack: sayBack, frame: frame,
     complete: complete, progress: progress, persist: persist,
     stage: function () { return el.stage; },
     seed: function () { return state.seed; },
