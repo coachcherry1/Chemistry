@@ -570,7 +570,10 @@ var App = (function () {
   function figure(spec, cls) {
     if (spec.pair) {
       return h('div', { class: 'pair-row' }, spec.pair.map(function (p, i) {
-        return h('figure', null, [figure(p, cls), h('figcaption', { text: (spec.captions || [])[i] || '' })]);
+        /* a caption the drawing already shows (its name) is not written twice */
+        var f = figure(p, cls), cap = (spec.captions || [])[i] || '';
+        if (cap && f.textContent.indexOf(cap) >= 0) cap = '';
+        return h('figure', null, cap ? [f, h('figcaption', { text: cap })] : [f]);
       }));
     }
     if (spec.text) return h('div', { class: 'fig-text', text: spec.text });
