@@ -66,6 +66,7 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `organic-chemistry/configurations-stereoisomerism/chirality-no-meso-scorm/` | Same, without meso compounds, for a weaker group |
 | `organic-chemistry/reactivity-mechanisms/arrow-pushing-scorm/` | Klein 6, before SN1/SN2: bond breaking and making, ΔG, energy diagrams, nucleophiles and electrophiles, drawing curved arrows, the four patterns, a final check (about 55 min) |
 | `organic-chemistry/substitution-elimination/substitution-elimination-scorm/` | SN1, SN2, E1 and E2: reagent function, mechanisms with curved arrows, regio- and stereochemistry, rings, predicting products (about 50 min) |
+| `organic-chemistry/addition-reactions/alkenes-addition-scorm/` | Klein 8.1 to 8.4, module 1 of 6: what an addition is (HBr adding across ethylene, the π lobes shrinking as two σ bonds grow, then backwards), the six additions named for what they add (words to picture and picture to words), alkenes in everyday things, naming alkenes in Klein's steps (worked, faded, alone), the degree of substitution, temperature and ΔG = ΔH − TΔS (bars and a box of molecules), the π bond's first attack and the three paths (about 25 min) |
 | `organic-chemistry/addition-reactions/carbocation-additions-scorm/` | Klein 8.5 to 8.6, module 2 of 6: HX, HBr with peroxides and acid-catalyzed hydration, through a carbocation: Markovnikov by the more stable carbocation (a race over two hills), Mechanisms 8.1 and 8.2 worked, faded and alone, either face in 3D, hydride and methyl shifts, dilute or concentrated acid, the product builder, word cards (about 35 min). The unit's plan is `organic-chemistry/addition-reactions/PLAN.md` |
 
 **Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, the addition-reactions packages, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages and the AP midterm review contains em
@@ -548,12 +549,12 @@ not the full page.
 - **Files:** `chem.js`, `scenes.js`, `judge.js`, `render.js`, `arrows.js`, `energy.js`, `picker.js`, `quiz.js`, `scorm.js`,
   `app.js`, `steps1.js` (Parts 1-2), `steps2.js` (Parts 3-4).
 
-## addition-reactions unit (Klein chapter 8; six modules, module 2 built, zip v3, SCHEMA 2)
+## addition-reactions unit (Klein chapter 8; six modules, modules 1 (zip v1, SCHEMA 1) and 2 (zip v3, SCHEMA 2) built)
 
 - **The plan** is `organic-chemistry/addition-reactions/PLAN.md` (approved with the teacher's answers at its top; they win).
   Six packages: 1 alkenes and addition (8.1 to 8.4), 2 through a carbocation (8.5, 8.6), 3 through a bridge (8.10, 8.7,
   8.11), 4 in one step (8.8, 8.9, 8.12, 8.13), 5 predicting products and synthesis (8.14, 8.15), 6 a mixed test review of
-  chapters 7 and 8 (counted). Only module 2 (`carbocation-additions-scorm/`) is built so far.
+  chapters 7 and 8 (counted). Modules 1 (`alkenes-addition-scorm/`) and 2 (`carbocation-additions-scorm/`) are built.
 - **The teacher's organizing idea: carbocation, bridge or one step.** Modules follow the intermediate, not Klein's section
   order; `chart.js` draws the three-path chart (a drawer on every step, filled to the current module) and the builder asks
   the path first. HBr with peroxides is the one exception (no carbocation, anti-Markovnikov, radicals left to chapter 10).
@@ -586,6 +587,17 @@ not the full page.
   decision is its question with Show this step, which fills it in, moves the drawing on and writes the reason (`reason()`, from
   the model) under it; a fully worked problem has no Check. Wrong choices in checkpoints are named errors (regiochemistry reversed, a shift
   missed or invented, the enantiomer missing, an enantiomer added to one product, the wrong reagent).
+- **Module 1:** 12 steps in 2 parts; 8 graded (4 + 4) from 29; ten words (addition reaction, the six names, vinylic carbon,
+  degree of substitution, intermediate). Core groups: naming, substitution, a name decoded or a picture named, vocabulary
+  (checkpoint 1); why temperature decides, conditions, a graded arrow drawing of HBr's first step, vocabulary (checkpoint 2).
+  Shared code added for it: `Add.across`/`Add.ADDS`/`Add.addsOf` (two groups added by name; every new atom a real atom so a
+  drawing rings it; `implicitH` for plain drawings), figures `across` (`reverse`, `only`) and `eqx`, `hot: 'attached'`,
+  `Viz.sigmaPi`, `addition`, `bondBars`, `gBars` (`bare`), `temperature`, diols in `name.js`, a lettered or ringed label in
+  `draw.js`, the chart's pictures for every column, and `layout.js` writing only a plain alkyl group as shorthand (a diol broke
+  it). A "what adds" picture must name its product and make no chirality centre (it shows no configuration; the validator
+  checks), so the names are decoded on ethylene and pictured on 2,3-dimethylbut-2-ene. Five-membered rings are not named by
+  `name.js` (1-methylcyclopentene comes out wrong): keep them out until it is extended. The naming widget (`namer` in module 1's
+  `steps.js`) reads `Name.name` and `Name.numbers`. SCORM ids `ALKADD_*`, save key `addition-m1-alkenes-state`.
 - **Module 2:** 15 steps in 2 parts; 9 graded (4 + 5) from 35; eight words; core groups (one of each list at random): a why question, a
   vocabulary question and a graded drawing in checkpoint 1; a graded build, a graded drawing, a why and a vocabulary
   question in checkpoint 2. No lesson reaction (`PKG.LESSON`) is ever asked. SCORM ids `ADDCATION_*`, save key

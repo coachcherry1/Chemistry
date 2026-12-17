@@ -53,7 +53,8 @@ SIM_SECS = {'arrow-pushing-scorm': ['6.7', '6.8', '6.9', '6.10'],
             'cyclohexane-chairs-scorm': ['4.10', '4.11', '4.12', '4.13', '4.14'],
             'ir-spectroscopy-scorm': ['X.1'], 'ms-spectrometry-scorm': ['X.2'], 'nmr-intro-scorm': ['X.3'],
             'ir-ms-combined-scorm': ['X.1', 'X.2'],
-            'carbocation-additions-scorm': ['8.5', '8.6']}
+            'carbocation-additions-scorm': ['8.5', '8.6'],
+            'alkenes-addition-scorm': ['8.1', '8.2', '8.3', '8.4']}
 
 
 def mech_secs(mech):

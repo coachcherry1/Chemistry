@@ -32,7 +32,14 @@ var ALKENES = {
   chx:       { smiles: 'C1=CCCCC1', name: 'cyclohexene' },
   mch:       { smiles: 'CC1=CCCCC1', name: '1-methylcyclohexene' },
   ech:       { smiles: 'CCC1=CCCCC1', name: '1-ethylcyclohexene' },
-  mcy:       { smiles: 'C=C1CCCCC1', name: 'methylenecyclohexane' }
+  mcy:       { smiles: 'C=C1CCCCC1', name: 'methylenecyclohexane' },
+  /* module 1: naming (E and Z, the longest chain that holds the C=C) */
+  but2E:     { smiles: 'C/C=C/C', name: '(E)-but-2-ene' },
+  pent2Z:    { smiles: 'C/C=C\\CC', name: '(Z)-pent-2-ene' },
+  hex2Z:     { smiles: 'C/C=C\\CCC', name: '(Z)-hex-2-ene' },
+  m4p2E:     { smiles: 'C/C=C/C(C)C', name: '(E)-4-methylpent-2-ene' },
+  ethp2:     { smiles: 'CCC(CC)=CC', name: '3-ethylpent-2-ene' },
+  etp1:      { smiles: 'C=C(CC)CCC', name: '2-ethylpent-1-ene' }
 };
 
 function alk(id) {

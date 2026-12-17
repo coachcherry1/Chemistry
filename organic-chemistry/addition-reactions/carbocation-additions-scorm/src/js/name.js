@@ -218,11 +218,13 @@ var Name = (function () {
     var suf = { 3: 'nitrile', 2: 'ol', 1: 'thiol' }[sufRank] || '';
     /* ethene and propene need no locant for the double bond */
     var ene = !best.nDb ? '' : n <= 3 ? 'en' : '-' + best.dbLocs.join(',') + '-en';
-    var sufLoc = suf === 'nitrile' || n <= 2 ? '' : '-' + best.sufLocs.join(',') + '-';
+    /* two or more of the suffix group: ethane-1,2-diol (the e of -ane stays before a consonant) */
+    var mult = ['', '', 'di', 'tri', 'tetra'][best.sufLocs.length] || '';
+    var sufLoc = suf === 'nitrile' || (n <= 2 && !mult) ? '' : '-' + best.sufLocs.join(',') + '-';
     var parent;
     if (!suf) parent = stem + (ene ? ene + 'e' : 'ane');
-    else if (ene) parent = stem + ene + (sufLoc || '') + suf;
-    else parent = stem + (suf === 'ol' ? 'an' : 'ane') + sufLoc + suf;
+    else if (ene) parent = stem + ene + (mult ? 'e' : '') + (sufLoc || '') + mult + suf;
+    else parent = stem + (suf === 'ol' && !mult ? 'an' : 'ane') + sufLoc + mult + suf;
     var name = pre + parent;
 
     /* stereo descriptors on the chain */

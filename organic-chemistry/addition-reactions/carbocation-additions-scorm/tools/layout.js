@@ -14,7 +14,10 @@
  *   - the race and its button; the flask and its slider;
  *   - a sentence, its word tiles and its Check button;
  *   - the builder's drawing, its questions and its Check button;
- *   - a checkpoint question, its choices and Submit answer.
+ *   - a checkpoint question, its choices and Submit answer;
+ *   - module 1: the addition and its slider, a name with its tiles, Check
+ *     and drawing, the temperature slider with its bars and box, an
+ *     alkene to name with its questions, a picture with its names.
  * No step may scroll sideways. 1366x650 is a Chromebook's browser tab;
  * 1366x520 and 1280x560 allow for the LMS's own header around the frame.
  */
@@ -49,6 +52,20 @@ function groups() {
   if (say && say.querySelector('button.primary')) out.push({ name: 'sentence, tiles and Check', els: [say.querySelector('.say-sentence'), say.querySelector('button.primary')] });
   const b = first('.builder');
   if (b) out.push({ name: 'builder drawing, questions and Check', els: [b.querySelector('.b-pic'), b.querySelector('.b-steps'), b.querySelector('.b-check') || b.querySelector('.b-steps')] });
+  /* module 1 */
+  const add = first('svg.addanim');
+  if (add) out.push({ name: 'addition and its slider', els: [add, add.closest('.panel').querySelector('.prog-range')] });
+  const word = first('.word-split');
+  if (word) {
+    const panel = word.closest('.panel'), right = panel.nextElementSibling;
+    out.push({ name: 'name, tiles, Check and the drawing', els: [word, panel.querySelector('.slot-row'), panel.querySelector('.btnrow'), right && right.querySelector('svg')].filter(Boolean) });
+  }
+  const temp = first('.temp-viz');
+  if (temp) out.push({ name: 'temperature slider, bars and box', els: [temp.querySelector('.temp-row'), temp.querySelector('svg.gbars'), temp.querySelector('svg.tempbox')] });
+  const nm = first('.namer');
+  if (nm) out.push({ name: 'alkene to name and its questions', els: [nm.querySelector('.b-pic svg'), nm.querySelector('.b-steps')] });
+  const pics = first('.choice-row');
+  if (pics && pics.closest('.panel') && pics.closest('.panel').querySelector('.fig-rxn')) out.push({ name: 'picture and its names', els: [pics.closest('.panel').querySelector('.fig-rxn'), pics] });
   const q = first('.quiz');
   if (q && q.querySelector('.q-choices')) out.push({ name: 'question, choices and Submit', els: [q.querySelector('.q-text'), q.querySelector('.q-choices'), q.querySelector('.submit-answer') || q.querySelector('.q-choices')] });
   return out;

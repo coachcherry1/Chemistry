@@ -51,6 +51,13 @@ function figText(f) {
   if (f.twice) return Name.name(Mol.parse(f.twice)) + ' drawn with an "enantiomer"';
   if (f.alk) return nm(alk(f.alk));
   if (f.smiles) return f.name || Name.name(Mol.parse(f.smiles));
+  if (f.across) {
+    const p = Name.name(Add.across(alk(f.across[0]), f.across[1], f.across[2]));
+    if (f.only) return p;
+    return f.reverse ? p + ' back to ' + nm(alk(f.across[0])) + ' (an elimination)' : nm(alk(f.across[0])) + ' to ' + p + ' (adds ' + f.across[1] + ' and ' + f.across[2] + ')';
+  }
+  if (f.eqx) return nm(alk(f.eqx[0])) + ' ⇌ ' + Name.name(Add.across(alk(f.eqx[0]), f.eqx[1], f.eqx[2]));
+  if (f.viz) return { sigmaPi: 'a C=C with its σ and π bonds', bondBars: 'bars of the bonds broken and formed', gBars: 'ΔH, −TΔS and ΔG bars (' + (f.t < Viz.T_SWITCH ? 'cold' : 'hot') + ')' }[f.viz] || 'a picture';
   if (f.text) return f.text;
   return '?';
 }

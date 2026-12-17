@@ -252,6 +252,105 @@ const fakeLMS = () => {
         await page.click(`.sort-cards .card >> nth=${i} >> button:text-is("${right}")`);
       }
     }
+    /* ------------------------------------------------- module 1 */
+    /* after the reload halfway, a step that is already finished is left as it is */
+    const finished = await page.evaluate(() => !document.getElementById('next').disabled);
+    if (finished && ['addition', 'names', 'namepics', 'nature', 'naming', 'subst', 'temperature'].includes(kind)) return;
+    if (kind === 'addition') {
+      await setRange('.stage .range-row .prog-range', 100);
+      await page.click('button:text-is("Now run it backwards")');
+      await setRange('.stage .range-row .prog-range', 100);
+    }
+    if (kind === 'names') {
+      const order = await page.evaluate(() => App.STEPS.find((x) => x.kind === 'names').order.map((id) => Add.ADDS.find((a) => a.id === id).groups));
+      const TILE = { H: 'H', Br: 'Br (a halogen, X)', OH: 'OH' };
+      for (let k = 0; k < order.length; k++) {
+        if (await page.$('.b-show-step')) { await page.click('.b-show-step'); await good('the worked name'); }
+        else {
+          if (k === 1) {     /* hydration: H and H first, which is hydrogenation */
+            await page.click('.chip.tile:text-is("H")'); await page.click('.chip.tile:text-is("H")');
+            await page.click('.panel button.primary:text-is("Check")');
+            await bad('the wrong groups for a name');
+          }
+          for (const g of order[k]) await page.click(`.chip.tile:text-is("${TILE[g]}")`);
+          await page.click('.panel button.primary:text-is("Check")');
+          await good('the right groups for a name');
+        }
+        expect(await page.$('.word-card'), 'no word card after name ' + (k + 1));
+        const nb = await page.$('button:text-is("Next name →")');
+        if (nb) await nb.click();
+      }
+    }
+    if (kind === 'namepics') {
+      for (let k = 0; k < 6; k++) {
+        const n = await page.$$eval('.choice-row .ghostbtn', (b) => b.length);
+        for (let i = 0; i < n; i++) {
+          await page.click(`.choice-row .ghostbtn >> nth=${i}`);
+          if ((await fbClass()).includes('good')) break;
+        }
+        await good('a picture named');
+        const nb = await page.$('button:text-is("Next picture →")');
+        if (nb) await nb.click();
+      }
+    }
+    if (kind === 'nature') {
+      const cards = await page.evaluate(() => App.STEPS.find((x) => x.kind === 'nature').cards.map((c) => {
+        const m = Mol.parse(c.smiles);
+        return { dbl: m.bonds.filter((b) => b.order === 2 && m.atoms[b.a].el === 'C' && m.atoms[b.b].el === 'C').map((b) => b.a),
+                 single: m.atoms.map((a, i) => i).filter((i) => m.atoms[i].el === 'C' && !m.bonds.some((b) => b.order === 2 && (b.a === i || b.b === i))) };
+      }));
+      for (let i = 0; i < cards.length; i++) {
+        if (cards[i].single.length && i === 2) { await page.click(`.cards.nature .card >> nth=${i} >> .m-pick[data-drop="${cards[i].single[0]}"]`); await bad('a carbon with only single bonds'); }
+        for (const a of cards[i].dbl) await page.click(`.cards.nature .card >> nth=${i} >> .m-pick[data-drop="${a}"]`);
+      }
+    }
+    if (kind === 'naming') {
+      for (let guard = 0; guard < 60; guard++) {
+        if (await page.$('.name-final')) {
+          const nb = await page.$('button:text-is("Next problem →")');
+          if (!nb) break;
+          await nb.click(); continue;
+        }
+        if (await page.$('.namer .b-show-step')) { await page.click('.namer .b-show-step'); continue; }
+        const picks = await page.$$('.namer .m-pick');
+        if (picks.length) {
+          await picks[0].click();
+          if (!(await fbClass()).includes('good')) await page.click('.namer .m-pick >> nth=1');
+          continue;
+        }
+        const chips = await page.$$('.namer .b-step:not(.done) .chip');
+        for (let i = 0; i < chips.length; i++) {
+          await page.click(`.namer .b-step:not(.done) .chip >> nth=${i}`);
+          if ((await fbClass()).includes('good')) break;
+        }
+      }
+      expect(await page.$('.name-final'), 'naming did not finish');
+    }
+    if (kind === 'subst') {
+      const s = await page.evaluate(() => {
+        const st = App.STEPS.find((x) => x.kind === 'subst');
+        return { taps: st.tap.map((id) => {
+          const m = alk(id), e = Add.alkene(m), att = [];
+          [e.a, e.b].forEach((c) => m.carbonsOn(c).forEach((x) => { if (x.j !== e.a && x.j !== e.b && !att.includes(x.j)) att.push(x.j); }));
+          const not = m.atoms.map((a, i) => i).filter((i) => m.atoms[i].el === 'C' && i !== e.a && i !== e.b && !att.includes(i));
+          return { att, not };
+        }), want: st.sort.map((id) => Add.substitution(alk(id))) };
+      });
+      for (let i = 0; i < s.taps.length; i++) {
+        if (s.taps[i].not.length) { await page.click(`.pair-row.taps .mol-card >> nth=${i} >> .m-pick[data-drop="${s.taps[i].not[0]}"]`); await bad('a carbon not on the C=C'); }
+        for (const j of s.taps[i].att) await page.click(`.pair-row.taps .mol-card >> nth=${i} >> .m-pick[data-drop="${j}"]`);
+        await good('every carbon on the C=C');
+      }
+      const BIN = ['', 'mono', 'di', 'tri', 'tetra'];
+      for (let i = 0; i < s.want.length; i++) {
+        if (i === 0) { await page.click(`.sort-cards .card >> nth=${i} >> button:text-is("${BIN[s.want[i] === 4 ? 3 : s.want[i] + 1]}")`); await bad('a wrong degree of substitution'); }
+        await page.click(`.sort-cards .card >> nth=${i} >> button:text-is("${BIN[s.want[i]]}")`);
+      }
+    }
+    if (kind === 'temperature') {
+      await setRange('.temp-range', 0);
+      await setRange('.temp-range', 100);
+    }
     if (kind === 'equilibrium') {
       await setRange('.stage .range-row input[type=range]', 100);
       await setRange('.stage .range-row input[type=range]', 0);
@@ -282,7 +381,7 @@ const fakeLMS = () => {
         if (nb) await nb.click();
       }
     }
-    if (['mechYours', 'shift', 'hydmech'].includes(kind)) await arrowsAll();
+    if (['mechYours', 'shift', 'hydmech', 'paths'].includes(kind)) await arrowsAll();
     await sayBacks();
     if (kind === 'hydmech') { await page.click('button:text-is("Your turn →")').catch(() => {}); await arrowsAll(); }
   }

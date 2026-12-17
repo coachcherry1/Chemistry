@@ -59,6 +59,8 @@ var Layout = (function () {
       /* pick the side that is a simple alkyl group, the smaller one */
       var cand = cs.map(function (x) { return { j: x.j, al: Name.alkyl(m, x.j, i), size: Mol.side(m, x.j, i).length }; })
         .filter(function (x) { return x.al && SHORT[x.al]; })
+        /* only a plain alkyl group is written short: a side that holds an O, Br ... is drawn out */
+        .filter(function (x) { return Mol.side(m, x.j, i).every(function (j) { return m.atoms[j].el === 'C' || m.atoms[j].el === 'H'; }); })
         .sort(function (p, q) { return p.size - q.size; });
       if (!cand.length) return;
       var c = cand[0];

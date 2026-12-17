@@ -10,6 +10,12 @@
  *   cycle()        the catalyst's H⁺ going in and coming back out
  *   faces(an)      the flat carbocation in 3D, attacked from the top face or
  *                  the bottom face, and the product each face gives
+ *   sigmaPi()      a C=C from the side: the σ bond and the π bond (still)
+ *   addition(o)    HBr adding across ethylene: the π lobes shrink as two
+ *                  σ bonds grow; played backwards it is an elimination
+ *   bondBars()     the bonds broken and formed, as bar heights only
+ *   gBars(spec)    ΔH, −TΔS and ΔG at one temperature (t, 0 cold to 1 hot)
+ *   temperature(o) a temperature slider, the ΔG bars and a box of molecules
  *
  * Every count, label and product comes from the model (add.js); with
  * reduced motion each shows its end state instead of moving.
@@ -278,5 +284,241 @@ var Viz = (function () {
     return { frame: frame, product: product, centre: Mol.isCentre(React.capture(fin, at, an.reagent.nuc, 0), at) };
   }
 
-  return { race: race, eqBox: eqBox, eqMini: eqMini, cycle: cycle, faces: faces, icon: icon };
+  /* ===================================================== module 1 */
+
+  /* ------------------------------------------------- σ and π, still */
+
+  /* Two carbons of a C=C seen from the side: the σ bond on the line between
+     them, the π bond's two p orbitals overlapping above and below. */
+  function sigmaPi(spec) {
+    spec = spec || {};
+    var W = 300, H = 150, ca = [115, 78], cb = [185, 78];
+    var root = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'sigpi', role: 'img',
+      'aria-label': 'A C=C from the side: the σ bond lies on the line between the two carbons; the π bond is two p orbitals overlapping above and below that line.' });
+    piCloud(root, ca, cb, 1);
+    svg('line', { x1: ca[0], y1: ca[1], x2: cb[0], y2: cb[1], class: 'sp-sigma' }, root);
+    [[ca, -1], [cb, 1]].forEach(function (x) {
+      var c = x[0], s = x[1];
+      [-1, 1].forEach(function (dy) {
+        var hx = c[0] + s * 46, hy = c[1] + dy * 24;
+        svg('line', { x1: c[0], y1: c[1], x2: hx, y2: hy, class: 'sp-bond' }, root);
+        atom(root, [hx, hy], 'H', 'h');
+      });
+      atom(root, c, 'C', 'c');
+    });
+    svg('text', { x: 150, y: 14, 'text-anchor': 'middle', class: 'sp-lab pi' }, root, 'π bond: above and below');
+    svg('text', { x: 150, y: 146, 'text-anchor': 'middle', class: 'sp-lab' }, root, 'σ bond: on the line between the carbons');
+    return root;
+  }
+
+  /* the π bond: a p orbital on each carbon, overlapping above and below.
+     f: how much of it is left (1 whole, 0 gone) */
+  function piCloud(root, ca, cb, f) {
+    if (f <= 0.02) return;
+    var g = svg('g', { class: 'pi-cloud', opacity: Math.min(1, f * 1.2).toFixed(2) }, root);
+    var ry = 30 * f, off = 6 + 27 * f;
+    [-1, 1].forEach(function (up) {
+      var y = ca[1] + up * off;
+      svg('path', { d: 'M' + ca[0] + ' ' + (y - ry * 0.55) + ' C ' + (ca[0] + 20) + ' ' + (y - ry * 0.9) + ', ' + (cb[0] - 20) + ' ' + (y - ry * 0.9) + ', ' + cb[0] + ' ' + (y - ry * 0.55) +
+        ' L ' + cb[0] + ' ' + (y + ry * 0.55) + ' C ' + (cb[0] - 20) + ' ' + (y + ry * 0.9) + ', ' + (ca[0] + 20) + ' ' + (y + ry * 0.9) + ', ' + ca[0] + ' ' + (y + ry * 0.55) + ' Z',
+        class: 'pi-band' + (up > 0 ? ' dim' : '') }, g);
+      [ca, cb].forEach(function (c) { svg('ellipse', { cx: c[0], cy: y, rx: 13, ry: Math.max(1, ry), class: 'lobe' + (up > 0 ? ' dim' : '') }, g); });
+    });
+  }
+  function atom(root, p, el, cls, extra) {
+    var g = svg('g', { class: 'sp-atom ' + cls + (extra ? ' ' + extra : '') }, root);
+    svg('circle', { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: el === 'C' ? 13 : el === 'H' ? 9 : 14 }, g);
+    svg('text', { x: p[0].toFixed(1), y: (p[1] + 4.5).toFixed(1), 'text-anchor': 'middle' }, g, el);
+    return g;
+  }
+
+  /* ------------------------------------------- an addition, played */
+
+  /* HBr adding across ethylene's C=C, the picture of what changes (not yet
+     how): the π bond's lobes shrink as a C–H and a C–Br σ bond grow, and
+     the carbons' H atoms bend away. draw(p, back): p 0 is the alkene and
+     HBr, 1 the product; back labels it as the reverse, an elimination. */
+  function addition(o) {
+    o = o || {};
+    var W = 420, H = 250, ca = [175, 150], cb = [255, 150];
+    var root = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'addanim', role: 'img' });
+    var layer = svg('g', null, root);
+    function L(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t)]; }
+    function draw(p, back) {
+      layer.innerHTML = '';
+      var lobe = 1 - smooth(p / 0.55);
+      var bend = smooth((p - 0.35) / 0.55);
+      var join = smooth((p - 0.3) / 0.45);          /* new bonds forming */
+      var brk = smooth((p - 0.2) / 0.35);           /* H–Br breaking */
+      piCloud(layer, ca, cb, lobe);
+      svg('line', { x1: ca[0], y1: ca[1], x2: cb[0], y2: cb[1], class: 'sp-sigma' }, layer);
+      /* each carbon's two H atoms: flat, then bent away from the new groups */
+      [[ca, -1], [cb, 1]].forEach(function (x) {
+        var c = x[0], s = x[1];
+        [[[c[0] + s * 50, c[1] - 30], [c[0] + s * 52, c[1] + 18]], [[c[0] + s * 50, c[1] + 30], [c[0] + s * 18, c[1] + 54]]].forEach(function (pp) {
+          var q = L(pp[0], pp[1], bend);
+          svg('line', { x1: c[0], y1: c[1], x2: q[0], y2: q[1], class: 'sp-bond' }, layer);
+          atom(layer, q, 'H', 'h');
+        });
+      });
+      /* H–Br comes down; H ends on the left carbon, Br on the right one */
+      var h0 = [205, 34], b0 = [262, 18], h1 = [ca[0], ca[1] - 58], b1 = [cb[0] + 4, cb[1] - 62];
+      var hp = L(h0, h1, smooth((p - 0.05) / 0.75)), bp = L(b0, b1, smooth((p - 0.05) / 0.8));
+      if (brk < 0.98) svg('line', { x1: hp[0], y1: hp[1], x2: bp[0], y2: bp[1], class: 'sp-bond hbr' + (brk > 0.05 ? ' breaking' : ''), opacity: (1 - brk).toFixed(2) }, layer);
+      if (join > 0.02) {
+        svg('line', { x1: ca[0], y1: ca[1], x2: hp[0], y2: hp[1], class: 'sp-bond new' + (join < 0.98 ? ' forming' : ''), opacity: join.toFixed(2) }, layer);
+        svg('line', { x1: cb[0], y1: cb[1], x2: bp[0], y2: bp[1], class: 'sp-bond new' + (join < 0.98 ? ' forming' : ''), opacity: join.toFixed(2) }, layer);
+      }
+      atom(layer, hp, 'H', 'h', 'arriving');
+      atom(layer, bp, 'Br', 'br', 'arriving');
+      atom(layer, ca, 'C', 'c');
+      atom(layer, cb, 'C', 'c');
+      /* the labels sit on the picture, beside what they name */
+      if (lobe > 0.3) svg('text', { x: (ca[0] + cb[0]) / 2, y: ca[1] - 74, 'text-anchor': 'middle', class: 'sp-lab pi' }, layer, back ? 'π bond (formed)' : 'π bond: above and below');
+      if (p < 0.25) svg('text', { x: b0[0] + 22, y: b0[1] + 5, class: 'sp-lab' }, layer, 'H–Br');
+      if (join > 0.6) {
+        svg('text', { x: ca[0] - 120, y: ca[1] - 40, class: 'sp-lab new' }, layer, back ? 'σ bond (breaks)' : 'new σ bond (C–H)');
+        svg('text', { x: cb[0] + 26, y: cb[1] - 66, class: 'sp-lab new' }, layer, back ? 'σ bond (breaks)' : 'new σ bond (C–Br)');
+      }
+      if (p > 0.97 && !back) svg('text', { x: W / 2, y: H - 8, 'text-anchor': 'middle', class: 'sp-lab' }, layer, 'The π bond is gone; each carbon has four σ bonds.');
+      if (p < 0.03 && back) svg('text', { x: W / 2, y: H - 8, 'text-anchor': 'middle', class: 'sp-lab' }, layer, 'The C=C is back: H–Br has left.');
+      root.setAttribute('aria-label', p < 0.5
+        ? 'Ethylene, with its π bond as lobes above and below the carbons, and an H–Br molecule' + (back ? ' leaving.' : ' arriving.')
+        : 'Bromoethane: an H on one carbon and a Br on the other, joined by new σ bonds; the π bond is gone.');
+    }
+    draw(o.p || 0, o.back);
+    return { node: root, draw: draw };
+  }
+
+  /* --------------------------------------------- bond strength bars */
+
+  /* The bonds that break and form when HBr adds to ethylene, as bar
+     heights only (no numbers, nothing added up; Klein's bond energies in
+     kJ/mol, the π bond as the C=C minus the C–C σ bond). */
+  var BONDS = { broken: [['π bond (C=C)', 264], ['H–Br', 368]], formed: [['C–H', 410], ['C–Br', 285]] };
+  function bondBars() {
+    var W = 360, H = 190, base = 150, k = 0.3;
+    var root = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'bondbars', role: 'img',
+      'aria-label': 'Bar heights of the bonds broken (the π bond, the weakest, and H–Br) and formed (C–H and C–Br). Both bonds formed are σ bonds.' });
+    svg('line', { x1: 10, y1: base, x2: W - 10, y2: base, class: 'en-axis' }, root);
+    var x = 24;
+    [['broken', 'Bonds broken'], ['formed', 'Bonds formed']].forEach(function (grp, gi) {
+      var x0 = x;
+      BONDS[grp[0]].forEach(function (b) {
+        var hgt = b[1] * k;
+        svg('rect', { x: x, y: base - hgt, width: 52, height: hgt, rx: 4, class: 'bb-bar ' + grp[0] + (b[0].indexOf('π') === 0 ? ' pi' : '') }, root);
+        svg('text', { x: x + 26, y: base + 16, 'text-anchor': 'middle', class: 'bb-lab' }, root, b[0].replace(' (C=C)', ''));
+        x += 62;
+      });
+      svg('text', { x: (x0 + x - 10) / 2, y: base + 34, 'text-anchor': 'middle', class: 'bb-head ' + grp[0] }, root, grp[1]);
+      x += gi ? 0 : 36;
+    });
+    svg('text', { x: 50, y: base - 264 * k - 6, 'text-anchor': 'middle', class: 'bb-note' }, root, 'the weakest');
+    return root;
+  }
+
+  /* ---------------------------------------------- ΔG and temperature */
+
+  /* For an addition: ΔH is negative (σ bonds formed are stronger than the π
+     bond broken) and ΔS is negative (two molecules become one), so −TΔS is
+     positive and grows with T. t from 0 (cold) to 1 (hot); the sign of ΔG
+     changes at T_SWITCH. Heights only: no numbers. */
+  var T_SWITCH = 0.45;
+  function dG(t) { return -1 + t / T_SWITCH; }
+  function gBars(spec) {
+    var t = spec && spec.t != null ? spec.t : 0.2;
+    var W = 300, H = 200, zero = 100, k = 62;
+    var root = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'gbars', role: 'img' });
+    svg('line', { x1: 16, y1: zero, x2: W - 16, y2: zero, class: 'en-axis' }, root);
+    svg('text', { x: W - 18, y: zero - 5, 'text-anchor': 'end', class: 'gb-zero' }, root, '0');
+    var bars = [['ΔH', -1, 'dh'], ['−TΔS', t / T_SWITCH, 'ts'], ['ΔG', dG(t), 'dg']];
+    bars.forEach(function (b, i) {
+      var x = 40 + i * 86, v = b[1], hgt = Math.abs(v) * k;
+      svg('rect', { x: x, y: v < 0 ? zero : zero - hgt, width: 54, height: Math.max(1, hgt), rx: 4, class: 'gb-bar ' + b[2] + (v < 0 ? ' neg' : ' pos') }, root);
+      svg('text', { x: x + 27, y: v < 0 ? zero - 8 : zero + 18, 'text-anchor': 'middle', class: 'gb-lab' }, root, b[0]);
+    });
+    var fav = dG(t) < 0;
+    /* bare: no verdict line (a question asks for it) */
+    if (!spec || !spec.bare) svg('text', { x: W / 2, y: H - 6, 'text-anchor': 'middle', class: 'gb-say ' + (fav ? 'add' : 'elim') }, root,
+      fav ? 'ΔG < 0: addition is thermodynamically favorable' : 'ΔG > 0: elimination (the reverse) is');
+    root.setAttribute('aria-label', 'Bars: ΔH negative, −TΔS positive and ' + (t < T_SWITCH ? 'smaller' : 'larger') + ' than ΔH, so ΔG is ' + (fav ? 'negative' : 'positive') + '.');
+    return root;
+  }
+
+  /* The temperature slider, the ΔG bars and a box of molecules that follow
+     it: cold, nearly all bromoethane; hot, nearly all ethylene and HBr.
+     o: { t, onChange(t, counts) } */
+  function temperature(o) {
+    o = o || {};
+    var t = o.t == null ? 0.2 : o.t;
+    var bars = h('div', 'gbars-host');
+    var range = document.createElement('input');
+    range.type = 'range'; range.min = 0; range.max = 100; range.value = Math.round(t * 100);
+    range.className = 'temp-range';
+    range.setAttribute('aria-label', 'Temperature, from cold to hot');
+    var row = h('div', 'range-row temp-row');
+    row.appendChild(h('span', 'temp-end cold', 'Cold'));
+    row.appendChild(range);
+    row.appendChild(h('span', 'temp-end hot', 'Hot'));
+    var W = 320, Hh = 150, N = 12;
+    var box = svg('svg', { viewBox: '0 0 ' + W + ' ' + Hh, class: 'tempbox', role: 'img' });
+    svg('rect', { x: 2, y: 2, width: W - 4, height: Hh - 4, rx: 10, class: 'eq-frame' }, box);
+    var layer = svg('g', null, box);
+    var read = h('p', 'readout temp-read');
+    function counts(tt) {
+      var f = 1 / (1 + Math.exp(5 * dG(tt)));
+      var added = Math.round(N * f);
+      return { added: added, apart: N - added };
+    }
+    function drawBox(k) {
+      layer.innerHTML = '';
+      for (var n = 0; n < N; n++) {
+        var col = n % 4, rw = Math.floor(n / 4);
+        var x = 18 + col * 76, y = 14 + rw * 44;
+        var g = svg('g', { class: n < k.added ? 'tb-mol added' : 'tb-mol apart' }, layer);
+        particle(g, x + 4, y + 18, n < k.added);
+      }
+      box.setAttribute('aria-label', 'A box of ' + N + ' molecules: ' + k.added + ' bromoethane, ' + k.apart + ' ethylene with HBr.');
+    }
+    /* a molecule as balls, in the addition picture's colours: ethylene and a
+       separate H–Br, or bromoethane in one piece */
+    function particle(g, x, y, added) {
+      function ball(px, py, r, cls) { svg('circle', { cx: px, cy: py, r: r, class: 'tb-ball ' + cls }, g); }
+      function bond(x1, y1, x2, y2, cls) { svg('line', { x1: x1, y1: y1, x2: x2, y2: y2, class: 'tb-bond ' + (cls || '') }, g); }
+      if (added) {
+        bond(x + 8, y, x + 26, y); bond(x + 8, y, x + 8, y - 13); bond(x + 26, y, x + 30, y - 14);
+        ball(x + 8, y - 13, 3.6, 'h'); ball(x + 30, y - 15, 7, 'br');
+        ball(x + 8, y, 6.5, 'c'); ball(x + 26, y, 6.5, 'c');
+      } else {
+        bond(x, y - 2, x + 16, y - 2); bond(x, y + 2, x + 16, y + 2);
+        ball(x, y, 6.5, 'c'); ball(x + 16, y, 6.5, 'c');
+        bond(x + 36, y - 6, x + 46, y - 6, 'hbr');
+        ball(x + 36, y - 6, 3.6, 'h'); ball(x + 48, y - 6, 7, 'br');
+      }
+    }
+    function set(tt) {
+      t = tt;
+      bars.innerHTML = '';
+      bars.appendChild(gBars({ t: t }));
+      var k = counts(t);
+      drawBox(k);
+      read.textContent = (t < T_SWITCH ? 'Cold: ΔH wins, so ΔG is negative. Most molecules are the addition product.'
+        : 'Hot: −TΔS wins, so ΔG is positive for the addition. Most molecules come apart: elimination.') +
+        ' (' + k.added + ' of ' + N + ' are bromoethane.)';
+      if (o.onChange) o.onChange(t, k);
+    }
+    range.addEventListener('input', function () { set(+range.value / 100); });
+    var node = h('div', 'temp-viz');
+    node.appendChild(row);
+    var grid = h('div', 'temp-grid');
+    grid.appendChild(bars);
+    grid.appendChild(box);
+    node.appendChild(grid);
+    node.appendChild(read);
+    set(t);
+    return { node: node, set: function (tt) { range.value = Math.round(tt * 100); set(tt); }, range: range, counts: function () { return counts(t); } };
+  }
+
+  return { race: race, eqBox: eqBox, eqMini: eqMini, cycle: cycle, faces: faces, icon: icon,
+           sigmaPi: sigmaPi, addition: addition, bondBars: bondBars, gBars: gBars, temperature: temperature, dG: dG, T_SWITCH: T_SWITCH };
 })();

@@ -69,6 +69,9 @@ same in all of them, and so are the four tools (each validator checks against th
   the carbocation, the shift, every stereoisomer, and `same()` for comparing compounds), `amech.js` (the mechanism scenes),
   `words.js` (the unit's vocabulary), `chart.js` (the three-path chart and the reagent table), `viz.js` (race, flask, cycle,
   3D faces), `builder.js`, `app.js` (the shared shell).
+- Module 1 (`../alkenes-addition-scorm/`) added to the shared files: `Add.across` (two groups added by name), the `across` and
+  `eqx` figures, `viz.js`'s σ and π picture, addition animation, bond bars, ΔG bars and temperature box, diols in `name.js`, the
+  chart's pictures for every column, and its words in `words.js` (this module's Vocabulary drawer now lists them as earlier).
 - This package: `config.js` (ids, save key `addition-m2-carbocation-state`, SCHEMA 2), `pkg.js` (steps, predictions, intro,
   lesson reactions, words), `steps.js` (the renderers), `quiz.js` (the checkpoints). SCORM identifiers `ADDCATION_*`.
 

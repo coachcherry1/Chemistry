@@ -101,9 +101,12 @@ if (!Add.same(Mol.parse('BrC(C)CC'), Mol.parse('CCC(C)Br'))) fail('same(): 2-bro
 const used = [];          /* [alk, key, where] */
 PKG.LESSON.forEach((r) => used.push([r[0], r[1], 'lesson']));
 const quizRx = [];
+const acrossUsed = [];   /* [alk, gLess, gMore, where]: additions drawn by what adds */
 function figRx(f, where) {
   if (!f || typeof f !== 'object') return;
   if (f.pair) f.pair.forEach((x) => figRx(x, where));
+  if (f.across) acrossUsed.push([...f.across, where]);
+  if (f.eqx) acrossUsed.push([...f.eqx, where]);
   if (f.rxn) quizRx.push([f.rxn[0], f.rxn[1], where]);
   if (f.products) quizRx.push([f.products[0], f.products[1], where]);
   if (f.iso) quizRx.push([f.iso[0], f.iso[1], where]);
@@ -115,6 +118,8 @@ for (const k of Object.keys(QUIZZES)) {
     figRx(q.fig, q.id);
     if (Array.isArray(q.choices)) q.choices.forEach((c) => figRx(c, q.id));
     if (q.type === 'build') quizRx.push([q.alk, q.reagent, q.id]);
+    /* a graded drawing's reaction, read from its scene */
+    if (q.type === 'arrows') { const r = String(q.scene).match(/alk\('(\w+)'\)\s*,\s*'(\w+)'/); if (r) quizRx.push([r[1], r[2], q.id]); }
     if (q.check && q.check.product) quizRx.push([q.check.product[0], q.check.product[1], q.id]);
   }
 }
@@ -157,6 +162,43 @@ for (const [a, k, where] of used.concat(quizRx)) {
   }
   list.forEach((x) => { if (!Layout.layout(x, { ref: frame, mech: true }).pinned) fail(`${where}: a drawing of ${a} + ${k} cannot keep the alkene's frame`); });
 }
+
+/* ------------------------------------------ what adds, drawn */
+
+/* the lesson's own pictures of what adds, and every word card's */
+PKG.STEPS.forEach((s) => {
+  if (s.kind === 'names' || s.kind === 'namepics') Add.ADDS.forEach((a) => acrossUsed.push([s.alk, a.groups[0], a.groups[1], s.id]));
+  (s.items || []).forEach((it, i) => { figRx(it.fig, s.id + ' card ' + (i + 1)); (it.choices || []).forEach((c) => figRx(c, s.id)); });
+});
+Object.keys(PKG.PREDICT).forEach((k) => figRx(PKG.PREDICT[k].fig, 'prediction ' + k));
+Object.keys(Words.W).forEach((k) => { if (Words.W[k].mod <= CONFIG.mod) { figRx(Words.W[k].ex, 'word ' + k); figRx(Words.W[k].non, 'word ' + k); } });
+/* a picture of what adds shows no configuration, so it must make no chirality centre, and it must have a name */
+for (const [a, g1, g2, where] of acrossUsed) {
+  if (!ALKENES[a]) { fail(`${where}: unknown alkene ${a}`); continue; }
+  const p = Add.across(alk(a), g1, g2);
+  if (!name(p)) fail(`${where}: ${a} + ${g1}, ${g2} makes a compound name.js cannot name`);
+  if (p.atoms.some((x, i) => Mol.isCentre(p, i))) fail(`${where}: ${a} + ${g1}, ${g2} makes a chirality centre, but the picture shows no configuration`);
+  if (!Add.addsOf(g1, g2)) fail(`${where}: ${g1} and ${g2} are not one of the six additions`);
+}
+/* module 1's own lesson data */
+const NAME_RE = /^(?:\(([EZ])\)-)?(.*?)(eth|prop|but|pent|hex|hept|oct)(?:-(\d+)-)?ene$/;
+const STEMLEN = { eth: 2, prop: 3, but: 4, pent: 5, hex: 6, hept: 7, oct: 8 };
+PKG.STEPS.forEach((s) => {
+  if (s.kind === 'naming') s.problems.forEach(([a]) => {
+    const n = name(alk(a)), r = NAME_RE.exec(n);
+    if (!r) { fail(`${s.id}: the naming steps cannot read "${n}"`); return; }
+    if (Object.keys(Name.numbers(alk(a))).length !== STEMLEN[r[3]]) fail(`${s.id}: ${n}: the numbered chain is not the parent chain`);
+  });
+  if (s.kind === 'subst') {
+    const deg = s.sort.map((a) => Add.substitution(alk(a)));
+    [1, 2, 3, 4].forEach((d) => { if (!deg.includes(d)) fail(`${s.id}: no ${Add.SUBST[d]} alkene to sort`); });
+  }
+  if (s.kind === 'nature') s.cards.forEach((c) => {
+    const m = Mol.parse(c.smiles);
+    if (!m.bonds.some((b) => b.order === 2 && m.atoms[b.a].el === 'C' && m.atoms[b.b].el === 'C')) fail(`${s.id}: ${c.name} has no C=C`);
+  });
+  if (s.kind === 'names' && s.order.slice().sort().join() !== Add.ADDS.map((a) => a.id).sort().join()) fail(`${s.id}: the six names, each once`);
+});
 
 /* --------------------------------------------------- figure sets */
 
@@ -224,6 +266,32 @@ for (const k of Object.keys(QUIZZES)) {
         if ((i === 0) !== (n === 2)) fail(`${q.id}: choice ${i} ${n === 2 ? 'gives' : 'does not give'} a pair of enantiomers`);
       });
     }
+    if (q.check && q.check.name) {
+      const want = name(alk(q.check.name));
+      if (q.choices[0] !== want) fail(`${q.id}: keyed "${q.choices[0]}", the name is "${want}"`);
+      if (q.choices.slice(1).includes(want)) fail(`${q.id}: a wrong choice is the right name`);
+    }
+    if (q.check && q.check.degree) {
+      const want = Add.SUBST[Add.substitution(alk(q.check.degree))];
+      if (q.choices[0].toLowerCase() !== want) fail(`${q.id}: keyed ${q.choices[0]}, the alkene is ${want}`);
+      if (q.choices.slice(1).some((c) => c.toLowerCase() === want)) fail(`${q.id}: a wrong choice is right`);
+    }
+    if (q.check && q.check.most) {
+      const deg = q.choices.map((c) => Add.substitution(alk(c.alk)));
+      if (deg.slice(1).some((d) => d >= deg[0])) fail(`${q.id}: choice 0 is not the most substituted`);
+    }
+    if (q.check && q.check.adds) {
+      const A = Add.ADDS.find((a) => a.id === q.check.adds);
+      if (!A) fail(`${q.id}: unknown addition ${q.check.adds}`);
+      else if (typeof q.choices[0] === 'string') {
+        const f = q.fig && q.fig.across, got = f && Add.addsOf(f[1], f[2]);
+        if (!got || got.id !== A.id || q.choices[0] !== A.name) fail(`${q.id}: the picture does not show ${A.name}`);
+        if (q.choices.slice(1).includes(A.name)) fail(`${q.id}: a wrong choice is the right name`);
+      } else q.choices.forEach((c, i) => {
+        const got = Add.addsOf(c.across[1], c.across[2]);
+        if ((i === 0) !== (got && got.id === A.id)) fail(`${q.id}: choice ${i} ${i === 0 ? 'does not add' : 'also adds'} what ${A.name} adds`);
+      });
+    }
     if (q.check && q.check.fastest) {
       const deg = q.choices.map((c) => Add.analyse(alk(c.alk), 'H3O').cationDeg);
       if (deg.slice(1).some((d) => d >= deg[0])) fail(`${q.id}: choice 0 does not make the most substituted carbocation`);
@@ -261,6 +329,7 @@ for (const id of Object.keys(Words.W)) {
 const NAMES = new Set();
 Object.keys(ALKENES).forEach((id) => { NAMES.add(name(alk(id))); NAMES.add(molName(alk(id))); });
 used.concat(quizRx).forEach(([a, k]) => { if (ALKENES[a]) NAMES.add(name(Add.plain(Add.analyse(alk(a), k).product))); });
+acrossUsed.forEach(([a, g1, g2]) => { if (ALKENES[a]) NAMES.add(name(Add.across(alk(a), g1, g2))); });
 const namesIn = (t) => [...NAMES].filter((n) => n && t.includes(n));
 function needsFig(where, text, fig) {
   const found = namesIn(text || '');

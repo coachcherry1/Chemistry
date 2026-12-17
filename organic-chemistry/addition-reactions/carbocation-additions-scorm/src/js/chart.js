@@ -92,13 +92,14 @@ var Chart = (function () {
       return h('th', { class: c.mod > mod ? 'later' : '', text: c.head });
     })));
     t.appendChild(head);
-    function row(label, fn) {
+    function row(label, fn, always) {
       t.appendChild(h('tr', null, [h('th', { scope: 'row', text: label })].concat(COLS.map(function (c) {
-        if (c.mod > mod) return h('td', { class: 'later', text: 'Module ' + c.mod });
-        return h('td', null, [fn(c)]);
+        if (c.mod > mod && !always) return h('td', { class: 'later', text: 'Module ' + c.mod });
+        return h('td', { class: c.mod > mod ? 'later-pic' : '' }, [fn(c)]);
       }))));
     }
-    row('The picture', function (c) { return h('div', null, [picture(c.id), h('p', { class: 'chart-cap', text: c.picture })]); });
+    /* the pictures are always there: the intermediate is the first thing to know about a path */
+    row('The picture', function (c) { return h('div', null, [picture(c.id), h('p', { class: 'chart-cap', text: c.picture })]); }, true);
     row('Where the groups go', function (c) { return h('span', { text: c.where }); });
     row('Which faces', function (c) { return h('span', { text: c.faces }); });
     row('Rearrangement?', function (c) { return h('span', { text: c.rearr }); });

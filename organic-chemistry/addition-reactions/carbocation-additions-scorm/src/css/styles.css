@@ -1081,3 +1081,95 @@ h3 { font-size: 0.8rem; margin: 0; text-transform: uppercase; letter-spacing: 0.
 /* a worked decision's reason, under its question */
 .b-why { margin: 4px 0 0; font-size: 0.84rem; line-height: 1.35; padding: 5px 8px; border-left: 3px solid var(--accent); background: var(--note-bg); border-radius: 0 6px 6px 0; }
 .b-note { margin: 0 0 6px; font-size: 0.85rem; }
+
+/* module 1: a new atom ringed (what adds), the carbons on a C=C */
+.m-ring { fill: none; stroke: var(--accent); stroke-width: 2.2; }
+.m-ring.hot2 { stroke: var(--alt); }
+.m-label.hot2 { fill: var(--alt); }
+.fig-rxn.reverse .reagent-text { font-style: italic; }
+
+/* σ and π, the addition played, bond bars, ΔG bars, the temperature box */
+.sigpi, .addanim { width: 100%; max-width: 440px; height: auto; display: block; margin: 0 auto; }
+.sp-sigma { stroke: var(--ink); stroke-width: 4; }
+.sp-bond { stroke: var(--ink); stroke-width: 3; }
+.sp-bond.hbr { stroke: var(--t-br); }
+.sp-bond.breaking { stroke-dasharray: 5 4; }
+.sp-bond.new { stroke: var(--accent); stroke-width: 4; }
+.sp-bond.forming { stroke-dasharray: 6 4; }
+.sp-atom circle { stroke: var(--ink); stroke-width: 1.4; }
+.sp-atom text { font: 700 12px system-ui, sans-serif; fill: var(--ink); }
+.sp-atom.c circle { fill: #59636d; }
+.sp-atom.c text { fill: #fff; }
+.sp-atom.h circle { fill: var(--paper); }
+.sp-atom.br circle { fill: #a0522d; }
+.sp-atom.br text { fill: #fff; }
+.sp-atom.arriving circle { stroke: var(--accent); stroke-width: 2.4; }
+.sp-lab { font: 600 12px system-ui, sans-serif; fill: var(--muted); }
+.sp-lab.pi { fill: var(--lobe-ink, #2b6f9e); }
+.sp-lab.new { fill: var(--accent); }
+.pi-band { fill: var(--lobe); opacity: 0.35; }
+.pi-band.dim { opacity: 0.22; }
+.pi-cloud .lobe { fill: var(--lobe); opacity: 0.55; stroke: #3d7eac; stroke-width: 1; }
+.pi-cloud .lobe.dim { opacity: 0.35; }
+.bondbars, .gbars { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto; }
+.bb-bar.broken { fill: var(--bad); opacity: 0.8; }
+.bb-bar.formed { fill: var(--good); opacity: 0.8; }
+.bb-bar.pi { stroke: var(--ink); stroke-width: 2; }
+.bb-lab, .gb-lab { font: 600 12px system-ui, sans-serif; fill: var(--ink); }
+.bb-head { font: 700 12px system-ui, sans-serif; }
+.bb-head.broken { fill: var(--bad); }
+.bb-head.formed { fill: var(--good); }
+.bb-note { font: italic 11px system-ui, sans-serif; fill: var(--muted); }
+.gb-bar.dh { fill: var(--good); opacity: 0.8; }
+.gb-bar.ts { fill: var(--alt); opacity: 0.8; }
+.gb-bar.dg.neg { fill: var(--accent); }
+.gb-bar.dg.pos { fill: var(--bad); }
+.gb-zero { font: 11px system-ui, sans-serif; fill: var(--muted); }
+.gb-say { font: 700 12px system-ui, sans-serif; }
+.gb-say.add { fill: var(--accent); }
+.gb-say.elim { fill: var(--bad); }
+.temp-row .temp-end { font-weight: 700; font-size: 0.85rem; }
+.temp-row .temp-end.cold { color: var(--blue); }
+.temp-row .temp-end.hot { color: var(--red); }
+.temp-range { flex: 1; accent-color: var(--accent); }
+.temp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
+.tempbox { width: 100%; height: auto; }
+.tb-hbr { font: 600 11px system-ui, sans-serif; fill: var(--t-br); }
+.tb-mol.added .m-bond { stroke: var(--accent); }
+td.later-pic { opacity: 0.85; }
+.tb-ball { stroke: var(--ink); stroke-width: 1; }
+.tb-ball.c { fill: #59636d; }
+.tb-ball.h { fill: var(--paper); }
+.tb-ball.br { fill: #a0522d; }
+.tb-bond { stroke: var(--ink); stroke-width: 2.2; }
+.tb-mol.added .tb-bond { stroke: var(--accent); }
+.tb-legend { font: 600 11px system-ui, sans-serif; fill: var(--muted); }
+
+/* module 1: the names step, the tap steps */
+.word-split { font: 700 1.5rem system-ui, sans-serif; margin: 4px 0 10px; letter-spacing: 0.01em; }
+.word-split .wpart { display: inline-block; padding: 2px 6px; margin-right: 3px; border-radius: 6px; background: var(--note-bg); border-bottom: 3px solid var(--accent); }
+.slot-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-weight: 600; }
+.slot-row .slot { min-width: 7.5em; padding: 6px 12px; border: 2px dashed var(--line); border-radius: 8px; background: var(--bg); font: 700 1rem system-ui, sans-serif; color: var(--ink); cursor: pointer; }
+.slot-row .slot.filled { border-style: solid; border-color: var(--accent); }
+.chip.tile { font-size: 0.95rem; padding: 6px 14px; }
+.parts-head { margin: 12px 0 4px; font-weight: 700; font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.parts-key { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 3px 10px; margin: 0; font-size: 0.85rem; }
+.parts-key dt { font-weight: 700; }
+.parts-key dd { margin: 0; color: var(--muted); }
+.pair-row.compare { gap: 14px; }
+.pair-row.compare.four > * { flex: 1 1 0; }
+.cards.nature .mol-card svg.mol { width: 100%; height: 120px; }
+.pair-row.taps .mol-card svg.mol { width: 260px; height: 170px; }
+.namer .name-line, .name-final { font-size: 1.1rem; margin: 8px 0 0; }
+.names-alk svg.mol { width: 120px; height: 60px; }
+/* the naming steps: five questions and their reasons fit the LMS frame */
+.namer .b-step { padding-top: 5px; padding-bottom: 5px; }
+.namer .b-q { margin-bottom: 3px; }
+.namer .b-why { font-size: 0.8rem; padding: 3px 7px; }
+.namer .b-a { font-size: 0.85rem; }
+/* an addition drawn inside a word card stays on one line, small */
+.word-pics .fig-rxn { flex-wrap: nowrap; gap: 4px; }
+.word-pics .fig-rxn .mol-card svg.mol { max-height: 78px; max-width: 110px; width: auto; }
+.word-pics .fig-rxn .mol-card figcaption { font-size: 0.72rem; }
+.word-pics .fig-rxn .yields::after { font-size: 1.3rem; }
+.word-pics .fig-rxn .plus { font-size: 0.9rem; white-space: nowrap; }

@@ -1,6 +1,6 @@
 # Addition reactions of alkenes: plan for six SCORM packages (organic chemistry elective, Klein chapter 8)
 
-Status: **approved by the teacher with the answers below (2026-12-16); module 2 is built first.** Where this plan and the teacher's answers
+Status: **approved by the teacher with the answers below (2026-12-16); module 2 is built first, then module 1 (2026-12-17).** Where this plan and the teacher's answers
 disagree, the answers win.
 
 ## The teacher's answers so far
@@ -29,6 +29,10 @@ disagree, the answers win.
 12. **Nothing flips between steps.** A carbocation, a rearranged carbocation and a product are drawn in their alkene's
     frame: the alkene's atoms stay exactly where they were and only the new atoms are placed (`Layout` `ref`, `pinTo`);
     a played mechanism step keeps every atom it does not move. The validator checks every drawing of every reaction.
+13. **Module 1 as built (2026-12-17):** twelve steps, not eleven: "The name says what adds" (words to picture) and "Name the
+    addition" (picture to words) are two steps, one idea each. "Elimination (chapter 7)" in step 2 reads "as in E1 and E2"
+    (answer 9). The six names are decoded on ethylene and named from pictures of 2,3-dimethylbut-2-ene, alkenes whose products
+    have no chirality centre (the pictures show no configuration; the validator checks).
 
 ## What the course covers (from the teacher's marked copy of Klein, 4th edition, chapter 8)
 

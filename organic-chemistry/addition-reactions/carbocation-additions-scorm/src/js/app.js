@@ -559,6 +559,11 @@ var App = (function () {
        { cation: [alk, reagent] }      the carbocation step 1 makes (or { cation: [alk, null, proto] })
        { mech: [alk, reagent, step], arrows } a mechanism step with its arrows
        { pair: [fig, fig], captions }  two side by side
+       { across: [alk, gLess, gMore] } two groups added (Add.across), new atoms ringed;
+                                       reverse: the product back to the alkene (an elimination);
+                                       only: the product alone
+       { eqx: [alk, gLess, gMore] }    alkene + reagent ⇌ the addition product
+       { alk, hot: 'vinylic' | 'attached' | 'methyls' }  carbons marked
        { text }                        words only
      A choice can be a figure too. */
   function figMol(spec) {
@@ -584,6 +589,23 @@ var App = (function () {
       var tm = Mol.parse(spec.twice);
       return h('figure', { class: 'mol-card' + (cls ? ' ' + cls : '') }, [h('div', { class: 'iso-row' }, [Draw.mol(tm, { label: Name.name(tm) }),
         h('span', { class: 'plus', text: '+' }), h('span', { class: 'en-tag', text: 'enantiomer' })])]);
+    }
+    if (spec.across) {
+      /* what adds, drawn: the product in the alkene's frame, each new atom ringed */
+      var xm = alk(spec.across[0]), xp = Add.across(xm, spec.across[1], spec.across[2]);
+      var ring = {}; xp.added.forEach(function (j) { ring[j] = 'hot'; });
+      /* every atom drawn (full: no EtOH shorthand), so each added atom can be ringed */
+      var aCard = spec.noName ? h('figure', { class: 'mol-card' }, [Draw.mol(xm, { full: true, label: 'Bond-line formula of ' + molName(xm) })]) : molCard(xm, { draw: { full: true } });
+      var pCard = spec.noName ? h('figure', { class: 'mol-card' }, [Draw.mol(xp, { full: true, ref: frame(xm), hot: ring, label: 'Bond-line formula of ' + Name.name(xp) })])
+        : molCard(xp, { name: Name.name(xp), draw: { full: true, ref: frame(xm), hot: ring } });
+      if (spec.only) return pCard;      /* the product alone (a choice) */
+      var arrowTxt = h('div', { class: 'yields' }, [h('span', { class: 'reagent-text', text: spec.label || '' })]);
+      return h('div', { class: 'rxn fig-rxn' + (spec.reverse ? ' reverse' : '') }, spec.reverse ? [pCard, arrowTxt, aCard, h('span', { class: 'plus', text: '+ ' + reagentOf(spec.across) })] : [aCard, arrowTxt, pCard]);
+    }
+    if (spec.eqx) {
+      var qm = alk(spec.eqx[0]), qp = Add.across(qm, spec.eqx[1], spec.eqx[2], { implicitH: true });
+      return h('div', { class: 'eq-line' }, [molCard(qm), h('span', { class: 'eq-plus', text: '+ ' + reagentOf(spec.eqx) }), h('span', { class: 'eq-arrows', text: '⇌' }),
+        molCard(qp, { name: Name.name(qp), draw: { full: true, ref: frame(qm) } })]);
     }
     if (spec.eq) {
       /* alkene + H₂O ⇌ alcohol, the alcohol in the alkene's frame */
@@ -627,6 +649,11 @@ var App = (function () {
       hot = {};
       var ee = Add.alkene(mm);
       if (spec.hot === 'vinylic') { hot[ee.a] = 'hot'; hot[ee.b] = 'hot'; }
+      else if (spec.hot === 'attached') {
+        /* the vinylic carbons, and the carbons bonded to them (the degree of substitution) */
+        hot[ee.a] = 'hot'; hot[ee.b] = 'hot';
+        [ee.a, ee.b].forEach(function (c) { mm.carbonsOn(c).forEach(function (x) { if (x.j !== ee.a && x.j !== ee.b) hot[x.j] = 'hot2'; }); });
+      }
       else mm.atoms.forEach(function (a, i) { if (i !== ee.a && i !== ee.b && a.el === 'C') hot[i] = 'hot2'; });
     }
     var s = Draw.mol(mm, { label: 'Bond-line formula' + (nm.trim() ? ' of ' + nm : ''), numbers: spec.numbers, cls: cls, mech: spec.mechStyle, hot: hot,
@@ -638,12 +665,25 @@ var App = (function () {
   /* The frame of an alkene's drawing, for drawing what it becomes the same way round. */
   function frame(m) { return Layout.layout(m).pos; }
 
+  /* the molecule that brings two groups, written as a formula */
+  function reagentOf(x) {
+    var key = [x[1], x[2]].sort().join();
+    return { 'Br,H': 'HBr', 'H,OH': 'H₂O', 'H,H': 'H₂', 'Br,Br': 'Br₂', 'Cl,H': 'HCl', 'H,I': 'HI', 'Cl,Cl': 'Cl₂' }[key] || 'two groups';
+  }
+
   function figureText(spec) {
     if (spec.pair) return spec.pair.map(figureText).join(' Beside it: ');
     if (spec.text) return spec.text;
     if (spec.label) return spec.label;
     if (spec.twice) return Name.name(Mol.parse(spec.twice)) + ', drawn with an enantiomer';
     if (spec.eq) return molName(alk(spec.eq)) + ' and water in equilibrium with ' + Name.name(Add.analyse(alk(spec.eq), 'H3O').product);
+    if (spec.across) {
+      var ap = Add.across(alk(spec.across[0]), spec.across[1], spec.across[2]);
+      if (spec.only) return Name.name(ap) + ', the new atoms ringed';
+      return spec.reverse ? Name.name(ap) + ' becoming ' + molName(alk(spec.across[0])) + ' and ' + reagentOf(spec.across)
+        : molName(alk(spec.across[0])) + ' becoming ' + Name.name(ap) + ', the new atoms ringed';
+    }
+    if (spec.eqx) return molName(alk(spec.eqx[0])) + ' and ' + reagentOf(spec.eqx) + ' in equilibrium with ' + Name.name(Add.across(alk(spec.eqx[0]), spec.eqx[1], spec.eqx[2]));
     if (spec.viz) return 'a picture';
     if (spec.products) return Add.analyse(alk(spec.products[0]), spec.products[1]).name;
     if (spec.rxn) return molName(alk(spec.rxn[0])) + ' with ' + Add.REAGENTS[spec.rxn[1]].text;
@@ -1037,7 +1077,7 @@ var App = (function () {
     h: h, say: say, panel: panel, capFirst: capFirst, predictCard: predictCard, predictPanel: predictPanel, reveal: reveal, verdict: verdict,
     chipRow: chipRow, def: def, molCard: molCard, productCard: productCard, rxn: rxn, slider: slider, viewerBox: viewerBox, energyBox: energyBox,
     arrowBox: arrowBox, playBox: playBox, chainBox: chainBox, choiceRow: choiceRow, showArea: showArea, shuffle: shuffle, rng: rng, hash: hash,
-    figure: figure, figureText: figureText, wordCard: wordCard, sayBack: sayBack, frame: frame,
+    figure: figure, figureText: figureText, wordCard: wordCard, sayBack: sayBack, frame: frame, reagentOf: reagentOf,
     complete: complete, progress: progress, persist: persist,
     stage: function () { return el.stage; },
     seed: function () { return state.seed; },

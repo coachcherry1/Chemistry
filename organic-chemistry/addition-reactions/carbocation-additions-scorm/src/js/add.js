@@ -90,6 +90,48 @@ var Add = (function () {
     return out;
   }
 
+  /* ---------------------------------------------- what adds, by name */
+
+  /* The six additions named in Klein's table of what adds across a C=C.
+     groups: [on the less substituted carbon, on the more substituted one]
+     (a halogen is drawn as Br). */
+  var ADDS = [
+    { id: 'hydrohalogenation', name: 'Hydrohalogenation', groups: ['H', 'Br'], adds: 'H and a halogen' },
+    { id: 'hydration', name: 'Hydration', groups: ['H', 'OH'], adds: 'H and OH' },
+    { id: 'hydrogenation', name: 'Hydrogenation', groups: ['H', 'H'], adds: 'H and H' },
+    { id: 'halogenation', name: 'Halogenation', groups: ['Br', 'Br'], adds: 'two halogen atoms' },
+    { id: 'halohydrin', name: 'Halohydrin formation', groups: ['Br', 'OH'], adds: 'a halogen and OH' },
+    { id: 'dihydroxylation', name: 'Dihydroxylation', groups: ['OH', 'OH'], adds: 'OH and OH' }
+  ];
+  function addsOf(gLess, gMore) {
+    function k(g) { return g === 'Cl' || g === 'I' ? 'Br' : g; }
+    var want = [k(gLess), k(gMore)].sort().join();
+    return ADDS.filter(function (a) { return a.groups.slice().sort().join() === want; })[0] || null;
+  }
+
+  /* The alkene with gLess added to its less substituted carbon and gMore to
+     the more substituted one ('H', 'Br', 'Cl', 'I' or 'OH'). Every new atom
+     is a real atom, H included, so a drawing can mark it; out.added lists
+     them (opts.implicitH: new H atoms stay implicit). No configuration is
+     given: these pictures show what adds. */
+  function across(m, gLess, gMore, opts) {
+    var e = alkene(m), out = m.clone();
+    var more = others(m, e.a, e.b) >= others(m, e.b, e.a) ? e.a : e.b, less = more === e.a ? e.b : e.a;
+    out.bonds[e.k].order = 1;
+    out.bonds[e.k].cfg = null;
+    out.added = [];
+    [[less, gLess], [more, gMore]].forEach(function (x) {
+      var c = x[0], g = x[1];
+      out.atoms[c].parity = null;
+      /* opts.implicitH: a new H stays implicit, for a plain drawing */
+      if (g === 'H' && opts && opts.implicitH) { out.atoms[c].h++; return; }
+      var j = out.add(g === 'OH' ? 'O' : g, { id: 'add' + c, h: g === 'OH' ? 1 : 0 });
+      out.bond(c, j, 1);
+      out.added.push(j);
+    });
+    return out;
+  }
+
   /* ------------------------------------------------------------ analyse */
 
   function analyse(m, key) {
@@ -324,7 +366,7 @@ var Add = (function () {
   }
 
   return {
-    REAGENTS: REAGENTS, PATH: PATH, SUBST: SUBST,
+    REAGENTS: REAGENTS, PATH: PATH, SUBST: SUBST, ADDS: ADDS, addsOf: addsOf, across: across,
     alkene: alkene, substitution: substitution, protonate: protonate, analyse: analyse, enumerate: enumerate,
     fold: fold, same: same, sameSkeleton: sameSkeleton, sameSet: sameSet, dedupe: dedupe, mirror: mirror, plain: plain,
     describe: describe, parityAt: parityAt, others: others

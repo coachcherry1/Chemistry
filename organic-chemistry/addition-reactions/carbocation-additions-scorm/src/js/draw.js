@@ -186,6 +186,8 @@ var Draw = (function () {
       var hot = opts.hot && opts.hot[i] ? ' ' + opts.hot[i] : '';
       if (lab) {
         var x0 = p[0] - cw * (lab.anchorAt + 0.5);
+        /* a marked atom with a label is ringed, so a new atom stands out */
+        if (hot) el('ellipse', { cx: (x0 + cw * lab.text.length / 2).toFixed(1), cy: p[1].toFixed(1), rx: (cw * lab.text.length / 2 + 0.2 * sc).toFixed(1), ry: (0.36 * sc).toFixed(1), class: 'm-ring' + hot }, gl);
         var t = el('text', { x: x0.toFixed(1), y: (p[1] + FONT * 0.36).toFixed(1), class: 'm-label tone-' + tone(lab.el) + hot }, gl);
         writeLabel(t, lab.text);
         geo.labels[i] = { x0: x0, x1: x0 + cw * lab.text.length, y: p[1] };
