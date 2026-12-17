@@ -346,10 +346,11 @@ var Viz = (function () {
     function L(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t)]; }
     function draw(p, back) {
       layer.innerHTML = '';
-      var lobe = 1 - smooth(p / 0.55);
-      var bend = smooth((p - 0.35) / 0.55);
-      var join = smooth((p - 0.3) / 0.45);          /* new bonds forming */
-      var brk = smooth((p - 0.2) / 0.35);           /* H–Br breaking */
+      /* the π bond fades over the same stretch the two σ bonds grow, so halfway shows half of each */
+      var lobe = 1 - smooth((p - 0.12) / 0.72);
+      var bend = smooth((p - 0.3) / 0.6);
+      var join = smooth((p - 0.12) / 0.72);         /* new bonds forming */
+      var brk = smooth((p - 0.12) / 0.6);           /* H–Br breaking */
       piCloud(layer, ca, cb, lobe);
       svg('line', { x1: ca[0], y1: ca[1], x2: cb[0], y2: cb[1], class: 'sp-sigma' }, layer);
       /* each carbon's two H atoms: flat, then bent away from the new groups */
@@ -366,15 +367,17 @@ var Viz = (function () {
       var hp = L(h0, h1, smooth((p - 0.05) / 0.75)), bp = L(b0, b1, smooth((p - 0.05) / 0.8));
       if (brk < 0.98) svg('line', { x1: hp[0], y1: hp[1], x2: bp[0], y2: bp[1], class: 'sp-bond hbr' + (brk > 0.05 ? ' breaking' : ''), opacity: (1 - brk).toFixed(2) }, layer);
       if (join > 0.02) {
-        svg('line', { x1: ca[0], y1: ca[1], x2: hp[0], y2: hp[1], class: 'sp-bond new' + (join < 0.98 ? ' forming' : ''), opacity: join.toFixed(2) }, layer);
-        svg('line', { x1: cb[0], y1: cb[1], x2: bp[0], y2: bp[1], class: 'sp-bond new' + (join < 0.98 ? ' forming' : ''), opacity: join.toFixed(2) }, layer);
+        var op = Math.max(0.45, join).toFixed(2);
+        svg('line', { x1: ca[0], y1: ca[1], x2: hp[0], y2: hp[1], class: 'sp-bond new' + (join < 0.98 ? ' forming' : ''), opacity: op }, layer);
+        svg('line', { x1: cb[0], y1: cb[1], x2: bp[0], y2: bp[1], class: 'sp-bond new' + (join < 0.98 ? ' forming' : ''), opacity: op }, layer);
       }
       atom(layer, hp, 'H', 'h', 'arriving');
       atom(layer, bp, 'Br', 'br', 'arriving');
       atom(layer, ca, 'C', 'c');
       atom(layer, cb, 'C', 'c');
       /* the labels sit on the picture, beside what they name */
-      if (lobe > 0.3) svg('text', { x: (ca[0] + cb[0]) / 2, y: ca[1] - 74, 'text-anchor': 'middle', class: 'sp-lab pi' }, layer, back ? 'π bond (formed)' : 'π bond: above and below');
+      /* below the lower lobe, where nothing moves */
+      if (lobe > 0.3) svg('text', { x: (ca[0] + cb[0]) / 2, y: ca[1] + 80, 'text-anchor': 'middle', class: 'sp-lab pi' }, layer, back ? 'π bond (formed)' : 'π bond: above and below');
       if (p < 0.25) svg('text', { x: b0[0] + 22, y: b0[1] + 5, class: 'sp-lab' }, layer, 'H–Br');
       if (join > 0.6) {
         svg('text', { x: ca[0] - 120, y: ca[1] - 40, class: 'sp-lab new' }, layer, back ? 'σ bond (breaks)' : 'new σ bond (C–H)');
