@@ -228,7 +228,7 @@ var Words = (function () {
       d: 'The two new groups add to opposite faces of the C=C: one on a wedge, the other on a dash. A bridge is opened from the back side, so its additions are anti.',
       parts: 'anti- (opposite, as in anti-coplanar).',
       ex: { products: ['chx', 'Br2'] }, exText: 'trans-1,2-Dibromocyclohexane: one Br on a wedge, one on a dash.',
-      non: { smiles: 'Br[C@H]1CCCC[C@H]1Br', name: 'cis-1,2-dibromocyclohexane' }, nonText: 'Both Br on wedges, the same face: a syn addition would give this. Br₂ never does.' },
+      non: { smiles: 'Br[C@H]1CCCC[C@H]1Br', name: 'cis-1,2-dibromocyclohexane' }, nonText: 'Both Br on the same face (here both on dashes): a syn addition would give this. Br₂ never does.' },
     bromohydrin: { t: 'Bromohydrin', mod: 3,
       d: 'A halohydrin with Br: a Br on one carbon and an OH on the next. Br₂ in water makes one; the OH goes to the more substituted carbon, anti to the Br. With Cl₂ it is a chlorohydrin.',
       parts: 'bromo- (Br) + -hydrin (OH, from water).',
