@@ -1,5 +1,14 @@
 # Learning review
 
+## 2026-12-18: the teacher's notes on zip v1, built into zip v2 (SCHEMA 1)
+
+- **3. Dual coding:** the addition card's example and non-example spilled out of the card in a window narrower than full
+  screen, so the words and the pictures came apart; they now stack inside the card at any width (the layout test checks that
+  nothing sticks out of a card or panel). The temperature step's pictures (the bond bars, the ΔG bars on the word card and
+  the equilibrium) were too small to read beside their words; they are larger, and the equilibrium's molecules share one
+  scale so ethylene is not blown up beside bromoethane.
+- **1 and 2:** no change.
+
 ## 2026-12-17: the build of zip v1 (SCHEMA 1), against the three checks
 
 Read from the code and the step structure as built, not from watching students.

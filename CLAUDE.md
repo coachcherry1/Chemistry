@@ -549,7 +549,7 @@ not the full page.
 - **Files:** `chem.js`, `scenes.js`, `judge.js`, `render.js`, `arrows.js`, `energy.js`, `picker.js`, `quiz.js`, `scorm.js`,
   `app.js`, `steps1.js` (Parts 1-2), `steps2.js` (Parts 3-4).
 
-## addition-reactions unit (Klein chapter 8; six modules, modules 1 (zip v1, SCHEMA 1) and 2 (zip v3, SCHEMA 2) built)
+## addition-reactions unit (Klein chapter 8; six modules, modules 1 (zip v2, SCHEMA 1) and 2 (zip v3, SCHEMA 2) built)
 
 - **The plan** is `organic-chemistry/addition-reactions/PLAN.md` (approved with the teacher's answers at its top; they win).
   Six packages: 1 alkenes and addition (8.1 to 8.4), 2 through a carbocation (8.5, 8.6), 3 through a bridge (8.10, 8.7,
@@ -598,6 +598,9 @@ not the full page.
   checks), so the names are decoded on ethylene and pictured on 2,3-dimethylbut-2-ene. Five-membered rings are not named by
   `name.js` (1-methylcyclopentene comes out wrong): keep them out until it is extended. The naming widget (`namer` in module 1's
   `steps.js`) reads `Name.name` and `Name.numbers`. SCORM ids `ALKADD_*`, save key `addition-m1-alkenes-state`.
+  Zip v2 (the teacher): a word card's example and non-example stack when the card is narrow (they spilled out below full
+  screen); `tools/layout.js` fails when anything sticks out of a card or panel; the temperature step's pictures are larger,
+  the equilibrium's molecules at one scale (`sameScale`).
 - **Module 2:** 15 steps in 2 parts; 9 graded (4 + 5) from 35; eight words; core groups (one of each list at random): a why question, a
   vocabulary question and a graded drawing in checkpoint 1; a graded build, a graded drawing, a why and a vocabulary
   question in checkpoint 2. No lesson reaction (`PKG.LESSON`) is ever asked. SCORM ids `ADDCATION_*`, save key

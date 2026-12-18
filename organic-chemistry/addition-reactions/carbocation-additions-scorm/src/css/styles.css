@@ -1112,10 +1112,18 @@ h3 { font-size: 0.8rem; margin: 0; text-transform: uppercase; letter-spacing: 0.
 .pi-cloud .lobe { fill: var(--lobe); opacity: 0.55; stroke: #3d7eac; stroke-width: 1; }
 .pi-cloud .lobe.dim { opacity: 0.35; }
 .bondbars, .gbars { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto; }
+.bondbars { max-width: 540px; }
+.temp-grid .gbars { max-width: 440px; }
+/* the equilibrium of the temperature step: molecules large enough to read */
+.big-eq .eq-line { gap: 14px; }
+.big-eq .eq-line .mol { height: auto; }
+.big-eq .eq-plus, .big-eq .eq-arrows { font-size: 1.5rem; }
+.big-eq .mol-card figcaption { font-size: 0.9rem; }
 .bb-bar.broken { fill: var(--bad); opacity: 0.8; }
 .bb-bar.formed { fill: var(--good); opacity: 0.8; }
 .bb-bar.pi { stroke: var(--ink); stroke-width: 2; }
-.bb-lab, .gb-lab { font: 600 12px system-ui, sans-serif; fill: var(--ink); }
+.bb-lab { font: 600 12px system-ui, sans-serif; fill: var(--ink); }
+.gb-lab { font: 700 15px system-ui, sans-serif; fill: var(--ink); }
 .bb-head { font: 700 12px system-ui, sans-serif; }
 .bb-head.broken { fill: var(--bad); }
 .bb-head.formed { fill: var(--good); }
@@ -1124,8 +1132,8 @@ h3 { font-size: 0.8rem; margin: 0; text-transform: uppercase; letter-spacing: 0.
 .gb-bar.ts { fill: var(--alt); opacity: 0.8; }
 .gb-bar.dg.neg { fill: var(--accent); }
 .gb-bar.dg.pos { fill: var(--bad); }
-.gb-zero { font: 11px system-ui, sans-serif; fill: var(--muted); }
-.gb-say { font: 700 12px system-ui, sans-serif; }
+.gb-zero { font: 13px system-ui, sans-serif; fill: var(--muted); }
+.gb-say { font: 700 13.5px system-ui, sans-serif; }
 .gb-say.add { fill: var(--accent); }
 .gb-say.elim { fill: var(--bad); }
 .temp-row .temp-end { font-weight: 700; font-size: 0.85rem; }
@@ -1167,9 +1175,16 @@ td.later-pic { opacity: 0.85; }
 .namer .b-q { margin-bottom: 3px; }
 .namer .b-why { font-size: 0.8rem; padding: 3px 7px; }
 .namer .b-a { font-size: 0.85rem; }
-/* an addition drawn inside a word card stays on one line, small */
-.word-pics .fig-rxn { flex-wrap: nowrap; gap: 4px; }
-.word-pics .fig-rxn .mol-card svg.mol { max-height: 78px; max-width: 110px; width: auto; }
+/* an addition drawn inside a word card: example and non-example stack when the card is
+   narrow, and the row shrinks to its cell (it never spills out of the card) */
+.word-pics:has(.fig-rxn) { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+.word-pics .fig-rxn { flex-wrap: nowrap; gap: 4px; min-width: 0; }
+.word-pics .fig-rxn > * { min-width: 0; flex: 0 1 auto; }
+.word-pics .fig-rxn .mol-card svg.mol { max-height: 78px; max-width: 100%; width: auto; }
 .word-pics .fig-rxn .mol-card figcaption { font-size: 0.72rem; }
 .word-pics .fig-rxn .yields::after { font-size: 1.3rem; }
-.word-pics .fig-rxn .plus { font-size: 0.9rem; white-space: nowrap; }
+.word-pics .fig-rxn .plus { font-size: 0.9rem; white-space: nowrap; flex: none; }
+/* the pictures of ideas (bars, σ and π) are read at a glance: larger than a molecule thumbnail */
+.word-pics svg.gbars, .word-pics svg.sigpi, .word-card.small .word-pics svg.gbars, .word-card.small .word-pics svg.sigpi { width: 100%; max-height: 170px; }
+.word-pics figure figure { background: transparent; padding: 0; border: none; }
+.q-fig svg.bondbars, .q-fig svg.gbars { max-width: 360px; max-height: 190px; }

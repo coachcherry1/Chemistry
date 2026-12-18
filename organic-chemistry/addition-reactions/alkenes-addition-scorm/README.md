@@ -29,6 +29,12 @@ student answers again until right. Retakes draw a new mix and keep the best scor
 **Animations:** the addition played forwards and backwards (π lobes to σ bonds); the first mechanism step played once its
 arrows are right; the temperature slider with its bars and its box of molecules. With reduced motion each shows still frames.
 
+**The teacher's notes on zip v1 (Dec 2026), built into v2:** the word card in "What is an addition?" spilled out of its column
+in a window narrower than full screen (each reaction kept on one line): a card's example and non-example now stack when the
+card is narrow and each reaction shrinks to its cell, and `tools/layout.js` now fails when anything sticks out of a card or
+panel. The pictures in "Temperature decides" were small: the bond bars, the ΔG bars of the word card and the equilibrium are
+larger, and the equilibrium's molecules are drawn at one scale.
+
 ## Vocabulary (the teacher's emphasis)
 
 Ten new words: addition reaction, hydrohalogenation, hydration, hydrogenation, halogenation, halohydrin formation,

@@ -548,6 +548,20 @@
 
   /* ====================================================== temperature */
 
+  /* every molecule in node drawn at one scale (k times its own drawing), so
+     a small molecule is not blown up to match a big one */
+  function sameScale(node, k) {
+    [].forEach.call(node.querySelectorAll('svg.mol'), function (svgN) {
+      var vb = (svgN.getAttribute('viewBox') || '').split(/\s+/).map(Number);
+      if (vb.length !== 4) return;
+      svgN.style.width = (vb[2] * k).toFixed(0) + 'px';
+      svgN.style.height = (vb[3] * k).toFixed(0) + 'px';
+      svgN.style.maxHeight = 'none';
+      svgN.style.maxWidth = '100%';
+    });
+    return node;
+  }
+
   R.temperature = function (s) {
     var pr = U.progress(s.id);
     var top = h('div'), area = h('div');
@@ -582,8 +596,8 @@
       area.appendChild(h('div', { class: 'work' }, [
         U.panel('ΔH: the bonds', 'heights only', [Viz.bondBars(), U.reveal(['The π bond is the weakest bond here. An addition breaks a π bond and an H–Br σ bond, and makes two σ bonds (C–H and C–Br). ' +
           'More energy comes out than goes in, so ΔH is negative.'])]),
-        U.panel('ΔS: two molecules become one', null, [U.figure({ eqx: ['ethylene', 'H', 'Br'] }), U.reveal(['Ethylene and HBr are two molecules; bromoethane is one. Fewer molecules, less freedom to move: ΔS is negative, so −TΔS is positive, and it grows as T rises.']),
-          U.wordCard('thermo', { recall: true, cls: 'small' })])
+        U.panel('ΔS: two molecules become one', null, [sameScale(h('div', { class: 'big-eq' }, [U.figure({ eqx: ['ethylene', 'H', 'Br'] })]), 1.7), U.reveal(['Ethylene and HBr are two molecules; bromoethane is one. Fewer molecules, less freedom to move: ΔS is negative, so −TΔS is positive, and it grows as T rises.']),
+          U.wordCard('thermo', { recall: true })])
       ]));
       area.appendChild(U.panel('ΔG = ΔH − TΔS: change the temperature', null, [tv.node, after]));
       paintAfter();

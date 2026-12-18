@@ -18,7 +18,7 @@
  *   - module 1: the addition and its slider, a name with its tiles, Check
  *     and drawing, the temperature slider with its bars and box, an
  *     alkene to name with its questions, a picture with its names.
- * No step may scroll sideways. 1366x650 is a Chromebook's browser tab;
+ * No step may scroll sideways, and nothing drawn may stick out of its card or panel. 1366x650 is a Chromebook's browser tab;
  * 1366x520 and 1280x560 allow for the LMS's own header around the frame.
  */
 const path = require('path');
@@ -119,7 +119,19 @@ function groups() {
           await page.waitForTimeout(150);
         }
         const r = await page.evaluate((src) => {
-          const res = { side: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1, fit: [] };
+          const res = { side: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1, fit: [], spill: [] };
+          /* nothing drawn may stick out of its card or panel (a row that cannot wrap spills both ways) */
+          document.querySelectorAll('.word-card, .panel').forEach((box) => {
+            const r = box.getBoundingClientRect();
+            if (!r.width) return;
+            for (const e of box.querySelectorAll('svg, figure, img, canvas, button, .plus, .eq-plus')) {
+              const q = e.getBoundingClientRect();
+              if (q.width && (q.right > r.right + 2 || q.left < r.left - 2)) {
+                res.spill.push((box.getAttribute('data-word') || box.querySelector('h3, .word-term') && (box.querySelector('h3, .word-term').textContent || '').slice(0, 30)) + ' (' + e.tagName.toLowerCase() + ' by ' + Math.round(Math.max(q.right - r.right, r.left - q.left)) + 'px)');
+                break;
+              }
+            }
+          });
           const gs = (0, eval)('(' + src + ')')();
           gs.forEach((g) => {
             const els = g.els.filter(Boolean);
@@ -135,6 +147,7 @@ function groups() {
         }, groups.toString());
         const probs = [];
         if (r.side) probs.push('scrolls sideways');
+        r.spill.forEach((x) => probs.push('spills out of ' + x));
         r.fit.forEach((f) => { if (!f.ok) probs.push(`${f.name} needs ${f.span}px, window ${hgt} (${f.rs})`); });
         if (probs.length) { bad++; out.push(`  ${st.id}${['', ' (Show me)', ' (played)'][pass]}: ${probs.join('; ')}`); }
         if (shots && r.fit.length) {
