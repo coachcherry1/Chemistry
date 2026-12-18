@@ -17,6 +17,14 @@
  * single product. Ungraded, each decision is answered at once; graded, the
  * first Check of the finished product is what counts.
  *
+ * Through a bridge (Br₂, Cl₂, Br₂ in water, Hg(OAc)₂, a protonated
+ * epoxide) the path is followed the same way: which path, which carbon the
+ * nucleophile attacks (only when the two new groups differ: it opens the
+ * bridge at the more substituted carbon), then the faces of BOTH new groups
+ * (anti: one wedge, one dash) and + enantiomer. Check names the slips: syn
+ * for anti, the nucleophile on the wrong carbon, the enantiomer missing, an
+ * "enantiomer" added to a meso compound.
+ *
  * Worked and faded (o.worked: 'all' or a count): the first decisions are
  * worked for the student one at a time. Each starts as its question with a
  * Show step button; pressed, the answer is filled in, the drawing moves on
@@ -38,10 +46,11 @@ var Builder = (function () {
     var e = Add.alkene(m);
     /* one frame for every drawing: the alkene's, so nothing flips between decisions */
     var frame = Layout.layout(m).pos;
-    var st = { path: null, pick: null, shift: null, mark: null, enan: false };
+    var st = { path: null, pick: null, shift: null, mark: null, mark2: null, enan: false };
     var locked = false;
     /* the decisions in order, and how many are worked (then shown so far) */
-    var DEC = an.path === 'radical' ? ['path', 'pick', 'faces'] : ['path', 'pick', 'shift', 'faces'];
+    var BR = an.path === 'bridge', twoKinds = BR && R.bx !== R.ny;
+    var DEC = an.path === 'radical' ? ['path', 'pick', 'faces'] : BR ? (twoKinds ? ['path', 'pick', 'faces'] : ['path', 'faces']) : ['path', 'pick', 'shift', 'faces'];
     var worked = o.worked === 'all' ? DEC.length : Math.min(o.worked || 0, DEC.length);
     var shown = Math.min(o.shown || 0, worked);
     var ANS = answerFor(m, key);
@@ -49,7 +58,7 @@ var Builder = (function () {
       if (d === 'path') st.path = ANS.path;
       if (d === 'pick') { st.pick = ANS.pick; if (ANS.path === 'radical') st.shift = 'none'; }
       if (d === 'shift') st.shift = ANS.shift;
-      if (d === 'faces') { st.mark = ANS.mark; st.enan = ANS.enan; }
+      if (d === 'faces') { st.mark = ANS.mark; st.mark2 = ANS.mark2; st.enan = ANS.enan; }
     }
     for (var di = 0; di < shown; di++) apply(DEC[di]);
     function isWorked(d) { return DEC.indexOf(d) >= 0 && DEC.indexOf(d) < worked; }
@@ -89,8 +98,29 @@ var Builder = (function () {
       return out;
     }
 
+    var ION = { Br: 'bromonium ion', Cl: 'chloronium ion', Hg: 'mercurinium ion', O: 'protonated epoxide' };
+    function grp(g) { return g === 'OH' ? 'OH' : g; }
+    function nucB() { return R.ny === 'OH' ? 'water' : R.ny + '⁻'; }
+
     /* The product the student's choices make (no configuration yet). */
     function built() {
+      if (st.path === 'bridge' || BR) {
+        if (st.path !== 'bridge' || !BR) return null;
+        var ny = twoKinds ? st.pick : an.at;
+        if (ny == null) return null;
+        var xa = ny === e.a ? e.b : e.a;
+        var q = m.clone();
+        q.bonds[e.k].order = 1; q.bonds[e.k].cfg = null;
+        q.atoms[e.a].parity = null; q.atoms[e.b].parity = null;
+        var ix = {};
+        [[xa, R.bx, 'xi'], [ny, R.ny, 'nu']].forEach(function (g) {
+          if (g[1] === 'H') { q.atoms[g[0]].h++; return; }
+          var j = q.add(g[1] === 'OH' ? 'O' : g[1], { id: 'nu' + g[0], h: g[1] === 'OH' ? 1 : 0 });
+          q.bond(g[0], j, 1);
+          ix[g[2]] = j;
+        });
+        return { mol: q, at: ny, xAt: xa, nu: ix.nu, xi: ix.xi, bridge: true };
+      }
       if (st.path === 'radical') {
         if (st.pick == null) return null;
         var p = m.clone(), other = st.pick === e.a ? e.b : e.a;
@@ -111,6 +141,19 @@ var Builder = (function () {
     /* The student's compounds: the built product with its configuration
        read off the drawing, and its enantiomer if asked for. */
     function compounds(b, L) {
+      if (b.bridge) {
+        var mk = {};
+        if (st.mark && b.xi != null) mk[b.xi] = st.mark;
+        if (st.mark2 && b.nu != null) mk[b.nu] = st.mark2;
+        var q = b.mol.clone();
+        [[b.xAt, b.xi], [b.at, b.nu]].forEach(function (g) {
+          if (g[1] == null || !mk[g[1]] || !Mol.isCentre(q, g[0])) return;
+          var nb2 = q.nb(g[0]).map(function (x) { return x.j; });
+          if (q.atoms[g[0]].h === 1) nb2.push(-1);
+          q.atoms[g[0]].parity = { nb: nb2, sign: Add.parityAt(q, g[0], L.pos, mk, nb2) };
+        });
+        return st.enan ? [q, Add.mirror(q)] : [q];
+      }
       var marks = {};
       if (st.mark) marks[b.nu] = st.mark;
       var p = b.mol.clone();
@@ -125,7 +168,12 @@ var Builder = (function () {
     /* --------------------------------------------------------- judging */
 
     function judge() {
+      if (st.path && (st.path === 'bridge') !== BR) {
+        return { ok: false, kind: 'path', msg: BR ? R.text + ' makes a bridge (a ' + ION[R.bridge] + '), not a free carbocation: no rearrangement, and the two new groups end up anti.'
+          : R.text + ' gives an H⁺, and an H⁺ makes a carbocation, not a bridge. Only Br₂, Cl₂, Hg(OAc)₂ and a protonated epoxide make bridges.' };
+      }
       var b = built();
+      if (b && b.bridge) return judgeBridge(b);
       if (!b) return { ok: false, msg: 'Finish building first: answer every question on the right.', unfinished: true };
       var wantPath = an.path;
       if (st.path !== wantPath) {
@@ -155,8 +203,30 @@ var Builder = (function () {
     }
     function groupText() { return R.X === 'O' ? 'OH' : R.X; }
 
+    function judgeBridge(b) {
+      if (!Add.sameSkeleton(b.mol, an.product)) return { ok: false, kind: 'regio', msg: 'The bridge opens at the more substituted carbon: it carries more of the + charge. The ' + grp(R.ny) + ' goes there, the ' + grp(R.bx) + ' on the other carbon.' };
+      var L = Layout.layout(b.mol, { ref: frame });
+      var gs = [[b.xAt, b.xi, st.mark, R.bx], [b.at, b.nu, st.mark2, R.ny]];
+      for (var k = 0; k < gs.length; k++) {
+        var g = gs[k];
+        if (g[1] == null) continue;
+        var centre = Mol.isCentre(b.mol, g[0]);
+        if (g[2] && !centre) return { ok: false, kind: 'wedge', msg: 'The carbon with the ' + grp(g[3]) + ' on ' + LET[k] + ' is not a chirality centre (two of its groups are the same), so that bond is drawn in the page: no wedge or dash.' };
+        if (centre && !g[2]) return { ok: false, kind: 'stereo', msg: 'The carbon with the ' + grp(g[3]) + ' on ' + LET[k] + ' is a chirality centre. Show its configuration with a wedge or a dash.' };
+      }
+      var both = gs.every(function (g) { return g[1] != null && Mol.isCentre(b.mol, g[0]); });
+      if (R.anti && both && st.mark === st.mark2) return { ok: false, kind: 'syn', msg: 'Both groups on the same face is syn addition. The bridge is opened from the back side: anti, one group on a wedge and the other on a dash.' };
+      var mine = compounds(b, L);
+      if (Add.sameSet(mine, an.isomers)) return { ok: true, msg: 'Right: ' + an.name + '.' };
+      if (an.isomers.length === 2 && mine.length === 1) return { ok: false, kind: 'racemic', msg: 'The bridge forms on either face of the C=C equally, so both enantiomers form. Add the enantiomer.' };
+      if (an.isomers.length === 1 && mine.length === 2) return { ok: false, kind: 'meso', msg: Add.same(mine[0], mine[1]) ? 'Those two drawings are one compound: a meso compound, with a mirror plane. Only one product forms: no enantiomer.' : 'Only one compound forms here: no enantiomer.' };
+      return { ok: false, kind: 'stereo', msg: R.anti ? 'Not that set of stereoisomers. The two new groups end up anti: one on a wedge, the other on a dash.' : 'Not that set of stereoisomers. Look at which carbons are chirality centres.' };
+    }
+    var LET = ['a', 'b'];
+
     /* why each worked decision is what it is, from the model */
     function reason(d) {
+      if (BR) return reasonBridge(d);
       var gt = groupText();
       if (d === 'path') return an.path === 'radical' ? 'ROOR is a peroxide. With peroxides, HBr does not make a carbocation.'
         : 'There are no peroxides (ROOR), so the π bond takes an H⁺ and a carbocation forms.';
@@ -181,6 +251,21 @@ var Builder = (function () {
         return an.path === 'radical'
           ? 'The carbon with the new Br is a chirality centre, and both configurations form equally: draw a wedge and add the enantiomer (a racemic mixture).'
           : 'The carbon with the new ' + gt + ' is a chirality centre. The flat carbocation is attacked from either face equally, so both enantiomers form: draw a wedge and add the enantiomer (a racemic mixture).';
+      }
+      return '';
+    }
+    function reasonBridge(d) {
+      var ion = ION[R.bridge];
+      if (d === 'path') return R.text + (R.bridge === 'O' ? ': the peroxy acid gives the π bond an O (an epoxide), and H₃O⁺ protonates it into a bridge, a ' : ' makes a bridge, a ') + ion + ', with no free carbocation.';
+      if (d === 'pick') {
+        if (an.regio === 'symmetric') return 'Both carbons of the bridge are alike: ' + nucB() + ' can open either one.';
+        return nucB().charAt(0).toUpperCase() + nucB().slice(1) + ' opens the bridge at ' + vinylName(an.at) + ', the more substituted carbon: it carries more of the + charge. The ' + grp(R.ny) + ' goes there, the ' + grp(R.bx) + ' on the other carbon.';
+      }
+      if (d === 'faces') {
+        if (!an.centres.length) return 'No chirality centre forms: every bond is drawn in the page, and there is one product.';
+        if (!R.anti) return 'The carbon with the OH is a chirality centre, and the bridge forms on either face equally: draw a wedge and add the enantiomer.';
+        if (an.outcome === 'meso') return 'The bridge is opened from the back side: anti, one group on a wedge and the other on a dash. This product has a mirror plane: one meso compound, no enantiomer.';
+        return 'The bridge is opened from the back side: anti, ' + (an.centres.length === 2 ? 'one group on a wedge and the other on a dash' : 'shown on the chirality centre with a wedge or dash') + '. The bridge forms on either face of the C=C equally, so the enantiomer forms too.';
       }
       return '';
     }
@@ -218,11 +303,50 @@ var Builder = (function () {
         h('figcaption', { class: 'name', text: (st.shift && st.shift !== 'none' ? 'after the shift: ' : '') + Chart.degreeWord(cat, plus) })]);
     }
 
+    /* the bridge, drawn in the alkene's frame; its two carbons clickable while
+       the student decides where the nucleophile attacks */
+    function bridgeFig(picks) {
+      var d0 = Draw.mol(an.bridged, { mech: true, ref: frame, pick: picks, label: 'The ' + ION[R.bridge], cls: 'b-mol' });
+      if (picks) {
+        d0.addEventListener('click', function (ev) { var t = ev.target.closest('.m-pick'); if (t) pick(+t.getAttribute('data-drop')); });
+        d0.addEventListener('keydown', function (ev) {
+          if (ev.key !== 'Enter' && ev.key !== ' ') return;
+          var t = ev.target.closest('.m-pick'); if (t) { ev.preventDefault(); pick(+t.getAttribute('data-drop')); }
+        });
+      }
+      return h('figure', { class: 'mol-card' }, [d0, h('figcaption', { class: 'name', text: 'the ' + ION[R.bridge] })]);
+    }
+
     function paint() {
       pic.innerHTML = '';
       side.innerHTML = '';
       var b = built();
       var row = h('div', { class: 'b-row' });
+      if (st.path === 'bridge' && BR) {
+        if (!b) {
+          var pk = {};
+          if (!isWorked('pick')) [e.a, e.b].forEach(function (c) { pk[c] = vinylName(c); });
+          row.appendChild(bridgeFig(pk));
+        } else {
+          row.appendChild(bridgeFig(null));
+          var LB = Layout.layout(b.mol, { ref: frame });
+          LB.wedge = {};
+          if (st.mark && b.xi != null) LB.wedge[b.mol.bondBetween(b.xAt, b.xi)] = { from: b.xAt, type: st.mark };
+          if (st.mark2 && b.nu != null) LB.wedge[b.mol.bondBetween(b.at, b.nu)] = { from: b.at, type: st.mark2 };
+          var listB = compounds(b, LB);
+          var lets = {}; lets[b.xAt] = 'a'; lets[b.at] = 'b';
+          row.appendChild(h('span', { class: 'b-arrow', text: '⟶' }));
+          var kidsB = [Draw.mol(b.mol, { layout: LB, letters: lets, label: 'Your product: ' + Name.name(Add.plain(b.mol)), cls: 'b-mol' })];
+          if (listB.length === 2) {
+            kidsB.push(h('span', { class: 'plus', text: '+' }));
+            kidsB.push(Draw.mol(listB[1], { ref: frame, label: 'its enantiomer', cls: 'b-mol' }));
+          }
+          row.appendChild(h('figure', { class: 'mol-card' }, [h('div', { class: 'iso-row' }, kidsB), h('figcaption', { class: 'name', text: 'your product' })]));
+        }
+        pic.appendChild(h('div', { class: 'mol-wrap big' }, [row]));
+        side.appendChild(steps());
+        return;
+      }
       if (st.path === 'cation' && st.pick != null) row.appendChild(cationFig());
       if (b) {
         var L = Layout.layout(b.mol, { ref: frame });
@@ -273,6 +397,8 @@ var Builder = (function () {
           onclick: function () { choosePath(p); } }, [pathNames[p]]);
       }))])));
       if (!st.path) return ol;
+      if ((st.path === 'bridge') !== BR) return checkRow(ol);
+      if (BR) return bridgeRows(ol, kidsFor, click);
       if (st.path === 'radical') {
         ol.appendChild(stepRow(2, 'Which carbon of the C=C takes the Br?' + click, st.pick != null,
           kidsFor('pick', st.pick != null && !isWorked('pick') ? [h('p', { class: 'b-a', text: 'Br on ' + vinylName(st.pick) + '; H on the other carbon.' })] : null)));
@@ -299,7 +425,7 @@ var Builder = (function () {
         : 'Step 2: ' + nucWord() + ' attacks the carbocation' + (R.X === 'O' ? ' (then a second water takes an H⁺ off the O)' : '') + '. The product is drawn.', true));
       var gt = groupText();
       var foff = locked || isWorked('faces');
-      var seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'The bond to the new ' + gt }, [['in the page', null], ['wedge', 'w'], ['dash', 'd']].map(function (x) {
+      var seg = h('div', { class: 'seg', role: 'group', 'data-g': 'mark', 'aria-label': 'The bond to the new ' + gt }, [['in the page', null], ['wedge', 'w'], ['dash', 'd']].map(function (x) {
         return h('button', { type: 'button', class: 'mini', 'aria-pressed': st.mark === x[1] ? 'true' : 'false', disabled: foff,
           onclick: function () { st.mark = x[1]; paint(); } }, [x[0]]);
       }));
@@ -307,6 +433,10 @@ var Builder = (function () {
         onclick: function () { st.enan = !st.enan; paint(); } }, ['+ enantiomer']);
       ol.appendChild(stepRow(st.path === 'radical' ? 4 : 5, 'Faces: draw the bond to the ' + gt + ', and add the enantiomer if both form.', isShown('faces'),
         kidsFor('faces', [h('div', { class: 'b-faces' }, [h('span', { class: 'chips-label', text: gt + ':' }), seg, en])])));
+      return checkRow(ol);
+    }
+
+    function checkRow(ol) {
       if (worked === DEC.length) return ol;      /* a worked example has no Check */
       var chk = h('button', { type: 'button', class: 'primary b-check', disabled: locked, text: graded() ? 'Check (counts)' : 'Check' });
       chk.addEventListener('click', function () {
@@ -318,22 +448,55 @@ var Builder = (function () {
       return ol;
     }
 
+    /* the rows of a bridge: where the nucleophile attacks, then both faces */
+    function bridgeRows(ol, kidsFor, click) {
+      var n = 2;
+      if (twoKinds) {
+        ol.appendChild(stepRow(n++, 'The bridge (' + ION[R.bridge] + ') forms. Which carbon does ' + nucB() + ' attack?' + click, st.pick != null,
+          kidsFor('pick', st.pick != null && !isWorked('pick') ? [h('p', { class: 'b-a', text: grp(R.ny) + ' on ' + vinylName(st.pick) + '; ' + grp(R.bx) + ' on the other carbon.' })] : null)));
+      }
+      var b = built();
+      if (!b) return ol;
+      ol.appendChild(stepRow(n++, (twoKinds ? '' : 'The bridge (' + ION[R.bridge] + ') forms. ') + 'The back of the bridge is opened by ' + nucB() +
+        (R.ny === 'OH' ? ' (then a proton transfer)' : '') + (R.bridge === 'Hg' ? '; NaBH₄ then puts an H where the Hg was' : '') + '. The product is drawn, its two carbons lettered a and b.', true));
+      var foff = locked || isWorked('faces');
+      var segs = [];
+      [['mark', b.xi, R.bx, 'a'], ['mark2', b.nu, R.ny, 'b']].forEach(function (g) {
+        if (g[1] == null) return;
+        segs.push(h('span', { class: 'chips-label', text: grp(g[2]) + ' on ' + g[3] + ':' }));
+        segs.push(h('div', { class: 'seg', role: 'group', 'data-g': g[0], 'aria-label': 'The bond to the ' + grp(g[2]) + ' on carbon ' + g[3] }, [['in the page', null], ['wedge', 'w'], ['dash', 'd']].map(function (x) {
+          return h('button', { type: 'button', class: 'mini', 'aria-pressed': st[g[0]] === x[1] ? 'true' : 'false', disabled: foff,
+            onclick: function () { st[g[0]] = x[1]; paint(); } }, [x[0]]);
+        })));
+      });
+      segs.push(h('button', { type: 'button', class: 'mini', 'aria-pressed': st.enan ? 'true' : 'false', disabled: foff,
+        onclick: function () { st.enan = !st.enan; paint(); } }, ['+ enantiomer']));
+      ol.appendChild(stepRow(n++, 'Faces: draw the bonds to the new groups, and add the enantiomer if it forms.', isShown('faces'),
+        kidsFor('faces', [h('div', { class: 'b-faces' }, segs)])));
+      return checkRow(ol);
+    }
+
     /* ---------------------------------------------------------- choices */
 
     function choosePath(p) {
       if (locked) return;
       if (!graded() && p !== an.path) {
-        say(an.path === 'radical' ? 'Look at the reagents again: ROOR is a peroxide. With peroxides, HBr does not make a carbocation.'
+        say(BR ? 'Look at the reagent again: ' + R.text + ' makes a bridge (a ' + ION[R.bridge] + '), not a carbocation.'
+          : p === 'bridge' ? 'An H⁺ makes a carbocation, not a bridge. Only Br₂, Cl₂, Hg(OAc)₂ and a protonated epoxide make bridges.'
+          : an.path === 'radical' ? 'Look at the reagents again: ROOR is a peroxide. With peroxides, HBr does not make a carbocation.'
           : 'There are no peroxides here: the π bond takes an H⁺ and makes a carbocation.', 'bad');
         return;
       }
-      st.path = p; st.pick = null; st.shift = null; st.mark = null; st.enan = false;
+      st.path = p; st.pick = null; st.shift = null; st.mark = null; st.mark2 = null; st.enan = false;
       say('', '');
       paint();
     }
     function pick(c) {
       if (locked || !st.path || isWorked('pick') || (c !== e.a && c !== e.b)) return;
-      if (!graded()) {
+      if (!graded() && BR) {
+        if (an.regio !== 'symmetric' && c !== an.at) { say(nucB().charAt(0).toUpperCase() + nucB().slice(1) + ' opens the bridge at the more substituted carbon: it carries more of the + charge. Try the other carbon.', 'bad'); return; }
+        say('Right: the more substituted carbon carries more of the + charge.', 'good');
+      } else if (!graded()) {
         var want = st.path === 'radical' ? an.at : an.proto;
         if (an.regio !== 'symmetric' && c !== want) {
           if (st.path === 'radical') say('With peroxides the Br goes to the less substituted end of the C=C. Try the other carbon.', 'bad');
@@ -342,7 +505,7 @@ var Builder = (function () {
         }
         say(st.path === 'radical' ? 'Right: anti-Markovnikov.' : 'Right: that leaves the more stable carbocation.', 'good');
       }
-      st.pick = c; st.shift = st.path === 'radical' ? 'none' : null; st.mark = null; st.enan = false;
+      st.pick = c; st.shift = st.path === 'radical' || BR ? 'none' : null; st.mark = null; st.mark2 = null; st.enan = false;
       paint();
     }
     function chooseShift(s) {
@@ -377,6 +540,12 @@ var Builder = (function () {
   /* The choices that build the model's answer (for tools/ and Show me). */
   function answerFor(m, key) {
     var an = Add.analyse(m, key);
+    if (an.path === 'bridge') {
+      var R = an.reagent, bt = { path: 'bridge', pick: R.bx !== R.ny ? an.at : null, shift: 'none', mark: null, mark2: null, enan: an.isomers.length === 2 };
+      if (R.bx !== 'H' && Mol.isCentre(an.product, an.xAt)) bt.mark = 'w';
+      if (Mol.isCentre(an.product, an.at)) bt.mark2 = R.anti ? 'd' : 'w';
+      return bt;
+    }
     var s = { path: an.path, pick: an.path === 'radical' ? an.at : an.proto, shift: an.path === 'radical' ? 'none' : (an.shift || 'none'), mark: null, enan: false };
     if (an.centres.length === 1) { s.mark = 'w'; s.enan = an.isomers.length === 2; }
     return s;

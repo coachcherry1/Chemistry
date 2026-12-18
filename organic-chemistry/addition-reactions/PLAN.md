@@ -33,6 +33,11 @@ disagree, the answers win.
     addition" (picture to words) are two steps, one idea each. "Elimination (chapter 7)" in step 2 reads "as in E1 and E2"
     (answer 9). The six names are decoded on ethylene and named from pictures of 2,3-dimethylbut-2-ene, alkenes whose products
     have no chirality centre (the pictures show no configuration; the validator checks).
+14. **Module 3 as built (2026-12-18):** fourteen steps as planned. Changes from the plan: cyclohexene, not cyclopentene,
+    is the ring example (the naming code does not yet name five-membered rings correctly); the 3D scenes open the bridges of
+    (Z)- and (E)-but-2-ene (the 3D builder handles chains, not rings); the arrows that make the mercurinium ion and the
+    epoxide are shown as still pictures, not drawn (water's attack, the proton transfers and the bridge's opening are drawn and
+    played). Step 6's mirror-plane check is in words; a drawn mirror line is proposed in the learning review.
 
 ## What the course covers (from the teacher's marked copy of Klein, 4th edition, chapter 8)
 

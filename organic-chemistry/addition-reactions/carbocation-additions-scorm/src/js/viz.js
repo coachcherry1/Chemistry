@@ -16,6 +16,13 @@
  *   bondBars()     the bonds broken and formed, as bar heights only
  *   gBars(spec)    ΔH, −TΔS and ΔG at one temperature (t, 0 cold to 1 hot)
  *   temperature(o) a temperature slider, the ΔG bars and a box of molecules
+ *   polarize(spec) Br₂ coming down onto a π bond: its electrons pushed to the
+ *                  far Br (δ+ near, δ− far), an induced dipole
+ *   opening(an)    a bridge opened from the back side in 3D: the nucleophile
+ *                  comes in opposite the bond that breaks and the carbon's
+ *                  groups swing over (anti addition)
+ *   crowd(spec)    a bromonium ion in water: far more H₂O than Br⁻, and the
+ *                  larger δ+ on the more substituted carbon
  *
  * Every count, label and product comes from the model (add.js); with
  * reduced motion each shows its end state instead of moving.
@@ -522,6 +529,181 @@ var Viz = (function () {
     return { node: node, set: function (tt) { range.value = Math.round(tt * 100); set(tt); }, range: range, counts: function () { return counts(t); } };
   }
 
-  return { race: race, eqBox: eqBox, eqMini: eqMini, cycle: cycle, faces: faces, icon: icon,
+  /* ===================================================== module 3 */
+
+  /* ------------------------------------------- Br₂ meets a π bond */
+
+  /* Br₂ coming straight down onto a C=C seen from the side. Far away its
+     electrons are shared equally; near the π bond they are pushed to the far
+     Br, so the near Br is δ+ and the far Br δ−. spec.p (0 far, 1 close) for a
+     still; node.draw(p) redraws it. */
+  function polarize(spec) {
+    spec = spec || {};
+    var W = 340, H = 230, ca = [135, 186], cb = [205, 186];
+    var root = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'polar', role: 'img' });
+    var layer = svg('g', null, root);
+    function draw(p) {
+      layer.innerHTML = '';
+      piCloud(layer, ca, cb, 0.8);
+      svg('line', { x1: ca[0], y1: ca[1], x2: cb[0], y2: cb[1], class: 'sp-sigma' }, layer);
+      [[ca, -1], [cb, 1]].forEach(function (x) {
+        var c = x[0], sd = x[1];
+        [-1, 1].forEach(function (dy) {
+          var hx = c[0] + sd * 44, hy = c[1] + dy * 22;
+          svg('line', { x1: c[0], y1: c[1], x2: hx, y2: hy, class: 'sp-bond' }, layer);
+          atom(layer, [hx, hy], 'H', 'h');
+        });
+        atom(layer, c, 'C', 'c');
+      });
+      var near = lerp(78, 128, smooth(p)), far = near - 52, mx = 170;
+      var shift = 13 * smooth((p - 0.25) / 0.6);
+      /* the electron cloud of Br–Br: centred, then pushed up to the far Br */
+      svg('ellipse', { cx: mx, cy: ((near + far) / 2 - shift).toFixed(1), rx: (24 - shift * 0.35).toFixed(1), ry: (44 - shift * 0.3).toFixed(1), class: 'e-cloud' }, layer);
+      svg('line', { x1: mx, y1: near, x2: mx, y2: far, class: 'sp-bond' }, layer);
+      atom(layer, [mx, near], 'Br', 'br');
+      atom(layer, [mx, far], 'Br', 'br');
+      if (shift > 6) {
+        svg('text', { x: mx + 24, y: near + 5, class: 'sp-lab dplus' }, layer, 'δ+');
+        svg('text', { x: mx + 24, y: far + 5, class: 'sp-lab dminus' }, layer, 'δ−');
+        svg('text', { x: mx - 26, y: far - 14, 'text-anchor': 'end', class: 'sp-lab' }, layer, 'electrons pushed here');
+      } else svg('text', { x: mx + 30, y: (near + far) / 2 + 4, class: 'sp-lab' }, layer, 'shared equally');
+      svg('text', { x: 170, y: H - 4, 'text-anchor': 'middle', class: 'sp-lab pi' }, layer, 'π bond: electron-rich');
+      root.setAttribute('aria-label', shift > 6
+        ? 'Br₂ close to a C=C: its electron cloud is pushed away from the π bond, so the near Br is δ+ and the far Br is δ−.'
+        : 'Br₂ far from a C=C: its electron cloud is centred, shared equally by the two Br atoms.');
+    }
+    draw(spec.p || 0);
+    root.draw = draw;
+    return root;
+  }
+
+  /* ------------------------------------------- the bridge opened, 3D */
+
+  /* The bridge of analysis `an` (a bridge path) opened by its nucleophile
+     from the back side. The model is the anti product built in 3D with the
+     nucleophile and the bridge atom anti (Build3D's `up` and `anti`); the
+     start is the same model with the bridge atom between the two carbons,
+     the nucleophile far away and the attacked carbon's two other groups
+     turned back over. o.other: the nucleophile attacks the other carbon
+     (for Br₂, where both carbons are alike, it gives the mirror image or the
+     same meso compound). Returns { frame(p), product }. */
+  function opening(an, o) {
+    o = o || {};
+    var R = an.reagent, m = an.alkene;
+    var at = o.other ? an.xAt : an.at, xAt = o.other ? an.at : an.xAt;
+    var prod = o.other ? Add.bridgeProduct(m, R, xAt, at) : an.product;
+    var nuAt = -1, xAtom = -1;
+    prod.nb(at).forEach(function (x) { if (x.j >= m.atoms.length) nuAt = x.j; });
+    prod.nb(xAt).forEach(function (x) { if (x.j >= m.atoms.length) xAtom = x.j; });
+    var md = Build3D.build(prod, { root: at, axis: xAt, up: nuAt, anti: xAtom });
+    var root = md.of[at], other = md.of[xAt], nu = md.of[nuAt], X = md.of[xAtom];
+    var bridgeEl = md.atoms[X].el;
+    /* the groups on the attacked carbon (besides the other carbon and the nucleophile) */
+    var groups = [];
+    md.bonds.forEach(function (b) {
+      var j = b.a === root ? b.b : b.b === root ? b.a : -1;
+      if (j < 0 || j === other || j === nu) return;
+      var d1 = G.unit(md.atoms[j].p);
+      var nuD = G.unit(md.atoms[nu].p);
+      /* turned back over: the reflection of the bond through the plane
+         perpendicular to the incoming nucleophile */
+      var d0 = G.unit(G.sub(d1, G.mul(nuD, 2 * G.dot(d1, nuD))));
+      groups.push({ head: j, atoms: Build3D.sideOf(md, j, root), d0: d0, d1: d1 });
+    });
+    function turnOnto(u, v) {
+      var ax = G.cross(u, v), sn = G.len(ax), c = G.dot(u, v);
+      if (sn < 1e-9) return G.ident();
+      return G.rot(G.mul(ax, 1 / sn), Math.atan2(sn, c) * 180 / Math.PI);
+    }
+    var cc = md.atoms[other].p, nuEnd = md.atoms[nu].p, xEnd = md.atoms[X].p;
+    var nuDir = G.unit(nuEnd);
+    var dCX = bondLength('C', bridgeEl, 1) + 0.12;      /* the bridge's bonds are long and weak */
+    var half = G.mul(cc, 0.5), down = G.unit(G.sub(G.mul(nuDir, -1), G.mul(G.unit(cc), G.dot(G.mul(nuDir, -1), G.unit(cc)))));
+    var xStart = G.add(half, G.mul(down, Math.sqrt(Math.max(0.5, dCX * dCX - G.dot(half, half)))));
+    var nuLen = G.len(nuEnd);
+    function frame(p) {
+      var swing = smooth((p - 0.5) / 0.4);
+      var atoms = md.atoms.map(function (a) { return { el: a.el, p: a.p.slice() }; });
+      groups.forEach(function (g) {
+        var d = G.unit(G.add(G.mul(g.d0, 1 - swing), G.mul(g.d1, swing)));
+        var Rm = turnOnto(g.d1, d);
+        g.atoms.forEach(function (i) { atoms[i].p = G.mvec(Rm, md.atoms[i].p); });
+      });
+      var go = smooth((p - 0.45) / 0.45);
+      atoms[X].p = G.add(G.mul(xStart, 1 - go), G.mul(xEnd, go));
+      var dist = lerp(3.9, nuLen, smooth((p - 0.05) / 0.75));
+      atoms[nu].p = G.mul(nuDir, dist);
+      atoms[nu].glow = p > 0.85 ? 'good' : p < 0.6 ? 'accent' : null;
+      function nuBond(b) { return (b.a === nu && b.b === root) || (b.b === nu && b.a === root); }
+      var bonds = md.bonds.filter(function (b) { return !nuBond(b) || p > 0.55; }).map(function (b) {
+        return { a: b.a, b: b.b, order: b.order, partial: nuBond(b) && p < 0.85 };
+      });
+      /* the bridge's bond to the attacked carbon breaks */
+      if (p < 0.85) bonds.push({ a: root, b: X, order: 1, partial: p > 0.45 });
+      var tags = [];
+      if (p < 0.45) tags.push({ p: G.add(G.add(xStart, G.mul(down, 0.35)), [0.55, 0, 0]), text: '+' });
+      if (p < 0.35) tags.push({ p: G.add(G.mul(nuDir, 2.6), [0.5, 0.2, 0]), text: 'back side', cls: 'accent' });
+      return { atoms: atoms, bonds: bonds, lobes: [], tags: tags };
+    }
+    return { frame: frame, product: prod, nuEl: md.atoms[nu].el, bridgeEl: bridgeEl };
+  }
+
+  /* ------------------------------------------------ a bridge in water */
+
+  /* A bromonium ion from 2-methylpropene in water. The more substituted
+     carbon carries the larger δ+ (its bond to the bridge is the longer,
+     weaker one); water molecules far outnumber the one Br⁻ near it, so water
+     opens the bridge there. Drawn, not played. */
+  function crowd(spec) {
+    spec = spec || {};
+    var W = 460, H = 290;
+    var c1 = [176, 150], c2 = [272, 150], br = [224, 70];
+    var waters = [[42, 44], [128, 30], [340, 34], [418, 62], [34, 132], [96, 196], [40, 246], [150, 262], [232, 268], [420, 150], [404, 236], [340, 96]];
+    var root = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'crowd', role: 'img',
+      'aria-label': 'A bromonium ion in water. The Br⁺ bridges two carbons; the carbon with two CH₃ groups has the larger δ+ and the longer, weaker bond to the Br. ' +
+        (waters.length + 1) + ' water molecules surround it and only one Br⁻; a water molecule attacks the carbon with the larger δ+, from the back side.' });
+    function line(a, q, cls) { svg('line', { x1: a[0], y1: a[1], x2: q[0], y2: q[1], class: cls || 'sp-bond' }, root); }
+    waters.forEach(function (w, i) { water(w, i % 2 ? 1 : -1); });
+    /* the one Br⁻ */
+    atom(root, [92, 104], 'Br', 'br');
+    svg('text', { x: 108, y: 92, class: 'sp-lab dminus' }, root, '−');
+    /* the bridge: the bond to the more substituted carbon is the longer, weaker one */
+    line(c1, c2);
+    line(c1, br);
+    line(c2, br, 'sp-bond weak');
+    [[-40, 30], [-14, 50]].forEach(function (d) { var q = [c1[0] + d[0], c1[1] + d[1]]; line(c1, q); atom(root, q, 'H', 'h'); });
+    [[54, -6], [-4, 58]].forEach(function (d, i) {
+      var q = [c2[0] + d[0], c2[1] + d[1]];
+      line(c2, q); atom(root, q, 'C', 'c');
+      svg('text', { x: q[0] + (i ? -36 : 2), y: q[1] + (i ? 4 : -16), class: 'sp-lab' }, root, 'CH₃');
+    });
+    atom(root, br, 'Br', 'br');
+    svg('text', { x: br[0] + 18, y: br[1] - 10, class: 'sp-lab dplus' }, root, '+');
+    atom(root, c1, 'C', 'c');
+    atom(root, c2, 'C', 'c');
+    svg('text', { x: c1[0] - 36, y: c1[1] - 10, class: 'sp-lab dplus small-d' }, root, 'δ+');
+    svg('text', { x: c2[0] + 14, y: c2[1] - 22, class: 'sp-lab dplus big-d' }, root, 'δ+');
+    /* one water opening the bridge at the larger δ+, from the back side (opposite the Br) */
+    var wa = [338, 236];
+    water(wa, 1, true);
+    var tip = [c2[0] + 13, c2[1] + 15], ctl = [wa[0] - 8, wa[1] - 52];
+    svg('path', { d: 'M' + (wa[0] - 10) + ' ' + (wa[1] - 12) + ' Q ' + ctl[0] + ' ' + ctl[1] + ' ' + tip[0] + ' ' + tip[1], class: 'crowd-arrow' }, root);
+    var dx = tip[0] - ctl[0], dy = tip[1] - ctl[1], dl = Math.sqrt(dx * dx + dy * dy); dx /= dl; dy /= dl;
+    svg('path', { d: 'M' + tip[0] + ' ' + tip[1] + ' L ' + (tip[0] - 11 * dx + 6 * dy).toFixed(1) + ' ' + (tip[1] - 11 * dy - 6 * dx).toFixed(1) +
+      ' L ' + (tip[0] - 11 * dx - 6 * dy).toFixed(1) + ' ' + (tip[1] - 11 * dy + 6 * dx).toFixed(1) + ' Z', class: 'crowd-head' }, root);
+    svg('text', { x: W / 2, y: 14, 'text-anchor': 'middle', class: 'sp-lab' }, root, 'Water is the solvent: far more H₂O than Br⁻ around the bridge');
+    function water(c, sd, hot) {
+      var g = svg('g', { class: 'w3' + (hot ? ' hot' : '') }, root);
+      [[-13, 10], [13, 10]].forEach(function (d) {
+        svg('line', { x1: c[0], y1: c[1], x2: c[0] + d[0] * sd, y2: c[1] + d[1] * (hot ? -1 : 1), class: 'sp-bond thin' }, g);
+        svg('circle', { cx: c[0] + d[0] * sd, cy: c[1] + d[1] * (hot ? -1 : 1), r: 6.5, class: 'w-h' }, g);
+      });
+      svg('circle', { cx: c[0], cy: c[1], r: 11, class: 'w-o' }, g);
+      svg('text', { x: c[0], y: c[1] + 4, 'text-anchor': 'middle', class: 'w-lab' }, g, 'O');
+    }
+    return root;
+  }
+
+  return { race: race, eqBox: eqBox, eqMini: eqMini, cycle: cycle, faces: faces, icon: icon, polarize: polarize, opening: opening, crowd: crowd,
            sigmaPi: sigmaPi, addition: addition, bondBars: bondBars, gBars: gBars, temperature: temperature, dG: dG, T_SWITCH: T_SWITCH };
 })();

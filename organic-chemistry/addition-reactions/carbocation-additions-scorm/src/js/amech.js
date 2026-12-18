@@ -166,6 +166,7 @@ var AMech = (function () {
   /* Every step of an addition through a carbocation, in order. */
   function chain(m, key) {
     var an = Add.analyse(m, key);
+    if (an.path === 'bridge') return bridgeChain(m, key);
     var R = Add.REAGENTS[key];
     var list = [protonation(m, key, an.proto)];
     var frame = list[0].frame;
@@ -191,22 +192,178 @@ var AMech = (function () {
     return list;
   }
 
+  /* -------------------------------------------------- through a bridge */
+
+  /* The frame a bridge reaction is drawn in: the C=C level, the carbon
+     that keeps the bridge atom's group on the left. */
+  function bridgeFrame(m, an) { return Layout.layout(m.clone(), { orient: [an.xAt, an.at, 0], mech: true }).pos; }
+
+  /* Step 1 with Br₂ or Cl₂, in one step: the π bond attacks the near
+     halogen, the X–X bond breaks, and a lone pair of the near halogen
+     attacks the other carbon: the bridge (three arrows). */
+  function bridgeForm(m, key) {
+    var an = Add.analyse(m, key), R = an.reagent, e = Add.alkene(m);
+    var a = an.xAt, b = an.at, X = R.bridge;
+    var al = m.clone();
+    var X2 = Mol.parse(X + X);
+    var frame = bridgeFrame(m, an);
+    var pi = K.bk(0, e.a, e.b);
+    var via = {}; via[pi] = [0, a];
+    return {
+      title: 'The bridge forms', key: key, xAt: a, at: b, frame: frame,
+      species: [
+        { mol: al, opts: { mech: true, orient: [a, b, 0] } },
+        { mol: X2, opts: { mech: true, lp: [0, 1], orient: [0, 1, 90] }, anchor: { sp: 0, atom: a, dx: 0.62, dy: 1.5, me: 0 } }
+      ],
+      arrows: [
+        { from: [pi], to: [K.ak(1, 0)], pattern: PAT.nuc },
+        { from: [K.bk(1, 0, 1)], to: [K.ak(1, 1)], pattern: PAT.lg },
+        { from: [K.lk(1, 0)], to: [K.ak(0, b)], pattern: PAT.nuc }
+      ],
+      via: via,
+      wrong: function (f, t) {
+        if (f === pi && t === K.ak(1, 1)) return 'The π bond attacks the near ' + X + ', the one made δ+ when the π bond pushed the ' + X + '–' + X + ' electrons away.';
+        if (f === pi && /^atom:0:/.test(t)) return 'An arrow from the π bond goes to what it attacks: the near ' + X + '.';
+        if (f === K.bk(1, 0, 1) && t === K.ak(1, 0)) return 'The ' + X + '–' + X + ' bond’s pair goes to the far ' + X + ', which leaves as ' + X + '⁻.';
+        if (f === K.lk(1, 1)) return 'The far ' + X + ' leaves; it attacks nothing. A lone pair of the near ' + X + ' closes the bridge.';
+        if (f === K.lk(1, 0) && t !== K.ak(0, b)) return 'A lone pair of the near ' + X + ' attacks the other carbon of the C=C, closing the three-membered ring.';
+        if (/^bond:0:/.test(f) && f !== pi) return 'The single bonds of the alkene stay. The electrons that move are the π bond’s.';
+        return null;
+      },
+      missing: { 'Nucleophilic attack': 'Two arrows attack: the π bond attacks the near ' + X + ', and a lone pair of that ' + X + ' attacks the other carbon.',
+                 'Loss of a leaving group': 'The ' + X + '–' + X + ' bond breaks: its pair goes onto the far ' + X + '.' },
+      anchor: { a: [0, b], b: [0, a] }
+    };
+  }
+
+  /* anti: the bridge atom's group on a wedge, the nucleophile's on a dash,
+     read from a drawing in the alkene's frame (add.js does the same) */
+  function antiStereo(g, carbons, xi, ni, frame) {
+    var L = Layout.layout(g, { ref: frame, mech: true });
+    var marks = {}; marks[xi] = 'w'; marks[ni] = 'd';
+    carbons.forEach(function (c) {
+      if (!Mol.isCentre(g, c)) return;
+      var nb = g.nb(c).map(function (x) { return x.j; });
+      if (g.atoms[c].h === 1) nb.push(-1);
+      g.atoms[c].parity = { nb: nb, sign: Add.parityAt(g, c, L.pos, marks, nb) };
+    });
+  }
+
+  /* The bridge opened from the back side at the more substituted carbon by
+     the nucleophile (X⁻ or water): nucleophilic attack and loss of a
+     leaving group in one step, two arrows. */
+  function bridgeOpen(ion, an, frame) {
+    var R = an.reagent, at = an.at, xAt = an.xAt, br = ion.bridge;
+    var water = R.ny === 'OH';
+    var nu = water ? species('O', 2) : { mol: Mol.parse('[' + R.ny + '-]'), hs: [] };
+    var who = water ? 'Water' : R.ny + '⁻';
+    var bEl = ion.atoms[br].el, bName = bEl === 'O' ? 'the O⁺' : 'the ' + bEl;
+    return {
+      title: 'The bridge opens', key: an.key, at: at, xAt: xAt, nuH: nu.hs, frame: frame,
+      species: [
+        { mol: ion, opts: { mech: true, ref: frame } },
+        { mol: nu.mol, opts: { mech: true, lp: [0], orient: water ? [0, nu.hs[0], -120] : null }, anchor: { sp: 0, atom: at, dx: 0.3, dy: -1.75, me: 0 } }
+      ],
+      arrows: [
+        { from: [K.lk(1, 0)], to: [K.ak(0, at)], pattern: PAT.nuc },
+        { from: [K.bk(0, at, br)], to: [K.ak(0, br)], pattern: PAT.lg }
+      ],
+      stereo: R.anti ? function (g1, idx) { antiStereo(g1, [xAt, at], idx(0, br), idx(1, 0), frame); } : null,
+      wrong: function (f, t) {
+        if (f === K.lk(1, 0) && t === K.ak(0, xAt)) return who + ' attacks the more substituted carbon of the bridge: it carries more of the + charge.';
+        if (f === K.lk(1, 0) && t === K.ak(0, br)) return who + ' attacks a carbon of the bridge, from the back side, not ' + bName + '.';
+        if (f === K.lk(1, 0)) return 'A lone pair of ' + (water ? 'water' : who) + ' attacks a carbon of the bridge.';
+        if (f === K.bk(0, xAt, br)) return 'The bond that breaks is the one to the carbon being attacked: the bridge opens there.';
+        if (f === K.bk(0, at, br) && t === K.ak(0, at)) return 'The pair of the breaking bond goes back to ' + bName + ', which loses its + charge.';
+        if (/^bond:1:/.test(f)) return 'The O–H bonds of water stay. A lone pair on the O attacks.';
+        return null;
+      },
+      missing: { 'Nucleophilic attack': who + '’s lone pair attacks the more substituted carbon, from the back side.',
+                 'Loss of a leaving group': 'The bond from that carbon to ' + bName + ' breaks: its pair goes onto ' + bName + '.' },
+      anchor: { a: [0, at], b: [0, xAt] }
+    };
+  }
+
+  /* H₃O⁺ gives the epoxide's O an H: a proton transfer, two arrows. */
+  function epoxideProtonation(ep, an, frame) {
+    var o = ep.bridge, A = acid('H3O');
+    return {
+      title: 'Proton transfer', key: an.key, frame: frame,
+      species: [
+        { mol: ep, opts: { mech: true, ref: frame, lp: [o] } },
+        { mol: A.mol, opts: { mech: true, lp: [A.x], orient: [A.h, A.x, 90] }, anchor: { sp: 0, atom: o, dx: 0, dy: 1.25, me: A.h } }
+      ],
+      arrows: [
+        { from: [K.lk(0, o)], to: [K.ak(1, A.h)], pattern: PAT.pt },
+        { from: [K.bk(1, A.h, A.x)], to: [K.ak(1, A.x)], pattern: PAT.pt }
+      ],
+      wrong: function (f, t) {
+        if (f === K.lk(0, o) && t !== K.ak(1, A.h)) return 'The epoxide’s O takes an H from H₃O⁺: its lone pair goes to the H.';
+        if (f === K.bk(1, A.h, A.x) && t === K.ak(1, A.h)) return 'The O–H bond’s pair stays on the O of H₃O⁺, which becomes water.';
+        if (/^bond:0:/.test(f)) return 'No bond of the epoxide breaks yet. First its O takes an H.';
+        return null;
+      },
+      missing: { 'Proton transfer': 'A proton transfer takes two arrows: the O’s lone pair to the H, and the H–O bond onto the O of H₃O⁺.' },
+      anchor: { a: [0, o], b: [0, an.at] }
+    };
+  }
+
+  /* Every step of an addition through a bridge, in order. The mercurinium
+     ion's formation, the epoxidation and NaBH₄'s step are shown, not drawn;
+     their scenes start from the bridge. */
+  function bridgeChain(m, key) {
+    var an = Add.analyse(m, key), R = an.reagent;
+    var frame = bridgeFrame(m, an);
+    var list = [];
+    var ion = an.bridged.clone();
+    ion.bridge = an.bridged.bridge;
+    if (R.bridge === 'Br' || R.bridge === 'Cl') list.push(bridgeForm(m, key));
+    if (R.bridge === 'O') {
+      var ep = an.epoxide.clone(); ep.bridge = an.epoxide.bridge;
+      list.push(epoxideProtonation(ep, an, frame));
+      /* the H it took stays drawn */
+      ion = ep.clone(); ion.bridge = ep.bridge;
+      ion.atoms[ion.bridge].charge = 1;
+      var hh = ion.add('H', { id: 'Hplus' });
+      ion.bond(ion.bridge, hh, 1);
+    }
+    var open = bridgeOpen(ion, an, frame);
+    list.push(open);
+    if (R.ny === 'OH') {
+      var out = Play.outcome(open), n0 = ion.atoms.length;
+      list.push(deprotonation({ mol: out.g1, o: n0, h: n0 + open.nuH[0], h2: n0 + open.nuH[1] }, an.at, null, frame));
+    }
+    list.forEach(function (sc) { sc.frame = frame; });
+    return list;
+  }
+
   /* Klein's energy diagrams (shapes only, no numbers). */
   var PROFILES = {
     hx: [{ E: 0, t: 'Alkene + HX' }, { E: 1, t: '', ts: true }, { E: 0.62, t: 'Carbocation' }, { E: 0.72, t: '', ts: true }, { E: -0.32, t: 'Product' }],
     hxShift: [{ E: 0, t: 'Alkene + HX' }, { E: 1, t: '', ts: true }, { E: 0.64, t: '2° C⁺' }, { E: 0.72, t: '', ts: true },
               { E: 0.42, t: '3° C⁺' }, { E: 0.52, t: '', ts: true }, { E: -0.32, t: 'Product' }],
     h3o: [{ E: 0, t: 'Alkene + H₃O⁺' }, { E: 1, t: '', ts: true }, { E: 0.62, t: 'Carbocation' }, { E: 0.7, t: '', ts: true },
-          { E: 0.12, t: 'Oxonium ion' }, { E: 0.2, t: '', ts: true }, { E: -0.18, t: 'Alcohol' }]
+          { E: 0.12, t: 'Oxonium ion' }, { E: 0.2, t: '', ts: true }, { E: -0.18, t: 'Alcohol' }],
+    bridge: [{ E: 0, t: 'Alkene + X₂' }, { E: 1, t: '', ts: true }, { E: 0.5, t: 'Bridge' }, { E: 0.68, t: '', ts: true }, { E: -0.4, t: 'Product' }],
+    bridgeW: [{ E: 0, t: 'Alkene + X₂' }, { E: 1, t: '', ts: true }, { E: 0.5, t: 'Bridge' }, { E: 0.64, t: '', ts: true },
+              { E: 0.1, t: 'Oxonium ion' }, { E: 0.18, t: '', ts: true }, { E: -0.3, t: 'Product' }],
+    bridgeO: [{ E: 0, t: 'Epoxide + H₃O⁺' }, { E: 0.5, t: '', ts: true }, { E: 0.3, t: 'Bridge' }, { E: 0.62, t: '', ts: true },
+              { E: 0.1, t: 'Oxonium ion' }, { E: 0.18, t: '', ts: true }, { E: -0.3, t: 'Diol' }]
   };
 
   /* The profile for a reaction's chain, and where each step starts on it. */
   function profileFor(an) {
+    if (an.path === 'bridge') {
+      if (an.reagent.bridge === 'O') return { pts: PROFILES.bridgeO, cuts: [0, 1 / 3, 2 / 3, 1] };
+      if (an.reagent.ny === 'OH') return { pts: PROFILES.bridgeW, cuts: an.reagent.bridge === 'Hg' ? [1 / 3, 2 / 3, 1] : [0, 1 / 3, 2 / 3, 1] };
+      return { pts: PROFILES.bridge, cuts: [0, 0.5, 1] };
+    }
     if (an.reagent.acid === 'H3O') return { pts: PROFILES.h3o, cuts: [0, 1 / 3, 2 / 3, 1] };
     if (an.shift) return { pts: PROFILES.hxShift, cuts: [0, 1 / 3, 2 / 3, 1] };
     return { pts: PROFILES.hx, cuts: [0, 0.5, 1] };
   }
 
   return { protonation: protonation, cationDrawn: cationDrawn, attack: attack, oxonium: oxonium, deprotonation: deprotonation,
+           bridgeForm: bridgeForm, bridgeOpen: bridgeOpen, epoxideProtonation: epoxideProtonation, bridgeChain: bridgeChain, bridgeFrame: bridgeFrame,
            shift: shift, chain: chain, PROFILES: PROFILES, profileFor: profileFor, acid: acid };
 })();

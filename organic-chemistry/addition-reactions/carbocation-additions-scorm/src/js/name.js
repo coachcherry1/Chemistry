@@ -281,8 +281,10 @@ var Name = (function () {
       var first = alpha.length ? alpha[0].name : null;
       var firstLoc = subs.filter(function (x) { return x.name === first; }).map(function (x) { return x.loc; }).sort()[0] || 0;
       var cand = { seq: seq, sufLocs: sufLocs, dbLocs: dbLocs, subs: subs, subLocs: subLocs, firstLoc: firstLoc, sufRank: sufRank, exo: exo };
-      if (!best || cmpLocs(cand.subLocs, best.subLocs) < 0 ||
-          (cmpLocs(cand.subLocs, best.subLocs) === 0 && cand.firstLoc < best.firstLoc)) best = cand;
+      /* the suffix groups get the lowest locants first (cyclohexane-1,2-diol) */
+      var cs = best ? cmpLocs(cand.sufLocs, best.sufLocs) : -1;
+      if (!best || cs < 0 || (cs === 0 && (cmpLocs(cand.subLocs, best.subLocs) < 0 ||
+          (cmpLocs(cand.subLocs, best.subLocs) === 0 && cand.firstLoc < best.firstLoc)))) best = cand;
     }
     if (!best) return null;
     lastSeq = best.seq.slice();
@@ -292,6 +294,8 @@ var Name = (function () {
     if (best.exo && best.subs.length === 1) parts[0].text = parts[0].text.replace(/^1-/, '');
     var parent = 'cyclohex' + (best.dbLocs.length ? 'ene' : 'ane');
     if (best.sufRank === 2) parent = best.dbLocs.length ? 'cyclohex-2-en-1-ol' : 'cyclohexanol';
+    /* two OH groups on the ring: cyclohexane-1,2-diol */
+    if (best.sufRank === 2 && best.sufLocs.length > 1 && !best.dbLocs.length) parent = 'cyclohexane-' + best.sufLocs.join(',') + '-' + (['', '', 'di', 'tri'][best.sufLocs.length] || '') + 'ol';
     if (best.sufRank === 1) parent = 'cyclohexanethiol';
     if (best.sufRank === 3) parent = 'cyclohexanecarbonitrile';
     var name = joinPrefixes(parts) + parent;

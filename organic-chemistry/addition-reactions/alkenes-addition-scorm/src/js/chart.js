@@ -115,7 +115,11 @@ var Chart = (function () {
   var CARDS = [
     { mod: 2, reagents: 'HCl, HBr or HI', name: 'Hydrohalogenation', adds: 'H and X', path: 'carbocation', regio: 'Markovnikov', faces: 'either face', rearr: 'can rearrange' },
     { mod: 2, reagents: 'HBr, ROOR', name: 'Hydrobromination with peroxides', adds: 'H and Br', path: 'no carbocation', regio: 'anti-Markovnikov', faces: 'either face', rearr: 'no' },
-    { mod: 2, reagents: 'H₃O⁺ (H₂O, H₂SO₄)', name: 'Acid-catalyzed hydration', adds: 'H and OH', path: 'carbocation', regio: 'Markovnikov', faces: 'either face', rearr: 'can rearrange' }
+    { mod: 2, reagents: 'H₃O⁺ (H₂O, H₂SO₄)', name: 'Acid-catalyzed hydration', adds: 'H and OH', path: 'carbocation', regio: 'Markovnikov', faces: 'either face', rearr: 'can rearrange' },
+    { mod: 3, reagents: 'Br₂ or Cl₂', name: 'Halogenation', adds: 'X and X', path: 'bridge (halonium ion)', regio: 'none to choose', faces: 'anti', rearr: 'no' },
+    { mod: 3, reagents: 'Br₂ or Cl₂, H₂O', name: 'Halohydrin formation', adds: 'X and OH', path: 'bridge (halonium ion)', regio: 'OH to the more substituted carbon', faces: 'anti', rearr: 'no' },
+    { mod: 3, reagents: '1) Hg(OAc)₂, H₂O  2) NaBH₄', name: 'Oxymercuration-demercuration', adds: 'H and OH', path: 'bridge (mercurinium ion)', regio: 'Markovnikov', faces: 'either face', rearr: 'no' },
+    { mod: 3, reagents: '1) RCO₃H  2) H₃O⁺', name: 'Anti dihydroxylation', adds: 'OH and OH', path: 'bridge (protonated epoxide)', regio: 'none to choose', faces: 'anti', rearr: 'no' }
   ];
 
   function cards(mod) {

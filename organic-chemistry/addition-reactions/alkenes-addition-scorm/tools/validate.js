@@ -77,7 +77,16 @@ const KLEIN = [
   ['C=C1CCCCC1', 'H3O', '1-methylcyclohexanol', 'one'],
   ['CC1=CCCCC1', 'H3O', '1-methylcyclohexanol', 'one'],
   ['C1=CCCCC1', 'H3O', 'cyclohexanol', 'one'],
-  ['CC/C=C/CC', 'HCl', '3-chlorohexane', 'racemic']
+  ['CC/C=C/CC', 'HCl', '3-chlorohexane', 'racemic'],
+  /* through a bridge: anti addition, the nucleophile at the more substituted carbon, no shift */
+  ['C1=CCCCC1', 'Br2', '1,2-dibromocyclohexane', 'racemic'],
+  ['C/C=C\\C', 'Br2', '2,3-dibromobutane', 'racemic'],
+  ['C/C=C/C', 'Br2', '2,3-dibromobutane', 'meso'],
+  ['C=CC', 'Br2H2O', '1-bromopropan-2-ol', 'racemic'],
+  ['CC1=CCCCC1', 'Br2H2O', '2-bromo-1-methylcyclohexanol', 'racemic'],
+  ['C=CC(C)(C)C', 'HgOAc', '3,3-dimethylbutan-2-ol', 'racemic'],
+  ['C1=CCCCC1', 'RCO3H', 'cyclohexane-1,2-diol', 'racemic'],
+  ['C/C=C/C', 'RCO3H', 'butane-2,3-diol', 'meso']
 ];
 for (const [s, k, want, outcome] of KLEIN) {
   const a = Add.analyse(Mol.parse(s), k);
@@ -88,6 +97,9 @@ for (const [s, k, want, outcome] of KLEIN) {
 /* Klein's two shifts, by kind */
 if ((Add.analyse(Mol.parse('C=CC(C)C'), 'HCl').shift || {}).kind !== 'H') fail('3-methylbut-1-ene + HCl should shift a hydride');
 if ((Add.analyse(Mol.parse('C=CC(C)(C)C'), 'HBr').shift || {}).kind !== 'CH3') fail('3,3-dimethylbut-1-ene + HBr should shift a methyl');
+/* anti, by name: cyclohexene gives the trans dibromide, never cis */
+if (!Add.analyse(alk('chx'), 'Br2').isomers.every((x) => name(x) === 'trans-1,2-dibromocyclohexane')) fail('cyclohexene + Br2 should give trans-1,2-dibromocyclohexane');
+if (!Add.analyse(alk('chx'), 'RCO3H').isomers.every((x) => name(x) === 'trans-cyclohexane-1,2-diol')) fail('cyclohexene + RCO3H, H3O+ should give trans-cyclohexane-1,2-diol');
 /* a real tie is caught */
 if (!Add.analyse(Mol.parse('CC=CCC'), 'HBr').tie) fail('pent-2-ene + HBr should be flagged as a regiochemistry tie');
 /* same(): a meso pair, enantiomers, and the same compound drawn two ways */
@@ -143,6 +155,22 @@ for (const [a, k, where] of used.concat(quizRx)) {
     const c1 = outs[0].products[0];
     if (!Add.sameSkeleton(c1, an.cation)) fail(`${where}: step 1 of ${a} + ${k} makes the wrong carbocation`);
   }
+  /* through a bridge: the played steps make the model's product, anti included */
+  if (an.path === 'bridge') {
+    const chain = AMech.bridgeChain(alk(a), k);
+    const outs = chain.map((sc) => Play.outcome(sc));
+    let last = outs[outs.length - 1].products[0];
+    if (an.reagent.bridge === 'Hg') {
+      /* NaBH₄ (shown, not played): the Hg and its acetate become an H */
+      const hg = last.atoms.findIndex((x) => x.el === 'Hg');
+      const c = last.nb(hg).find((x) => last.atoms[x.j].el === 'C').j;
+      const gone = Mol.side(last, hg, c);
+      last = last.clone(); last.atoms[c].h++;
+      last = last.without(gone);
+    }
+    if (!Add.sameSkeleton(last, an.product)) fail(`${where}: the played mechanism of ${a} + ${k} makes ${name(Add.plain(last))}, the model ${name(Add.plain(an.product))}`);
+    if (an.reagent.anti && !an.isomers.some((x) => Add.same(last, x))) fail(`${where}: the played opening of ${a} + ${k} is not anti`);
+  }
 }
 
 /* ------------------------------------------------------ no flipping */
@@ -160,6 +188,7 @@ for (const [a, k, where] of used.concat(quizRx)) {
     list.push(cat);
     if (an.shift) list.push(React.doShift(cat, an.plus, an.shift));
   }
+  if (an.path === 'bridge') { list.push(an.bridged); if (an.epoxide) list.push(an.epoxide); }
   list.forEach((x) => { if (!Layout.layout(x, { ref: frame, mech: true }).pinned) fail(`${where}: a drawing of ${a} + ${k} cannot keep the alkene's frame`); });
 }
 
@@ -206,6 +235,7 @@ PKG.STEPS.forEach((s) => {
 function setOf(f) {
   if (f.products) return Add.analyse(alk(f.products[0]), f.products[1]).isomers;
   if (f.iso) return [Add.analyse(alk(f.iso[0]), f.iso[1]).isomers[f.iso[2] || 0]];
+  if (f.syn) return Add.syn(Add.analyse(alk(f.syn[0]), f.syn[1]));
   if (f.twice) { const m = Mol.parse(f.twice); const out = [m, Add.mirror(m)]; out.claimPair = true; return out; }
   if (f.smiles) return [Mol.parse(f.smiles)];
   if (f.alk) return [alk(f.alk)];
@@ -264,6 +294,13 @@ for (const k of Object.keys(QUIZZES)) {
       q.choices.forEach((c, i) => {
         const n = Add.analyse(alk(c.rxn[0]), c.rxn[1]).isomers.length;
         if ((i === 0) !== (n === 2)) fail(`${q.id}: choice ${i} ${n === 2 ? 'gives' : 'does not give'} a pair of enantiomers`);
+      });
+    }
+    if (q.check && q.check.outcome) {
+      /* choice 0 (a reaction) gives this outcome (one, racemic, meso), no other does */
+      q.choices.forEach((c, i) => {
+        const o = Add.analyse(alk(c.rxn[0]), c.rxn[1]).outcome;
+        if ((i === 0) !== (o === q.check.outcome)) fail(`${q.id}: choice ${i} ${o === q.check.outcome ? 'gives' : 'does not give'} ${q.check.outcome}`);
       });
     }
     if (q.check && q.check.name) {

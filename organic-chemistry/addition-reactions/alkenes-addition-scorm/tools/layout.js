@@ -43,7 +43,15 @@ function groups() {
   const play = first('.player-box svg.player');
   if (play) out.push({ name: 'animation and its slider', els: [play, first('.player-box .prog-range')] });
   const c3d = first('.c3d-wrap');
-  if (c3d) out.push({ name: '3D, slider and face buttons', els: [c3d, first('.prog-range'), first('.view-row')].filter(Boolean) });
+  if (c3d) {
+    const pnl = c3d.closest('.panel') || document;
+    out.push({ name: '3D, slider and face buttons', els: [c3d, pnl.querySelector('.prog-range')].concat([...pnl.querySelectorAll('.view-row')]).filter(Boolean) });
+  }
+  /* module 3 */
+  const pol = first('svg.polar');
+  if (pol && pol.closest('.panel') && pol.closest('.panel').querySelector('.prog-range')) out.push({ name: 'Br₂ and its slider', els: [pol, pol.closest('.panel').querySelector('.prog-range')] });
+  const three = first('.three-cards .card');
+  if (three) out.push({ name: 'bridge, reagents and products', els: [three.querySelector('svg'), three.querySelector('.choice-row'), three.querySelector('.q-choices')] });
   const race = first('svg.race');
   if (race) out.push({ name: 'race and its button', els: [race, [...document.querySelectorAll('button')].filter((b) => vis(b) && /^Race/.test(b.textContent))[0]].filter(Boolean) });
   const eq = first('svg.eqbox');

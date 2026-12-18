@@ -192,7 +192,16 @@ var Layout = (function () {
   function layout(m, opts) {
     opts = opts || {};
     var fz = fused(m);
-    if (fz) return fz;
+    if (!fz) return layoutMain(m, opts);
+    /* a fused pair of rings drawn in another drawing's frame (a bridge on a
+       ring) keeps that frame if it can; else the fused drawing */
+    if (opts.ref) {
+      try { var Lp = layoutMain(m, opts); if (Lp.pinned) return Lp; } catch (e) { /* the fused drawing below */ }
+    }
+    return fz;
+  }
+
+  function layoutMain(m, opts) {
     var abbr = abbreviations(m, opts);
     var T = drawable(m, abbr);
     var pos = {};
@@ -431,12 +440,19 @@ var Layout = (function () {
     var pin = {};
     T.nodes.forEach(function (i) { if (ref[i]) pin[i] = true; });
     if (Object.keys(pin).length < 2) return null;
-    /* bonds of the wrong length: the smaller side is placed again */
-    m.bonds.forEach(function (b) {
-      if (!pin[b.a] || !pin[b.b] || T.hidden[b.a] || T.hidden[b.b]) return;
-      var d = Math.hypot(ref[b.a][0] - ref[b.b][0], ref[b.a][1] - ref[b.b][1]);
-      if (Math.abs(d - BL) < 0.3) return;
+    /* bonds of the wrong length: the smaller side is placed again. In a ring
+       (a bridge just closed) only the end with more wrong bonds is: the
+       bridge atom, not half the ring */
+    var bad = m.bonds.filter(function (b) {
+      if (!pin[b.a] || !pin[b.b] || T.hidden[b.a] || T.hidden[b.b]) return false;
+      return Math.abs(Math.hypot(ref[b.a][0] - ref[b.b][0], ref[b.a][1] - ref[b.b][1]) - BL) >= 0.3;
+    });
+    var nBad = {};
+    bad.forEach(function (b) { nBad[b.a] = (nBad[b.a] || 0) + 1; nBad[b.b] = (nBad[b.b] || 0) + 1; });
+    bad.forEach(function (b) {
+      if (!pin[b.a] || !pin[b.b]) return;
       var sa = Mol.side(m, b.a, b.b), sb = Mol.side(m, b.b, b.a);
+      if (sa.some(function (j) { return sb.indexOf(j) >= 0; })) { delete pin[(nBad[b.a] || 0) >= (nBad[b.b] || 0) ? b.a : b.b]; return; }
       (sa.length <= sb.length ? sa : sb).forEach(function (j) { delete pin[j]; });
     });
     var P = {};
@@ -449,7 +465,23 @@ var Layout = (function () {
     for (var guard = 0; todo.length && guard < 200; guard++) {
       var i = todo.filter(function (j) { return T.adj[j].some(function (x) { return P[x.j]; }); })[0];
       if (i == null) return null;
-      var at = T.adj[i].filter(function (x) { return P[x.j]; })[0].j;
+      var placed = T.adj[i].filter(function (x) { return P[x.j]; }).map(function (x) { return x.j; });
+      if (placed.length >= 2) {
+        /* a bridge across two drawn atoms: the apex of an equilateral
+           triangle, on the side of their bond with more room */
+        var p1 = P[placed[0]], p2 = P[placed[1]];
+        var dx = p2[0] - p1[0], dy = p2[1] - p1[1], len = Math.hypot(dx, dy) || 1, hgt = len * Math.sqrt(3) / 2;
+        var best = null;
+        [1, -1].forEach(function (sg) {
+          var c = [(p1[0] + p2[0]) / 2 - sg * dy / len * hgt, (p1[1] + p2[1]) / 2 + sg * dx / len * hgt], dmin = Infinity;
+          Object.keys(P).forEach(function (k) { if (+k !== placed[0] && +k !== placed[1]) dmin = Math.min(dmin, Math.hypot(P[k][0] - c[0], P[k][1] - c[1])); });
+          if (!best || dmin > best.d + 1e-6) best = { c: c, d: dmin };
+        });
+        P[i] = best.c;
+        todo = T.nodes.filter(function (j) { return !P[j]; });
+        continue;
+      }
+      var at = placed[0];
       if (ringSet[at] && nr) {
         /* off a ring: the groups splay ±32° either side of the outward direction */
         var out = angOf([cx / nr, cy / nr], P[at]);

@@ -184,14 +184,14 @@ const fakeLMS = () => {
     if (ans.locked) return;
     const B = '.builder >> nth=-1';
     const chip = (t) => page.click(`${B} >> .chip:text-is("${t}")`);
-    const PATHS = { cation: 'Through a carbocation', radical: 'With peroxides: no carbocation' };
+    const PATHS = { cation: 'Through a carbocation', radical: 'With peroxides: no carbocation', bridge: 'Through a bridge' };
     if (wrongFirst && !graded && ans.st.path == null) {
       await chip(ans.a.path === 'cation' ? PATHS.radical : PATHS.cation);
       await bad('the wrong path');
     }
     if (ans.st.path == null || ans.st.path !== ans.a.path) await chip(PATHS[ans.a.path]);
     const st = await page.evaluate(() => [...document.querySelectorAll('.builder')].pop().__api.st);
-    if (st.pick == null) {
+    if (st.pick == null && ans.a.pick != null) {
       if (wrongFirst && !graded) {
         const wrongC = ans.a.pick === ans.other.a ? ans.other.b : ans.other.a;
         const sym = await page.evaluate(() => [...document.querySelectorAll('.builder')].pop().__api.an.regio === 'symmetric');
@@ -210,7 +210,8 @@ const fakeLMS = () => {
         }
       }
     }
-    if (ans.a.mark) await page.click(`${B} >> .seg .mini:text-is("${ans.a.mark === 'w' ? 'wedge' : 'dash'}")`);
+    if (ans.a.mark) await page.click(`${B} >> .seg[data-g="mark"] .mini:text-is("${ans.a.mark === 'w' ? 'wedge' : 'dash'}")`);
+    if (ans.a.mark2) await page.click(`${B} >> .seg[data-g="mark2"] .mini:text-is("${ans.a.mark2 === 'w' ? 'wedge' : 'dash'}")`);
     if (ans.a.enan) await page.click(`${B} >> .mini:text-is("+ enantiomer")`);
     await page.click(`${B} >> .b-check`);
   }
@@ -255,7 +256,43 @@ const fakeLMS = () => {
     /* ------------------------------------------------- module 1 */
     /* after the reload halfway, a step that is already finished is left as it is */
     const finished = await page.evaluate(() => !document.getElementById('next').disabled);
-    if (finished && ['addition', 'names', 'namepics', 'nature', 'naming', 'subst', 'temperature'].includes(kind)) return;
+    if (finished && ['addition', 'names', 'namepics', 'nature', 'naming', 'subst', 'temperature', 'polar', 'anti', 'cistrans', 'three'].includes(kind)) return;
+    /* ------------------------------------------------- module 3 */
+    if (kind === 'polar') await setRange('.stage .panel .range-row .prog-range', 100);
+    if (kind === 'bromonium') { await sayBacks(); await arrowsAll(); }
+    if (kind === 'anti') { await setRange('.c3d-wrap ~ .range-row .prog-range', 100); await page.waitForTimeout(60); await arrowsAll(); }
+    if (kind === 'cistrans') {
+      for (const a of ['(Z)-but-2-ene (cis)', '(E)-but-2-ene (trans)']) {
+        for (const c of ['Br⁻ attacks C2', 'Br⁻ attacks C3']) {
+          await page.click(`button:text-is("${a}")`);
+          await page.click(`button:text-is("${c}")`);
+          await setRange('.c3d-wrap ~ .range-row .prog-range', 100);
+          await page.waitForTimeout(40);
+        }
+      }
+      const BINS = ['A pair of enantiomers', 'One meso compound', 'One product, no chirality centre'];
+      const want = await page.evaluate(() => App.STEPS.find((x) => x.kind === 'cistrans').sort.map((r) => ({ racemic: 0, meso: 1, one: 2 })[Add.analyse(alk(r[0]), r[1]).outcome]));
+      for (let i = 0; i < want.length; i++) {
+        await page.click(`.sort-cards .card >> nth=${i} >> button:text-is("${BINS[(want[i] + 1) % 3]}")`);
+        await bad('a wrong sort');
+        await page.click(`.sort-cards .card >> nth=${i} >> button:text-is("${BINS[want[i]]}")`);
+        await good('a right sort');
+      }
+    }
+    if (kind === 'halohydrin' || kind === 'epoxide') { await sayBacks(); await arrowsAll(); }
+    if (kind === 'three') {
+      const REAG = ['Br₂', 'Hg(OAc)₂, H₂O', 'RCO₃H, then H₃O⁺'];
+      for (let i = 0; i < 3; i++) {
+        await page.click(`.three-cards .card >> nth=${i} >> .choice-row .ghostbtn:text-is("${REAG[(i + 1) % 3]}")`);
+        await bad('a wrong reagent for a bridge');
+        await page.click(`.three-cards .card >> nth=${i} >> .choice-row .ghostbtn:text-is("${REAG[i]}")`);
+        await good('the right reagent');
+        await page.click(`.three-cards .card >> nth=${i} >> .choice[data-choice="${(i + 1) % 3}"]`);
+        await bad('a wrong product for a bridge');
+        await page.click(`.three-cards .card >> nth=${i} >> .choice[data-choice="${i}"]`);
+        await good('the right product');
+      }
+    }
     if (kind === 'addition') {
       await setRange('.stage .range-row .prog-range', 100);
       await page.click('button:text-is("Now run it backwards")');
@@ -417,14 +454,14 @@ const fakeLMS = () => {
           /* the wrong path, checked, counts */
           const path2 = await page.evaluate(() => [...document.querySelectorAll('.builder')].pop().__api.an.path);
           await page.click(`.builder >> .chip:text-is("${path2 === 'cation' ? 'With peroxides: no carbocation' : 'Through a carbocation'}")`);
-          const a = await page.evaluate(() => { const n = [...document.querySelectorAll('.builder')].pop(); return Builder.answerFor(n.__api.m, n.__api.key); });
+          const a = await page.evaluate(() => { const n = [...document.querySelectorAll('.builder')].pop(); const x = Builder.answerFor(n.__api.m, n.__api.key); if (x.pick == null) x.pick = Add.alkene(n.__api.m).a; return x; });
           await page.click(`.builder svg .m-pick[data-drop="${a.pick}"]`);
           const st = await page.evaluate(() => [...document.querySelectorAll('.builder')].pop().__api.st);
           if (st.shift == null) await page.click('.builder .chip:text-is("No: it stays")');
           await page.click('.builder .b-check');
           await bad('a wrong graded build');
           wrongCount++; firstWrongDone = true;
-          await page.click(`.builder >> .chip:text-is("${path2 === 'cation' ? 'Through a carbocation' : 'With peroxides: no carbocation'}")`);
+          await page.click(`.builder >> .chip:text-is("${({ cation: 'Through a carbocation', radical: 'With peroxides: no carbocation', bridge: 'Through a bridge' })[path2]}")`);
         }
         await build(false, true);
       }

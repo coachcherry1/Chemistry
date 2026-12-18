@@ -20,19 +20,25 @@ for (const f of ['geom.js', 'mol.js', 'name.js', 'layout.js', 'draw.js', 'react.
 const out = [];
 const P = (s = '') => out.push(s);
 const nm = (m) => molName(m);
-const R = (k) => Add.REAGENTS[k].text;
+const R = (k) => Add.REAGENTS[k].text.replace(/\n/g, ' ');
 
 function rxText(a, k) { return nm(alk(a)) + ' + ' + R(k); }
 function story(a, k) {
   const an = Add.analyse(alk(a), k);
   const bits = [];
+  const ION = { Br: 'bromonium ion', Cl: 'chloronium ion', Hg: 'mercurinium ion', O: 'protonated epoxide' };
   if (an.path === 'radical') bits.push('no carbocation (peroxides): Br on the less substituted carbon');
-  else {
+  else if (an.path === 'bridge') {
+    const R2 = an.reagent;
+    bits.push('through a bridge, the ' + ION[R2.bridge] + (an.regio === 'symmetric' || R2.bx === R2.ny ? '' : ', opened by ' + R2.nuc + ' at the more substituted carbon') + ', no rearrangement');
+    if (R2.anti) bits.push('anti addition');
+    if (an.outcome === 'meso') { bits.push('one meso compound'); return { text: bits.join('; '), name: an.name }; }
+  } else {
     const hs = an.alkene.atoms[an.proto].h;
     bits.push('H to the C' + (hs === 2 ? 'H₂' : hs === 1 ? 'H' : '') + ' end, leaving a ' + Chart.degreeWord(an.cation, an.plus));
     if (an.shift) bits.push((an.shift.kind === 'H' ? 'hydride' : 'methyl') + ' shift to a 3° carbocation');
   }
-  bits.push(an.outcome === 'racemic' ? 'a new chirality centre: both enantiomers' : 'no new chirality centre: one product');
+  bits.push(an.outcome === 'racemic' ? (an.centres && an.centres.length > 1 ? 'two new chirality centres: a pair of enantiomers' : 'a new chirality centre: both enantiomers') : 'no new chirality centre: one product');
   return { text: bits.join('; '), name: an.name };
 }
 function figText(f) {
@@ -48,6 +54,9 @@ function figText(f) {
     return 'the ' + Chart.degreeWord(c, c.plus) + ' from ' + nm(m);
   }
   if (f.mech) return 'step ' + ((f.mech[2] || 0) + 1) + ' of ' + rxText(f.mech[0], f.mech[1]);
+  if (f.syn) return Add.describe(Add.syn(Add.analyse(alk(f.syn[0]), f.syn[1]))) + ' (the syn product)';
+  if (f.bridged) return 'the ' + ({ Br: 'bromonium ion', Cl: 'chloronium ion', Hg: 'mercurinium ion', O: 'protonated epoxide' })[Add.REAGENTS[f.bridged[1]].bridge] + ' from ' + nm(alk(f.bridged[0]));
+  if (f.epoxide) return 'the epoxide of ' + nm(alk(f.epoxide));
   if (f.twice) return Name.name(Mol.parse(f.twice)) + ' drawn with an "enantiomer"';
   if (f.alk) return nm(alk(f.alk));
   if (f.smiles) return f.name || Name.name(Mol.parse(f.smiles));
@@ -57,7 +66,8 @@ function figText(f) {
     return f.reverse ? p + ' back to ' + nm(alk(f.across[0])) + ' (an elimination)' : nm(alk(f.across[0])) + ' to ' + p + ' (adds ' + f.across[1] + ' and ' + f.across[2] + ')';
   }
   if (f.eqx) return nm(alk(f.eqx[0])) + ' ⇌ ' + Name.name(Add.across(alk(f.eqx[0]), f.eqx[1], f.eqx[2]));
-  if (f.viz) return { sigmaPi: 'a C=C with its σ and π bonds', bondBars: 'bars of the bonds broken and formed', gBars: 'ΔH, −TΔS and ΔG bars (' + (f.t < Viz.T_SWITCH ? 'cold' : 'hot') + ')' }[f.viz] || 'a picture';
+  if (f.viz) return { sigmaPi: 'a C=C with its σ and π bonds', bondBars: 'bars of the bonds broken and formed', gBars: 'ΔH, −TΔS and ΔG bars (' + (f.t < Viz.T_SWITCH ? 'cold' : 'hot') + ')',
+    polarize: f.p ? 'Br₂ near a π bond, δ+ near and δ− far' : 'Br₂ far from a π bond, nonpolar' }[f.viz] || 'a picture';
   if (f.text) return f.text;
   return '?';
 }

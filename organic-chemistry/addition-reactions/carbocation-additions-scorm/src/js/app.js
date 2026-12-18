@@ -618,6 +618,11 @@ var App = (function () {
       var an = Add.analyse(pa, spec.products[1]);
       return productCard(an.isomers, { cls: cls, name: spec.name || (spec.noName ? ' ' : null), ref: frame(pa) });
     }
+    if (spec.syn) {
+      /* the syn product (both groups on one face): never formed through a bridge */
+      var ym = alk(spec.syn[0]);
+      return productCard(Add.syn(Add.analyse(ym, spec.syn[1])), { cls: cls, name: spec.name || (spec.noName ? ' ' : null), ref: frame(ym) });
+    }
     if (spec.rxn) {
       var m = alk(spec.rxn[0]);
       var R = Add.REAGENTS[spec.rxn[1]];
@@ -636,6 +641,15 @@ var App = (function () {
       var cat = Add.protonate(am, proto, { drawH: true });
       return h('figure', { class: 'mol-card' }, [Draw.mol(cat, { mech: true, cls: cls, ref: frame(am), label: 'A carbocation: ' + Chart.degreeWord(cat, cat.plus) }),
         spec.noName ? null : h('figcaption', { class: 'name', text: spec.caption || Chart.degreeWord(cat, cat.plus) })]);
+    }
+    if (spec.bridged || spec.epoxide) {
+      /* the bridged intermediate (or the neutral epoxide), in the alkene's frame */
+      var bm = alk(spec.bridged ? spec.bridged[0] : spec.epoxide);
+      var bk = spec.bridged ? spec.bridged[1] : 'RCO3H';
+      var bi = Add.bridged(bm, Add.REAGENTS[bk], { epoxide: !!spec.epoxide });
+      var bcap = spec.caption || bridgeName(spec);
+      return h('figure', { class: 'mol-card' }, [Draw.mol(bi, { mech: true, cls: cls, ref: frame(bm), label: 'The ' + bcap + ' from ' + molName(bm) }),
+        spec.noName ? null : h('figcaption', { class: 'name', text: bcap })]);
     }
     if (spec.mech) {
       var sc = AMech.chain(alk(spec.mech[0]), spec.mech[1])[spec.mech[2] || 0];
@@ -662,6 +676,13 @@ var App = (function () {
     return h('figure', { class: 'mol-card' }, [s, h('figcaption', { class: 'name', text: nm })]);
   }
 
+  /* the name of a bridge: bromonium ion, chloronium ion, mercurinium ion, protonated epoxide */
+  function bridgeName(spec) {
+    if (spec.epoxide) return 'epoxide';
+    var el = Add.REAGENTS[spec.bridged[1]].bridge;
+    return { Br: 'bromonium ion', Cl: 'chloronium ion', Hg: 'mercurinium ion', O: 'protonated epoxide' }[el];
+  }
+
   /* The frame of an alkene's drawing, for drawing what it becomes the same way round. */
   function frame(m) { return Layout.layout(m).pos; }
 
@@ -686,8 +707,10 @@ var App = (function () {
     if (spec.eqx) return molName(alk(spec.eqx[0])) + ' and ' + reagentOf(spec.eqx) + ' in equilibrium with ' + Name.name(Add.across(alk(spec.eqx[0]), spec.eqx[1], spec.eqx[2]));
     if (spec.viz) return 'a picture';
     if (spec.products) return Add.analyse(alk(spec.products[0]), spec.products[1]).name;
+    if (spec.syn) return Add.describe(Add.syn(Add.analyse(alk(spec.syn[0]), spec.syn[1])));
     if (spec.rxn) return molName(alk(spec.rxn[0])) + ' with ' + Add.REAGENTS[spec.rxn[1]].text;
     if (spec.cation) return 'a carbocation';
+    if (spec.bridged || spec.epoxide) return 'the ' + bridgeName(spec) + ' from ' + molName(alk(spec.bridged ? spec.bridged[0] : spec.epoxide));
     if (spec.mech) return 'a mechanism step with curved arrows';
     var m = figMol(spec);
     return m ? 'the bond-line formula of ' + (spec.name || molName(m)) : '';

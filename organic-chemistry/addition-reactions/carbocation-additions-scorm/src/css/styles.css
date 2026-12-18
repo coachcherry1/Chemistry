@@ -753,7 +753,7 @@ h3 { font-size: 0.8rem; margin: 0; text-transform: uppercase; letter-spacing: 0.
 .rxn .plus, .rxn .yields { font: 600 1.3rem system-ui, sans-serif; color: var(--muted); }
 .rxn .yields { display: flex; flex-direction: column; align-items: center; font-size: 0.8rem; }
 .rxn .yields::after { content: '⟶'; font-size: 1.8rem; line-height: 1; }
-.reagent-text { font: 700 1rem system-ui, sans-serif; }
+.reagent-text { font: 700 1rem system-ui, sans-serif; white-space: pre-line; text-align: center; }
 
 /* ---------------------------------------------------------- curved arrows */
 
@@ -1188,3 +1188,32 @@ td.later-pic { opacity: 0.85; }
 .word-pics svg.gbars, .word-pics svg.sigpi, .word-card.small .word-pics svg.gbars, .word-card.small .word-pics svg.sigpi { width: 100%; max-height: 170px; }
 .word-pics figure figure { background: transparent; padding: 0; border: none; }
 .q-fig svg.bondbars, .q-fig svg.gbars { max-width: 360px; max-height: 190px; }
+
+/* module 3: Br₂ meeting a π bond, a bridge in water */
+.polar, .crowd { width: 100%; max-width: 440px; height: auto; display: block; margin: 0 auto; }
+.polar { max-width: 320px; }
+.e-cloud { fill: rgba(160, 82, 45, 0.16); stroke: rgba(160, 82, 45, 0.55); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.sp-lab.dplus { fill: var(--bad); font-weight: 700; font-size: 14px; }
+.sp-lab.dminus { fill: var(--blue); font-weight: 700; font-size: 14px; }
+.sp-lab.big-d { font-size: 22px; }
+.sp-lab.small-d { font-size: 12px; }
+.sp-bond.weak { stroke-dasharray: 5 4; }
+.crowd .w-o { fill: #d0453a; stroke: var(--ink); stroke-width: 1.2; }
+.crowd .w-h { fill: var(--paper); stroke: var(--ink); stroke-width: 1.1; }
+.crowd .w-lab { font: 700 11px system-ui, sans-serif; fill: #fff; }
+.crowd .w3.hot .w-o { stroke: var(--good); stroke-width: 3; }
+.crowd-arrow { fill: none; stroke: var(--good); stroke-width: 2.6; }
+.crowd-head { fill: var(--good); }
+.sp-bond.thin { stroke-width: 2; }
+.word-pics svg.polar, .word-pics svg.crowd { width: 100%; max-height: 180px; }
+
+/* a product that does not form: dimmed and struck through */
+.crossed { position: relative; display: inline-flex; flex-direction: column; align-items: center; }
+.crossed .mol-card { opacity: 0.45; }
+.crossed::after { content: ''; position: absolute; left: 8%; right: 8%; top: 42%; border-top: 3px solid var(--bad); transform: rotate(-14deg); }
+.x-mark { color: var(--bad); font-weight: 700; }
+.sub-head { margin: 14px 0 6px; font-size: 1rem; }
+.three-cards .card { display: flex; flex-direction: column; gap: 6px; }
+.three-cards .q-choices.figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.three-cards .q-choices.figs .choice { padding: 4px; min-height: 0; }
+.three-cards .q-choices.figs svg { max-height: 96px; width: 100%; }

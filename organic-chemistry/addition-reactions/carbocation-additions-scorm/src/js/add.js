@@ -39,7 +39,21 @@ var Add = (function () {
     HI:  { key: 'HI', text: 'HI', path: 'cation', acid: 'I', nuc: 'NaI', X: 'I', adds: 'H and I', name: 'Hydrohalogenation' },
     HBrROOR: { key: 'HBrROOR', text: 'HBr, ROOR', path: 'radical', X: 'Br', adds: 'H and Br', name: 'Hydrobromination with peroxides' },
     H3O: { key: 'H3O', text: 'H₃O⁺', long: 'H₂O, H₂SO₄ (dilute)', path: 'cation', acid: 'H3O', nuc: 'H2O', X: 'O', adds: 'H and OH',
-           name: 'Acid-catalyzed hydration' }
+           name: 'Acid-catalyzed hydration' },
+    /* through a bridge: the bridge atom's group (bx) ends on the less substituted carbon, the
+       nucleophile's group (ny) on the more substituted one, from the opposite face (anti) */
+    Br2: { key: 'Br2', text: 'Br₂', path: 'bridge', bridge: 'Br', bx: 'Br', ny: 'Br', nuc: 'Br⁻', anti: true, adds: 'Br and Br', name: 'Halogenation' },
+    Cl2: { key: 'Cl2', text: 'Cl₂', path: 'bridge', bridge: 'Cl', bx: 'Cl', ny: 'Cl', nuc: 'Cl⁻', anti: true, adds: 'Cl and Cl', name: 'Halogenation' },
+    Br2H2O: { key: 'Br2H2O', text: 'Br₂, H₂O', path: 'bridge', bridge: 'Br', bx: 'Br', ny: 'OH', nuc: 'H₂O', anti: true, adds: 'Br and OH',
+              name: 'Halohydrin formation' },
+    Cl2H2O: { key: 'Cl2H2O', text: 'Cl₂, H₂O', path: 'bridge', bridge: 'Cl', bx: 'Cl', ny: 'OH', nuc: 'H₂O', anti: true, adds: 'Cl and OH',
+              name: 'Halohydrin formation' },
+    /* oxymercuration-demercuration: NaBH₄ puts an H where the Hg was, so only the OH's place is set */
+    HgOAc: { key: 'HgOAc', text: '1) Hg(OAc)₂, H₂O\n2) NaBH₄', path: 'bridge', bridge: 'Hg', bx: 'H', ny: 'OH', nuc: 'H₂O', anti: false, adds: 'H and OH',
+             name: 'Oxymercuration-demercuration' },
+    /* anti dihydroxylation: a peroxy acid makes an epoxide, H₃O⁺ opens it from the back side */
+    RCO3H: { key: 'RCO3H', text: '1) RCO₃H\n2) H₃O⁺', path: 'bridge', bridge: 'O', bx: 'OH', ny: 'OH', nuc: 'H₂O', anti: true, adds: 'OH and OH',
+             name: 'Anti dihydroxylation' }
   };
 
   var PATH = {
@@ -132,6 +146,67 @@ var Add = (function () {
     return out;
   }
 
+  /* -------------------------------------------------------- the bridge */
+
+  /* The bridged intermediate of reagent R: the C=C becomes a single bond
+     and the bridge atom bonds to both carbons (Br⁺, Cl⁺, the protonated
+     epoxide's OH⁺, the mercurinium ion's Hg⁺ carrying OAc). opts.epoxide:
+     the neutral epoxide before it is protonated. */
+  function bridged(m, R, opts) {
+    var e = alkene(m), out = m.clone();
+    out.bonds[e.k].order = 1;
+    out.bonds[e.k].cfg = null;
+    out.atoms[e.a].parity = null; out.atoms[e.b].parity = null;
+    var el = R.bridge, epox = opts && opts.epoxide;
+    var x = out.add(el, { id: 'bridge', charge: epox ? 0 : 1, h: el === 'O' && !epox ? 1 : 0 });
+    out.bond(e.a, x, 1);
+    out.bond(e.b, x, 1);
+    if (el === 'Hg') {
+      /* the acetate on the mercury: OC(=O)CH₃ */
+      var o1 = out.add('O', { id: 'oac1' }), c1 = out.add('C', { id: 'oac2' }), o2 = out.add('O', { id: 'oac3' }), c2 = out.add('C', { id: 'oac4', h: 3 });
+      out.bond(x, o1, 1); out.bond(o1, c1, 1); out.bond(c1, o2, 2); out.bond(c1, c2, 1);
+    }
+    out.bridge = x;
+    return out;
+  }
+
+  /* An addition through a bridge: groups bx and ny added to carbons xAt and
+     nyAt, anti (bx on a wedge, ny on a dash, in the alkene's frame) when the
+     reagent is stereospecific. Returns the one product so drawn. */
+  function bridgeProduct(m, R, xAt, nyAt) {
+    var p = m.clone(), e = alkene(m);
+    p.bonds[e.k].order = 1; p.bonds[e.k].cfg = null;
+    p.atoms[e.a].parity = null; p.atoms[e.b].parity = null;
+    var marks = {};
+    [[xAt, R.bx, 'w'], [nyAt, R.ny, 'd']].forEach(function (g) {
+      if (g[1] === 'H') { p.atoms[g[0]].h++; return; }
+      var j = p.add(g[1] === 'OH' ? 'O' : g[1], { id: 'nu' + g[0], h: g[1] === 'OH' ? 1 : 0 });
+      p.bond(g[0], j, 1);
+      marks[j] = g[2];
+    });
+    if (R.anti) {
+      var L = Layout.layout(p, { ref: Layout.layout(m).pos });
+      [xAt, nyAt].forEach(function (c) {
+        if (!Mol.isCentre(p, c)) return;
+        var nb = p.nb(c).map(function (x) { return x.j; });
+        if (p.atoms[c].h === 1) nb.push(-1);
+        p.atoms[c].parity = { nb: nb, sign: parityAt(p, c, L.pos, marks, nb) };
+      });
+    }
+    return p;
+  }
+
+  /* The syn product of a bridge addition (both new groups on one face), as
+     a wrong answer: the anti product with one centre turned over, and its
+     mirror image if that is a different compound. */
+  function syn(an) {
+    var p = an.product.clone();
+    var c = p.atoms[an.xAt] && p.atoms[an.xAt].parity ? an.xAt : an.at;
+    var par = p.atoms[c].parity;
+    if (par) p.atoms[c].parity = { nb: par.nb.slice(), sign: -par.sign };
+    return dedupe([p, mirror(p)]);
+  }
+
   /* ------------------------------------------------------------ analyse */
 
   function analyse(m, key) {
@@ -164,6 +239,26 @@ var Add = (function () {
         var sh2 = React.bestShift(cat2, proto);
         var p2 = React.capture(sh2 ? React.doShift(cat2, proto, sh2) : cat2, sh2 ? sh2.from : proto, R.nuc, 0);
         out.tie = !same(p2, out.product);
+      }
+    } else if (R.path === 'bridge') {
+      /* the nucleophile opens the bridge at the more substituted carbon
+         (it carries more of the + charge); no free carbocation, no shift */
+      var nyAt = da > db ? e.a : da < db ? e.b : e.a;
+      var xAt = nyAt === e.a ? e.b : e.a;
+      out.at = nyAt; out.xAt = xAt; out.proto = xAt; out.plus = null; out.shift = null;
+      out.regio = da === db ? 'symmetric' : 'Markovnikov';
+      out.bridged = bridged(m, R);
+      if (R.bridge === 'O') out.epoxide = bridged(m, R, { epoxide: true });
+      out.product = bridgeProduct(m, R, xAt, nyAt);
+      out.touched = [e.a, e.b];
+      if (da === db && R.bx !== R.ny) out.tie = !sameSkeleton(bridgeProduct(m, R, nyAt, xAt), out.product);
+      if (R.anti) {
+        /* the bridge on the other face gives the mirror image */
+        out.isomers = dedupe([out.product, mirror(out.product)]);
+        out.centres = out.touched.filter(function (c) { return Mol.isCentre(out.product, c); });
+        out.outcome = !out.centres.length ? 'one' : out.isomers.length === 1 ? 'meso' : 'racemic';
+        out.name = describe(out.isomers);
+        return out;
       }
     } else if (R.path === 'radical') {
       /* Br on the less substituted carbon, H on the more substituted */
@@ -338,6 +433,9 @@ var Add = (function () {
     if (!list.length) return '';
     var base = Name.name(plain(list[0]));
     if (list.length === 1) return Name.name(list[0]) || base;
+    /* a ring's cis or trans is kept: both enantiomers share it */
+    var n0 = Name.name(list[0]);
+    if (/^(cis|trans)-/.test(n0) && Name.name(list[1]) === n0) base = n0;
     if (list.length === 2 && same(list[0], mirror(list[1]))) return base + ' (both enantiomers, in equal amounts)';
     return base + ' (a mixture of stereoisomers)';
   }
@@ -367,7 +465,7 @@ var Add = (function () {
 
   return {
     REAGENTS: REAGENTS, PATH: PATH, SUBST: SUBST, ADDS: ADDS, addsOf: addsOf, across: across,
-    alkene: alkene, substitution: substitution, protonate: protonate, analyse: analyse, enumerate: enumerate,
+    alkene: alkene, substitution: substitution, protonate: protonate, analyse: analyse, enumerate: enumerate, bridged: bridged, bridgeProduct: bridgeProduct, syn: syn,
     fold: fold, same: same, sameSkeleton: sameSkeleton, sameSet: sameSet, dedupe: dedupe, mirror: mirror, plain: plain,
     describe: describe, parityAt: parityAt, others: others
   };

@@ -97,7 +97,7 @@ node tools/walkthrough.js
 node tools/layout.js
 ```
 
-`validate.js` checks the model against 13 of Klein's own examples, that every drawing keeps its alkene's frame, that every named compound is drawn and that no chapter number is on screen, plays every mechanism and compares its product with the
+`validate.js` checks the model against 21 of Klein's own examples, that every drawing keeps its alkene's frame, that every named compound is drawn and that no chapter number is on screen, plays every mechanism and compares its product with the
 model's, checks every prediction and question key, the feedback lines, the lesson reactions kept out of the checkpoints, the
 vocabulary rules, the wording and the shared files. `walkthrough.js` plays the whole activity against a fake LMS (wrong
 answers first, a reload halfway, the score, the interactions, the save size, a second attempt). `layout.js` checks every step
