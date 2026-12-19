@@ -196,7 +196,37 @@ var AMech = (function () {
 
   /* The frame a bridge reaction is drawn in: the C=C level, the carbon
      that keeps the bridge atom's group on the left. */
-  function bridgeFrame(m, an) { return Layout.layout(m.clone(), { orient: [an.xAt, an.at, 0], mech: true }).pos; }
+  /* The frame of a bridge mechanism: the C=C across the page, the bridge
+     on top (as Klein draws it). The reagent that makes the bridge comes
+     down from above; the nucleophile opens it from below, the back side.
+     A drawing with the bridge below is turned over (mirrored top to
+     bottom: a flat alkene drawing has no wedges, so it is the same alkene). */
+  function bridgeFrame(m, an) {
+    var o = { orient: [an.xAt, an.at, 0], mech: true };
+    var F = Layout.layout(m.clone(), o).pos;
+    var ion = an.epoxide || an.bridged;
+    var B = Layout.layout(ion.clone(), { ref: F, mech: true }).pos[ion.bridge];
+    if (B && B[1] < (F[an.xAt][1] + F[an.at][1]) / 2) F = Layout.layout(m.clone(), Object.assign({ mirrorY: true }, o)).pos;
+    return F;
+  }
+
+  /* Where the nucleophile waits: on the back side of the carbon it attacks
+     (away from the bridge), in the most open spot. Returns [dx, dy]. */
+  function backSpot(ion, at, frame) {
+    var P = Layout.layout(ion.clone(), { ref: frame, mech: true }).pos, B = P[ion.bridge], C = P[at];
+    var away = Math.atan2(C[1] - B[1], C[0] - B[0]), best = null;
+    [1.75, 2.2].forEach(function (R) {
+      for (var d = -100; d <= 100; d += 10) {
+        var a = away + d * Math.PI / 180, q = [C[0] + R * Math.cos(a), C[1] + R * Math.sin(a)], dmin = Infinity;
+        Object.keys(P).forEach(function (k) { if (+k !== at) dmin = Math.min(dmin, Math.hypot(P[k][0] - q[0], P[k][1] - q[1])); });
+        /* in favour of straight behind the bond that breaks and of close by,
+           and never beside the bridge atom (it would look bonded to it) */
+        var score = Math.min(dmin, 1.5) - Math.abs(d) / 300 - (R - 1.75) / 3 - (Math.hypot(B[0] - q[0], B[1] - q[1]) < 2.3 ? 1 : 0);
+        if (!best || score > best.s) best = { s: score, a: a, R: R };
+      }
+    });
+    return [best.R * Math.cos(best.a), best.R * Math.sin(best.a), best.a * 180 / Math.PI];
+  }
 
   /* Step 1 with Br₂ or Cl₂, in one step: the π bond attacks the near
      halogen, the X–X bond breaks, and a lone pair of the near halogen
@@ -212,7 +242,7 @@ var AMech = (function () {
     return {
       title: 'The bridge forms', key: key, xAt: a, at: b, frame: frame,
       species: [
-        { mol: al, opts: { mech: true, orient: [a, b, 0] } },
+        { mol: al, opts: { mech: true, ref: frame } },
         { mol: X2, opts: { mech: true, lp: [0, 1], orient: [0, 1, 90] }, anchor: { sp: 0, atom: a, dx: 0.62, dy: 1.5, me: 0 } }
       ],
       arrows: [
@@ -258,11 +288,12 @@ var AMech = (function () {
     var nu = water ? species('O', 2) : { mol: Mol.parse('[' + R.ny + '-]'), hs: [] };
     var who = water ? 'Water' : R.ny + '⁻';
     var bEl = ion.atoms[br].el, bName = bEl === 'O' ? 'the O⁺' : 'the ' + bEl;
+    var spot = backSpot(ion, at, frame);
     return {
       title: 'The bridge opens', key: an.key, at: at, xAt: xAt, nuH: nu.hs, frame: frame,
       species: [
         { mol: ion, opts: { mech: true, ref: frame } },
-        { mol: nu.mol, opts: { mech: true, lp: [0], orient: water ? [0, nu.hs[0], -120] : null }, anchor: { sp: 0, atom: at, dx: 0.3, dy: -1.75, me: 0 } }
+        { mol: nu.mol, opts: { mech: true, lp: [0], orient: water ? [0, nu.hs[0], spot[2] - 60] : null }, anchor: { sp: 0, atom: at, dx: spot[0], dy: spot[1], me: 0 } }
       ],
       arrows: [
         { from: [K.lk(1, 0)], to: [K.ak(0, at)], pattern: PAT.nuc },
@@ -331,7 +362,13 @@ var AMech = (function () {
     list.push(open);
     if (R.ny === 'OH') {
       var out = Play.outcome(open), n0 = ion.atoms.length;
-      list.push(deprotonation({ mol: out.g1, o: n0, h: n0 + open.nuH[0], h2: n0 + open.nuH[1] }, an.at, null, frame));
+      /* drawn as the opening left it: laid out from the bridge and from
+         where the water came, as the played opening is */
+      var ionP = Layout.layout(ion.clone(), { ref: frame, mech: true }).pos, sp = backSpot(ion, an.at, frame);
+      var ref2 = {};
+      Object.keys(ionP).forEach(function (k) { ref2[k] = ionP[k]; });
+      ref2[n0] = [ionP[an.at][0] + sp[0], ionP[an.at][1] + sp[1]];
+      list.push(deprotonation({ mol: out.g1, o: n0, h: n0 + open.nuH[0], h2: n0 + open.nuH[1] }, an.at, null, ref2));
     }
     list.forEach(function (sc) { sc.frame = frame; });
     return list;

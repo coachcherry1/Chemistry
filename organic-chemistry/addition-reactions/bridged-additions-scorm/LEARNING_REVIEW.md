@@ -1,5 +1,18 @@
 # Learning review
 
+## 2026-12-19: the teacher's notes on zip v1, built into zip v2 (SCHEMA 2)
+
+- **1. Novice:** meso compounds were not taught this year (the teacher), so a student could not answer the warm-up card,
+  the cis-or-trans step, the sort or three checkpoint questions without them. All are gone: the warm-up asks for enantiomers
+  instead, the step became "Either carbon, either face" (the bridge of a cis alkene opened at each carbon gives the two
+  enantiomers), and the questions use cis alkenes and one-product additions. The validator keeps meso out (`meso: false`).
+- **2. Cognitive science:** anti vs syn stays the heart of the checkpoints (syn products as the named wrong choice), so the
+  hard part the teacher wants is still practised; the sort now asks only what the class has learned (a chirality centre or not).
+- **3. Dual coding:** the bridge is now drawn where it helps the eye: on top of the C=C, outside the ring, with the reagent
+  that makes it arriving from above and the nucleophile waiting on the back side. The epoxide's acid stands beside its O. After
+  the bridge opens, the product stays in the alkene's frame, so anti reads as one wedge and one dash; before, the epoxide
+  opening was redrawn as a zigzag and the two OH groups looked cis (the teacher spotted it).
+
 ## 2026-12-18: the build of zip v1 (SCHEMA 1), against the three checks
 
 Read from the code and the step structure as built, and from playing every step at Chromebook size; not from watching students.

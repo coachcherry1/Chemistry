@@ -5,8 +5,9 @@
  *   polar       Br₂ coming down onto a π bond: an induced dipole
  *   bromonium   the bridge forms in one step, three arrows: worked, faded, alone
  *   anti        the bridge opened from the back side in 3D; draw the opening
- *   cistrans    cis and trans alkenes in 3D, each bridge opened at either
- *               carbon; sort six additions (enantiomers, meso, one product)
+ *   either      the bridge of a cis alkene opened at either carbon in 3D:
+ *               the two enantiomers; sort six additions (a pair of
+ *               enantiomers or one product)
  *   halohydrin  water opens the bridge at the more substituted carbon
  *   oxymerc     the mercurinium ion; beside it, H₃O⁺ rearranging
  *   epoxide     a peroxy acid's epoxide, protonated into a bridge, opened anti
@@ -244,36 +245,29 @@
     }
   };
 
-  /* ========================================================== cistrans */
+  /* ============================================================ either */
 
-  R.cistrans = function (s) {
+  R.either = function (s) {
     var pr = U.progress(s.id);
     pr.seen = pr.seen || 0;
     var top = h('div'), area = h('div'), sortArea = h('div');
     stage().appendChild(top); stage().appendChild(area); stage().appendChild(sortArea);
     var opened = false;
-    var ALK = [['but2Z', 'cis'], ['but2E', 'trans']];
-    U.predictPanel(top, 'cistrans', pr, function (fresh) {
+    var A = an(s.alk, 'Br2');
+    U.predictPanel(top, 'either', pr, function (fresh) {
       if (opened) return;
       opened = true;
-      var which = 0, other = false;
-      var vb = U.viewerBox({ radius: 3.7, R: GEOM.mmul(Viewer3D.rotX(-0.15), Viewer3D.rotY(0.3)), label: '3D model of a bromonium ion opened by Br⁻. Drag or use the arrow keys to turn it.' });
+      var other = false;
+      var vb = U.viewerBox({ radius: 3.7, R: GEOM.mmul(Viewer3D.rotX(-0.15), Viewer3D.rotY(0.3)), label: '3D model of the bromonium ion from (Z)-but-2-ene opened by Br⁻. Drag or use the arrow keys to turn it.' });
       var read = h('p', { class: 'readout' });
       var pics = h('div');
       var sl = U.slider(update, { p: 0, from: 'Bridge', to: 'Product' });
-      var bAlk = ALK.map(function (x, i) {
-        return h('button', { type: 'button', class: 'mini', 'aria-pressed': i === which ? 'true' : 'false', text: molName(alk(x[0])) + ' (' + x[1] + ')',
-          onclick: function () { which = i; restart(true); } });
-      });
       var bC = ['Br⁻ attacks C2', 'Br⁻ attacks C3'].map(function (t, i) {
         return h('button', { type: 'button', class: 'mini', 'aria-pressed': (i === 1) === other ? 'true' : 'false', text: t, onclick: function () { other = i === 1; restart(true); } });
       });
       var O = null;
       function restart(play) {
-        bAlk.forEach(function (b, i) { b.setAttribute('aria-pressed', i === which ? 'true' : 'false'); });
         bC.forEach(function (b, i) { b.setAttribute('aria-pressed', (i === 1) === other ? 'true' : 'false'); });
-        var A = an(ALK[which][0], 'Br2');
-        /* C2 is the carbon the model attacks first; the other button opens the other one */
         O = Viz.opening(A, { other: other });
         sl.set(0);
         if (play && !U.reduceMotion) sl.play.click();
@@ -281,40 +275,33 @@
       function update(p) {
         if (!O) return;
         vb.viewer().setFrame(O.frame(p));
-        read.textContent = p < 0.85 ? 'The bromonium ion from ' + molName(alk(ALK[which][0])) + ', opened at ' + (other ? 'C3' : 'C2') + ' from the back side.'
-          : 'Anti addition: ' + nameOf(ALK[which][0], O.product) + '.';
+        read.textContent = p < 0.85 ? 'The bromonium ion from (Z)-but-2-ene, opened at ' + (other ? 'C3' : 'C2') + ' from the back side.'
+          : 'Anti addition: ' + Name.name(O.product) + '.';
         if (p >= 0.98) {
-          var bit = 1 << (which * 2 + (other ? 1 : 0));
+          var bit = other ? 2 : 1;
           if (!(pr.seen & bit)) { pr.seen |= bit; U.persist(); }
           paintPics();
         }
       }
       function paintPics() {
         pics.innerHTML = '';
-        var m0 = alk('but2Z');
-        ALK.forEach(function (x, i) {
-          var list = [];
-          [0, 1].forEach(function (c) {
-            if (!(pr.seen & (1 << (i * 2 + c)))) return;
-            var A2 = an(x[0], 'Br2');
-            var pp = Viz.opening(A2, { other: c === 1 }).product;
-            list.push(h('figure', null, [Draw.mol(pp, { ref: U.frame(alk(x[0])), label: nameOf(x[0], pp) }), h('figcaption', { text: (c ? 'At C3: ' : 'At C2: ') + nameOf(x[0], pp) })]));
-          });
-          if (!list.length) return;
-          var both = (pr.seen >> (i * 2) & 3) === 3;
-          pics.appendChild(h('div', { class: 'card' + (both ? ' done' : '') }, [h('p', { class: 'q-text', text: molName(alk(x[0])) + ' (' + x[1] + ') + Br₂' }), h('div', { class: 'pair-row' }, list),
-            both ? h('p', { class: 'muted', text: i === 0 ? 'Mirror images that cannot be laid on top of each other: a pair of enantiomers, formed equally (a racemic mixture).'
-              : 'Both attacks give the same compound. Cut between C2 and C3: the top half is the mirror image of the bottom half. A meso compound.' }) : null]));
+        var list = [];
+        [0, 1].forEach(function (c) {
+          if (!(pr.seen & (1 << c))) return;
+          var pp = Viz.opening(A, { other: c === 1 }).product;
+          list.push(h('figure', null, [Draw.mol(pp, { ref: U.frame(alk(s.alk)), label: Name.name(pp) }), h('figcaption', { text: (c ? 'At C3: ' : 'At C2: ') + Name.name(pp) })]));
         });
-        if (pr.seen === 15) {
-          pics.appendChild(U.reveal([U.verdict(P.cistrans, pr.pcistrans) + 'Anti addition to the cis alkene gives a pair of enantiomers; to the trans alkene, one meso compound. ' +
-            'Same reaction, different alkene, different stereoisomers: the addition is stereospecific.']));
+        pics.appendChild(h('div', { class: 'card' + (pr.seen === 3 ? ' done' : '') }, [U.rxn(alk(s.alk), 'Br₂', []), h('div', { class: 'pair-row' }, list)]));
+        if (pr.seen === 3) {
+          pics.appendChild(U.reveal([U.verdict(P.either, pr.peither) + 'Both are anti, but they are mirror images that cannot be laid on top of each other: a pair of enantiomers. ' +
+            'Each carbon is opened equally often, and the bridge forms on the top face as often as on the bottom face, which gives the same two products. ' +
+            'Equal amounts of the two: a racemic mixture.']));
           paintSort();
-        } else U.say('Open both bridges at both carbons: four in all.', '');
+        } else U.say('Now open the bridge at the other carbon.', '');
       }
       area.appendChild(h('div', { class: 'work' }, [
-        U.panel('In 3D', 'drag to turn', [vb.node, sl.node, h('div', { class: 'view-row' }, bAlk), h('div', { class: 'view-row' }, bC), read]),
-        U.panel('What forms', null, [pics, U.wordCard('meso', { recall: true, cls: 'small' })])
+        U.panel('In 3D', 'drag to turn', [vb.node, sl.node, h('div', { class: 'view-row' }, bC), read]),
+        U.panel('What forms', null, [pics])
       ]));
       vb.start();
       restart(false);
@@ -322,15 +309,8 @@
       if (fresh) U.showArea(area);
     });
 
-    /* one compound, one name: a meso compound numbered from either end is
-       still the attack at C2's compound */
-    function nameOf(id, p) {
-      var first = Viz.opening(an(id, 'Br2')).product;
-      return Name.name(Add.same(p, first) ? first : p);
-    }
-
-    var BINS = ['A pair of enantiomers', 'One meso compound', 'One product, no chirality centre'];
-    var OUT = { racemic: 0, meso: 1, one: 2 };
+    var BINS = ['A pair of enantiomers', 'One product, no chirality centre'];
+    var OUT = { racemic: 0, one: 1 };
     function paintSort() {
       sortArea.innerHTML = '';
       pr.s = pr.s || {};
@@ -341,14 +321,10 @@
         var got = pr.s[i] === ans;
         var row = U.choiceRow(BINS, ans, pr.s[i], function (c) {
           pr.s[i] = c; U.persist();
-          var cis = /Z/.test(Name.name(alk(rx[0]))) || rx[0] === 'chx';
-          if (c === ans) U.say(['Right: anti addition gives two new chirality centres here, and the two attacks give mirror images.',
-            'Right: the trans alkene and anti addition give two centres whose halves mirror each other: meso.',
-            'Right: neither new carbon carries four different groups, so there is one product, drawn with no wedge or dash.'][ans], 'good');
-          else U.say(ans === 2 ? 'Check each carbon that gained a group: does it carry four different groups? Here neither does.'
-            : ans === 1 ? 'Here the two halves are the same and the alkene is trans: anti addition gives (R,S), a meso compound.'
-            : (cis ? 'A cis alkene (or a ring) and anti addition give the (R,R) and (S,S) compounds: a pair of enantiomers.'
-              : 'Only one new chirality centre here, made two ways equally: a pair of enantiomers.'), 'bad');
+          if (c === ans) U.say(ans === 0 ? 'Right: at least one carbon that gained a group carries four different groups, so both enantiomers form, each one anti.'
+            : 'Right: neither carbon that gained a group carries four different groups, so there is one product, drawn with no wedge or dash.', 'good');
+          else U.say(ans === 1 ? 'Check each carbon that gained a group: does it carry four different groups? Here neither does, so there is no enantiomer.'
+            : 'Look again at the carbons that gained a group: at least one carries four different groups, a chirality centre, so both enantiomers form.', 'bad');
           paintSort();
           finishCheck();
         });
@@ -359,14 +335,14 @@
       });
       sortArea.appendChild(U.panel('Sort six anti additions', 'what forms?', [grid, U.wordCard('racemic', { recall: true, cls: 'small' })]));
       if (!sortArea.querySelector('.saybox')) sortArea.appendChild(U.panel('Say it back', null, [U.sayBack({
-        text: ['Anti addition of Br₂ to a cis alkene gives ', 0, '; to the trans alkene, ', 1, '.'],
-        blanks: [['a pair of enantiomers', 'one meso compound'], ['one meso compound', 'a pair of enantiomers']],
-        why: [['Look at (Z)-but-2-ene: its two attacks gave (2S,3S) and (2R,3R).'], ['Look at (E)-but-2-ene: both attacks gave the same compound, with an internal mirror plane.']]
+        text: ['The bridge is opened at either carbon and forms on either face, so a new chirality centre gives the two ', 0, ' in ', 1, ' amounts: a ', 2, '.'],
+        blanks: [['enantiomers', 'constitutional isomers'], ['equal', 'different'], ['racemic mixture', 'single product']],
+        why: [['Constitutional isomers have different skeletons. These two have the same skeleton and are mirror images.'], ['Nothing favours one carbon or one face over the other.'], ['Two products form, in equal amounts.']]
       }, pr, 'say', function () { finishCheck(); })]));
     }
     function finishCheck() {
       var sorted = s.sort.every(function (x, j) { return pr.s && pr.s[j] === OUT[an(x[0], x[1]).outcome]; });
-      if (sorted && pr.say && !done(s.id)) U.complete('All six sorted: cis gives enantiomers, trans gives meso (when the halves match).');
+      if (sorted && pr.say && !done(s.id)) U.complete('All six sorted: a new chirality centre through a bridge comes out as both enantiomers.');
     }
   };
 

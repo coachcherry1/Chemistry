@@ -455,6 +455,22 @@ var Layout = (function () {
       if (sa.some(function (j) { return sb.indexOf(j) >= 0; })) { delete pin[(nBad[b.a] || 0) >= (nBad[b.b] || 0) ? b.a : b.b]; return; }
       (sa.length <= sb.length ? sa : sb).forEach(function (j) { delete pin[j]; });
     });
+    /* a branch left squeezed against another bond of its atom (a bridge
+       just opened: its atom still sits in the corner of the old triangle)
+       is placed again, in an open direction on the side it was */
+    m.bonds.forEach(function (b) {
+      [[b.a, b.b], [b.b, b.a]].forEach(function (e) {
+        var a = e[0], k = e[1];
+        if (!pin[a] || !pin[k] || T.hidden[a] || T.hidden[k]) return;
+        var side = Mol.side(m, k, a);
+        if (side.indexOf(a) >= 0 || side.length * 2 > m.atoms.length) return;
+        var ang = angOf(ref[a], ref[k]);
+        var squeezed = m.nb(a).some(function (x) {
+          return x.j !== k && pin[x.j] && side.indexOf(x.j) < 0 && !T.hidden[x.j] && Math.abs(norm(angOf(ref[a], ref[x.j]) - ang)) < 75;
+        });
+        if (squeezed) side.forEach(function (j) { delete pin[j]; });
+      });
+    });
     var P = {};
     Object.keys(pin).forEach(function (k) { P[k] = ref[k].slice(); });
     var ringSet = {};
@@ -472,9 +488,14 @@ var Layout = (function () {
         var p1 = P[placed[0]], p2 = P[placed[1]];
         var dx = p2[0] - p1[0], dy = p2[1] - p1[1], len = Math.hypot(dx, dy) || 1, hgt = len * Math.sqrt(3) / 2;
         var best = null;
+        /* across a bond of a ring: always outside the ring, never in its middle */
+        var across = nr && ringSet[placed[0]] && ringSet[placed[1]];
         [1, -1].forEach(function (sg) {
           var c = [(p1[0] + p2[0]) / 2 - sg * dy / len * hgt, (p1[1] + p2[1]) / 2 + sg * dx / len * hgt], dmin = Infinity;
-          Object.keys(P).forEach(function (k) { if (+k !== placed[0] && +k !== placed[1]) dmin = Math.min(dmin, Math.hypot(P[k][0] - c[0], P[k][1] - c[1])); });
+          if (across) dmin = Math.hypot(c[0] - cx / nr, c[1] - cy / nr);
+          /* a bridge atom that was drawn before stays on the side it came from */
+          else if (ref[i]) dmin = -Math.hypot(ref[i][0] - c[0], ref[i][1] - c[1]);
+          else Object.keys(P).forEach(function (k) { if (+k !== placed[0] && +k !== placed[1]) dmin = Math.min(dmin, Math.hypot(P[k][0] - c[0], P[k][1] - c[1])); });
           if (!best || dmin > best.d + 1e-6) best = { c: c, d: dmin };
         });
         P[i] = best.c;
@@ -508,12 +529,25 @@ var Layout = (function () {
             if (a1 - a0 > 50) cands.push((a0 + a1) / 2);
           }
         }
-        var bestA = cands[0], bestD = -1;
+        var bestA = cands[0], bestD = -1, room = {};
         cands.forEach(function (c) {
           var p = addv(P[at], dir(c), BL), dmin = Infinity;
           Object.keys(P).forEach(function (k) { if (+k !== at) dmin = Math.min(dmin, Math.hypot(P[k][0] - p[0], P[k][1] - p[1])); });
+          room[c] = dmin;
           if (dmin > bestD + 1e-6) { bestD = dmin; bestA = c; }
         });
+        /* an atom that was drawn before (its bond just formed, from where it
+           came) goes in the open direction nearest that side: a nucleophile
+           stays on the side it attacked from */
+        if (ref[i] && m.atoms[i].el !== 'H') {
+          var want = angOf(P[at], ref[i]), near = null;
+          cands.forEach(function (c) {
+            if (room[c] < 0.95) return;
+            var dd = Math.abs(((norm(c) - norm(want)) % 360 + 540) % 360 - 180);
+            if (!near || dd < near.d) near = { c: c, d: dd };
+          });
+          if (near) bestA = near.c;
+        }
         P[i] = addv(P[at], dir(bestA), BL);
       }
       todo = T.nodes.filter(function (j) { return !P[j]; });

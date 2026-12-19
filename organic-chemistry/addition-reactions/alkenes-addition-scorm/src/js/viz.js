@@ -585,8 +585,8 @@ var Viz = (function () {
      start is the same model with the bridge atom between the two carbons,
      the nucleophile far away and the attacked carbon's two other groups
      turned back over. o.other: the nucleophile attacks the other carbon
-     (for Br₂, where both carbons are alike, it gives the mirror image or the
-     same meso compound). Returns { frame(p), product }. */
+     (for Br₂ and a cis alkene, it gives the mirror image). Returns
+     { frame(p), product }. */
   function opening(an, o) {
     o = o || {};
     var R = an.reagent, m = an.alkene;

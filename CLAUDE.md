@@ -68,7 +68,7 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `organic-chemistry/substitution-elimination/substitution-elimination-scorm/` | SN1, SN2, E1 and E2: reagent function, mechanisms with curved arrows, regio- and stereochemistry, rings, predicting products (about 50 min) |
 | `organic-chemistry/addition-reactions/alkenes-addition-scorm/` | Klein 8.1 to 8.4, module 1 of 6: what an addition is (HBr adding across ethylene, the π lobes shrinking as two σ bonds grow, then backwards), the six additions named for what they add (words to picture and picture to words), alkenes in everyday things, naming alkenes in Klein's steps (worked, faded, alone), the degree of substitution, temperature and ΔG = ΔH − TΔS (bars and a box of molecules), the π bond's first attack and the three paths (about 25 min) |
 | `organic-chemistry/addition-reactions/carbocation-additions-scorm/` | Klein 8.5 to 8.6, module 2 of 6: HX, HBr with peroxides and acid-catalyzed hydration, through a carbocation: Markovnikov by the more stable carbocation (a race over two hills), Mechanisms 8.1 and 8.2 worked, faded and alone, either face in 3D, hydride and methyl shifts, dilute or concentrated acid, the product builder, word cards (about 35 min). The unit's plan is `organic-chemistry/addition-reactions/PLAN.md` |
-| `organic-chemistry/addition-reactions/bridged-additions-scorm/` | Klein 8.7, 8.10 and 8.11, module 3 of 6: Br₂ and Cl₂, halohydrins, oxymercuration-demercuration and anti dihydroxylation, through a bridge: the puzzle a carbocation cannot explain (only trans), Br₂ polarized by the π bond, the bromonium ion's three arrows worked, faded and alone, back-side opening in 3D (anti), cis and trans alkenes opened at either carbon (enantiomers or meso), water among the bridges, the mercurinium ion beside H₃O⁺ rearranging, the protonated epoxide, three bridges matched, carbocation-or-bridge builds (about 40 min) |
+| `organic-chemistry/addition-reactions/bridged-additions-scorm/` | Klein 8.7, 8.10 and 8.11, module 3 of 6: Br₂ and Cl₂, halohydrins, oxymercuration-demercuration and anti dihydroxylation, through a bridge: the puzzle a carbocation cannot explain (only trans), Br₂ polarized by the π bond, the bromonium ion's three arrows worked, faded and alone, back-side opening in 3D (anti), a cis alkene's bridge opened at either carbon (both enantiomers; no meso compounds), water among the bridges, the mercurinium ion beside H₃O⁺ rearranging, the protonated epoxide, three bridges matched, carbocation-or-bridge builds (about 40 min) |
 
 **Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, the addition-reactions packages, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages and the AP midterm review contains em
 dashes (the Lewis, resonance and drawing-tool validators allow them). The mass spec, IR + mass spec, NMR,
@@ -550,7 +550,7 @@ not the full page.
 - **Files:** `chem.js`, `scenes.js`, `judge.js`, `render.js`, `arrows.js`, `energy.js`, `picker.js`, `quiz.js`, `scorm.js`,
   `app.js`, `steps1.js` (Parts 1-2), `steps2.js` (Parts 3-4).
 
-## addition-reactions unit (Klein chapter 8; six modules, modules 1 (zip v2, SCHEMA 1), 2 (zip v3, SCHEMA 2) and 3 (zip v1, SCHEMA 1) built)
+## addition-reactions unit (Klein chapter 8; six modules, modules 1 (zip v2, SCHEMA 1), 2 (zip v3, SCHEMA 2) and 3 (zip v2, SCHEMA 2) built)
 
 - **The plan** is `organic-chemistry/addition-reactions/PLAN.md` (approved with the teacher's answers at its top; they win).
   Six packages: 1 alkenes and addition (8.1 to 8.4), 2 through a carbocation (8.5, 8.6), 3 through a bridge (8.10, 8.7,
@@ -620,7 +620,18 @@ not the full page.
   five-membered rings) and the 3D scenes use but-2-ene (`Build3D` does not build rings). `Viz.opening` builds the anti product in
   3D with the nucleophile and bridge atom anti (Build3D `up`/`anti`) and plays the bridge opening backwards from it (`other`
   attacks the other carbon); `Viz.polarize` and `Viz.crowd` are drawn SVG. The word id for back-side attack is `backAttack`
-  (the validator bans "backside" anywhere in `src/`). A meso compound named from either end is given one name (`nameOf`).
+  (the validator bans "backside" anywhere in `src/`).
+  **The teacher's notes on zip v1 (Dec 2026), built into zip v2:** **no meso compounds** in anything students answer (not
+  taught this year): `config.js` `meso: false` makes the validator fail on a lesson, step or question reaction whose outcome
+  is meso, an open-chain syn product drawn as a choice that is meso (a ring's cis product stays), or "meso" in student text;
+  the `meso` word is gone from `words.js`; step 6 is now `either` (the bridge of (Z)-but-2-ene opened at C2 or C3: the two
+  enantiomers). Keep meso out of modules 4 to 6 too (OsO₄ on a cis alkene, syn additions to trans alkenes). **Bridge
+  drawings:** `AMech.bridgeFrame` turns the mechanism frame over when the bridge would sit below the C=C (`mirrorY`), so the
+  bridge is on top, X₂ and H₃O⁺ come from above and the nucleophile waits at `backSpot` (the open spot behind the bond that
+  breaks, never beside the bridge atom); `layout.js` `pinTo` puts a bridge across a ring bond outside the ring, keeps a re-placed
+  heavy atom on the side it came from (`ref`), and re-places a branch left squeezed (under 75°) in an opened bridge's corner,
+  so the opened product keeps the alkene's frame and anti shows as wedge and dash. The deprotonation after a water opening is
+  laid out from the bridge and the water's spot, as the played opening is.
 
 ## buffer-beaker-demo (zip v1; the teacher's smartboard tool, no score)
 

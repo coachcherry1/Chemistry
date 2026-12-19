@@ -23,7 +23,7 @@
  * bridge at the more substituted carbon), then the faces of BOTH new groups
  * (anti: one wedge, one dash) and + enantiomer. Check names the slips: syn
  * for anti, the nucleophile on the wrong carbon, the enantiomer missing, an
- * "enantiomer" added to a meso compound.
+ * "enantiomer" added to a compound that is its own mirror image.
  *
  * Worked and faded (o.worked: 'all' or a count): the first decisions are
  * worked for the student one at a time. Each starts as its question with a
@@ -219,7 +219,7 @@ var Builder = (function () {
       var mine = compounds(b, L);
       if (Add.sameSet(mine, an.isomers)) return { ok: true, msg: 'Right: ' + an.name + '.' };
       if (an.isomers.length === 2 && mine.length === 1) return { ok: false, kind: 'racemic', msg: 'The bridge forms on either face of the C=C equally, so both enantiomers form. Add the enantiomer.' };
-      if (an.isomers.length === 1 && mine.length === 2) return { ok: false, kind: 'meso', msg: Add.same(mine[0], mine[1]) ? 'Those two drawings are one compound: a meso compound, with a mirror plane. Only one product forms: no enantiomer.' : 'Only one compound forms here: no enantiomer.' };
+      if (an.isomers.length === 1 && mine.length === 2) return { ok: false, kind: 'meso', msg: Add.same(mine[0], mine[1]) ? 'Those two drawings are one compound: it is the same as its mirror image, so there is no enantiomer to add.' : 'Only one compound forms here: no enantiomer.' };
       return { ok: false, kind: 'stereo', msg: R.anti ? 'Not that set of stereoisomers. The two new groups end up anti: one on a wedge, the other on a dash.' : 'Not that set of stereoisomers. Look at which carbons are chirality centres.' };
     }
     var LET = ['a', 'b'];

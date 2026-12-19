@@ -38,6 +38,10 @@ disagree, the answers win.
     (Z)- and (E)-but-2-ene (the 3D builder handles chains, not rings); the arrows that make the mercurinium ion and the
     epoxide are shown as still pictures, not drawn (water's attack, the proton transfers and the bridge's opening are drawn and
     played). Step 6's mirror-plane check is in words; a drawn mirror line is proposed in the learning review.
+15. **The teacher's notes on module 3 (2026-12-19): no meso compounds this year.** "I did not go into meso this year. Remove
+    it from the content that is assessable." Step 6 (cis or trans alkene) became "Either carbon, either face": a cis alkene's
+    bridge opened at each carbon gives the two enantiomers. Anti vs syn stays. This holds for modules 4 to 6 as well: no syn
+    addition to a trans alkene or OsO₄ on a cis alkene that would make a meso compound (`config.js` `meso: false`).
 
 ## What the course covers (from the teacher's marked copy of Klein, 4th edition, chapter 8)
 

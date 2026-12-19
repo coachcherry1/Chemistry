@@ -256,24 +256,21 @@ const fakeLMS = () => {
     /* ------------------------------------------------- module 1 */
     /* after the reload halfway, a step that is already finished is left as it is */
     const finished = await page.evaluate(() => !document.getElementById('next').disabled);
-    if (finished && ['addition', 'names', 'namepics', 'nature', 'naming', 'subst', 'temperature', 'polar', 'anti', 'cistrans', 'three'].includes(kind)) return;
+    if (finished && ['addition', 'names', 'namepics', 'nature', 'naming', 'subst', 'temperature', 'polar', 'anti', 'either', 'three'].includes(kind)) return;
     /* ------------------------------------------------- module 3 */
     if (kind === 'polar') await setRange('.stage .panel .range-row .prog-range', 100);
     if (kind === 'bromonium') { await sayBacks(); await arrowsAll(); }
     if (kind === 'anti') { await setRange('.c3d-wrap ~ .range-row .prog-range', 100); await page.waitForTimeout(60); await arrowsAll(); }
-    if (kind === 'cistrans') {
-      for (const a of ['(Z)-but-2-ene (cis)', '(E)-but-2-ene (trans)']) {
-        for (const c of ['Br⁻ attacks C2', 'Br⁻ attacks C3']) {
-          await page.click(`button:text-is("${a}")`);
-          await page.click(`button:text-is("${c}")`);
-          await setRange('.c3d-wrap ~ .range-row .prog-range', 100);
-          await page.waitForTimeout(40);
-        }
+    if (kind === 'either') {
+      for (const c of ['Br⁻ attacks C2', 'Br⁻ attacks C3']) {
+        await page.click(`button:text-is("${c}")`);
+        await setRange('.c3d-wrap ~ .range-row .prog-range', 100);
+        await page.waitForTimeout(40);
       }
-      const BINS = ['A pair of enantiomers', 'One meso compound', 'One product, no chirality centre'];
-      const want = await page.evaluate(() => App.STEPS.find((x) => x.kind === 'cistrans').sort.map((r) => ({ racemic: 0, meso: 1, one: 2 })[Add.analyse(alk(r[0]), r[1]).outcome]));
+      const BINS = ['A pair of enantiomers', 'One product, no chirality centre'];
+      const want = await page.evaluate(() => App.STEPS.find((x) => x.kind === 'either').sort.map((r) => ({ racemic: 0, one: 1 })[Add.analyse(alk(r[0]), r[1]).outcome]));
       for (let i = 0; i < want.length; i++) {
-        await page.click(`.sort-cards .card >> nth=${i} >> button:text-is("${BINS[(want[i] + 1) % 3]}")`);
+        await page.click(`.sort-cards .card >> nth=${i} >> button:text-is("${BINS[1 - want[i]]}")`);
         await bad('a wrong sort');
         await page.click(`.sort-cards .card >> nth=${i} >> button:text-is("${BINS[want[i]]}")`);
         await good('a right sort');

@@ -15,7 +15,7 @@
  *
  * `check` ties a question to the model (tools/validate.js):
  *   product: [alk, key]   choice 0 is the model's set of products, no other is
- *   outcome: 'meso'       choice 0 (a reaction) gives that outcome, no other does
+ *   outcome: 'one'        choice 0 (a reaction) gives that outcome, no other does
  */
 
 var QUIZZES = (function () {
@@ -99,21 +99,21 @@ var QUIZZES = (function () {
           why: 'Two arrows: a lone pair of Br⁻ attacks a carbon from the back side, and that carbon’s bond to the bridge breaks, its pair going to the Br.',
           words: ['antiAddition', 'bromonium'] },
 
-        { id: 'a-meso-which', q: 'Which of these additions gives one meso compound?',
-          choices: [{ rxn: ['oct4E', 'Br2'] }, { rxn: ['oct4Z', 'Br2'] }, { rxn: ['hex2Z', 'Br2'] }, { rxn: ['dmb2', 'Cl2'] }],
-          check: { outcome: 'meso' },
-          wrong: ['A cis alkene with anti addition gives the (R,R) and (S,S) compounds: a pair of enantiomers.',
-                  'A cis alkene, and the two halves are not even alike: a pair of enantiomers.',
-                  'Neither new carbon carries four different groups: one product, but with no chirality centre at all, so not meso.'],
-          why: 'The trans alkene with identical halves: anti addition gives (4R,5S)-4,5-dibromooctane, whose halves are mirror images. One meso compound.',
-          words: ['antiAddition'] },
-        { id: 'a-product-oct4Z', q: 'What does Br₂ give with (Z)-oct-4-ene?', fig: { alk: 'oct4Z' },
-          choices: [{ products: ['oct4Z', 'Br2'] }, { syn: ['oct4Z', 'Br2'] }, { iso: ['oct4Z', 'Br2', 0] }, { smiles: 'CCCC(Br)CCCC', name: '4-bromooctane' }],
-          check: { product: ['oct4Z', 'Br2'] },
-          wrong: ['That is the syn product, both Br on one face. A bridge is opened from the back side: anti.',
+        { id: 'a-one-which', q: 'Which of these additions gives one product, with no chirality centre?',
+          choices: [{ rxn: ['dmb2', 'Cl2'] }, { rxn: ['hept1', 'Br2'] }, { rxn: ['hex2Z', 'Br2'] }, { rxn: ['ech', 'Br2'] }],
+          check: { outcome: 'one' },
+          wrong: ['C2 ends up with H, Br, CH₂Br and a pentyl chain: four different groups, a chirality centre, so both enantiomers form.',
+                  'C2 and C3 both become chirality centres: a pair of enantiomers forms, each one anti.',
+                  'The ring carbon with the ethyl group carries Br, the ethyl group and two different ring arms: a chirality centre, so both enantiomers form.'],
+          why: 'Each carbon of 2,3-dimethylbut-2-ene carries two CH₃ groups, so after Cl₂ adds neither is a chirality centre: one product, drawn with no wedge or dash.',
+          words: ['antiAddition', 'bridge'] },
+        { id: 'a-product-pent2Z', q: 'Which picture shows what Br₂ gives with (Z)-pent-2-ene?', fig: { alk: 'pent2Z' },
+          choices: [{ products: ['pent2Z', 'Br2'], noName: true }, { syn: ['pent2Z', 'Br2'], noName: true }, { iso: ['pent2Z', 'Br2', 0], noName: true }, { smiles: 'CCCC(C)Br', noName: true }],
+          check: { product: ['pent2Z', 'Br2'] },
+          wrong: ['Both Br on one face: syn. A bridge is opened from the back side: anti, one Br on a wedge and one on a dash.',
                   'Only one enantiomer? The bridge forms on either face equally, so both form.',
-                  'That adds H and Br, from HBr. Br₂ adds a Br to each carbon.'],
-          why: 'Anti addition to a cis alkene: (4S,5S) and (4R,5R)-4,5-dibromooctane, a pair of enantiomers in equal amounts.',
+                  'One Br and an H: that adds HBr. Br₂ adds a Br to each carbon.'],
+          why: 'Anti addition: one Br on a wedge, one on a dash, and both enantiomers of 2,3-dibromopentane in equal amounts.',
           words: ['antiAddition', 'bromonium'] },
         { id: 'a-product-ech', q: 'Which picture shows what Br₂ gives with 1-ethylcyclohexene?', fig: { alk: 'ech' },
           choices: [{ products: ['ech', 'Br2'], noName: true }, { syn: ['ech', 'Br2'], noName: true }, { iso: ['ech', 'Br2', 0], noName: true }, { products: ['ech', 'HBr'], noName: true }],
@@ -124,11 +124,11 @@ var QUIZZES = (function () {
           why: 'Anti addition: one Br on a wedge, one on a dash, and both enantiomers, since the bridge forms on either face equally.',
           words: ['antiAddition', 'bromonium'] },
         { id: 'a-racemic-cis', q: 'Br₂ adds to (Z)-hex-2-ene, a cis alkene. What forms?', fig: { rxn: ['hex2Z', 'Br2'] },
-          choices: ['A racemic mixture', 'One meso compound', 'One enantiomer only', 'Two constitutional isomers'],
-          wrong: ['Meso needs the two halves to be alike and a trans alkene; here they are not alike and the alkene is cis.',
-                  'The bridge forms on either face equally, so both enantiomers form.',
+          choices: ['A racemic mixture', 'One enantiomer only', 'Only the syn product', 'Two constitutional isomers'],
+          wrong: ['The bridge forms on either face equally, so both enantiomers form.',
+                  'Syn puts both Br on one face. The bromonium ion is opened from the back side: anti.',
                   'Constitutional isomers have different skeletons. Both Br go to C2 and C3 every time.'],
-          why: 'Anti addition to a cis alkene gives the (2R,3R) and (2S,3S) compounds, in equal amounts: a racemic mixture.',
+          why: 'Anti addition gives the (2R,3R) and (2S,3S) compounds, mirror images formed in equal amounts: a racemic mixture.',
           words: ['antiAddition'] }
       ]
     },
@@ -136,7 +136,7 @@ var QUIZZES = (function () {
     B: {
       title: 'Checkpoint 2: water opens it, and two more bridges',
       draw: 5,
-      core: [['b-build-halo', 'b-build-oxy', 'b-build-diol', 'b-build-meso'], ['b-arrows-water', 'b-arrows-hg', 'b-arrows-epox'],
+      core: [['b-build-halo', 'b-build-oxy', 'b-build-diol', 'b-build-pair'], ['b-arrows-water', 'b-arrows-hg', 'b-arrows-epox'],
              ['b-why-more', 'b-why-norearr', 'b-why-water'], ['b-vocab-bromohydrin', 'b-vocab-mercurinium', 'b-vocab-epoxide', 'b-vocab-oxymerc', 'b-vocab-peroxy']],
       pool: [
         { id: 'b-build-halo', type: 'build', alk: 'mpe1', reagent: 'Br2H2O', q: 'Graded build: build the product of Br₂ in water and 2-methylpent-1-ene. Your first Check counts.',
@@ -148,8 +148,8 @@ var QUIZZES = (function () {
         { id: 'b-build-diol', type: 'build', alk: 'oct4Z', reagent: 'RCO3H', q: 'Graded build: build the product of (Z)-oct-4-ene with 1) RCO₃H 2) H₃O⁺. Your first Check counts.',
           why: 'An epoxide, protonated into a bridge, opened by water from the back side: the two OH anti. On a cis alkene that gives a pair of enantiomers: (4S,5S) and (4R,5R)-octane-4,5-diol.',
           words: ['epoxide', 'protEpoxide', 'antiAddition'] },
-        { id: 'b-build-meso', type: 'build', alk: 'hex3E', reagent: 'Cl2', q: 'Graded build: build the product of Cl₂ and (E)-hex-3-ene. Your first Check counts.',
-          why: 'A chloronium ion opened from the back side: the two Cl anti. On the trans alkene, with identical halves, that is one meso compound, (3R,4S)-3,4-dichlorohexane.',
+        { id: 'b-build-pair', type: 'build', alk: 'hex2Z', reagent: 'Cl2', q: 'Graded build: build the product of Cl₂ and (Z)-hex-2-ene. Your first Check counts.',
+          why: 'A chloronium ion opened from the back side: the two Cl anti, on C2 and C3. Both are new chirality centres and the bridge forms on either face: both enantiomers, (2R,3R) and (2S,3S)-2,3-dichlorohexane.',
           words: ['antiAddition', 'bridge'] },
 
         { id: 'b-arrows-water', type: 'arrows', q: 'Graded drawing: draw the curved arrows for the step in which water opens the bromonium ion from 2-methylpent-2-ene. Your first Check counts.',
@@ -235,13 +235,13 @@ var QUIZZES = (function () {
                   'That has a Br: Br₂ in water. Hg(OAc)₂ and NaBH₄ add H and OH.'],
           why: 'Markovnikov OH on C2, H on C1, no rearrangement: both enantiomers of 4-methylpentan-2-ol.',
           words: ['oxymerc', 'mercurinium'] },
-        { id: 'b-product-diol', q: 'What does (E)-hex-3-ene give with 1) RCO₃H 2) H₃O⁺?', fig: { alk: 'hex3E' },
-          choices: [{ products: ['hex3E', 'RCO3H'] }, { syn: ['hex3E', 'RCO3H'] }, { smiles: 'CCC(O)CCC', name: 'hexan-3-ol' }, { products: ['hex3E', 'Cl2'] }],
-          check: { product: ['hex3E', 'RCO3H'] },
-          wrong: ['That is the syn product, the (R,R) and (S,S) pair. Water opens the protonated epoxide from the back side: anti, and on a trans alkene that is meso.',
-                  'One OH and an H: that is hydration. The peroxy acid route adds two OH.',
-                  'Two Cl: that is Cl₂. A peroxy acid, then H₃O⁺, adds two OH.'],
-          why: 'Anti dihydroxylation of the trans alkene: (3R,4S)-hexane-3,4-diol, one meso compound.',
+        { id: 'b-product-diol', q: 'Which picture shows what (Z)-hex-2-ene gives with 1) RCO₃H 2) H₃O⁺?', fig: { alk: 'hex2Z' },
+          choices: [{ products: ['hex2Z', 'RCO3H'], noName: true }, { syn: ['hex2Z', 'RCO3H'], noName: true }, { iso: ['hex2Z', 'RCO3H', 0], noName: true }, { smiles: 'CCCCC(C)O', noName: true }],
+          check: { product: ['hex2Z', 'RCO3H'] },
+          wrong: ['Both OH on one face: syn. Water opens the protonated epoxide from the back side: anti, one OH on a wedge and one on a dash.',
+                  'Only one enantiomer? The epoxide forms on either face equally, so both form.',
+                  'One OH and an H: that is hydration. The peroxy acid route adds two OH.'],
+          why: 'Anti dihydroxylation: one OH on a wedge, the other on a dash, and both enantiomers of hexane-2,3-diol.',
           words: ['epoxide', 'protEpoxide', 'antiAddition'] },
         { id: 'b-which-reagent', q: 'Which reagents turn 3-methylbut-1-ene into 3-methylbutan-2-ol, drawn here?',
           fig: { pair: [{ alk: 'm3b1' }, { products: ['m3b1', 'HgOAc'] }], captions: ['', ''] },

@@ -6,8 +6,11 @@ var CONFIG = {
   mod: 3,
   title: 'Addition Reactions 3: Through a Bridge',
   store: 'addition-m3-bridge-state',
-  schema: 1,
+  schema: 2,
   minutes: 40,
   /* the paths the builder offers in this module */
-  paths: ['cation', 'bridge', 'radical']
+  paths: ['cation', 'bridge', 'radical'],
+  /* no meso compounds anywhere students answer (the teacher, Dec 2026: not
+     taught this year); tools/validate.js keeps them out */
+  meso: false
 };

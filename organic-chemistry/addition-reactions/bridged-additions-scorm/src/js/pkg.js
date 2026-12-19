@@ -3,7 +3,9 @@
  *
  * Part 1  Bromine makes a bridge: the puzzle a carbocation cannot explain,
  *         Br₂ polarized by the π bond, the bromonium ion, back-side opening
- *         (anti addition), cis and trans alkenes
+ *         (anti addition), either carbon and either face (both enantiomers).
+ *         No meso compounds (the teacher did not teach them this year:
+ *         config.js meso: false, and the validator keeps them out)
  * Part 2  Water opens it, and two more bridges: halohydrins, the mercurinium
  *         ion (oxymercuration-demercuration), the protonated epoxide (anti
  *         dihydroxylation), three bridges and one rule, carbocation or bridge
@@ -28,17 +30,19 @@ var PKG = {
           why: 'Markovnikov: the H goes where it leaves the more stable carbocation, and Br⁻ attacks that carbon, the more substituted one.',
           wrong: ['That is anti-Markovnikov, what HBr does with peroxides. Without them, the more stable carbocation decides.', 'The two carbocations are not equally stable: the 3° one forms much faster.'] },
         { from: 'Racemic mixtures', q: 'Br⁻ attacks this flat carbocation, and the carbon becomes a new chirality centre. What forms?', fig: { cation: ['pent1', 'HBr'] },
-          choices: ['A racemic mixture: both enantiomers, equally', 'One enantiomer only', 'A meso compound'],
+          choices: ['A racemic mixture: both enantiomers, equally', 'One enantiomer only', 'One product, drawn with no wedge or dash'],
           why: 'A flat carbocation is attacked from either face equally: both enantiomers in equal amounts, a racemic mixture.',
-          wrong: ['Nothing blocks either face of a flat carbocation, so both configurations form.', 'A meso compound needs two chirality centres and an internal mirror plane. This product has one centre.'] },
+          wrong: ['Nothing blocks either face of a flat carbocation, so both configurations form.', 'The carbon becomes a chirality centre, so how it is arranged matters: both enantiomers form, and both are drawn.'] },
         { from: 'SN2', q: 'In SN2 the nucleophile attacks this carbon as the Br leaves. From where, and with what result?', fig: { smiles: 'CC[C@@H](C)Br', name: '(R)-2-bromobutane' },
           choices: ['The back side: inversion of configuration', 'The front side: the configuration is kept', 'Either face: a racemic mixture'],
           why: 'Back-side attack, opposite the leaving group: the other three groups swing over like an umbrella, inversion of configuration.',
           wrong: ['The leaving group blocks the front side: SN2 attacks from the back side.', 'Either face is SN1, through a flat carbocation. SN2 has no carbocation.'] },
-        { from: 'Chirality', q: 'This compound has two chirality centres. Is it chiral?', fig: { smiles: 'C[C@@H](Cl)[C@H](C)Cl', name: '(2R,3S)-2,3-dichlorobutane' },
-          choices: ['No: an internal mirror plane makes it a meso compound', 'Yes: two chirality centres always make it chiral', 'Yes: it is one of a pair of enantiomers'],
-          why: 'Cut between C2 and C3: the top half is the mirror image of the bottom half. An internal mirror plane: a meso compound, not chiral.',
-          wrong: ['Two centres can cancel out: look for an internal mirror plane.', 'Its mirror image is the same compound (meso), so it has no enantiomer.'] },
+        { from: 'Chirality', q: 'These two molecules are mirror images that cannot be laid on top of each other. What are they called?',
+          fig: { pair: [{ smiles: 'CCC[C@@H](C)Br', noName: true }, { smiles: 'CCC[C@H](C)Br', noName: true }], captions: ['', ''] },
+          choices: ['Enantiomers', 'Constitutional isomers', 'The same compound'],
+          why: 'Mirror images that cannot be laid on top of each other are enantiomers: here, the two 2-bromopentanes.',
+          wrong: ['Constitutional isomers have their atoms bonded in a different order. Here the order is the same; only the 3D arrangement differs.',
+                  'Try laying one on the other: the Br and the H trade places. They are not the same compound.'] },
         { from: 'Polarizability', q: 'Which atom has the electron cloud that is most easily pushed aside (the most polarizable)?',
           choices: ['Br', 'Cl', 'F'],
           why: 'Br is the largest of the three: its outer electrons are farthest from the nucleus and held least tightly, so a neighbour can push them aside most easily.',
@@ -54,9 +58,9 @@ var PKG = {
     { id: 'anti', part: 1, kind: 'anti', title: 'Back-side attack: anti addition', alk: 'but2Z',
       problems: [['chx', 'Br2', [0]], ['propene', 'Br2', null]],
       text: 'Step 2 opens the bridge. Predict which face the second Br goes to, watch it in 3D, then draw the arrows.' },
-    { id: 'cistrans', part: 1, kind: 'cistrans', title: 'cis or trans alkene?',
-      sort: [['hex3E', 'Br2'], ['hex3Z', 'Br2'], ['dmb2', 'Br2'], ['chx', 'Cl2'], ['oct4E', 'Cl2'], ['pent1', 'Br2']],
-      text: 'Anti addition to a cis alkene and to a trans alkene give different products. Predict, then open each bridge at either carbon in 3D.' },
+    { id: 'either', part: 1, kind: 'either', title: 'Either carbon, either face', alk: 'but2Z',
+      sort: [['hex3Z', 'Br2'], ['dmb2', 'Br2'], ['chx', 'Cl2'], ['pent1', 'Br2'], ['mp', 'Cl2'], ['oct4Z', 'Cl2']],
+      text: 'The bridge can be opened at either carbon, and it forms on either face. Predict, then open the bridge of (Z)-but-2-ene at each carbon in 3D.' },
     { id: 'quiz-A', part: 1, kind: 'quiz', quiz: 'A', title: 'Checkpoint 1', text: '' },
 
     { id: 'halohydrin', part: 2, kind: 'halohydrin', title: 'Water opens it: halohydrins', alk: 'mp',
@@ -88,8 +92,8 @@ var PKG = {
       why: 'Electrons repel electrons: the electron-rich π bond pushes the Br–Br bond’s pair toward the far Br. The near Br becomes δ+, an electrophile.' },
     anti: { q: 'Br⁻ attacks this bromonium ion from cyclohexene. Where does the new Br end up, compared with the Br of the bridge?', fig: { bridged: ['chx', 'Br2'] },
       choices: ['On the opposite face (anti)', 'On the same face (syn)', 'On either face, equally'], answer: 0, compact: true, why: '' },
-    cistrans: { q: 'Br₂ adds anti to (E)-but-2-ene, the trans alkene. What forms?', fig: { rxn: ['but2E', 'Br2'] },
-      choices: ['One meso compound', 'A racemic mixture (a pair of enantiomers)', 'Two diastereomers, in equal amounts'], answer: 0, why: '' },
+    either: { q: 'Br⁻ can open this bromonium ion from (Z)-but-2-ene at either carbon, always from the back side. What forms?', fig: { bridged: ['but2Z', 'Br2'] },
+      choices: ['A pair of enantiomers, in equal amounts', 'One enantiomer only', 'Two products that are not mirror images'], answer: 0, why: '' },
     halohydrin: { q: 'Br₂ in water adds to 2-methylpropene. Which product forms?', fig: { rxn: ['mp', 'Br2H2O'] },
       choices: [{ products: ['mp', 'Br2H2O'] }, { smiles: 'OCC(C)(C)Br', name: '2-bromo-2-methylpropan-1-ol' }, { products: ['mp', 'Br2'] }], answer: 0,
       check: { product: ['mp', 'Br2H2O'] },
@@ -107,7 +111,7 @@ var PKG = {
     'A bridge is a three-membered ring: the two carbons of the old C=C and an atom with a + charge (the bromonium ion, the mercurinium ion, the protonated epoxide). There is no free carbocation, so nothing rearranges.',
     'Br–Br is nonpolar, but the π bond pushes its electrons to the far Br: an induced dipole. The near Br is δ+, and the π bond attacks it.',
     'The nucleophile opens the bridge from the back side, as in SN2: the two new groups end up on opposite faces, anti addition.',
-    'Anti addition to a cis alkene gives a pair of enantiomers (a racemic mixture); to a trans alkene, one meso compound (when the two halves match).',
+    'A new chirality centre made through a bridge forms both ways round: the bridge forms on the top face or the bottom face equally, and either carbon can be opened. Both enantiomers form in equal amounts (a racemic mixture), each one anti.',
     'The nucleophile attacks the more substituted carbon: it carries more of the + charge. In water, water opens the bridge: a bromohydrin, the OH on the more substituted carbon.',
     'Oxymercuration-demercuration adds H and OH, Markovnikov, with no rearrangement. A peroxy acid makes an epoxide; H₃O⁺ opens it anti: a trans diol (anti dihydroxylation).'
   ],
@@ -116,7 +120,7 @@ var PKG = {
     title: 'Addition reactions 3: through a bridge',
     lead: 'Br₂, Cl₂, Hg(OAc)₂ and peroxy acids add across a C=C through a bridge: a three-membered ring with a + charge. How the bridge is opened decides which faces and which carbons get the new groups.',
     parts: [
-      'Part 1, Bromine makes a bridge: why Br₂ cannot be going through a carbocation, how Br₂ becomes an electrophile, the bromonium ion, back-side attack and anti addition, and cis or trans alkenes.',
+      'Part 1, Bromine makes a bridge: why Br₂ cannot be going through a carbocation, how Br₂ becomes an electrophile, the bromonium ion, back-side attack and anti addition, and why both enantiomers form.',
       'Part 2, Water opens it, and two more bridges: halohydrins, oxymercuration-demercuration, epoxides and anti dihydroxylation. Then you decide carbocation or bridge yourself.'
     ]
   },
@@ -124,14 +128,14 @@ var PKG = {
   PREREQS: [
     'Module 2: Markovnikov addition, carbocations and their rearrangements, racemic mixtures.',
     'SN2: back-side attack and inversion of configuration.',
-    'Chirality centres, enantiomers, meso compounds and the internal mirror plane.',
+    'Chirality centres and enantiomers.',
     'Klein’s four arrow patterns: proton transfer, nucleophilic attack, loss of a leaving group, carbocation rearrangement.',
     'Polarizability: a large atom’s electron cloud is easily pushed aside.'
   ],
 
   /* every reaction the lesson shows (word cards included): never a graded question */
-  LESSON: [['chx', 'Br2'], ['but2Z', 'Br2'], ['mp', 'Br2'], ['propene', 'Br2'], ['but2E', 'Br2'], ['hex3E', 'Br2'], ['hex3Z', 'Br2'], ['dmb2', 'Br2'],
-           ['chx', 'Cl2'], ['oct4E', 'Cl2'], ['pent1', 'Br2'], ['mp', 'Br2H2O'], ['mch', 'Br2H2O'], ['mch', 'Br2'], ['dm33b1', 'HgOAc'], ['dm33b1', 'H3O'],
+  LESSON: [['chx', 'Br2'], ['but2Z', 'Br2'], ['mp', 'Br2'], ['propene', 'Br2'], ['hex3Z', 'Br2'], ['dmb2', 'Br2'],
+           ['chx', 'Cl2'], ['mp', 'Cl2'], ['oct4Z', 'Cl2'], ['pent1', 'Br2'], ['mp', 'Br2H2O'], ['mch', 'Br2H2O'], ['mch', 'Br2'], ['dm33b1', 'HgOAc'], ['dm33b1', 'H3O'],
            ['dm33b1', 'Br2'], ['chx', 'RCO3H'], ['but2Z', 'RCO3H'], ['chx', 'HgOAc'], ['mb2', 'Br2H2O'], ['m4p2E', 'Br2'], ['m3p1', 'HBr'], ['mcy', 'HgOAc'],
            ['pent2Z', 'RCO3H'], ['hex1', 'Cl2H2O'], ['mp', 'HBr'], ['chx', 'HBr']],
 

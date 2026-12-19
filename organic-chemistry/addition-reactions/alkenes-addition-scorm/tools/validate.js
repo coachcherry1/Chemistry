@@ -340,6 +340,34 @@ for (const k of Object.keys(QUIZZES)) {
 }
 if (graded !== App.GRADED) fail('graded count mismatch');
 
+/* ------------------------------------------------- no meso compounds */
+
+/* config.js meso: false (the teacher did not teach meso compounds this
+   year): no reaction the package shows or asks makes one, no wrong choice
+   draws one, and no student text names one. */
+if (CONFIG.meso === false) {
+  const rx = used.concat(quizRx);
+  PKG.STEPS.forEach((s) => (s.problems || []).concat(s.sort || []).forEach((r) => rx.push([r[0], r[1], s.id])));
+  for (const [a, k, where] of rx) {
+    if (ALKENES[a] && Add.analyse(alk(a), k).outcome === 'meso') fail(`${where}: ${a} + ${k} makes a meso compound (config.js meso: false)`);
+  }
+  const synOf = (f, where) => {
+    if (!f || typeof f !== 'object') return;
+    if (f.pair) f.pair.forEach((x) => synOf(x, where));
+    if (!f.syn) return;
+    const set = Add.syn(Add.analyse(alk(f.syn[0]), f.syn[1]));
+    /* a ring's cis product (cis-cyclohexane-1,2-diol) is named and seen as cis, and stays */
+    if (set.length === 1 && set[0].atoms.some((x, i) => Mol.isCentre(set[0], i)) && !/^cis-/.test(name(set[0])))
+      fail(`${where}: the syn product of ${f.syn.join(' + ')} drawn here is a meso compound`);
+  };
+  for (const k of Object.keys(QUIZZES)) for (const q of QUIZZES[k].pool) { synOf(q.fig, q.id); (Array.isArray(q.choices) ? q.choices : []).forEach((c) => synOf(c, q.id)); }
+  for (const k of Object.keys(PKG.PREDICT)) PKG.PREDICT[k].choices.forEach((c) => synOf(c, 'prediction ' + k));
+  for (const f of ['pkg.js', 'steps.js', 'quiz.js', 'words.js', 'chart.js']) {
+    const code = fs.readFileSync(path.join(src, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+    if (/meso/i.test((code.match(/'(?:[^'\\\n]|\\.)*'/g) || []).join(' '))) fail(`${f}: student text names a meso compound (config.js meso: false)`);
+  }
+}
+
 /* ------------------------------------------------------ vocabulary */
 
 const own = ['pkg.js', 'steps.js', 'quiz.js'].map((f) => fs.readFileSync(path.join(src, f), 'utf8')).join('\n');
