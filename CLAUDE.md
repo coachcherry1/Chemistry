@@ -237,6 +237,20 @@ script. Pages shows only `main`.
   (`chemdraw.py` drawings, `namer.py` IUPAC names, `overrides.py`). `molecules.json` is the source of truth for the
   molecule ids; do not re-run its `generate.py` unless the whole set is being replaced.
 
+## Locked team pages (`frq-lookup/`, `mc-followup/`)
+
+Two pages for the teacher's collaborative team, each a single `index.html` made in the teacher's private repository and
+locked with a team password: `frq-lookup/` (answers to the take-home FRQ packets) and `mc-followup/` (each student's
+follow-up packet from the AP midterm results: GradeCam exports in, printable packets out).
+
+- **Locked, by the teacher's decision (Dec 2026):** everything but the unlock box is encrypted (PBKDF2-SHA256, 600,000
+  rounds, AES-GCM). `mc-followup/index.html` holds the midterm's key and error map in that locked form. It is the one
+  exception to "the midterm is never committed": nothing of the midterm is readable without the password.
+- Replace either file only with one the teacher locked. Never commit a plaintext copy, the lock page, the source, a test
+  build or the password, and never ask for the password. Every copy stays in the history, locked with its own password.
+- `mc-followup/` reads class files in the browser and allows no network requests, so students' names never leave the
+  teacher's computer. Neither page is on the index page.
+
 ## Organic question bank (difficulty and filters)
 
 `organic-chemistry/question-bank/` holds about 100 questions per Klein chapter 2 to 11 (50 multiple choice, 50 free response), built by
@@ -984,7 +998,7 @@ not the full page.
   KI 9, GA 8, TH 8, ST 7: the first 45 in the midterm's mix, EQ 13, AB 8, KI 7, GA 6, TH 6, ST 5, and 15 more in v7), in the player of the teacher's Claude Chat retrieval-practice sets (the `retrieval-practice-scorm`
   skill) brought up to the house rules. Calculators allowed (today's exam allows one on both sections; "no calculator" on old papers).
 - **The midterm is never committed** (the repository is public): no exam text, answer key, item-by-item mapping or hashed
-  phrases of it. `tools/validate.js` checks copied wording against the two practice exams in the repository, and against the
+  phrases of it (the one exception, locked, is `mc-followup/index.html`: see **Locked team pages**). `tools/validate.js` checks copied wording against the two practice exams in the repository, and against the
   midterm only when `EXAM_TXT` names a plain-text copy kept outside the repository; the README records the last such check.
 - **Practice only (v3, the teacher):** the opening screen says it does not count toward the grade and that the first-try results
   show what to study; the results screen is "Practice complete", says it is not a grade and never says the best score is the one
