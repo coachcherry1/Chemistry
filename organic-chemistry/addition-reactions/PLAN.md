@@ -42,6 +42,13 @@ disagree, the answers win.
     it from the content that is assessable." Step 6 (cis or trans alkene) became "Either carbon, either face": a cis alkene's
     bridge opened at each carbon gives the two enantiomers. Anti vs syn stays. This holds for modules 4 to 6 as well: no syn
     addition to a trans alkene or OsO₄ on a cis alkene that would make a meso compound (`config.js` `meso: false`).
+16. **Module 4 as built (2026-12-20):** fourteen steps. Changes from the plan: the meso steps are gone (no step 9 "Meso, not a
+    pair"; step 10's OsO₄ on (Z)-but-2-ene is replaced by 1-methylcyclohexene's syn diol beside its anti diol), and meso is no
+    longer a prerequisite; step 5 (syn and the chirality centres) became the three builds inside "The OH goes where the B was"
+    (two centres, one, none); hydroboration is shown both ways round as a drawn picture and played as a mechanism, not in 3D;
+    the osmate ester and the ozonide are still pictures; ozonolysis has no diene; working backwards is a choice of three alkenes
+    for each set of pieces, not a drag. Module 3's checkpoint 2 lost a question that drew its own graded build's product (zip v3);
+    every validator now fails on that.
 
 ## What the course covers (from the teacher's marked copy of Klein, 4th edition, chapter 8)
 

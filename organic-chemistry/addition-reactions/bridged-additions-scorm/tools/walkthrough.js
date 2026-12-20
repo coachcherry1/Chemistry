@@ -52,7 +52,7 @@ const fakeLMS = () => {
   const page = await browser.newPage({ viewport: { width: 1366, height: 768 }, colorScheme: process.env.DARK ? 'dark' : 'light' });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const problems = [];
-  page.on('pageerror', (e) => problems.push('page error: ' + e.message));
+  page.on('pageerror', (e) => problems.push('page error: ' + e.message + ' ' + (e.stack || '').split('\n').slice(1, 4).join(' ')));
   page.on('console', (m) => { if (m.type() === 'error') problems.push('console: ' + m.text()); });
   await page.addInitScript(fakeLMS);
   await page.goto(URL);
@@ -184,7 +184,7 @@ const fakeLMS = () => {
     if (ans.locked) return;
     const B = '.builder >> nth=-1';
     const chip = (t) => page.click(`${B} >> .chip:text-is("${t}")`);
-    const PATHS = { cation: 'Through a carbocation', radical: 'With peroxides: no carbocation', bridge: 'Through a bridge' };
+    const PATHS = { cation: 'Through a carbocation', radical: 'With peroxides: no carbocation', bridge: 'Through a bridge', onestep: 'In one step' };
     if (wrongFirst && !graded && ans.st.path == null) {
       await chip(ans.a.path === 'cation' ? PATHS.radical : PATHS.cation);
       await bad('the wrong path');
@@ -214,6 +214,28 @@ const fakeLMS = () => {
     if (ans.a.mark2) await page.click(`${B} >> .seg[data-g="mark2"] .mini:text-is("${ans.a.mark2 === 'w' ? 'wedge' : 'dash'}")`);
     if (ans.a.enan) await page.click(`${B} >> .mini:text-is("+ enantiomer")`);
     await page.click(`${B} >> .b-check`);
+  }
+
+  async function buildLoop(kind) {
+    {
+      const n = await page.evaluate((k) => App.STEPS.find((x) => x.kind === k).problems.length, kind);
+      for (let i = 0; i < n; i++) {
+        /* worked decisions: one Show this step each, starting from the alkene */
+        const w = await page.evaluate(() => { const a = [...document.querySelectorAll('.builder')].pop().__api; return { worked: a.worked(), dec: a.decisions(), st: a.st }; });
+        if (w.worked && w.st.path != null) throw new Error('problem ' + (i + 1) + ': a worked problem must start from the alkene');
+        let shows = 0;
+        while (await page.$('.builder .b-show-step')) {
+          await page.click('.builder .b-show-step'); shows++;
+          if (!(await page.$$('.builder .b-why')).length) throw new Error('problem ' + (i + 1) + ': a shown step has no reason');
+          if (shows > 5) throw new Error('problem ' + (i + 1) + ': too many worked steps');
+        }
+        if (shows !== w.worked) throw new Error('problem ' + (i + 1) + ': ' + shows + ' steps shown, ' + w.worked + ' worked');
+        if (w.worked < w.dec) await build(i === 2, false);
+        await good('a right product');
+        const nb = await page.$('button:text-is("Next problem →")');
+        if (nb) await nb.click();
+      }
+    }
   }
 
   /* --------------------------------------------- step by step */
@@ -256,7 +278,8 @@ const fakeLMS = () => {
     /* ------------------------------------------------- module 1 */
     /* after the reload halfway, a step that is already finished is left as it is */
     const finished = await page.evaluate(() => !document.getElementById('next').disabled);
-    if (finished && ['addition', 'names', 'namepics', 'nature', 'naming', 'subst', 'temperature', 'polar', 'anti', 'either', 'three'].includes(kind)) return;
+    if (finished && ['addition', 'names', 'namepics', 'nature', 'naming', 'subst', 'temperature', 'polar', 'anti', 'either', 'three',
+      'syn', 'oxidation', 'water3', 'hydrogenation', 'ozone', 'backwards'].includes(kind)) return;
     /* ------------------------------------------------- module 3 */
     if (kind === 'polar') await setRange('.stage .panel .range-row .prog-range', 100);
     if (kind === 'bromonium') { await sayBacks(); await arrowsAll(); }
@@ -288,6 +311,60 @@ const fakeLMS = () => {
         await bad('a wrong product for a bridge');
         await page.click(`.three-cards .card >> nth=${i} >> .choice[data-choice="${i}"]`);
         await good('the right product');
+      }
+    }
+    /* ------------------------------------------------- module 4 */
+    if (kind === 'syn') { await setRange('.stage .panel .range-row .prog-range', 100); await page.waitForTimeout(40); }
+    if (kind === 'hbmech') { await sayBacks(); await arrowsAll(); }
+    /* cards answered until right: every choice in turn, a wrong one first where the card has one */
+    async function untilRight(cardSel, btnSel) {
+      const n = await page.$$eval(cardSel, (c) => c.length);
+      let wrongSeen = false;
+      for (let i = 0; i < n; i++) {
+        for (let t = 0; t < 4; t++) {
+          if (await page.$eval(`${cardSel} >> nth=${i}`, (c) => c.classList.contains('done'))) break;
+          await page.click(`${cardSel} >> nth=${i} >> ${btnSel} >> nth=${t}`);
+          if ((await fbClass()).includes('bad')) wrongSeen = true;
+        }
+        expect(await page.$eval(`${cardSel} >> nth=${i}`, (c) => c.classList.contains('done')), cardSel + ' card ' + (i + 1) + ' never finished');
+      }
+      expect(wrongSeen, cardSel + ': no wrong answer was tried');
+    }
+    if (kind === 'water3') await untilRight('.water-cards .card', 'button.choice, button.ghostbtn');
+    if (kind === 'backwards') await untilRight('.back-cards .card', 'button.choice');
+    if (kind === 'hydrogenation') {
+      await setRange('.stage .panel .range-row .prog-range', 100);
+      await page.waitForTimeout(40);
+      const BINS = ['A pair of enantiomers', 'One product, no chirality centre'];
+      const want = await page.evaluate(() => App.STEPS.find((x) => x.kind === 'hydrogenation').sort.map((r) => ({ racemic: 0, one: 1 })[Add.analyse(alk(r[0]), r[1]).outcome]));
+      for (let i = 0; i < want.length; i++) {
+        await page.click(`.sort-cards .card >> nth=${i} >> button:text-is("${BINS[1 - want[i]]}")`);
+        await bad('a wrong sort');
+        await page.click(`.sort-cards .card >> nth=${i} >> button:text-is("${BINS[want[i]]}")`);
+        await good('a right sort');
+      }
+    }
+    if (kind === 'ozone') {
+      const probs = await page.evaluate(() => App.STEPS.find((x) => x.kind === 'ozone').problems.map((p) => { const m = alk(p[0]), e = Add.alkene(m);
+        return { worked: p[2] === 'worked', a: e.a, other: m.atoms.findIndex((x, i) => x.el === 'C' && i !== e.a && i !== e.b) }; }));
+      for (let i = 0; i < probs.length; i++) {
+        const P = probs[i];
+        if (P.worked) await page.click('.stage button.primary:text-is("Show this step")');
+        else {
+          await page.click(`.stage .panel svg .m-pick[data-drop="${P.other}"]`);
+          await bad('a cut away from the C=C');
+          await page.click(`.stage .panel svg .m-pick[data-drop="${P.a}"]`);
+          await good('a cut at the C=C');
+          const rows = await page.$$eval('.cut-type', (r) => r.length);
+          expect(rows >= 1, 'no C=O to name after the cut');
+          for (let j = 0; j < rows; j++) {
+            await page.click(`.cut-type >> nth=${j} >> button.ghostbtn >> nth=0`);
+            if ((await fbClass()).includes('bad')) await page.click(`.cut-type >> nth=${j} >> button.ghostbtn >> nth=1`);
+            await good('a C=O named');
+          }
+        }
+        const nb = await page.$('button:text-is("Next problem →")');
+        if (nb) await nb.click();
       }
     }
     if (kind === 'addition') {
@@ -396,25 +473,7 @@ const fakeLMS = () => {
         await page.click(`.cards .card >> nth=${i} >> .choice[data-choice="0"]`);
       }
     }
-    if (kind === 'predict') {
-      const n = await page.evaluate(() => App.STEPS.find((x) => x.kind === 'predict').problems.length);
-      for (let i = 0; i < n; i++) {
-        /* worked decisions: one Show this step each, starting from the alkene */
-        const w = await page.evaluate(() => { const a = [...document.querySelectorAll('.builder')].pop().__api; return { worked: a.worked(), dec: a.decisions(), st: a.st }; });
-        if (w.worked && w.st.path != null) throw new Error('problem ' + (i + 1) + ': a worked problem must start from the alkene');
-        let shows = 0;
-        while (await page.$('.builder .b-show-step')) {
-          await page.click('.builder .b-show-step'); shows++;
-          if (!(await page.$$('.builder .b-why')).length) throw new Error('problem ' + (i + 1) + ': a shown step has no reason');
-          if (shows > 5) throw new Error('problem ' + (i + 1) + ': too many worked steps');
-        }
-        if (shows !== w.worked) throw new Error('problem ' + (i + 1) + ': ' + shows + ' steps shown, ' + w.worked + ' worked');
-        if (w.worked < w.dec) await build(i === 2, false);
-        await good('a right product');
-        const nb = await page.$('button:text-is("Next problem →")');
-        if (nb) await nb.click();
-      }
-    }
+    if (kind === 'predict' || kind === 'oxidation') await buildLoop(kind);
     if (['mechYours', 'shift', 'hydmech', 'paths'].includes(kind)) await arrowsAll();
     await sayBacks();
     if (kind === 'hydmech') { await page.click('button:text-is("Your turn →")').catch(() => {}); await arrowsAll(); }
@@ -458,7 +517,7 @@ const fakeLMS = () => {
           await page.click('.builder .b-check');
           await bad('a wrong graded build');
           wrongCount++; firstWrongDone = true;
-          await page.click(`.builder >> .chip:text-is("${({ cation: 'Through a carbocation', radical: 'With peroxides: no carbocation', bridge: 'Through a bridge' })[path2]}")`);
+          await page.click(`.builder >> .chip:text-is("${({ cation: 'Through a carbocation', radical: 'With peroxides: no carbocation', bridge: 'Through a bridge', onestep: 'In one step' })[path2]}")`);
         }
         await build(false, true);
       }

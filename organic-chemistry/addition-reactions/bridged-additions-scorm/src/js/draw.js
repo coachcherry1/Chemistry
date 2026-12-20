@@ -298,11 +298,26 @@ var Draw = (function () {
 
     /* lettered badges (the carbons a shift could come from) */
     if (opts.letters) {
+      var badges = [];
       Object.keys(opts.letters).forEach(function (i) {
         if (!P[i]) return;
         var d = freeDir(+i);
         var off = labels[i] ? 26 : 20;
         var x = P[i][0] + d[0] * off, y = P[i][1] + d[1] * off;
+        /* two lettered atoms side by side: the second badge turns away from the first */
+        var clash = function (px, py) { return badges.some(function (b) { return Math.hypot(b[0] - px, b[1] - py) < 26; }); };
+        if (clash(x, y)) {
+          var used = (L.adj[+i] || []).filter(function (q) { return P[q.j]; }).map(function (q) { return Math.atan2(P[q.j][1] - P[i][1], P[q.j][0] - P[i][0]); });
+          var bestA = null, bestS = -1;
+          for (var k = 0; k < 16; k++) {
+            var a = -Math.PI + k * Math.PI / 8, px = P[i][0] + Math.cos(a) * off, py = P[i][1] + Math.sin(a) * off;
+            if (clash(px, py)) continue;
+            var sc = used.length ? Math.min.apply(null, used.map(function (u) { var t = Math.abs(a - u) % (2 * Math.PI); return t > Math.PI ? 2 * Math.PI - t : t; })) : 1;
+            if (sc > bestS) { bestS = sc; bestA = a; }
+          }
+          if (bestA != null) { x = P[i][0] + Math.cos(bestA) * off; y = P[i][1] + Math.sin(bestA) * off; }
+        }
+        badges.push([x, y]);
         var gb = el('g', { class: 'm-letter' }, gl);
         el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 11 }, gb);
         el('text', { x: x.toFixed(1), y: (y + 5).toFixed(1), 'text-anchor': 'middle' }, gb, String(opts.letters[i]));

@@ -180,11 +180,11 @@ Draws 5: one from each core group (b-build-halo / b-build-oxy / b-build-diol / b
   - Not: 2-bromo-2-methylpentan-3-ol. The OH is on the less substituted carbon. Water opens the bridge at the more substituted carbon, the one with the larger δ+.
   - Not: 2,3-dibromo-2-methylpentane (both enantiomers, in equal amounts). Two Br: that is Br₂ without water. In water, water opens the bridge.
   - Not: (S)-3-bromo-2-methylpentan-2-ol. Only one enantiomer? The bridge forms on either face equally, so both form.
-- **b-product-oxy** What does 4-methylpent-1-ene give with 1) Hg(OAc)₂, H₂O 2) NaBH₄? [Picture: 4-methylpent-1-ene.]
-  - Answer: **4-methylpentan-2-ol (both enantiomers, in equal amounts)**. Markovnikov OH on C2, H on C1, no rearrangement: both enantiomers of 4-methylpentan-2-ol.
-  - Not: 4-methylpentan-1-ol. OH on C1 is anti-Markovnikov. Water opens the mercurinium ion at the more substituted carbon, C2.
-  - Not: (S)-4-methylpentan-2-ol. Only one enantiomer? C2 is a new chirality centre and is made both ways equally.
-  - Not: 1-bromo-4-methylpentan-2-ol (both enantiomers, in equal amounts). That has a Br: Br₂ in water. Hg(OAc)₂ and NaBH₄ add H and OH.
+- **b-product-oxy** What does hept-1-ene give with 1) Hg(OAc)₂, H₂O 2) NaBH₄? [Picture: hept-1-ene.]
+  - Answer: **heptan-2-ol (both enantiomers, in equal amounts)**. Markovnikov OH on C2, H on C1, no rearrangement: both enantiomers of heptan-2-ol.
+  - Not: heptan-1-ol. OH on C1 is anti-Markovnikov. Water opens the mercurinium ion at the more substituted carbon, C2.
+  - Not: (S)-heptan-2-ol. Only one enantiomer? C2 is a new chirality centre and is made both ways equally.
+  - Not: 1-bromoheptan-2-ol (both enantiomers, in equal amounts). That has a Br: Br₂ in water. Hg(OAc)₂ and NaBH₄ add H and OH.
 - **b-product-diol** Which picture shows what (Z)-hex-2-ene gives with 1) RCO₃H 2) H₃O⁺? [Picture: (Z)-hex-2-ene.]
   - Answer: **hexane-2,3-diol (both enantiomers, in equal amounts)**. Anti dihydroxylation: one OH on a wedge, the other on a dash, and both enantiomers of hexane-2,3-diol.
   - Not: hexane-2,3-diol (both enantiomers, in equal amounts) (the syn product). Both OH on one face: syn. Water opens the protonated epoxide from the back side: anti, one OH on a wedge and one on a dash.

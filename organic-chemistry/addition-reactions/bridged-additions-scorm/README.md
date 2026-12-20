@@ -79,7 +79,7 @@ stylesheet and the four tools are the same in all of them (each validator checks
   `builder.js`; `Viz.polarize`, `Viz.opening` (3D) and `Viz.crowd` in `viz.js`; the `bridged`, `epoxide` and `syn` figures in
   `app.js`; ring diols in `name.js`; bridges pinned to the alkene's frame in `layout.js`; ten words in `words.js`; the
   chart's four rows; two alkenes in `alkenes.js`.
-- This package: `config.js` (ids, save key `addition-m3-bridge-state`, SCHEMA 2), `pkg.js` (steps, predictions, intro,
+- This package: `config.js` (ids, save key `addition-m3-bridge-state`, SCHEMA 3), `pkg.js` (steps, predictions, intro,
   lesson reactions, words), `steps.js` (the renderers), `quiz.js` (the checkpoints). SCORM identifiers `BRIDGEADD_*`.
 
 ## Checks (run in this folder before every commit)

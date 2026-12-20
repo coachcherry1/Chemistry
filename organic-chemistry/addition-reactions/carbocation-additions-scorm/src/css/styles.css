@@ -1217,3 +1217,30 @@ td.later-pic { opacity: 0.85; }
 .three-cards .q-choices.figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .three-cards .q-choices.figs .choice { padding: 4px; min-height: 0; }
 .three-cards .q-choices.figs svg { max-height: 96px; width: 100%; }
+
+/* module 4: one step */
+.together, .hbways, .metal { width: 100%; max-width: 560px; height: auto; display: block; margin: 0 auto; }
+.bh, .osmate { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto; }
+.sp-atom.o circle { fill: #d0453a; }
+.sp-atom.o text, .sp-atom.b text, .sp-atom.os text { fill: #fff; }
+.sp-atom.b circle { fill: #c97a7a; }
+.sp-atom.os circle { fill: #4f7f8f; }
+.lobe.empty { fill: none; stroke: var(--lobe-ink, #2b6f9e); stroke-width: 1.6; stroke-dasharray: 4 3; }
+.clash { fill: rgba(179, 38, 30, 0.18); stroke: var(--bad); stroke-width: 2; }
+.sp-lab.bad { fill: var(--bad); }
+.pt { fill: #b9c0c7; stroke: #6d757d; stroke-width: 1.2; }
+.word-pics svg.together, .word-pics svg.metal, .word-pics svg.bh, .word-pics svg.osmate, .word-pics svg.hbways { width: 100%; max-height: 180px; }
+/* a mechanism step in a word card (concerted): large enough to read its arrows */
+.word-pics:has(svg.arrow-svg) { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.word-pics svg.arrow-svg, .word-card.small .word-pics svg.arrow-svg { width: 100%; max-height: 200px; }
+.word-pics:has(.fig-rxn.two-line) { grid-template-columns: 1fr; }
+.word-pics .fig-rxn.two-line { justify-content: center; }
+.word-pics .fig-rxn.two-line .reagent-text { white-space: pre; }
+.word-pics .fig-rxn.two-line .mol-card svg.mol { max-height: 96px; }
+/* module 4: six water cards, two to a row; their picture choices side by side */
+.cards.water-cards { grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); }
+.water-cards .q-choices.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.water-cards .q-choices.figs .choice svg.mol { max-height: 90px; }
+/* module 4's pictures in a word card: full width, readable */
+.word-pics svg.metal, .word-pics svg.cycle, .word-pics svg.together, .word-pics svg.osmate,
+.word-card.small .word-pics svg.metal, .word-card.small .word-pics svg.cycle { width: 100%; max-height: 180px; }

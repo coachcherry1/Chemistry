@@ -338,7 +338,9 @@ var Add = (function () {
         out.centres = [];
         out.outcome = 'pieces';
         out.regio = 'none';
-        out.name = out.pieces.map(function (q) { return Name.name(q); }).join(' and ');
+        var pn = out.pieces.map(function (q) { return Name.name(q); });
+        /* a symmetric alkene gives the same piece twice */
+        out.name = pn.length === 2 && pn[0] === pn[1] ? 'two molecules of ' + pn[0] : pn.join(' and ');
         return out;
       }
       /* gm on the more substituted carbon: for BH₃ the H, so the OH ends on

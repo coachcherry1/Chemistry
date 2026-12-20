@@ -43,7 +43,11 @@ var ALKENES = {
   etp1:      { smiles: 'C=C(CC)CCC', name: '2-ethylpent-1-ene' },
   /* module 3: anti addition to cis and trans alkenes */
   hex3Z:     { smiles: 'CC/C=C\\CC', name: '(Z)-hex-3-ene' },
-  oct4Z:     { smiles: 'CCC/C=C\\CCC', name: '(Z)-oct-4-ene' }
+  oct4Z:     { smiles: 'CCC/C=C\\CCC', name: '(Z)-oct-4-ene' },
+  /* module 4: syn additions that make chirality centres without a mirror plane */
+  emch:      { smiles: 'CCC1=C(C)CCCC1', name: '1-ethyl-2-methylcyclohexene' },
+  m3h3E:     { smiles: 'CC/C(C)=C/CC', name: '(E)-3-methylhex-3-ene' },
+  pch:       { smiles: 'CCCC1=CCCCC1', name: '1-propylcyclohexene' }
 };
 
 function alk(id) {

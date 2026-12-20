@@ -119,7 +119,11 @@ var Chart = (function () {
     { mod: 3, reagents: 'Br₂ or Cl₂', name: 'Halogenation', adds: 'X and X', path: 'bridge (halonium ion)', regio: 'none to choose', faces: 'anti', rearr: 'no' },
     { mod: 3, reagents: 'Br₂ or Cl₂, H₂O', name: 'Halohydrin formation', adds: 'X and OH', path: 'bridge (halonium ion)', regio: 'OH to the more substituted carbon', faces: 'anti', rearr: 'no' },
     { mod: 3, reagents: '1) Hg(OAc)₂, H₂O  2) NaBH₄', name: 'Oxymercuration-demercuration', adds: 'H and OH', path: 'bridge (mercurinium ion)', regio: 'Markovnikov', faces: 'either face', rearr: 'no' },
-    { mod: 3, reagents: '1) RCO₃H  2) H₃O⁺', name: 'Anti dihydroxylation', adds: 'OH and OH', path: 'bridge (protonated epoxide)', regio: 'none to choose', faces: 'anti', rearr: 'no' }
+    { mod: 3, reagents: '1) RCO₃H  2) H₃O⁺', name: 'Anti dihydroxylation', adds: 'OH and OH', path: 'bridge (protonated epoxide)', regio: 'none to choose', faces: 'anti', rearr: 'no' },
+    { mod: 4, reagents: '1) BH₃·THF  2) H₂O₂, NaOH', name: 'Hydroboration-oxidation', adds: 'H and OH', path: 'one step', regio: 'anti-Markovnikov (OH to the less substituted carbon)', faces: 'syn', rearr: 'no' },
+    { mod: 4, reagents: 'H₂ with Pt, Pd or Ni', name: 'Catalytic hydrogenation', adds: 'H and H', path: 'one step', regio: 'none to choose', faces: 'syn', rearr: 'no' },
+    { mod: 4, reagents: '1) OsO₄  2) NaHSO₃, H₂O (or cold KMnO₄, NaOH)', name: 'Syn dihydroxylation', adds: 'OH and OH', path: 'one step', regio: 'none to choose', faces: 'syn', rearr: 'no' },
+    { mod: 4, reagents: '1) O₃  2) DMS', name: 'Ozonolysis', adds: 'cuts the C=C: a C=O on each carbon', path: 'one step', regio: 'none to choose', faces: 'none: the C=C is cut', rearr: 'no' }
   ];
 
   function cards(mod) {

@@ -616,6 +616,7 @@ var App = (function () {
     if (spec.products) {
       var pa = alk(spec.products[0]);
       var an = Add.analyse(pa, spec.products[1]);
+      if (an.pieces) return piecesCard(an, pa, cls, spec.noName);
       return productCard(an.isomers, { cls: cls, name: spec.name || (spec.noName ? ' ' : null), ref: frame(pa) });
     }
     if (spec.syn) {
@@ -632,8 +633,9 @@ var App = (function () {
         /* the product with no configuration, the carbon that got the group marked */
         var mk = {}; if (spec.mark) mk[an2.at] = 'hot';
         prods = [molCard(Add.plain(an2.product), { draw: { ref: frame(m), hot: mk } })];
-      } else if (spec.product) prods = [productCard(an2.isomers, { ref: frame(m) })];
-      return h('div', { class: 'rxn fig-rxn' }, [molCard(m), h('div', { class: 'yields' }, [h('span', { class: 'reagent-text', text: R.text })])].concat(prods));
+      } else if (spec.product) prods = [an2.pieces ? piecesCard(an2, m) : productCard(an2.isomers, { ref: frame(m) })];
+      /* a two-step reagent (two lines) needs the width: a word card stacks its example and non-example */
+      return h('div', { class: 'rxn fig-rxn' + (R.text.indexOf('\n') >= 0 ? ' two-line' : '') }, [molCard(m), h('div', { class: 'yields' }, [h('span', { class: 'reagent-text', text: R.text })])].concat(prods));
     }
     if (spec.cation) {
       var am = alk(spec.cation[0]);
@@ -674,6 +676,22 @@ var App = (function () {
       lp: spec.mechStyle ? true : null, ref: spec.iso ? frame(alk(spec.iso[0])) : null });
     if (spec.noName) return s;
     return h('figure', { class: 'mol-card' }, [s, h('figcaption', { class: 'name', text: nm })]);
+  }
+
+  /* Ozonolysis: the pieces side by side, each drawn where its atoms were in
+     the alkene's frame (q.back maps a piece's atoms to the alkene's). */
+  function pieceRef(q, fr) {
+    var ref = {};
+    Object.keys(q.back || {}).forEach(function (i) { if (q.back[i] != null && fr[q.back[i]]) ref[i] = fr[q.back[i]]; });
+    return Object.keys(ref).length >= 2 ? ref : null;
+  }
+  function piecesCard(an, m, cls, noName) {
+    var fr = frame(m), row = h('div', { class: 'iso-row' });
+    an.pieces.forEach(function (q, i) {
+      if (i) row.appendChild(h('span', { class: 'plus', text: '+' }));
+      row.appendChild(Draw.mol(q, { ref: pieceRef(q, fr), label: 'Bond-line formula of ' + Name.name(q), cls: cls }));
+    });
+    return h('figure', { class: 'mol-card' }, [row, noName ? null : h('figcaption', { class: 'name', text: an.name })]);
   }
 
   /* the name of a bridge: bromonium ion, chloronium ion, mercurinium ion, protonated epoxide */
@@ -1100,7 +1118,7 @@ var App = (function () {
     h: h, say: say, panel: panel, capFirst: capFirst, predictCard: predictCard, predictPanel: predictPanel, reveal: reveal, verdict: verdict,
     chipRow: chipRow, def: def, molCard: molCard, productCard: productCard, rxn: rxn, slider: slider, viewerBox: viewerBox, energyBox: energyBox,
     arrowBox: arrowBox, playBox: playBox, chainBox: chainBox, choiceRow: choiceRow, showArea: showArea, shuffle: shuffle, rng: rng, hash: hash,
-    figure: figure, figureText: figureText, wordCard: wordCard, sayBack: sayBack, frame: frame, reagentOf: reagentOf,
+    figure: figure, figureText: figureText, wordCard: wordCard, piecesCard: piecesCard, pieceRef: pieceRef, sayBack: sayBack, frame: frame, reagentOf: reagentOf,
     complete: complete, progress: progress, persist: persist,
     stage: function () { return el.stage; },
     seed: function () { return state.seed; },

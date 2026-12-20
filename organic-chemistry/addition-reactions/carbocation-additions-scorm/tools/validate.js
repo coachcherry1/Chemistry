@@ -151,6 +151,26 @@ for (const k of Object.keys(QUIZZES)) {
     if (q.check && q.check.product) quizRx.push([q.check.product[0], q.check.product[1], q.id]);
   }
 }
+/* a graded build's product is never drawn by another question of its checkpoint (it would give the answer away) */
+for (const k of Object.keys(QUIZZES)) {
+  const shows = (q) => {
+    const out = [];
+    const walk = (f) => {
+      if (!f || typeof f !== 'object') return;
+      if (f.pair) f.pair.forEach(walk);
+      if (f.products) out.push(f.products[0] + '+' + f.products[1]);
+      if (f.iso) out.push(f.iso[0] + '+' + f.iso[1]);
+      if (f.rxn && f.product) out.push(f.rxn[0] + '+' + f.rxn[1]);
+    };
+    walk(q.fig);
+    (Array.isArray(q.choices) ? q.choices : []).forEach(walk);
+    if (q.check && q.check.product) out.push(q.check.product.join('+'));
+    return out;
+  };
+  for (const b of QUIZZES[k].pool.filter((q) => q.type === 'build')) {
+    for (const q of QUIZZES[k].pool) if (q !== b && shows(q).includes(b.alk + '+' + b.reagent)) fail(`${q.id} draws the product that ${b.id} asks for`);
+  }
+}
 const lessonKey = new Set(PKG.LESSON.map((r) => r[0] + '+' + r[1]));
 /* reactions a figure only shows as a word-card example are fine; questions must be new */
 for (const [a, k, where] of quizRx) {
@@ -257,6 +277,18 @@ PKG.STEPS.forEach((s) => {
     const m = Mol.parse(c.smiles);
     if (!m.bonds.some((b) => b.order === 2 && m.atoms[b.a].el === 'C' && m.atoms[b.b].el === 'C')) fail(`${s.id}: ${c.name} has no C=C`);
   });
+  /* module 4: each alkene to find from its pieces is the only one of its card that gives them */
+  if (s.kind === 'backwards') s.cards.forEach((c, n) => {
+    const want = Add.analyse(alk(c[0]), 'O3').pieces;
+    c.slice(1).forEach((x) => { if (Add.sameSet(Add.analyse(alk(x), 'O3').pieces, want)) fail(`${s.id} card ${n + 1}: ${x} gives the same pieces as ${c[0]}`); });
+  });
+  /* module 4: an alcohol wanted is made by its reagents only; a product asked has a different picture from the others */
+  if (s.kind === 'water3') s.cards.forEach((c, n) => {
+    const W = ['BH3', 'HgOAc', 'H3O'], mine = Add.analyse(alk(c[0]), c[1]).isomers;
+    const same = W.filter((k) => Add.sameSet(Add.analyse(alk(c[0]), k).isomers, mine));
+    if (c[2] === 'r' && same.length !== 1) fail(`${s.id} card ${n + 1}: ${same.join(' and ')} make the same alcohol`);
+    if (c[2] === 'p' && same.length === W.length) fail(`${s.id} card ${n + 1}: every reagent makes the same alcohol`);
+  });
   if (s.kind === 'names' && s.order.slice().sort().join() !== Add.ADDS.map((a) => a.id).sort().join()) fail(`${s.id}: the six names, each once`);
 });
 
@@ -321,6 +353,19 @@ for (const k of Object.keys(QUIZZES)) {
       if (q.choices[0].split(' ').length > 3 && L[0] >= Math.max(...L.slice(1))) fail(`${q.id}: the right answer is the longest choice`);
     }
     if (q.check && q.check.product) checkProduct(q.id, q.choices, 0, q.check.product);
+    if (q.check && q.check.outcomeOf) {
+      /* choice 0 names what this reaction gives: one product, or a racemic mixture */
+      const [a, k, want] = q.check.outcomeOf, o = Add.analyse(alk(a), k).outcome;
+      if (o !== want) fail(`${q.id}: ${a} + ${k} gives ${o}, keyed ${want}`);
+    }
+    if (q.check && q.check.backwards) {
+      /* choice 0 (an alkene) is the one ozonolysis cuts into the pieces drawn, no other is */
+      const want = Add.analyse(alk(q.check.backwards), 'O3').pieces;
+      q.choices.forEach((c, i) => {
+        const got = Add.analyse(alk(c.alk), 'O3').pieces;
+        if ((i === 0) !== Add.sameSet(got, want)) fail(`${q.id}: choice ${i} ${i === 0 ? 'is not' : 'is also'} the alkene cut into those pieces`);
+      });
+    }
     if (q.check && q.check.pairOf) {
       q.choices.forEach((c, i) => {
         const n = Add.analyse(alk(c.rxn[0]), c.rxn[1]).isomers.length;

@@ -6,7 +6,7 @@ var CONFIG = {
   mod: 3,
   title: 'Addition Reactions 3: Through a Bridge',
   store: 'addition-m3-bridge-state',
-  schema: 2,
+  schema: 3,
   minutes: 40,
   /* the paths the builder offers in this module */
   paths: ['cation', 'bridge', 'radical'],

@@ -394,7 +394,7 @@ var AMech = (function () {
       species: [
         { mol: m.clone(), opts: { mech: true, ref: frame } },
         /* the B over the less substituted carbon, one H pointing down at the other */
-        { mol: bh.mol, opts: { mech: true, orient: [0, hM, -30] }, anchor: { sp: 0, atom: lAt, dx: 0.05, dy: 1.45, me: 0 } }
+        { mol: bh.mol, opts: { mech: true, orient: [0, hM, -30] }, anchor: { sp: 0, atom: lAt, dx: 0.05, dy: 1.75, me: 0 } }
       ],
       arrows: [
         { from: [pi], to: [K.ak(1, 0)], pattern: PAT.nuc },

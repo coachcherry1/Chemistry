@@ -69,6 +69,7 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `organic-chemistry/addition-reactions/alkenes-addition-scorm/` | Klein 8.1 to 8.4, module 1 of 6: what an addition is (HBr adding across ethylene, the π lobes shrinking as two σ bonds grow, then backwards), the six additions named for what they add (words to picture and picture to words), alkenes in everyday things, naming alkenes in Klein's steps (worked, faded, alone), the degree of substitution, temperature and ΔG = ΔH − TΔS (bars and a box of molecules), the π bond's first attack and the three paths (about 25 min) |
 | `organic-chemistry/addition-reactions/carbocation-additions-scorm/` | Klein 8.5 to 8.6, module 2 of 6: HX, HBr with peroxides and acid-catalyzed hydration, through a carbocation: Markovnikov by the more stable carbocation (a race over two hills), Mechanisms 8.1 and 8.2 worked, faded and alone, either face in 3D, hydride and methyl shifts, dilute or concentrated acid, the product builder, word cards (about 35 min). The unit's plan is `organic-chemistry/addition-reactions/PLAN.md` |
 | `organic-chemistry/addition-reactions/bridged-additions-scorm/` | Klein 8.7, 8.10 and 8.11, module 3 of 6: Br₂ and Cl₂, halohydrins, oxymercuration-demercuration and anti dihydroxylation, through a bridge: the puzzle a carbocation cannot explain (only trans), Br₂ polarized by the π bond, the bromonium ion's three arrows worked, faded and alone, back-side opening in 3D (anti), a cis alkene's bridge opened at either carbon (both enantiomers; no meso compounds), water among the bridges, the mercurinium ion beside H₃O⁺ rearranging, the protonated epoxide, three bridges matched, carbocation-or-bridge builds (about 40 min) |
+| `organic-chemistry/addition-reactions/onestep-additions-scorm/` | Klein 8.8, 8.9, 8.12 and 8.13, module 4 of 6: hydroboration-oxidation, catalytic hydrogenation, syn dihydroxylation and ozonolysis, in one step: syn beside anti (two O atoms onto one face, a bridge opened from below), B δ+ and H δ− (electronegativity, with sterics), hydroboration's two arrows worked, faded and alone, the OH where the B was, three ways to add water on one alkene, H₂ on a metal, OsO₄'s syn diol beside the peroxy acid's anti diol, cutting a C=C into two C=O and working backwards, every path mixed on the builder (about 40 min) |
 
 **Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, the addition-reactions packages, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages and the AP midterm review contains em
 dashes (the Lewis, resonance and drawing-tool validators allow them). The mass spec, IR + mass spec, NMR,
@@ -550,13 +551,13 @@ not the full page.
 - **Files:** `chem.js`, `scenes.js`, `judge.js`, `render.js`, `arrows.js`, `energy.js`, `picker.js`, `quiz.js`, `scorm.js`,
   `app.js`, `steps1.js` (Parts 1-2), `steps2.js` (Parts 3-4).
 
-## addition-reactions unit (Klein chapter 8; six modules, modules 1 (zip v2, SCHEMA 1), 2 (zip v3, SCHEMA 2) and 3 (zip v2, SCHEMA 2) built)
+## addition-reactions unit (Klein chapter 8; six modules, modules 1 (zip v2, SCHEMA 1), 2 (zip v3, SCHEMA 2), 3 (zip v3, SCHEMA 3) and 4 (zip v1, SCHEMA 1) built)
 
 - **The plan** is `organic-chemistry/addition-reactions/PLAN.md` (approved with the teacher's answers at its top; they win).
   Six packages: 1 alkenes and addition (8.1 to 8.4), 2 through a carbocation (8.5, 8.6), 3 through a bridge (8.10, 8.7,
   8.11), 4 in one step (8.8, 8.9, 8.12, 8.13), 5 predicting products and synthesis (8.14, 8.15), 6 a mixed test review of
-  chapters 7 and 8 (counted). Modules 1 (`alkenes-addition-scorm/`), 2 (`carbocation-additions-scorm/`) and 3
-  (`bridged-additions-scorm/`) are built.
+  chapters 7 and 8 (counted). Modules 1 (`alkenes-addition-scorm/`), 2 (`carbocation-additions-scorm/`), 3
+  (`bridged-additions-scorm/`) and 4 (`onestep-additions-scorm/`) are built.
 - **The teacher's organizing idea: carbocation, bridge or one step.** Modules follow the intermediate, not Klein's section
   order; `chart.js` draws the three-path chart (a drawer on every step, filled to the current module) and the builder asks
   the path first. HBr with peroxides is the one exception (no carbocation, anti-Markovnikov, radicals left to chapter 10).
@@ -633,6 +634,28 @@ not the full page.
   cross the bridge; the teacher's note on 1-ethylcyclohexene's protonated epoxide), and re-places a branch left squeezed (under 75°) in an opened bridge's corner,
   so the opened product keeps the alkene's frame and anti shows as wedge and dash. The deprotonation after a water opening is
   laid out from the bridge and the water's spot, as the played opening is.
+  **Zip v3 (Dec 2026):** checkpoint 2's `b-product-oxy` drew the product its graded build `b-build-oxy` asks for (both
+  4-methylpent-1-ene with Hg(OAc)₂); it now asks about hept-1-ene. Every validator in the unit fails when a question draws the
+  product of a graded build in its own checkpoint.
+- **Module 4 (in one step):** 14 steps in 2 parts; 9 graded (4 + 5) from 25; six words (syn addition, hydroboration-oxidation,
+  catalytic hydrogenation, heterogeneous catalyst, syn dihydroxylation, ozonolysis) and `concerted` added as a module 0 word;
+  core groups as in module 2 (checkpoint 1's drawing is hydroboration's two arrows). SCORM ids `ONESTEPADD_*`, save key
+  `addition-m4-onestep-state`, builder paths cation, bridge, onestep, radical. **The model:** reagents `BH3`, `H2`, `OsO4`,
+  `KMnO4` (syn: `gl` on the less substituted carbon, `gm` on the other, both on one face, `Add.synProduct`) and `O3` (`cleave`:
+  `Add.ozonolysis` gives the pieces, each with `back`, its atoms' places in the alkene, so `U.piecesCard` draws them in the
+  alkene's frame; a symmetric alkene's name is "two molecules of ..."). `AMech.hydroboration` is one scene of two arrows (π to
+  B through the less substituted carbon, a B–H pair with its H to the other, `via` so `play.js` moves the H); `AMech.oxidize`
+  turns the alkylborane's B into OH in place (shown, not drawn; Klein's oxidation mechanism is out of scope). The validator plays
+  every hydroboration and checks the oxidized product, syn included, and 29 of Klein's examples. **Teacher's choices kept:** no
+  meso (1-methylcyclohexene's syn diol beside its anti diol replaces OsO₄ on (Z)-but-2-ene; the plan's "Meso, not a pair" step is
+  dropped); hydroboration by B and H electronegativity (H 2.1, B 2.0), with sterics; the osmate ester and the ozonide shown, not
+  drawn. **Ozonolysis step:** click a carbon of the C=C to cut it, the cut pieces drawn with their ends marked, then the pieces
+  with an O on each and each new C=O lettered beside its O (badges never overlap: `draw.js` turns a second badge away from the
+  first), aldehyde or ketone for each. **Step kinds:** `syn`, `boron`, `hbmech`, `oxidation` (predict, then three builds),
+  `water3` (BH₃, Hg(OAc)₂ and H₃O⁺ on one alkene, then six cards: `p` reagents to product, `r` product to reagents; the
+  validator checks an `r` card's alcohol comes from its reagents only), `hydrogenation` (slider, then a sort), `osmium`, `ozone`,
+  `backwards` (the validator checks each card's alkene is the only one giving its pieces), `predict`. Questions may carry
+  `check: { outcomeOf: [alk, key, 'one' | 'racemic'] }` and `check: { backwards: alk }`.
 
 ## buffer-beaker-demo (zip v1; the teacher's smartboard tool, no score)
 

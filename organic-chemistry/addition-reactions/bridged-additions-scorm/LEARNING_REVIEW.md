@@ -1,5 +1,11 @@
 # Learning review
 
+## 2026-12-20: zip v3 (SCHEMA 3), one checkpoint question replaced
+
+- **2. Cognitive science (calibration):** checkpoint 2 could draw both the graded build of 4-methylpent-1-ene with Hg(OAc)₂
+  and a choice question whose answer drew that same product, so one question gave the other away. The choice question now asks
+  about hept-1-ene, and every package's validator fails if a question draws the product a graded build of its checkpoint asks for.
+
 ## 2026-12-19: the teacher's notes on zip v1, built into zip v2 (SCHEMA 2)
 
 - **1. Novice:** meso compounds were not taught this year (the teacher), so a student could not answer the warm-up card,

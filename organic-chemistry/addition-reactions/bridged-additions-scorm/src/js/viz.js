@@ -23,6 +23,13 @@
  *                  groups swing over (anti addition)
  *   crowd(spec)    a bromonium ion in water: far more H₂O than Br⁻, and the
  *                  larger δ+ on the more substituted carbon
+ *   together(spec) syn beside anti: two groups from one face, a bridge opened
+ *                  from the other
+ *   bh()           the B–H bond: δ+ B, δ− H, B's empty p orbital
+ *   hbWays()       hydroboration's step both ways round: δ+ held well and
+ *                  room for B, or δ+ held poorly and a clash
+ *   metal(spec)    H₂ split on a metal, the alkene flat on it, two H from below
+ *   osmate()       the cyclic osmate ester on one face
  *
  * Every count, label and product comes from the model (add.js); with
  * reduced motion each shows its end state instead of moving.
@@ -194,7 +201,8 @@ var Viz = (function () {
 
   function cycle() {
     var W = 320, H = 190;
-    var s = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'cycle', role: 'img',
+    /* wide enough for the step labels that run out past the nodes */
+    var s = svg('svg', { viewBox: '-72 0 ' + (W + 144) + ' ' + H, class: 'cycle', role: 'img',
       'aria-label': 'H₃O⁺ gives its H⁺ to the alkene in step 1, making the carbocation; water attacks it in step 2, making the oxonium ion; in step 3 water takes the H⁺ back, making H₃O⁺ again.' });
     var defs = svg('defs', null, s);
     var mk = svg('marker', { id: 'cycHead', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
@@ -704,6 +712,193 @@ var Viz = (function () {
     return root;
   }
 
+  /* ===================================================== module 4 */
+
+  /* ------------------------------------------- syn or anti, side by side */
+
+  /* Left: in one step both new groups come down on the same face (syn).
+     Right: a bridge on top, opened from below (anti). draw(p): 0 apart, 1 added. */
+  function together(spec) {
+    spec = spec || {};
+    var W = 560, H = 272;
+    var root = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'together', role: 'img',
+      'aria-label': 'Left: in one step, both new O atoms come down onto the top face of the C=C together: syn addition. Right: through a bridge, the Br bridge sits on top and the second Br comes in from below: anti addition.' });
+    var layer = svg('g', null, root);
+    function side(ox, groups, p) {
+      var ca = [ox + 95, 150], cb = [ox + 165, 150];
+      piCloud(layer, ca, cb, 1 - smooth((p - 0.2) / 0.6));
+      svg('line', { x1: ca[0], y1: ca[1], x2: cb[0], y2: cb[1], class: 'sp-sigma' }, layer);
+      /* the new and bridging bonds first, so the atoms sit on top of them */
+      var at = groups.map(function (g) { return [lerp(g.from[0], g.to[0], smooth(p)), lerp(g.from[1], g.to[1], smooth(p))]; });
+      groups.forEach(function (g, i) {
+        var q = at[i];
+        if (p > 0.6) svg('line', { x1: g.c[0], y1: g.c[1], x2: q[0], y2: q[1], class: 'sp-bond new' + (p < 0.95 ? ' forming' : '') }, layer);
+        if (g.bridge && p < 0.6) {
+          svg('line', { x1: ca[0], y1: ca[1], x2: q[0], y2: q[1], class: 'sp-bond' }, layer);
+          svg('line', { x1: cb[0], y1: cb[1], x2: q[0], y2: q[1], class: 'sp-bond' + (p > 0.3 ? ' breaking' : '') }, layer);
+        }
+      });
+      [[ca, -1], [cb, 1]].forEach(function (x) {
+        [-1, 1].forEach(function (dy) {
+          var q = [x[0][0] + x[1] * 46, x[0][1] + dy * 22];
+          svg('line', { x1: x[0][0], y1: x[0][1], x2: q[0], y2: q[1], class: 'sp-bond' }, layer);
+          atom(layer, q, 'H', 'h');
+        });
+        atom(layer, x[0], 'C', 'c');
+      });
+      groups.forEach(function (g, i) { atom(layer, at[i], g.el, g.cls, 'arriving'); });
+      return { ca: ca, cb: cb };
+    }
+    function draw(p) {
+      layer.innerHTML = '';
+      side(0, [{ el: 'O', cls: 'o', from: [95, 46], to: [95, 92], c: [95, 150] }, { el: 'O', cls: 'o', from: [165, 46], to: [165, 92], c: [165, 150] }], p);
+      side(280, [{ el: 'Br', cls: 'br', from: [375, 86], to: [375, 92], c: [375, 150], bridge: true }, { el: 'Br', cls: 'br', from: [445, 248], to: [445, 208], c: [445, 150] }], p);
+      svg('text', { x: 130, y: 16, 'text-anchor': 'middle', class: 'sp-lab' }, layer, 'In one step: both from the top');
+      svg('text', { x: 410, y: 16, 'text-anchor': 'middle', class: 'sp-lab' }, layer, 'Through a bridge: one from each side');
+      if (p > 0.95) {
+        svg('text', { x: 130, y: H - 6, 'text-anchor': 'middle', class: 'sp-lab new' }, layer, 'syn: the same face');
+        svg('text', { x: 410, y: H - 6, 'text-anchor': 'middle', class: 'sp-lab new' }, layer, 'anti: opposite faces');
+      }
+    }
+    draw(spec.p == null ? 0 : spec.p);
+    root.draw = draw;
+    return root;
+  }
+
+  /* ------------------------------------------------- the B–H bond */
+
+  /* B (2.0) and H (2.1): the bond's electrons sit toward H, so B is δ+ and
+     H δ−; B has only three bonds and an empty p orbital. */
+  function bh() {
+    var W = 360, H = 200, b = [130, 110], hh = [230, 110];
+    var root = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'bh', role: 'img',
+      'aria-label': 'The B–H bond: H (electronegativity 2.1) pulls the shared electrons toward itself a little more than B (2.0), so H is δ− and B is δ+. B has an empty p orbital above and below it.' });
+    [-1, 1].forEach(function (up) { svg('ellipse', { cx: b[0], cy: b[1] + up * 42, rx: 14, ry: 30, class: 'lobe empty' }, root); });
+    svg('ellipse', { cx: 196, cy: 110, rx: 46, ry: 20, class: 'e-cloud' }, root);
+    svg('line', { x1: b[0], y1: b[1], x2: hh[0], y2: hh[1], class: 'sp-bond' }, root);
+    [[-40, 40], [-40, -40]].forEach(function (d) { var q = [b[0] + d[0], b[1] + d[1] * 0.0 + (d[1] > 0 ? 30 : -30)]; svg('line', { x1: b[0], y1: b[1], x2: q[0], y2: q[1], class: 'sp-bond' }, root); atom(root, q, 'H', 'h'); });
+    atom(root, b, 'B', 'b');
+    atom(root, hh, 'H', 'h');
+    svg('text', { x: b[0] + 20, y: b[1] - 16, class: 'sp-lab dplus' }, root, 'δ+');
+    svg('text', { x: hh[0] + 16, y: hh[1] - 14, class: 'sp-lab dminus' }, root, 'δ−');
+    svg('text', { x: b[0], y: b[1] + 38 + 46, 'text-anchor': 'middle', class: 'sp-lab' }, root, 'B 2.0');
+    svg('text', { x: hh[0], y: hh[1] + 34, 'text-anchor': 'middle', class: 'sp-lab' }, root, 'H 2.1');
+    svg('text', { x: b[0] + 20, y: 26, class: 'sp-lab pi' }, root, 'empty p orbital');
+    return root;
+  }
+
+  /* ---------------------------- hydroboration's step, both ways round */
+
+  /* 2-methylpropene and BH₃ in the four-membered arrangement of the step,
+     both ways round: B at the CH₂ end (δ+ on the carbon with two CH₃
+     groups, held well; room for the B) or B at the other end (δ+ on the
+     CH₂ carbon, held poorly; the B's H atoms clash with the CH₃ groups). */
+  function hbWays() {
+    var W = 560, H = 290;
+    var root = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'hbways', role: 'img',
+      'aria-label': 'Two ways BH₃ could add to 2-methylpropene. Left, the right way: B at the CH₂ end, the H going to the carbon with two CH₃ groups, which becomes δ+ and holds it well. Right, the wrong way: B at the crowded end, its H atoms clashing with the CH₃ groups, and δ+ on the CH₂ carbon.' });
+    function way(ox, good) {
+      var c1 = [ox + 100, 160], c2 = [ox + 180, 160], bAt = good ? [c1[0], 80] : [c2[0], 80], hAt = good ? [c2[0], 80] : [c1[0], 80];
+      var crowd = good ? c2 : c1, open = good ? c1 : c2;
+      /* the two CH₃ groups on the carbon at crowd... fixed: they sit on c2 */
+      [[c2, [48, 22]], [c2, [30, 58]]].forEach(function (x) { var q = [x[0][0] + x[1][0], x[0][1] + x[1][1]]; svg('line', { x1: x[0][0], y1: x[0][1], x2: q[0], y2: q[1], class: 'sp-bond' }, root); atom(root, q, 'C', 'c'); });
+      [[c1, [-44, 24]], [c1, [-26, 56]]].forEach(function (x) { var q = [x[0][0] + x[1][0], x[0][1] + x[1][1]]; svg('line', { x1: x[0][0], y1: x[0][1], x2: q[0], y2: q[1], class: 'sp-bond' }, root); atom(root, q, 'H', 'h'); });
+      svg('line', { x1: c1[0], y1: c1[1], x2: c2[0], y2: c2[1], class: 'sp-sigma' }, root);
+      svg('line', { x1: c1[0], y1: c1[1] - 7, x2: c2[0], y2: c2[1] - 7, class: 'sp-bond breaking' }, root);
+      svg('line', { x1: bAt[0], y1: bAt[1], x2: hAt[0], y2: hAt[1], class: 'sp-bond breaking' }, root);
+      svg('line', { x1: bAt[0], y1: bAt[1], x2: (good ? c1 : c2)[0], y2: (good ? c1 : c2)[1], class: 'sp-bond forming' }, root);
+      svg('line', { x1: hAt[0], y1: hAt[1], x2: (good ? c2 : c1)[0], y2: (good ? c2 : c1)[1], class: 'sp-bond forming' }, root);
+      [[-36, -26], [20, -40]].forEach(function (d) { var q = [bAt[0] + d[0], bAt[1] + d[1]]; svg('line', { x1: bAt[0], y1: bAt[1], x2: q[0], y2: q[1], class: 'sp-bond' }, root); atom(root, q, 'H', 'h'); });
+      if (!good) svg('ellipse', { cx: c2[0] + 30, cy: 112, rx: 44, ry: 30, class: 'clash' }, root);
+      atom(root, bAt, 'B', 'b');
+      atom(root, hAt, 'H', 'h');
+      atom(root, c1, 'C', 'c');
+      atom(root, c2, 'C', 'c');
+      var plusC = good ? c2 : c1;
+      svg('text', { x: plusC[0] + (good ? 18 : -44), y: plusC[1] - 18, class: 'sp-lab dplus' + (good ? ' big-d' : '') }, root, 'δ+');
+      svg('text', { x: ox + 140, y: 18, 'text-anchor': 'middle', class: 'sp-lab' + (good ? ' new' : ' bad') }, root, good ? '✓ B at the CH₂ end' : '✗ B at the crowded end');
+      svg('text', { x: ox + 140, y: H - 24, 'text-anchor': 'middle', class: 'sp-lab' }, root, good ? 'δ+ on the carbon with two CH₃ groups:' : 'δ+ on the CH₂ carbon: held poorly;');
+      svg('text', { x: ox + 140, y: H - 8, 'text-anchor': 'middle', class: 'sp-lab' }, root, good ? 'held well; room for the B' : 'the B’s H atoms clash with CH₃');
+    }
+    way(0, true);
+    way(280, false);
+    return root;
+  }
+
+  /* -------------------------------------------- H₂ on a metal surface */
+
+  /* draw(p): H₂ lands and splits on the metal (0 to 0.35), the alkene comes
+     down flat (0.3 to 0.65), two H atoms rise into it from below (0.65 to
+     1): syn. The metal is unchanged: a heterogeneous catalyst. */
+  function metal(spec) {
+    spec = spec || {};
+    var W = 460, H = 300, base = 240;
+    var root = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'metal', role: 'img',
+      'aria-label': 'Catalytic hydrogenation: H₂ molecules land on the Pt surface and split into H atoms; the alkene lies flat on the metal; two H atoms add to the bottom face of the C=C at once: syn addition. The metal is unchanged.' });
+    var layer = svg('g', null, root);
+    function draw(p) {
+      layer.innerHTML = '';
+      for (var i = 0; i < 11; i++) svg('circle', { cx: 30 + i * 40, cy: base + 18, r: 19, class: 'pt' }, layer);
+      svg('text', { x: W / 2, y: H - 4, 'text-anchor': 'middle', class: 'sp-lab' }, layer, 'Pt metal: unchanged at the end, a heterogeneous catalyst');
+      var land = smooth(p / 0.35), down = smooth((p - 0.3) / 0.35), rise = smooth((p - 0.65) / 0.3);
+      /* two H₂ molecules: falling, then split on the surface; one H of each rises to the C=C */
+      var risers = [];
+      [180, 280].forEach(function (x, k) {
+        var y = lerp(40, base - 6, land), split = smooth((p - 0.25) / 0.12) * 14;
+        var h1 = [x - 10 - split, y], h2 = [x + 10 + split, y];
+        if (k === 0 && rise > 0) h2 = [lerp(h2[0], 200, rise), lerp(h2[1], 188, rise)];
+        if (k === 1 && rise > 0) h1 = [lerp(h1[0], 260, rise), lerp(h1[1], 188, rise)];
+        if (split < 4) svg('line', { x1: h1[0], y1: h1[1], x2: h2[0], y2: h2[1], class: 'sp-bond' }, layer);
+        if (k === 1 && rise > 0) risers.push(h1); else atom(layer, h1, 'H', 'h');
+        if (k === 0 && rise > 0) risers.push(h2); else atom(layer, h2, 'H', 'h');
+      });
+      var ay = lerp(70, 140, down), ca = [200, ay], cb = [260, ay];
+      /* the alkene arrives once the H atoms are on the metal */
+      if (p < 0.3) { svg('text', { x: 20, y: 22, class: 'sp-lab' }, layer, 'H₂ lands on the metal and splits into H atoms'); return; }
+      piCloud(layer, ca, cb, 1 - rise);
+      svg('line', { x1: ca[0], y1: ca[1], x2: cb[0], y2: cb[1], class: 'sp-sigma' }, layer);
+      /* the new C–H bonds under the atoms, so no line crosses a letter */
+      if (rise > 0.6) risers.forEach(function (q, i) { svg('line', { x1: [ca, cb][i][0], y1: [ca, cb][i][1], x2: q[0], y2: q[1], class: 'sp-bond new' }, layer); });
+      [[ca, -1], [cb, 1]].forEach(function (x) {
+        [-1, 1].forEach(function (dy) {
+          var q = [x[0][0] + x[1] * 44, x[0][1] + dy * 20 - rise * 14];
+          svg('line', { x1: x[0][0], y1: x[0][1], x2: q[0], y2: q[1], class: 'sp-bond' }, layer);
+          atom(layer, q, 'C', 'c');
+        });
+        atom(layer, x[0], 'C', 'c');
+      });
+      risers.forEach(function (q) { atom(layer, q, 'H', 'h', 'arriving'); });
+      svg('text', { x: 20, y: 22, class: 'sp-lab' }, layer, p < 0.65 ? 'the alkene lies flat on the metal' : 'two H atoms add from below, at once: syn');
+    }
+    draw(spec.p == null ? 0 : spec.p);
+    root.draw = draw;
+    return root;
+  }
+
+  /* ---------------------------------------------- the osmate ester */
+
+  /* OsO₄ adds both O atoms in one step, a five-membered ring on one face:
+     a cyclic osmate ester (shown, not drawn); NaHSO₃ in water frees the diol. */
+  function osmate() {
+    var W = 300, H = 190, c1 = [110, 150], c2 = [190, 150], o1 = [95, 90], o2 = [205, 90], os = [150, 52];
+    var root = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'osmate', role: 'img',
+      'aria-label': 'The cyclic osmate ester: the two carbons of the old C=C each bonded to an O, both O atoms bonded to the Os, a five-membered ring on one face of the old C=C.' });
+    [[c1, c2], [c1, o1], [c2, o2], [o1, os], [o2, os]].forEach(function (b) { svg('line', { x1: b[0][0], y1: b[0][1], x2: b[1][0], y2: b[1][1], class: 'sp-bond' }, root); });
+    [[os, [-44, -20]], [os, [44, -20]]].forEach(function (x) {
+      var q = [x[0][0] + x[1][0], x[0][1] + x[1][1]];
+      svg('line', { x1: x[0][0] - 3, y1: x[0][1], x2: q[0] - 3, y2: q[1], class: 'sp-bond' }, root);
+      svg('line', { x1: x[0][0] + 3, y1: x[0][1] + 4, x2: q[0] + 3, y2: q[1] + 4, class: 'sp-bond' }, root);
+      atom(root, q, 'O', 'o');
+    });
+    [[c1, [-50, 10]], [c2, [50, 10]]].forEach(function (x) { var q = [x[0][0] + x[1][0], x[0][1] + x[1][1]]; svg('line', { x1: x[0][0], y1: x[0][1], x2: q[0], y2: q[1], class: 'sp-bond' }, root); atom(root, q, 'C', 'c'); });
+    atom(root, os, 'Os', 'os');
+    atom(root, o1, 'O', 'o'); atom(root, o2, 'O', 'o');
+    atom(root, c1, 'C', 'c'); atom(root, c2, 'C', 'c');
+    svg('text', { x: W / 2, y: H - 4, 'text-anchor': 'middle', class: 'sp-lab' }, root, 'a cyclic osmate ester: both O on one face');
+    return root;
+  }
+
   return { race: race, eqBox: eqBox, eqMini: eqMini, cycle: cycle, faces: faces, icon: icon, polarize: polarize, opening: opening, crowd: crowd,
+           together: together, bh: bh, hbWays: hbWays, metal: metal, osmate: osmate,
            sigmaPi: sigmaPi, addition: addition, bondBars: bondBars, gBars: gBars, temperature: temperature, dG: dG, T_SWITCH: T_SWITCH };
 })();

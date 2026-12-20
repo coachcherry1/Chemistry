@@ -52,6 +52,17 @@ function groups() {
   if (pol && pol.closest('.panel') && pol.closest('.panel').querySelector('.prog-range')) out.push({ name: 'Br₂ and its slider', els: [pol, pol.closest('.panel').querySelector('.prog-range')] });
   const three = first('.three-cards .card');
   if (three) out.push({ name: 'bridge, reagents and products', els: [three.querySelector('svg'), three.querySelector('.choice-row'), three.querySelector('.q-choices')] });
+  /* module 4 */
+  for (const cls of ['together', 'metal']) {
+    const v = [...document.querySelectorAll('svg.' + cls)].filter((n) => vis(n) && !n.closest('.word-card') && !n.closest('.predict'))[0];
+    if (v && v.closest('.panel') && v.closest('.panel').querySelector('.prog-range')) out.push({ name: 'picture and its slider (' + cls + ')', els: [v, v.closest('.panel').querySelector('.prog-range')] });
+  }
+  for (const sel of ['.water-cards .card', '.back-cards .card', '.sort-cards .card']) {
+    const c = first(sel);
+    if (c) out.push({ name: 'card picture and its choices (' + sel + ')', els: [c.querySelector('svg'), c.querySelector('.q-choices, .choice-row')].filter(Boolean) });
+  }
+  const cut = first('.cut-row');
+  if (cut) out.push({ name: 'cut pieces and their C=O choices', els: [cut, [...cut.parentNode.querySelectorAll('.cut-type')].pop()].filter(Boolean) });
   const race = first('svg.race');
   if (race) out.push({ name: 'race and its button', els: [race, [...document.querySelectorAll('button')].filter((b) => vis(b) && /^Race/.test(b.textContent))[0]].filter(Boolean) });
   const eq = first('svg.eqbox');

@@ -33,6 +33,11 @@ function story(a, k) {
     bits.push('through a bridge, the ' + ION[R2.bridge] + (an.regio === 'symmetric' || R2.bx === R2.ny ? '' : ', opened by ' + R2.nuc + ' at the more substituted carbon') + ', no rearrangement');
     if (R2.anti) bits.push('anti addition');
     if (an.outcome === 'meso') { bits.push('one meso compound'); return { text: bits.join('; '), name: an.name }; }
+  } else if (an.path === 'onestep') {
+    const R2 = an.reagent;
+    if (R2.cleave) return { text: 'in one step, then the C=C is cut: each of its carbons becomes a C=O (an aldehyde if it carried an H, a ketone if two carbons)', name: an.name };
+    bits.push('in one step: no intermediate, no rearrangement' + (k === 'BH3' ? '; the B (then the OH) on the less substituted carbon, the H on the other' : ''));
+    bits.push('syn addition');
   } else {
     const hs = an.alkene.atoms[an.proto].h;
     bits.push('H to the C' + (hs === 2 ? 'H₂' : hs === 1 ? 'H' : '') + ' end, leaving a ' + Chart.degreeWord(an.cation, an.plus));
@@ -67,7 +72,9 @@ function figText(f) {
   }
   if (f.eqx) return nm(alk(f.eqx[0])) + ' ⇌ ' + Name.name(Add.across(alk(f.eqx[0]), f.eqx[1], f.eqx[2]));
   if (f.viz) return { sigmaPi: 'a C=C with its σ and π bonds', bondBars: 'bars of the bonds broken and formed', gBars: 'ΔH, −TΔS and ΔG bars (' + (f.t < Viz.T_SWITCH ? 'cold' : 'hot') + ')',
-    polarize: f.p ? 'Br₂ near a π bond, δ+ near and δ− far' : 'Br₂ far from a π bond, nonpolar' }[f.viz] || 'a picture';
+    polarize: f.p ? 'Br₂ near a π bond, δ+ near and δ− far' : 'Br₂ far from a π bond, nonpolar',
+    together: 'two O atoms adding to one face at once (syn) beside a bridge opened from below (anti)', metal: 'H₂ on a Pt surface, both H adding from below (syn)',
+    osmate: 'the cyclic osmate ester on one face', bh: 'the B–H bond, B δ+ and H δ−', hbWays: 'the B at either end of the C=C', cycle: 'the H⁺ cycle of acid-catalyzed hydration' }[f.viz] || 'a picture';
   if (f.text) return f.text;
   return '?';
 }
