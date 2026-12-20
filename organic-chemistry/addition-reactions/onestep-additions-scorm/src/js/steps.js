@@ -216,7 +216,8 @@
           if (pr['m' + k] >= 3) b.showMe();
         } });
       var note = mode === 'worked' ? 'Press Show this step to see each decision, the reason for it, and the drawing it makes.'
-        : mode === 'faded' ? 'The first two decisions are worked: press Show this step for each. Then you decide the rest and press Check.'
+        : mode === 'faded' ? (b.worked() === 1 ? 'The first decision is worked: press Show this step. Then you decide the rest and press Check.'
+          : 'The first ' + ['', 'one', 'two', 'three'][b.worked()] + ' decisions are worked: press Show this step for each. Then you decide the rest and press Check.')
         : 'Decide each step in turn, then press Check.';
       host.appendChild(chips);
       host.appendChild(U.panel('Problem ' + (k + 1) + ': ' + MODE[mode], molName(m) + ' + ' + rtext(spec[1]), [h('p', { class: 'muted b-note', text: note }), b.node]));
@@ -413,15 +414,29 @@
 
   /* ============================================================= ozone */
 
-  /* the pieces with the new O atoms left off: the C=C just cut */
-  function cutPieces(A) {
-    return A.pieces.map(function (q) {
-      var gone = Object.keys(q.back).filter(function (i) { return q.back[i] == null; }).map(Number);
-      var c = q.without(gone);
-      c.back = {};
-      Object.keys(c.map).forEach(function (old) { c.back[c.map[old]] = q.back[old]; });
-      return c;
+  function isRing(m) { return m.bonds.length >= m.atoms.filter(function (a) { return a.el !== 'H'; }).length; }
+  /* the C=C bonds of m (a diene has two) */
+  function cc(m) {
+    return m.bonds.filter(function (b) { return b.order === 2 && m.atoms[b.a].el === 'C' && m.atoms[b.b].el === 'C'; });
+  }
+  /* m with the C=C bonds in `cut` erased: its pieces, each with `back` (atom k was atom back[k] of m) */
+  function piecesAfter(m, cut) {
+    var p = m.clone();
+    var gone = function (b) { return cut.some(function (x) { return (x.a === b.a && x.b === b.b) || (x.a === b.b && x.b === b.a); }); };
+    p.bonds = p.bonds.filter(function (b) { return !gone(b); });
+    cut.forEach(function (x) { p.atoms[x.a].parity = null; p.atoms[x.b].parity = null; });
+    var seen = {}, out = [];
+    p.atoms.forEach(function (a, i) {
+      if (seen[i]) return;
+      var comp = [], stack = [i];
+      seen[i] = 1;
+      while (stack.length) { var u = stack.pop(); comp.push(u); p.nb(u).forEach(function (x) { if (!seen[x.j]) { seen[x.j] = 1; stack.push(x.j); } }); }
+      var q = p.without(p.atoms.map(function (x, j) { return j; }).filter(function (j) { return comp.indexOf(j) < 0; }));
+      q.back = {};
+      Object.keys(q.map).forEach(function (old) { q.back[q.map[old]] = +old; });
+      out.push(q);
     });
+    return out;
   }
   /* the carbons that get an O, in each piece: [{ piece, atom, kind }] */
   function ends(A) {
@@ -463,51 +478,60 @@
       function isDone(i) { return !!pr['ok' + i]; }
       function paint() {
         host.innerHTML = '';
-        var spec = s.problems[k], m = alk(spec[0]), A = an(spec[0], 'O3'), fr = U.frame(m), e = Add.alkene(m);
+        var spec = s.problems[k], m = alk(spec[0]), A = an(spec[0], 'O3'), fr = U.frame(m), DB = cc(m);
         var worked = spec[2] === 'worked';
         host.appendChild(U.chipRow('Problem', s.problems.map(function (p, i) { return (p[2] === 'worked' ? 'Worked: ' : 'Your turn: ') + molName(alk(p[0])); }), k,
           isDone, function (i) { return i === 0 || isDone(i - 1); }, function (i) { k = i; pr.k = i; U.persist(); paint(); }, true));
-        var st = pr['st' + k] = pr['st' + k] || { cut: 0, t: {} };
+        var st = pr['st' + k] = pr['st' + k] || { c: [], t: {} };
         var en = ends(A);
         var body = h('div');
-        /* 1. cut: click a carbon of the C=C (or press Show this step) */
-        if (!st.cut) {
-          var pk = {};
-          m.atoms.forEach(function (a, i) { if (a.el === 'C') pk[i] = 'carbon ' + (i + 1); });
-          var d = Draw.mol(m, { ref: fr, pick: worked ? null : pk, label: molName(m) + ': click a carbon of the C=C to cut it' });
-          d.addEventListener('click', function (ev) {
-            var t = ev.target.closest('.m-pick'); if (!t) return;
-            var c = +t.getAttribute('data-drop');
-            if (c !== e.a && c !== e.b) { U.say('Ozonolysis cuts only the C=C. Click one of its two carbons.', 'bad'); return; }
-            st.cut = 1; U.persist(); U.say('Cut. Now each end gets an O.', 'good'); paint();
+        /* the molecule as cut so far: its pieces in the alkene's frame, the cut carbons marked */
+        function cutDrawing(list, pickable) {
+          var cutB = list.map(function (i) { return DB[i]; }), endsOf = {};
+          cutB.forEach(function (b) { endsOf[b.a] = 1; endsOf[b.b] = 1; });
+          var row = h('div', { class: 'iso-row' });
+          piecesAfter(m, cutB).forEach(function (q, i) {
+            if (i) row.appendChild(h('span', { class: 'plus', text: '+' }));
+            var hot = {}, pk = null;
+            Object.keys(q.back).forEach(function (j) { if (endsOf[q.back[j]]) hot[j] = 'hot'; });
+            if (pickable) { pk = {}; q.atoms.forEach(function (a, j) { if (a.el === 'C') pk[j] = 'carbon ' + (q.back[j] + 1); }); }
+            var d = Draw.mol(q, { ref: U.pieceRef(q, fr) || fr, hot: hot, pick: pk, label: list.length ? 'a piece, its cut ends marked' : molName(m) + ': click a carbon of a C=C to cut it' });
+            d.__back = q.back;
+            row.appendChild(d);
           });
-          body.appendChild(h('figure', { class: 'mol-card' }, [d, h('figcaption', { class: 'name', text: molName(m) })]));
-          body.appendChild(worked ? h('div', null, [h('p', { class: 'b-why', text: 'Worked: the C=C is the only bond that is cut.' }), next('Show this step', function () { st.cut = 1; U.persist(); paint(); })])
+          return row;
+        }
+        /* 1. cut: click a carbon of each C=C (or press Show this step) */
+        if (st.c.length < DB.length) {
+          var row = cutDrawing(st.c, !worked);
+          row.addEventListener('click', function (ev) {
+            var t = ev.target.closest('.m-pick'); if (!t) return;
+            var c = t.closest('svg').__back[+t.getAttribute('data-drop')];
+            var i = DB.findIndex(function (b) { return b.a === c || b.b === c; });
+            if (i < 0) { U.say('Ozonolysis cuts only a C=C. Click a carbon of ' + (DB.length > 1 ? 'a' : 'the') + ' C=C.', 'bad'); return; }
+            if (st.c.indexOf(i) >= 0) { U.say('That C=C is cut already. Look for another C=C.', 'bad'); return; }
+            st.c.push(i); U.persist();
+            U.say(st.c.length < DB.length ? 'Cut. This molecule has another C=C: find it and cut it too.' : 'Cut. Now each end gets an O.', 'good');
+            paint();
+          });
+          body.appendChild(h('figure', { class: 'mol-card' }, [row, h('figcaption', { class: 'name', text: st.c.length ? 'cut so far: the marked carbons were the ends of a C=C' : molName(m) })]));
+          body.appendChild(worked ? h('div', null, [h('p', { class: 'b-why', text: 'Worked: the C=C is the only bond that is cut.' }), next('Show this step', function () { st.c = DB.map(function (b, i) { return i; }); U.persist(); paint(); })])
             : h('p', { class: 'muted', text: 'Click a carbon of the C=C to cut it.' }));
         } else {
           /* 2. the O atoms on, then 3. aldehyde or ketone for each new C=O */
-          var cut = cutPieces(A);
-          /* the pieces with an O on each end, each new C=O carbon lettered a or b */
+          var letters = 'abcdef';
+          /* the pieces with an O on each end, each new C=O lettered beside its O */
           var lettered = h('figure', { class: 'mol-card' }), lrow = h('div', { class: 'iso-row' });
           A.pieces.forEach(function (q, pi) {
             var lets = {};
-            /* the badge beside the new O, where the two C=O are far apart even when a ring opened */
-            en.forEach(function (x, j) { if (x.piece === pi) lets[x.o] = 'ab'[j]; });
+            en.forEach(function (x, j) { if (x.piece === pi) lets[x.o] = letters[j]; });
             if (pi) lrow.appendChild(h('span', { class: 'plus', text: '+' }));
             lrow.appendChild(Draw.mol(q, { ref: U.pieceRef(q, fr), letters: lets, label: 'Bond-line formula of ' + Name.name(q) + ', the new C=O groups lettered' }));
           });
           lettered.appendChild(lrow);
           lettered.appendChild(h('figcaption', { class: 'name', text: A.name }));
-          /* the cut ends marked: each gets an O next */
-          var rowCut = h('div', { class: 'iso-row' });
-          cut.forEach(function (q, i) {
-            if (i) rowCut.appendChild(h('span', { class: 'plus', text: '+' }));
-            var hot = {};
-            Object.keys(q.back).forEach(function (j) { if (q.back[j] === e.a || q.back[j] === e.b) hot[j] = 'hot'; });
-            rowCut.appendChild(Draw.mol(q, { ref: U.pieceRef(q, fr), hot: hot, label: 'a piece, its cut end marked' }));
-          });
           body.appendChild(h('div', { class: 'rxn fig-rxn cut-row' }, [
-            h('figure', { class: 'mol-card' }, [rowCut, h('figcaption', { class: 'name', text: 'the C=C cut: its two carbons marked' })]),
+            h('figure', { class: 'mol-card' }, [cutDrawing(st.c, false), h('figcaption', { class: 'name', text: DB.length > 1 ? 'both C=C cut: the marked carbons were their ends' : 'the C=C cut: its two carbons marked' })]),
             h('div', { class: 'yields' }, [h('span', { class: 'reagent-text', text: 'an O on each end' })]),
             lettered]));
           var allT = true;
@@ -515,7 +539,7 @@
             var right = x.kind === 'aldehyde' ? 0 : 1;
             if (worked) st.t[j] = right;
             if (st.t[j] !== right) allT = false;
-            var lab = 'The C=O at ' + 'ab'[j] + ' (in ' + Name.name(A.pieces[x.piece]) + '):';
+            var lab = 'The C=O at ' + letters[j] + ' (in ' + Name.name(A.pieces[x.piece]) + '):';
             body.appendChild(h('div', { class: 'cut-type' }, [h('span', { class: 'chips-label', text: lab }), U.choiceRow(['Aldehyde (C=O with an H)', 'Ketone (C=O with two carbons)'], right, st.t[j], function (c) {
               st.t[j] = c; U.persist();
               U.say(c === right ? 'Right.' : x.kind === 'aldehyde' ? 'That C=O carbon still carries an H: an aldehyde.' : 'That C=O carbon is bonded to two carbons: a ketone.', c === right ? 'good' : 'bad');
@@ -524,7 +548,9 @@
           });
           if (allT && !isDone(k)) { pr['ok' + k] = 1; U.persist(); }
           if (isDone(k)) {
-            body.appendChild(U.reveal(['Ozonolysis of ' + molName(m) + ' gives ' + A.name + '.' + (A.pieces.length === 1 ? ' A ring alkene stays in one piece: the ring opens into a chain with a C=O at each end.' : '')]));
+            body.appendChild(U.reveal(['Ozonolysis of ' + molName(m) + ' gives ' + A.name + '.' + (DB.length > 1 ? ' Two C=C, two cuts: four new C=O.' : '') +
+              (DB.length === 1 && A.pieces.length === 1 ? ' A ring alkene stays in one piece: the ring opens into a chain with a C=O at each end.' : '') +
+              (DB.length > 1 && m.atoms.length - A.pieces.length > 0 && isRing(m) ? ' A ring with two C=C falls apart into two pieces: each cut opens the ring once.' : '')]));
             if (s.problems.every(function (p, i) { return isDone(i); })) { if (!done(s.id)) U.complete('Cut, then an O on each end: ozonolysis.'); }
             else if (k + 1 < s.problems.length) body.appendChild(next('Next problem →', function () { k = k + 1; pr.k = k; U.persist(); paint(); }));
           }

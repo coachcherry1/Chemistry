@@ -345,18 +345,34 @@ const fakeLMS = () => {
       }
     }
     if (kind === 'ozone') {
-      const probs = await page.evaluate(() => App.STEPS.find((x) => x.kind === 'ozone').problems.map((p) => { const m = alk(p[0]), e = Add.alkene(m);
-        return { worked: p[2] === 'worked', a: e.a, other: m.atoms.findIndex((x, i) => x.el === 'C' && i !== e.a && i !== e.b) }; }));
+      const probs = await page.evaluate(() => App.STEPS.find((x) => x.kind === 'ozone').problems.map((p) => { const m = alk(p[0]);
+        const db = m.bonds.filter((b) => b.order === 2 && m.atoms[b.a].el === 'C' && m.atoms[b.b].el === 'C').map((b) => [b.a, b.b]);
+        return { worked: p[2] === 'worked', db, other: m.atoms.findIndex((x, i) => x.el === 'C' && !db.some((d) => d.includes(i))) }; }));
+      /* click the drawn carbon that was atom `orig` of the alkene (the pieces renumber their atoms) */
+      const clickAtom = async (orig) => {
+        const ok = await page.evaluate((o) => {
+          document.querySelectorAll('[data-wt]').forEach((n) => n.removeAttribute('data-wt'));
+          for (const svg of document.querySelectorAll('.stage .panel svg')) {
+            if (!svg.__back) continue;
+            for (const pk of svg.querySelectorAll('.m-pick')) if (svg.__back[+pk.getAttribute('data-drop')] === o) { pk.setAttribute('data-wt', '1'); return true; }
+          }
+          return false;
+        }, orig);
+        expect(ok, 'no carbon ' + orig + ' to click in the ozonolysis drawing');
+        if (ok) await page.click('[data-wt]', { force: true });
+      };
       for (let i = 0; i < probs.length; i++) {
         const P = probs[i];
         if (P.worked) await page.click('.stage button.primary:text-is("Show this step")');
         else {
-          await page.click(`.stage .panel svg .m-pick[data-drop="${P.other}"]`);
-          await bad('a cut away from the C=C');
-          await page.click(`.stage .panel svg .m-pick[data-drop="${P.a}"]`);
-          await good('a cut at the C=C');
+          if (P.other >= 0) { await clickAtom(P.other); await bad('a cut away from the C=C'); }
+          for (let j = 0; j < P.db.length; j++) {
+            await clickAtom(P.db[j][0]);
+            await good('a cut at a C=C');
+            if (j === 0 && P.db.length > 1) { await clickAtom(P.db[0][1]); await bad('the same C=C cut twice'); }
+          }
           const rows = await page.$$eval('.cut-type', (r) => r.length);
-          expect(rows >= 1, 'no C=O to name after the cut');
+          expect(rows === 2 * P.db.length, rows + ' C=O to name after ' + P.db.length + ' cuts');
           for (let j = 0; j < rows; j++) {
             await page.click(`.cut-type >> nth=${j} >> button.ghostbtn >> nth=0`);
             if ((await fbClass()).includes('bad')) await page.click(`.cut-type >> nth=${j} >> button.ghostbtn >> nth=1`);

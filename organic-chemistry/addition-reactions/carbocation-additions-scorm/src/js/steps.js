@@ -536,7 +536,8 @@
           if (pr['m' + k] >= 3) b.showMe();
         } });
       var note = mode === 'worked' ? 'Press Show this step to see each decision, the reason for it, and the drawing it makes.'
-        : mode === 'faded' ? 'The first two decisions are worked: press Show this step for each. Then you decide the rest and press Check.'
+        : mode === 'faded' ? (b.worked() === 1 ? 'The first decision is worked: press Show this step. Then you decide the rest and press Check.'
+          : 'The first ' + ['', 'one', 'two', 'three'][b.worked()] + ' decisions are worked: press Show this step for each. Then you decide the rest and press Check.')
         : 'Decide each step in turn, then press Check.';
       host.appendChild(chips);
       host.appendChild(U.panel('Problem ' + (k + 1) + ': ' + MODE[mode], molName(m) + ' + ' + rtext(spec[1]), [h('p', { class: 'muted b-note', text: note }), b.node]));

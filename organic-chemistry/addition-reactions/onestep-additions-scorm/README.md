@@ -18,11 +18,12 @@ on every step), and its product builder asks the path first, mixing carbocations
 | Part | Steps | What happens |
 | --- | --- | --- |
 | 1 Hydroboration-oxidation | 6 + checkpoint | **From memory** (never graded): a bridge, anti addition, Markovnikov, electronegativity, a ketone. **No intermediate: syn**: predict where two groups that arrive at the same moment end up, then slide two O atoms onto one face beside a bridge opened from below; *syn addition* (anti addition recalled). **B is δ+, H is δ−**: predict which carbon gets the B on 2-methylpropene; the B–H bond with its δ labels and empty p orbital; the step both ways round (δ+ held well and room for the B, or neither); *anti-Markovnikov* and *concerted* recalled. **Hydroboration in one step**: the two arrows worked on 2-methylpropene (played), one arrow given on 2-methylbut-2-ene, then hex-1-ene alone; beside each, the alkylborane and the alcohol. **The OH goes where the B was**: predict the product from 1-methylcyclohexene (trans, both enantiomers), see the alkylborane become the alcohol; *hydroboration-oxidation*; three builds (worked, partly worked, alone) with two chirality centres, one, and none. **Which way to add water?** 3,3-dimethylbut-1-ene with BH₃, Hg(OAc)₂ and H₃O⁺ side by side (three different alcohols), then six cards: reagents to alcohol and alcohol to reagents. **Checkpoint 1** (4). |
-| 2 Hydrogenation, OsO₄ and ozonolysis | 5 + checkpoint | **H₂ on a metal**: predict the side, then slide H₂ onto Pt, split, and add from below; *catalytic hydrogenation*, *heterogeneous catalyst*; sort four hydrogenations into a pair of enantiomers or one product. **Syn dihydroxylation**: predict the product from 1-methylcyclohexene; the osmate ester (shown), OsO₄'s syn diol beside the peroxy acid's anti diol on the same alkene; *syn dihydroxylation*. **Ozonolysis cuts the C=C**: Klein's three moves (cut, an O on each end, name each C=O); click a carbon of the C=C to cut it, see the cut pieces with their ends marked, then the pieces with an O on each, and call each lettered C=O an aldehyde or a ketone (worked, then two alone, one a ring that opens into one chain); *ozonolysis*, *aldehyde* and *ketone* recalled. **Work backwards**: three sets of pieces, pick the alkene they came from. **Carbocation, bridge or one step?** six builds (worked, partly worked, then four alone) mixing every path. **Checkpoint 2** (5). |
+| 2 Hydrogenation, OsO₄ and ozonolysis | 5 + checkpoint | **H₂ on a metal**: predict the side, then slide H₂ onto Pt, split, and add from below; *catalytic hydrogenation*, *heterogeneous catalyst*; sort four hydrogenations into a pair of enantiomers or one product. **Syn dihydroxylation**: predict the product from 1-methylcyclohexene; the osmate ester (shown), OsO₄'s syn diol beside the peroxy acid's anti diol on the same alkene; *syn dihydroxylation*. **Ozonolysis cuts the C=C**: Klein's three moves (cut, an O on each end, name each C=O); click a carbon of the C=C to cut it, see the cut pieces with their ends marked, then the pieces with an O on each, and call each lettered C=O an aldehyde or a ketone (worked, then four alone: a ring that opens into one chain, an exocyclic C=C, isoprene with two C=C, and 1-methylcyclohexa-1,4-diene, a ring with two C=C that falls apart into two pieces; a diene's second C=C must be found and cut too); *ozonolysis*, *aldehyde* and *ketone* recalled. **Work backwards**: four sets of pieces (one from cyclohexa-1,3-diene), pick the alkene they came from. **Carbocation, bridge or one step?** six builds (worked, partly worked, then four alone) mixing every path. **Checkpoint 2** (5). |
 
 **The builder** asks the path first (carbocation, bridge, one step, or HBr with peroxides). In one step: for hydroboration the
 student clicks the carbon that gets the B (the OH takes its place later); the product is drawn with its carbons lettered a and
-b, and the student sets each new bond in the page, on a wedge or on a dash, and adds the enantiomer if it forms. Check names the
+b, and the student sets each new bond in the page, on a wedge or on a dash, and adds the enantiomer if it forms. A partly worked problem always
+leaves the student at least the last decision (OsO₄ has only two, path and faces, so only the path is worked). Check names the
 slip: the wrong path, the B on the more substituted carbon, an anti product from a syn reagent, a wedge on a carbon that is not a
 chirality centre, the enantiomer missing, or an enantiomer added to a compound that has none.
 
@@ -53,7 +54,11 @@ its end state.
   NaOH and catalytic OsO₄ with NMO are named once.
 - **Ozonolysis by Klein's moves:** cut the C=C, put an O on each end, then name each C=O (an aldehyde if its carbon carried an
   H, a ketone if two carbons). The pieces are drawn where their atoms were in the alkene, so the cut is visible; a ring alkene
-  opens into one chain with a C=O at each end. Working backwards joins the two C=O carbons with a double bond.
+  opens into one chain with a C=O at each end. Working backwards joins the C=O carbons in pairs with double bonds.
+- **Dienes (the teacher, zip v2: a desirable difficulty, especially a cyclic diene):** O₃ cuts every C=C. Each cut redraws the
+  pieces, and a diene's second C=C must be found and cut before the O atoms go on; four C=O are then named a to d. Isoprene
+  gives two molecules of methanal and 2-oxopropanal; 1-methylcyclohexa-1,4-diene falls apart into 3-oxobutanal and
+  propanedial. Checkpoint 2 asks for 1-methylcyclohexa-1,3-diene's pieces (wrong choices: one C=C cut, the middle piece lost).
 - **No meso compounds** (the teacher, Dec 2026: not taught this year): no syn addition to a cis alkene with identical ends, or
   to a trans alkene that would give one, is used, and no student text names one (`config.js` `meso: false`; the validator
   checks). The 1-methylcyclohexene comparison of syn and anti replaces the plan's OsO₄ on (Z)-but-2-ene, and the plan's step
@@ -79,9 +84,9 @@ stylesheet and the four tools are the same in all of them (each validator checks
 - Added to the shared files for this module: the one-step reagents (`BH3`, `H2`, `OsO4`, `KMnO4`, `O3`), `Add.synProduct` and
   `Add.ozonolysis` in `add.js`; `AMech.hydroboration` and `AMech.oxidize` in `amech.js`; a 1,2-shift that follows the scene's
   `via` in `play.js`; the one-step path in `builder.js`; `Viz.together`, `Viz.bh`, `Viz.hbWays`, `Viz.metal` and
-  `Viz.osmate` in `viz.js`; the pieces of an ozonolysis in `app.js`; aldehyde and ketone names in `name.js`; boron in
-  `mol.js`; seven words in `words.js` (six new, plus concerted); the chart's one-step rows; three alkenes in `alkenes.js`.
-- This package: `config.js` (ids, save key `addition-m4-onestep-state`, SCHEMA 1), `pkg.js` (steps, predictions, intro,
+  `Viz.osmate` in `viz.js`; the pieces of an ozonolysis in `app.js`; aldehyde and ketone names and dienes (buta-1,3-diene, cyclohexa-1,3-diene) in `name.js`; boron in
+  `mol.js`; seven words in `words.js` (six new, plus concerted); the chart's one-step rows; nine alkenes in `alkenes.js` (six of them dienes).
+- This package: `config.js` (ids, save key `addition-m4-onestep-state`, SCHEMA 2), `pkg.js` (steps, predictions, intro,
   lesson reactions, words), `steps.js` (the renderers), `quiz.js` (the checkpoints). SCORM identifiers `ONESTEPADD_*`.
 
 ## Checks (run in this folder before every commit)

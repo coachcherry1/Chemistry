@@ -46,8 +46,10 @@ disagree, the answers win.
     pair"; step 10's OsO₄ on (Z)-but-2-ene is replaced by 1-methylcyclohexene's syn diol beside its anti diol), and meso is no
     longer a prerequisite; step 5 (syn and the chirality centres) became the three builds inside "The OH goes where the B was"
     (two centres, one, none); hydroboration is shown both ways round as a drawn picture and played as a mechanism, not in 3D;
-    the osmate ester and the ozonide are still pictures; ozonolysis has no diene; working backwards is a choice of three alkenes
-    for each set of pieces, not a drag. Module 3's checkpoint 2 lost a question that drew its own graded build's product (zip v3);
+    the osmate ester and the ozonide are still pictures; working backwards is a choice of three alkenes for each set of pieces,
+    not a drag. **Zip v2 (the teacher, 2026-12-20):** dienes are in, as planned ("a desirable difficulty, especially in a
+    cyclic diene"): isoprene and 1-methylcyclohexa-1,4-diene in the ozonolysis step, cyclohexa-1,3-diene in work backwards, a
+    diene question in checkpoint 2; and a partly worked build always leaves the student at least the last decision. Module 3's checkpoint 2 lost a question that drew its own graded build's product (zip v3);
     every validator now fails on that.
 
 ## What the course covers (from the teacher's marked copy of Klein, 4th edition, chapter 8)

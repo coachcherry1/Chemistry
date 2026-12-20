@@ -47,7 +47,14 @@ var ALKENES = {
   /* module 4: syn additions that make chirality centres without a mirror plane */
   emch:      { smiles: 'CCC1=C(C)CCCC1', name: '1-ethyl-2-methylcyclohexene' },
   m3h3E:     { smiles: 'CC/C(C)=C/CC', name: '(E)-3-methylhex-3-ene' },
-  pch:       { smiles: 'CCCC1=CCCCC1', name: '1-propylcyclohexene' }
+  pch:       { smiles: 'CCCC1=CCCCC1', name: '1-propylcyclohexene' },
+  /* module 4: dienes for ozonolysis (every C=C is cut) */
+  iso:       { smiles: 'C=C(C)C=C', name: '2-methylbuta-1,3-diene' },
+  hex15:     { smiles: 'C=CCCC=C', name: 'hexa-1,5-diene' },
+  chd13:     { smiles: 'C1=CC=CCC1', name: 'cyclohexa-1,3-diene' },
+  chd14:     { smiles: 'C1=CCC=CC1', name: 'cyclohexa-1,4-diene' },
+  mchd13:    { smiles: 'CC1=CC=CCC1', name: '1-methylcyclohexa-1,3-diene' },
+  mchd14:    { smiles: 'CC1=CCC=CC1', name: '1-methylcyclohexa-1,4-diene' }
 };
 
 function alk(id) {

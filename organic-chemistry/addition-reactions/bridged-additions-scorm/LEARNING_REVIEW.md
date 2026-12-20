@@ -1,5 +1,11 @@
 # Learning review
 
+## 2026-12-20: zip v4, partly worked means partly
+
+- **1. Novice (worked, then faded):** the partly worked build (Br₂ on (E)-4-methylpent-2-ene) has only two decisions, path and
+  faces, and both were worked, so nothing was left to the student (the teacher found the same in module 4). The shared builder
+  now always leaves at least the last decision: the path is worked, the faces are the student's.
+
 ## 2026-12-20: zip v3 (SCHEMA 3), one checkpoint question replaced
 
 - **2. Cognitive science (calibration):** checkpoint 2 could draw both the graded build of 4-methylpent-1-ene with Hg(OAc)₂

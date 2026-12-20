@@ -59,7 +59,8 @@ var Builder = (function () {
     var GX = ONE ? R.gl : R.bx, GY = ONE ? R.gm : R.ny;
     var twoKinds = TWO && GX !== GY;
     var DEC = an.path === 'radical' ? ['path', 'pick', 'faces'] : TWO ? (twoKinds ? ['path', 'pick', 'faces'] : ['path', 'faces']) : ['path', 'pick', 'shift', 'faces'];
-    var worked = o.worked === 'all' ? DEC.length : Math.min(o.worked || 0, DEC.length);
+    /* partly worked always leaves the student at least the last decision (OsO₄ or Br₂ has only two) */
+    var worked = o.worked === 'all' ? DEC.length : Math.min(o.worked || 0, DEC.length - 1);
     var shown = Math.min(o.shown || 0, worked);
     var ANS = answerFor(m, key);
     function apply(d) {

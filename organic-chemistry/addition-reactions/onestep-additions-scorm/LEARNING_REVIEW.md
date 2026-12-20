@@ -1,5 +1,16 @@
 # Learning review
 
+## 2026-12-20: zip v2 (SCHEMA 2), the teacher's notes on zip v1
+
+- **2. Cognitive science (desirable difficulty):** dienes are in (the teacher: a desirable difficulty, especially a cyclic
+  diene). The ozonolysis step adds isoprene and 1-methylcyclohexa-1,4-diene, alone, with no warning beyond "a molecule can have
+  more than one C=C": after the first cut the student is told to find the other C=C, and a repeat cut is named. Work backwards
+  adds cyclohexa-1,3-diene's pieces (against cyclohexa-1,4-diene and hexa-1,5-diene), and checkpoint 2 has a diene question
+  whose wrong choices are the two real slips (one C=C cut, the two-carbon piece lost).
+- **1. Novice (worked, then faded):** the partly worked OsO₄ problem in the last step came out fully worked (it has only two
+  decisions, and two were worked). A partly worked problem now always leaves the student at least the last decision, in every
+  module (module 3's partly worked Br₂ problem had the same fault).
+
 ## 2026-12-20: the build of zip v1 (SCHEMA 1), against the three checks
 
 Read from the code and the step structure as built, and from playing every step at Chromebook size; not from watching students.

@@ -6,7 +6,7 @@ var CONFIG = {
   mod: 4,
   title: 'Addition Reactions 4: In One Step',
   store: 'addition-m4-onestep-state',
-  schema: 1,
+  schema: 2,
   minutes: 40,
   /* the paths the builder offers in this module */
   paths: ['cation', 'bridge', 'onestep', 'radical'],

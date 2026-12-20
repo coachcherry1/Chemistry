@@ -70,10 +70,10 @@ var PKG = {
     { id: 'osmium', part: 2, kind: 'osmium', title: 'Syn dihydroxylation', alk: 'mch',
       text: 'OsO₄ adds two OH groups. Predict the faces, then compare with the peroxy acid route.' },
     { id: 'ozone', part: 2, kind: 'ozone', title: 'Ozonolysis cuts the C=C',
-      problems: [['mb2', 'O3', 'worked'], ['mch', 'O3', 'alone'], ['mcy', 'O3', 'alone']],
-      text: 'O₃ adds in one step too, but then the C=C is cut in two. Cut it, then put an O on each end.' },
+      problems: [['mb2', 'O3', 'worked'], ['mch', 'O3', 'alone'], ['mcy', 'O3', 'alone'], ['iso', 'O3', 'alone'], ['mchd14', 'O3', 'alone']],
+      text: 'O₃ adds in one step too, but then the C=C is cut in two. Cut it, then put an O on each end. A molecule can have more than one C=C: O₃ cuts every one.' },
     { id: 'backwards', part: 2, kind: 'backwards', title: 'Work backwards',
-      cards: [['hex3E', 'mpe2', 'm4p1'], ['mpe2', 'mb2', 'hex3E'], ['mb1', 'mpe1', 'mb2']],
+      cards: [['hex3E', 'mpe2', 'm4p1'], ['mpe2', 'mb2', 'hex3E'], ['mb1', 'mpe1', 'mb2'], ['chd13', 'chd14', 'hex15']],
       text: 'Work backwards: which alkene was cut to give these pieces? Join the two C=O carbons with a double bond.' },
     { id: 'predict', part: 2, kind: 'predict', title: 'Carbocation, bridge or one step?',
       problems: [['mpe2', 'BH3', 'worked'], ['pent2Z', 'OsO4', 'faded'], ['m3p1', 'H3O', 'alone'], ['hex1', 'Cl2H2O', 'alone'], ['m3h3E', 'BH3', 'alone'], ['hept1', 'HBrROOR', 'alone']],
@@ -112,7 +112,7 @@ var PKG = {
     'H₂O₂, NaOH puts an OH where the B was: hydroboration-oxidation adds H and OH anti-Markovnikov and syn.',
     'Three ways to add water: H₃O⁺ (carbocation: Markovnikov, may rearrange), Hg(OAc)₂ then NaBH₄ (bridge: Markovnikov, no rearrangement), BH₃ then H₂O₂, NaOH (one step: anti-Markovnikov, syn).',
     'H₂ with Pt, Pd or Ni adds two H atoms from the metal’s side: syn. The metal is a heterogeneous catalyst. OsO₄ (or cold KMnO₄) adds two OH groups syn; a peroxy acid then H₃O⁺ adds them anti.',
-    'Ozonolysis (O₃, then DMS) cuts the C=C: each of its carbons becomes C=O, an aldehyde where it carried an H, a ketone where it carried two carbons. Joining the two C=O carbons with a double bond gives the alkene back.'
+    'Ozonolysis (O₃, then DMS) cuts the C=C: each of its carbons becomes C=O, an aldehyde where it carried an H, a ketone where it carried two carbons. O₃ cuts every C=C: a diene gives four C=O, and a ring with two C=C falls apart into two pieces. Joining the C=O carbons in pairs with double bonds gives the alkene back.'
   ],
 
   INTRO: {
@@ -120,7 +120,7 @@ var PKG = {
     lead: 'Some reagents add across a C=C with no intermediate at all: both new bonds form at the same moment, from the same side. Hydroboration-oxidation, hydrogenation, OsO₄ and ozonolysis all work this way.',
     parts: [
       'Part 1, Hydroboration-oxidation: why one step means syn, why the B goes to the less substituted carbon, the step drawn with two arrows, the OH where the B was, and which way to add water.',
-      'Part 2, Hydrogenation, OsO₄ and ozonolysis: H₂ on a metal, syn dihydroxylation beside anti, cutting a C=C into two C=O, working backwards, then every path mixed.'
+      'Part 2, Hydrogenation, OsO₄ and ozonolysis: H₂ on a metal, syn dihydroxylation beside anti, cutting a C=C into two C=O (and a diene’s two C=C), working backwards, then every path mixed.'
     ]
   },
 
@@ -137,7 +137,7 @@ var PKG = {
            ['dm33b1', 'BH3'], ['dm33b1', 'HgOAc'], ['dm33b1', 'H3O'], ['m3b1', 'BH3'], ['m3b1', 'H3O'], ['m3b1', 'HgOAc'], ['mb1', 'BH3'], ['mb1', 'H3O'],
            ['mb1', 'HgOAc'], ['hept1', 'BH3'], ['hept1', 'H3O'], ['hept1', 'HgOAc'], ['mpe2', 'BH3'], ['mpe2', 'H3O'], ['mpe2', 'HgOAc'], ['ech', 'H2'], ['emch', 'H2'], ['mb2', 'H2'], ['m3h3E', 'H2'], ['mch', 'OsO4'], ['mch', 'RCO3H'],
            ['pent2Z', 'OsO4'], ['pent2Z', 'RCO3H'], ['mb2', 'O3'], ['mch', 'O3'], ['mcy', 'O3'], ['mb2', 'OsO4'], ['hex3E', 'O3'], ['mpe2', 'O3'],
-           ['m4p1', 'O3'], ['mb1', 'O3'], ['mpe1', 'O3'], ['m3p1', 'H3O'], ['hex1', 'Cl2H2O'], ['m3h3E', 'BH3'], ['hept1', 'HBrROOR'],
+           ['m4p1', 'O3'], ['mb1', 'O3'], ['mpe1', 'O3'], ['iso', 'O3'], ['mchd14', 'O3'], ['chd13', 'O3'], ['chd14', 'O3'], ['hex15', 'O3'], ['m3p1', 'H3O'], ['hex1', 'Cl2H2O'], ['m3h3E', 'BH3'], ['hept1', 'HBrROOR'],
            ['mb2', 'Br2H2O'], ['chx', 'Br2'], ['mpe1', 'HBr']],
 
   /* the words this module teaches, each with its card in a step */

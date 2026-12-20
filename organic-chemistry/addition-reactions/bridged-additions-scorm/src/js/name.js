@@ -228,7 +228,9 @@ var Name = (function () {
     var stem = STEM[n];
     var suf = { 5: 'al', 4: 'one', 3: 'nitrile', 2: 'ol', 1: 'thiol' }[sufRank] || '';
     /* ethene and propene need no locant for the double bond */
-    var ene = !best.nDb ? '' : n <= 3 ? 'en' : '-' + best.dbLocs.join(',') + '-en';
+    /* two or more: buta-1,3-diene (an a after the stem) */
+    var ene = !best.nDb ? '' : n <= 3 && best.nDb === 1 ? 'en' :
+      (best.nDb > 1 ? 'a' : '') + '-' + best.dbLocs.join(',') + '-' + (['', '', 'di', 'tri'][best.nDb] || '') + 'en';
     /* two or more of the suffix group: ethane-1,2-diol (the e of -ane stays before a consonant) */
     var mult = ['', '', 'di', 'tri', 'tetra'][best.sufLocs.length] || '';
     var sufLoc = suf === 'nitrile' || suf === 'al' || (n <= 2 && !mult) ? '' : '-' + best.sufLocs.join(',') + '-';
@@ -297,7 +299,9 @@ var Name = (function () {
       var firstLoc = subs.filter(function (x) { return x.name === first; }).map(function (x) { return x.loc; }).sort()[0] || 0;
       var cand = { seq: seq, sufLocs: sufLocs, dbLocs: dbLocs, subs: subs, subLocs: subLocs, firstLoc: firstLoc, sufRank: sufRank, exo: exo };
       /* the suffix groups get the lowest locants first (cyclohexane-1,2-diol) */
+      /* then the double bonds (cyclohexa-1,3-diene), then the groups */
       var cs = best ? cmpLocs(cand.sufLocs, best.sufLocs) : -1;
+      if (!cs && best) cs = cmpLocs(cand.dbLocs, best.dbLocs);
       if (!best || cs < 0 || (cs === 0 && (cmpLocs(cand.subLocs, best.subLocs) < 0 ||
           (cmpLocs(cand.subLocs, best.subLocs) === 0 && cand.firstLoc < best.firstLoc)))) best = cand;
     }
@@ -307,7 +311,7 @@ var Name = (function () {
     /* one group alone needs no locant */
     if (best.subs.length === 1 && !best.dbLocs.length && !best.sufRank) parts[0].text = parts[0].text.replace(/^1-/, '');
     if (best.exo && best.subs.length === 1) parts[0].text = parts[0].text.replace(/^1-/, '');
-    var parent = 'cyclohex' + (best.dbLocs.length ? 'ene' : 'ane');
+    var parent = 'cyclohex' + (best.dbLocs.length > 1 ? 'a-' + best.dbLocs.join(',') + '-' + (['', '', 'di', 'tri'][best.dbLocs.length]) + 'ene' : best.dbLocs.length ? 'ene' : 'ane');
     if (best.sufRank === 2) parent = best.dbLocs.length ? 'cyclohex-2-en-1-ol' : 'cyclohexanol';
     /* two OH groups on the ring: cyclohexane-1,2-diol */
     if (best.sufRank === 2 && best.sufLocs.length > 1 && !best.dbLocs.length) parent = 'cyclohexane-' + best.sufLocs.join(',') + '-' + (['', '', 'di', 'tri'][best.sufLocs.length] || '') + 'ol';
