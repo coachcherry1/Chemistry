@@ -629,7 +629,8 @@ not the full page.
   drawings:** `AMech.bridgeFrame` turns the mechanism frame over when the bridge would sit below the C=C (`mirrorY`), so the
   bridge is on top, X₂ and H₃O⁺ come from above and the nucleophile waits at `backSpot` (the open spot behind the bond that
   breaks, never beside the bridge atom); `layout.js` `pinTo` puts a bridge across a ring bond outside the ring, keeps a re-placed
-  heavy atom on the side it came from (`ref`), and re-places a branch left squeezed (under 75°) in an opened bridge's corner,
+  heavy atom on the side it came from (`ref`), moves a group on a bridged carbon that points the bridge's way (its bond would
+  cross the bridge; the teacher's note on 1-ethylcyclohexene's protonated epoxide), and re-places a branch left squeezed (under 75°) in an opened bridge's corner,
   so the opened product keeps the alkene's frame and anti shows as wedge and dash. The deprotonation after a water opening is
   laid out from the bridge and the water's spot, as the played opening is.
 

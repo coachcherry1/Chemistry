@@ -499,6 +499,28 @@ var Layout = (function () {
           if (!best || dmin > best.d + 1e-6) best = { c: c, d: dmin };
         });
         P[i] = best.c;
+        /* a group on either bridged carbon that points the bridge's way (its
+           bond would cross the bridge) moves to the most open direction at
+           least 75° from the bridge; the rest of the group follows it */
+        [placed[0], placed[1]].forEach(function (c) {
+          var aI = angOf(P[c], P[i]);
+          T.adj[c].forEach(function (x) {
+            var j = x.j;
+            if (j === i || j === placed[0] || j === placed[1] || !P[j] || ringSet[j] || T.hidden[j]) return;
+            if (Math.abs(norm(angOf(P[c], P[j]) - aI)) >= 75) return;
+            var side = Mol.side(m, j, c);
+            if (side.indexOf(c) >= 0) return;
+            side.forEach(function (q) { delete P[q]; });
+            var b2 = null;
+            for (var a = 0; a < 360; a += 15) {
+              if (Math.abs(norm(a - aI)) < 75) continue;
+              var q = addv(P[c], dir(a), BL), dm = Infinity;
+              Object.keys(P).forEach(function (k) { if (+k !== c) dm = Math.min(dm, Math.hypot(P[k][0] - q[0], P[k][1] - q[1])); });
+              if (!b2 || dm > b2.d + 1e-6) b2 = { d: dm, p: q };
+            }
+            P[j] = b2.p;
+          });
+        });
         todo = T.nodes.filter(function (j) { return !P[j]; });
         continue;
       }
