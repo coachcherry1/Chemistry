@@ -12,7 +12,9 @@
  *
  * Scope: chains and one cyclohexane or cyclohexene ring carrying halogens,
  * alkyl groups (methyl to butyl, isopropyl, sec-butyl, isobutyl,
- * tert-butyl), alkoxy groups, OH, SH, CN, N3 and a methylene group.
+ * tert-butyl), alkoxy groups, OH, SH, CN, N3, a methylene group, and the C=O of
+ * aldehydes and ketones (propanal, butan-2-one, hexanedial, 6-oxoheptanal,
+ * cyclohexanone) for ozonolysis.
  * tools/validate.js checks every molecule in the activity against a name
  * written out by hand from the textbook.
  */
@@ -28,10 +30,13 @@ var Name = (function () {
     return m.atoms[i].el === 'C' && m.nb(i).some(function (x) { return x.order === 3 && m.atoms[x.j].el === 'N'; });
   }
 
-  /* The suffix group on carbon i, if any: 'nitrile', 'ol' or 'thiol'. */
+  /* The suffix group on carbon i, if any: 'al' (a C=O carbon with an H),
+     'one' (a C=O carbon with none), 'nitrile', 'ol' or 'thiol'. */
   function suffixOn(m, i) {
     if (isNitrileC(m, i)) return 'nitrile';
     var s = null;
+    if (m.atoms[i].el === 'C' && m.nb(i).some(function (x) { return x.order === 2 && m.atoms[x.j].el === 'O' && m.atoms[x.j].charge === 0; }))
+      return m.atoms[i].h >= 1 ? 'al' : 'one';
     m.nb(i).forEach(function (x) {
       var a = m.atoms[x.j];
       if (x.order !== 1) return;
@@ -40,7 +45,9 @@ var Name = (function () {
     });
     return s;
   }
-  var SUFFIX_RANK = { nitrile: 3, ol: 2, thiol: 1 };
+  var SUFFIX_RANK = { al: 5, one: 4, nitrile: 3, ol: 2, thiol: 1 };
+  /* the O of a C=O that is the suffix group: not a prefix */
+  function isSuffixO(m, x) { return x.order === 2 && m.atoms[x.j].el === 'O'; }
 
   /* ---------------------------------------------------- substituent names */
 
@@ -86,6 +93,7 @@ var Name = (function () {
     if (order === 2 && a.el === 'C' && m.carbonsOn(j).length === 1 && a.h === 2) return 'methylene';
     if (HALO[a.el]) return HALO[a.el];
     if (a.el === 'O') {
+      if (order === 2) return 'oxo';
       if (a.h === 1) return 'hydroxy';
       var r = m.carbonsOn(j).filter(function (x) { return x.j !== c; });
       if (r.length === 1) { var al = alkyl(m, r[0].j, j); if (al && ALKOXY[al]) return ALKOXY[al]; }
@@ -179,6 +187,7 @@ var Name = (function () {
             var a = m.atoms[x.j];
             if ((a.el === 'O' || a.el === 'S') && a.h === 1) return;
             if (a.el === 'N' && x.order === 3) return;
+            if (sufRank >= 4 && isSuffixO(m, x)) return;
           }
           var nm = prefix(m, c, x.j, x.order);
           if (!nm) ok = false;
@@ -188,6 +197,8 @@ var Name = (function () {
       if (!ok) return;
       /* the nitrile carbon must end the chain */
       if (sufRank === 3 && sufLocs.length && sufLocs[0] !== 1) return;
+      /* so must an aldehyde's C=O carbon, and the chain holds every one */
+      if (sufRank === 5 && (sufLocs[0] !== 1 || sufLocs.length !== carbons.filter(function (c) { return suffixOn(m, c) === 'al'; }).length)) return;
       if (sufRank && !sufLocs.length) return;
       var subLocs = subs.map(function (s) { return s.loc; }).sort(function (x, y) { return x - y; });
       var alphaFirst = assemble(subs.map(function (s) { return { name: s.name, loc: null }; }));
@@ -215,14 +226,17 @@ var Name = (function () {
     if (n === 1 || single) parts.forEach(function (x) { x.text = x.text.replace(/^[\d,]+-/, ''); });
     var pre = joinPrefixes(parts);
     var stem = STEM[n];
-    var suf = { 3: 'nitrile', 2: 'ol', 1: 'thiol' }[sufRank] || '';
+    var suf = { 5: 'al', 4: 'one', 3: 'nitrile', 2: 'ol', 1: 'thiol' }[sufRank] || '';
     /* ethene and propene need no locant for the double bond */
     var ene = !best.nDb ? '' : n <= 3 ? 'en' : '-' + best.dbLocs.join(',') + '-en';
     /* two or more of the suffix group: ethane-1,2-diol (the e of -ane stays before a consonant) */
     var mult = ['', '', 'di', 'tri', 'tetra'][best.sufLocs.length] || '';
-    var sufLoc = suf === 'nitrile' || (n <= 2 && !mult) ? '' : '-' + best.sufLocs.join(',') + '-';
+    var sufLoc = suf === 'nitrile' || suf === 'al' || (n <= 2 && !mult) ? '' : '-' + best.sufLocs.join(',') + '-';
     var parent;
     if (!suf) parent = stem + (ene ? ene + 'e' : 'ane');
+    /* aldehydes need no locant (propanal, hexanedial); ketones do (butan-2-one) */
+    else if (suf === 'al' && !ene) parent = stem + (mult ? 'ane' + mult : 'an') + 'al';
+    else if (suf === 'one' && !ene) parent = stem + (mult ? 'ane' : 'an') + sufLoc + mult + 'one';
     else if (ene) parent = stem + ene + (mult ? 'e' : '') + (sufLoc || '') + mult + suf;
     else parent = stem + (suf === 'ol' && !mult ? 'an' : 'ane') + sufLoc + mult + suf;
     var name = pre + parent;
@@ -265,6 +279,7 @@ var Name = (function () {
             var a = m.atoms[x.j];
             if ((a.el === 'O' || a.el === 'S') && a.h === 1) return;
             if (a.el === 'C' && isNitrileC(m, x.j)) return;
+            if (sufRank >= 4 && isSuffixO(m, x)) return;
           }
           var nm = prefix(m, c, x.j, x.order);
           if (nm === 'methylene') exo = true;
@@ -297,6 +312,7 @@ var Name = (function () {
     /* two OH groups on the ring: cyclohexane-1,2-diol */
     if (best.sufRank === 2 && best.sufLocs.length > 1 && !best.dbLocs.length) parent = 'cyclohexane-' + best.sufLocs.join(',') + '-' + (['', '', 'di', 'tri'][best.sufLocs.length] || '') + 'ol';
     if (best.sufRank === 1) parent = 'cyclohexanethiol';
+    if (best.sufRank === 4) parent = 'cyclohexanone';
     if (best.sufRank === 3) parent = 'cyclohexanecarbonitrile';
     var name = joinPrefixes(parts) + parent;
 

@@ -98,9 +98,12 @@ var Play = (function () {
         g.atoms[other].charge += 1; g.atoms[T.a].charge -= 1;
         lost[other] = lost[T.a] = 1;
       } else if (F.kind === 'bond' && T.kind === 'atom') {
-        /* a 1,2-shift: the group not next to the target moves with its pair */
+        /* a 1,2-shift: the group not next to the target moves with its pair
+           (or the atom the scene's `via` names: hydroboration's H) */
         var adj = g.bondBetween(F.a, T.a) >= 0;
         var stay = adj ? F.a : F.b, go = adj ? F.b : F.a;
+        var vg = via ? via(ar.from) : null;
+        if (vg === F.a || vg === F.b) { go = vg; stay = vg === F.a ? F.b : F.a; }
         addBond(g, stay, go, -1);
         addBond(g, go, T.a, 1);
         g.atoms[stay].charge += 1; g.atoms[T.a].charge -= 1;
@@ -217,7 +220,8 @@ var Play = (function () {
   function unit(v) { var l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; }
 
   /* The end of a π bond that bonds to what it attacks, from the scene:
-     scene.via = { 'bond:s:i-j': [s, atom] }. */
+     scene.via = { 'bond:s:i-j': [s, atom] }. For a single bond's pair sent
+     to another atom, `via` names the atom that moves with it. */
   function viaOf(scene, idx) {
     if (!scene.via) return null;
     return function (key) { var v = scene.via[key]; return v ? idx(v[0], v[1]) : null; };

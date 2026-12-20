@@ -86,8 +86,24 @@ const KLEIN = [
   ['CC1=CCCCC1', 'Br2H2O', '2-bromo-1-methylcyclohexanol', 'racemic'],
   ['C=CC(C)(C)C', 'HgOAc', '3,3-dimethylbutan-2-ol', 'racemic'],
   ['C1=CCCCC1', 'RCO3H', 'cyclohexane-1,2-diol', 'racemic'],
-  ['C/C=C/C', 'RCO3H', 'butane-2,3-diol', 'meso']
+  ['C/C=C/C', 'RCO3H', 'butane-2,3-diol', 'meso'],
+  /* in one step, syn: hydroboration-oxidation (anti-Markovnikov, no shift), H₂, OsO₄ */
+  ['CC1=CCCCC1', 'BH3', '2-methylcyclohexanol', 'racemic'],
+  ['CC=C(C)C', 'BH3', '3-methylbutan-2-ol', 'racemic'],
+  ['C=CC(C)(C)C', 'BH3', '3,3-dimethylbutan-1-ol', 'one'],
+  ['C=CCCCC', 'BH3', 'hexan-1-ol', 'one'],
+  ['CC=C(C)C', 'H2', '2-methylbutane', 'one'],
+  ['C1=CCCCC1', 'OsO4', 'cyclohexane-1,2-diol', 'meso'],
+  ['C/C=C/C', 'OsO4', 'butane-2,3-diol', 'racemic'],
+  ['C/C=C\\C', 'KMnO4', 'butane-2,3-diol', 'meso']
 ];
+/* ozonolysis: Klein's pieces, by name */
+[['CC=C(C)C', 'ethanal and propan-2-one'], ['C1=CCCCC1', 'hexanedial'], ['CC1=CCCCC1', '6-oxoheptanal'], ['C=C1CCCCC1', 'methanal and cyclohexanone']]
+  .forEach(([s, want]) => { const got = Add.analyse(Mol.parse(s), 'O3').name; if (got !== want) fail(`Klein: ${s} + O3 gave ${got}, Klein ${want}`); });
+/* syn, by name and against anti */
+if (!Add.analyse(alk('mch'), 'BH3').isomers.every((x) => name(x) === 'trans-2-methylcyclohexanol')) fail('1-methylcyclohexene + BH3, then H2O2, NaOH should give trans-2-methylcyclohexanol');
+if (!Add.analyse(alk('chx'), 'OsO4').isomers.every((x) => name(x) === 'cis-cyclohexane-1,2-diol')) fail('cyclohexene + OsO4 should give cis-cyclohexane-1,2-diol');
+if (Add.sameSet(Add.analyse(alk('mch'), 'OsO4').isomers, Add.analyse(alk('mch'), 'RCO3H').isomers)) fail('syn and anti dihydroxylation of 1-methylcyclohexene should differ');
 for (const [s, k, want, outcome] of KLEIN) {
   const a = Add.analyse(Mol.parse(s), k);
   const got = name(Add.plain(a.product));
@@ -155,6 +171,12 @@ for (const [a, k, where] of used.concat(quizRx)) {
     const c1 = outs[0].products[0];
     if (!Add.sameSkeleton(c1, an.cation)) fail(`${where}: step 1 of ${a} + ${k} makes the wrong carbocation`);
   }
+  /* hydroboration played, then oxidized: the model's product, syn included */
+  if (an.path === 'onestep' && k === 'BH3') {
+    const sc = AMech.chain(alk(a), k)[0];
+    const last = AMech.oxidize(Play.outcome(sc).products[0]);
+    if (!an.isomers.some((x) => Add.same(last, x))) fail(`${where}: the played hydroboration of ${a} is not the model's syn product`);
+  }
   /* through a bridge: the played steps make the model's product, anti included */
   if (an.path === 'bridge') {
     const chain = AMech.bridgeChain(alk(a), k);
@@ -182,6 +204,15 @@ for (const [a, k, where] of used.concat(quizRx)) {
 for (const [a, k, where] of used.concat(quizRx)) {
   if (!ALKENES[a]) continue;
   const m = alk(a), an = Add.analyse(m, k), frame = Layout.layout(m).pos;
+  if (an.pieces) {
+    /* ozonolysis: each piece in the alkene's frame, through its map back to the alkene */
+    an.pieces.forEach((q) => {
+      const ref = {};
+      Object.keys(q.back).forEach((i) => { if (q.back[i] != null && frame[q.back[i]]) ref[i] = frame[q.back[i]]; });
+      if (Object.keys(ref).length >= 2 && !Layout.layout(q, { ref, mech: true }).pinned) fail(`${where}: a piece of ${a} + ${k} cannot keep the alkene's frame`);
+    });
+    continue;
+  }
   const list = an.isomers.slice();
   if (an.path === 'cation') {
     const cat = Add.protonate(m, an.proto, { drawH: true });

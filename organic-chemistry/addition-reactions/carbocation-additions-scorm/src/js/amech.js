@@ -167,6 +167,9 @@ var AMech = (function () {
   function chain(m, key) {
     var an = Add.analyse(m, key);
     if (an.path === 'bridge') return bridgeChain(m, key);
+    /* in one step: only hydroboration is drawn (H₂ on the metal, OsO₄'s
+       ring and the ozonide are shown, not drawn) */
+    if (an.path === 'onestep') return key === 'BH3' ? [hydroboration(m)] : [];
     var R = Add.REAGENTS[key];
     var list = [protonation(m, key, an.proto)];
     var frame = list[0].frame;
@@ -374,6 +377,72 @@ var AMech = (function () {
     return list;
   }
 
+  /* Hydroboration, in one step: the π bond attacks the B (from the less
+     substituted carbon, whose end gets the B) while a B–H bond's pair goes,
+     with its H, to the more substituted carbon. Both bonds form at once,
+     on the same face: syn. Two arrows. BH₃ comes down from above. */
+  function hydroboration(m) {
+    var an = Add.analyse(m, 'BH3'), e = Add.alkene(m);
+    var lAt = an.xAt, mAt = an.at;
+    var frame = Layout.layout(m.clone(), { orient: [lAt, mAt, 0], mech: true }).pos;
+    var bh = species('B', 3);
+    var hM = bh.hs[0];
+    var pi = K.bk(0, e.a, e.b);
+    var via = {}; via[pi] = [0, lAt]; via[K.bk(1, 0, hM)] = [1, hM];
+    return {
+      title: 'Hydroboration: one step', key: 'BH3', xAt: lAt, at: mAt, frame: frame,
+      species: [
+        { mol: m.clone(), opts: { mech: true, ref: frame } },
+        /* the B over the less substituted carbon, one H pointing down at the other */
+        { mol: bh.mol, opts: { mech: true, orient: [0, hM, -30] }, anchor: { sp: 0, atom: lAt, dx: 0.05, dy: 1.45, me: 0 } }
+      ],
+      arrows: [
+        { from: [pi], to: [K.ak(1, 0)], pattern: PAT.nuc },
+        { from: [K.bk(1, 0, hM)], to: [K.ak(0, mAt)], pattern: PAT.nuc }
+      ],
+      via: via,
+      stereo: function (g1, idx) {
+        /* syn: the B and the H it gave on the same (wedge) face */
+        var L = Layout.layout(g1, { ref: frame, mech: true });
+        var marks = {}; marks[idx(1, 0)] = 'w'; marks[idx(1, hM)] = 'w';
+        [lAt, mAt].forEach(function (c) {
+          if (!Mol.isCentre(g1, c)) return;
+          var nb = g1.nb(c).map(function (x) { return x.j; });
+          if (g1.atoms[c].h === 1) nb.push(-1);
+          g1.atoms[c].parity = { nb: nb, sign: Add.parityAt(g1, c, L.pos, marks, nb) };
+        });
+      },
+      wrong: function (f, t) {
+        if (f === pi && t === K.ak(1, hM)) return 'The π bond attacks the B, which is δ+ and has an empty p orbital, not the H (δ−).';
+        if (f === pi && /^atom:0:/.test(t)) return 'An arrow from the π bond goes to what it attacks: the B.';
+        if (f === K.bk(1, 0, hM) && t === K.ak(0, lAt)) return 'The H goes to the more substituted carbon, the one that would hold δ+ better; the B goes to the less substituted one.';
+        if (f === K.bk(1, 0, hM) && t !== K.ak(0, mAt)) return 'The B–H bond’s pair goes, with its H, to the more substituted carbon of the C=C.';
+        if (/^bond:0:/.test(f) && f !== pi) return 'The single bonds of the alkene stay. The electrons that move are the π bond’s.';
+        return null;
+      },
+      missing: { 'Nucleophilic attack': 'Two arrows, both at once: the π bond attacks the B, and a B–H bond’s pair (with its H) goes to the other carbon.' },
+      anchor: { a: [0, mAt], b: [0, lAt] }
+    };
+  }
+
+  /* The oxidation (H₂O₂, NaOH), shown not drawn (the teacher's scope): the
+     B, with its H atoms, becomes an OH in the same place; an H drawn on a
+     carbon goes back into the carbon's H count, its place in the parity kept. */
+  function oxidize(p) {
+    var b = p.atoms.findIndex(function (x) { return x.el === 'B'; });
+    if (b < 0) return p;
+    var onB = p.nb(b).filter(function (x) { return p.atoms[x.j].el === 'H'; }).map(function (x) { return x.j; });
+    var q = p.clone();
+    q.atoms[b].el = 'O'; q.atoms[b].h = 1; q.atoms[b].charge = 0;
+    var onC = q.atoms.map(function (x, i) { return i; }).filter(function (i) { return q.atoms[i].el === 'H' && onB.indexOf(i) < 0 && q.nb(i).length === 1; });
+    onC.forEach(function (j) {
+      var c = q.nb(j)[0].j;
+      q.atoms[c].h++;
+      if (q.atoms[c].parity) q.atoms[c].parity.nb = q.atoms[c].parity.nb.map(function (x) { return x === j ? -1 : x; });
+    });
+    return q.without(onB.concat(onC));
+  }
+
   /* Klein's energy diagrams (shapes only, no numbers). */
   var PROFILES = {
     hx: [{ E: 0, t: 'Alkene + HX' }, { E: 1, t: '', ts: true }, { E: 0.62, t: 'Carbocation' }, { E: 0.72, t: '', ts: true }, { E: -0.32, t: 'Product' }],
@@ -384,12 +453,14 @@ var AMech = (function () {
     bridge: [{ E: 0, t: 'Alkene + X₂' }, { E: 1, t: '', ts: true }, { E: 0.5, t: 'Bridge' }, { E: 0.68, t: '', ts: true }, { E: -0.4, t: 'Product' }],
     bridgeW: [{ E: 0, t: 'Alkene + X₂' }, { E: 1, t: '', ts: true }, { E: 0.5, t: 'Bridge' }, { E: 0.64, t: '', ts: true },
               { E: 0.1, t: 'Oxonium ion' }, { E: 0.18, t: '', ts: true }, { E: -0.3, t: 'Product' }],
+    onestep: [{ E: 0, t: 'Alkene + reagent' }, { E: 1, t: '', ts: true }, { E: -0.4, t: 'Product' }],
     bridgeO: [{ E: 0, t: 'Epoxide + H₃O⁺' }, { E: 0.5, t: '', ts: true }, { E: 0.3, t: 'Bridge' }, { E: 0.62, t: '', ts: true },
               { E: 0.1, t: 'Oxonium ion' }, { E: 0.18, t: '', ts: true }, { E: -0.3, t: 'Diol' }]
   };
 
   /* The profile for a reaction's chain, and where each step starts on it. */
   function profileFor(an) {
+    if (an.path === 'onestep') return { pts: PROFILES.onestep, cuts: [0, 1] };
     if (an.path === 'bridge') {
       if (an.reagent.bridge === 'O') return { pts: PROFILES.bridgeO, cuts: [0, 1 / 3, 2 / 3, 1] };
       if (an.reagent.ny === 'OH') return { pts: PROFILES.bridgeW, cuts: an.reagent.bridge === 'Hg' ? [1 / 3, 2 / 3, 1] : [0, 1 / 3, 2 / 3, 1] };
@@ -402,5 +473,5 @@ var AMech = (function () {
 
   return { protonation: protonation, cationDrawn: cationDrawn, attack: attack, oxonium: oxonium, deprotonation: deprotonation,
            bridgeForm: bridgeForm, bridgeOpen: bridgeOpen, epoxideProtonation: epoxideProtonation, bridgeChain: bridgeChain, bridgeFrame: bridgeFrame,
-           shift: shift, chain: chain, PROFILES: PROFILES, profileFor: profileFor, acid: acid };
+           shift: shift, chain: chain, PROFILES: PROFILES, profileFor: profileFor, acid: acid, hydroboration: hydroboration, oxidize: oxidize };
 })();

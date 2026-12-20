@@ -26,6 +26,7 @@
 
 var ELEMENTS = {
   H:  { z: 1,  name: 'hydrogen', valence: 1, color: '#f3f4f5', edge: '#8e979f', ball: 0.27, vdw: 1.10, ve: 1 },
+  B:  { z: 5,  name: 'boron',    valence: 3, color: '#f2a5a5', edge: '#8a4545', ball: 0.42, vdw: 1.92, ve: 3 },
   C:  { z: 6,  name: 'carbon',   valence: 4, color: '#5a6168', edge: '#2b2f33', ball: 0.40, vdw: 1.70, ve: 4 },
   N:  { z: 7,  name: 'nitrogen', valence: 3, color: '#3f6fd8', edge: '#1c3a80', ball: 0.40, vdw: 1.55, ve: 5 },
   O:  { z: 8,  name: 'oxygen',   valence: 2, color: '#e5352b', edge: '#7e1712', ball: 0.40, vdw: 1.52, ve: 6 },

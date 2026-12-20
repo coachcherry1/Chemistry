@@ -53,7 +53,18 @@ var Add = (function () {
              name: 'Oxymercuration-demercuration' },
     /* anti dihydroxylation: a peroxy acid makes an epoxide, H₃O⁺ opens it from the back side */
     RCO3H: { key: 'RCO3H', text: '1) RCO₃H\n2) H₃O⁺', path: 'bridge', bridge: 'O', bx: 'OH', ny: 'OH', nuc: 'H₂O', anti: true, adds: 'OH and OH',
-             name: 'Anti dihydroxylation' }
+             name: 'Anti dihydroxylation' },
+    /* in one step: both new bonds form at once, from the same face (syn); gl
+       goes on the less substituted carbon, gm on the more substituted one */
+    BH3: { key: 'BH3', text: '1) BH₃·THF\n2) H₂O₂, NaOH', path: 'onestep', syn: true, gl: 'OH', gm: 'H', adds: 'H and OH',
+           name: 'Hydroboration-oxidation' },
+    H2: { key: 'H2', text: 'H₂, Pt', path: 'onestep', syn: true, gl: 'H', gm: 'H', adds: 'H and H', name: 'Catalytic hydrogenation' },
+    OsO4: { key: 'OsO4', text: '1) OsO₄\n2) NaHSO₃, H₂O', path: 'onestep', syn: true, gl: 'OH', gm: 'OH', adds: 'OH and OH',
+            name: 'Syn dihydroxylation' },
+    KMnO4: { key: 'KMnO4', text: 'KMnO₄, NaOH (cold)', path: 'onestep', syn: true, gl: 'OH', gm: 'OH', adds: 'OH and OH',
+             name: 'Syn dihydroxylation' },
+    /* ozonolysis adds in one step too, then cuts the C=C: each of its carbons becomes C=O */
+    O3: { key: 'O3', text: '1) O₃\n2) DMS', path: 'onestep', cleave: true, adds: 'an O to each carbon, cutting the C=C', name: 'Ozonolysis' }
   };
 
   var PATH = {
@@ -207,6 +218,63 @@ var Add = (function () {
     return dedupe([p, mirror(p)]);
   }
 
+  /* In one step, syn: group gl on carbon lAt and gm on carbon mAt, both on
+     the wedge face of the alkene's own drawing. A new H is made a real atom
+     for the drawing that sets the faces, then folded back into the carbon's
+     H count with its place in the parity kept (-1). */
+  function synProduct(m, R, lAt, mAt) {
+    var p = m.clone(), e = alkene(m);
+    p.bonds[e.k].order = 1; p.bonds[e.k].cfg = null;
+    p.atoms[e.a].parity = null; p.atoms[e.b].parity = null;
+    var marks = {}, hs = [];
+    [[lAt, R.gl], [mAt, R.gm]].forEach(function (g) {
+      var j = p.add(g[1] === 'OH' ? 'O' : g[1], { id: 'nu' + g[0], h: g[1] === 'OH' ? 1 : 0 });
+      p.bond(g[0], j, 1);
+      marks[j] = 'w';
+      if (g[1] === 'H') hs.push(j);
+    });
+    var L = Layout.layout(p, { ref: Layout.layout(m).pos });
+    [lAt, mAt].forEach(function (c) {
+      if (!Mol.isCentre(p, c)) return;
+      var nb = p.nb(c).map(function (x) { return x.j; });
+      if (p.atoms[c].h === 1) nb.push(-1);
+      p.atoms[c].parity = { nb: nb, sign: parityAt(p, c, L.pos, marks, nb) };
+    });
+    hs.forEach(function (j) {
+      var c = p.nb(j)[0].j;
+      p.atoms[c].h++;
+      if (p.atoms[c].parity) p.atoms[c].parity.nb = p.atoms[c].parity.nb.map(function (q) { return q === j ? -1 : q; });
+    });
+    return hs.length ? p.without(hs) : p;
+  }
+
+  /* Ozonolysis: every C=C cut, an O put on each of its carbons (C=O). The
+     pieces, each with `back` (its atom k was atom back[k] of m, or a new O). */
+  function ozonolysis(m) {
+    var p = m.clone(), cuts = [];
+    p.bonds.forEach(function (b, k) { if (b.order === 2 && p.atoms[b.a].el === 'C' && p.atoms[b.b].el === 'C') cuts.push(k); });
+    var ends = [];
+    cuts.forEach(function (k) { ends.push(p.bonds[k].a, p.bonds[k].b); });
+    p.bonds = p.bonds.filter(function (b, k) { return cuts.indexOf(k) < 0; });
+    ends.forEach(function (c) { p.atoms[c].parity = null; p.bond(c, p.add('O', { id: 'oz' + c }), 2); });
+    var seen = {}, pieces = [];
+    p.atoms.forEach(function (a, i) {
+      if (seen[i]) return;
+      var comp = [], stack = [i];
+      seen[i] = 1;
+      while (stack.length) {
+        var u = stack.pop();
+        comp.push(u);
+        p.nb(u).forEach(function (x) { if (!seen[x.j]) { seen[x.j] = 1; stack.push(x.j); } });
+      }
+      var q = p.without(p.atoms.map(function (x, j) { return j; }).filter(function (j) { return comp.indexOf(j) < 0; }));
+      q.back = {};
+      Object.keys(q.map).forEach(function (old) { q.back[q.map[old]] = +old < m.atoms.length ? +old : null; });
+      pieces.push(q);
+    });
+    return pieces;
+  }
+
   /* ------------------------------------------------------------ analyse */
 
   function analyse(m, key) {
@@ -260,6 +328,33 @@ var Add = (function () {
         out.name = describe(out.isomers);
         return out;
       }
+    } else if (R.path === 'onestep') {
+      out.touched = [e.a, e.b];
+      out.shift = null; out.plus = null; out.proto = null;
+      if (R.cleave) {
+        out.pieces = ozonolysis(m);
+        out.isomers = out.pieces;
+        out.product = out.pieces[0];
+        out.centres = [];
+        out.outcome = 'pieces';
+        out.regio = 'none';
+        out.name = out.pieces.map(function (q) { return Name.name(q); }).join(' and ');
+        return out;
+      }
+      /* gm on the more substituted carbon: for BH₃ the H, so the OH ends on
+         the less substituted carbon (anti-Markovnikov) */
+      var mAt = da > db ? e.a : da < db ? e.b : e.a;
+      var lAt = mAt === e.a ? e.b : e.a;
+      out.at = mAt; out.xAt = lAt;
+      out.regio = da === db ? 'symmetric' : R.gl !== R.gm ? 'anti-Markovnikov' : 'none';
+      out.product = synProduct(m, R, lAt, mAt);
+      if (da === db && R.gl !== R.gm) out.tie = !sameSkeleton(synProduct(m, R, mAt, lAt), out.product);
+      /* the two faces of the C=C are equally open: the mirror image too */
+      out.isomers = dedupe([out.product, mirror(out.product)]);
+      out.centres = out.touched.filter(function (c) { return Mol.isCentre(out.product, c); });
+      out.outcome = !out.centres.length ? 'one' : out.isomers.length === 1 ? 'meso' : 'racemic';
+      out.name = describe(out.isomers);
+      return out;
     } else if (R.path === 'radical') {
       /* Br on the less substituted carbon, H on the more substituted */
       var brC = da < db ? e.a : da > db ? e.b : e.a;
@@ -467,6 +562,6 @@ var Add = (function () {
     REAGENTS: REAGENTS, PATH: PATH, SUBST: SUBST, ADDS: ADDS, addsOf: addsOf, across: across,
     alkene: alkene, substitution: substitution, protonate: protonate, analyse: analyse, enumerate: enumerate, bridged: bridged, bridgeProduct: bridgeProduct, syn: syn,
     fold: fold, same: same, sameSkeleton: sameSkeleton, sameSet: sameSet, dedupe: dedupe, mirror: mirror, plain: plain,
-    describe: describe, parityAt: parityAt, others: others
+    describe: describe, parityAt: parityAt, others: others, synProduct: synProduct, ozonolysis: ozonolysis
   };
 })();
