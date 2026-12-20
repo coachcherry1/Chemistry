@@ -56,7 +56,8 @@ SIM_SECS = {'arrow-pushing-scorm': ['6.7', '6.8', '6.9', '6.10'],
             'carbocation-additions-scorm': ['8.5', '8.6'],
             'alkenes-addition-scorm': ['8.1', '8.2', '8.3', '8.4'],
             'bridged-additions-scorm': ['8.7', '8.10', '8.11'],
-            'onestep-additions-scorm': ['8.8', '8.9', '8.12', '8.13']}
+            'onestep-additions-scorm': ['8.8', '8.9', '8.12', '8.13'],
+            'synthesis-additions-scorm': ['8.14', '8.15']}
 
 
 def mech_secs(mech):

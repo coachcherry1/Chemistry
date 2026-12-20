@@ -70,6 +70,7 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `organic-chemistry/addition-reactions/carbocation-additions-scorm/` | Klein 8.5 to 8.6, module 2 of 6: HX, HBr with peroxides and acid-catalyzed hydration, through a carbocation: Markovnikov by the more stable carbocation (a race over two hills), Mechanisms 8.1 and 8.2 worked, faded and alone, either face in 3D, hydride and methyl shifts, dilute or concentrated acid, the product builder, word cards (about 35 min). The unit's plan is `organic-chemistry/addition-reactions/PLAN.md` |
 | `organic-chemistry/addition-reactions/bridged-additions-scorm/` | Klein 8.7, 8.10 and 8.11, module 3 of 6: Br₂ and Cl₂, halohydrins, oxymercuration-demercuration and anti dihydroxylation, through a bridge: the puzzle a carbocation cannot explain (only trans), Br₂ polarized by the π bond, the bromonium ion's three arrows worked, faded and alone, back-side opening in 3D (anti), a cis alkene's bridge opened at either carbon (both enantiomers; no meso compounds), water among the bridges, the mercurinium ion beside H₃O⁺ rearranging, the protonated epoxide, three bridges matched, carbocation-or-bridge builds (about 40 min) |
 | `organic-chemistry/addition-reactions/onestep-additions-scorm/` | Klein 8.8, 8.9, 8.12 and 8.13, module 4 of 6: hydroboration-oxidation, catalytic hydrogenation, syn dihydroxylation and ozonolysis, in one step: syn beside anti (two O atoms onto one face, a bridge opened from below), B δ+ and H δ− (electronegativity, with sterics), hydroboration's two arrows worked, faded and alone, the OH where the B was, three ways to add water on one alkene, H₂ on a metal, OsO₄'s syn diol beside the peroxy acid's anti diol, cutting a C=C into two C=O (dienes too, a cyclic one included) and working backwards, every path mixed on the builder (about 40 min) |
+| `organic-chemistry/addition-reactions/synthesis-additions-scorm/` | Klein 8.14 and 8.15, module 5 of 6: every path mixed: the chart from memory (thirteen reagents sorted, each product drawn), Klein's three questions after the path (worked, faded, alone), seven builds; then a synthesis: one-step (the target given, the questions turned round, two reagents may both count), addition or SN2, SN1, E2, E1 sorted, move a Br (eliminate, then add), move a C=C (add, then eliminate), five plans of one or two steps, retrosynthesis (about 40 min) |
 
 **Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, the addition-reactions packages, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages and the AP midterm review contains em
 dashes (the Lewis, resonance and drawing-tool validators allow them). The mass spec, IR + mass spec, NMR,
@@ -551,13 +552,13 @@ not the full page.
 - **Files:** `chem.js`, `scenes.js`, `judge.js`, `render.js`, `arrows.js`, `energy.js`, `picker.js`, `quiz.js`, `scorm.js`,
   `app.js`, `steps1.js` (Parts 1-2), `steps2.js` (Parts 3-4).
 
-## addition-reactions unit (Klein chapter 8; six modules, modules 1 (zip v2, SCHEMA 1), 2 (zip v3, SCHEMA 2), 3 (zip v4, SCHEMA 3) and 4 (zip v2, SCHEMA 2) built)
+## addition-reactions unit (Klein chapter 8; six modules, modules 1 (zip v2, SCHEMA 1), 2 (zip v3, SCHEMA 2), 3 (zip v4, SCHEMA 3), 4 (zip v2, SCHEMA 2) and 5 (zip v1, SCHEMA 1) built)
 
 - **The plan** is `organic-chemistry/addition-reactions/PLAN.md` (approved with the teacher's answers at its top; they win).
   Six packages: 1 alkenes and addition (8.1 to 8.4), 2 through a carbocation (8.5, 8.6), 3 through a bridge (8.10, 8.7,
   8.11), 4 in one step (8.8, 8.9, 8.12, 8.13), 5 predicting products and synthesis (8.14, 8.15), 6 a mixed test review of
   chapters 7 and 8 (counted). Modules 1 (`alkenes-addition-scorm/`), 2 (`carbocation-additions-scorm/`), 3
-  (`bridged-additions-scorm/`) and 4 (`onestep-additions-scorm/`) are built.
+  (`bridged-additions-scorm/`), 4 (`onestep-additions-scorm/`) and 5 (`synthesis-additions-scorm/`) are built.
 - **The teacher's organizing idea: carbocation, bridge or one step.** Modules follow the intermediate, not Klein's section
   order; `chart.js` draws the three-path chart (a drawer on every step, filled to the current module) and the builder asks
   the path first. HBr with peroxides is the one exception (no carbocation, anti-Markovnikov, radicals left to chapter 10).
@@ -664,6 +665,22 @@ not the full page.
   validator checks an `r` card's alcohol comes from its reagents only), `hydrogenation` (slider, then a sort), `osmium`, `ozone`,
   `backwards` (the validator checks each card's alkene is the only one giving its pieces), `predict`. Questions may carry
   `check: { outcomeOf: [alk, key, 'one' | 'racemic'] }` and `check: { backwards: alk }`.
+- **Module 5 (predicting products and synthesis):** 12 steps in 2 parts; 10 graded (5 + 5) from 23; two words (synthesis,
+  retrosynthesis) and `zaitsev`, `hofmann` added as module 0 words. SCORM ids `SYNTHADD_*`, save key `addition-m5-synthesis-state`.
+  **The synthesis model:** `Add.route(m, keys)` applies reagents in turn: an addition key through `analyse`, `NaOEt` or `tBuOK`
+  (`Add.ELIM`) through React's `predict` on the alkyl bromide, keeping the major product (Zaitsev, Hofmann, or SN2 with NaOEt at a
+  1° carbon, which ends the route with `ok: false` and a `why`). `PKG.ROUTES` lists every synthesis the lesson works; the
+  validator fails on a route that does not work, ends meso, makes an unnamed compound, or is asked in a checkpoint, and checks
+  `check: { route: [start, [keys per choice]] }` (choice 0 makes its target, no other does). Figures `{ route: [start, keys],
+  show }` (start → ? → target, or every reagent and intermediate) and `{ retro: [start, keys] }` (target ⇒ ... ⇒ start, the CSS
+  open arrow). **Step kinds:** `reagentsort`, `kleinq` and `onestepsyn` (Klein's three questions from `kleinQs()`, asked by
+  `askChain()`: one question at a time, worked ones behind Show this step with their reasons), `predict` (the builder),
+  `aorse` (addition, SN2, SN1, E2, E1 from React), `twostep` (`offer` reagents per arrow, `choose` asks one step or two first;
+  each right reagent draws what it makes, each addition product in its alkene's frame, then the retrosynthesis). The builder
+  cannot draw a chirality centre at the carbon that gains the H in HBr with peroxides (2-methylbut-1-ene): keep such problems out
+  of builds. **Plan changes (tell the teacher):** the E2 and the addition of a synthesis are drawn, not played; the chart is a
+  card sort with buttons; no drawn table of useful reagents on the results page; seven builds, not eight (no ozonolysis on the
+  builder); no meso product.
 
 ## buffer-beaker-demo (zip v1; the teacher's smartboard tool, no score)
 

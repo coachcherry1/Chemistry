@@ -1244,3 +1244,13 @@ td.later-pic { opacity: 0.85; }
 /* module 4's pictures in a word card: full width, readable */
 .word-pics svg.metal, .word-pics svg.cycle, .word-pics svg.together, .word-pics svg.osmate,
 .word-card.small .word-pics svg.metal, .word-card.small .word-pics svg.cycle { width: 100%; max-height: 180px; }
+/* module 5: the open arrow of a retrosynthesis, "can be made from" */
+.rxn .yields.retro::after { content: '⇒'; }
+.qmark { font: 700 2rem system-ui, sans-serif; color: var(--muted); padding: 0 12px; align-self: center; }
+.kq-pic { display: flex; justify-content: center; margin-bottom: 6px; }
+.retro-note { margin: 8px 0; }
+.retro-note .rxn { justify-content: center; }
+/* module 5: the reaction beside its questions (one screen on a Chromebook); a two-step route is wide, so it sits above */
+.kq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.kq.kq-wide { display: block; }
+@media (max-width: 1000px) { .kq { display: block; } }

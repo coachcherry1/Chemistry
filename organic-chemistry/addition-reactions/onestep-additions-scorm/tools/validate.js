@@ -129,6 +129,7 @@ if (!Add.same(Mol.parse('BrC(C)CC'), Mol.parse('CCC(C)Br'))) fail('same(): 2-bro
 const used = [];          /* [alk, key, where] */
 PKG.LESSON.forEach((r) => used.push([r[0], r[1], 'lesson']));
 const quizRx = [];
+const quizRoutes = [];   /* [start, keys, where]: syntheses a question draws or asks */
 const acrossUsed = [];   /* [alk, gLess, gMore, where]: additions drawn by what adds */
 function figRx(f, where) {
   if (!f || typeof f !== 'object') return;
@@ -140,6 +141,8 @@ function figRx(f, where) {
   if (f.iso) quizRx.push([f.iso[0], f.iso[1], where]);
   if (f.mech) quizRx.push([f.mech[0], f.mech[1], where]);
   if (f.cation && f.cation[1]) quizRx.push([f.cation[0], f.cation[1], where]);
+  const rt = f.route || f.retro;
+  if (rt) { quizRoutes.push([rt[0], rt[1], where]); if (ALKENES[rt[0]] && rt[1].length === 1) quizRx.push([rt[0], rt[1][0], where]); }
 }
 for (const k of Object.keys(QUIZZES)) {
   for (const q of QUIZZES[k].pool) {
@@ -176,9 +179,37 @@ const lessonKey = new Set(PKG.LESSON.map((r) => r[0] + '+' + r[1]));
 for (const [a, k, where] of quizRx) {
   if (lessonKey.has(a + '+' + k)) fail(`${where}: ${a} + ${k} is a lesson reaction asked in a checkpoint`);
 }
+/* module 5: every synthesis works, none the lesson worked is asked, and none ends in a meso compound */
+const routeKey = (st, keys) => st + ':' + keys.join('+');
+const lessonRoutes = new Set((PKG.ROUTES || []).map((r) => routeKey(r[0], r[1])));
+const startOf = (x) => (ALKENES[x] ? alk(x) : Mol.parse(x));
+const mesoSet = (iso) => iso.length === 1 && iso[0].atoms.some((a, i) => Mol.isCentre(iso[0], i));
+for (const k of Object.keys(QUIZZES)) for (const q of QUIZZES[k].pool) if (q.check && q.check.route) quizRoutes.push([q.check.route[0], q.check.route[1][0], q.id]);
+for (const [st, keys, where] of quizRoutes) {
+  if (lessonRoutes.has(routeKey(st, keys))) fail(`${where}: the route ${routeKey(st, keys)} is one the lesson works`);
+}
+const allRoutes = (PKG.ROUTES || []).map((r) => [r[0], r[1], 'lesson']).concat(quizRoutes);
+for (const [st, keys, where] of allRoutes) {
+  const r = Add.route(startOf(st), keys);
+  if (!r.ok) { fail(`${where}: the route ${routeKey(st, keys)} does not work: ${r.why}`); continue; }
+  r.steps.forEach((x) => { if (!Add.describe(x.isomers)) fail(`${where}: the route ${routeKey(st, keys)} makes a compound name.js cannot name`); });
+  if (CONFIG.meso === false && mesoSet(r.isomers)) fail(`${where}: the route ${routeKey(st, keys)} ends in a meso compound`);
+}
+/* every reaction and route a module 5 step uses is listed in LESSON or ROUTES */
+const lessonSet = new Set(PKG.LESSON.map((r) => r[0] + '+' + r[1]));
+PKG.STEPS.forEach((s) => {
+  if (['kleinq', 'onestepsyn', 'predict'].includes(s.kind)) s.problems.forEach((p) => { if (!lessonSet.has(p[0] + '+' + p[1])) fail(`${s.id}: ${p[0]} + ${p[1]} is not in LESSON`); });
+  if (s.kind === 'reagentsort') s.cards.forEach((key) => { if (key !== 'O3' && !lessonSet.has(s.alk + '+' + key)) fail(`${s.id}: ${s.alk} + ${key} is not in LESSON`); });
+  if (s.kind === 'twostep') s.problems.forEach((p) => {
+    if (!lessonRoutes.has(routeKey(p[0], p[1]))) fail(`${s.id}: the route ${routeKey(p[0], p[1])} is not in ROUTES`);
+    if (p[1].some((key) => !s.offer.includes(key))) fail(`${s.id}: a reagent of ${routeKey(p[0], p[1])} is not offered`);
+  });
+});
+
 for (const [a, k, where] of used.concat(quizRx)) {
   if (!ALKENES[a]) { fail(`${where}: unknown alkene ${a}`); continue; }
   const an = Add.analyse(alk(a), k);
+  if (!an.name) fail(`${where}: ${a} + ${k} makes a compound name.js cannot name`);
   if (an.tie) fail(`${where}: ${a} + ${k} has no clear regiochemistry`);
   if (an.path === 'cation' && an.outcome === 'mixture') fail(`${where}: ${a} + ${k} makes more than one new chirality centre through a carbocation`);
   /* the mechanism, played, makes the model's product */
@@ -296,6 +327,7 @@ PKG.STEPS.forEach((s) => {
 
 /* the compounds a choice figure stands for */
 function setOf(f) {
+  if (f.route) return Add.route(ALKENES[f.route[0]] ? alk(f.route[0]) : Mol.parse(f.route[0]), f.route[1]).isomers;
   if (f.products) return Add.analyse(alk(f.products[0]), f.products[1]).isomers;
   if (f.iso) return [Add.analyse(alk(f.iso[0]), f.iso[1]).isomers[f.iso[2] || 0]];
   if (f.syn) return Add.syn(Add.analyse(alk(f.syn[0]), f.syn[1]));
@@ -353,6 +385,15 @@ for (const k of Object.keys(QUIZZES)) {
       if (q.choices[0].split(' ').length > 3 && L[0] >= Math.max(...L.slice(1))) fail(`${q.id}: the right answer is the longest choice`);
     }
     if (q.check && q.check.product) checkProduct(q.id, q.choices, 0, q.check.product);
+    if (q.check && q.check.route) {
+      /* one route per choice: choice 0 makes its target, no other choice makes it */
+      const [st, opts] = q.check.route;
+      if (opts.length !== q.choices.length) fail(`${q.id}: one route per choice`);
+      const want = Add.route(startOf(st), opts[0]);
+      if (!want.ok) fail(`${q.id}: the keyed route does not work`);
+      opts.slice(1).forEach((o, i) => { const r = Add.route(startOf(st), o); if (r.ok && want.ok && Add.sameSet(r.isomers, want.isomers)) fail(`${q.id}: choice ${i + 1} makes the target too`); });
+      if (q.fig && q.fig.route && routeKey(q.fig.route[0], q.fig.route[1]) !== routeKey(st, opts[0])) fail(`${q.id}: the picture is not the keyed route`);
+    }
     if (q.check && q.check.outcomeOf) {
       /* choice 0 names what this reaction gives: one product, or a racemic mixture */
       const [a, k, want] = q.check.outcomeOf, o = Add.analyse(alk(a), k).outcome;
@@ -423,7 +464,7 @@ if (graded !== App.GRADED) fail('graded count mismatch');
    draws one, and no student text names one. */
 if (CONFIG.meso === false) {
   const rx = used.concat(quizRx);
-  PKG.STEPS.forEach((s) => (s.problems || []).concat(s.sort || []).forEach((r) => rx.push([r[0], r[1], s.id])));
+  PKG.STEPS.forEach((s) => (s.problems || []).concat(s.sort || []).forEach((r) => { if (typeof r[1] === 'string') rx.push([r[0], r[1], s.id]); }));
   for (const [a, k, where] of rx) {
     if (ALKENES[a] && Add.analyse(alk(a), k).outcome === 'meso') fail(`${where}: ${a} + ${k} makes a meso compound (config.js meso: false)`);
   }

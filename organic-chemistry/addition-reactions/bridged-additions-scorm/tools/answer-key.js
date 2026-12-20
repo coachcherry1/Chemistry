@@ -46,8 +46,18 @@ function story(a, k) {
   bits.push(an.outcome === 'racemic' ? (an.centres && an.centres.length > 1 ? 'two new chirality centres: a pair of enantiomers' : 'a new chirality centre: both enantiomers') : 'no new chirality centre: one product');
   return { text: bits.join('; '), name: an.name };
 }
+const startOf = (x) => (ALKENES[x] ? alk(x) : Mol.parse(x));
+const KT = (k) => (Add.REAGENTS[k] ? R(k) : Add.ELIM[k]);
+function routeText(st, keys) {
+  const r = Add.route(startOf(st), keys);
+  const parts = [Name.name(Add.plain(startOf(st)))];
+  r.steps.forEach((x, i) => parts.push(KT(keys[i]) + ' → ' + Add.describe(x.isomers)));
+  return r.ok ? parts.join(', then ') : parts[0] + ' (' + r.why + ')';
+}
 function figText(f) {
   if (typeof f === 'string') return f;
+  if (f.route) return 'from ' + Name.name(Add.plain(startOf(f.route[0]))) + ' to ' + Add.describe(Add.route(startOf(f.route[0]), f.route[1]).isomers);
+  if (f.retro) return Add.describe(Add.route(startOf(f.retro[0]), f.retro[1]).isomers) + ' ⇒ ... ⇒ ' + Name.name(Add.plain(startOf(f.retro[0])));
   if (f.pair) return f.pair.map(figText).join(' and ');
   if (f.products) return Add.analyse(alk(f.products[0]), f.products[1]).name;
   if (f.iso) return Name.name(Add.analyse(alk(f.iso[0]), f.iso[1]).isomers[f.iso[2] || 0]);
@@ -73,7 +83,7 @@ function figText(f) {
   if (f.eqx) return nm(alk(f.eqx[0])) + ' ⇌ ' + Name.name(Add.across(alk(f.eqx[0]), f.eqx[1], f.eqx[2]));
   if (f.viz) return { sigmaPi: 'a C=C with its σ and π bonds', bondBars: 'bars of the bonds broken and formed', gBars: 'ΔH, −TΔS and ΔG bars (' + (f.t < Viz.T_SWITCH ? 'cold' : 'hot') + ')',
     polarize: f.p ? 'Br₂ near a π bond, δ+ near and δ− far' : 'Br₂ far from a π bond, nonpolar',
-    together: 'two O atoms adding to one face at once (syn) beside a bridge opened from below (anti)', metal: 'H₂ on a Pt surface, both H adding from below (syn)',
+    retro: 'a retrosynthesis', together: 'two O atoms adding to one face at once (syn) beside a bridge opened from below (anti)', metal: 'H₂ on a Pt surface, both H adding from below (syn)',
     osmate: 'the cyclic osmate ester on one face', bh: 'the B–H bond, B δ+ and H δ−', hbWays: 'the B at either end of the C=C', cycle: 'the H⁺ cycle of acid-catalyzed hydration' }[f.viz] || 'a picture';
   if (f.text) return f.text;
   return '?';
@@ -98,6 +108,12 @@ for (const k of Object.keys(PKG.PREDICT)) {
   P(`- **${p.q}** ${figText(p.choices[p.answer])}`);
 }
 P();
+if (PKG.ROUTES) {
+  P('## Every synthesis in the lesson');
+  P();
+  PKG.ROUTES.forEach(([st, keys]) => P('- ' + routeText(st, keys) + '.'));
+  P();
+}
 P('## Every reaction in the lesson');
 P();
 PKG.LESSON.forEach(([a, k]) => { const s = story(a, k); P(`- ${rxText(a, k)}: **${s.name}** (${s.text}).`); });
@@ -122,6 +138,7 @@ for (const k of Object.keys(QUIZZES)) {
     P(`- **${q.id}** ${q.q}${q.fig ? ' [Picture: ' + figText(q.fig) + '.]' : ''}`);
     P(`  - Answer: **${figText(q.choices[0])}**. ${q.why}`);
     q.choices.slice(1).forEach((c, i) => P(`  - Not: ${figText(c)}. ${q.wrong[i]}`));
+    if (q.check && q.check.route) P(`  - Routes, in the order of the choices: ${q.check.route[1].map((k) => routeText(q.check.route[0], k)).join('; ')}.`);
   }
   P();
 }

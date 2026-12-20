@@ -63,6 +63,12 @@ function groups() {
   }
   const cut = first('.cut-row');
   if (cut) out.push({ name: 'cut pieces and their C=O choices', els: [cut, [...cut.parentNode.querySelectorAll('.cut-type')].pop()].filter(Boolean) });
+  /* module 5 */
+  const kq = first('.kq');
+  if (kq) {
+    const li = [...kq.querySelectorAll('.kq-steps > li')].pop();
+    out.push({ name: 'reaction and the open question', els: [kq.querySelector('.kq-pic, .route-row'), li].filter(Boolean) });
+  }
   const race = first('svg.race');
   if (race) out.push({ name: 'race and its button', els: [race, [...document.querySelectorAll('button')].filter((b) => vis(b) && /^Race/.test(b.textContent))[0]].filter(Boolean) });
   const eq = first('svg.eqbox');

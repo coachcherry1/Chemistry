@@ -619,6 +619,29 @@ var App = (function () {
       if (an.pieces) return piecesCard(an, pa, cls, spec.noName);
       return productCard(an.isomers, { cls: cls, name: spec.name || (spec.noName ? ' ' : null), ref: frame(pa) });
     }
+    if (spec.route || spec.retro) {
+      /* a synthesis (module 5): start → ? → target, or with every reagent and
+         intermediate (show); retro: the target ⇒ ... ⇒ the start (open arrows,
+         "can be made from"). Each addition product is drawn in its alkene's frame. */
+      var rs = spec.route || spec.retro, sm = startMol(rs[0]), rr = Add.route(sm, rs[1]);
+      var chain = [[sm]].concat(rr.steps.map(function (x) { return x.isomers; }));
+      var cards = chain.map(function (iso, i) {
+        var prev = i ? chain[i - 1][0] : null;
+        var ref = prev && !Add.ELIM[rs[1][i - 1]] ? frame(prev) : null;
+        return productCard(iso, { ref: ref, cls: cls, name: spec.noName ? ' ' : null });
+      });
+      var rkids = [];
+      if (spec.retro) {
+        cards.slice().reverse().forEach(function (c, i) { if (i) rkids.push(h('div', { class: 'yields retro', 'aria-label': 'can be made from' })); rkids.push(c); });
+        return h('div', { class: 'rxn fig-rxn retro-row' }, rkids);
+      }
+      var shown = spec.show ? cards : [cards[0], cards[cards.length - 1]];
+      shown.forEach(function (c, i) {
+        if (i) rkids.push(h('div', { class: 'yields' }, [h('span', { class: 'reagent-text', text: spec.show ? keyText(rs[1][i - 1]) : '?' })]));
+        rkids.push(c);
+      });
+      return h('div', { class: 'rxn fig-rxn' + (spec.show && rs[1].some(function (k) { return keyText(k).indexOf('\n') >= 0; }) ? ' two-line' : '') }, rkids);
+    }
     if (spec.syn) {
       /* the syn product (both groups on one face): never formed through a bridge */
       var ym = alk(spec.syn[0]);
@@ -701,6 +724,11 @@ var App = (function () {
     return { Br: 'bromonium ion', Cl: 'chloronium ion', Hg: 'mercurinium ion', O: 'protonated epoxide' }[el];
   }
 
+  /* A start for a synthesis: an alkene's id, or a SMILES (an alkyl bromide). */
+  function startMol(x) { return ALKENES[x] ? alk(x) : Mol.parse(x); }
+  /* The reagents of one step, as written: an addition's, or an elimination base's. */
+  function keyText(k) { return Add.REAGENTS[k] ? Add.REAGENTS[k].text : Add.ELIM[k]; }
+
   /* The frame of an alkene's drawing, for drawing what it becomes the same way round. */
   function frame(m) { return Layout.layout(m).pos; }
 
@@ -725,6 +753,8 @@ var App = (function () {
     if (spec.eqx) return molName(alk(spec.eqx[0])) + ' and ' + reagentOf(spec.eqx) + ' in equilibrium with ' + Name.name(Add.across(alk(spec.eqx[0]), spec.eqx[1], spec.eqx[2]));
     if (spec.viz) return 'a picture';
     if (spec.products) return Add.analyse(alk(spec.products[0]), spec.products[1]).name;
+    if (spec.route) return 'from ' + Name.name(Add.plain(startMol(spec.route[0]))) + ' to ' + Add.describe(Add.route(startMol(spec.route[0]), spec.route[1]).isomers);
+    if (spec.retro) return Add.describe(Add.route(startMol(spec.retro[0]), spec.retro[1]).isomers) + ' can be made from ' + Name.name(Add.plain(startMol(spec.retro[0])));
     if (spec.syn) return Add.describe(Add.syn(Add.analyse(alk(spec.syn[0]), spec.syn[1])));
     if (spec.rxn) return molName(alk(spec.rxn[0])) + ' with ' + Add.REAGENTS[spec.rxn[1]].text;
     if (spec.cation) return 'a carbocation';
@@ -1119,6 +1149,7 @@ var App = (function () {
     chipRow: chipRow, def: def, molCard: molCard, productCard: productCard, rxn: rxn, slider: slider, viewerBox: viewerBox, energyBox: energyBox,
     arrowBox: arrowBox, playBox: playBox, chainBox: chainBox, choiceRow: choiceRow, showArea: showArea, shuffle: shuffle, rng: rng, hash: hash,
     figure: figure, figureText: figureText, wordCard: wordCard, piecesCard: piecesCard, pieceRef: pieceRef, sayBack: sayBack, frame: frame, reagentOf: reagentOf,
+    startMol: startMol, keyText: keyText,
     complete: complete, progress: progress, persist: persist,
     stage: function () { return el.stage; },
     seed: function () { return state.seed; },

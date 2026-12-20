@@ -279,7 +279,7 @@ const fakeLMS = () => {
     /* after the reload halfway, a step that is already finished is left as it is */
     const finished = await page.evaluate(() => !document.getElementById('next').disabled);
     if (finished && ['addition', 'names', 'namepics', 'nature', 'naming', 'subst', 'temperature', 'polar', 'anti', 'either', 'three',
-      'syn', 'oxidation', 'water3', 'hydrogenation', 'ozone', 'backwards'].includes(kind)) return;
+      'syn', 'oxidation', 'water3', 'hydrogenation', 'ozone', 'backwards', 'reagentsort', 'kleinq', 'onestepsyn', 'aorse', 'twostep'].includes(kind)) return;
     /* ------------------------------------------------- module 3 */
     if (kind === 'polar') await setRange('.stage .panel .range-row .prog-range', 100);
     if (kind === 'bromonium') { await sayBacks(); await arrowsAll(); }
@@ -321,7 +321,8 @@ const fakeLMS = () => {
       const n = await page.$$eval(cardSel, (c) => c.length);
       let wrongSeen = false;
       for (let i = 0; i < n; i++) {
-        for (let t = 0; t < 4; t++) {
+        const nBtn = await page.$$eval(`${cardSel} >> nth=${i} >> ${btnSel}`, (b) => b.length).catch(() => 4);
+        for (let t = 0; t < Math.max(4, nBtn); t++) {
           if (await page.$eval(`${cardSel} >> nth=${i}`, (c) => c.classList.contains('done'))) break;
           await page.click(`${cardSel} >> nth=${i} >> ${btnSel} >> nth=${t}`);
           if ((await fbClass()).includes('bad')) wrongSeen = true;
@@ -382,6 +383,34 @@ const fakeLMS = () => {
         const nb = await page.$('button:text-is("Next problem →")');
         if (nb) await nb.click();
       }
+    }
+    /* ------------------------------------------------- module 5 */
+    if (kind === 'reagentsort') await untilRight('.reagent-cards .card', 'button.ghostbtn');
+    if (kind === 'aorse') await untilRight('.sort-cards .card', 'button.ghostbtn');
+    if (kind === 'kleinq' || kind === 'onestepsyn' || kind === 'twostep') {
+      await sayBacks();
+      let wrongs = 0, shows = 0;
+      for (let guard = 0; guard < 200; guard++) {
+        if (await page.$('.stage .b-show-step')) { await page.click('.stage .b-show-step'); shows++; continue; }
+        const open = await page.$$('.kq-steps > li:last-child .choice-row button:not([disabled])');
+        if (open.length) {
+          let ok = false;
+          for (let t = 0; t < open.length && !ok; t++) {
+            const btns = await page.$$('.kq-steps > li:last-child .choice-row button:not([disabled])');
+            if (!btns[t]) break;
+            await btns[t].click();
+            ok = (await fbClass()).includes('good');
+            if (!ok) { wrongs++; expect(((await feedback()) || '').length > 20, 'a wrong answer with no reason: ' + (await feedback())); }
+          }
+          expect(ok, 'no right answer to a question on ' + id);
+          continue;
+        }
+        const nb = await page.$('button:text-is("Next problem →")');
+        if (nb) { await nb.click(); continue; }
+        break;
+      }
+      expect(wrongs > 0, 'no wrong answer was tried on ' + id);
+      await sayBacks();
     }
     if (kind === 'addition') {
       await setRange('.stage .range-row .prog-range', 100);

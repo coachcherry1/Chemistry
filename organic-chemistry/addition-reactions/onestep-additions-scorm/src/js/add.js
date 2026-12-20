@@ -561,10 +561,45 @@ var Add = (function () {
     return det > 0 ? 1 : -1;
   }
 
+  /* ------------------------------------------------------------ synthesis */
+
+  /* Reagents applied in turn (module 5). An addition reagent (REAGENTS) adds
+     across the C=C; an elimination reagent (ELIM: NaOEt, t-BuOK) acts on an
+     alkyl halide and keeps its major product (React.predict, the SN1/SN2
+     activity's model: Zaitsev with NaOEt, Hofmann with t-BuOK, SN2 with NaOEt
+     at a 1° carbon). Returns { ok, isomers, steps: [{ key, isomers, mech }] },
+     or { ok: false, at, why } naming the step that cannot work. */
+  var ELIM = { NaOEt: 'NaOEt', tBuOK: 't-BuOK' };
+  function hasCC(m) { return m.bonds.some(function (b) { return b.order === 2 && m.atoms[b.a].el === 'C' && m.atoms[b.b].el === 'C'; }); }
+  function route(m, keys) {
+    var cur = [m], steps = [];
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i], x = cur[0];
+      if (ELIM[k]) {
+        if (!React.lg(x)) return { ok: false, at: i, steps: steps, why: ELIM[k] + ' needs a leaving group (a Br on an sp³ carbon) to eliminate; ' + Name.name(Add.plain(x)) + ' has none.' };
+        var r = React.predict(x, k), major = r.products.filter(function (q) { return q.role === 'major'; })[0];
+        if (!major || major.mech !== 'E2') {
+          return { ok: false, at: i, steps: steps, mech: major && major.mech,
+                   why: ELIM[k] + ' with ' + Name.name(Add.plain(x)) + ' (a ' + r.deg + '° carbon) substitutes' + (major ? ' (' + major.mech + '): ' + major.name : '') + ', no alkene.' };
+        }
+        cur = [major.mol];
+        steps.push({ key: k, isomers: cur, mech: 'E2', regio: major.regio });
+      } else {
+        if (!hasCC(x)) return { ok: false, at: i, steps: steps, why: Name.name(Add.plain(x)) + ' has no C=C, so ' + REAGENTS[k].text.replace(/\n/g, ' ') + ' has nothing to add to. Make an alkene first.' };
+        var an = analyse(x, k);
+        if (an.tie) return { ok: false, at: i, steps: steps, why: 'The two carbons of the C=C are alike: two products would form.' };
+        cur = an.isomers;
+        steps.push({ key: k, isomers: cur, an: an });
+      }
+    }
+    return { ok: true, isomers: cur, steps: steps };
+  }
+
   return {
     REAGENTS: REAGENTS, PATH: PATH, SUBST: SUBST, ADDS: ADDS, addsOf: addsOf, across: across,
     alkene: alkene, substitution: substitution, protonate: protonate, analyse: analyse, enumerate: enumerate, bridged: bridged, bridgeProduct: bridgeProduct, syn: syn,
     fold: fold, same: same, sameSkeleton: sameSkeleton, sameSet: sameSet, dedupe: dedupe, mirror: mirror, plain: plain,
-    describe: describe, parityAt: parityAt, others: others, synProduct: synProduct, ozonolysis: ozonolysis
+    describe: describe, parityAt: parityAt, others: others, synProduct: synProduct, ozonolysis: ozonolysis,
+    route: route, ELIM: ELIM, hasCC: hasCC
   };
 })();

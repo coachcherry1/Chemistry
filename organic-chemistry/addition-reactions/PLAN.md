@@ -52,6 +52,13 @@ disagree, the answers win.
     diene question in checkpoint 2; and a partly worked build always leaves the student at least the last decision. Module 3's checkpoint 2 lost a question that drew its own graded build's product (zip v3);
     every validator now fails on that.
 
+17. **Module 5 as built (2026-12-20):** twelve steps. Changes from the plan: no meso product in the predict step (seven builds,
+    and no ozonolysis on the builder, which does not cut a C=C: ozonolysis is in the chart, the warm-up and checkpoint 1); the
+    chart from memory is a card sort with buttons, not a drag; the E2 and the addition of a two-step synthesis are drawn compound
+    by compound as each reagent is chosen, not played as mechanisms; the results page has no drawn table of useful reagents (the
+    full chart is the drawer on every step). Added: a prediction before Move a Br and Move a C=C; "Plan it yourself" asks one
+    step or two first; two reagents that give the same product both count.
+
 ## What the course covers (from the teacher's marked copy of Klein, 4th edition, chapter 8)
 
 The teacher's Kami notes run through every section, 8.1 to 8.15, with mechanisms drawn by hand for oxymercuration (the
