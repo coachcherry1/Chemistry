@@ -1267,3 +1267,6 @@ td.later-pic { opacity: 0.85; }
 .quiz .q-fig .pair-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
 .quiz .q-fig .pair-row .iso-row { flex-wrap: nowrap; }
 .quiz .q-fig .pair-row .iso-row .mol { max-width: 45%; }
+/* words to review: cards wide enough for a two-step reaction; a two-line reaction may wrap rather than spill */
+.word-review { grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)) !important; }
+.word-pics .fig-rxn.two-line { flex-wrap: wrap; }
