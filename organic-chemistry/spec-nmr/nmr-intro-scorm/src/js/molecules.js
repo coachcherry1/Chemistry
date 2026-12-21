@@ -1,4 +1,4 @@
-/* molecules.js — the compound bank.
+/* molecules.js: the compound bank.
  *
  * Every spectrum in this activity is GENERATED from the numbers below, not
  * scanned from a database. A compound is a small graph:
@@ -21,7 +21,7 @@
  *           br     a broad singlet (O-H)
  *
  * Integration and splitting are NOT typed in: the number of H in a set and
- * the number of neighbouring H that split it are counted from the graph by
+ * the number of neighbouring protons that split it are counted from the graph by
  * analysis.js, so they cannot disagree with the structure. Equivalence IS
  * typed in (the `s` on each atom) - that is the thing Level 1 asks about, and
  * tools/validate.js checks that every group in a set has the same H count and
@@ -164,7 +164,7 @@ var MOLECULES = [
       a: { d: 1.28, r: 'alkyl', env: 'a CH₃ on the central carbon',
            all: 'the three CH₃ groups on the central carbon',
            why: 'all three CH₃ groups hang off the same carbon, and turning the molecule swaps them' },
-      b: { d: 1.95, r: 'alcohol', env: 'the O–H', br: true }
+      b: { d: 2.05, r: 'alcohol', env: 'the O–H', br: true }
     }
   },
 
@@ -347,7 +347,7 @@ var MOLECULES = [
       a: { d: 1.08, r: 'alkyl', env: 'a CH₃ on the central carbon',
            all: 'the three CH₃ groups on the central carbon',
            why: 'all three hang off the same carbon, and turning the molecule swaps them' },
-      b: { d: 9.47, r: 'aldehyde', env: 'the aldehyde H, on the C=O carbon' }
+      b: { d: 9.47, r: 'aldehyde', env: 'the aldehyde proton, on the C=O carbon' }
     }
   },
 
@@ -518,8 +518,8 @@ var MOLECULES = [
     sets: {
       a: { d: 2.30, r: 'benzylic', env: 'a CH₃ on the ring', all: 'the two CH₃ groups on the ring',
            why: 'they sit at opposite corners of the ring, so the molecule’s symmetry swaps them' },
-      b: { d: 7.05, r: 'aromatic', env: 'an H on the ring', all: 'the four ring H',
-           why: 'with identical groups at opposite corners, every ring H has the same neighbours: ' +
+      b: { d: 7.05, r: 'aromatic', env: 'a ring proton', all: 'the four ring protons',
+           why: 'with identical groups at opposite corners, every ring proton has the same neighbours: ' +
                 'one CH and one carbon carrying a CH₃' }
     }
   },
@@ -543,8 +543,8 @@ var MOLECULES = [
     sets: {
       a: { d: 2.26, r: 'benzylic', env: 'a CH₃ on the ring', all: 'the three CH₃ groups on the ring',
            why: 'they are spaced evenly around the ring, so turning it by a third swaps them' },
-      b: { d: 6.78, r: 'aromatic', env: 'an H on the ring', all: 'the three ring H',
-           why: 'each ring H sits between two carbons carrying a CH₃, so all three have the same surroundings' }
+      b: { d: 6.78, r: 'aromatic', env: 'a ring proton', all: 'the three ring protons',
+           why: 'each ring proton sits between two carbons carrying a CH₃, so all three have the same surroundings' }
     }
   }
 ];

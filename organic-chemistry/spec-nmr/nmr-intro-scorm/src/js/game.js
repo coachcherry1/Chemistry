@@ -1,12 +1,17 @@
-/* game.js — levels, interaction, feedback and progression.
+/* game.js: levels, interaction, feedback and progression.
  *
- * Level 1  Equivalent H     colour the equivalent groups alike; sets = signals
- * Level 2  Chemical shift   drag each lettered set of H onto its signal
- * Level 3  Integration      compound hidden; integrals + formula -> H per signal
- * Level 4  Splitting        predict each set's multiplicity with n + 1, then see
- *                           the spectrum to check
- * Level 5  Solve it         read shift, integration and splitting together and
- *                           pick the compound
+ * Level 1  Equivalent protons  colour chemically equivalent groups alike; each
+ *                              kind of proton is one signal
+ * Level 2  Chemical shift      drag each lettered kind of proton onto its signal
+ * Level 3  Integration         compound hidden; integration values + formula ->
+ *                              protons per signal
+ * Level 4  Multiplicity        predict each kind's multiplicity with n + 1, then
+ *                              see the spectrum to check
+ * Level 5  Solve it            read chemical shift, integration and multiplicity
+ *                              together and pick the compound
+ *
+ * The wording follows Klein, Organic Chemistry, Chapter 15: protons, kinds of
+ * protons, deshielded / downfield, benchmark values, multiplicity, labile.
  *
  * Every placement works three ways so it survives a Chromebook trackpad, a
  * touch screen and a keyboard: pointer drag, click-then-click, and Tab +
@@ -65,7 +70,8 @@ var Game = (function () {
   }
   function at(set) { return 'δ ' + drawnShift(set).toFixed(2); }
 
-  function lineWord(n) { return n === 1 ? '1 line' : n + ' lines'; }
+  function peakWord(n) { return n === 1 ? '1 peak' : n + ' peaks'; }
+  function kindsOf(n) { return n === 1 ? '1 kind of proton' : n + ' kinds of protons'; }
 
   function half(x) {
     var v = Math.round(x * 2) / 2;
@@ -185,7 +191,8 @@ var Game = (function () {
       });
       if (cfg.key === 'shift') {
         it.tiles = it.sets.map(function (s) {
-          return { key: s.id, badge: s.id, cls: 'c' + s.index, label: s.text };
+          return { key: s.id, badge: s.id, cls: 'c' + s.index, label: s.text,
+                   sub: Chem.groupType(mol, s.atoms[0]) };
         });
       } else {
         var wanted = it.slots.map(function (s) { return s.key; });
@@ -214,8 +221,11 @@ var Game = (function () {
         }));
         return { m: m, gap: gap + rand() * 0.5 };
       }).sort(function (a, b) { return a.gap - b.gap; }).slice(0, 2).map(function (x) { return x.m; });
+      /* the "4 peaks" reminder is on the first two compounds only; after that
+         the name alone has to carry its meaning */
+      var hint = state.pin || state.index < 2;
       it.tiles = shuffle(need.concat(near).map(function (m) {
-        return { key: m, label: m, sub: lineWord(MULTIPLICITY.indexOf(m) + 1),
+        return { key: m, label: m, sub: hint ? peakWord(MULTIPLICITY.indexOf(m) + 1) : null,
                  distractor: need.indexOf(m) < 0 };
       }), rand);
 
@@ -228,10 +238,10 @@ var Game = (function () {
 
   /* ---------------------------------------------------------------- painting */
 
-  function setPill(mol) {
+  function setPill(mol, notes) {
     return function (i, a) {
       var s = Chem.setById(mol, a.s);
-      return { cls: 'c' + s.index, badge: s.id };
+      return { cls: 'c' + s.index, badge: s.id, note: notes ? Chem.groupType(mol, i) : null };
     };
   }
 
@@ -246,12 +256,15 @@ var Game = (function () {
     if (key === 'equiv') {
       pill = function (i, a) {
         var c = item.paint[i];
+        var type = Chem.groupType(mol, i);
         return {
           cls: c == null ? 'blank' : 'c' + c,
           badge: c == null ? null : LETTERS[c],
+          note: type,
           target: item.phase === 'work',
           flag: item.flags.indexOf(i) >= 0,
-          label: a.t + ' group, ' + (c == null ? 'no colour yet' : 'colour ' + LETTERS[c])
+          label: a.t + (type ? ' (' + type + ')' : '') + ' group, ' +
+                 (c == null ? 'no colour yet' : 'colour ' + LETTERS[c])
         };
       };
     } else if (key === 'split') {
@@ -261,12 +274,12 @@ var Game = (function () {
           cls: 'c' + s.index, badge: s.id, slot: s.index,
           target: item.phase === 'work' && !slot.filled,
           sub: slot.filled ? s.mult : null,
-          label: 'Set ' + s.id + ', ' + a.t + (slot.filled ? ', ' + s.mult
-                                                   : ': drop a splitting pattern here')
+          label: 'Protons ' + s.id + ', ' + a.t + (slot.filled ? ', ' + s.mult
+                                                       : ': drop a multiplicity here')
         };
       };
     } else {
-      pill = setPill(mol);
+      pill = setPill(mol, true);
     }
 
     el.molview.appendChild(Structure.render(mol, {
@@ -301,7 +314,7 @@ var Game = (function () {
 
     if (item.phase !== 'work') {
       el.tray.appendChild(make('p', 'tray-empty', item.tiles.some(function (t) { return t.distractor; })
-        ? 'All placed — the labels left over were distractors.'
+        ? 'All placed. The labels left over were distractors.'
         : 'All placed.'));
       return;
     }
@@ -327,13 +340,13 @@ var Game = (function () {
       if (key === 'integ') {
         el.card.appendChild(make('p', 'card-formula-big', mol.formula));
         el.card.appendChild(make('p', 'card-note',
-          'The integrals below are measured areas in arbitrary units. Divide by the smallest, ' +
-          'then use the H count in the formula to scale the ratio.'));
+          'The integration values under the spectrum are measured areas in arbitrary units. ' +
+          'Divide by the smallest, then use the H count in the formula to scale the ratio.'));
       } else {
         el.card.appendChild(make('p', 'card-hidden', '?'));
         el.card.appendChild(make('p', 'card-note',
-          'The integrals are measured areas in arbitrary units. Compare their ratios, ' +
-          'chemical shifts and splitting with each structure.'));
+          'The integration values are measured areas in arbitrary units. Read δ, I and m for ' +
+          'every signal and compare them with each structure.'));
       }
       return;
     }
@@ -347,9 +360,9 @@ var Game = (function () {
     }
     if (done) return;
     var note = {
-      equiv: 'How many signals will it give? Colour each set of equivalent hydrogens.',
-      shift: 'Drag each lettered set of hydrogens onto the signal it produces.',
-      split: 'For each set, count the H on the neighbouring atoms, then add one.'
+      equiv: 'How many signals will it give? Colour each kind of chemically equivalent protons.',
+      shift: 'Drag each lettered kind of proton onto the signal it produces.',
+      split: 'For each kind of proton, count the neighbouring protons (n), then add one.'
     }[key];
     el.card.appendChild(make('p', 'card-note', note));
   }
@@ -361,7 +374,6 @@ var Game = (function () {
     if (!show) { el.overlay.innerHTML = ''; el.plotnote.hidden = true; return; }
     var opts = {};
     if (key === 'integ' || key === 'solve') {
-      opts.integral = true;
       opts.under = function (sig) { return sig.rel.toFixed(2); };
     } else if (key === 'split') {
       opts.under = function (sig) { return sig.nH + 'H'; };
@@ -393,7 +405,7 @@ var Game = (function () {
           var answer = key === 'shift' ? s.id : sig.nH + 'H';
           return { g: g, tag: 'button', slot: i, text: answer,
                    cls: 'slot ok' + (key === 'shift' ? ' c' + s.index : ''),
-                   label: cap(where) + ': ' + (key === 'shift' ? 'set ' + s.id : answer) };
+                   label: cap(where) + ': ' + (key === 'shift' ? 'protons ' + s.id : answer) };
         }
         return { g: g, tag: 'button', slot: i, text: String(i + 1), cls: 'slot',
                  label: 'Signal ' + (i + 1) + ', at ' + sig.d.toFixed(2) + ' ppm' };
@@ -406,10 +418,10 @@ var Game = (function () {
       }
       if (key === 'split') {
         return { g: g, tag: 'span', text: s.id + ' · ' + s.mult, cls: 'chip c' + s.index,
-                 label: cap(where) + ': set ' + s.id + ', ' + s.mult };
+                 label: cap(where) + ': protons ' + s.id + ', ' + s.mult };
       }
       return { g: g, tag: 'span', text: s.id, cls: 'chip c' + s.index,
-               label: cap(where) + ': set ' + s.id };
+               label: cap(where) + ': protons ' + s.id };
     }).filter(Boolean);
 
     var nodes = specs.map(function (sp) {
@@ -477,7 +489,7 @@ var Game = (function () {
 
   function paintHeader() {
     var cfg = LEVELS[state.level - 1];
-    el.levelName.textContent = 'Level ' + cfg.n + ' — ' + cfg.name;
+    el.levelName.textContent = 'Level ' + cfg.n + ': ' + cfg.name;
     el.blurb.textContent = cfg.blurb;
     el.counter.textContent = state.pin
       ? 'Pinned compound'
@@ -495,6 +507,7 @@ var Game = (function () {
     });
 
     el.refsummary.textContent = cfg.refTitle;
+    paintGlossary();
     var sections = el.refbody.querySelectorAll('[data-ref]');
     for (var i = 0; i < sections.length; i++) {
       sections[i].hidden = cfg.ref.indexOf(sections[i].dataset.ref) < 0;
@@ -555,7 +568,7 @@ var Game = (function () {
   function setBrush(c) {
     item.brush = c;
     paintTray();
-    say('Colour ' + LETTERS[c] + ' selected — now click the groups that belong in this set.');
+    say('Colour ' + LETTERS[c] + ' selected. Now click every group of this kind of proton.');
   }
 
   function checkGrouping() {
@@ -568,7 +581,7 @@ var Game = (function () {
     if (bare.length) {
       item.flags = bare;
       paintMol();
-      say('Colour every group first — ' + Chem.plural(bare.length, 'group') +
+      say('Colour every group first: ' + Chem.plural(bare.length, 'group') +
           ' still ' + (bare.length === 1 ? 'has' : 'have') + ' no colour (outlined).', 'bad');
       return;
     }
@@ -584,8 +597,9 @@ var Game = (function () {
         if (item.paint[groups[i]] === item.paint[groups[j]] && a.s !== b.s) {
           item.flags = [groups[i], groups[j]];
           paintMol();
-          say('The outlined groups are not equivalent: one is ' + mol.sets[a.s].env +
-              ', the other is ' + mol.sets[b.s].env + '. Give them different colours.', 'bad');
+          say('The outlined groups are not chemically equivalent: one is ' + mol.sets[a.s].env +
+              ', the other is ' + mol.sets[b.s].env + '. Different environments, different ' +
+              'signals, so give them different colours.', 'bad');
           persist();
           return;
         }
@@ -598,8 +612,8 @@ var Game = (function () {
         if (a.s === b.s && item.paint[groups[i]] !== item.paint[groups[j]]) {
           item.flags = [groups[i], groups[j]];
           paintMol();
-          say('The outlined groups are equivalent — ' + mol.sets[a.s].why +
-              '. Give them the same colour.', 'bad');
+          say('The outlined groups are chemically equivalent: ' + mol.sets[a.s].why +
+              '. They give one signal, so give them the same colour.', 'bad');
           persist();
           return;
         }
@@ -610,34 +624,45 @@ var Game = (function () {
     if (item.checks === 1) state.stats.firstTry++;
     item.flags = [];
     var k = item.sets.length;
-    finishItem('Correct — ' + Chem.plural(k, 'set') + ' of equivalent hydrogens, so ' +
+    finishItem('Correct: ' + kindsOf(k) + ', so ' +
                Chem.plural(k, 'signal') + '. ' + (k > 1
                  ? 'The spectrum below labels each signal with your colour.'
-                 : 'Every hydrogen in the molecule shares one environment, so the spectrum below ' +
+                 : 'Every proton in the molecule is chemically equivalent, so the spectrum below ' +
                    'has a single signal (plus TMS at 0).'));
     persist();
   }
 
   /* ---------------------------------------------- Levels 2-4: placements */
 
+  /* "Estimate: methylene 1.2 + 3 (next to the ester O) ≈ 4.2 ppm." or, where
+     Klein's benchmarks do not apply, the value from his Table 15.2 */
+  function shiftReason(set) {
+    var est = Chem.estimate(item.mol, set);
+    if (est) return 'Estimate: ' + Chem.estimateText(est) + '.';
+    var r = REGIONS[set.r];
+    return 'Table value for ' + r.where + ': ' + rangeText(r) + ' ppm.';
+  }
+
   function rightNote(slot) {
     var key = item.cfg.key, s = slot.set;
     if (key === 'shift') {
-      return 'Yes — ' + s.id + ' at ' + at(s) + ': ' + s.all + '. ' + REGIONS[s.r].hint;
+      return 'Yes: the signal at ' + at(s) + ' is ' + s.id + ', ' + s.all + '. ' + shiftReason(s) +
+             ' ' + REGIONS[s.r].hint;
     }
     if (key === 'integ') {
-      return 'Yes — ' + slot.sig.nH + 'H at ' + at(s) + '.';
+      return 'Yes: the signal at ' + at(s) + ' is ' + slot.sig.nH + 'H: ' +
+             Chem.plural(slot.sig.nH, 'proton') + '.';
     }
     if (s.oh) {
-      return 'Yes — the O–H is a singlet. Its H exchanges between molecules, so it is ' +
-             'not split and does not split anything else.';
+      return 'Yes: the O–H is a singlet. It is labile: it exchanges between molecules too ' +
+             'quickly to be split, and it does not split its neighbours either.';
     }
     if (s.n === 0) {
-      return 'Yes — ' + s.id + ' is a singlet: its group is bonded to ' +
-             Chem.neighbourText(item.mol, s) + ', none of which split it.';
+      return 'Yes: ' + s.id + ' is a singlet. Its group is bonded to ' +
+             Chem.neighbourText(item.mol, s) + ', so it has no neighbouring protons to split it.';
     }
-    return 'Yes — ' + s.id + ' is a ' + s.mult + ': ' + s.n + ' neighbouring H, so ' +
-           s.n + ' + 1 = ' + lineWord(s.n + 1) + '.';
+    return 'Yes: ' + s.id + ' is a ' + s.mult + '. It has ' + Chem.neighbourPhrase(s.n) + ', so by ' +
+           'the n + 1 rule ' + s.n + ' + 1 = ' + peakWord(s.n + 1) + '.';
   }
 
   function wrongNote(slot, tile) {
@@ -647,16 +672,18 @@ var Game = (function () {
       var t = Chem.setById(item.mol, tile.key);
       var rt = REGIONS[t.r];
       if (t.r === 'alcohol') {
-        return 'Not at ' + at(s) + '. ' + t.id + ' is the O–H: its shift wanders, so find it ' +
-               'by elimination — a broad singlet in a place none of the C–H signals explain.';
+        return 'Not at ' + at(s) + '. ' + t.id + ' is the O–H proton. It is labile, so its shift ' +
+               'wanders (2–5 ppm): find it by elimination, as a broad singlet none of the C–H ' +
+               'signals explain.';
       }
-      if (t.r !== s.r) {
-        return 'Not at ' + at(s) + '. ' + t.id + ' is ' + t.all + ', so look in the range for ' +
-               rt.where + ' (' + rangeText(rt) + ' ppm).';
+      var et = Chem.estimate(item.mol, t), es = Chem.estimate(item.mol, s);
+      if (t.r !== s.r || !(et && es)) {
+        return 'Not at ' + at(s) + '. ' + t.id + ' is ' + t.all + '. ' + shiftReason(t) +
+               ' Look for its signal there.';
       }
-      return 'Close: ' + t.id + ' and ' + s.id + ' both sit in the range for ' + rt.where + '. ' +
-             cap(t.id) + ' is ' + t.all + '; ' + s.id + ' is ' + s.all + '. The nearer an H is to ' +
-             'an electronegative atom or a C=O, the further downfield (larger δ) it appears.';
+      return 'Close: ' + t.id + ' and ' + s.id + ' are both ' + rt.where + '. Compare the ' +
+             'estimates: ' + t.id + ', ' + Chem.estimateText(et) + '; ' + s.id + ', ' +
+             Chem.estimateText(es) + '. The larger estimate is farther downfield.';
     }
 
     if (key === 'integ') {
@@ -665,25 +692,25 @@ var Game = (function () {
       var ratios = sigs.map(function (g) { return Math.round(g.rel / smallest * 2) / 2; });
       var sum = ratios.reduce(function (x, y) { return x + y; }, 0);
       var total = sigs.reduce(function (x, g) { return x + g.nH; }, 0);
-      return 'Not ' + tile.label + '. Divided by the smallest, the integrals are about ' +
-             ratios.map(half).join(' : ') + ', which add up to ' + half(sum) + '. ' +
-             item.mol.formula + ' has ' + total + ' H, so each 1.0 in this ratio is worth ' +
-             half(total / sum) + ' H.';
+      return 'Not ' + tile.label + '. Divided by the smallest, the integration values give a ' +
+             'ratio of about ' + ratios.map(half).join(' : ') + ', which adds up to ' + half(sum) +
+             '. ' + item.mol.formula + ' has ' + total + ' H, so each 1.0 in the ratio is worth ' +
+             half(total / sum) + ' ' + (total / sum === 1 ? 'proton' : 'protons') + '.';
     }
 
-    var lines = MULTIPLICITY.indexOf(tile.key) + 1;
+    var peaks = MULTIPLICITY.indexOf(tile.key) + 1;
     if (s.oh) {
-      return 'Not a ' + tile.key + '. O–H hydrogens exchange between molecules, so they ' +
-             'are not split by their neighbours.';
+      return 'Not a ' + tile.key + '. An O–H proton is labile (it exchanges between molecules), ' +
+             'so it is not split by its neighbours.';
     }
-    if (s.n > 0 && lines === s.n) {
-      return 'Not a ' + tile.key + ' — ' + s.n + ' is the number of neighbouring H. ' +
-             'The rule is n + 1.';
+    if (s.n > 0 && peaks === s.n) {
+      return 'Not a ' + tile.key + ': ' + s.n + ' is the number of neighbouring protons (n). ' +
+             'The multiplicity is n + 1.';
     }
-    var who = s.atoms.length > 1 ? 'Each ' + s.text + ' in set ' + s.id
-                                  : 'Set ' + s.id + ' (' + s.text + ')';
+    var who = s.atoms.length > 1 ? 'Each ' + s.text + ' of kind ' + s.id
+                                  : 'The ' + s.text + ' (' + s.id + ')';
     return 'Not a ' + tile.key + '. ' + who + ' is bonded to ' + Chem.neighbourText(item.mol, s) +
-           '. Add up the H that split it, then add one.';
+           '. Count the neighbouring protons (n); the multiplicity is n + 1.';
   }
 
   function attempt(slotIndex, tileIndex) {
@@ -728,11 +755,14 @@ var Game = (function () {
     } else if (key === 'integ') {
       var counts = item.spec.signals.map(function (g) { return g.nH; });
       var total = counts.reduce(function (x, y) { return x + y; }, 0);
-      finishItem('Done: ' + counts.join(' + ') + ' = ' + total + ' H, matching ' + mol.formula +
-                 '. The compound was ' + mol.name + ' — its structure is now shown.');
+      finishItem('Done: ' + counts.join(' + ') + ' = ' + total + ' protons, matching the ' + total +
+                 ' H in ' + mol.formula + '. The compound was ' + mol.name +
+                 '; its structure is now shown.');
     } else {
-      finishItem('Every prediction is in. Here is the spectrum: each signal is labelled with ' +
-                 'its set, so you can check that its lines match what you predicted.');
+      var pats = Chem.patterns(mol).map(Chem.patternText);
+      finishItem('Every multiplicity is in. Here is the spectrum: each signal is labelled with its ' +
+                 'kind of proton, so you can check its peaks against your prediction.' +
+                 (pats.length ? ' Pattern to remember: ' + Chem.joinList(pats) + '.' : ''));
     }
   }
 
@@ -747,10 +777,11 @@ var Game = (function () {
 
   /* -------------------------------------------------- Level 5: identify */
 
+  /* Klein's shorthand for a signal: "δ 4.12, I = 2H, m = quartet" */
   function signalLine(set) {
-    var why = set.oh ? 'exchanges, so it is not split'
-                     : set.n === 0 ? 'no neighbouring H' : Chem.neighbourPhrase(set.n);
-    return at(set) + ' · ' + set.nH + 'H · ' + set.mult + ' — ' + set.id + ', ' +
+    var why = set.oh ? 'labile, so not split'
+                     : Chem.neighbourPhrase(set.n);
+    return at(set) + ', I = ' + set.nH + 'H, m = ' + set.mult + ': ' + set.id + ', ' +
            set.all + ' (' + why + ')';
   }
 
@@ -761,7 +792,8 @@ var Game = (function () {
       state.stats.slots++;
       if (!item.wrong) state.stats.firstTry++;
       var lines = item.spec.signals.map(function (g) { return signalLine(g.set); });
-      finishItem('Yes — ' + item.mol.name + '. Every signal is accounted for:', 'good', lines);
+      Chem.patterns(item.mol).forEach(function (p) { lines.push('Pattern: ' + Chem.patternText(p)); });
+      finishItem('Yes: ' + item.mol.name + '. Every signal is accounted for:', 'good', lines);
     } else {
       item.wrong++;
       node.classList.add('wrong');
@@ -825,10 +857,151 @@ var Game = (function () {
 
   function lessonInto(box, cfg) {
     cfg.lesson.forEach(function (p) { box.appendChild(make('p', null, p)); });
+    var terms = make('div', 'keyterms');
+    terms.appendChild(make('p', 'keyterms-h', 'Key terms'));
+    var dl = make('dl');
+    cfg.terms.slice(0, 6).forEach(function (t) {
+      dl.appendChild(make('dt', null, t.t));
+      dl.appendChild(make('dd', null, t.d));
+    });
+    terms.appendChild(dl);
+    box.appendChild(terms);
     var how = make('p', 'screen-how');
     how.appendChild(make('strong', null, 'How to play: '));
     how.appendChild(document.createTextNode(cfg.how));
     box.appendChild(how);
+  }
+
+  /* ------------------------------------------------------ quick term check
+   *
+   * Three meanings and four terms on each level-complete screen: two terms
+   * from the level just finished and one from an earlier level, so earlier
+   * vocabulary keeps coming back. Drag a term onto its meaning, or click the
+   * term and then the meaning; Enter does the same from the keyboard. Not
+   * graded and never in the way - the Start button works whether or not it
+   * is done.
+   */
+  function termPool(upTo) {
+    var out = [];
+    LEVELS.forEach(function (L) {
+      if (L.n > upTo) return;
+      L.terms.forEach(function (t) { out.push({ t: t.t, d: t.d, n: L.n }); });
+    });
+    return out;
+  }
+
+  function termCheck(levelDone) {
+    var rand = NMR.rng((state.seed ^ Math.imul(levelDone, 2654435761)) >>> 0);
+    var pool = termPool(levelDone);
+    var recent = shuffle(pool.filter(function (x) { return x.n === levelDone; }), rand);
+    var older = shuffle(pool.filter(function (x) { return x.n < levelDone; }), rand);
+    var asked = older.length ? recent.slice(0, 2).concat(older.slice(0, 1)) : recent.slice(0, 3);
+    var spare = shuffle(pool.filter(function (x) { return asked.indexOf(x) < 0; }), rand)[0];
+    var bank = shuffle(asked.concat(spare ? [spare] : []), rand);
+
+    var wrap = make('section', 'termcheck');
+    wrap.setAttribute('aria-label', 'Quick term check');
+    var h = make('h3', null, 'Quick term check ');
+    h.appendChild(make('span', 'tc-tag', 'not graded'));
+    wrap.appendChild(h);
+    wrap.appendChild(make('p', 'screen-note',
+      'Drag each term onto its meaning, or click a term and then a meaning. One term is left over.'));
+
+    var terms = make('div', 'tc-bank');
+    bank.forEach(function (x, i) {
+      var b = make('button', 'tc-term', x.t);
+      b.type = 'button';
+      b.dataset.i = String(i);
+      terms.appendChild(b);
+    });
+    wrap.appendChild(terms);
+
+    var defs = make('div', 'tc-defs');
+    shuffle(asked, rand).forEach(function (x) {
+      var b = make('button', 'tc-def');
+      b.type = 'button';
+      b.dataset.ans = x.t;
+      b.appendChild(make('span', 'tc-slot', '?'));
+      b.appendChild(make('span', 'tc-text', x.d));
+      defs.appendChild(b);
+    });
+    wrap.appendChild(defs);
+    var msg = make('p', 'tc-msg');
+    msg.setAttribute('role', 'status');
+    msg.setAttribute('aria-live', 'polite');
+    wrap.appendChild(msg);
+
+    var picked = null, tcDrag = null, swallow = false;
+
+    function choose(node) {
+      if (picked) picked.classList.remove('selected');
+      picked = picked === node ? null : node;
+      if (picked) {
+        picked.classList.add('selected');
+        msg.textContent = 'Now choose the meaning of “' + picked.textContent + '”.';
+      }
+    }
+
+    function place(termNode, defNode) {
+      if (!termNode || !defNode || defNode.classList.contains('ok')) return;
+      var term = bank[+termNode.dataset.i];
+      if (term.t === defNode.dataset.ans) {
+        defNode.classList.add('ok');
+        defNode.querySelector('.tc-slot').textContent = term.t;
+        defNode.setAttribute('aria-label', term.t + ': ' + term.d);
+        termNode.remove();
+        if (picked === termNode) picked = null;
+        var left = defs.querySelectorAll('.tc-def:not(.ok)').length;
+        msg.textContent = left ? 'Yes: “' + term.t + '”.' : 'All three matched.';
+      } else {
+        defNode.classList.remove('shake');
+        void defNode.getBoundingClientRect();
+        defNode.classList.add('shake');
+        msg.textContent = 'Not that one. “' + term.t + '” means: ' + term.d;
+      }
+    }
+
+    wrap.addEventListener('click', function (ev) {
+      if (swallow) { swallow = false; return; }
+      var t = ev.target.closest('.tc-term');
+      if (t) { choose(t); return; }
+      var d = ev.target.closest('.tc-def');
+      if (d && picked) { var p = picked; picked.classList.remove('selected'); picked = null; place(p, d); }
+      else if (d && !d.classList.contains('ok')) msg.textContent = 'Choose a term first.';
+    });
+    wrap.addEventListener('pointerdown', function (ev) {
+      var t = ev.target.closest('.tc-term');
+      if (!t || (ev.button != null && ev.button !== 0)) return;
+      tcDrag = { from: t, x0: ev.clientX, y0: ev.clientY, ghost: null };
+      try { t.setPointerCapture(ev.pointerId); } catch (e) { /* not capturable */ }
+    });
+    wrap.addEventListener('pointermove', function (ev) {
+      if (!tcDrag) return;
+      if (!tcDrag.ghost) {
+        if (Math.hypot(ev.clientX - tcDrag.x0, ev.clientY - tcDrag.y0) < 6) return;
+        tcDrag.ghost = make('div', 'ghost', tcDrag.from.textContent);
+        document.body.appendChild(tcDrag.ghost);
+        tcDrag.from.classList.add('dragging');
+      }
+      tcDrag.ghost.style.left = ev.clientX + 'px';
+      tcDrag.ghost.style.top = ev.clientY + 'px';
+    });
+    function endTc(ev) {
+      if (!tcDrag) return;
+      var d = tcDrag;
+      tcDrag = null;
+      d.from.classList.remove('dragging');
+      if (!d.ghost) return;
+      d.ghost.remove();
+      swallow = true;
+      setTimeout(function () { swallow = false; }, 0);
+      var hit = document.elementFromPoint(ev.clientX, ev.clientY);
+      var def = hit && hit.closest ? hit.closest('.tc-def') : null;
+      if (def && wrap.contains(def)) place(d.from, def);
+    }
+    wrap.addEventListener('pointerup', endTc);
+    wrap.addEventListener('pointercancel', endTc);
+    return wrap;
   }
 
   function button(text, onClick) {
@@ -848,16 +1021,17 @@ var Game = (function () {
     if (kind === 'intro') {
       box.appendChild(make('h2', null, 'Reading a ¹H NMR spectrum'));
       box.appendChild(make('p', null,
-        'A proton NMR spectrum answers four questions about the hydrogens in a molecule:'));
+        'In NMR, each H atom is called a proton. A proton NMR spectrum tells you four things ' +
+        'about the protons in a molecule:'));
       var q = make('ul', 'screen-list');
-      [['How many signals?', 'how many sets of equivalent hydrogens there are'],
-       ['Where? (chemical shift)', 'what each hydrogen is near'],
-       ['How big? (integration)', 'how many hydrogens are in each set'],
-       ['How split? (splitting)', 'how many hydrogens sit on the neighbouring atoms']
+      [['Number of signals', 'how many kinds of chemically equivalent protons there are'],
+       ['Location → chemical shift (δ)', 'what each kind of proton is near'],
+       ['Area → integration (I)', 'how many protons make each signal'],
+       ['Shape → multiplicity (m)', 'how many neighbouring protons split each signal']
       ].forEach(function (pair) {
         var li = make('li');
-        li.appendChild(make('strong', null, pair[0] + ' '));
-        li.appendChild(document.createTextNode('→ ' + pair[1]));
+        li.appendChild(make('strong', null, pair[0] + ': '));
+        li.appendChild(document.createTextNode(pair[1]));
         q.appendChild(li);
       });
       box.appendChild(q);
@@ -872,20 +1046,20 @@ var Game = (function () {
       box.appendChild(ol);
       box.appendChild(make('p', 'screen-note',
         'Drag a label onto its target, or click the label and then the target. Wrong answers ' +
-        'are not penalised — read the explanation and try again.'));
+        'are not penalised: read the explanation and try again.'));
 
       var fresh = state.level === 1 && state.index === 0 && !state.done.length && !state.stats.attempts;
       if (fresh || state.pin) {
         go = button('Start', function () { showScreen('lesson', LEVELS[state.level - 1]); });
       } else {
-        box.appendChild(make('p', 'screen-note', 'Welcome back — you are on Level ' + state.level +
+        box.appendChild(make('p', 'screen-note', 'Welcome back. You are on Level ' + state.level +
           ', compound ' + (state.index + 1) + ' of ' + itemCount(state.level) + '.'));
         go = button('Continue', function () { hideScreen(); });
       }
       box.appendChild(go);
 
     } else if (kind === 'lesson') {
-      box.appendChild(make('h2', null, 'Level ' + cfg.n + ' — ' + cfg.name));
+      box.appendChild(make('h2', null, 'Level ' + cfg.n + ': ' + (cfg.title || cfg.name)));
       lessonInto(box, cfg);
       go = button('Start Level ' + cfg.n, function () { hideScreen(); });
       box.appendChild(go);
@@ -894,7 +1068,8 @@ var Game = (function () {
       var next = LEVELS[state.level - 1];
       box.appendChild(make('h2', null, 'Level ' + cfg.n + ' complete'));
       box.appendChild(make('p', 'screen-note', accuracyLine()));
-      box.appendChild(make('h3', null, 'Next: Level ' + next.n + ' — ' + next.name));
+      box.appendChild(termCheck(cfg.n));
+      box.appendChild(make('h3', null, 'Next: Level ' + next.n + ': ' + (next.title || next.name)));
       lessonInto(box, next);
       go = button('Start Level ' + next.n, function () {
         hideScreen();
@@ -919,9 +1094,10 @@ var Game = (function () {
     } else {
       box.appendChild(make('h2', null, 'All five levels complete'));
       box.appendChild(make('p', null, accuracyLine()));
+      box.appendChild(termCheck(LEVELS.length));
       box.appendChild(make('p', 'screen-note', SCORM.isConnected()
         ? 'Your completion has been sent to the gradebook. You may close this window.'
-        : 'Running outside an LMS — nothing was reported.'));
+        : 'Running outside an LMS, so nothing was reported.'));
       go = button('Play again with new compounds', function () {
         state = newRun();
         persist();
@@ -934,7 +1110,9 @@ var Game = (function () {
     }
 
     s.appendChild(box);
-    if (go) go.focus();
+    /* focus the button without scrolling past the top of a long screen */
+    if (go) go.focus({ preventScroll: true });
+    box.scrollTop = 0;
   }
 
   function accuracyLine() {
@@ -1050,7 +1228,7 @@ var Game = (function () {
       if (+nodes[i].dataset.tile === index) nodes[i].classList.add('selected');
     }
     el.stage.classList.add('picking');
-    var where = item.cfg.key === 'split' ? 'the set of hydrogens' : 'the signal';
+    var where = item.cfg.key === 'split' ? 'the kind of proton' : 'the signal';
     say('Now choose ' + where + ' that is ' + ghostText(item.tiles[index]) + '.');
   }
 
@@ -1157,75 +1335,103 @@ var Game = (function () {
     return l;
   }
 
+  function table(headings, rows, cls) {
+    var t = make('table', 'ref-table');
+    var head = make('tr');
+    headings.forEach(function (h) { head.appendChild(make('th', null, h)); });
+    t.appendChild(head);
+    rows.forEach(function (r) {
+      var tr = make('tr');
+      r.forEach(function (cell, k) { tr.appendChild(make('td', cls && cls[k] || null, cell)); });
+      t.appendChild(tr);
+    });
+    return t;
+  }
+
   function buildReference() {
-    var eq = refSection('equiv');
+    var eq = refSection('equiv', 'Chemically equivalent or not?');
     eq.appendChild(list('ul', [
-      'The three H on a CH₃ are always equivalent — the group spins freely. So are the ' +
-      'two H on any CH₂ in this activity.',
-      'Two groups are equivalent if a mirror plane or a rotation of the whole molecule turns one ' +
-      'into the other.',
-      'To test a pair, compare what each is bonded to, then what those atoms are bonded to. ' +
-      'Identical all the way out means equivalent.',
-      'The number of sets is the number of signals.'
+      'The three protons of a CH₃ group are always chemically equivalent.',
+      'The two protons of a CH₂ group are chemically equivalent in every compound in this activity.',
+      'Two groups are chemically equivalent if a rotation or a reflection of the molecule swaps ' +
+      'them. To test a pair, compare what each is bonded to, then what those atoms are bonded to.',
+      'Each kind of chemically equivalent protons gives one signal, so the number of kinds is the ' +
+      'number of signals.'
     ]));
 
-    var sh = refSection('shift', 'Chemical shifts (δ, ppm)');
-    var table = make('table', 'ref-table');
-    var head = make('tr');
-    ['Hydrogen', 'δ (ppm)', 'Why'].forEach(function (h) { head.appendChild(make('th', null, h)); });
-    table.appendChild(head);
-    Object.keys(REGIONS).forEach(function (k) {
-      var r = REGIONS[k];
-      var tr = make('tr');
-      tr.appendChild(make('td', null, r.label));
-      tr.appendChild(make('td', 'num', rangeText(r) + (r.broad ? ' (broad)' : '')));
-      tr.appendChild(make('td', 'note', r.hint));
-      table.appendChild(tr);
-    });
-    sh.appendChild(table);
+    var sh = refSection('shift', 'Predicting a chemical shift (Klein Table 15.1)');
+    sh.appendChild(make('p', 'ref-foot',
+      'Start from the benchmark value, then add for each functional group next door. One ' +
+      'carbon farther away, add about one-fifth as much.'));
+    sh.appendChild(table(['Benchmark', 'Group', 'δ (ppm)'], [3, 2, 1].map(function (h) {
+      var b = BENCHMARKS[h];
+      return [cap(b.name), h === 3 ? 'CH₃' : h === 2 ? 'CH₂' : 'CH', '~' + b.v];
+    }), [null, null, 'num']));
+    sh.appendChild(table(['Neighbouring group', 'Next door (α)', 'One carbon away (β)'],
+      Object.keys(ADJUSTMENTS).map(function (k) {
+        var a = ADJUSTMENTS[k];
+        return [a.label, '+' + a.alpha, '+' + a.beta];
+      }), [null, 'num', 'num']));
+    sh.appendChild(make('p', 'ref-foot',
+      'Example: the CH₂ of ethyl acetate is next to the ester O: 1.2 + 3 ≈ 4.2 ppm (actual 4.1).'));
+    sh.appendChild(make('h3', 'ref-h', 'Types of protons (Klein Table 15.2)'));
+    sh.appendChild(table(['Type of proton', 'Structure', 'δ (ppm)'], PROTON_TYPES,
+                         [null, null, 'num']));
     sh.appendChild(make('p', 'ref-foot',
       'TMS, the reference, is at 0 ppm. Left is downfield (deshielded, larger δ); right is ' +
-      'upfield (shielded).'));
+      'upfield (shielded, smaller δ).'));
 
-    var ig = refSection('integ');
+    var ig = refSection('integ', 'Using integration values');
     ig.appendChild(list('ol', [
-      'Divide every integral by the smallest one. That gives the ratio.',
-      'Add the ratio up.',
-      'Divide the number of H in the molecular formula by that total: that is how many H each ' +
-      '1.0 in the ratio is worth.',
-      'Multiply each ratio by it. Each answer is the number of H in that signal.'
+      'Divide every integration value by the smallest one. That gives the ratio of protons.',
+      'Round to the nearest half; halves are fine. Add the ratio up.',
+      'Divide the number of H in the molecular formula by that total: that is how many ' +
+      'protons each 1.0 in the ratio is worth.',
+      'Multiply each ratio number by it. Each answer is the number of protons in that signal.'
     ]));
     ig.appendChild(make('p', 'ref-foot',
-      'Example: measured areas of 7.46 : 5.02 : 7.53 give about 1.5 : 1 : 1.5 after ' +
+      'Example: integration values of 7.46 : 5.02 : 7.53 give about 1.5 : 1 : 1.5 after ' +
       'dividing by 5.02 and rounding. The ratio adds up to 4. C₄H₈O₂ has 8 H, so each ' +
-      '1.0 in the ratio is worth 2 H: the signals are 3H, 2H and 3H.'));
+      '1.0 in the ratio is worth 2 protons: the signals are 3H, 2H and 3H.'));
 
-    var sp = refSection('split', 'Splitting (the n + 1 rule)');
-    var st = make('table', 'ref-table');
-    var sh2 = make('tr');
-    ['Neighbouring H (n)', 'Lines (n + 1)', 'Name', 'Line heights'].forEach(function (h) {
-      sh2.appendChild(make('th', null, h));
-    });
-    st.appendChild(sh2);
+    var sp = refSection('split', 'Multiplicity (Klein Table 15.3)');
+    var rows = [];
     for (var n = 0; n <= 6; n++) {
-      var tr = make('tr');
-      tr.appendChild(make('td', 'num', String(n)));
-      tr.appendChild(make('td', 'num', String(n + 1)));
-      tr.appendChild(make('td', null, MULTIPLICITY[n]));
-      tr.appendChild(make('td', 'num', NMR.pascal(n).join(' : ')));
-      st.appendChild(tr);
+      rows.push([String(n), String(n + 1), MULTIPLICITY[n], NMR.pascal(n).join(' : ')]);
     }
-    sp.appendChild(st);
-    sp.appendChild(make('h3', 'ref-h', 'Patterns worth knowing'));
+    sp.appendChild(table(['Neighbouring protons (n)', 'Peaks (n + 1)', 'Multiplicity',
+                          'Relative peak heights'], rows, ['num', 'num', null, 'num']));
+    sp.appendChild(make('h3', 'ref-h', 'Patterns worth knowing (Klein Figure 15.18)'));
     sp.appendChild(list('ul', [
-      'Ethyl group, CH₃CH₂–: a 3H triplet and a 2H quartet.',
+      'Isolated ethyl group, CH₃CH₂–: a 3H triplet and a 2H quartet.',
       'Isopropyl group, (CH₃)₂CH–: a 6H doublet and a 1H septet.',
       'tert-Butyl group, (CH₃)₃C–: a 9H singlet.',
-      'A CH₃ on a C=O, an O or a ring carbon: a 3H singlet — no neighbouring H.',
-      'O–H: a singlet, often broad. It does not split its neighbours.'
+      'A CH₃ on a C=O, an O or a ring carbon: a 3H singlet (no neighbouring protons).',
+      'O–H: a singlet, often broad. It is labile, so it does not split its neighbours.'
     ]));
     sp.appendChild(make('p', 'ref-foot',
-      'Only H on directly bonded atoms count, and equivalent H do not split each other.'));
+      'Only protons on adjacent atoms split a signal, and equivalent protons do not split each ' +
+      'other. Protons that split each other share the same coupling constant, J.'));
+
+    refSection('terms', 'Key terms');
+  }
+
+  /* The glossary grows with the levels: every term from each unlocked level. */
+  function paintGlossary() {
+    var sec = el.refbody.querySelector('[data-ref="terms"]');
+    if (!sec) return;
+    while (sec.childNodes.length > 1) sec.removeChild(sec.lastChild);
+    var top = state.pin ? LEVELS.length : state.unlocked;
+    LEVELS.forEach(function (L) {
+      if (L.n > top) return;
+      sec.appendChild(make('p', 'gloss-level', 'Level ' + L.n + ': ' + L.name));
+      var dl = make('dl', 'gloss');
+      L.terms.forEach(function (t) {
+        dl.appendChild(make('dt', null, t.t));
+        dl.appendChild(make('dd', null, t.d));
+      });
+      sec.appendChild(dl);
+    });
   }
 
   function start() {
@@ -1233,7 +1439,7 @@ var Game = (function () {
     buildReference();
 
     var connected = SCORM.init();
-    el.lms.textContent = connected ? 'Connected to the LMS' : 'Standalone — no LMS detected';
+    el.lms.textContent = connected ? 'Connected to the LMS' : 'Standalone: no LMS detected';
     el.lms.className = 'lms ' + (connected ? 'on' : 'off');
 
     var params = new URLSearchParams(location.search);

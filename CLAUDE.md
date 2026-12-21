@@ -58,7 +58,7 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `organic-chemistry/spec-nmr/ir-spectroscopy-scorm/` | IR diagnostic-region drag and drop |
 | `organic-chemistry/spec-nmr/ms-spectrometry-scorm/` | Mass spectrometry: reading the fragments |
 | `organic-chemistry/spec-nmr/ir-ms-combined-scorm/` | IR and mass spec together: two spectra, one compound |
-| `organic-chemistry/spec-nmr/nmr-intro-scorm/` | Intro 1H NMR: equivalence, shift, integration, splitting |
+| `organic-chemistry/spec-nmr/nmr-intro-scorm/` | Intro 1H NMR in Klein's words: chemically equivalent protons, chemical shift (benchmark + Table 15.1 estimates), integration, multiplicity; key terms, glossary and a term check after each level |
 | `organic-chemistry/configurations-stereoisomerism/newman-projections-scorm/` | Newman projections, with calculations |
 | `organic-chemistry/configurations-stereoisomerism/newman-projections-qualitative-scorm/` | Same, qualitative (no calculations) |
 | `organic-chemistry/configurations-stereoisomerism/cyclohexane-chairs-scorm/` | Chairs, ring flips, 1,3-diaxial crowding (qualitative) |
@@ -73,10 +73,10 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `organic-chemistry/addition-reactions/synthesis-additions-scorm/` | Klein 8.14 and 8.15, module 5 of 6: every path mixed: the chart from memory (thirteen reagents sorted, each product drawn), Klein's three questions after the path (worked, faded, alone), seven builds; then a synthesis: one-step (the target given, the questions turned round, two reagents may both count), addition or SN2, SN1, E2, E1 sorted, move a Br (eliminate, then add), move a C=C (add, then eliminate), five plans of one or two steps, retrosynthesis (about 40 min) |
 | `organic-chemistry/addition-reactions/review-additions-scorm/` | Klein 7 and 8, module 6 of 6, counted: a mixed test review, 30 questions a run from 64 (a third substitution and elimination), an order of the student's own with topics spread out, a missed question back four later (ungraded, twice at most), a 4 s lock after a wrong answer, one graded build and one graded arrow drawing, results by topic with where to go back to (about 45 min) |
 
-**Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, the addition-reactions packages, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages and the AP midterm review contains em
-dashes (the Lewis, resonance and drawing-tool validators allow them). The mass spec, IR + mass spec, NMR,
+**Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, the addition-reactions packages, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages, the AP midterm review and NMR contains em
+dashes (the Lewis, resonance and drawing-tool validators allow them). The mass spec, IR + mass spec,
 naming, acids and ionization energy packages still load a browser save inside an LMS when
-`cmi.suspend_data` is empty (fixed in IR, Newman, chairs, chirality, Lewis and resonance). Only Newman,
+`cmi.suspend_data` is empty (fixed in IR, NMR, Newman, chairs, chirality, Lewis and resonance). Only Newman,
 chairs, chirality, SN1/SN2, arrow pushing, the addition-reactions packages, mole conversions, the formula packages, the two balancing packages, predicting products, net ionic equations, the two nuclear packages and the AP midterm review have `tools/layout.js`. The acetone kinetics lab still grades a choice on the
 click, with no Submit answer button. Bring a package up to the rules when you next change it.
 

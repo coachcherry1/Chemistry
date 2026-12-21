@@ -1,4 +1,4 @@
-/* tools/validate.js — item bank checks. Run after any edit to molecules.js,
+/* tools/validate.js: item bank checks. Run after any edit to molecules.js,
  * shifts.js or levels.js.
  *
  *   node tools/validate.js
@@ -130,7 +130,7 @@ for (const m of MOLECULES) {
         fail(m, 'set ' + s.id + ' mixes ' + s.text + ' and ' + a.t + ' groups');
       }
       const n = Chem.splitCount(m, i, s.id);
-      if (n !== s.n) fail(m, 'set ' + s.id + ': group ' + i + ' has ' + n + ' neighbouring H, group ' +
+      if (n !== s.n) fail(m, 'set ' + s.id + ': group ' + i + ' has ' + n + ' neighbouring protons, group ' +
                              s.atoms[0] + ' has ' + s.n + ' - they cannot be equivalent');
     }
     if (s.n > 6 && (m.levels.indexOf(4) >= 0 || m.levels.indexOf(5) >= 0)) {
@@ -238,6 +238,47 @@ for (const m of MOLECULES.filter(m => m.levels.includes(5))) {
   }
 }
 
+/* ---- Klein-style estimates (Table 15.1) must land near the literature shift,
+   and must not reverse the order of two same-region signals in Level 2, or
+   the feedback would argue against the spectrum */
+for (const m of MOLECULES) {
+  const sets = Chem.sets(m);
+  for (const s of sets) {
+    const est = Chem.estimate(m, s);
+    if (est && Math.abs(est.value - s.d) > 0.4) {
+      fail(m, 'set ' + s.id + ' estimate ' + est.value + ' is more than 0.4 ppm from ' + s.d);
+    }
+  }
+  if (m.levels.indexOf(2) >= 0) {
+    for (const a of sets) for (const b of sets) {
+      if (a === b || a.r !== b.r || a.d <= b.d) continue;
+      const ea = Chem.estimate(m, a), eb = Chem.estimate(m, b);
+      if (ea && eb && ea.value <= eb.value) {
+        fail(m, 'Level 2: estimates put ' + a.id + ' (' + ea.value + ') at or below ' + b.id +
+                ' (' + eb.value + '), but its shift is higher');
+      }
+    }
+  }
+}
+
+/* ---- vocabulary: every level teaches terms, and no definition gives its
+   own term away (a word of four letters or more from the term, at the start
+   of a word in the definition) */
+const seenTerms = new Set();
+for (const L of LEVELS) {
+  if (!L.terms || L.terms.length < 3) problems.push('Level ' + L.n + ' needs at least three key terms');
+  for (const t of L.terms || []) {
+    if (seenTerms.has(t.t)) problems.push('Level ' + L.n + ': term "' + t.t + '" is defined twice');
+    seenTerms.add(t.t);
+    const words = t.t.toLowerCase().match(/[a-z]{4,}/g) || [];
+    for (const w of words) {
+      if (new RegExp('\\b' + w).test(t.d.toLowerCase())) {
+        problems.push('Level ' + L.n + ': the definition of "' + t.t + '" contains "' + w + '"');
+      }
+    }
+  }
+}
+
 /* ---- every level's pool must be able to fill it, needs first */
 for (const L of LEVELS) {
   const pool = MOLECULES.filter(m => m.levels.indexOf(L.n) >= 0);
@@ -272,6 +313,26 @@ for (const m of MOLECULES.filter(x => x.levels.indexOf(5) >= 0)) {
     const why = Chem.contrast(m, d);
     if (/very similar spectrum/.test(why)) fail(m, 'no single signal rules out decoy ' + d.id);
   });
+}
+
+/* ---- no em dashes (house rule): nothing a student or teacher reads may
+   contain one */
+{
+  const root = path.join(__dirname, '..');
+  const DASH = new RegExp('\u2014|&' + 'mdash;');   /* split so this line does not match itself */
+  const files = [];
+  (function walk(dir) {
+    for (const f of fs.readdirSync(dir)) {
+      const full = path.join(dir, f);
+      if (fs.statSync(full).isDirectory()) { if (f !== 'dist' && f[0] !== '.') walk(full); }
+      else if (/\.(js|html|css|md|xml|sh)$/.test(f)) files.push(full);
+    }
+  })(root);
+  for (const f of files) {
+    fs.readFileSync(f, 'utf8').split('\n').forEach((l, i) => {
+      if (DASH.test(l)) problems.push('em dash in ' + path.relative(root, f) + ':' + (i + 1));
+    });
+  }
 }
 
 if (notes.length) {
