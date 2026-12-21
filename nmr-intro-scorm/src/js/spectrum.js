@@ -65,7 +65,7 @@ var NMR = (function () {
     });
     signals.sort(function (a, b) { return b.d - a.d; });
 
-    /* Relative integrals, as an instrument would print them: the leftmost of
+    /* Relative integration values, as an instrument prints them: the leftmost of
        the smallest signals is 1.00 and the rest carry a couple of percent of
        noise, so a student has to round, not just read. */
     var minH = Math.min.apply(null, signals.map(function (s) { return s.nH; }));
@@ -88,8 +88,9 @@ var NMR = (function () {
 
   /* Draw the spectrum and return the geometry the overlay needs.
    *
-   *   opts.integral   draw the stepped integral curve
-   *   opts.under      function (signal) -> text printed under that signal
+   *   opts.under      function (signal) -> text printed under that signal - an
+   *                   integration value or a proton count - under a bracket
+   *                   that spans the signal, as a modern spectrometer prints it
    */
   function draw(canvas, spec, opts) {
     opts = opts || {};
@@ -102,7 +103,7 @@ var NMR = (function () {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, cssW, cssH);
 
-    var under = opts.under ? 20 : 0;
+    var under = opts.under ? 28 : 0;
     var rect = { x: 12, y: 8, w: Math.max(40, cssW - 24), h: Math.max(60, cssH - 8 - 44 - under) };
     var span = spec.hi - spec.lo;
     var ppx = rect.w / span;
@@ -128,7 +129,6 @@ var NMR = (function () {
       return v;
     }
 
-    var ink = tone('--ink', '#12212e');
     var grid = tone('--grid', '#e2eaf1');
     var trace = tone('--trace', '#0f5d8f');
     var muted = tone('--muted', '#5d7283');
@@ -214,27 +214,6 @@ var NMR = (function () {
     ctx.textBaseline = 'bottom';
     ctx.fillText('TMS', xOf(0), base - tmsH - 4);
 
-    /* the integral, a stepped curve rising across each signal */
-    if (opts.integral) {
-      var totalH = spec.signals.reduce(function (s, g) { return s + g.nH; }, 0);
-      var ik = rect.h * 0.5 / totalH, ibase = base - rect.h * 0.05;
-      ctx.beginPath();
-      for (i = 0; i <= N; i += 2) {
-        d = spec.hi - span * i / N;
-        var area = 0;
-        spec.signals.forEach(function (sig) {
-          var hw = widthOf(sig) / 2;
-          sig.lines.forEach(function (l) { area += l.a * (0.5 - Math.atan((d - l.d) / hw) / Math.PI); });
-        });
-        var iy = ibase - area * ik, ix = rect.x + rect.w * i / N;
-        if (i === 0) ctx.moveTo(ix, iy); else ctx.lineTo(ix, iy);
-      }
-      ctx.strokeStyle = integralTone;
-      ctx.lineWidth = 1.6;
-      ctx.setLineDash([]);
-      ctx.stroke();
-    }
-
     /* the trace */
     ctx.beginPath();
     for (i = 0; i <= N; i++) {
@@ -274,20 +253,32 @@ var NMR = (function () {
       ctx.fillText('×' + g.zoom, xOf(d0) - 3, y0 - 2);
     });
 
-    /* text under each signal: integrals or H counts */
+    /* integration under each signal: a bracket across the signal's width and
+       the value beneath it. Neighbouring brackets and labels are nudged apart
+       so they never touch. */
     if (opts.under) {
       ctx.font = '600 11px system-ui, sans-serif';
       ctx.textBaseline = 'middle';
       ctx.textAlign = 'center';
-      var right = -Infinity;
+      var right = -Infinity, bracketRight = -Infinity;
+      var by = base + 22;
       geo.forEach(function (g) {
         var text = opts.under(g.sig);
         if (!text) return;
+        var sig = g.sig, pad = Math.max(0.08, widthOf(sig) * 1.5);
+        var x0 = Math.max(xOf(sig.hi + pad), bracketRight + 4), x1 = Math.max(xOf(sig.lo - pad), x0 + 6);
+        bracketRight = x1;
+        ctx.strokeStyle = integralTone;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(x0 + 0.5, by - 3); ctx.lineTo(x0 + 0.5, by + 0.5);
+        ctx.lineTo(x1 - 0.5, by + 0.5); ctx.lineTo(x1 - 0.5, by - 3);
+        ctx.stroke();
         var tw = ctx.measureText(text).width;
-        var cx = Math.max(g.x, right + 6 + tw / 2);
+        var cx = Math.max((x0 + x1) / 2, right + 6 + tw / 2);
         right = cx + tw / 2;
-        ctx.fillStyle = opts.integral ? integralTone : ink;
-        ctx.fillText(text, cx, base + 30);
+        ctx.fillStyle = integralTone;
+        ctx.fillText(text, cx, by + 10);
       });
     }
 

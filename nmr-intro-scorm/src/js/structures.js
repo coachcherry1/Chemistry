@@ -10,10 +10,14 @@
  * Callers style each capsule through opts.pill(atomIndex, atom), returning
  *   cls     extra classes, e.g. 'c2' for the third set colour
  *   badge   a letter in a circle on the capsule's corner
- *   sub     a caption under the capsule
+ *   sub     a caption beside the capsule, in the capsule's colour (an answer)
+ *   note    a quieter caption in the same place (methyl, methylene ...)
  *   target  focusable and clickable; `label` is then its accessible name
  *   slot    data-slot value, for drop targets that stand for a whole set
  *   flag    outlined in red - the groups a feedback message is about
+ *
+ * A caption goes below its capsule unless a bond leaves that way; then above,
+ * right or left, whichever is farthest from every bond.
  *
  * opts.reserveSub keeps room for captions that have not appeared yet, so the
  * drawing does not jump when the first one does.
@@ -27,6 +31,7 @@ var Structure = (function () {
   var FONT = 17;
   var PILL_H = 28;
   var PAD = 10;
+  var CAP_FONT = 13;
 
   function el(name, attrs, text) {
     var n = document.createElementNS(NS, name);
@@ -64,6 +69,46 @@ var Structure = (function () {
     return Math.min(tx, ty) + 4;
   }
 
+  /* Below, above, right or left of the capsule: the first side at least 75°
+     from every bond, or failing that the side farthest from them. Above sits
+     a little higher to clear the corner badge. */
+  function placeCaption(mol, i, px, py, b, cw, text, cls) {
+    var dirs = [];
+    mol.bonds.forEach(function (bond) {
+      var j = bond[0] === i ? bond[1] : bond[1] === i ? bond[0] : -1;
+      if (j >= 0) dirs.push(Math.atan2(py[j] - py[i], px[j] - px[i]));
+    });
+    function clearance(angle) {
+      var worst = Math.PI;
+      dirs.forEach(function (d) {
+        var diff = Math.abs(d - angle) % (2 * Math.PI);
+        worst = Math.min(worst, diff > Math.PI ? 2 * Math.PI - diff : diff);
+      });
+      return worst;
+    }
+    var sides = [['below', Math.PI / 2], ['above', -Math.PI / 2], ['right', 0], ['left', Math.PI]];
+    var pick = null;
+    sides.forEach(function (sd) {
+      if (!pick && clearance(sd[1]) >= 75 * Math.PI / 180) pick = sd[0];
+    });
+    if (!pick) {
+      pick = sides.reduce(function (acc, sd) {
+        return clearance(sd[1]) > clearance(acc[1]) ? sd : acc;
+      })[0];
+    }
+    var x = px[i], y = py[i], half = CAP_FONT * 0.55;
+    var cap = { text: text, cls: cls };
+    if (pick === 'below') { cap.x = x; cap.y = y + b.hh + 12; cap.anchor = 'middle'; }
+    else if (pick === 'above') { cap.x = x; cap.y = y - b.hh - 19; cap.anchor = 'middle'; }
+    else if (pick === 'right') { cap.x = x + b.hw + 13; cap.y = y; cap.anchor = 'start'; }
+    else { cap.x = x - b.hw - 6; cap.y = y; cap.anchor = 'end'; }
+    cap.l = cap.anchor === 'middle' ? cap.x - cw / 2 : cap.anchor === 'start' ? cap.x : cap.x - cw;
+    cap.r = cap.l + cw;
+    cap.t = cap.y - half;
+    cap.b = cap.y + half;
+    return cap;
+  }
+
   function render(mol, opts) {
     opts = opts || {};
     var atoms = mol.atoms;
@@ -71,10 +116,18 @@ var Structure = (function () {
       return a.h > 0 ? ((opts.pill && opts.pill(i, a)) || {}) : null;
     });
     var boxes = atoms.map(function (a, i) { return boxOf(a, !!specs[i]); });
-    var hasSub = !!opts.reserveSub || specs.some(function (p) { return p && p.sub; });
-
     var px = atoms.map(function (a) { return a.x * BOND; });
     var py = atoms.map(function (a) { return -a.y * BOND; });
+
+    /* captions, placed before the bounds are taken so they are inside them */
+    var caps = atoms.map(function (a, i) {
+      var p = specs[i];
+      if (!p) return null;
+      var text = p.sub || p.note || '';
+      if (!text && !opts.reserveSub) return null;
+      var cw = textWidth(text || 'quartet') * CAP_FONT / FONT;
+      return placeCaption(mol, i, px, py, boxes[i], cw, text, p.sub ? 'pill-sub' : 'pill-note');
+    });
 
     var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
     atoms.forEach(function (a, i) {
@@ -82,7 +135,12 @@ var Structure = (function () {
       minX = Math.min(minX, px[i] - b.hw);
       maxX = Math.max(maxX, px[i] + b.hw + extra);
       minY = Math.min(minY, py[i] - b.hh - extra);
-      maxY = Math.max(maxY, py[i] + b.hh + (specs[i] && hasSub ? 20 : 0));
+      maxY = Math.max(maxY, py[i] + b.hh);
+      var c = caps[i];
+      if (c) {
+        minX = Math.min(minX, c.l); maxX = Math.max(maxX, c.r);
+        minY = Math.min(minY, c.t); maxY = Math.max(maxY, c.b);
+      }
     });
     var w = maxX - minX + PAD * 2, h = maxY - minY + PAD * 2;
     function X(i) { return px[i] - minX + PAD; }
@@ -156,9 +214,11 @@ var Structure = (function () {
         g.appendChild(el('text', { x: bx.toFixed(1), y: by.toFixed(1), class: 'badge-text',
                                    'text-anchor': 'middle', 'dominant-baseline': 'central' }, p.badge));
       }
-      if (p.sub) {
-        g.appendChild(el('text', { x: x.toFixed(1), y: (y + b.hh + 13).toFixed(1), class: 'pill-sub',
-                                   'text-anchor': 'middle', 'dominant-baseline': 'central' }, p.sub));
+      var c = caps[i];
+      if (c && c.text) {
+        g.appendChild(el('text', { x: (c.x - minX + PAD).toFixed(1), y: (c.y - minY + PAD).toFixed(1),
+                                   class: c.cls, 'text-anchor': c.anchor,
+                                   'dominant-baseline': 'central' }, c.text));
       }
       svg.appendChild(g);
     });

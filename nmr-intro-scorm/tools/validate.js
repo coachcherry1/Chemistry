@@ -130,7 +130,7 @@ for (const m of MOLECULES) {
         fail(m, 'set ' + s.id + ' mixes ' + s.text + ' and ' + a.t + ' groups');
       }
       const n = Chem.splitCount(m, i, s.id);
-      if (n !== s.n) fail(m, 'set ' + s.id + ': group ' + i + ' has ' + n + ' neighbouring H, group ' +
+      if (n !== s.n) fail(m, 'set ' + s.id + ': group ' + i + ' has ' + n + ' neighboring protons, group ' +
                              s.atoms[0] + ' has ' + s.n + ' - they cannot be equivalent');
     }
     if (s.n > 6 && (m.levels.indexOf(4) >= 0 || m.levels.indexOf(5) >= 0)) {
@@ -183,6 +183,47 @@ for (const m of MOLECULES) {
     if (sets.length < 2) fail(m, 'Level 3 needs at least two signals to have a ratio');
     for (const s of sets) {
       if ((s.nH / min * 2) % 1) fail(m, 'Level 3: ' + s.nH + '/' + min + ' is not a whole number of halves');
+    }
+  }
+}
+
+/* ---- Klein-style estimates (Table 15.1) must land near the literature shift,
+   and must not reverse the order of two same-region signals in Level 2, or
+   the feedback would argue against the spectrum */
+for (const m of MOLECULES) {
+  const sets = Chem.sets(m);
+  for (const s of sets) {
+    const est = Chem.estimate(m, s);
+    if (est && Math.abs(est.value - s.d) > 0.4) {
+      fail(m, 'set ' + s.id + ' estimate ' + est.value + ' is more than 0.4 ppm from ' + s.d);
+    }
+  }
+  if (m.levels.indexOf(2) >= 0) {
+    for (const a of sets) for (const b of sets) {
+      if (a === b || a.r !== b.r || a.d <= b.d) continue;
+      const ea = Chem.estimate(m, a), eb = Chem.estimate(m, b);
+      if (ea && eb && ea.value <= eb.value) {
+        fail(m, 'Level 2: estimates put ' + a.id + ' (' + ea.value + ') at or below ' + b.id +
+                ' (' + eb.value + '), but its shift is higher');
+      }
+    }
+  }
+}
+
+/* ---- vocabulary: every level teaches terms, and no definition gives its
+   own term away (a word of four letters or more from the term, at the start
+   of a word in the definition) */
+const seenTerms = new Set();
+for (const L of LEVELS) {
+  if (!L.terms || L.terms.length < 3) problems.push('Level ' + L.n + ' needs at least three key terms');
+  for (const t of L.terms || []) {
+    if (seenTerms.has(t.t)) problems.push('Level ' + L.n + ': term "' + t.t + '" is defined twice');
+    seenTerms.add(t.t);
+    const words = t.t.toLowerCase().match(/[a-z]{4,}/g) || [];
+    for (const w of words) {
+      if (new RegExp('\\b' + w).test(t.d.toLowerCase())) {
+        problems.push('Level ' + L.n + ': the definition of "' + t.t + '" contains "' + w + '"');
+      }
     }
   }
 }

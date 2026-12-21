@@ -1,78 +1,115 @@
-/* shifts.js — the chemical-shift regions, the splitting vocabulary and the
+/* shifts.js — the chemical-shift vocabulary, the splitting names and the
  * wording students see as feedback. This is the file to edit to make the
- * activity speak the way you teach.
+ * activity speak the way you teach. The tables follow Klein, Organic
+ * Chemistry, Chapter 15 (Tables 15.1 and 15.2).
  *
- * Every set of hydrogens in molecules.js names one region `r`. A set's shift
+ * Every kind of proton in molecules.js names one region `r`. A kind's shift
  * must fall inside its region's range; tools/validate.js refuses a bank where
  * it does not.
  *
- *   label  the row heading in the shift table
- *   where  finishes the sentence "this signal sits where ___ appear"
- *   range  [low, high] in ppm, as printed in the shift table
- *   hint   the reason, shown when a student places a set of this kind
+ *   label  the type of proton, in Klein's words
+ *   where  finishes the sentence "this signal sits in the range for ___"
+ *   range  [low, high] in ppm - the window the validator and the grading use
+ *   show   the value as students see it, matching Klein's Table 15.2
+ *   hint   the reason, shown when a student places a proton of this kind
  *   broad  O-H regions: the signal is a broad singlet and the shift wanders
  *          with concentration, so it is found by elimination, not by range
  */
 
 var REGIONS = {
   alkyl: {
-    label: 'Alkyl C–H', where: 'H on ordinary alkyl carbons', range: [0.8, 2.0],
-    hint: 'Nothing electronegative nearby, so these H are well shielded and sit far ' +
-          'upfield. CH₃ ≈ 0.9, CH₂ ≈ 1.3, CH ≈ 1.5 — a little higher when an O or Br ' +
-          'is two carbons away.'
+    label: 'Alkyl (methyl, methylene, methine)', where: 'alkyl protons',
+    range: [0.8, 2.0], show: '0.9–1.7',
+    hint: 'No electronegative atom on their own carbon, so these protons stay shielded and ' +
+          'appear upfield.'
   },
   allylic: {
-    label: 'C–H next to C=C (allylic)', where: 'H on a carbon next to a C=C', range: [1.6, 2.2],
-    hint: 'The neighbouring C=C deshields these H slightly, so they sit just above the ' +
-          'plain alkyl range.'
+    label: 'Allylic (on a carbon next to a C=C)', where: 'allylic protons',
+    range: [1.6, 2.2], show: '~2',
+    hint: 'A neighboring C=C deshields these protons slightly, moving them a little downfield.'
   },
   carbonyl: {
-    label: 'C–H next to C=O', where: 'H on a carbon next to a C=O', range: [2.0, 2.7],
-    hint: 'The C=O pulls electron density from the carbon next to it, so these H are ' +
-          'deshielded a little: 2.0–2.7 ppm.'
+    label: 'Next to a C=O', where: 'protons next to a C=O',
+    range: [1.9, 2.7], show: '1.9–2.7',
+    hint: 'The C=O deshields protons on the next carbon (inductive effect), shifting them ' +
+          'downfield: add about 1 to the benchmark value.'
   },
   benzylic: {
-    label: 'C–H next to a benzene ring (benzylic)', where: 'H on a carbon attached to a benzene ring',
-    range: [2.2, 2.8],
-    hint: 'A carbon attached to a benzene ring feels the ring’s pull: 2.2–2.8 ppm.'
+    label: 'Aromatic methyl (a CH₃ on a benzene ring)', where: 'an aromatic methyl',
+    range: [2.2, 2.8], show: '~2.5',
+    hint: 'A methyl group attached to a benzene ring appears near 2.5 ppm.'
   },
   halide: {
-    label: 'C–H on a carbon bonded to Br or Cl', where: 'H on a carbon bonded to Br or Cl',
-    range: [2.7, 4.5],
-    hint: 'Br and Cl are electronegative and pull electron density off the carbon they ' +
-          'are bonded to, deshielding its H: about 3–4.5 ppm.'
+    label: 'Alkyl halide (on the carbon bonded to Br or Cl)', where: 'protons on a carbon bonded to Br or Cl',
+    range: [2.0, 4.3], show: '2–4',
+    hint: 'Br and Cl are electronegative: by the inductive effect they deshield protons on the ' +
+          'carbon they are bonded to, shifting the signal downfield.'
   },
   oxygen: {
-    label: 'C–H on a carbon bonded to O', where: 'H on a carbon bonded to O', range: [3.2, 5.2],
-    hint: 'Oxygen is strongly electronegative, so H on the carbon bonded to it are well ' +
-          'deshielded: 3.2–4 ppm in alcohols and ethers, up to about 5 on the O side of an ester.'
+    label: 'Next to an O (alcohol, ether or ester)', where: 'protons on a carbon bonded to O',
+    range: [3.2, 5.2], show: '~3.3–5',
+    hint: 'Oxygen is electronegative: by the inductive effect it deshields protons on the carbon ' +
+          'it is bonded to, shifting them well downfield. Add 2.5 to the benchmark value (3 for ' +
+          'the O of an ester).'
   },
   vinyl: {
-    label: 'C=C–H (alkene)', where: 'H on a C=C', range: [4.5, 6.5],
-    hint: 'H on the carbons of a C=C are strongly deshielded by the double bond: 4.5–6.5 ppm.'
+    label: 'Vinylic (on a C=C)', where: 'vinylic protons',
+    range: [4.5, 6.5], show: '4.5–6.5',
+    hint: 'Vinylic protons, on the carbons of a C=C, appear at 4.5–6.5 ppm.'
   },
   aromatic: {
-    label: 'Aromatic C–H (benzene ring)', where: 'H on a benzene ring', range: [6.5, 8.5],
-    hint: 'The ring of moving π electrons deshields H on a benzene ring strongly: 6.5–8.5 ppm.'
+    label: 'Aryl (on a benzene ring)', where: 'aryl protons',
+    range: [6.5, 8.0], show: '6.5–8',
+    hint: 'Aryl protons, on a benzene ring, appear at 6.5–8 ppm.'
   },
   aldehyde: {
-    label: 'Aldehyde H, O=C–H', where: 'an aldehyde H', range: [9.0, 10.5],
-    hint: 'An H on the C=O carbon itself is about as deshielded as a C–H gets: 9–10 ppm. ' +
-          'Nothing else sits there.'
+    label: 'Aldehyde (on the C=O carbon)', where: 'an aldehyde proton',
+    range: [9.0, 10.5], show: '~10',
+    hint: 'The aldehyde proton appears near 10 ppm, where almost nothing else does.'
   },
   acid: {
-    label: 'Carboxylic acid O–H', where: 'a carboxylic acid O–H', range: [10.0, 13.0], broad: true,
-    hint: 'The acid O–H is the furthest downfield signal you will meet: a broad singlet at ' +
-          '10–13 ppm.'
+    label: 'Carboxylic acid O–H', where: 'a carboxylic acid O–H',
+    range: [10.0, 13.0], show: '~12', broad: true,
+    hint: 'The farthest-downfield signal you will meet: a broad singlet near 12 ppm.'
   },
   alcohol: {
-    label: 'Alcohol O–H', where: 'an alcohol O–H', range: [1.0, 5.5], broad: true,
-    hint: 'An alcohol O–H wanders anywhere from 1 to 5.5 ppm depending on concentration. ' +
-          'Look for a broad singlet in a gap the C–H signals do not explain.'
+    label: 'Alcohol O–H', where: 'an alcohol O–H',
+    range: [2.0, 5.0], show: '2–5', broad: true,
+    hint: 'The O–H proton is labile (it exchanges quickly), so its shift wanders between 2 and ' +
+          '5 ppm: a broad singlet you find by elimination.'
   }
 };
 
-/* Index = number of neighbouring H, n. A signal has n + 1 lines. */
+/* Klein Table 15.1: benchmark values for protons with no electronegative
+   neighbors, and what a neighboring functional group adds. One carbon farther
+   away (beta), each effect is about one-fifth as large. */
+var BENCHMARKS = { 3: { name: 'methyl', v: 0.9 }, 2: { name: 'methylene', v: 1.2 }, 1: { name: 'methine', v: 1.7 } };
+var ADJUSTMENTS = {
+  ether:    { alpha: 2.5, beta: 0.5, near: 'next to the O', far: 'one carbon from the O',
+              label: 'Oxygen of an alcohol or ether' },
+  ester:    { alpha: 3,   beta: 0.6, near: 'next to the ester O', far: 'one carbon from the ester O',
+              label: 'Oxygen of an ester' },
+  carbonyl: { alpha: 1,   beta: 0.2, near: 'next to the C=O', far: 'one carbon from the C=O',
+              label: 'Carbonyl group (C=O)' }
+};
+
+/* Klein Table 15.2, as printed in the reference panel. */
+var PROTON_TYPES = [
+  ['Methyl', 'R–CH₃', '~0.9'],
+  ['Methylene', 'R–CH₂–R', '~1.2'],
+  ['Methine', 'R₃C–H', '~1.7'],
+  ['Allylic', 'C=C–C–H', '~2'],
+  ['Alkynyl', 'R–C≡C–H', '~2.5'],
+  ['Aromatic methyl', 'Ar–CH₃', '~2.5'],
+  ['Alkyl halide', 'R₂CH–X', '2–4'],
+  ['Alcohol', 'R–O–H', '2–5'],
+  ['Vinylic', 'C=C–H', '4.5–6.5'],
+  ['Aryl', 'Ar–H', '6.5–8'],
+  ['Aldehyde', 'R–CHO', '~10'],
+  ['Carboxylic acid', 'R–COOH', '~12']
+];
+
+/* Index = number of neighboring protons, n. A signal has n + 1 peaks. */
 var MULTIPLICITY = ['singlet', 'doublet', 'triplet', 'quartet', 'quintet',
                     'sextet', 'septet', 'octet', 'nonet'];
 
@@ -84,5 +121,5 @@ var FAMILIES = {
 };
 
 function rangeText(r) {
-  return r.range[0].toFixed(1) + '–' + r.range[1].toFixed(1);
+  return r.show || (r.range[0].toFixed(1) + '–' + r.range[1].toFixed(1));
 }
