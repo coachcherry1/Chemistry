@@ -58,6 +58,10 @@ disagree, the answers win.
     by compound as each reagent is chosen, not played as mechanisms; the results page has no drawn table of useful reagents (the
     full chart is the drawer on every step). Added: a prediction before Move a Br and Move a C=C; "Plan it yourself" asks one
     step or two first; two reagents that give the same product both count.
+18. **Module 6 as built (2026-12-21):** one review of 30 from a pool of 64, counted, as planned: a third substitution and
+    elimination, a new draw and order on every retake, topics spread out, a missed question back four later (twice at most),
+    a 4 s lock, results by topic. Built on the unit's checkpoint shell rather than the midterm review's player, so every molecule
+    is drawn from the model; explanations are words (no mechanism played after the right answer); no meso questions.
 
 ## What the course covers (from the teacher's marked copy of Klein, 4th edition, chapter 8)
 

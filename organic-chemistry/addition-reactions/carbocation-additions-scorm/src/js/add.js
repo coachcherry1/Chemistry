@@ -575,15 +575,20 @@ var Add = (function () {
     var cur = [m], steps = [];
     for (var i = 0; i < keys.length; i++) {
       var k = keys[i], x = cur[0];
-      if (ELIM[k]) {
-        if (!React.lg(x)) return { ok: false, at: i, steps: steps, why: ELIM[k] + ' needs a leaving group (a Br on an sp³ carbon) to eliminate; ' + Name.name(Add.plain(x)) + ' has none.' };
+      if (!REAGENTS[k]) {
+        /* a base or nucleophile of the substitution and elimination activity: its major product */
+        var RR = React.REAGENTS[k];
+        if (!RR) return { ok: false, at: i, steps: steps, why: 'Unknown reagents: ' + k + '.' };
+        var label = ELIM[k] || RR.text;
+        if (!React.lg(x)) return { ok: false, at: i, steps: steps, why: label + ' needs a leaving group (a Br on an sp³ carbon) to react; ' + Name.name(Add.plain(x)) + ' has none.' };
         var r = React.predict(x, k), major = r.products.filter(function (q) { return q.role === 'major'; })[0];
-        if (!major || major.mech !== 'E2') {
-          return { ok: false, at: i, steps: steps, mech: major && major.mech,
-                   why: ELIM[k] + ' with ' + Name.name(Add.plain(x)) + ' (a ' + r.deg + '° carbon) substitutes' + (major ? ' (' + major.mech + '): ' + major.name : '') + ', no alkene.' };
+        if (!major) return { ok: false, at: i, steps: steps, why: label + ' gives no clear major product here.' };
+        if (ELIM[k] && major.mech !== 'E2') {
+          return { ok: false, at: i, steps: steps, mech: major.mech,
+                   why: label + ' with ' + Name.name(Add.plain(x)) + ' (a ' + r.deg + '° carbon) substitutes (' + major.mech + '): ' + major.name + ', no alkene.' };
         }
         cur = [major.mol];
-        steps.push({ key: k, isomers: cur, mech: 'E2', regio: major.regio });
+        steps.push({ key: k, isomers: cur, mech: major.mech, regio: major.regio });
       } else {
         if (!hasCC(x)) return { ok: false, at: i, steps: steps, why: Name.name(Add.plain(x)) + ' has no C=C, so ' + REAGENTS[k].text.replace(/\n/g, ' ') + ' has nothing to add to. Make an alkene first.' };
         var an = analyse(x, k);

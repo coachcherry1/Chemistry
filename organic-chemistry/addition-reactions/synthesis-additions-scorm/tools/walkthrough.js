@@ -528,7 +528,7 @@ const fakeLMS = () => {
   let wrongCount = 0;
   async function quiz(stepIdNow) {
     let firstWrongDone = false;
-    for (let guard = 0; guard < 12; guard++) {
+    for (let guard = 0; guard < 120; guard++) {
       const qid = await page.getAttribute('.quiz', 'data-qid');
       const summary = await page.$('.q-summary');
       if (summary) break;

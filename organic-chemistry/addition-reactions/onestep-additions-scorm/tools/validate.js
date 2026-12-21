@@ -327,6 +327,7 @@ PKG.STEPS.forEach((s) => {
 
 /* the compounds a choice figure stands for */
 function setOf(f) {
+  if (f.react) return [App.U.reactPick(f)];
   if (f.route) return Add.route(ALKENES[f.route[0]] ? alk(f.route[0]) : Mol.parse(f.route[0]), f.route[1]).isomers;
   if (f.products) return Add.analyse(alk(f.products[0]), f.products[1]).isomers;
   if (f.iso) return [Add.analyse(alk(f.iso[0]), f.iso[1]).isomers[f.iso[2] || 0]];
@@ -364,6 +365,18 @@ for (const k of Object.keys(QUIZZES)) {
   graded += Q.draw;
   const pool = new Set(Q.pool.map((q) => q.id));
   if (Q.pool.length < Q.draw) fail(`quiz ${k}: pool smaller than draw`);
+  if (Q.quota) {
+    /* a review: quotas add to the draw, every strand labelled, and a strand holds more than its quota (a retake gets a new draw) */
+    const sum = Object.keys(Q.quota).reduce((a, st) => a + Q.quota[st], 0);
+    if (sum !== Q.draw) fail(`quiz ${k}: quotas add to ${sum}, draw ${Q.draw}`);
+    Q.pool.forEach((q) => { if (!(q.strand in Q.quota)) fail(`${q.id}: strand ${q.strand} has no quota`); });
+    Object.keys(Q.quota).forEach((st) => {
+      const n = Q.pool.filter((q) => q.strand === st).length;
+      if (n <= Q.quota[st]) fail(`quiz ${k}: strand ${st} has ${n} questions for a quota of ${Q.quota[st]}`);
+      if (!Q.strands || !Q.strands[st] || !Q.strands[st].label || !Q.strands[st].revisit) fail(`quiz ${k}: strand ${st} has no label or place to go back to`);
+    });
+    Q.core.forEach((c) => { const st = new Set((Array.isArray(c) ? c : [c]).map((id) => (Q.pool.find((q) => q.id === id) || {}).strand)); if (st.size !== 1) fail(`quiz ${k}: a core group spans strands`); });
+  }
   if (Q.core.length > Q.draw) fail(`quiz ${k}: more core groups than questions drawn`);
   Q.core.forEach((c) => (Array.isArray(c) ? c : [c]).forEach((id) => { if (!pool.has(id)) fail(`quiz ${k}: core ${id} not in pool`); }));
   for (const q of Q.pool) {
@@ -385,6 +398,17 @@ for (const k of Object.keys(QUIZZES)) {
       if (q.choices[0].split(' ').length > 3 && L[0] >= Math.max(...L.slice(1))) fail(`${q.id}: the right answer is the longest choice`);
     }
     if (q.check && q.check.product) checkProduct(q.id, q.choices, 0, q.check.product);
+    if (q.check && q.check.react) {
+      /* choice 0 is the one major product of a substitution or elimination (the SN1/SN2 activity's model), no other choice is */
+      const [smi, key] = q.check.react;
+      const major = React.predict(Mol.parse(smi), key).products.filter((p) => p.role === 'major');
+      if (major.length !== 1) fail(`${q.id}: ${smi} + ${key} has ${major.length} major products`);
+      else q.choices.forEach((c, i) => { const set = setOf(c); const same = !!set && Add.sameSet(set, [major[0].mol]); if ((i === 0) !== same) fail(`${q.id}: choice ${i} ${same ? 'is also' : 'is not'} the major product`); });
+    }
+    if (q.check && q.check.path) {
+      const want = { cation: 'Through a carbocation', bridge: 'Through a bridge', onestep: 'In one step', radical: 'No carbocation (HBr with peroxides)' }[Add.analyse(alk(q.check.path[0]), q.check.path[1]).path];
+      if (q.choices[0] !== want) fail(`${q.id}: keyed "${q.choices[0]}", the path is "${want}"`);
+    }
     if (q.check && q.check.route) {
       /* one route per choice: choice 0 makes its target, no other choice makes it */
       const [st, opts] = q.check.route;

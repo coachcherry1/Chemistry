@@ -1254,3 +1254,16 @@ td.later-pic { opacity: 0.85; }
 .kq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
 .kq.kq-wide { display: block; }
 @media (max-width: 1000px) { .kq { display: block; } }
+/* module 6: a question that came back, and the results by topic */
+.quiz.reviewing .q-count { color: var(--accent); font-weight: 600; }
+.ref-table.topics tr.weak td:last-child { font-weight: 600; }
+.q-lock { margin: 4px 0; font-size: 0.85rem; }
+/* a pair of enantiomers as one choice: side by side, not stacked (a checkpoint question stays on one Chromebook screen) */
+.quiz .q-choices.figs .choice .iso-row { flex-wrap: nowrap; }
+.quiz .q-choices.figs .choice .iso-row .mol { max-width: 46%; max-height: 120px; }
+.quiz .q-fig svg.metal, .quiz .q-fig svg.together { width: auto; max-width: 100%; max-height: 190px; }
+.quiz .q-fig .pair-row .mol { max-height: 110px; }
+/* pictures side by side in a checkpoint question stay on one row, shrunk to fit */
+.quiz .q-fig .pair-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.quiz .q-fig .pair-row .iso-row { flex-wrap: nowrap; }
+.quiz .q-fig .pair-row .iso-row .mol { max-width: 45%; }

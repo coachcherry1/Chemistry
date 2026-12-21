@@ -71,6 +71,7 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `organic-chemistry/addition-reactions/bridged-additions-scorm/` | Klein 8.7, 8.10 and 8.11, module 3 of 6: Br₂ and Cl₂, halohydrins, oxymercuration-demercuration and anti dihydroxylation, through a bridge: the puzzle a carbocation cannot explain (only trans), Br₂ polarized by the π bond, the bromonium ion's three arrows worked, faded and alone, back-side opening in 3D (anti), a cis alkene's bridge opened at either carbon (both enantiomers; no meso compounds), water among the bridges, the mercurinium ion beside H₃O⁺ rearranging, the protonated epoxide, three bridges matched, carbocation-or-bridge builds (about 40 min) |
 | `organic-chemistry/addition-reactions/onestep-additions-scorm/` | Klein 8.8, 8.9, 8.12 and 8.13, module 4 of 6: hydroboration-oxidation, catalytic hydrogenation, syn dihydroxylation and ozonolysis, in one step: syn beside anti (two O atoms onto one face, a bridge opened from below), B δ+ and H δ− (electronegativity, with sterics), hydroboration's two arrows worked, faded and alone, the OH where the B was, three ways to add water on one alkene, H₂ on a metal, OsO₄'s syn diol beside the peroxy acid's anti diol, cutting a C=C into two C=O (dienes too, a cyclic one included) and working backwards, every path mixed on the builder (about 40 min) |
 | `organic-chemistry/addition-reactions/synthesis-additions-scorm/` | Klein 8.14 and 8.15, module 5 of 6: every path mixed: the chart from memory (thirteen reagents sorted, each product drawn), Klein's three questions after the path (worked, faded, alone), seven builds; then a synthesis: one-step (the target given, the questions turned round, two reagents may both count), addition or SN2, SN1, E2, E1 sorted, move a Br (eliminate, then add), move a C=C (add, then eliminate), five plans of one or two steps, retrosynthesis (about 40 min) |
+| `organic-chemistry/addition-reactions/review-additions-scorm/` | Klein 7 and 8, module 6 of 6, counted: a mixed test review, 30 questions a run from 64 (a third substitution and elimination), an order of the student's own with topics spread out, a missed question back four later (ungraded, twice at most), a 4 s lock after a wrong answer, one graded build and one graded arrow drawing, results by topic with where to go back to (about 45 min) |
 
 **Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, the addition-reactions packages, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages and the AP midterm review contains em
 dashes (the Lewis, resonance and drawing-tool validators allow them). The mass spec, IR + mass spec, NMR,
@@ -552,13 +553,13 @@ not the full page.
 - **Files:** `chem.js`, `scenes.js`, `judge.js`, `render.js`, `arrows.js`, `energy.js`, `picker.js`, `quiz.js`, `scorm.js`,
   `app.js`, `steps1.js` (Parts 1-2), `steps2.js` (Parts 3-4).
 
-## addition-reactions unit (Klein chapter 8; six modules, modules 1 (zip v2, SCHEMA 1), 2 (zip v3, SCHEMA 2), 3 (zip v4, SCHEMA 3), 4 (zip v2, SCHEMA 2) and 5 (zip v2, SCHEMA 1) built)
+## addition-reactions unit (Klein chapter 8; six modules, modules 1 (zip v2, SCHEMA 1), 2 (zip v3, SCHEMA 2), 3 (zip v4, SCHEMA 3), 4 (zip v2, SCHEMA 2), 5 (zip v2, SCHEMA 1) and 6 (zip v1, SCHEMA 1) built: the unit is complete)
 
 - **The plan** is `organic-chemistry/addition-reactions/PLAN.md` (approved with the teacher's answers at its top; they win).
   Six packages: 1 alkenes and addition (8.1 to 8.4), 2 through a carbocation (8.5, 8.6), 3 through a bridge (8.10, 8.7,
   8.11), 4 in one step (8.8, 8.9, 8.12, 8.13), 5 predicting products and synthesis (8.14, 8.15), 6 a mixed test review of
   chapters 7 and 8 (counted). Modules 1 (`alkenes-addition-scorm/`), 2 (`carbocation-additions-scorm/`), 3
-  (`bridged-additions-scorm/`), 4 (`onestep-additions-scorm/`) and 5 (`synthesis-additions-scorm/`) are built.
+  (`bridged-additions-scorm/`), 4 (`onestep-additions-scorm/`), 5 (`synthesis-additions-scorm/`) and 6 (`review-additions-scorm/`) are built.
 - **The teacher's organizing idea: carbocation, bridge or one step.** Modules follow the intermediate, not Klein's section
   order; `chart.js` draws the three-path chart (a drawer on every step, filled to the current module) and the builder asks
   the path first. HBr with peroxides is the one exception (no carbocation, anti-Markovnikov, radicals left to chapter 10).
@@ -683,6 +684,17 @@ not the full page.
   builder); no meso product. **Zip v2 (the teacher):** no blocked practice: the chart's cards and the sort's reactions are
   shuffled per student (`U.shuffle` seeded by the step id); no ambiguous targets ("the end" could be C1=C2 or C3=C4): every
   synthesis prediction or question names its target and draws the start and the target.
+- **Module 6 (mixed test review, counted):** 2 steps (the review, the results); 30 graded a run from a pool of 64 in nine strands
+  (`quota`: c7prod 6, c7why 4, add 5, path 3, stereo 3, ozone 2, synth 3, why 2, words 2; the core, one graded build and one
+  graded arrow drawing, counts inside its strand). SCORM ids `REVIEWADD_*`, save key `addition-m6-review-state`. **The shell's
+  review mode** (shared `app.js`, used only when a checkpoint sets it): `reviewDraw()` fills each strand's quota at random and
+  orders the run with no two neighbours of a strand (weighted by what each strand has left); `returns`/`maxReturns` put a missed
+  question back `returns` later as an ungraded entry (`state.seq`, `'r:'` ids, `state.rv`), at most twice; `lock` closes the
+  other choices for that many ms after a wrong answer; `strands` give the results' table by topic with where to go back to. The
+  figure `{ react: [smiles, key, 'major' | mechanism | 'Zaitsev' | 'Hofmann'], mirror }` draws a substitution or elimination
+  product from React (`U.reactPick`); `check: { react }` and `check: { path }` are validated; `Add.route` also takes the SN1/SN2
+  activity's other reagents (NaCN) as a step, for wrong routes. The validator checks the quotas (a strand holds more than its quota
+  so a retake gets a new draw). Every question fits 1366x520 (pairs of pictures and enantiomer pairs side by side in a checkpoint).
 
 ## buffer-beaker-demo (zip v1; the teacher's smartboard tool, no score)
 

@@ -95,11 +95,39 @@ var App = (function () {
       var Q = QZ[k];
       /* a core entry that is a list is a group: one of its questions at random */
       var core = Q.core.map(function (c) { return Array.isArray(c) ? c[Math.floor(rand() * c.length)] : c; });
+      if (Q.quota) { draws[k] = reviewDraw(Q, core, rand); return; }
       var rest = shuffle(Q.pool.map(function (q) { return q.id; }).filter(function (id) { return core.indexOf(id) < 0; }), rand);
       var ids = core.concat(rest.slice(0, Q.draw - core.length));
       draws[k] = Q.pool.map(function (q) { return q.id; }).filter(function (id) { return ids.indexOf(id) >= 0; });
     });
     return { v: SCHEMA, seed: seed, step: 0, max: 0, draws: draws, ans: {}, pick: {}, fix: {}, pr: {}, done: {}, fin: 0, best: 0, att: 1 };
+  }
+
+  /* A review (module 6): the core, then each strand filled to its quota at
+     random; then an order of the student's own with the strands spread out
+     (each slot drawn from a strand weighted by what it has left, never the
+     strand just used unless nothing else is left). */
+  function reviewDraw(Q, core, rand) {
+    var strandOf = {};
+    Q.pool.forEach(function (q) { strandOf[q.id] = q.strand; });
+    var ids = core.slice();
+    Object.keys(Q.quota).forEach(function (st) {
+      var have = ids.filter(function (id) { return strandOf[id] === st; }).length;
+      var more = shuffle(Q.pool.filter(function (q) { return q.strand === st && ids.indexOf(q.id) < 0; }).map(function (q) { return q.id; }), rand);
+      ids = ids.concat(more.slice(0, Math.max(0, Q.quota[st] - have)));
+    });
+    var left = {};
+    shuffle(ids, rand).forEach(function (id) { (left[strandOf[id]] = left[strandOf[id]] || []).push(id); });
+    var out = [], last = null;
+    while (out.length < ids.length) {
+      var sts = Object.keys(left).filter(function (st) { return left[st].length && st !== last; });
+      if (!sts.length) sts = Object.keys(left).filter(function (st) { return left[st].length; });
+      var w = sts.map(function (st) { return Math.pow(left[st].length, 1.5); }), tot = w.reduce(function (a, b) { return a + b; }, 0), r = rand() * tot, i = 0;
+      while (i < sts.length - 1 && r > w[i]) { r -= w[i]; i++; }
+      last = sts[i];
+      out.push(left[last].shift());
+    }
+    return out;
   }
 
   function restore(saved) {
@@ -619,6 +647,12 @@ var App = (function () {
       if (an.pieces) return piecesCard(an, pa, cls, spec.noName);
       return productCard(an.isomers, { cls: cls, name: spec.name || (spec.noName ? ' ' : null), ref: frame(pa) });
     }
+    if (spec.react) {
+      /* a substitution or elimination product (the SN1/SN2 activity's model): the major one, or by mechanism or Zaitsev/Hofmann */
+      var rx = reactPick(spec);
+      var rsv = Draw.mol(rx, { label: 'Bond-line formula of ' + Name.name(rx), cls: cls });
+      return spec.noName ? rsv : h('figure', { class: 'mol-card' }, [rsv, h('figcaption', { class: 'name', text: Name.name(rx) })]);
+    }
     if (spec.route || spec.retro) {
       /* a synthesis (module 5): start → ? → target, or with every reagent and
          intermediate (show); retro: the target ⇒ ... ⇒ the start (open arrows,
@@ -724,6 +758,13 @@ var App = (function () {
     return { Br: 'bromonium ion', Cl: 'chloronium ion', Hg: 'mercurinium ion', O: 'protonated epoxide' }[el];
   }
 
+  /* The product a { react: [smiles, key, which], mirror } figure stands for. */
+  function reactPick(spec) {
+    var rp = React.predict(Mol.parse(spec.react[0]), spec.react[1]), sel = spec.react[2] || 'major';
+    var hit = rp.products.filter(function (p) { return sel === 'major' ? p.role === 'major' : p.mech === sel || p.regio === sel; })[0];
+    if (!hit) throw new Error('No ' + sel + ' product of ' + spec.react.join(' + '));
+    return spec.mirror ? Add.mirror(hit.mol) : hit.mol;
+  }
   /* A start for a synthesis: an alkene's id, or a SMILES (an alkyl bromide). */
   function startMol(x) { return ALKENES[x] ? alk(x) : Mol.parse(x); }
   /* The reagents of one step, as written: an addition's, or an elimination base's. */
@@ -753,6 +794,7 @@ var App = (function () {
     if (spec.eqx) return molName(alk(spec.eqx[0])) + ' and ' + reagentOf(spec.eqx) + ' in equilibrium with ' + Name.name(Add.across(alk(spec.eqx[0]), spec.eqx[1], spec.eqx[2]));
     if (spec.viz) return 'a picture';
     if (spec.products) return Add.analyse(alk(spec.products[0]), spec.products[1]).name;
+    if (spec.react) return Name.name(reactPick(spec));
     if (spec.route) return 'from ' + Name.name(Add.plain(startMol(spec.route[0]))) + ' to ' + Add.describe(Add.route(startMol(spec.route[0]), spec.route[1]).isomers);
     if (spec.retro) return Add.describe(Add.route(startMol(spec.retro[0]), spec.retro[1]).isomers) + ' can be made from ' + Name.name(Add.plain(startMol(spec.retro[0])));
     if (spec.syn) return Add.describe(Add.syn(Add.analyse(alk(spec.syn[0]), spec.syn[1])));
@@ -820,6 +862,18 @@ var App = (function () {
   RENDER.quiz = function (s) {
     var Q = QZ[s.quiz];
     var ids = state.draws[s.quiz];
+    /* a review (Q.returns): a question missed on the first try comes back
+       Q.returns questions later, ungraded, at most Q.maxReturns times */
+    state.seq = state.seq || {}; state.rv = state.rv || {};
+    var seq = Q.returns ? (state.seq[s.quiz] = state.seq[s.quiz] || ids.slice()) : ids;
+    function gradedBefore(n) { var c = 0; for (var i = 0; i < n; i++) if (!/^r:/.test(seq[i])) c++; return c; }
+    function insertReturn(id, n) {
+      if (!Q.returns) return;
+      var times = seq.filter(function (x) { return x === 'r:' + id; }).length;
+      if (times >= (Q.maxReturns || 2)) return;
+      seq.splice(Math.min(n + 1 + Q.returns, seq.length), 0, 'r:' + id);
+      persist();
+    }
     var box = h('div', { class: 'quiz' });
     el.stage.appendChild(h('div', { class: 'quiz-grid single' }, [panel(Q.title, null, [box])]));
 
@@ -853,40 +907,44 @@ var App = (function () {
     }
 
     function ask(n) {
-      var id = ids[n];
-      if (id == null) { summary(); return; }
-      if (settled(id)) { ask(n + 1); return; }
+      var e = seq[n];
+      if (e == null) { summary(); return; }
+      var rev = /^r:/.test(e), id = rev ? e.slice(2) : e, rk = rev ? s.quiz + ':' + n : null;
+      if (rev ? state.rv[rk] : settled(id)) { ask(n + 1); return; }
       var q = question(id);
       box.innerHTML = '';
       box.setAttribute('data-qid', id);
+      box.classList.toggle('reviewing', rev);
       say('');
-      box.appendChild(h('p', { class: 'q-count', text: 'Question ' + (n + 1) + ' of ' + ids.length }));
+      box.appendChild(h('p', { class: 'q-count', text: rev ? 'Again: you missed this one earlier (not graded this time)' : 'Question ' + (gradedBefore(n) + 1) + ' of ' + ids.length }));
       box.appendChild(h('p', { class: 'q-text', text: q.q }));
       if (q.fig) box.appendChild(h('div', { class: 'q-fig' }, [figure(q.fig)]));
-      var next = h('button', { type: 'button', class: 'primary', hidden: true, text: n + 1 < ids.length ? 'Next question →' : 'Finish checkpoint' });
+      var next = h('button', { type: 'button', class: 'primary', hidden: true, text: n + 1 < seq.length ? 'Next question →' : 'Finish checkpoint' });
       next.addEventListener('click', function () { ask(n + 1); });
       var why = h('p', { class: 'q-why', hidden: true });
       function fixed() {
-        if (state.ans[id] === 0 && !state.fix[id]) { state.fix[id] = 1; persist(); }
+        if (rev) { state.rv[rk] = 1; persist(); }
+        else if (state.ans[id] === 0 && !state.fix[id]) { state.fix[id] = 1; persist(); }
         why.hidden = false;
         why.textContent = q.why;
         next.hidden = false;
         next.focus({ preventScroll: true });
       }
-      if (q.type === 'arrows') return askArrows(q, id, next, why, fixed);
-      if (q.type === 'build') return askBuild(q, id, next, why, fixed);
-      askChoice(q, id, next, why, fixed);
+      if (q.type === 'arrows') return askArrows(q, id, next, why, fixed, n);
+      if (q.type === 'build') return askBuild(q, id, next, why, fixed, n);
+      askChoice(q, id, next, why, fixed, rk, n);
     }
 
     /* A graded arrow drawing: the first Check counts; then it is finished
        like any other (Show me after three misses), so nobody opts out. */
-    function askArrows(q, id, next, why, fixed) {
+    function askArrows(q, id, next, why, fixed, n) {
       var scene = q.scene();
       var pr = progress('q-' + id);
       var tool = Arrows.Tool(scene, { say: say, onCheck: function (r) {
         if (state.ans[id] == null) {
           record(id, r.ok, r.ok ? 'right arrows' : 'wrong arrows');
           if (r.ok) { say('Correct. ' + r.msg, 'good'); tool.done(); fixed(); return; }
+          insertReturn(id, n);
           say('Not quite. That drawing counted. ' + r.msg + ' Fix it and check again.', 'bad');
           return;
         }
@@ -913,12 +971,13 @@ var App = (function () {
     }
 
     /* A graded product build: the first Check counts, then no opt out. */
-    function askBuild(q, id, next, why, fixed) {
+    function askBuild(q, id, next, why, fixed, n) {
       var pr = progress('q-' + id);
       var b = Builder.make(alk(q.alk), q.reagent, { say: say, mode: q.mode || 'path', graded: true, onCheck: function (r) {
         if (state.ans[id] == null) {
           record(id, r.ok, r.ok ? 'right product' : r.kind || 'wrong product');
           if (r.ok) { say('Correct. ' + r.msg, 'good'); b.lock(); fixed(); return; }
+          insertReturn(id, n);
           say('Not quite. That answer counted. ' + r.msg, 'bad');
           return;
         }
@@ -933,8 +992,11 @@ var App = (function () {
       if (state.ans[id] === 0) say('Your first answer counted as wrong. Build the right product to go on.', 'bad');
     }
 
-    function askChoice(q, id, next, why, fixed) {
-      var redo = state.ans[id] === 0;
+    function askChoice(q, id, next, why, fixed, rk, n) {
+      /* the first answer: graded (state.ans), or a review's own (state.rv), which counts for nothing */
+      function first() { return rk ? state.rv[rk + 'f'] : state.ans[id]; }
+      function isSettled() { return rk ? !!state.rv[rk] : settled(id); }
+      var redo = first() === 0;
       var order = shuffle(q.choices.map(function (c, i) { return i; }), rng(state.seed ^ hash(id)));
       var figs = typeof q.choices[0] !== 'string';
       var row = h('div', { class: 'q-choices' + (figs ? ' figs' : q.compact ? ' compact' : '') });
@@ -947,7 +1009,7 @@ var App = (function () {
           typeof c === 'string' ? h('span', { class: 'choice-text', text: c }) : figure(Object.assign({ noName: c.noName !== false }, c), 'choice-fig')
         ]);
         if (typeof c !== 'string') b.setAttribute('aria-label', 'Choice ' + letter + ': ' + figureText(c));
-        b.addEventListener('click', function () { if (state.ans[id] == null) choose(ci); else retry(ci); });
+        b.addEventListener('click', function () { if (first() == null) choose(ci); else retry(ci); });
         row.appendChild(b);
       });
       box.appendChild(row);
@@ -957,7 +1019,7 @@ var App = (function () {
       var selCi = null;
       var submit = h('button', { type: 'button', class: 'primary submit-answer', disabled: true, text: 'Submit answer' });
       function choose(ci) {
-        if (state.ans[id] != null) return;
+        if (first() != null) return;
         selCi = ci;
         var nodes = row.querySelectorAll('.choice');
         for (var i = 0; i < nodes.length; i++) {
@@ -968,7 +1030,7 @@ var App = (function () {
         submit.disabled = false;
       }
       submit.addEventListener('click', function () {
-        if (selCi == null || state.ans[id] != null) return;
+        if (selCi == null || first() != null) return;
         if (submit.parentNode) submit.parentNode.removeChild(submit);
         var nodes = row.querySelectorAll('.choice');
         for (var i = 0; i < nodes.length; i++) { nodes[i].classList.remove('selected'); nodes[i].removeAttribute('aria-pressed'); }
@@ -987,29 +1049,42 @@ var App = (function () {
         for (var i = 0; i < nodes.length; i++) nodes[i].disabled = true;
       }
       function done2() { lockAll(); fb.hidden = true; fixed(); }
+      /* a short lock after a wrong answer (Q.lock ms): read why before trying again */
+      function lockFor() {
+        if (!Q.lock) return;
+        var open = [].slice.call(row.querySelectorAll('.choice')).filter(function (c) { return !c.disabled; });
+        open.forEach(function (c) { c.disabled = true; });
+        var note = h('p', { class: 'q-lock muted', text: 'Read why first: the other choices open again in a moment.' });
+        fb.parentNode.insertBefore(note, fb.nextSibling);
+        setTimeout(function () { if (note.parentNode) note.parentNode.removeChild(note); if (!isSettled()) open.forEach(function (c) { c.disabled = false; }); }, Q.lock);
+      }
       function wrongText(ci) { return (q.wrong && q.wrong[ci - 1]) || ''; }
       function answer(ci) {
-        if (state.ans[id] != null) return;
+        if (first() != null) return;
         var right = ci === 0;
-        record(id, right, ci);
+        if (rk) { state.rv[rk + 'f'] = right ? 1 : 0; state.rv[rk + 'p'] = ci; if (!right) insertReturn(id, n); persist(); }
+        else { record(id, right, ci); if (!right) insertReturn(id, n); }
         mark(ci);
-        if (right) { say('Correct.', 'good'); done2(); return; }
+        if (right) { say(rk ? 'Right this time.' : 'Correct.', 'good'); done2(); return; }
         fb.hidden = false;
         fb.textContent = wrongText(ci);
-        say('Not quite. That answer counted. Read why, then pick the right answer.', 'bad');
+        say(rk ? 'Not yet. Read why, then pick the right answer; it will come back once more.' : 'Not quite. That answer counted. Read why, then pick the right answer.', 'bad');
+        lockFor();
       }
       function retry(ci) {
-        if (settled(id)) return;
+        if (isSettled()) return;
         mark(ci);
-        if (ci === 0) { say('Now you have it. (Your first answer is the one that counted.)', 'good'); done2(); return; }
+        if (ci === 0) { say(rk ? 'Now you have it.' : 'Now you have it. (Your first answer is the one that counted.)', 'good'); done2(); return; }
         fb.hidden = false;
         fb.textContent = wrongText(ci);
         say('Not that one either. Read why, then pick again.', 'bad');
+        lockFor();
       }
       if (redo) {
-        mark(state.pick[id]);
+        var was = rk ? state.rv[rk + 'p'] : state.pick[id];
+        mark(was);
         fb.hidden = false;
-        fb.textContent = wrongText(state.pick[id]);
+        fb.textContent = wrongText(was);
         say('This one counted as wrong. Pick the right answer to go on.', 'bad');
       }
     }
@@ -1057,6 +1132,19 @@ var App = (function () {
       : h('p', { class: 'muted', text: 'None: every question was right the first time.' })]);
     var ideas = panel('Big ideas', null, [h('ul', { class: 'keylist' }, P0.BIG_IDEAS.map(function (t) { return h('li', { text: t }); }))]);
     el.stage.appendChild(h('div', { class: 'grid2' }, [box, ideas]));
+    /* a review: the first-try score by topic, and where to go back to */
+    Object.keys(QZ).forEach(function (k) {
+      var Q = QZ[k];
+      if (!Q.strands) return;
+      var rows2 = Object.keys(Q.strands).map(function (st) {
+        var mine = state.draws[k].filter(function (id) { return question(id).strand === st; });
+        var r2 = mine.filter(function (id) { return state.ans[id]; }).length;
+        var weak = mine.length && r2 < mine.length;
+        return h('tr', { class: weak ? 'weak' : '' }, [h('td', { text: Q.strands[st].label }), h('td', { class: 'num', text: r2 + ' / ' + mine.length }),
+          h('td', { text: weak ? Q.strands[st].revisit : 'Right every time' })]);
+      });
+      el.stage.appendChild(panel('By topic', 'first tries; go back to what you missed', [h('table', { class: 'ref-table topics' }, [h('tr', null, [h('th', { text: 'Topic' }), h('th', { text: 'First try' }), h('th', { text: 'Go back to' })])].concat(rows2))]));
+    });
     el.stage.appendChild(words);
     var again = h('button', { type: 'button', class: 'primary', text: 'Start a new attempt' });
     var sure = h('div', { class: 'confirm', hidden: true }, [
@@ -1149,7 +1237,7 @@ var App = (function () {
     chipRow: chipRow, def: def, molCard: molCard, productCard: productCard, rxn: rxn, slider: slider, viewerBox: viewerBox, energyBox: energyBox,
     arrowBox: arrowBox, playBox: playBox, chainBox: chainBox, choiceRow: choiceRow, showArea: showArea, shuffle: shuffle, rng: rng, hash: hash,
     figure: figure, figureText: figureText, wordCard: wordCard, piecesCard: piecesCard, pieceRef: pieceRef, sayBack: sayBack, frame: frame, reagentOf: reagentOf,
-    startMol: startMol, keyText: keyText,
+    startMol: startMol, keyText: keyText, reactPick: reactPick,
     complete: complete, progress: progress, persist: persist,
     stage: function () { return el.stage; },
     seed: function () { return state.seed; },
