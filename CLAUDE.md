@@ -553,7 +553,7 @@ not the full page.
 - **Files:** `chem.js`, `scenes.js`, `judge.js`, `render.js`, `arrows.js`, `energy.js`, `picker.js`, `quiz.js`, `scorm.js`,
   `app.js`, `steps1.js` (Parts 1-2), `steps2.js` (Parts 3-4).
 
-## addition-reactions unit (Klein chapter 8; six modules, modules 1 (zip v2, SCHEMA 1), 2 (zip v3, SCHEMA 2), 3 (zip v4, SCHEMA 3), 4 (zip v2, SCHEMA 2), 5 (zip v2, SCHEMA 1) and 6 (zip v1, SCHEMA 1) built: the unit is complete)
+## addition-reactions unit (Klein chapter 8; six modules, modules 1 (zip v2, SCHEMA 1), 2 (zip v3, SCHEMA 2), 3 (zip v4, SCHEMA 3), 4 (zip v2, SCHEMA 2), 5 (zip v2, SCHEMA 1) and 6 (zip v2, SCHEMA 1) built: the unit is complete)
 
 - **The plan** is `organic-chemistry/addition-reactions/PLAN.md` (approved with the teacher's answers at its top; they win).
   Six packages: 1 alkenes and addition (8.1 to 8.4), 2 through a carbocation (8.5, 8.6), 3 through a bridge (8.10, 8.7,
@@ -695,6 +695,12 @@ not the full page.
   product from React (`U.reactPick`); `check: { react }` and `check: { path }` are validated; `Add.route` also takes the SN1/SN2
   activity's other reagents (NaCN) as a step, for wrong routes. The validator checks the quotas (a strand holds more than its quota
   so a retake gets a new draw). Every question fits 1366x520 (pairs of pictures and enantiomer pairs side by side in a checkpoint).
+  **Zip v2 (the teacher, Dec 2026): a choice is drawn the way its question draws the molecule.** One molecule in a choice is full
+  size (only a pair is shrunk, `:not(:only-of-type)`); every `smiles`, `react` or `alk` choice under a drawn stem is laid in the
+  stem's frame (`Layout.overlay`: the largest set of atoms the two share, pinned; `wedgeTo` puts the wedge or dash on the group
+  that took the leaving group's place, so (R)-2-bromobutane's nitrile keeps C1 in the page; a C≡N carbon is straight). Not across
+  a ring and a chain, and not when the frame would draw a C=C cis that is trans. A whole-alkyl alcohol is never written t-Bu–OH in
+  a frame. The validator fails on a one-molecule choice that cannot be pinned in its stem's frame (every checkpoint of the unit).
 
 ## buffer-beaker-demo (zip v1; the teacher's smartboard tool, no score)
 

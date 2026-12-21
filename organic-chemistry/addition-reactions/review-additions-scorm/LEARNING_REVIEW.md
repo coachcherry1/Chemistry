@@ -1,5 +1,17 @@
 # Learning review
 
+## 2026-12-21: zip v2, the teacher's notes on the choices (check 3)
+
+- **The teacher saw:** in "What does 2-ethylbut-1-ene give with HBr and ROOR?" two of the three choices were drawn tiny; in "What
+  is the major product of (R)-2-bromobutane with NaCN?" the nitrile choices were redrawn turned round, with C1 out of the page,
+  which made the question harder than the chemistry (effort spent on the interface, not on SN2).
+- **Fixed:** one molecule in a choice is drawn full size; every choice is drawn in the question's own frame, the atoms it shares
+  with the drawn molecule where they were, and the group that took the leaving group's place on the wedge or dash (the CN where
+  the Br was, on a dash: inversion reads at a glance). The same rule now holds in every checkpoint of the unit, and the validator
+  fails when a choice cannot be laid in its question's frame.
+- **Still to watch:** a choice that cannot share the frame (a chain cut from a ring by ozone, or a cis alkene from a zigzag) is
+  drawn on its own, turned to match as nearly as it can.
+
 ## 2026-12-21: the build of zip v1 (SCHEMA 1), against the three checks
 
 Read from the code and the question pool as built, and from answering every question at Chromebook size; not from watching

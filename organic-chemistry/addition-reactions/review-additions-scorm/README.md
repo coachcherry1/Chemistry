@@ -50,7 +50,8 @@ Zaitsev/Hofmann). The validator checks the quotas, the strands, `check: { react 
 The unit's packages share one code base: every file in `src/js` except `config.js`, `pkg.js`, `steps.js` and `quiz.js`, the
 stylesheet and the four tools are the same in all of them (each validator checks against the other packages).
 
-- This package: `config.js` (ids, save key `addition-m6-review-state`, SCHEMA 1), `pkg.js` (the two steps, intro, big ideas),
+- This package: `config.js` (ids, save key `addition-m6-review-state`, SCHEMA 1; zip v2: every choice drawn the way its
+  question draws the molecule, full size, in the stem's frame by `Layout.overlay`), `pkg.js` (the two steps, intro, big ideas),
   `steps.js` (empty: no lesson steps), `quiz.js` (the pool of 64, built with small helpers for product, path and substitution or
   elimination questions). SCORM identifiers `REVIEWADD_*`.
 

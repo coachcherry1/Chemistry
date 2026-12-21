@@ -260,7 +260,7 @@ var App = (function () {
       var c = p.choices[i];
       var b = h('button', { type: 'button', class: 'choice' + (chosen === i ? ' picked' : '') + (chosen != null && p.answer != null && i === p.answer ? ' right' : '') +
         (chosen === i && p.answer != null && i !== p.answer ? ' wrong' : ''), disabled: chosen != null, 'data-choice': i },
-        [typeof c === 'string' ? h('span', { class: 'choice-text', text: c }) : figure(Object.assign({ noName: c.noName }, c), 'choice-fig')]);
+        [typeof c === 'string' ? h('span', { class: 'choice-text', text: c }) : figure(Object.assign({ noName: c.noName, on: stemOf(p) }, c), 'choice-fig')]);
       if (typeof c !== 'string') b.setAttribute('aria-label', figureText(c));
       b.addEventListener('click', function () { onPick(i); });
       row.appendChild(b);
@@ -649,8 +649,8 @@ var App = (function () {
     }
     if (spec.react) {
       /* a substitution or elimination product (the SN1/SN2 activity's model): the major one, or by mechanism or Zaitsev/Hofmann */
-      var rx = reactPick(spec);
-      var rsv = Draw.mol(rx, { label: 'Bond-line formula of ' + Name.name(rx), cls: cls });
+      var rx = reactPick(spec), rov = onStem(rx, spec);
+      var rsv = Draw.mol(rx, { label: 'Bond-line formula of ' + Name.name(rx), cls: cls, ref: rov && rov.ref, wedgeTo: rov && rov.wedgeTo });
       return spec.noName ? rsv : h('figure', { class: 'mol-card' }, [rsv, h('figcaption', { class: 'name', text: Name.name(rx) })]);
     }
     if (spec.route || spec.retro) {
@@ -729,8 +729,9 @@ var App = (function () {
       }
       else mm.atoms.forEach(function (a, i) { if (i !== ee.a && i !== ee.b && a.el === 'C') hot[i] = 'hot2'; });
     }
+    var ov = spec.iso ? null : onStem(mm, spec);
     var s = Draw.mol(mm, { label: 'Bond-line formula' + (nm.trim() ? ' of ' + nm : ''), numbers: spec.numbers, cls: cls, mech: spec.mechStyle, hot: hot,
-      lp: spec.mechStyle ? true : null, ref: spec.iso ? frame(alk(spec.iso[0])) : null });
+      lp: spec.mechStyle ? true : null, ref: spec.iso ? frame(alk(spec.iso[0])) : ov ? ov.ref : null, wedgeTo: ov ? ov.wedgeTo : null });
     if (spec.noName) return s;
     return h('figure', { class: 'mol-card' }, [s, h('figcaption', { class: 'name', text: nm })]);
   }
@@ -772,6 +773,18 @@ var App = (function () {
 
   /* The frame of an alkene's drawing, for drawing what it becomes the same way round. */
   function frame(m) { return Layout.layout(m).pos; }
+
+  /* A choice drawn in its question's frame (spec.on: the stem, an alkene's id or a SMILES). */
+  function onStem(m, spec) {
+    if (!spec.on) return null;
+    var st = startMol(spec.on);
+    return Add.same(Add.plain(m), Add.plain(st)) ? null : Layout.overlay(m, st);
+  }
+  /* The molecule a question draws (its stem), for drawing its choices the same way round. */
+  function stemOf(q) {
+    var f = q && q.fig;
+    return f && !f.pair && (f.smiles || f.alk) ? (f.smiles || f.alk) : null;
+  }
 
   /* the molecule that brings two groups, written as a formula */
   function reagentOf(x) {
@@ -1006,7 +1019,7 @@ var App = (function () {
         var letter = String.fromCharCode(65 + pos);
         var b = h('button', { type: 'button', class: 'choice', 'data-choice': ci }, [
           h('span', { class: 'choice-letter', text: letter }),
-          typeof c === 'string' ? h('span', { class: 'choice-text', text: c }) : figure(Object.assign({ noName: c.noName !== false }, c), 'choice-fig')
+          typeof c === 'string' ? h('span', { class: 'choice-text', text: c }) : figure(Object.assign({ noName: c.noName !== false, on: stemOf(q) }, c), 'choice-fig')
         ]);
         if (typeof c !== 'string') b.setAttribute('aria-label', 'Choice ' + letter + ': ' + figureText(c));
         b.addEventListener('click', function () { if (first() == null) choose(ci); else retry(ci); });

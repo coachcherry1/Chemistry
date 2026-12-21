@@ -397,6 +397,19 @@ for (const k of Object.keys(QUIZZES)) {
       const L = q.choices.map((c) => c.length);
       if (q.choices[0].split(' ').length > 3 && L[0] >= Math.max(...L.slice(1))) fail(`${q.id}: the right answer is the longest choice`);
     }
+    /* the teacher (Dec 2026): a choice is drawn the way its question draws the molecule, never
+       turned over; every one-molecule choice lies in the stem's frame (Layout.overlay), unless one of
+       the two has a ring the other has not, or the frame would draw a C=C cis that is trans */
+    const stem = q.fig && !q.fig.pair && (q.fig.smiles || q.fig.alk);
+    if (stem && typeof q.choices[0] !== 'string') q.choices.forEach((c, i) => {
+      if (!(c.react || c.smiles || c.alk)) return;
+      const m = setOf(c)[0], st = startOf(stem);
+      if (Add.same(Add.plain(m), Add.plain(st)) || !Mol.ringOf(m) !== !Mol.ringOf(st)) return;
+      const ov = Layout.overlay(m, st);
+      if (!ov) { fail(`${q.id}: choice ${i} shares too little with the question's molecule to be drawn in its frame`); return; }
+      const L = Layout.layout(m, { ref: ov.ref, wedgeTo: ov.wedgeTo });
+      if (!L.pinned && !m.bonds.some((b, k) => Mol.isStereoAlkene(m, k))) fail(`${q.id}: choice ${i} cannot be pinned in the question's frame`);
+    });
     if (q.check && q.check.product) checkProduct(q.id, q.choices, 0, q.check.product);
     if (q.check && q.check.react) {
       /* choice 0 is the one major product of a substitution or elimination (the SN1/SN2 activity's model), no other choice is */

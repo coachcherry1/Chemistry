@@ -54,7 +54,8 @@ var Layout = (function () {
       /* the alkyl part of an ether or thioether, entered from the O or S */
       var cs = heavy.filter(function (x) { return m.atoms[x.j].el === 'C'; });
       var allC = m.atoms.filter(function (x) { return x.el === 'C'; }).length;
-      var small = cs.length === 1 && Mol.side(m, cs[0].j, i).filter(function (j) { return m.atoms[j].el === 'C'; }).length === allC;
+      /* (not in another drawing's frame: there its carbons are drawn as they were) */
+      var small = !opts.ref && cs.length === 1 && Mol.side(m, cs[0].j, i).filter(function (j) { return m.atoms[j].el === 'C'; }).length === allC;
       if (cs.length !== 2 && !small) return;
       /* pick the side that is a simple alkyl group, the smaller one */
       var cand = cs.map(function (x) { return { j: x.j, al: Name.alkyl(m, x.j, i), size: Mol.side(m, x.j, i).length }; })
@@ -349,6 +350,14 @@ var Layout = (function () {
        a molecule never flips between one step of a reaction and the next.
        Wedges are chosen after this, so they always match the configuration. */
     var pinned = opts.ref ? pinTo(m, T, opts.ref, ring) : null;
+    /* a frame that would draw a C=C cis when it is trans (or the other way)
+       is not used: an elimination product laid on its alkyl halide's zigzag */
+    if (pinned && m.bonds.some(function (b, k) {
+      var c = b.cfg;
+      if (!c || !Mol.isStereoAlkene(m, k) || !(c.na >= 0) || !(c.nb >= 0)) return false;
+      if (!pinned[b.a] || !pinned[b.b] || !pinned[c.na] || !pinned[c.nb]) return false;
+      return drawnRel({ pos: pinned }, b.a, b.b, c.na, c.nb) !== c.rel;
+    })) pinned = null;
     if (pinned) { Object.keys(pos).forEach(function (k) { delete pos[k]; }); Object.keys(pinned).forEach(function (k) { pos[k] = pinned[k]; }); }
     else if (opts.ref) {
       var keys = Object.keys(pos).filter(function (k) { return opts.ref[k]; });
@@ -392,6 +401,11 @@ var Layout = (function () {
         return onRing ? ring.indexOf(x.j) < 0 : !isMainNeighbour(c, x.j);
       });
       branches.sort(function (p, q) { return rankMark(q.j) - rankMark(p.j); });
+      /* drawn in another drawing's frame (opts.wedgeTo: atoms): the group
+         that took the leaving group's place is the one out of the page, as
+         the leaving group was, and the chain stays in the page */
+      var pref = !onRing && opts.wedgeTo ? T.adj[c].filter(function (x) { return opts.wedgeTo[x.j] && !T.hidden[x.j]; }) : [];
+      if (pref.length) branches = a.h ? pref : pref.concat(branches.filter(function (x) { return !opts.wedgeTo[x.j]; }));
       if (branches.length > 2) branches = branches.slice(0, 2);
       if (!branches.length) return;
       var choices = branches.length === 2 ? [['w', 'd'], ['d', 'w']] : [['w'], ['d']];
@@ -543,6 +557,8 @@ var Layout = (function () {
         var used = T.adj[at].filter(function (x) { return P[x.j] && x.j !== i; }).map(function (x) { return angOf(P[at], P[x.j]); });
         var cands = [];
         if (!used.length) cands = [0];
+        /* a carbon with a triple bond (the C of a C≡N) is straight */
+        else if (used.length === 1 && m.nb(at).some(function (x) { return x.order === 3; })) cands = [used[0] + 180];
         else if (used.length === 1) cands = [used[0] + 120, used[0] - 120];
         else {
           var u = used.map(norm).sort(function (a, b) { return a - b; });
@@ -583,6 +599,73 @@ var Layout = (function () {
     return P;
   }
 
+  /* The largest set of atoms molecule A shares with molecule B: the same
+     elements, joined the same way (bond orders aside), all in one piece.
+     { atom of A: atom of B }. Of the largest, the one that keeps the most
+     atom numbers (a product of the model keeps its substrate's numbers). */
+  var commonMemo = {};
+  function commonMap(A, B) {
+    function sig(M) { return M.atoms.map(function (a) { return a.el + a.h; }).join() + '/' + M.bonds.map(function (b) { return b.a + '-' + b.b; }).join(); }
+    var key = sig(A) + '|' + sig(B);
+    if (commonMemo[key]) return commonMemo[key];
+    var nA = A.atoms.length, best = { n: 0, id: -1, map: {} };
+    var map = {}, used = {}, excl = {};
+    function grow(n, id, left) {
+      if (n + left < best.n || (n + left === best.n && id + left <= best.id)) return;
+      var f = -1;
+      for (var x = 0; x < nA && f < 0; x++) {
+        if (map[x] == null && !excl[x] && A.nb(x).some(function (y) { return map[y.j] != null; })) f = x;
+      }
+      if (f < 0) {
+        if (n > best.n || (n === best.n && id > best.id)) best = { n: n, id: id, map: Object.assign({}, map) };
+        return;
+      }
+      B.atoms.forEach(function (b, y) {
+        if (used[y] || b.el !== A.atoms[f].el) return;
+        for (var k in map) if ((A.bondBetween(f, +k) >= 0) !== (B.bondBetween(y, map[k]) >= 0)) return;
+        map[f] = y; used[y] = 1;
+        grow(n + 1, id + (f === y ? 1 : 0), left - 1);
+        delete map[f]; delete used[y];
+      });
+      excl[f] = 1;
+      grow(n, id, left - 1);
+      delete excl[f];
+    }
+    /* each seed maps the lowest-numbered atom of the set, so no set is searched twice */
+    for (var i = 0; i < nA; i++) {
+      B.atoms.forEach(function (b, j) {
+        if (b.el !== A.atoms[i].el) return;
+        map = {}; used = {}; excl = {};
+        for (var e = 0; e < i; e++) excl[e] = 1;
+        map[i] = j; used[j] = 1;
+        grow(1, i === j ? 1 : 0, nA - i - 1);
+      });
+    }
+    return (commonMemo[key] = best.map);
+  }
+
+  /* Molecule m drawn in start's frame (a choice drawn the way its question's
+     molecule is drawn, so nothing turns over): every atom the two share
+     pinned where it is in start's drawing. A new group on a carried-over atom
+     (the CN that took the Br's place) is the one drawn out of the page.
+     null when the two share too little to line up. */
+  function overlay(m, start) {
+    /* a chain is never laid on a ring (a ring cut open by ozone), nor a ring on a chain */
+    if (!Mol.ringOf(m) !== !Mol.ringOf(start)) return null;
+    var map = commonMap(m, start), L = layout(start), ref = {}, n = 0;
+    Object.keys(map).forEach(function (i) { var p = L.pos[map[i]]; if (p) { ref[i] = p; n++; } });
+    if (n < 2 || n < start.atoms.length / 2) return null;
+    var inv = {}, wedgeTo = {};
+    Object.keys(map).forEach(function (i) { inv[map[i]] = +i; });
+    Object.keys(L.wedge).forEach(function (k) {
+      var b = start.bonds[k], to = b.a === L.wedge[k].from ? b.b : b.a;
+      if (inv[to] != null) wedgeTo[inv[to]] = true;
+    });
+    m.atoms.forEach(function (a, i) {
+      if (map[i] == null && m.nb(i).some(function (x) { return map[x.j] != null; })) wedgeTo[i] = true;
+    });
+    return { ref: ref, wedgeTo: wedgeTo };
+  }
   /* A turn by th radians, after a mirror across the x axis if asked. */
   function turner(th, mir) {
     var cs = Math.cos(th), sn = Math.sin(th);
@@ -613,5 +696,5 @@ var Layout = (function () {
     return sideOf(a2) === sideOf(b2) ? 'cis' : 'trans';
   }
 
-  return { layout: layout, drawnRel: drawnRel, relOf: relOf, abbreviations: abbreviations };
+  return { layout: layout, drawnRel: drawnRel, relOf: relOf, abbreviations: abbreviations, overlay: overlay, commonMap: commonMap };
 })();
