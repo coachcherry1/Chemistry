@@ -66,12 +66,18 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `organic-chemistry/configurations-stereoisomerism/chirality-no-meso-scorm/` | Same, without meso compounds, for a weaker group |
 | `organic-chemistry/reactivity-mechanisms/arrow-pushing-scorm/` | Klein 6, before SN1/SN2: bond breaking and making, ΔG, energy diagrams, nucleophiles and electrophiles, drawing curved arrows, the four patterns, a final check (about 55 min) |
 | `organic-chemistry/substitution-elimination/substitution-elimination-scorm/` | SN1, SN2, E1 and E2: reagent function, mechanisms with curved arrows, regio- and stereochemistry, rings, predicting products (about 50 min) |
+| `organic-chemistry/addition-reactions/alkenes-addition-scorm/` | Klein 8.1 to 8.4, module 1 of 6: what an addition is (HBr adding across ethylene, the π lobes shrinking as two σ bonds grow, then backwards), the six additions named for what they add (words to picture and picture to words), alkenes in everyday things, naming alkenes in Klein's steps (worked, faded, alone), the degree of substitution, temperature and ΔG = ΔH − TΔS (bars and a box of molecules), the π bond's first attack and the three paths (about 25 min) |
+| `organic-chemistry/addition-reactions/carbocation-additions-scorm/` | Klein 8.5 to 8.6, module 2 of 6: HX, HBr with peroxides and acid-catalyzed hydration, through a carbocation: Markovnikov by the more stable carbocation (a race over two hills), Mechanisms 8.1 and 8.2 worked, faded and alone, either face in 3D, hydride and methyl shifts, dilute or concentrated acid, the product builder, word cards (about 35 min). The unit's plan is `organic-chemistry/addition-reactions/PLAN.md` |
+| `organic-chemistry/addition-reactions/bridged-additions-scorm/` | Klein 8.7, 8.10 and 8.11, module 3 of 6: Br₂ and Cl₂, halohydrins, oxymercuration-demercuration and anti dihydroxylation, through a bridge: the puzzle a carbocation cannot explain (only trans), Br₂ polarized by the π bond, the bromonium ion's three arrows worked, faded and alone, back-side opening in 3D (anti), a cis alkene's bridge opened at either carbon (both enantiomers; no meso compounds), water among the bridges, the mercurinium ion beside H₃O⁺ rearranging, the protonated epoxide, three bridges matched, carbocation-or-bridge builds (about 40 min) |
+| `organic-chemistry/addition-reactions/onestep-additions-scorm/` | Klein 8.8, 8.9, 8.12 and 8.13, module 4 of 6: hydroboration-oxidation, catalytic hydrogenation, syn dihydroxylation and ozonolysis, in one step: syn beside anti (two O atoms onto one face, a bridge opened from below), B δ+ and H δ− (electronegativity, with sterics), hydroboration's two arrows worked, faded and alone, the OH where the B was, three ways to add water on one alkene, H₂ on a metal, OsO₄'s syn diol beside the peroxy acid's anti diol, cutting a C=C into two C=O (dienes too, a cyclic one included) and working backwards, every path mixed on the builder (about 40 min) |
+| `organic-chemistry/addition-reactions/synthesis-additions-scorm/` | Klein 8.14 and 8.15, module 5 of 6: every path mixed: the chart from memory (thirteen reagents sorted, each product drawn), Klein's three questions after the path (worked, faded, alone), seven builds; then a synthesis: one-step (the target given, the questions turned round, two reagents may both count), addition or SN2, SN1, E2, E1 sorted, move a Br (eliminate, then add), move a C=C (add, then eliminate), five plans of one or two steps, retrosynthesis (about 40 min) |
+| `organic-chemistry/addition-reactions/review-additions-scorm/` | Klein 7 and 8, module 6 of 6, counted: a mixed test review, 30 questions a run from 64 (a third substitution and elimination), an order of the student's own with topics spread out, a missed question back four later (ungraded, twice at most), a 4 s lock after a wrong answer, one graded build and one graded arrow drawing, results by topic with where to go back to (about 45 min) |
 
-**Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages and the AP midterm review contains em
+**Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, the addition-reactions packages, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages and the AP midterm review contains em
 dashes (the Lewis, resonance and drawing-tool validators allow them). The mass spec, IR + mass spec, NMR,
 naming, acids and ionization energy packages still load a browser save inside an LMS when
 `cmi.suspend_data` is empty (fixed in IR, Newman, chairs, chirality, Lewis and resonance). Only Newman,
-chairs, chirality, SN1/SN2, arrow pushing, mole conversions, the formula packages, the two balancing packages, predicting products, net ionic equations, the two nuclear packages and the AP midterm review have `tools/layout.js`. The acetone kinetics lab still grades a choice on the
+chairs, chirality, SN1/SN2, arrow pushing, the addition-reactions packages, mole conversions, the formula packages, the two balancing packages, predicting products, net ionic equations, the two nuclear packages and the AP midterm review have `tools/layout.js`. The acetone kinetics lab still grades a choice on the
 click, with no Submit answer button. Bring a package up to the rules when you next change it.
 
 ## House rules
@@ -100,15 +106,17 @@ click, with no Submit answer button. Bring a package up to the rules when you ne
 - Answers are computed from the model, never typed twice, and the validator checks them.
 - Every package also runs as a plain web page (see **Web version** below).
 - Built zips are committed in `dist/`. Branch for new work; don't open a PR unless asked.
-- **Study past AP multiple choice before writing any multiple-choice question** (see **Writing multiple-choice
-  questions** below).
+- **Study past AP multiple choice before writing any AP chemistry multiple-choice question** (see **Writing
+  multiple-choice questions** below). Honors and organic questions do not use the AP folder.
 
 ## Writing multiple-choice questions (the teacher's rule, Dec 2026)
 
-Before writing any multiple-choice question, in any course and anywhere in this repository (a package's checkpoints or
-pools, a review set, a question bank, a worksheet, a replacement for one question), study past AP Chemistry multiple-choice
-questions first, then write. The past exams set the format and the way wrong choices are built for every course; for AP
-questions they also set the level and the skills. Honors and organic questions keep their own course's level and words.
+Before writing any AP chemistry multiple-choice question, anywhere in this repository (a package's checkpoints or pools,
+a review set, a question bank, a worksheet, a replacement for one question), study past AP Chemistry multiple-choice
+questions first, then write. The past exams set the format, the level, the skills and the way wrong choices are built.
+**The rule is for AP questions only** (the teacher, Dec 2026: the Past AP Chem MCQs folder is for AP multiple choice).
+Honors and organic questions keep the house format (four parallel choices, every wrong choice one named error with its
+own feedback, the right answer never the longest sentence) in their own course's level and words, without the folder.
 
 1. **Find them.** The teacher keeps the past exams in the Google Drive folder **Past AP Chem MCQs**: search Drive for that
    title with the Google Drive connector, then list every file in it (the teacher adds exams; some files are answer keys
@@ -558,6 +566,155 @@ not the full page.
   after it as the products (`layoutP`), so lone pairs and charges never hop. The Part 1 pictures use the same beats.
 - **Files:** `chem.js`, `scenes.js`, `judge.js`, `render.js`, `arrows.js`, `energy.js`, `picker.js`, `quiz.js`, `scorm.js`,
   `app.js`, `steps1.js` (Parts 1-2), `steps2.js` (Parts 3-4).
+
+## addition-reactions unit (Klein chapter 8; six modules, modules 1 (zip v2, SCHEMA 1), 2 (zip v3, SCHEMA 2), 3 (zip v4, SCHEMA 3), 4 (zip v2, SCHEMA 2), 5 (zip v2, SCHEMA 1) and 6 (zip v2, SCHEMA 1) built: the unit is complete)
+
+- **The plan** is `organic-chemistry/addition-reactions/PLAN.md` (approved with the teacher's answers at its top; they win).
+  Six packages: 1 alkenes and addition (8.1 to 8.4), 2 through a carbocation (8.5, 8.6), 3 through a bridge (8.10, 8.7,
+  8.11), 4 in one step (8.8, 8.9, 8.12, 8.13), 5 predicting products and synthesis (8.14, 8.15), 6 a mixed test review of
+  chapters 7 and 8 (counted). Modules 1 (`alkenes-addition-scorm/`), 2 (`carbocation-additions-scorm/`), 3
+  (`bridged-additions-scorm/`), 4 (`onestep-additions-scorm/`), 5 (`synthesis-additions-scorm/`) and 6 (`review-additions-scorm/`) are built.
+- **The teacher's organizing idea: carbocation, bridge or one step.** Modules follow the intermediate, not Klein's section
+  order; `chart.js` draws the three-path chart (a drawer on every step, filled to the current module) and the builder asks
+  the path first. HBr with peroxides is the one exception (no carbocation, anti-Markovnikov, radicals left to chapter 10).
+- **Teacher's answers (Dec 2026):** arrows are graded once students have made their predictions (graded drawings in the
+  checkpoints, first Check counts); catalysts and ⇌ are in this time; no tosylates; the review module counts; hydroboration
+  is explained by B and H electronegativity, with sterics too, and Klein's oxidation mechanism is out of scope. The Past AP
+  Chem MCQs folder is for AP questions only.
+- **The teacher's notes on module 2 (Dec 2026), for every module:** no chapter, section or numbered mechanism in student
+  text (name earlier ideas by topic; the validator checks the strings); "racemic mixture" is a new module 2 word; every
+  compound named in a prediction, warm-up card or question is drawn beside it (the validator fails otherwise); nothing
+  flips: derived molecules are drawn in the alkene's frame with `Layout.layout(m, { ref })`, which pins shared atoms and
+  places only new ones (`pinTo`, falling back to a turn by 30° steps), and `play.js` pins each played piece the same way.
+  Zip v3: a worked builder problem starts from the alkene and shows one decision at a time (see the builder below); numbered
+  chips put the number in a badge (`chipRow(..., numbered)`); lettered carbons are large badges (`Draw.mol` `letters`), the same
+  badge in the shift buttons; the empty p orbital is exaggerated on purpose.
+- **One code base:** every file in `src/js` except `config.js`, `pkg.js`, `steps.js` and `quiz.js`, and the four tools, are
+  identical across the unit's packages; each validator fails if one differs. Copy a fix to every package.
+- **The model (`add.js`):** from an alkene SMILES (`alkenes.js`, textbook names checked) and a reagent key: the path, the
+  carbon that takes the H (the more substituted carbocation; a tie is flagged and kept out), the shift (`React.bestShift`
+  from the SN1/SN2 activity), the product and every stereoisomer (`isomers`), `same()` and `sameSet()` comparing compounds
+  by graph isomorphism with CIP labels (meso pairs match). `amech.js` builds Klein's mechanism scenes; `play.js` now lets a π
+  bond attack an atom through the scene's `via` end. The validator checks 21 of Klein's examples and plays every mechanism.
+- **Vocabulary (the teacher's emphasis):** `words.js` holds the unit's words (meaning, word parts, example and non-example
+  drawn from the model, Klein's sentence, the module that teaches it). Each module word has a card in its steps
+  (`U.wordCard`), a say-it-back sentence (`U.sayBack`), a vocabulary question in every checkpoint core, and at least four
+  more uses (the validator counts). Results show the cards of the words in missed questions.
+- **The builder (`builder.js`):** the student follows the path (which path, which carbon takes the H, any shift from a
+  lettered carbon, then wedge, dash or in the page and + enantiomer); Check names the slip. Worked, faded, then alone in
+  lessons; graded builds in checkpoints. Worked and faded (`worked: 'all'` or a count, capped so a faded problem always leaves at least the last decision to the
+  student: OsO₄ and Br₂ have only two) never fill answers in ahead: each worked
+  decision is its question with Show this step, which fills it in, moves the drawing on and writes the reason (`reason()`, from
+  the model) under it; a fully worked problem has no Check. Wrong choices in checkpoints are named errors (regiochemistry reversed, a shift
+  missed or invented, the enantiomer missing, an enantiomer added to one product, the wrong reagent).
+- **Module 1:** 12 steps in 2 parts; 8 graded (4 + 4) from 29; ten words (addition reaction, the six names, vinylic carbon,
+  degree of substitution, intermediate). Core groups: naming, substitution, a name decoded or a picture named, vocabulary
+  (checkpoint 1); why temperature decides, conditions, a graded arrow drawing of HBr's first step, vocabulary (checkpoint 2).
+  Shared code added for it: `Add.across`/`Add.ADDS`/`Add.addsOf` (two groups added by name; every new atom a real atom so a
+  drawing rings it; `implicitH` for plain drawings), figures `across` (`reverse`, `only`) and `eqx`, `hot: 'attached'`,
+  `Viz.sigmaPi`, `addition`, `bondBars`, `gBars` (`bare`), `temperature`, diols in `name.js`, a lettered or ringed label in
+  `draw.js`, the chart's pictures for every column, and `layout.js` writing only a plain alkyl group as shorthand (a diol broke
+  it). A "what adds" picture must name its product and make no chirality centre (it shows no configuration; the validator
+  checks), so the names are decoded on ethylene and pictured on 2,3-dimethylbut-2-ene. Five-membered rings are not named by
+  `name.js` (1-methylcyclopentene comes out wrong): keep them out until it is extended. The naming widget (`namer` in module 1's
+  `steps.js`) reads `Name.name` and `Name.numbers`. SCORM ids `ALKADD_*`, save key `addition-m1-alkenes-state`.
+  Zip v2 (the teacher): a word card's example and non-example stack when the card is narrow (they spilled out below full
+  screen); `tools/layout.js` fails when anything sticks out of a card or panel; the temperature step's pictures are larger,
+  the equilibrium's molecules at one scale (`sameScale`).
+- **Module 2:** 15 steps in 2 parts; 9 graded (4 + 5) from 35; eight words; core groups (one of each list at random): a why question, a
+  vocabulary question and a graded drawing in checkpoint 1; a graded build, a graded drawing, a why and a vocabulary
+  question in checkpoint 2. No lesson reaction (`PKG.LESSON`) is ever asked. SCORM ids `ADDCATION_*`, save key
+  `addition-m2-carbocation-state`.
+- **Module 3 (through a bridge):** 14 steps in 2 parts; 9 graded (4 + 5) from 34; ten words (bridge, induced dipole, bromonium
+  ion, anti addition, bromohydrin, mercurinium ion, oxymercuration-demercuration, peroxy acid, epoxide, protonated epoxide);
+  core groups as in module 2. SCORM ids `BRIDGEADD_*`, save key `addition-m3-bridge-state`, builder paths cation, bridge, radical.
+  **The bridge model:** reagents `Br2`, `Cl2`, `Br2H2O`, `Cl2H2O`, `HgOAc`, `RCO3H` (`bridge`, `bx` on the less substituted
+  carbon, `ny` the nucleophile's group on the more substituted one, `anti`); `Add.bridged` draws the bridge (or the neutral
+  epoxide), `Add.bridgeProduct` sets the anti configuration on the alkene's own drawing (`parityAt`), `Add.syn` gives the syn
+  product as a wrong answer; `analyse` gives `outcome` one, racemic or meso. `AMech.chain` hands bridges to `bridgeChain`:
+  formation (three arrows) for Br₂ and Cl₂, epoxide protonation for RCO₃H, the opening, then a proton transfer when water
+  opens it. **Plan changes (tell the teacher):** the arrows making the mercurinium ion and the epoxide are shown as still
+  pictures, not drawn (the opening and proton transfers are drawn); cyclohexene replaces cyclopentene (`name.js` misnames
+  five-membered rings) and the 3D scenes use but-2-ene (`Build3D` does not build rings). `Viz.opening` builds the anti product in
+  3D with the nucleophile and bridge atom anti (Build3D `up`/`anti`) and plays the bridge opening backwards from it (`other`
+  attacks the other carbon); `Viz.polarize` and `Viz.crowd` are drawn SVG. The word id for back-side attack is `backAttack`
+  (the validator bans "backside" anywhere in `src/`).
+  **The teacher's notes on zip v1 (Dec 2026), built into zip v2:** **no meso compounds** in anything students answer (not
+  taught this year): `config.js` `meso: false` makes the validator fail on a lesson, step or question reaction whose outcome
+  is meso, an open-chain syn product drawn as a choice that is meso (a ring's cis product stays), or "meso" in student text;
+  the `meso` word is gone from `words.js`; step 6 is now `either` (the bridge of (Z)-but-2-ene opened at C2 or C3: the two
+  enantiomers). Keep meso out of modules 4 to 6 too (OsO₄ on a cis alkene, syn additions to trans alkenes). **Bridge
+  drawings:** `AMech.bridgeFrame` turns the mechanism frame over when the bridge would sit below the C=C (`mirrorY`), so the
+  bridge is on top, X₂ and H₃O⁺ come from above and the nucleophile waits at `backSpot` (the open spot behind the bond that
+  breaks, never beside the bridge atom); `layout.js` `pinTo` puts a bridge across a ring bond outside the ring, keeps a re-placed
+  heavy atom on the side it came from (`ref`), moves a group on a bridged carbon that points the bridge's way (its bond would
+  cross the bridge; the teacher's note on 1-ethylcyclohexene's protonated epoxide), and re-places a branch left squeezed (under 75°) in an opened bridge's corner,
+  so the opened product keeps the alkene's frame and anti shows as wedge and dash. The deprotonation after a water opening is
+  laid out from the bridge and the water's spot, as the played opening is.
+  **Zip v3 (Dec 2026):** checkpoint 2's `b-product-oxy` drew the product its graded build `b-build-oxy` asks for (both
+  4-methylpent-1-ene with Hg(OAc)₂); it now asks about hept-1-ene. Every validator in the unit fails when a question draws the
+  product of a graded build in its own checkpoint. **Zip v4:** the partly worked Br₂ build had both its decisions worked; the
+  builder's cap now leaves the faces to the student.
+- **Module 4 (in one step):** 14 steps in 2 parts; 9 graded (4 + 5) from 25; six words (syn addition, hydroboration-oxidation,
+  catalytic hydrogenation, heterogeneous catalyst, syn dihydroxylation, ozonolysis) and `concerted` added as a module 0 word;
+  core groups as in module 2 (checkpoint 1's drawing is hydroboration's two arrows). SCORM ids `ONESTEPADD_*`, save key
+  `addition-m4-onestep-state`, builder paths cation, bridge, onestep, radical. **The model:** reagents `BH3`, `H2`, `OsO4`,
+  `KMnO4` (syn: `gl` on the less substituted carbon, `gm` on the other, both on one face, `Add.synProduct`) and `O3` (`cleave`:
+  `Add.ozonolysis` gives the pieces, each with `back`, its atoms' places in the alkene, so `U.piecesCard` draws them in the
+  alkene's frame; a symmetric alkene's name is "two molecules of ..."). `AMech.hydroboration` is one scene of two arrows (π to
+  B through the less substituted carbon, a B–H pair with its H to the other, `via` so `play.js` moves the H); `AMech.oxidize`
+  turns the alkylborane's B into OH in place (shown, not drawn; Klein's oxidation mechanism is out of scope). The validator plays
+  every hydroboration and checks the oxidized product, syn included, and 29 of Klein's examples. **Teacher's choices kept:** no
+  meso (1-methylcyclohexene's syn diol beside its anti diol replaces OsO₄ on (Z)-but-2-ene; the plan's "Meso, not a pair" step is
+  dropped); hydroboration by B and H electronegativity (H 2.1, B 2.0), with sterics; the osmate ester and the ozonide shown, not
+  drawn. **Ozonolysis step:** click a carbon of the C=C to cut it, the cut pieces drawn with their ends marked, then the pieces
+  with an O on each and each new C=O lettered beside its O (badges never overlap: `draw.js` turns a second badge away from the
+  first), aldehyde or ketone for each. **Dienes (zip v2, SCHEMA 2; the teacher: a desirable difficulty, especially a cyclic diene):**
+  O₃ cuts every C=C (`cc()` and `piecesAfter()` in `steps.js`: each cut redraws the pieces in the alkene's frame, a diene's second
+  C=C must be found and cut, a repeat cut is named; the C=O are lettered a to d); `name.js` names dienes (buta-1,3-diene,
+  cyclohexa-1,3-diene, 1-methylcyclohexa-1,4-diene) and `Add.analyse` writes "two molecules of methanal and 2-oxopropanal".
+  Lesson: isoprene and 1-methylcyclohexa-1,4-diene (ozone), cyclohexa-1,3-diene (work backwards); checkpoint 2:
+  `b-product-diene` (1-methylcyclohexa-1,3-diene). Six diene ids in `alkenes.js` (`iso`, `hex15`, `chd13`, `chd14`, `mchd13`,
+  `mchd14`): never give one to a reagent other than O₃ (`Add.alkene` takes the first C=C). **Step kinds:** `syn`, `boron`, `hbmech`, `oxidation` (predict, then three builds),
+  `water3` (BH₃, Hg(OAc)₂ and H₃O⁺ on one alkene, then six cards: `p` reagents to product, `r` product to reagents; the
+  validator checks an `r` card's alcohol comes from its reagents only), `hydrogenation` (slider, then a sort), `osmium`, `ozone`,
+  `backwards` (the validator checks each card's alkene is the only one giving its pieces), `predict`. Questions may carry
+  `check: { outcomeOf: [alk, key, 'one' | 'racemic'] }` and `check: { backwards: alk }`.
+- **Module 5 (predicting products and synthesis):** 12 steps in 2 parts; 10 graded (5 + 5) from 23; two words (synthesis,
+  retrosynthesis) and `zaitsev`, `hofmann` added as module 0 words. SCORM ids `SYNTHADD_*`, save key `addition-m5-synthesis-state`.
+  **The synthesis model:** `Add.route(m, keys)` applies reagents in turn: an addition key through `analyse`, `NaOEt` or `tBuOK`
+  (`Add.ELIM`) through React's `predict` on the alkyl bromide, keeping the major product (Zaitsev, Hofmann, or SN2 with NaOEt at a
+  1° carbon, which ends the route with `ok: false` and a `why`). `PKG.ROUTES` lists every synthesis the lesson works; the
+  validator fails on a route that does not work, ends meso, makes an unnamed compound, or is asked in a checkpoint, and checks
+  `check: { route: [start, [keys per choice]] }` (choice 0 makes its target, no other does). Figures `{ route: [start, keys],
+  show }` (start → ? → target, or every reagent and intermediate) and `{ retro: [start, keys] }` (target ⇒ ... ⇒ start, the CSS
+  open arrow). **Step kinds:** `reagentsort`, `kleinq` and `onestepsyn` (Klein's three questions from `kleinQs()`, asked by
+  `askChain()`: one question at a time, worked ones behind Show this step with their reasons), `predict` (the builder),
+  `aorse` (addition, SN2, SN1, E2, E1 from React), `twostep` (`offer` reagents per arrow, `choose` asks one step or two first;
+  each right reagent draws what it makes, each addition product in its alkene's frame, then the retrosynthesis). The builder
+  cannot draw a chirality centre at the carbon that gains the H in HBr with peroxides (2-methylbut-1-ene): keep such problems out
+  of builds. **Plan changes (tell the teacher):** the E2 and the addition of a synthesis are drawn, not played; the chart is a
+  card sort with buttons; no drawn table of useful reagents on the results page; seven builds, not eight (no ozonolysis on the
+  builder); no meso product. **Zip v2 (the teacher):** no blocked practice: the chart's cards and the sort's reactions are
+  shuffled per student (`U.shuffle` seeded by the step id); no ambiguous targets ("the end" could be C1=C2 or C3=C4): every
+  synthesis prediction or question names its target and draws the start and the target.
+- **Module 6 (mixed test review, counted):** 2 steps (the review, the results); 30 graded a run from a pool of 64 in nine strands
+  (`quota`: c7prod 6, c7why 4, add 5, path 3, stereo 3, ozone 2, synth 3, why 2, words 2; the core, one graded build and one
+  graded arrow drawing, counts inside its strand). SCORM ids `REVIEWADD_*`, save key `addition-m6-review-state`. **The shell's
+  review mode** (shared `app.js`, used only when a checkpoint sets it): `reviewDraw()` fills each strand's quota at random and
+  orders the run with no two neighbours of a strand (weighted by what each strand has left); `returns`/`maxReturns` put a missed
+  question back `returns` later as an ungraded entry (`state.seq`, `'r:'` ids, `state.rv`), at most twice; `lock` closes the
+  other choices for that many ms after a wrong answer; `strands` give the results' table by topic with where to go back to. The
+  figure `{ react: [smiles, key, 'major' | mechanism | 'Zaitsev' | 'Hofmann'], mirror }` draws a substitution or elimination
+  product from React (`U.reactPick`); `check: { react }` and `check: { path }` are validated; `Add.route` also takes the SN1/SN2
+  activity's other reagents (NaCN) as a step, for wrong routes. The validator checks the quotas (a strand holds more than its quota
+  so a retake gets a new draw). Every question fits 1366x520 (pairs of pictures and enantiomer pairs side by side in a checkpoint).
+  **Zip v2 (the teacher, Dec 2026): a choice is drawn the way its question draws the molecule.** One molecule in a choice is full
+  size (only a pair is shrunk, `:not(:only-of-type)`); every `smiles`, `react` or `alk` choice under a drawn stem is laid in the
+  stem's frame (`Layout.overlay`: the largest set of atoms the two share, pinned; `wedgeTo` puts the wedge or dash on the group
+  that took the leaving group's place, so (R)-2-bromobutane's nitrile keeps C1 in the page; a C≡N carbon is straight). Not across
+  a ring and a chain, and not when the frame would draw a C=C cis that is trans. A whole-alkyl alcohol is never written t-Bu–OH in
+  a frame. The validator fails on a one-molecule choice that cannot be pinned in its stem's frame (every checkpoint of the unit).
 
 ## buffer-beaker-demo (zip v1; the teacher's smartboard tool, no score)
 

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="ALKADD_MANIFEST" version="1.0"
+          xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+          xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
+                              http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd
+                              http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+
+  <organizations default="ALKADD_ORG">
+    <organization identifier="ALKADD_ORG">
+      <title>Addition Reactions 1: Alkenes and Addition</title>
+      <item identifier="ALKADD_ITEM" identifierref="ALKADD_RES" isvisible="true">
+        <!-- No masteryscore: the SCO reports a 0-100 score and sets "completed"
+             itself, so the LMS should not overwrite the status with passed/failed.
+             Identifiers differ from every other package in the course. -->
+        <title>Addition Reactions 1: Alkenes and Addition</title>
+      </item>
+    </organization>
+  </organizations>
+
+  <resources>
+    <resource identifier="ALKADD_RES" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="index.html"/>
+      <file href="css/styles.css"/>
+      <file href="js/geom.js"/>
+      <file href="js/mol.js"/>
+      <file href="js/name.js"/>
+      <file href="js/layout.js"/>
+      <file href="js/draw.js"/>
+      <file href="js/react.js"/>
+      <file href="js/build3d.js"/>
+      <file href="js/viewer3d.js"/>
+      <file href="js/mech.js"/>
+      <file href="js/arrows.js"/>
+      <file href="js/play.js"/>
+      <file href="js/alkenes.js"/>
+      <file href="js/add.js"/>
+      <file href="js/amech.js"/>
+      <file href="js/words.js"/>
+      <file href="js/chart.js"/>
+      <file href="js/viz.js"/>
+      <file href="js/picker.js"/>
+      <file href="js/config.js"/>
+      <file href="js/scorm.js"/>
+      <file href="js/quiz.js"/>
+      <file href="js/pkg.js"/>
+      <file href="js/app.js"/>
+      <file href="js/builder.js"/>
+      <file href="js/steps.js"/>
+    </resource>
+  </resources>
+
+</manifest>
