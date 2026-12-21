@@ -1,5 +1,14 @@
 # Learning review
 
+## 2026-12-21: zip v2, the teacher's notes on zip v1
+
+- **2. Cognitive science (interleaving):** the chart from memory listed its cards column by column (every carbocation reagent,
+  then every bridge), which is blocked practice. The thirteen cards, and the six reactions of the addition, substitution or
+  elimination sort, are now shuffled per student.
+- **1. Novice (no ambiguity):** "move the C=C to the end" could mean C1=C2 or C3=C4, and "the end carbon" in Move a Br was as
+  open. Both predictions now name the target and draw the start and the target side by side; three checkpoint lines that said
+  "the end carbon" now name the carbon.
+
 ## 2026-12-20: the build of zip v1 (SCHEMA 1), against the three checks
 
 Read from the code and the step structure as built, and from playing every step at Chromebook size; not from watching students.

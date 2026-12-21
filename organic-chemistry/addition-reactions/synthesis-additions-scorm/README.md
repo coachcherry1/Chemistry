@@ -58,7 +58,8 @@ stylesheet and the four tools are the same in all of them (each validator checks
 - Added to the shared files for this module: `Add.route`, `Add.ELIM` and `Add.hasCC` in `add.js` (React from the substitution and
   elimination activity does the eliminations); the `route` and `retro` figures and `U.startMol`, `U.keyText` in `app.js`; the
   synthesis, retrosynthesis, Zaitsev and Hofmann words in `words.js`; the validator's route checks.
-- This package: `config.js` (ids, save key `addition-m5-synthesis-state`, SCHEMA 1), `pkg.js` (steps, predictions, intro,
+- This package: `config.js` (ids, save key `addition-m5-synthesis-state`, SCHEMA 1; zip v2: the
+  sort cards shuffled per student, the two predictions name and draw their targets), `pkg.js` (steps, predictions, intro,
   lesson reactions `LESSON`, lesson syntheses `ROUTES`, words), `steps.js` (the renderers: `reagentsort`, `kleinq`, `predict`,
   `onestepsyn`, `aorse`, `twostep`, and `askChain`, one question at a time with worked steps), `quiz.js` (the checkpoints;
   `check: { route: [start, [keys per choice]] }`). SCORM identifiers `SYNTHADD_*`.

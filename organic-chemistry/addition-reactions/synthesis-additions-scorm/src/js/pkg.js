@@ -86,9 +86,11 @@ var PKG = {
   /* Every prediction, with its key. Never graded; tools/validate.js checks
      every key against the model. */
   PREDICT: {
-    movebr: { q: 'To move the Br of 2-bromo-2-methylbutane onto the end carbon, which alkene do you need first?', fig: { smiles: 'CCC(C)(C)Br', name: '2-bromo-2-methylbutane' },
+    movebr: { q: 'To make 1-bromo-2-methylbutane from 2-bromo-2-methylbutane (both drawn), which alkene do you need first?',
+      fig: { pair: [{ smiles: 'CCC(C)(C)Br', name: '2-bromo-2-methylbutane' }, { smiles: 'BrCC(C)CC', name: '1-bromo-2-methylbutane' }], captions: ['start', 'target'] },
       choices: [{ alk: 'mb1' }, { alk: 'mb2' }], answer: 0, why: '' },
-    movepi: { q: 'To move the C=C of 2-methylbut-2-ene to the end, which alkyl bromide do you need in the middle?', fig: { alk: 'mb2' },
+    movepi: { q: 'To make 2-methylbut-1-ene from 2-methylbut-2-ene (both drawn), which alkyl bromide do you need in the middle?',
+      fig: { pair: [{ alk: 'mb2' }, { alk: 'mb1' }], captions: ['start', 'target'] },
       choices: [{ smiles: 'CCC(C)(C)Br', name: '2-bromo-2-methylbutane' }, { smiles: 'CC(C)C(C)Br', name: '2-bromo-3-methylbutane' }], answer: 0, why: '' }
   },
 

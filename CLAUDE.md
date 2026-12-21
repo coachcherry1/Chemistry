@@ -552,7 +552,7 @@ not the full page.
 - **Files:** `chem.js`, `scenes.js`, `judge.js`, `render.js`, `arrows.js`, `energy.js`, `picker.js`, `quiz.js`, `scorm.js`,
   `app.js`, `steps1.js` (Parts 1-2), `steps2.js` (Parts 3-4).
 
-## addition-reactions unit (Klein chapter 8; six modules, modules 1 (zip v2, SCHEMA 1), 2 (zip v3, SCHEMA 2), 3 (zip v4, SCHEMA 3), 4 (zip v2, SCHEMA 2) and 5 (zip v1, SCHEMA 1) built)
+## addition-reactions unit (Klein chapter 8; six modules, modules 1 (zip v2, SCHEMA 1), 2 (zip v3, SCHEMA 2), 3 (zip v4, SCHEMA 3), 4 (zip v2, SCHEMA 2) and 5 (zip v2, SCHEMA 1) built)
 
 - **The plan** is `organic-chemistry/addition-reactions/PLAN.md` (approved with the teacher's answers at its top; they win).
   Six packages: 1 alkenes and addition (8.1 to 8.4), 2 through a carbocation (8.5, 8.6), 3 through a bridge (8.10, 8.7,
@@ -680,7 +680,9 @@ not the full page.
   cannot draw a chirality centre at the carbon that gains the H in HBr with peroxides (2-methylbut-1-ene): keep such problems out
   of builds. **Plan changes (tell the teacher):** the E2 and the addition of a synthesis are drawn, not played; the chart is a
   card sort with buttons; no drawn table of useful reagents on the results page; seven builds, not eight (no ozonolysis on the
-  builder); no meso product.
+  builder); no meso product. **Zip v2 (the teacher):** no blocked practice: the chart's cards and the sort's reactions are
+  shuffled per student (`U.shuffle` seeded by the step id); no ambiguous targets ("the end" could be C1=C2 or C3=C4): every
+  synthesis prediction or question names its target and draws the start and the target.
 
 ## buffer-beaker-demo (zip v1; the teacher's smartboard tool, no score)
 

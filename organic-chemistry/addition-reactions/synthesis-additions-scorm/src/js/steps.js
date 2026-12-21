@@ -186,7 +186,9 @@
     function paint() {
       host.innerHTML = '';
       var grid = h('div', { class: 'cards sort-cards reagent-cards' });
-      s.cards.forEach(function (key, i) {
+      /* shuffled per student (the teacher: no blocked practice, the columns' reagents mixed) */
+      U.shuffle(s.cards.map(function (x, i) { return i; }), U.rng(U.seed() ^ U.hash(s.id))).forEach(function (i) {
+        var key = s.cards[i];
         var A = an(s.alk, key), ans = PATHS.indexOf(A.path);
         var kids = [h('p', { class: 'q-text', text: kt(key) })];
         kids.push(U.choiceRow(PATHS.map(function (p) { return PATHLAB[p]; }), ans, pr.c[i], function (c) {
@@ -332,7 +334,8 @@
     function paint() {
       host.innerHTML = '';
       var grid = h('div', { class: 'cards sort-cards' });
-      s.cards.forEach(function (c, i) {
+      U.shuffle(s.cards.map(function (x, i) { return i; }), U.rng(U.seed() ^ U.hash(s.id))).forEach(function (i) {
+        var c = s.cards[i];
         var A = sortAnswer(c), m = startMol(c[0]);
         var kids = [U.rxn(m, ALKENES[c[0]] ? kt(c[1]) : React.REAGENTS[c[1]].text, pr.c[i] === A.bin ? [U.productCard(A.iso, { ref: ALKENES[c[0]] ? U.frame(m) : null })] : [h('div', { class: 'qmark', text: '?' })])];
         kids.push(U.choiceRow(BINS, A.bin, pr.c[i], function (ch) {
