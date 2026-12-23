@@ -507,7 +507,7 @@ not the full page.
 - **Files:** `data.js`, `chem.js` (model), `mol2d.js` (Lewis SVG scenes, H-bond lines), `heat.js`, `cloud.js`
   (polarizability), `quiz.js`, `app.js`.
 - **Walkthrough harness (both new packages):** the fake LMS reads and writes sessionStorage on every call and never stages
-  the next load's data; staging made the reload check fail at random (still the case in the older packages' walkthroughs).
+  the next load's data; staging made the reload check fail at random (fixed in Newman, chairs and chirality, Dec 2026).
 
 ## substitution-elimination-scorm (branch `claude/compassionate-allen-hwn3ov`, zip v7, SCHEMA 3)
 
