@@ -16,7 +16,7 @@
     <organization identifier="AP_PREP_@ID@_ORG">
       <title>@TITLE@</title>
       <item identifier="AP_PREP_@ID@_ITEM" identifierref="AP_PREP_@ID@_RES" isvisible="true">
-        <!-- No masteryscore: this SCO reports completion, not a numeric grade. -->
+        <!-- No masteryscore: with one, the LMS would report passed/failed instead of completed. -->
         <title>@TITLE@</title>
       </item>
     </organization>

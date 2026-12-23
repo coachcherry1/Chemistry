@@ -3,7 +3,7 @@
 # assignment this is) and the manifest's id and title.
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-version="${1:-v1}"
+version="${1:-v2}"
 mkdir -p "$here/dist"
 
 pack() {

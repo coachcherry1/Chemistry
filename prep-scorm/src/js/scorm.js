@@ -1,8 +1,7 @@
 /* scorm.js — minimal SCORM 1.2 run-time wrapper.
  *
- * This package reports COMPLETION ONLY: lesson_status becomes "completed" once
- * a student finishes the exit check. No numeric grade is written, so the
- * Schoology column reads as complete / incomplete rather than a percent.
+ * Reports completion AND a score from 0 to 100, both when
+ * a student finishes the exit check. The best finished attempt is kept.
  *
  * If no LMS API is found the wrapper switches to a local no-op mode so the
  * activity still runs when index.html is opened straight from disk.
@@ -89,8 +88,14 @@ var SCORM = (function () {
     try { return JSON.parse(json); } catch (e) { return null; }
   }
 
-  function markComplete() {
+  /* The score already in the gradebook, or 0. */
+  function bestScore() { return parseFloat(get('cmi.core.score.raw')) || 0; }
+
+  function markComplete(score) {
     if (!connected) return false;
+    set('cmi.core.score.min', 0);
+    set('cmi.core.score.max', 100);
+    set('cmi.core.score.raw', Math.max(bestScore(), score));
     set('cmi.core.lesson_status', 'completed');
     commit();
     return true;
@@ -113,6 +118,7 @@ var SCORM = (function () {
     saveState: saveState,
     loadState: loadState,
     markComplete: markComplete,
+    bestScore: bestScore,
     finish: finish,
     learnerName: function () { return get('cmi.core.student_name'); }
   };

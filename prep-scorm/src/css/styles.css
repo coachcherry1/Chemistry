@@ -458,3 +458,12 @@ h2 { font-size: 0.95rem; margin: 0; }
 .score td:last-child { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 .score .low td { color: var(--bad); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.big-score { font-size: 1.7rem !important; font-weight: 700; }
+
+/* The table beside each question has to show all 18 groups at once: students
+   count steps to Group 18 on it. So no sideways scroll, and no masses (the
+   Periodic table button has them). */
+.stage:not(.solo) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.side.pt-inline .pt-grid { min-width: 0; grid-template-columns: repeat(18, minmax(0, 1fr)); }
+.side.pt-inline .pt-m { display: none; }
+@media (max-width: 1000px) { .stage:not(.solo) { grid-template-columns: minmax(0, 1fr); } }

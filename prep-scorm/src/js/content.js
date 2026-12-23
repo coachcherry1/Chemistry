@@ -22,23 +22,37 @@ var CONTENT = (function () {
         { q: 'Find Ca and P on the table. Which one is a metal?', a: ['Ca', 'P', 'Both'],
           why: 'Ca is left of the staircase, so it is a metal. P is on the right, so it is a nonmetal.' },
         { q: 'A metal gives electrons away and a nonmetal takes them. So what is CaCl₂ made of?',
-          a: ['Charged ions: Ca²⁺ and Cl⁻', 'Neutral atoms sharing electrons'],
+          a: ['Positive and negative ions', 'Neutral atoms sharing electrons'],
           why: 'Metal + nonmetal → ions → IONIC. (NH₄⁺, ammonium, also counts as a positive ion, so its compounds are ionic too.)' },
         { q: 'P and Cl are both nonmetals. What do they do with their electrons?',
           a: ['Share them', 'Transfer them to make ions'],
           why: 'Nonmetal + nonmetal → shared electrons → COVALENT. This is always the first thing to decide.' }
       ]
     },
+    charges: {
+      title: 'Reading charges from the periodic table', show: 'Mg,   O   and   N', mark: ['Mg', 'O', 'N'],
+      lead: 'You don’t need to memorize the charge of a main group element. Its group (the column number) tells you.',
+      steps: [
+        { q: 'Main group metals lose their outer electrons: 1 in Group 1, 2 in Group 2, 3 in Group 13. Mg is in Group 2. What is its charge?',
+          a: ['2+', '2−', '1+'],
+          why: 'Losing 2 negative electrons leaves 2+. Group 1 → 1+, Group 2 → 2+, aluminum in Group 13 → 3+.' },
+        { q: 'Nonmetals gain electrons until they match the noble gas in Group 18. O is in Group 16. What is its charge?',
+          a: ['2−', '6−', '2+'],
+          why: 'Two steps from Group 16 to Group 18, so O gains 2 electrons: 2−. Count the steps, not the group number.' },
+        { q: 'Find N, in Group 15. What is its charge?', a: ['3−', '5−', '3+'],
+          why: 'Three steps to Group 18, so 3−. Group 17 → 1−, Group 16 → 2−, Group 15 → 3−. This doesn’t work for transition metals, and polyatomic ions are in the Reference list.' }
+      ]
+    },
     ionic: {
       title: 'Naming ionic compounds', show: 'MgCl₂   and   Fe₂O₃',
       lead: 'Both start with a metal, so both are ionic: name the positive ion, then the negative ion.',
       steps: [
-        { q: 'Mg is in Group 2, so it is always Mg²⁺. A one-element negative ion ends in -ide. What is MgCl₂?',
+        { q: 'A one-element negative ion ends in -ide. What is MgCl₂?',
           a: ['magnesium chloride', 'magnesium dichloride', 'magnesium chlorine'],
-          why: 'Magnesium chloride. No “di-”: Mg²⁺ always needs exactly two Cl⁻, so the name doesn’t have to say it.' },
-        { q: 'Iron can be Fe²⁺ or Fe³⁺, so “iron oxide” isn’t enough. In Fe₂O₃ the three O²⁻ total 6−. What is each Fe?',
+          why: 'Magnesium chloride. No “di-”: Mg (Group 2) is always 2+ and Cl (Group 17) is always 1−, so there are always two Cl and the name doesn’t have to say it.' },
+        { q: 'Iron can be 2+ or 3+, and its group doesn’t tell you which. But O’s group does tell you its charge. In Fe₂O₃, what is each Fe?',
           a: ['3+', '2+', '6+'],
-          why: '6− shared by 2 Fe is 3+ each. That charge goes in the name as a Roman numeral.' },
+          why: 'O is in Group 16, so each is 2− and three make 6−. Shared by 2 Fe, that is 3+ each. That charge goes in the name as a Roman numeral.' },
         { q: 'So what is Fe₂O₃?', a: ['iron(III) oxide', 'iron(II) oxide', 'diiron trioxide'],
           why: 'Iron(III) oxide. The numeral is the charge, not a count. Use one only for transition metals: the middle block plus Sn and Pb, but not Ag (always 1+) or Zn (always 2+).' }
       ]
@@ -61,11 +75,11 @@ var CONTENT = (function () {
       title: 'From a name to a formula', show: 'calcium nitrate',
       lead: 'For a covalent name, the prefixes are the subscripts. For an ionic name, you balance the charges. The Reference button lists the ions.',
       steps: [
-        { q: 'Calcium is Ca²⁺ and nitrate is NO₃⁻. How many nitrates balance one calcium?', a: ['2', '1', '3'],
-          why: 'Total charge must be zero: 2+ needs two 1−.' },
+        { q: 'Ca is in Group 2, and the Reference lists nitrate as NO₃⁻. How many nitrates balance one calcium?', a: ['2', '1', '3'],
+          why: 'Group 2 means 2+. The total charge must be zero, so 2+ needs two 1−.' },
         { q: 'Nitrate is one ion made of 4 atoms. How do you show two of it?', a: ['Ca(NO₃)₂', 'CaNO₃₂', 'CaN₂O₆'],
           why: 'Parentheses make the 2 multiply the whole ion. Use them only for more than one polyatomic ion.' },
-        { q: 'Tin(IV) is Sn⁴⁺ and oxide is O²⁻. Balancing gives Sn₂O₄. What do you write?', a: ['SnO₂', 'Sn₂O₄', 'Sn₄O₂'],
+        { q: 'For tin(IV) oxide, the numeral says tin is 4+ and O’s group says it is 2−. Swapping those numbers gives Sn₂O₄. What do you write?', a: ['SnO₂', 'Sn₂O₄', 'Sn₄O₂'],
           why: 'Ionic formulas use the lowest whole-number ratio, so Sn₂O₄ becomes SnO₂. (Covalent formulas are never reduced.)' }
       ]
     },
@@ -78,8 +92,8 @@ var CONTENT = (function () {
         { q: 'No oxygen means: hydro- + root + -ic acid. What is HCl?',
           a: ['hydrochloric acid', 'chloric acid', 'hydrogen monochloride'],
           why: 'Hydro + chlor + ic. An acid gets its own kind of name, not prefixes.' },
-        { q: 'H₂S contains sulfide, S²⁻. What is it called?', a: ['hydrosulfuric acid', 'sulfuric acid', 'dihydrogen sulfide'],
-          why: 'No oxygen, so hydro-…-ic. The two H are there to balance 2−; the name doesn’t count them.' }
+        { q: 'Cover the H in H₂S and only S is left. What is this acid called?', a: ['hydrosulfuric acid', 'sulfuric acid', 'dihydrogen sulfide'],
+          why: 'No oxygen, so hydro-…-ic. S is in Group 16, so its ion is 2− and takes two H; the name doesn’t count them.' }
       ]
     },
     oxy: {
@@ -105,7 +119,7 @@ var CONTENT = (function () {
         { q: 'Each H is 1+. How many H balance PO₄³⁻?', a: ['3', '1', '4'],
           why: 'Three 1+ cancel 3−: H₃PO₄. There is only one phosphate, so there are never parentheses.' },
         { q: 'What is the formula of hydrobromic acid?', a: ['HBr', 'HBrO₃', 'H₂Br'],
-          why: 'Hydro- means no oxygen: bromide, Br⁻, which needs one H.' }
+          why: 'Hydro- means no oxygen: bromide. Br is in Group 17, so it is 1− and needs one H.' }
       ]
     }
   };
@@ -122,10 +136,10 @@ var CONTENT = (function () {
         why: 'C and O are both nonmetals. No ions, no charge, no numeral: carbon dioxide.' },
       { id: 'a3', cat: 'ion', f: 'CaCl₂', said: 'calcium(II) chloride', fix: 'calcium chloride',
         a: ['Added a numeral that isn’t needed', 'Used the wrong numeral', 'Forgot the prefix di-', 'Mixed up calcium and carbon'],
-        why: 'Calcium is always 2+, so there is nothing to specify: calcium chloride.' },
+        why: 'Calcium is in Group 2, so it is always 2+ and there is nothing to specify: calcium chloride.' },
       { id: 'a4', cat: 'tm', f: 'PbO₂', said: 'lead(II) oxide', fix: 'lead(IV) oxide',
         a: ['Took the subscript as the charge', 'Used a numeral on a covalent compound', 'Should have used prefixes', 'Named the wrong metal'],
-        why: 'Two O²⁻ make 4−, and one Pb balances all of it: lead(IV) oxide. The formula had been reduced from Pb₂O₄.' },
+        why: 'O is in Group 16, so each is 2− and two make 4−. One Pb balances all of it: lead(IV) oxide. The formula had been reduced from Pb₂O₄.' },
       { id: 'a5', cat: 'cov', f: 'N₂O₄', from: 'dinitrogen tetroxide', said: 'NO₂', fix: 'N₂O₄',
         a: ['Reduced a covalent formula', 'Balanced the charges wrong', 'Swapped the two prefixes', 'Forgot the parentheses'],
         why: 'Covalent formulas count real atoms. NO₂ is a different compound, nitrogen dioxide.' },
@@ -134,7 +148,7 @@ var CONTENT = (function () {
         why: 'Without parentheses the 2 multiplies only the H. Two whole hydroxides are (OH)₂.' },
       { id: 'a7', cat: 'ion', f: 'AlCl₃', from: 'aluminum chloride', said: 'AlCl', fix: 'AlCl₃',
         a: ['Thought “no prefix” means one of each', 'Used the wrong symbol for aluminum', 'Forgot the parentheses', 'Reduced when they shouldn’t have'],
-        why: 'Ionic names never show counts; the charges decide. Al³⁺ needs three Cl⁻.' },
+        why: 'Ionic names never show counts; the charges decide. Al (Group 13) is 3+ and Cl (Group 17) is 1−, so it takes three Cl.' },
       { id: 'a8', cat: 'ion', f: 'NH₄Cl', said: 'nitrogen tetrahydrogen chloride', fix: 'ammonium chloride',
         a: ['Missed that NH₄⁺ is a polyatomic ion', 'Counted the hydrogens wrong', 'Forgot the Roman numeral', 'Should have reduced it first'],
         why: 'NH₄⁺ is the ammonium ion, so this is ionic even though every element in it is a nonmetal.' }

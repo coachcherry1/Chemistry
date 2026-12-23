@@ -115,7 +115,7 @@ var Plan = (function () {
       var pairs = shuffle([shuffle(a, rand), shuffle(b, rand)], rand);
       var extra = fill(['r:' + a[0], 'r:' + a[1], 'r:' + b[0], 'r:' + b[1], ['r', 'ion', bin], ['r', 'tm', bin]]).slice(4);
       var sort = [extra[0], 'r:' + pairs[0][0], 'r:' + pairs[0][1], extra[1], 'r:' + pairs[1][0], 'r:' + pairs[1][1]];
-      return ['L|family'].concat(tag('S', sort), ['L|ionic', 'L|covalent'],
+      return ['L|family'].concat(tag('S', sort), ['L|charges', 'L|ionic', 'L|covalent'],
         tag('M', mix(fill([['n', 'ion', bin], ['n', 'tm', easyTm], ['n', 'tm', easyTm], ['n', 'cov'], ['n', 'cov']]), rand)),
         ['L|formulas'],
         tag('M', mix(fill([['f', 'ion', function (c, t) { return bin(c, t) && notOne(c); }], ['f', 'ion', parens],

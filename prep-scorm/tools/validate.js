@@ -10,6 +10,7 @@ const byF = {}, byN = {};
 for (const c of Chem.all()) { byN[Chem.name(c)] = c; for (const f of Chem.accepted(c)) byF[f] = c; }
 for (const [id, L] of Object.entries(CONTENT.LESSONS)) {
   L.steps.forEach((s, i) => { if (s.a.length < 2 || new Set(s.a).size !== s.a.length || !s.why) fail(id + ' step ' + (i + 1)); });
+  if (L.show.split(/,\s+|\s+and\s+/).every((x) => Chem.EL[x])) continue;   /* a lesson about elements */
   for (const f of deU(L.show).split(/\s{2,}and\s{2,}/)) if (!byF[f] && !byN[f]) fail(id + ' shows unknown ' + f);
 }
 for (const p of [1, 2]) for (const m of CONTENT.MISTAKES[p]) {
@@ -19,6 +20,13 @@ for (const p of [1, 2]) for (const m of CONTENT.MISTAKES[p]) {
   if (m.from ? Chem.name(c) !== m.from || m.fix !== m.f : Chem.name(c) !== m.fix) fail(m.id + ' fix is wrong');
   if ((m.from ? Chem.checkFormula(c, deU(m.said)) : Chem.checkName(c, m.said)).ok) fail(m.id + ' mistake is actually right');
   if (new Set(m.a).size !== 4) fail(m.id + ' needs four options');
+}
+
+/* main group charges must be the ones the table position gives */
+const fromGroup = { 1: 1, 2: 2, 13: 3, 15: 3, 16: 2, 17: 1 };
+for (const p of [1, 2]) {
+  for (const t of CONTENT.PARTS[p].cats) { const c = Chem.CAT[t]; if (fromGroup[c.group] && !c.tm && c.charges.join() !== String(fromGroup[c.group])) fail(t + ' charge is not its group charge'); }
+  for (const t of CONTENT.PARTS[p].anions) { const a = Chem.AN[t]; if (!a.poly && a.charge !== fromGroup[a.group]) fail(t + ' charge is not its group charge'); }
 }
 
 /* the builders can always reach the right answer */
@@ -68,7 +76,7 @@ for (const part of only ? [only] : [1, 2]) {
       if (!Plan.valid(b)) fail('bonus ' + b);
       else reach(part, Chem.fromCode(b.slice(4)), b[2], Plan.rng(seed ^ 9));
     }
-    size = Math.max(size, JSON.stringify({ v: 1, s: seed, i: 99, p: plan, f: 1, k: { 'n.ion': 9, 'n.tm': 9, 'n.cov': 9, 'n.acid': 9, 'f.ion': 9, 'f.tm': 9, 'f.cov': 9, 'f.acid': 9 }, c: { ion: [99, 99], tm: [99, 99], cov: [99, 99], acid: [99, 99] }, x: [4, 4] }).length);
+    size = Math.max(size, JSON.stringify({ v: 1, s: seed, i: 99, p: plan, f: 1, k: { 'n.ion': 9, 'n.tm': 9, 'n.cov': 9, 'n.acid': 9, 'f.ion': 9, 'f.tm': 9, 'f.cov': 9, 'f.acid': 9 }, c: { ion: [99, 99], tm: [99, 99], cov: [99, 99], acid: [99, 99] }, x: [4, 4], g: [23.5, 24], b: 100 }).length);
   }
   if (size > 4000) fail('state too big');
   console.log('part ' + part + ': ' + len + ' screens, pool ' + Plan.pool(part).length + ' compounds, largest save ' + size + '/4000');

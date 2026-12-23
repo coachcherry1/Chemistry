@@ -5,6 +5,9 @@
  * of question drop away after two clean answers in a row on that type and
  * come back after a miss. The exit check never shows steps.
  *
+ * Main group charges are never handed over: they come from the element's
+ * group on the periodic table, which sits beside every question.
+ *
  * Tapping is kept short: the student picks ionic / covalent / acid, then sees
  * only the rows that kind of name uses. There is no typing.
  */
@@ -13,9 +16,13 @@ var Game = (function () {
   'use strict';
 
   /* Bump when the plan or item codes change, so an old save starts fresh. */
-  var SCHEMA = 1;
+  var SCHEMA = 2;
   /* A build shows the answer after this many wrong tries. */
   var REVEAL_AFTER = 3;
+  /* Credit for a question: right with no mistakes, right after a retry, answer
+     shown. The score is the average over every question except the worked
+     examples and the bonus round. */
+  var CREDIT = { clean: 1, retry: 0.5, shown: 0 };
   /* Clean answers in a row before the guided steps drop away. */
   var FADE_AFTER = 2;
 
@@ -54,9 +61,16 @@ var Game = (function () {
     return h >>> 0;
   }
 
+  /* Shared explanations write ions as Cl⁻ or S²⁻. Unless the message is
+     working through the balance, show just the symbol, so a one-element ion's
+     charge is still the student's to read from the table. */
+  function bare(text) {
+    return text.indexOf('×') >= 0 ? text : text.replace(/(^|\s)(N|O|S|F|Cl|Br|I)[²³]?⁻/g, '$1$2');
+  }
+
   function say(text, kind) {
     el.feedback.className = 'feedback ' + (kind || '');
-    el.feedback.textContent = text || '';
+    el.feedback.textContent = bare(text || '');
   }
 
   /* --------------------------------------------------------------- the run */
@@ -65,7 +79,7 @@ var Game = (function () {
     var seed = (Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0;
     return {
       seed: seed, index: 0, plan: Plan.newPlan(part, seed), finished: false,
-      streak: Object.assign({}, P.start), score: {}, exit: [0, 0]
+      streak: Object.assign({}, P.start), score: {}, exit: [0, 0], pts: [0, 0], best: 0
     };
   }
 
@@ -74,13 +88,13 @@ var Game = (function () {
     if (state.preview) return;
     SCORM.saveState({
       v: SCHEMA, s: state.seed, i: state.index + (item && item.done ? 1 : 0), p: state.plan,
-      f: state.finished ? 1 : 0, k: state.streak, c: state.score, x: state.exit
+      f: state.finished ? 1 : 0, k: state.streak, c: state.score, x: state.exit, g: state.pts, b: state.best
     });
   }
 
   function restore(d) {
     if (!d || d.v !== SCHEMA || !d.p || !d.p.length || !d.p.every(Plan.valid)) return null;
-    return { seed: d.s, index: d.i || 0, plan: d.p, finished: !!d.f, streak: d.k || {}, score: d.c || {}, exit: d.x || [0, 0] };
+    return { seed: d.s, index: d.i || 0, plan: d.p, finished: !!d.f, streak: d.k || {}, score: d.c || {}, exit: d.x || [0, 0], pts: d.g || [0, 0], best: d.b || 0 };
   }
 
   function credit(cat, right) {
@@ -98,10 +112,12 @@ var Game = (function () {
     return Object.assign({ type: 'choice', q: q, options: rand ? Plan.shuffle(opts, rand) : opts, why: why }, extra);
   }
 
-  function numbers(q, right, sign, values, why) {
+  /* `hint` is what the first wrong answer gets: where to look, not the
+     charge itself. `mark` highlights that element on the table. */
+  function numbers(q, right, sign, values, why, hint, mark) {
     var list = values.concat([right]).filter(function (v, i, a) { return v > 0 && a.indexOf(v) === i; })
       .sort(function (a, b) { return a - b; });
-    return { type: 'choice', q: q, why: why, options: list.map(function (v) {
+    return { type: 'choice', q: q, why: why, hint: hint, mark: mark, options: list.map(function (v) {
       return { label: v + sign, ok: v === right, why: why };
     }) };
   }
@@ -132,12 +148,34 @@ var Game = (function () {
       }) };
   }
 
+  /* ---------------------------------------------- charges from the table */
+
+  function mainMetal(c) { return !c.tm && !c.poly && [1, 2, 13].indexOf(c.group) >= 0; }
+
+  function electrons(n) { return n + (n > 1 ? ' electrons' : ' electron'); }
+
+  function metalWhy(c) {
+    return c.t + ' is in Group ' + c.group + ', so it loses ' + electrons(c.charges[0]) + ': ' + c.charges[0] + '+.';
+  }
+
+  function nonmetalWhy(a) {
+    return a.t + ' is in Group ' + a.group + ', ' + a.charge + (a.charge > 1 ? ' steps' : ' step') +
+           ' from Group 18, so it gains ' + electrons(a.charge) + ': ' + a.charge + '−.';
+  }
+
+  function nonmetalHint(a) {
+    return 'Find ' + a.t + ' on the table. It is in Group ' + a.group + '. How many steps is that from Group 18?';
+  }
+
   function metalSteps(c) {
-    var a = c.a, tot = c.n * a.charge, one = c.n === 1;
+    var a = c.a, tot = c.n * a.charge, one = c.n === 1, sum = one ? '' : ' ' + c.n + ' × ' + a.charge + '− = ' + tot + '−.';
     return [
       numbers('What is the total negative charge from the ' + (one ? '' : c.n + ' ') + U(a.t) + (one ? ' ion' : ' ions') + '?',
         tot, '−', [a.charge, c.n, tot + 1, tot + 2].slice(0, 3),
-        'Each ' + U(a.t) + ' is ' + a.charge + '−' + (one ? '.' : ': ' + c.n + ' × ' + a.charge + '− = ' + tot + '−.')),
+        (a.poly ? 'Each ' + U(a.t) + ' is ' + a.charge + '−.' : nonmetalWhy(a)) + sum,
+        a.poly ? 'Look up ' + a.name + ' in the Reference list, then multiply by how many there are.'
+               : nonmetalHint(a) + (one ? '' : ' Then multiply by ' + c.n + '.'),
+        a.poly ? null : a.t),
       numbers('That ' + tot + '− is balanced by ' + (c.m > 1 ? c.m + ' ' + c.c.t + ' ions. What is the charge on each?'
           : 'one ' + c.c.t + ' ion. What is its charge?'),
         c.q, '+', [1, 2, 3, 4], tot + '− ÷ ' + c.m + ' = ' + c.q + '+, so the Roman numeral is (' + R[c.q] + ').')
@@ -145,30 +183,59 @@ var Game = (function () {
   }
 
   function chargeSteps(c) {
-    var a = c.a;
+    var a = c.a, m = c.c;
     return [
-      numbers('What is the charge on the ' + c.c.name + ' ion?', c.q, '+', [1, 2, 3, 4],
-        c.c.tm ? 'The Roman numeral (' + R[c.q] + ') is the charge: ' + Chem.catIon(c.c, c.q) + '.' : c.c.why),
+      numbers('What is the charge on the ' + m.name + ' ion?', c.q, '+', [1, 2, 3, 4],
+        m.tm ? 'The Roman numeral (' + R[c.q] + ') is the charge: ' + c.q + '+.' : mainMetal(m) ? metalWhy(m) : m.why,
+        m.tm ? 'The name tells you: the Roman numeral is the charge.'
+          : mainMetal(m) ? 'Find ' + m.t + ' on the table. It is in Group ' + m.group + '. How many electrons does it lose?'
+          : 'This one can’t be read from its group. It is in the Reference list.',
+        mainMetal(m) ? m.t : null),
       numbers('What is the charge on the ' + a.name + ' ion?', a.charge, '−', [1, 2, 3],
-        a.poly ? Chem.cap(a.name) + ' is ' + Chem.anIon(a) + '. It is in the Reference list.'
-               : a.t + ' is in Group ' + a.group + ', so ' + a.name + ' is ' + Chem.anIon(a) + '.')
+        a.poly ? Chem.cap(a.name) + ' is ' + Chem.anIon(a) + '.' : nonmetalWhy(a),
+        a.poly ? 'Polyatomic ions can’t be read from the table. Look up ' + a.name + ' in the Reference list.' : nonmetalHint(a),
+        a.poly ? null : a.t)
     ];
   }
+
+  /* A polyatomic ion is shown with its charge; a one-element ion is not,
+     because that charge is the student's to work out. */
+  function ionLabel(a) { return a.name + (a.poly ? ', ' + Chem.anIon(a) : ' (from ' + a.el + ')'); }
 
   function acidFormulaSteps(c, rand) {
     var a = c.a;
     var why = (c.type === 'bin' ? 'Hydro-…-ic means no oxygen' : c.type === 'ic' ? '-ic without hydro- comes from -ate' : '-ous comes from -ite') +
-              ': ' + a.name + ', ' + Chem.anIon(a) + '.';
+              ', so the ion is ' + a.name + '.';
     var wrongs = a.near.concat(['ClO3', 'NO3', 'S']).filter(function (t, i, l) {
       return t !== a.t && P.anions.indexOf(t) >= 0 && l.indexOf(t) === i;
-    }).slice(0, 2).map(function (t) {
-      return { label: Chem.anIon(Chem.AN[t]), why: Chem.anIon(Chem.AN[t]) + ' is ' + Chem.AN[t].name + '. ' + why };
-    });
+    }).slice(0, 2).map(function (t) { return ionLabel(Chem.AN[t]); });
     return [
-      choice('Which negative ion is in ' + Chem.name(c) + '?', Chem.anIon(a), wrongs, why, rand),
-      numbers('How many H balance ' + Chem.anIon(a) + '?', a.charge, '', [1, 2, 3],
-        'Each H is 1+ and the ion is ' + a.charge + '−, so it takes ' + a.charge + '.')
+      choice('Which negative ion is in ' + Chem.name(c) + '?', ionLabel(a), wrongs, why, rand),
+      numbers('How many H balance one ' + a.name + ' ion?', a.charge, '', [1, 2, 3],
+        (a.poly ? Chem.cap(a.name) + ' is ' + Chem.anIon(a) + '.' : nonmetalWhy(a)) + ' Each H is 1+, so it takes ' + a.charge + '.',
+        a.poly ? 'Each H is 1+. Match it to the charge on ' + Chem.anIon(a) + '.' : 'Each H is 1+. ' + nonmetalHint(a),
+        a.poly ? null : a.t)
     ];
+  }
+
+  /* The first miss on a charge points at the table or the numeral instead of
+     stating the charges. A second miss gets the full explanation. */
+  function firstHint(c, msg) {
+    var a = c.a, where = a && (a.poly ? 'the Reference list has ' + a.name : a.t + ' is in Group ' + a.group);
+    if (c.kind === 'ion' && /charges don’t balance/.test(msg)) {
+      var m = c.c;
+      return (/no prefixes/.test(msg) ? 'An ionic name has no prefixes, but that doesn’t mean one of each. ' : 'The charges don’t cancel yet. ') +
+        'Work out both charges: ' + (m.tm ? 'the Roman numeral is the charge on ' + m.t
+          : mainMetal(m) ? m.t + ' is in Group ' + m.group : 'the Reference list has ' + m.name) + ', and ' + where + '.';
+    }
+    if (c.kind === 'ion' && /in total, balanced by/.test(msg)) {
+      return 'Check the numeral: it is the charge on each ' + c.c.t + '. Start from the negative side (' + where +
+             '), find the total, then share it among the ' + c.c.t + '.';
+    }
+    if (c.kind === 'acid' && /number of H must match/.test(msg)) {
+      return 'Each H is 1+, so the H must cancel the negative ion’s charge. Remember, ' + where + '.';
+    }
+    return msg;
   }
 
   function nameBuild(c, rand) {
@@ -185,7 +252,7 @@ var Game = (function () {
   function buildItem() {
     var raw = state.plan[state.index], bits = raw.split('|'), sec = bits[0], code = bits[1];
     var rand = Plan.rng((hash(raw) ^ state.seed) >>> 0);
-    var it = { sec: sec, code: code, steps: [], at: 0, clean: true, done: false, solo: true, kicker: Plan.SECTIONS[sec] };
+    var it = { sec: sec, code: code, steps: [], at: 0, clean: true, shown: false, done: false, solo: false, kicker: Plan.SECTIONS[sec] };
 
     if (sec === 'L') {
       var L = CONTENT.LESSONS[code];
@@ -194,7 +261,6 @@ var Game = (function () {
       it.title = L.title;
       it.lead = L.lead;
       it.mark = L.mark;
-      it.solo = !L.mark;
       it.steps = L.steps.map(function (s) { return choice(s.q, s.a[0], s.a.slice(1), s.why, rand, { explain: true }); });
       return it;
     }
@@ -202,6 +268,7 @@ var Game = (function () {
     if (sec === 'E') {
       var m = Plan.mistake(code);
       it.cat = m.cat;
+      it.solo = true;
       it.mistake = m;
       it.steps = [choice('Which decision went wrong?', m.a[0], m.a.slice(1), m.why, rand, { once: true })];
       return it;
@@ -211,7 +278,6 @@ var Game = (function () {
     it.cat = Chem.rule(c);
     if (dir === 'r') {
       it.prompt = U(Chem.formula(c));
-      it.solo = false;
       it.mark = c.kind === 'cov' ? [c.e1, c.e2] : Object.keys(Chem.atoms(Chem.formula(c)));
       it.steps = [ruleStep(c)];
       return it;
@@ -248,7 +314,8 @@ var Game = (function () {
     el.bar.style.width = Math.round((i + (item.done ? 1 : 0)) / n * 100) + '%';
     el.stage.classList.toggle('solo', item.solo);
     el.side.hidden = item.solo;
-    if (!item.solo) PTable.highlight(el.side, item.mark || []);
+    var step = item.steps[item.at];
+    if (!item.solo) PTable.highlight(el.side, step && step.mark ? [step.mark] : item.mark || []);
     paintCard();
     el.next.hidden = !item.done;
     el.next.textContent = item.lesson ? 'Got it →' : 'Next →';
@@ -452,13 +519,17 @@ var Game = (function () {
     item.clean = false;
     if (s.once) {
       s.answer = s.options.filter(function (x) { return x.ok; })[0].label;
-      s.missed = true;
+      s.missed = item.shown = true;
       say('Not quite. ' + s.why, 'bad');
       advance();
       return;
     }
     o.tried = true;
-    say(s.explain ? 'Not that one. Look again at the hint in the question.' : 'Not quite. ' + o.why, 'bad');
+    /* only the right option left: the student did not find it */
+    if (s.options.filter(function (x) { return !x.tried; }).length < 2) item.shown = true;
+    say(s.explain ? 'Not that one. Look again at the hint in the question.'
+      : 'Not quite. ' + (s.hint && !s.hinted ? s.hint : o.why), 'bad');
+    s.hinted = true;
     paintCard();
   }
 
@@ -473,12 +544,12 @@ var Game = (function () {
     item.clean = false;
     if (s.tries >= REVEAL_AFTER) {
       s.answer = answer;
-      s.missed = true;
+      s.missed = item.shown = true;
       say(res.msg + ' The answer is ' + answer + '.', 'bad');
       advance();
       return;
     }
-    say(res.msg, 'bad');
+    say(s.tries === 1 ? firstHint(item.cpd, res.msg) : res.msg, 'bad');
     paintCard();
   }
 
@@ -491,7 +562,11 @@ var Game = (function () {
 
   function finishItem() {
     item.done = true;
-    if (item.cat && item.sec !== 'B') credit(item.cat, item.clean);
+    if (item.cat && item.sec !== 'B') {
+      credit(item.cat, item.clean);
+      state.pts[0] += item.clean ? CREDIT.clean : item.shown ? CREDIT.shown : CREDIT.retry;
+      state.pts[1]++;
+    }
     if (item.sec === 'X') { state.exit[1]++; if (item.clean) state.exit[0]++; }
     if (item.key) state.streak[item.key] = item.clean ? (state.streak[item.key] || 0) + 1 : 0;
     persist();
@@ -514,13 +589,20 @@ var Game = (function () {
     item = null;
     if (state.index >= state.plan.length) {
       state.finished = true;
-      persist();
-      if (!state.preview) SCORM.markComplete();
+      report();
       showFinish();
       return;
     }
     persist();
     startItem();
+  }
+
+  function percent() { return state.pts[1] ? Math.round(state.pts[0] / state.pts[1] * 100) : 0; }
+
+  function report() {
+    state.best = Math.max(state.best, percent(), state.preview ? 0 : SCORM.bestScore());
+    persist();
+    if (!state.preview) SCORM.markComplete(state.best);
   }
 
   function weakest() {
@@ -539,10 +621,11 @@ var Game = (function () {
   }
 
   function restart() {
-    var preview = state.preview;
+    var preview = state.preview, best = state.best;
     state = newRun();
     state.preview = preview;
-    /* the gradebook already says complete; a second run does not undo it */
+    /* the gradebook keeps the best finished score, so a new run can only help */
+    state.best = best;
     persist();
     hideScreen();
     startItem();
@@ -570,8 +653,8 @@ var Game = (function () {
     var ul = make('ul', 'screen-list');
     ['It takes about 20 minutes. You don’t need to have seen this before: short worked examples teach each rule.',
      'You build every answer from tiles. Nothing is typed.',
-     'Wrong answers don’t cost you anything. Read the explanation and try again.',
-     'The Reference button lists the ions, element names and prefixes. Use it as much as you like.',
+     'You get a score. Right the first time is full credit, right after another try is half, so take your time. Worked examples aren’t scored.',
+     'Main group charges come from the periodic table, which stays on screen. The Reference button has everything else: polyatomic ions, names and prefixes.',
      'Your progress saves, so you can stop and come back.']
       .forEach(function (t) { ul.appendChild(make('li', null, t)); });
     box.appendChild(ul);
@@ -585,7 +668,9 @@ var Game = (function () {
     var box = openScreen(), x = state.exit;
     box.appendChild(make('p', 'card-kicker', P.sub));
     box.appendChild(make('h2', null, 'Finished: ' + P.title));
-    box.appendChild(make('p', null, 'Exit check: ' + x[0] + ' of ' + x[1] + ' right with no mistakes and no steps. Across the whole assignment:'));
+    box.appendChild(make('p', 'big-score', 'Score: ' + percent() + '%'));
+    if (state.best > percent()) box.appendChild(make('p', null, 'Your best so far is ' + state.best + '%, and that is the one that counts.'));
+    box.appendChild(make('p', null, 'Exit check: ' + x[0] + ' of ' + x[1] + ' right the first time. Right the first time across the whole assignment:'));
     var t = make('table', 'score'), low = [];
     P.rules.forEach(function (k) {
       var s = state.score[k];
@@ -601,7 +686,7 @@ var Game = (function () {
     if (!low.length) box.appendChild(make('p', null, 'Solid across the board. The bonus round has harder ones.'));
     low.forEach(function (k) { box.appendChild(make('p', null, ADVICE[k])); });
     box.appendChild(make('p', 'screen-note', state.preview ? 'Teacher preview: nothing was saved or reported.'
-      : SCORM.isConnected() ? 'Your completion has been sent to the gradebook. You can close this window, or keep going.'
+      : SCORM.isConnected() ? 'Your score has been sent to the gradebook. You can close this window. The bonus round doesn’t change your score.'
       : 'Running outside an LMS: nothing was reported.'));
     var row = make('div', 'btn-row');
     var b = button('primary', 'Bonus round: 5 harder ones');
@@ -634,8 +719,10 @@ var Game = (function () {
     var row = function (a) { return [Chem.anIon(a), a.name]; };
     var cats = P.cats.map(function (t) { return Chem.CAT[t]; });
     box.appendChild(table('Polyatomic ions', [['NH₄⁺', 'ammonium']].concat(ions.filter(function (a) { return a.poly; }).map(row))));
-    box.appendChild(table('One-element negative ions', ions.filter(function (a) { return !a.poly; }).map(row)));
-    box.appendChild(table('Metals with one charge', cats.filter(function (c) { return !c.tm && !c.poly; })
+    box.appendChild(table('One-element negative ions', ions.filter(function (a) { return !a.poly; })
+      .map(function (a) { return [a.t, a.name]; })));
+    box.appendChild(table('Main group metals', cats.filter(mainMetal).map(function (c) { return [c.t, c.name]; })));
+    box.appendChild(table('Memorize these two charges', cats.filter(function (c) { return !c.tm && !c.poly && !mainMetal(c); })
       .map(function (c) { return [Chem.catIon(c, c.charges[0]), c.name]; })));
     box.appendChild(table('Metals that need a Roman numeral', cats.filter(function (c) { return c.tm; })
       .map(function (c) { return [c.t, c.name]; })));
@@ -643,6 +730,7 @@ var Game = (function () {
       .concat(['O', 'F']).filter(function (x, i, a) { return a.indexOf(x) === i; });
     box.appendChild(table('Nonmetals', els.map(function (e) { return [e, Chem.EL[e]]; })));
     box.appendChild(table('Prefixes', Chem.PREFIXES.slice(1).map(function (p, i) { return [String(i + 1), p + '-']; })));
+    el.refBody.appendChild(make('p', 'lead', 'Main group charges aren’t listed here. Work them out from the element’s group on the periodic table.'));
     el.refBody.appendChild(box);
   }
 
@@ -721,9 +809,9 @@ var Game = (function () {
     persist();
     if (state.index >= state.plan.length) {
       /* reopened after the last question was answered */
-      if (!state.finished) { state.finished = true; persist(); }
-      SCORM.markComplete();
+      state.finished = true;
       item = null;
+      report();
       showFinish();
       return;
     }

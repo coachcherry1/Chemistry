@@ -5,8 +5,8 @@ teaches every rule before asking for it.
 
 | Package | Covers | Screens |
 | --- | --- | --- |
-| `dist/ap-prep-1-ionic-covalent-v1.zip` | ionic, Roman numerals, covalent, formulas | 28 |
-| `dist/ap-prep-2-acids-v1.zip` | binary acids, oxyacids, then all types mixed | 26 |
+| `dist/ap-prep-1-ionic-covalent-v2.zip` | ionic, Roman numerals, covalent, reading charges from the table, formulas | 29 |
+| `dist/ap-prep-2-acids-v2.zip` | binary acids, oxyacids, then all types mixed | 26 |
 
 ## How each one runs
 
@@ -18,8 +18,24 @@ teaches every rule before asking for it.
 4. **Exit check**: four questions with no steps.
 5. **Results** by type, with what to review, and an optional bonus round of five harder questions.
 
-Completion is reported when the exit check is finished; the bonus round does not affect it. No score
-is sent. The 20 minutes is an estimate, not a measurement: time a few students.
+## Charges
+
+Main group charges are never listed. A worked example teaches reading them from the group, the
+periodic table sits beside every question, and a first wrong answer points to the element's group
+rather than giving the charge. The Reference lists only what the table can't show: polyatomic ions,
+Ag⁺ and Zn²⁺.
+
+## Score
+
+Sent to the gradebook (0–100) with completion when the exit check is finished.
+
+- Right the first time: full credit. Right after another try: half. Answer shown: none.
+- Every question counts equally. Worked examples and the bonus round don't count.
+- The best finished attempt is kept if a student starts over.
+
+To change the credit, edit `CREDIT` in `src/js/game.js`.
+
+The 20 minutes is an estimate, not a measurement: time a few students.
 
 Naming rules match the honors activities: Sn and Pb take Roman numerals, Ag and Zn do not, no (aq),
 acetic acid either way, nothing typed. The ion list is shorter, and a **Reference** button shows ions,
