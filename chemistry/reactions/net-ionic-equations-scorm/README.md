@@ -6,7 +6,7 @@ done the two balancing packages and predicting products first.
 **Web version:** https://coachcherry1.github.io/Chemistry/chemistry/reactions/net-ionic-equations-scorm/src/index.html
 (works once this branch is merged into `main`)
 
-**Upload to Schoology:** `dist/net-ionic-equations-v3.zip`
+**Upload to Schoology:** `dist/net-ionic-equations-v5.zip`
 
 ## What students do
 
@@ -39,7 +39,7 @@ strip never gives away a "no reaction" problem. **Every finished problem plays i
 | Part | Steps | Graded |
 | --- | --- | --- |
 | 1 Dissolved ions | What (aq) looks like: three picture cards (words to picture); splits into ions or stays together: eight cards (salts, H₂SO₄, a solid, water), the first a worked example, each then written out and drawn in water | no |
-| 2 A solid forms | Predict, then pour AgNO₃ into NaCl; Pb(NO₃)₂ + KI worked through the five steps, with hints | no |
+| 2 A solid forms | Predict, then pour AgNO₃ into NaCl; Pb(NO₃)₂ + KI as a worked example, through the five steps | no |
 | 3 Water forms | Predict, then pour HCl into NaOH; H₂SO₄ + KOH (reduced to H⁺ + OH⁻ → HOH) | no |
 | 4 No reaction | Predict, then pour KCl into NaNO₃; CuSO₄ + NaNO₃ (everything cancels) | no |
 | 5 Graded | 4 questions (select, then Submit answer), then 8 problems | yes |
@@ -67,6 +67,7 @@ student's job).
 - A Check with something left unchosen is not counted. After a miss the student keeps going until the step is right (Show
   me after three misses). Feedback names the slip: a dissolved compound kept together, a solid or water split into
   ions, a non-spectator struck out, a spectator missed, not lowest terms, a coefficient changed alone, the wrong state.
+- Questions: the first Submit counts; a wrong choice is struck out with its reason until the student has it right.
 - Retakes give new questions and problems; the gradebook keeps the best score. Progress is saved in `cmi.suspend_data`.
 
 ## Teacher links

@@ -29,18 +29,18 @@ var App = (function () {
       text: 'In water, a dissolved compound of ions, a strong acid or a strong base splits into its ions. A solid (s) and water, HOH(l), stay together. Decide which, then see it. Not graded.' },
     { id: 'mixsolid', part: 2, kind: 'watchSolid', title: 'Watch a solid form',
       text: 'A spectator ion is in the solution, unchanged, before and after mixing: it watches but takes no part. Predict first, then press Pour. Tap any ion to name it.' },
-    { id: 'exsolid', part: 2, kind: 'ladder', l: Gen.LESSON.exSolid, title: 'Net ionic equation: a solid forms',
+    { id: 'exsolid', part: 2, kind: 'worked', l: Gen.LESSON.exSolid, title: 'A worked example: a solid forms',
       text: 'The five steps every problem has: balance, states, the complete ionic equation, strike out the spectators, and what is left is the net ionic equation. Not graded.' },
     { id: 'mixwater', part: 3, kind: 'watchWater', title: 'Watch water form',
       text: 'An acid and a base. Predict first, then press Pour.' },
     { id: 'exwater', part: 3, kind: 'ladder', l: Gen.LESSON.exWater, title: 'Net ionic equation: water forms',
-      text: 'The same five steps. At the end, write the net ionic equation in the lowest whole numbers. Not graded.' },
+      text: 'Your turn, by the same five steps. At the end, write the net ionic equation in the lowest whole numbers. Not graded.' },
     { id: 'mixnone', part: 4, kind: 'watchNone', title: 'Watch nothing happen',
       text: 'Predict first, then press Pour.' },
     { id: 'exnone', part: 4, kind: 'ladder', l: Gen.LESSON.exNone, title: 'Net ionic equation: or is there one?',
       text: 'The same five steps. Be ready for either answer. Not graded.' },
     { id: 'quiz', part: 5, kind: 'quiz', title: 'Graded questions',
-      text: Gen.QUIZ + ' questions. Click a choice to select it (you can change it), then press Submit answer. Your first Submit counts.' },
+      text: Gen.QUIZ + ' questions. Click a choice to select it (you can change it), then press Submit answer. Your first Submit counts; a wrong answer is crossed out and you try again.' },
     { id: 'set', part: 5, kind: 'set', title: 'Graded problems',
       text: Gen.COUNT + ' problems, none from the lesson; some have no reaction, and the last is a challenge. Every step is a point: your first answer counts.' },
     { id: 'results', part: 6, kind: 'results', title: 'Results', text: '' }
@@ -91,7 +91,7 @@ var App = (function () {
     return n;
   }
   function rightItems() { return rightQuiz() + rightRungs(); }
-  function quizDone() { for (var i = 0; i < Gen.QUIZ; i++) if (!state.q.a[i]) return false; return true; }
+  function quizDone() { for (var i = 0; i < Gen.QUIZ; i++) if (!Steps.solved(state.q.a[i])) return false; return true; }
   function solvedCount() { var n = 0; for (var i = 0; i < Gen.COUNT; i++) if (state.p[i] && state.p[i].r) n++; return n; }
   function current() { for (var i = 0; i < Gen.COUNT; i++) if (!(state.p[i] && state.p[i].r)) return i; return Gen.COUNT; }
   function clean(i) { var w = state.p[i], p = problems()[i]; return !!w && !!w.g && p.rungs.every(function (r) { return w.g[r] === 1; }); }
@@ -160,7 +160,7 @@ var App = (function () {
 
   var RENDER = {};
   function cbFor() { return { save: persist, say: say, complete: function (msg, kind) { complete(msg, kind); } }; }
-  ['aq', 'split', 'watchSolid', 'watchWater', 'watchNone'].forEach(function (name) {
+  ['aq', 'split', 'worked', 'watchSolid', 'watchWater', 'watchNone'].forEach(function (name) {
     RENDER[name] = function (s) {
       var st = state.d[s.id] || (state.d[s.id] = {});
       var r = Steps[name](el.stage, st, cbFor());
@@ -190,8 +190,8 @@ var App = (function () {
         persist();
         reportScore();
         paintParts();
-        if (quizDone()) complete();
       },
+      tried: function () { persist(); if (quizDone()) complete(); },
       finish: function () { if (quizDone()) goTo(state.step + 1); }
     });
     if (quizDone()) nav('next', 'disabled', false);
@@ -276,7 +276,7 @@ var App = (function () {
       'Complete ionic equation: write every (aq) substance as its ions. The coefficient counts: 3 CaCl₂(aq) is 3 Ca²⁺ + 6 Cl⁻.',
       'A spectator is an ion that is in the solution, unchanged, on both sides. Strike it out on both sides.',
       'The net ionic equation is what is left, in the lowest whole numbers, with states.',
-      'Every strong acid with every strong base: H⁺(aq) + OH⁻(aq) → HOH(l).',
+      'A strong acid with a strong base makes water. When the salt is soluble, that is all that changes: H⁺(aq) + OH⁻(aq) → HOH(l). An insoluble salt forms a solid too.',
       'If no solid and no water form, every ion is a spectator: no reaction.'
     ];
     el.stage.appendChild(h('div', { class: 'grid2' }, [box, panel('Big ideas', null, [h('ul', { class: 'keylist' }, ideas.map(function (t) { return h('li', { text: t }); }))])]));

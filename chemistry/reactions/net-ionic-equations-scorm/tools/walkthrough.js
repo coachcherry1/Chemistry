@@ -72,6 +72,33 @@ const fakeLMS = () => {
   }
   const stepId = () => page.evaluate(() => App.STEPS[App.state().step].id);
   const fb = (sel) => page.evaluate((s) => { const all = document.querySelectorAll((s || '') + ' .fb.show'); return all.length ? all[all.length - 1].textContent : ''; }, sel);
+  /* ---- a missed question: struck out with its reason, not answered for the student; it survives a reload; then put right */
+  async function secondTry(q, i) {
+    const wrong = (q.right + 1) % q.n;
+    for (const when of ['', ' after a reload']) {
+      expect(/^Not this one/.test(await fb('.quiz')) && /Try again/.test(await fb('.quiz')) && !/undefined|null/.test(await fb('.quiz')), 'q' + i + when + ': the reason for the wrong choice: ' + await fb('.quiz'));
+      expect(await page.locator('.quiz .choice.struck').count() === 1 && await page.locator('.quiz .choice').nth(wrong).isDisabled() && await page.locator('.quiz .choice.right').count() === 0, 'q' + i + when + ': a wrong choice should be struck out and the right one not shown');
+      expect(await page.isDisabled('.quiz .submit-answer') && !(await page.isVisible('.quiz .quiz-next')), 'q' + i + when + ': the student should have to answer again');
+      if (!when) { await snap('second-try'); await page.reload(); await page.click('.screen-box .primary'); }
+    }
+    await page.locator('.quiz .choice').nth(q.right).click();
+    await page.click('.quiz .submit-answer');
+    expect(/^Right/.test(await fb('.quiz')) && await page.locator('.quiz .choice.right').count() === 1, 'q' + i + ': put right: ' + await fb('.quiz'));
+    expect((await page.evaluate((k) => App.state().q.a[k].ok, i)) === 0, 'q' + i + ': only the first answer counts');
+  }
+  /* ---- a worked example: every step shown, Next opens at the end */
+  async function workedExample(id, pic) {
+    expect(await stepId() === id && await page.evaluate(() => document.getElementById('next').disabled), id + ': the worked example, Next closed');
+    const n = await page.evaluate(() => (Array.isArray(Steps.WORKED) ? Steps.WORKED : Steps.WORKED[CONFIG.classify ? 'type' : 'water']).length);
+    for (let k = 1; k <= n; k++) {
+      expect(await page.locator('.worked-lines li').count() === k, id + ': step ' + k);
+      if (k < n) await page.click('.worked-next');
+    }
+    expect(await page.locator(pic).count() >= 1, id + ': its picture');
+    await page.waitForTimeout(150);
+    await snap('worked');
+    await next();
+  }
   async function next() {
     const id = await stepId();
     const ok = await page.waitForFunction(() => !document.getElementById('next').disabled, null, { timeout: 15000 }).then(() => true, () => false);
@@ -278,19 +305,16 @@ const fakeLMS = () => {
     expect(await page.locator('.rung-hint').count() === 1, id + ': the lesson gives a hint');
     await doRung(p, false);                       /* balance */
     await doRung(p, true);                        /* states, wrong first */
-    await doRung(p, kind === 'solid');            /* ionic */
+    await doRung(p, kind === 'water');            /* ionic, wrong first */
     await doRung(p, kind !== 'none');             /* spectators */
     if (kind === 'water') {
-      /* the coefficients carried over are not in lowest terms */
-      await check();
-      expect(/lowest whole numbers/.test(await fb('.ladder')), id + ': not in lowest terms: ' + await fb('.ladder'));
-      await netSet(p);
-      await check();
-    } else if (kind === 'solid') {
-      /* one coefficient changed alone */
+      /* one coefficient changed alone, then the ones carried over, which are not in lowest terms */
       await page.locator('.net-term .stp.inc').first().click();
       await check();
       expect(/same way/.test(await fb('.ladder')), id + ': one coefficient changed alone: ' + await fb('.ladder'));
+      await page.locator('.net-term .stp.dec').first().click();
+      await check();
+      expect(/lowest whole numbers/.test(await fb('.ladder')), id + ': not in lowest terms: ' + await fb('.ladder'));
       await netSet(p);
       await check();
     } else await doRung(p, false);
@@ -301,7 +325,7 @@ const fakeLMS = () => {
     await next();
   }
   await watch('mixsolid', 'Na⁺ and NO₃⁻');
-  await lesson('exsolid', 'solid');
+  await workedExample('exsolid', '.worked .bk-svg');
   await watch('mixwater', 'Water, HOH');
   await lesson('exwater', 'water');
   await watch('mixnone', 'Nothing happens');
@@ -321,6 +345,7 @@ const fakeLMS = () => {
     expect((await page.evaluate(() => App.state().q.a.length)) === i, 'q' + i + ': a click must only select');
     if (!miss) await page.locator('.quiz .choice').nth(q.right).click();
     await page.click('.quiz .submit-answer');
+    if (miss) await secondTry(q, i);
     expect(await page.locator('.quiz .submit-answer').count() === 0, 'q' + i + ': Submit answer should go away once used');
     if (!miss) wantRight++;
     items++;

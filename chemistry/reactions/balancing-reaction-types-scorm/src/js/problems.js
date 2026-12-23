@@ -21,9 +21,25 @@ var Gen = (function () {
   var QUIZ = CLASSIFY ? 4 : 6;
   var CORE = 'nitroglycerin';                    /* classifying package: every student's last reaction (the teacher's) */
 
+  /* Every reaction a lesson step shows without a full bench (those are tagged
+     lesson in reactions.js): the conservation pictures, or the type cards and
+     the sort. None comes back as a graded reaction or a graded picture (the
+     teacher: meeting a lesson reaction again teaches nothing). steps.js takes
+     its reactions from here. Nitroglycerin is the one exception: it is sorted,
+     not balanced, and is every student's last reaction. */
+  var LESSON = {
+    cards: [{ rx: 'hcl', c: [1, 1, 2] }, { rx: 'mgo', c: [1, 1, 1] }, { rx: 'peroxide', c: [2, 2, 1] }, { rx: 'znhcl', c: [1, 1, 1, 1] }],
+    examples: { S: 'mgo', D: 'electrolysis', SR: 'znhcl', DR: 'pbi2', C: 'methane', N: 'caoh2hcl' },
+    worked: { water: 'water', type: 'cl2ki' },
+    sort: ['kclo3', 'mgagno3', 'cuo', 'baso4', 'propane', 'h3po4naoh', 'hno3', 'nitroglycerin']
+  };
+  var SEEN = CLASSIFY ? LESSON.sort.concat(LESSON.worked.type, Object.keys(LESSON.examples).map(function (t) { return LESSON.examples[t]; }))
+                      : LESSON.cards.map(function (c) { return c.rx; });
+  function fresh(r) { return !r.lesson && SEEN.indexOf(r.id) < 0; }
+
   function pick(list, rand) { return list[Math.floor(rand() * list.length)]; }
   function pool(level) {
-    return Rx.REACTIONS.filter(function (r) { return r.level === level && !r.lesson && !r.big; });
+    return Rx.REACTIONS.filter(function (r) { return r.level === level && fresh(r) && !r.big; });
   }
   function sig(r) { return r.l.length + '>' + r.r.length + ':' + Chem.balance(r).join(','); }
 
@@ -31,7 +47,7 @@ var Gen = (function () {
      one of each of the six types, easiest first, and the decomposition of
      nitroglycerin last for everyone. */
   function typedPool() {
-    return Rx.REACTIONS.filter(function (r) { return r.type && !r.lesson && r.id !== CORE; });
+    return Rx.REACTIONS.filter(function (r) { return r.type && fresh(r) && r.id !== CORE; });
   }
   function setTypes(seed) {
     var rand = UI.rng(seed ^ 0x5bd1e995), all = UI.shuffle(typedPool(), rand), got = [], n = {};
@@ -70,6 +86,9 @@ var Gen = (function () {
     all = UI.shuffle(all, rand);
     q.choices = all.map(function (c) { return c.t; });
     q.right = all.map(function (c) { return !!c.ok; }).indexOf(true);
+    /* what is wrong with each wrong choice (q.no gives it from the choice's text) */
+    q.fbs = q.choices.map(function (t, k) { return k === q.right ? null : q.no(t); });
+    delete q.no;
     return q;
   }
 
@@ -89,6 +108,15 @@ var Gen = (function () {
     });
     return finish({
       id: id, kind: 'count', fig: null,
+      no: function (t) {
+        var x = +t, one = Chem.pretty(f);
+        if (x === per) return 'That is how many are in ONE ' + one + '. The coefficient says there are ' + n + ' of them.';
+        if (x === n * inner && inner !== per) return 'Look at the brackets: the subscript outside them multiplies everything inside.';
+        if (x === inner) return 'That is only the subscript next to ' + el + '. The brackets and the coefficient count too.';
+        if (x === n + per) return 'The coefficient and the count in one ' + one + ' are multiplied, not added.';
+        if (x === n) return 'That is how many ' + one + ' there are. Each one has more than one ' + el + ' atom.';
+        return 'Count the ' + el + ' atoms in one ' + one + ' first, then multiply by the coefficient.';
+      },
       stem: 'How many ' + ELNAME(el) + ' atoms are in ' + n + ' ' + Chem.pretty(f) + '?',
       why: 'One ' + Chem.pretty(f) + ' has ' + per + ' ' + el + ' atom' + (per > 1 ? 's' : '') +
            (inner !== per ? ' (the subscript outside the brackets multiplies everything inside them)' : '') +
@@ -100,7 +128,7 @@ var Gen = (function () {
   function small() {
     return Rx.REACTIONS.filter(function (r) {
       var c = Chem.balance(r);
-      return !r.big && r.level < 3 && c.reduce(function (a, b) { return a + b; }, 0) <= 7 && Chem.elements(r).length <= 3;
+      return !r.big && SEEN.indexOf(r.id) < 0 && r.level < 3 && c.reduce(function (a, b) { return a + b; }, 0) <= 7 && Chem.elements(r).length <= 3;
     });
   }
 
@@ -132,6 +160,11 @@ var Gen = (function () {
     var wrong = (off ? [yes] : []).concat(nos.filter(function (x) { return !off || x.el !== off.el; }).map(function (x) { return x.t; })).slice(0, 3);
     var counts = tal.map(function (x) { return x.el + ': ' + x.left + ' before, ' + x.right + ' after'; }).join('; ');
     return finish({
+      no: function (t) {
+        if (t === yes) return 'Count again, one element at a time: one of them is not the same on both sides.';
+        var x = tal[nos.map(function (z) { return z.t; }).indexOf(t)];
+        return 'There are ' + x.left + ' ' + x.el + ' atoms before and ' + x.right + ' after: that number does not change.';
+      },
       id: id, kind: 'conserved', fig: { rx: r, coefs: coefs }, rxid: r.id,
       stem: 'Count the atoms in the picture. Does it obey the law of conservation of mass?',
       why: counts + '. ' + (off ? 'Atoms cannot ' + (off.right > off.left ? 'appear from nowhere' : 'vanish') + ', so this picture cannot be right.'
@@ -157,6 +190,12 @@ var Gen = (function () {
       if (t !== right && wrong.indexOf(t) < 0 && wrong.length < 3) wrong.push(t);
     });
     return finish({
+      no: function (t) {
+        if (t === say(row.right, row.left)) return 'Those are the two sides the wrong way round. Reactants are left of the arrow.';
+        if (big > 1 && t === say(row.left * big, row.right * big)) return 'That counts the atoms inside the ion. Count each whole ' + row.label + ' as one.';
+        if (row.left === row.right || t === say(row.left, row.left) || t === say(1, 1)) return 'The two sides are not the same yet. Look for a subscript outside the brackets.';
+        return 'Count the ' + row.label + ' on each side again. A subscript outside the brackets says how many.';
+      },
       id: id, kind: 'inventory', fig: null, rxid: r.id, ion: row.ion,
       stem: 'Start an inventory for ' + Chem.equation(r) + ' as it is written, before any coefficients. How many ' + row.name + ' ions, ' + row.label + ', are on each side?',
       why: row.label + ' is on both sides, so it is kept together as one row of the inventory. ' +
@@ -167,34 +206,34 @@ var Gen = (function () {
 
   /* fixed wording; the right answer is first here and never the longest */
   var RULES = [
-    { id: 'r-subscript', stem: 'To balance H₂ + O₂ → H₂O, a student changes H₂O to H₂O₂. Why is that not allowed?',
+    { id: 'r-subscript', n: ['A subscript cannot be changed at all, up or down.', 'Count them: H₂O₂ and H₂O both have 2 H atoms. The problem is what the substance is.', 'The order is not the problem. A subscript is never changed.'], stem: 'To balance H₂ + O₂ → H₂O, a student changes H₂O to H₂O₂. Why is that not allowed?',
       c: ['H₂O₂ is a different substance', 'A subscript can only be made smaller, never bigger', 'It puts too many hydrogen atoms in the products',
           'Coefficients must be changed before subscripts are'],
       why: 'A subscript is part of what the substance is: H₂O is water, H₂O₂ is hydrogen peroxide. Only coefficients, the number of particles, may change.' },
-    { id: 'r-coefficient', stem: 'What does the coefficient 3 in 3 CO₂ tell you?',
+    { id: 'r-coefficient', n: ['There is no subscript after C, so each molecule has 1 carbon atom.', 'Each molecule has 2 oxygen atoms: that is the subscript. The 3 is in front of the whole formula.', 'Each molecule is the same as always. The 3 counts something.'], stem: 'What does the coefficient 3 in 3 CO₂ tell you?',
       c: ['There are 3 CO₂ molecules', 'Each molecule has 3 carbon atoms in it', 'Each molecule has 3 oxygen atoms in it',
           'The molecule is 3 times as heavy as usual'],
       why: 'A coefficient counts whole particles: 3 CO₂ is three molecules, each one still 1 C and 2 O.' },
-    { id: 'r-mass', stem: 'A reaction runs in a sealed jar. How does the mass in the jar afterwards compare with the mass before?',
+    { id: 'r-mass', n: ['The reactants are used up, but their atoms are not gone. Where do they go?', 'New particles, but made of the atoms that were already there.', 'The number of molecules can change. The atoms in a sealed jar cannot.'], stem: 'A reaction runs in a sealed jar. How does the mass in the jar afterwards compare with the mass before?',
       c: ['The same: no atoms enter or leave', 'Less: the reactants are used up as it runs', 'More: new product particles have been made',
           'It depends on how many product molecules form'],
       why: 'The law of conservation of mass: a reaction only rearranges atoms. The same atoms are there before and after, so the mass is the same.' },
-    { id: 'r-same', stem: 'When an equation is balanced, what is the same on both sides of the arrow?',
+    { id: 'r-same', n: ['The substances themselves change, so their molecules cannot stay the same.', 'In 2 H₂ + O₂ → 2 H₂O the coefficients are 2, 1 and 2: not the same on both sides.', 'The formulas are different on each side, so the subscripts are too.'], stem: 'When an equation is balanced, what is the same on both sides of the arrow?',
       c: ['The number of atoms of each element', 'The number of molecules of each substance', 'The coefficients in front of the formulas',
           'The subscripts inside every one of the formulas'],
       why: 'Atoms are conserved, element by element. The number of molecules can change: 2 H₂ + O₂ (3 molecules) makes 2 H₂O (2 molecules).' },
-    { id: 'r-ion', stem: 'In P₄O₁₀ + H₂O → H₃PO₄, why can PO₄ not be a row of the inventory?',
+    { id: 'r-ion', n: ['It often is: when it is on both sides, it is one row.', 'Ten can be counted. Look at where PO₄ appears.', 'Brackets are only there when a formula has more than one of the ion. Look at where PO₄ appears.'], stem: 'In P₄O₁₀ + H₂O → H₃PO₄, why can PO₄ not be a row of the inventory?',
       c: ['PO₄ is on only one side', 'A polyatomic ion is never counted as one piece', 'P₄O₁₀ has too many oxygen atoms to count them',
           'Only an ion written inside brackets is kept together'],
       why: 'An ion is kept together only when it is in the reactants and in the products. Here the reactants have no PO₄, so P and O are counted atom by atom.' },
-    { id: 'r-lowest', stem: 'A student balances an equation as 4 H₂ + 2 O₂ → 4 H₂O. What should be done with it?',
+    { id: 'r-lowest', n: ['The atoms are conserved, but there is one more rule about the numbers.', 'A subscript is never changed. Look at the coefficients.', 'That would break it: the oxygen atoms would no longer match.'], stem: 'A student balances an equation as 4 H₂ + 2 O₂ → 4 H₂O. What should be done with it?',
       c: ['Divide every coefficient by 2', 'Nothing: every atom is conserved', 'Change the subscripts so that it reads 4, 2, 4',
           'Add one more O₂ so the reactants are even'],
       why: 'Every atom is conserved, but an equation is written with the lowest whole-number coefficients: 2 H₂ + O₂ → 2 H₂O.' }
   ];
   function ruleQ(id, rand) {
     var r = pick(RULES, rand);
-    return finish({ id: r.id, kind: 'rule', fig: null, stem: r.stem, why: r.why }, r.c[0], r.c.slice(1), rand);
+    return finish({ id: r.id, kind: 'rule', fig: null, stem: r.stem, why: r.why, no: function (t) { return r.n[r.c.indexOf(t) - 1]; } }, r.c[0], r.c.slice(1), rand);
   }
 
   /* ---------------------------------- questions of the classifying package */
@@ -202,10 +241,14 @@ var Gen = (function () {
   function typeNames(list) { return list.map(function (t) { return Chem.TYPES[t].name; }); }
   function others(t, rand, n) { return UI.shuffle(Chem.TYPE_ORDER.filter(function (x) { return x !== t; }), rand).slice(0, n); }
 
+  function typeNamed(name) { return Chem.TYPE_ORDER.filter(function (t) { return Chem.TYPES[t].name === name; })[0]; }
+  var NEED = { S: 'A synthesis has only one product.', D: 'A decomposition has only one reactant.', SR: 'A single replacement needs an element on its own on each side, each with a compound.',
+    DR: 'In a double replacement two compounds trade partners, and it is not an acid with a base.', C: 'A combustion needs a compound of carbon and hydrogen reacting with O₂.',
+    N: 'A neutralization needs an acid and a base.' };
   /* which type has this general form? */
   function formQ(id, rand) {
     var t = pick(['S', 'D', 'SR', 'DR'], rand);
-    return finish({ id: id, kind: 'form', fig: null, type: t,
+    return finish({ id: id, kind: 'form', fig: null, type: t, no: function (x) { var y = typeNamed(x); return x + ' has the form ' + Chem.TYPES[y].form + '. Compare it with the one in the question.'; },
       stem: 'Which type of reaction has the general form ' + Chem.TYPES[t].form + '?',
       why: Chem.TYPES[t].name + ': ' + Chem.TYPES[t].form + '. ' + Chem.TYPES[t].clue
     }, Chem.TYPES[t].name, typeNames(others(t, rand, 3)), rand);
@@ -217,6 +260,7 @@ var Gen = (function () {
     var right = pool.filter(function (r) { return r.type === t; })[0];
     var wrong = others(t, rand, 3).map(function (x) { return pool.filter(function (r) { return r.type === x; })[0]; });
     return finish({ id: id, kind: 'pick', fig: null, type: t, rxid: right.id,
+      no: function (x) { var r = wrong.filter(function (y) { return eq(y) === x; })[0]; return 'That one is a ' + Chem.TYPES[r.type].name.toLowerCase() + '. ' + Chem.TYPES[r.type].clue; },
       stem: 'Which of these is a ' + Chem.TYPES[t].name.toLowerCase() + ' reaction?',
       why: Chem.TYPES[t].clue + ' The others: ' + wrong.map(function (r) { return eq(r) + ' is a ' + Chem.TYPES[r.type].name.toLowerCase(); }).join('; ') + '.'
     }, eq(right), wrong.map(eq), rand);
@@ -226,31 +270,32 @@ var Gen = (function () {
     var list = small().filter(function (r) { return r.type && !r.lesson && avoid.indexOf(r.id) < 0; });
     var r = pick(list, rand);
     return finish({ id: id, kind: 'picture', fig: { rx: r, coefs: Chem.balance(r) }, type: r.type, rxid: r.id,
+      no: function (x) { return NEED[typeNamed(x)] + ' Count the kinds of substance in each box.'; },
       stem: 'What type of reaction does this picture show?',
       why: Chem.equation(r, Chem.balance(r)) + '. ' + Chem.TYPES[r.type].clue + ' That makes it a ' + Chem.TYPES[r.type].name.toLowerCase() + '.'
     }, Chem.TYPES[r.type].name, typeNames(others(r.type, rand, 3)), rand);
   }
   /* the teacher's tie-breaks; the right answer is first here and never the longest */
   var TYPE_RULES = [
-    { id: 't-neutral', type: 'N', stem: 'HCl + NaOH → NaCl + HOH: the partners trade places. What is this reaction called in this class?',
+    { id: 't-neutral', n: ['The partners do trade, but look at what the two reactants are: this pair has its own name.', 'There is no element on its own here.', 'There are two reactants, not one.'], type: 'N', stem: 'HCl + NaOH → NaCl + HOH: the partners trade places. What is this reaction called in this class?',
       c: ['Neutralization', 'Double replacement', 'Single replacement', 'Decomposition'],
       why: 'An acid and a base make a salt and water. The partners do trade, but acid + base gets its own name: neutralization.' },
-    { id: 't-burn', type: 'S', stem: '2 Mg + O₂ → 2 MgO: magnesium burns with a bright flame. What type of reaction is it?',
+    { id: 't-burn', n: ['It burns, but a combustion needs a compound of carbon and hydrogen. Count the products.', 'There are two reactants, not one.', 'A single replacement has two products.'], type: 'S', stem: '2 Sr + O₂ → 2 SrO: strontium burns with a red flame. What type of reaction is it?',
       c: ['Synthesis', 'Combustion', 'Decomposition', 'Single replacement'],
       why: 'There is only one product, so it is a synthesis. Combustion is kept for a compound of carbon and hydrogen making CO₂ and H₂O.' },
-    { id: 't-nitro', type: 'D', stem: 'C₃H₅(NO₃)₃ → CO₂ + H₂O + N₂ + O₂ (not balanced yet) makes CO₂ and H₂O. What type of reaction is it?',
+    { id: 't-soda', n: ['CO₂ and H₂O form, but nothing reacts with O₂. Count the reactants.', 'Two compounds have to trade partners. Count the reactants.', 'There is no element on its own. Count the reactants.'], type: 'D', stem: '2 NaHCO₃ → Na₂CO₃ + H₂O + CO₂: baking soda is heated and makes CO₂ and H₂O. What type of reaction is it?',
       c: ['Decomposition', 'Combustion', 'Double replacement', 'Single replacement'],
-      why: 'There is only one reactant, so it is a decomposition. Nothing reacts with O₂ here: oxygen is a product.' },
-    { id: 't-one-product', type: 'S', stem: 'What does every synthesis reaction have?',
+      why: 'There is only one reactant, so it is a decomposition. Nothing reacts with O₂ here, so it is not a combustion.' },
+    { id: 't-one-product', n: ['Often, but compounds can join too: N₂O₅ + H₂O.', 'Not always: H₂ + Cl₂ has no oxygen.', 'The state does not matter: water vapour forms in a synthesis too.'], type: 'S', stem: 'What does every synthesis reaction have?',
       c: ['One product', 'Two elements as the reactants', 'Oxygen as one of the reactants', 'A product that is a solid'],
       why: 'Synthesis: however many reactants, and whether they are elements or compounds, they join into one product.' },
-    { id: 't-one-reactant', type: 'D', stem: 'What does every decomposition reaction have?',
+    { id: 't-one-reactant', n: ['Not always: baking soda breaks into three compounds.', 'Not always. What the products are does not decide it.', 'Heat often helps, but it does not decide the type.'], type: 'D', stem: 'What does every decomposition reaction have?',
       c: ['One reactant', 'Two elements as the products', 'Oxygen as one of the products', 'Heat written over the arrow'],
       why: 'Decomposition: one reactant breaks into two or more products, which may be elements or compounds.' }
   ];
   function typeRuleQ(id, rand) {
     var r = pick(TYPE_RULES, rand);
-    return finish({ id: r.id, kind: 'rule', fig: null, stem: r.stem, why: r.why, type: r.type }, r.c[0], r.c.slice(1), rand);
+    return finish({ id: r.id, kind: 'rule', fig: null, stem: r.stem, why: r.why, type: r.type, no: function (t) { return r.n[r.c.indexOf(t) - 1]; } }, r.c[0], r.c.slice(1), rand);
   }
   function quizTypes(seed) {
     var rand = UI.rng(seed ^ 0x2545f491), out = [];
@@ -276,7 +321,7 @@ var Gen = (function () {
     return (quizCache[seed] = out);
   }
 
-  return { PLAN: PLAN, QUIZ: QUIZ, CLASSIFY: CLASSIFY, CORE: CORE, typedPool: typedPool, TYPE_RULES: TYPE_RULES, COUNT: PLAN.reduce(function (t, p) { return t + p[1]; }, 0), set: set, quiz: quiz, pool: pool,
+  return { PLAN: PLAN, QUIZ: QUIZ, CLASSIFY: CLASSIFY, CORE: CORE, typedPool: typedPool, TYPE_RULES: TYPE_RULES, LESSON: LESSON, SEEN: SEEN, COUNT: PLAN.reduce(function (t, p) { return t + p[1]; }, 0), set: set, quiz: quiz, pool: pool,
            RULES: RULES, ionList: ionList, COUNT_PLAIN: COUNT_PLAIN, COUNT_BRACKET: COUNT_BRACKET, countQ: countQ, small: small };
 })();
 

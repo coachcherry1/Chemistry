@@ -23,8 +23,6 @@ Each student gets 6 graded questions and 10 graded equations (3 easy, 4 medium, 
 
 **Balancing and polyatomic ions** (the inventory is shown for the equation as written, reactants | row | products)
 
-- Balance it: water: 2 H₂ + O₂ → 2 H₂O
-  - Inventory: 2 | H | 2; 2 | O | 1
 - Balance it: ammonia: N₂ + 3 H₂ → 2 NH₃
   - Inventory: 2 | N | 1; 2 | H | 3
 - Balance it: burning methane: CH₄ + 2 O₂ → CO₂ + 2 H₂O
@@ -43,13 +41,11 @@ Each student gets 6 graded questions and 10 graded equations (3 easy, 4 medium, 
 
 ## Graded equations: the pool
 
-### Easy (3 of 20 per student)
+### Easy (3 of 16 per student)
 
 | Unbalanced | Balanced | Coefficients | Inventory rows |
 | --- | --- | --- | --- |
-| H₂ + Cl₂ → HCl | H₂ + Cl₂ → 2 HCl | 1, 1, 2 | H, Cl |
 | Na + Cl₂ → NaCl | 2 Na + Cl₂ → 2 NaCl | 2, 1, 2 | Na, Cl |
-| Mg + O₂ → MgO | 2 Mg + O₂ → 2 MgO | 2, 1, 2 | Mg, O |
 | K + Br₂ → KBr | 2 K + Br₂ → 2 KBr | 2, 1, 2 | K, Br |
 | Li + F₂ → LiF | 2 Li + F₂ → 2 LiF | 2, 1, 2 | Li, F |
 | Ca + O₂ → CaO | 2 Ca + O₂ → 2 CaO | 2, 1, 2 | Ca, O |
@@ -58,19 +54,17 @@ Each student gets 6 graded questions and 10 graded equations (3 easy, 4 medium, 
 | CO + O₂ → CO₂ | 2 CO + O₂ → 2 CO₂ | 2, 1, 2 | C, O |
 | SO₂ + O₂ → SO₃ | 2 SO₂ + O₂ → 2 SO₃ | 2, 1, 2 | S, O |
 | NO + O₂ → NO₂ | 2 NO + O₂ → 2 NO₂ | 2, 1, 2 | N, O |
-| H₂O₂ → H₂O + O₂ | 2 H₂O₂ → 2 H₂O + O₂ | 2, 2, 1 | H, O |
 | HgO → Hg + O₂ | 2 HgO → 2 Hg + O₂ | 2, 2, 1 | Hg, O |
 | H₂O → H₂ + O₂ | 2 H₂O → 2 H₂ + O₂ | 2, 2, 1 | H, O |
 | N₂O₅ + H₂O → HNO₃ | N₂O₅ + H₂O → 2 HNO₃ | 1, 1, 2 | N, O, H |
 | NH₄NO₃ → N₂O + H₂O | NH₄NO₃ → N₂O + 2 H₂O | 1, 1, 2 | N, H, O |
-| Zn + HCl → ZnCl₂ + H₂ | Zn + 2 HCl → ZnCl₂ + H₂ | 1, 2, 1, 1 | Zn, H, Cl |
 | Mg + HCl → MgCl₂ + H₂ | Mg + 2 HCl → MgCl₂ + H₂ | 1, 2, 1, 1 | Mg, H, Cl |
 | Mg + AgNO₃ → Mg(NO₃)₂ + Ag | Mg + 2 AgNO₃ → Mg(NO₃)₂ + 2 Ag | 1, 2, 1, 2 | Mg, Ag, NO₃ |
 | Na₂SO₄ + BaCl₂ → BaSO₄ + NaCl | Na₂SO₄ + BaCl₂ → BaSO₄ + 2 NaCl | 1, 1, 1, 2 | Na, SO₄, Ba, Cl |
 
 \* the atoms of that element that are not inside a kept ion.
 
-### Medium (4 of 24 per student)
+### Medium (4 of 26 per student)
 
 | Unbalanced | Balanced | Coefficients | Inventory rows |
 | --- | --- | --- | --- |
@@ -90,6 +84,8 @@ Each student gets 6 graded questions and 10 graded equations (3 easy, 4 medium, 
 | Al₂(SO₄)₃ → Al₂O₃ + SO₃ | Al₂(SO₄)₃ → Al₂O₃ + 3 SO₃ | 1, 1, 3 | Al, S, O |
 | CuCl₂ + NaOH → Cu(OH)₂ + NaCl | CuCl₂ + 2 NaOH → Cu(OH)₂ + 2 NaCl | 1, 2, 1, 2 | Cu, Cl, Na, OH |
 | HNO₃ + Ca(OH)₂ → Ca(NO₃)₂ + HOH | 2 HNO₃ + Ca(OH)₂ → Ca(NO₃)₂ + 2 HOH | 2, 1, 1, 2 | H*, NO₃, Ca, OH |
+| KOH + H₂SO₄ → K₂SO₄ + HOH | 2 KOH + H₂SO₄ → K₂SO₄ + 2 HOH | 2, 1, 1, 2 | K, OH, H*, SO₄ |
+| Mg(OH)₂ + HCl → MgCl₂ + HOH | Mg(OH)₂ + 2 HCl → MgCl₂ + 2 HOH | 1, 2, 1, 2 | Mg, OH, H*, Cl |
 | AgNO₃ + CaCl₂ → AgCl + Ca(NO₃)₂ | 2 AgNO₃ + CaCl₂ → 2 AgCl + Ca(NO₃)₂ | 2, 1, 2, 1 | Ag, NO₃, Ca, Cl |
 | Pb(NO₃)₂ + KI → PbI₂ + KNO₃ | Pb(NO₃)₂ + 2 KI → PbI₂ + 2 KNO₃ | 1, 2, 1, 2 | Pb, NO₃, K, I |
 | Ca(OH)₂ + HCl → CaCl₂ + HOH | Ca(OH)₂ + 2 HCl → CaCl₂ + 2 HOH | 1, 2, 1, 2 | Ca, OH, H*, Cl |
@@ -149,7 +145,7 @@ Each student gets 6 graded questions and 10 graded equations (3 easy, 4 medium, 
 - In P₄O₁₀ + H₂O → H₃PO₄, why can PO₄ not be a row of the inventory? **PO₄ is on only one side.** An ion is kept together only when it is in the reactants and in the products. Here the reactants have no PO₄, so P and O are counted atom by atom.
 - A student balances an equation as 4 H₂ + 2 O₂ → 4 H₂O. What should be done with it? **Divide every coefficient by 2.** Every atom is conserved, but an equation is written with the lowest whole-number coefficients: 2 H₂ + O₂ → 2 H₂O.
 
-**Is the picture conserved?** (two per student: one conserved, one with exactly one element off). The pictures are drawn from: 2 H₂ + O₂ → 2 H₂O; N₂ + 3 H₂ → 2 NH₃; CH₄ + 2 O₂ → CO₂ + 2 H₂O; H₂ + Cl₂ → 2 HCl; 2 Na + Cl₂ → 2 NaCl; 2 Mg + O₂ → 2 MgO; 2 K + Br₂ → 2 KBr; 2 Li + F₂ → 2 LiF; 2 Ca + O₂ → 2 CaO; 2 Cu + O₂ → 2 CuO; N₂ + O₂ → 2 NO; 2 CO + O₂ → 2 CO₂; 2 SO₂ + O₂ → 2 SO₃; 2 NO + O₂ → 2 NO₂; 2 H₂O₂ → 2 H₂O + O₂; 2 HgO → 2 Hg + O₂; 2 H₂O → 2 H₂ + O₂; N₂O₅ + H₂O → 2 HNO₃; NH₄NO₃ → N₂O + 2 H₂O; Zn + 2 HCl → ZnCl₂ + H₂; Mg + 2 HCl → MgCl₂ + H₂; 2 Al + 3 Cl₂ → 2 AlCl₃; 3 Mg + N₂ → Mg₃N₂; P₄ + 5 O₂ → P₄O₁₀; 2 KClO₃ → 2 KCl + 3 O₂; 2 KNO₃ → 2 KNO₂ + O₂; 2 N₂O₅ → 4 NO₂ + O₂; 2 Na + 2 H₂O → 2 NaOH + H₂; Cl₂ + 2 KI → 2 KCl + I₂; Al₂(SO₄)₃ → Al₂O₃ + 3 SO₃. A conserved picture may show every coefficient doubled: it is still conserved.
+**Is the picture conserved?** (two per student: one conserved, one with exactly one element off). The pictures are drawn from: 2 H₂ + O₂ → 2 H₂O; N₂ + 3 H₂ → 2 NH₃; CH₄ + 2 O₂ → CO₂ + 2 H₂O; 2 Na + Cl₂ → 2 NaCl; 2 K + Br₂ → 2 KBr; 2 Li + F₂ → 2 LiF; 2 Ca + O₂ → 2 CaO; 2 Cu + O₂ → 2 CuO; N₂ + O₂ → 2 NO; 2 CO + O₂ → 2 CO₂; 2 SO₂ + O₂ → 2 SO₃; 2 NO + O₂ → 2 NO₂; 2 HgO → 2 Hg + O₂; 2 H₂O → 2 H₂ + O₂; N₂O₅ + H₂O → 2 HNO₃; NH₄NO₃ → N₂O + 2 H₂O; Mg + 2 HCl → MgCl₂ + H₂; 2 Al + 3 Cl₂ → 2 AlCl₃; 3 Mg + N₂ → Mg₃N₂; P₄ + 5 O₂ → P₄O₁₀; 2 KClO₃ → 2 KCl + 3 O₂; 2 KNO₃ → 2 KNO₂ + O₂; 2 N₂O₅ → 4 NO₂ + O₂; 2 Na + 2 H₂O → 2 NaOH + H₂; Cl₂ + 2 KI → 2 KCl + I₂; Al₂(SO₄)₃ → Al₂O₃ + 3 SO₃. A conserved picture may show every coefficient doubled: it is still conserved.
 
 **Starting an inventory** (one per student): how many of a polyatomic ion are on each side of the equation as written.
 
@@ -159,6 +155,7 @@ Each student gets 6 graded questions and 10 graded equations (3 easy, 4 medium, 
 - CuCl₂ + NaOH → Cu(OH)₂ + NaCl: OH **1 in the reactants, 2 in the products**
 - HNO₃ + Ca(OH)₂ → Ca(NO₃)₂ + HOH: NO₃ **1 in the reactants, 2 in the products**
 - HNO₃ + Ca(OH)₂ → Ca(NO₃)₂ + HOH: OH **2 in the reactants, 1 in the products**
+- Mg(OH)₂ + HCl → MgCl₂ + HOH: OH **2 in the reactants, 1 in the products**
 - AgNO₃ + CaCl₂ → AgCl + Ca(NO₃)₂: NO₃ **1 in the reactants, 2 in the products**
 - Pb(NO₃)₂ + KI → PbI₂ + KNO₃: NO₃ **2 in the reactants, 1 in the products**
 - Ca(OH)₂ + HCl → CaCl₂ + HOH: OH **2 in the reactants, 1 in the products**
@@ -187,33 +184,33 @@ Each student gets 6 graded questions and 10 graded equations (3 easy, 4 medium, 
    - Each molecule has 3 carbon atoms in it
    - **There are 3 CO₂ molecules**
    - Each molecule has 3 oxygen atoms in it
-3. Count the atoms in the picture. Does it obey the law of conservation of mass? (picture: Al₂(SO₄)₃ → Al₂O₃ + 3 SO₃)
-   - No: the number of aluminum atoms changes
-   - No: the number of oxygen atoms changes
-   - No: the number of sulfur atoms changes
-   - **Yes: every atom is conserved**
-4. How many oxygen atoms are in 2 Al(OH)₃?
-   - 3
-   - 1
-   - 2
-   - **6**
-5. Count the atoms in the picture. Does it obey the law of conservation of mass? (picture: 2 NO + 2 O₂ → 2 NO₂)
-   - Yes: every atom is conserved
-   - **No: the number of oxygen atoms changes**
+3. Count the atoms in the picture. Does it obey the law of conservation of mass? (picture: 2 N₂O₅ + 2 H₂O → 4 HNO₃)
    - No: the number of nitrogen atoms changes
-6. Start an inventory for Ca(OH)₂ + HCl → CaCl₂ + HOH as it is written, before any coefficients. How many hydroxide ions, OH, are on each side?
-   - 1 in the reactants, 2 in the products
-   - 3 in the reactants, 2 in the products
-   - **2 in the reactants, 1 in the products**
+   - No: the number of oxygen atoms changes
+   - No: the number of hydrogen atoms changes
+   - **Yes: every atom is conserved**
+4. How many oxygen atoms are in 2 Ca(NO₃)₂?
+   - 6
+   - 8
+   - 3
+   - **12**
+5. Count the atoms in the picture. Does it obey the law of conservation of mass? (picture: N₂ + 2 H₂ → 2 NH₃)
+   - Yes: every atom is conserved
+   - No: the number of nitrogen atoms changes
+   - **No: the number of hydrogen atoms changes**
+6. Start an inventory for Mg + AgNO₃ → Mg(NO₃)₂ + Ag as it is written, before any coefficients. How many nitrate ions, NO₃, are on each side?
    - 1 in the reactants, 1 in the products
+   - **1 in the reactants, 2 in the products**
+   - 3 in the reactants, 6 in the products
+   - 2 in the reactants, 1 in the products
 
-1. 2 NO + O₂ → 2 NO₂
-2. NH₄NO₃ → N₂O + 2 H₂O
-3. 2 HgO → 2 Hg + O₂
-4. 2 AgNO₃ + CaCl₂ → 2 AgCl + Ca(NO₃)₂
-5. 6 Li + N₂ → 2 Li₃N
-6. P₄ + 5 O₂ → P₄O₁₀
-7. C₂H₄ + 3 O₂ → 2 CO₂ + 2 H₂O
-8. H₃PO₄ + 3 NaOH → Na₃PO₄ + 3 HOH
-9. PCl₅ + 4 H₂O → H₃PO₄ + 5 HCl
-10. 4 NH₃ + 5 O₂ → 4 NO + 6 H₂O
+1. 2 K + Br₂ → 2 KBr
+2. 2 H₂O → 2 H₂ + O₂
+3. Mg + 2 HCl → MgCl₂ + H₂
+4. 2 HNO₃ + Ca(OH)₂ → Ca(NO₃)₂ + 2 HOH
+5. Al₂(SO₄)₃ → Al₂O₃ + 3 SO₃
+6. 6 Li + N₂ → 2 Li₃N
+7. CuCl₂ + 2 NaOH → Cu(OH)₂ + 2 NaCl
+8. 4 NH₃ + 5 O₂ → 4 NO + 6 H₂O
+9. 3 Fe + 4 H₂O → Fe₃O₄ + 4 H₂
+10. 2 C₂H₆ + 7 O₂ → 4 CO₂ + 6 H₂O

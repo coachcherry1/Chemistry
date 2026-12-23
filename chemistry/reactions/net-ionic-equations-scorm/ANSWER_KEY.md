@@ -32,7 +32,7 @@ student's set, open `src/index.html?step=set&seed=<n>&problem=<1 to 8>&done` (or
 **Watch it happen** (a prediction, then the beaker):
 
 - Silver nitrate + sodium chloride: Na⁺ and NO₃⁻. The spectators are in the solution before and after. The net ionic equation is what is left: Ag⁺(aq) + Cl⁻(aq) → AgCl(s).
-- Hydrochloric acid + sodium hydroxide: Water, HOH. Every strong acid with every strong base: H⁺(aq) + OH⁻(aq) → HOH(l). Na⁺ and Cl⁻ are spectators.
+- Hydrochloric acid + sodium hydroxide: Water, HOH. A strong acid with a strong base makes water. NaCl is soluble, so Na⁺ and Cl⁻ are spectators and the water is all that changes: H⁺(aq) + OH⁻(aq) → HOH(l).
 - Potassium chloride + sodium nitrate: Nothing happens: all four ions keep moving. If no solid and no water form, every ion is a spectator. Everything cancels: no reaction.
 
 **Worked on the five steps:**

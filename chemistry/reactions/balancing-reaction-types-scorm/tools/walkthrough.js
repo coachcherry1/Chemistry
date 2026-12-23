@@ -74,6 +74,33 @@ const fakeLMS = () => {
   const stepId = () => page.evaluate(() => App.STEPS[App.state().step].id);
   const say = () => page.textContent('#feedback');
   const fb = (sel) => page.evaluate((s) => { const all = document.querySelectorAll((s || '') + ' .fb.show'); return all.length ? all[all.length - 1].textContent : ''; }, sel);
+  /* ---- a missed question: struck out with its reason, not answered for the student; it survives a reload; then put right */
+  async function secondTry(q, i) {
+    const wrong = (q.right + 1) % q.n;
+    for (const when of ['', ' after a reload']) {
+      expect(/^Not this one/.test(await fb('.quiz')) && /Try again/.test(await fb('.quiz')) && !/undefined|null/.test(await fb('.quiz')), 'q' + i + when + ': the reason for the wrong choice: ' + await fb('.quiz'));
+      expect(await page.locator('.quiz .choice.struck').count() === 1 && await page.locator('.quiz .choice').nth(wrong).isDisabled() && await page.locator('.quiz .choice.right').count() === 0, 'q' + i + when + ': a wrong choice should be struck out and the right one not shown');
+      expect(await page.isDisabled('.quiz .submit-answer') && !(await page.isVisible('.quiz .quiz-next')), 'q' + i + when + ': the student should have to answer again');
+      if (!when) { await snap('second-try'); await page.reload(); await page.click('.screen-box .primary'); }
+    }
+    await page.locator('.quiz .choice').nth(q.right).click();
+    await page.click('.quiz .submit-answer');
+    expect(/^Right/.test(await fb('.quiz')) && await page.locator('.quiz .choice.right').count() === 1, 'q' + i + ': put right: ' + await fb('.quiz'));
+    expect((await page.evaluate((k) => App.state().q.a[k].ok, i)) === 0, 'q' + i + ': only the first answer counts');
+  }
+  /* ---- a worked example: every step shown, Next opens at the end */
+  async function workedExample(id, pic) {
+    expect(await stepId() === id && await page.evaluate(() => document.getElementById('next').disabled), id + ': the worked example, Next closed');
+    const n = await page.evaluate(() => (Array.isArray(Steps.WORKED) ? Steps.WORKED : Steps.WORKED[CONFIG.classify ? 'type' : 'water']).length);
+    for (let k = 1; k <= n; k++) {
+      expect(await page.locator('.worked-lines li').count() === k, id + ': step ' + k);
+      if (k < n) await page.click('.worked-next');
+    }
+    expect(await page.locator(pic).count() >= 1, id + ': its picture');
+    await page.waitForTimeout(150);
+    await snap('worked');
+    await next();
+  }
   async function next() {
     const id = await stepId();
     const ok = await page.waitForFunction(() => !document.getElementById('next').disabled, null, { timeout: 4000 }).then(() => true, () => false);
@@ -159,6 +186,7 @@ const fakeLMS = () => {
     }
     await next();
 
+    await workedExample('example', '.worked .inv-row');
     /* ---- which type? */
     const sort = await page.evaluate(() => Steps.SORT.map((id) => Rx.get(id).type));
     for (let i = 0; i < sort.length; i++) {
@@ -166,6 +194,7 @@ const fakeLMS = () => {
       await page.click('.panel .types .type-btn[data-type="' + t + '"]');
       expect(new RegExp(i === 0 ? 'Not that one' : 'Right').test(await fb()), 'sort ' + i + ': feedback ' + await fb());
       expect(await page.locator('.panel .types .type-btn.right').count() === 1, 'sort ' + i + ': the right type should be shown');
+      expect(await page.locator('.sort-pic .pbox svg').count() === 2, 'sort ' + i + ': the reaction should be drawn after the answer');
       if (i === 7) await snap('sort');
       if (i < sort.length - 1) await page.click('.panel .btnrow .primary');
     }
@@ -203,7 +232,8 @@ const fakeLMS = () => {
       expect((await page.evaluate(() => App.state().q.a.length)) === i, 'q' + i + ': a click must only select');
       if (!miss) await page.locator('.quiz .choice').nth(q.right).click();
       await page.click('.quiz .submit-answer');
-      expect(new RegExp(miss ? 'Not this time' : 'Right').test(await fb('.quiz')), 'q' + i + ': feedback');
+      if (miss) await secondTry(q, i);
+      expect(/^Right/.test(await fb('.quiz')), 'q' + i + ': feedback');
       if (!miss) wantRight++;
       if (i === 3) await snap('question');
       if (i === 1) {
@@ -294,10 +324,11 @@ const fakeLMS = () => {
   }
   await next();
 
+  await workedExample('first', '.worked .inv-row');
   /* ---- the lesson benches: Part 3, then polyatomic ions */
-  const hows = ['buttons', 'keys', 'type', 'type', 'buttons', 'type', 'type'];
+  const hows = ['buttons', 'keys', 'type', 'buttons', 'type', 'type'];
   const benchSteps = await page.evaluate(() => App.STEPS.filter((s) => s.kind === 'bench').map((s) => ({ id: s.id, rx: s.rx, typed: !!s.typed, ask: s.ask ? s.ask.c.map((c) => !!c.ok) : null })));
-  expect(benchSteps.map((s) => s.id).join() === 'first,second,third,strategy,ions,split,mixed', 'the lesson benches: ' + benchSteps.map((s) => s.id).join());
+  expect(benchSteps.map((s) => s.id).join() === 'second,third,strategy,ions,split,mixed', 'the lesson benches: ' + benchSteps.map((s) => s.id).join());
   for (let b = 0; b < benchSteps.length; b++) {
     const bs = benchSteps[b], id = await stepId();
     expect(id === bs.id, 'expected step ' + bs.id + ', on ' + id);
@@ -333,7 +364,7 @@ const fakeLMS = () => {
       expect(await page.locator('.bench .halo[data-ion="OH"]').count() === 2 && await page.locator('.bench .halo[data-ion="SO4"]').count() === 2, 'mixed: OH and SO4 should be outlined on both sides');
     }
     if (id === 'ions') expect(await page.locator('.bench .halo[data-ion="PO4"]').count() === 3 && await page.locator('.bench .halo[data-ion="C2H3O2"]').count() === 3, 'ions: every PO4 and C2H3O2 should be outlined');
-    if (id === 'first') expect(await page.locator('.bench .halo').count() === 0, 'first: nothing to outline');
+    if (id === 'second') expect(await page.locator('.bench .halo').count() === 0, 'second: nothing to outline');
     if (id === 'split') expect(!/PO₄/.test(await page.textContent('.bench .inv')), 'split: PO₄ must not be a row');
     await check();
     expect(/Not balanced yet/.test(await fb('.bench')), id + ': all 1s should not be balanced: ' + await fb('.bench'));
@@ -365,8 +396,9 @@ const fakeLMS = () => {
     if (!miss) await page.locator('.quiz .choice').nth(q.right).click();
     if (i === 2) await snap('question');
     await page.click('.quiz .submit-answer');
+    if (miss) await secondTry(q, i);
     expect(await page.locator('.quiz .submit-answer').count() === 0, 'q' + i + ': Submit answer should go away once used');
-    expect(new RegExp(miss ? 'Not this time' : 'Right').test(await fb('.quiz')), 'q' + i + ': feedback');
+    expect(/^Right/.test(await fb('.quiz')), 'q' + i + ': feedback');
     if (!miss) wantRight++;
     if (i === 2) {
       await page.reload();

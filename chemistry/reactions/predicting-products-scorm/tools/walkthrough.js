@@ -71,6 +71,33 @@ const fakeLMS = () => {
   }
   const stepId = () => page.evaluate(() => App.STEPS[App.state().step].id);
   const fb = (sel) => page.evaluate((s) => { const all = document.querySelectorAll((s || '') + ' .fb.show'); return all.length ? all[all.length - 1].textContent : ''; }, sel);
+  /* ---- a missed question: struck out with its reason, not answered for the student; it survives a reload; then put right */
+  async function secondTry(q, i) {
+    const wrong = (q.right + 1) % q.n;
+    for (const when of ['', ' after a reload']) {
+      expect(/^Not this one/.test(await fb('.quiz')) && /Try again/.test(await fb('.quiz')) && !/undefined|null/.test(await fb('.quiz')), 'q' + i + when + ': the reason for the wrong choice: ' + await fb('.quiz'));
+      expect(await page.locator('.quiz .choice.struck').count() === 1 && await page.locator('.quiz .choice').nth(wrong).isDisabled() && await page.locator('.quiz .choice.right').count() === 0, 'q' + i + when + ': a wrong choice should be struck out and the right one not shown');
+      expect(await page.isDisabled('.quiz .submit-answer') && !(await page.isVisible('.quiz .quiz-next')), 'q' + i + when + ': the student should have to answer again');
+      if (!when) { await snap('second-try'); await page.reload(); await page.click('.screen-box .primary'); }
+    }
+    await page.locator('.quiz .choice').nth(q.right).click();
+    await page.click('.quiz .submit-answer');
+    expect(/^Right/.test(await fb('.quiz')) && await page.locator('.quiz .choice.right').count() === 1, 'q' + i + ': put right: ' + await fb('.quiz'));
+    expect((await page.evaluate((k) => App.state().q.a[k].ok, i)) === 0, 'q' + i + ': only the first answer counts');
+  }
+  /* ---- a worked example: every step shown, Next opens at the end */
+  async function workedExample(id, pic) {
+    expect(await stepId() === id && await page.evaluate(() => document.getElementById('next').disabled), id + ': the worked example, Next closed');
+    const n = await page.evaluate(() => (Array.isArray(Steps.WORKED) ? Steps.WORKED : Steps.WORKED[CONFIG.classify ? 'type' : 'water']).length);
+    for (let k = 1; k <= n; k++) {
+      expect(await page.locator('.worked-lines li').count() === k, id + ': step ' + k);
+      if (k < n) await page.click('.worked-next');
+    }
+    expect(await page.locator(pic).count() >= 1, id + ': its picture');
+    await page.waitForTimeout(150);
+    await snap('worked');
+    await next();
+  }
   async function next() {
     const id = await stepId();
     const ok = await page.waitForFunction(() => !document.getElementById('next').disabled, null, { timeout: 4000 }).then(() => true, () => false);
@@ -223,29 +250,15 @@ const fakeLMS = () => {
   expect(await page.locator('.ref .series li').count() === 25 && await page.locator('.ref .series li.tier-water').count() === 8 && /cold water/.test(await page.textContent('.ref .tier-key')), 'the activity series, with what reacts with water, should be beside the drill');
   await drill(await page.evaluate(() => Steps.WILLIT.map((w) => Gen.make(w[0], w[1]).reacts)), 'willit');
   await watch('plate', 'Copper ions become copper atoms');
-  /* Al + CuCl2: subscripts copied from the reactant, then right */
-  let p = await prob();
-  expect(p.id === 'Al+CuCl2', 'sr1 should be Al + CuCl2');
-  await doRung(p, false);
-  await build('c0', 'Al', 'Cl', 1, 2);
-  await page.click('.ion-btn[data-el="Cu2"]');
-  await check();
-  expect(/charges must cancel/.test(await fb('.ladder')), 'sr1: AlCl2 should be told the charges do not cancel: ' + await fb('.ladder'));
-  await build('c0', 'Al', 'Cl', 1, 3);
-  await check();
-  expect(/single atoms/.test(await fb('.ladder')), 'sr1: Cu2 should be corrected: ' + await fb('.ladder'));
-  await page.click('.ion-btn[data-el="Cu"]');
-  await check();
-  expect((await rung()) === 'balance' && !/\((s|aq)\)/.test(await page.textContent('.ladder .given')), 'sr1: a single replacement has no states step and no state symbols');
-  expect(await page.locator('.ladder.wide').count() === 1 && await page.locator('.bench .inv-row').count() > 0, 'sr1: the balancing bench with its inventory');
-  await doRung(p, true);
-  expect(await page.locator('.ladder .scene-svg').count() === 1, 'sr1: the finished problem should show its picture');
-  await page.waitForTimeout(150);
-  await snap('sr1-done');
-  await next();
+  await workedExample('sr1', '.worked .scene-svg');
+  let p;
   /* Mg + HCl: H instead of H2 */
   p = await prob();
   await doRung(p, false);
+  await build('c0', 'Mg', 'Cl', 1, 1);
+  await page.click('.ion-btn[data-el="H"]');
+  await check();
+  expect(/charges must cancel/.test(await fb('.ladder')), 'sr2: MgCl should be told the charges do not cancel: ' + await fb('.ladder'));
   await build('c0', 'Mg', 'Cl', 1, 2);
   await page.click('.ion-btn[data-el="H"]');
   await check();
@@ -266,6 +279,22 @@ const fakeLMS = () => {
   expect(!nr.p.reacts && /no reaction/.test(await page.textContent('.final-eq')), 'dr2 should end with no reaction');
   await next();
 
+  /* ---- the rules from memory: no reference, a wrong choice is struck out and tried again */
+  expect(await stepId() === 'rules' && await page.locator('.ref').count() === 0, 'the rules, with no tables on screen');
+  const rl = await page.evaluate(() => Steps.RULES.map((r) => ({ ok: r.c.filter((c) => c.ok)[0].t, no: r.c.filter((c) => !c.ok)[0].t })));
+  for (let i = 0; i < rl.length; i++) {
+    if (i < 2) {
+      await page.locator('.choice', { hasText: rl[i].no }).click();
+      expect(/Try again/.test(await fb()) && await page.locator('.choice.struck').count() === 1 && await page.locator('.choice.right').count() === 0, 'rule ' + i + ': a wrong choice should be struck out, without the answer');
+    }
+    await page.locator('.choice', { hasText: rl[i].ok }).click();
+    expect(/^Right/.test(await fb()), 'rule ' + i + ': ' + await fb());
+    if (i === 1) await snap('rules');
+    if (i < rl.length - 1) await page.click('.rule-next');
+  }
+  await next();
+  expect(!/replaces any/.test(await page.textContent('.ref')), 'the graded part should not show how to use the series');
+
   /* ---- graded questions */
   expect(await stepId() === 'quiz', 'the questions should follow the lesson');
   const qs = await page.evaluate(() => App.questions().map((q) => ({ right: q.right, n: q.choices.length })));
@@ -278,6 +307,7 @@ const fakeLMS = () => {
     expect((await page.evaluate(() => App.state().q.a.length)) === i, 'q' + i + ': a click must only select');
     if (!miss) await page.locator('.quiz .choice').nth(q.right).click();
     await page.click('.quiz .submit-answer');
+    if (miss) await secondTry(q, i);
     expect(await page.locator('.quiz .submit-answer').count() === 0, 'q' + i + ': Submit answer should go away once used');
     if (!miss) wantRight++;
     items++;

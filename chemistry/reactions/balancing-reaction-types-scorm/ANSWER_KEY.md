@@ -31,7 +31,7 @@ Each student gets 4 graded questions and 10 graded reactions, each balanced and 
 **Which type?**
 
 1. 2 KClO₃ → 2 KCl + 3 O₂: **Decomposition**
-2. Cl₂ + 2 KI → 2 KCl + I₂: **Single replacement**
+2. Mg + 2 AgNO₃ → Mg(NO₃)₂ + 2 Ag: **Single replacement**
 3. 2 Cu + O₂ → 2 CuO: **Synthesis**
 4. Al₂(SO₄)₃ + 3 BaCl₂ → 3 BaSO₄ + 2 AlCl₃: **Double replacement**
 5. C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O: **Combustion**
@@ -41,58 +41,50 @@ Each student gets 4 graded questions and 10 graded reactions, each balanced and 
 
 ## Graded reactions: the pool
 
-### Synthesis (17)
+### Synthesis (14)
 
 | Unbalanced | Balanced | Coefficients | Level |
 | --- | --- | --- | --- |
 | H₂ + Cl₂ → HCl | H₂ + Cl₂ → 2 HCl | 1, 1, 2 | Easy |
 | Na + Cl₂ → NaCl | 2 Na + Cl₂ → 2 NaCl | 2, 1, 2 | Easy |
-| Mg + O₂ → MgO | 2 Mg + O₂ → 2 MgO | 2, 1, 2 | Easy |
 | K + Br₂ → KBr | 2 K + Br₂ → 2 KBr | 2, 1, 2 | Easy |
 | Li + F₂ → LiF | 2 Li + F₂ → 2 LiF | 2, 1, 2 | Easy |
 | Ca + O₂ → CaO | 2 Ca + O₂ → 2 CaO | 2, 1, 2 | Easy |
-| Cu + O₂ → CuO | 2 Cu + O₂ → 2 CuO | 2, 1, 2 | Easy |
 | N₂ + O₂ → NO | N₂ + O₂ → 2 NO | 1, 1, 2 | Easy |
 | CO + O₂ → CO₂ | 2 CO + O₂ → 2 CO₂ | 2, 1, 2 | Easy |
 | SO₂ + O₂ → SO₃ | 2 SO₂ + O₂ → 2 SO₃ | 2, 1, 2 | Easy |
 | NO + O₂ → NO₂ | 2 NO + O₂ → 2 NO₂ | 2, 1, 2 | Easy |
-| N₂O₅ + H₂O → HNO₃ | N₂O₅ + H₂O → 2 HNO₃ | 1, 1, 2 | Easy |
 | Al + Cl₂ → AlCl₃ | 2 Al + 3 Cl₂ → 2 AlCl₃ | 2, 3, 2 | Medium |
 | Al + O₂ → Al₂O₃ | 4 Al + 3 O₂ → 2 Al₂O₃ | 4, 3, 2 | Medium |
 | Mg + N₂ → Mg₃N₂ | 3 Mg + N₂ → Mg₃N₂ | 3, 1, 1 | Medium |
 | Li + N₂ → Li₃N | 6 Li + N₂ → 2 Li₃N | 6, 1, 2 | Medium |
 | P₄ + O₂ → P₄O₁₀ | P₄ + 5 O₂ → P₄O₁₀ | 1, 5, 1 | Medium |
 
-### Decomposition (9)
+### Decomposition (7)
 
 | Unbalanced | Balanced | Coefficients | Level |
 | --- | --- | --- | --- |
 | H₂O₂ → H₂O + O₂ | 2 H₂O₂ → 2 H₂O + O₂ | 2, 2, 1 | Easy |
 | HgO → Hg + O₂ | 2 HgO → 2 Hg + O₂ | 2, 2, 1 | Easy |
-| H₂O → H₂ + O₂ | 2 H₂O → 2 H₂ + O₂ | 2, 2, 1 | Easy |
 | NH₄NO₃ → N₂O + H₂O | NH₄NO₃ → N₂O + 2 H₂O | 1, 1, 2 | Easy |
-| KClO₃ → KCl + O₂ | 2 KClO₃ → 2 KCl + 3 O₂ | 2, 2, 3 | Medium |
 | KNO₃ → KNO₂ + O₂ | 2 KNO₃ → 2 KNO₂ + O₂ | 2, 2, 1 | Medium |
 | N₂O₅ → NO₂ + O₂ | 2 N₂O₅ → 4 NO₂ + O₂ | 2, 4, 1 | Medium |
 | Al₂(SO₄)₃ → Al₂O₃ + SO₃ | Al₂(SO₄)₃ → Al₂O₃ + 3 SO₃ | 1, 1, 3 | Medium |
 | C₃H₅(NO₃)₃ → CO₂ + H₂O + N₂ + O₂ | 4 C₃H₅(NO₃)₃ → 12 CO₂ + 10 H₂O + 6 N₂ + O₂ | 4, 12, 10, 6, 1 | Hard (every student, last) |
 
-### Single replacement (10)
+### Single replacement (7)
 
 | Unbalanced | Balanced | Coefficients | Level |
 | --- | --- | --- | --- |
-| Zn + HCl → ZnCl₂ + H₂ | Zn + 2 HCl → ZnCl₂ + H₂ | 1, 2, 1, 1 | Easy |
 | Mg + HCl → MgCl₂ + H₂ | Mg + 2 HCl → MgCl₂ + H₂ | 1, 2, 1, 1 | Easy |
-| Mg + AgNO₃ → Mg(NO₃)₂ + Ag | Mg + 2 AgNO₃ → Mg(NO₃)₂ + 2 Ag | 1, 2, 1, 2 | Easy |
 | Na + H₂O → NaOH + H₂ | 2 Na + 2 H₂O → 2 NaOH + H₂ | 2, 2, 2, 1 | Medium |
-| Cl₂ + KI → KCl + I₂ | Cl₂ + 2 KI → 2 KCl + I₂ | 1, 2, 2, 1 | Medium |
 | Al + CuCl₂ → AlCl₃ + Cu | 2 Al + 3 CuCl₂ → 2 AlCl₃ + 3 Cu | 2, 3, 2, 3 | Medium |
 | Al + CuSO₄ → Al₂(SO₄)₃ + Cu | 2 Al + 3 CuSO₄ → Al₂(SO₄)₃ + 3 Cu | 2, 3, 1, 3 | Medium |
 | Al + HCl → AlCl₃ + H₂ | 2 Al + 6 HCl → 2 AlCl₃ + 3 H₂ | 2, 6, 2, 3 | Hard |
 | Fe + H₂O → Fe₃O₄ + H₂ | 3 Fe + 4 H₂O → Fe₃O₄ + 4 H₂ | 3, 4, 1, 4 | Hard |
 | Zn + H₃PO₄ → Zn₃(PO₄)₂ + H₂ | 3 Zn + 2 H₃PO₄ → Zn₃(PO₄)₂ + 3 H₂ | 3, 2, 1, 3 | Hard |
 
-### Double replacement (7)
+### Double replacement (5)
 
 | Unbalanced | Balanced | Coefficients | Level |
 | --- | --- | --- | --- |
@@ -100,16 +92,13 @@ Each student gets 4 graded questions and 10 graded reactions, each balanced and 
 | Na₂SO₄ + BaCl₂ → BaSO₄ + NaCl | Na₂SO₄ + BaCl₂ → BaSO₄ + 2 NaCl | 1, 1, 1, 2 | Easy |
 | CuCl₂ + NaOH → Cu(OH)₂ + NaCl | CuCl₂ + 2 NaOH → Cu(OH)₂ + 2 NaCl | 1, 2, 1, 2 | Medium |
 | AgNO₃ + CaCl₂ → AgCl + Ca(NO₃)₂ | 2 AgNO₃ + CaCl₂ → 2 AgCl + Ca(NO₃)₂ | 2, 1, 2, 1 | Medium |
-| Pb(NO₃)₂ + KI → PbI₂ + KNO₃ | Pb(NO₃)₂ + 2 KI → PbI₂ + 2 KNO₃ | 1, 2, 1, 2 | Medium |
 | Na₃PO₄ + CaCl₂ → Ca₃(PO₄)₂ + NaCl | 2 Na₃PO₄ + 3 CaCl₂ → Ca₃(PO₄)₂ + 6 NaCl | 2, 3, 1, 6 | Hard |
-| Al₂(SO₄)₃ + BaCl₂ → BaSO₄ + AlCl₃ | Al₂(SO₄)₃ + 3 BaCl₂ → 3 BaSO₄ + 2 AlCl₃ | 1, 3, 3, 2 | Hard |
 
-### Combustion (6)
+### Combustion (5)
 
 | Unbalanced | Balanced | Coefficients | Level |
 | --- | --- | --- | --- |
 | C₂H₄ + O₂ → CO₂ + H₂O | C₂H₄ + 3 O₂ → 2 CO₂ + 2 H₂O | 1, 3, 2, 2 | Medium |
-| C₃H₈ + O₂ → CO₂ + H₂O | C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O | 1, 5, 3, 4 | Medium |
 | C₂H₅OH + O₂ → CO₂ + H₂O | C₂H₅OH + 3 O₂ → 2 CO₂ + 3 H₂O | 1, 3, 2, 3 | Medium |
 | C₂H₆ + O₂ → CO₂ + H₂O | 2 C₂H₆ + 7 O₂ → 4 CO₂ + 6 H₂O | 2, 7, 4, 6 | Hard |
 | C₅H₁₂ + O₂ → CO₂ + H₂O | C₅H₁₂ + 8 O₂ → 5 CO₂ + 6 H₂O | 1, 8, 5, 6 | Hard |
@@ -120,8 +109,8 @@ Each student gets 4 graded questions and 10 graded reactions, each balanced and 
 | Unbalanced | Balanced | Coefficients | Level |
 | --- | --- | --- | --- |
 | HNO₃ + Ca(OH)₂ → Ca(NO₃)₂ + HOH | 2 HNO₃ + Ca(OH)₂ → Ca(NO₃)₂ + 2 HOH | 2, 1, 1, 2 | Medium |
-| Ca(OH)₂ + HCl → CaCl₂ + HOH | Ca(OH)₂ + 2 HCl → CaCl₂ + 2 HOH | 1, 2, 1, 2 | Medium |
-| H₃PO₄ + NaOH → Na₃PO₄ + HOH | H₃PO₄ + 3 NaOH → Na₃PO₄ + 3 HOH | 1, 3, 1, 3 | Hard |
+| KOH + H₂SO₄ → K₂SO₄ + HOH | 2 KOH + H₂SO₄ → K₂SO₄ + 2 HOH | 2, 1, 1, 2 | Medium |
+| Mg(OH)₂ + HCl → MgCl₂ + HOH | Mg(OH)₂ + 2 HCl → MgCl₂ + 2 HOH | 1, 2, 1, 2 | Medium |
 | Al(OH)₃ + H₂SO₄ → Al₂(SO₄)₃ + HOH | 2 Al(OH)₃ + 3 H₂SO₄ → Al₂(SO₄)₃ + 6 HOH | 2, 3, 1, 6 | Hard |
 | Ca(OH)₂ + H₃PO₄ → Ca₃(PO₄)₂ + HOH | 3 Ca(OH)₂ + 2 H₃PO₄ → Ca₃(PO₄)₂ + 6 HOH | 3, 2, 1, 6 | Hard |
 
@@ -130,8 +119,8 @@ Each student gets 4 graded questions and 10 graded reactions, each balanced and 
 1. **A general form** (S, D, SR or DR): which type has it.
 2. **A rule** (one per student):
    - HCl + NaOH → NaCl + HOH: the partners trade places. What is this reaction called in this class? **Neutralization.** An acid and a base make a salt and water. The partners do trade, but acid + base gets its own name: neutralization.
-   - 2 Mg + O₂ → 2 MgO: magnesium burns with a bright flame. What type of reaction is it? **Synthesis.** There is only one product, so it is a synthesis. Combustion is kept for a compound of carbon and hydrogen making CO₂ and H₂O.
-   - C₃H₅(NO₃)₃ → CO₂ + H₂O + N₂ + O₂ (not balanced yet) makes CO₂ and H₂O. What type of reaction is it? **Decomposition.** There is only one reactant, so it is a decomposition. Nothing reacts with O₂ here: oxygen is a product.
+   - 2 Sr + O₂ → 2 SrO: strontium burns with a red flame. What type of reaction is it? **Synthesis.** There is only one product, so it is a synthesis. Combustion is kept for a compound of carbon and hydrogen making CO₂ and H₂O.
+   - 2 NaHCO₃ → Na₂CO₃ + H₂O + CO₂: baking soda is heated and makes CO₂ and H₂O. What type of reaction is it? **Decomposition.** There is only one reactant, so it is a decomposition. Nothing reacts with O₂ here, so it is not a combustion.
    - What does every synthesis reaction have? **One product.** Synthesis: however many reactants, and whether they are elements or compounds, they join into one product.
    - What does every decomposition reaction have? **One reactant.** Decomposition: one reactant breaks into two or more products, which may be elements or compounds.
 3. **Which of these is a ... reaction?** Four balanced equations of four different types from the pool above.
@@ -144,29 +133,29 @@ Each student gets 4 graded questions and 10 graded reactions, each balanced and 
    - Double replacement
    - **Synthesis**
    - Decomposition
-2. 2 Mg + O₂ → 2 MgO: magnesium burns with a bright flame. What type of reaction is it?
+2. 2 Sr + O₂ → 2 SrO: strontium burns with a red flame. What type of reaction is it?
    - Combustion
    - **Synthesis**
    - Decomposition
    - Single replacement
 3. Which of these is a decomposition reaction?
-   - **2 KClO₃ → 2 KCl + 3 O₂**
-   - CuCl₂ + 2 NaOH → Cu(OH)₂ + 2 NaCl
-   - 2 Li + F₂ → 2 LiF
-   - Ca(OH)₂ + 2 HCl → CaCl₂ + 2 HOH
-4. What type of reaction does this picture show? (picture: P₄ + 5 O₂ → P₄O₁₀)
-   - Single replacement
+   - Mg(OH)₂ + 2 HCl → MgCl₂ + 2 HOH
+   - **2 N₂O₅ → 4 NO₂ + O₂**
+   - C₂H₅OH + 3 O₂ → 2 CO₂ + 3 H₂O
+   - 4 Al + 3 O₂ → 2 Al₂O₃
+4. What type of reaction does this picture show? (picture: Al₂(SO₄)₃ → Al₂O₃ + 3 SO₃)
+   - **Decomposition**
+   - Double replacement
    - Combustion
-   - **Synthesis**
-   - Neutralization
+   - Synthesis
 
-1. 2 Cu + O₂ → 2 CuO: **Synthesis**
-2. Mg + 2 HCl → MgCl₂ + H₂: **Single replacement**
-3. H₂ + Cl₂ → 2 HCl: **Synthesis**
-4. Al₂(SO₄)₃ → Al₂O₃ + 3 SO₃: **Decomposition**
-5. C₂H₄ + 3 O₂ → 2 CO₂ + 2 H₂O: **Combustion**
+1. Na₂SO₄ + BaCl₂ → BaSO₄ + 2 NaCl: **Double replacement**
+2. 2 Ca + O₂ → 2 CaO: **Synthesis**
+3. 6 Li + N₂ → 2 Li₃N: **Synthesis**
+4. 2 KNO₃ → 2 KNO₂ + O₂: **Decomposition**
+5. C₂H₅OH + 3 O₂ → 2 CO₂ + 3 H₂O: **Combustion**
 6. 2 HNO₃ + Ca(OH)₂ → Ca(NO₃)₂ + 2 HOH: **Neutralization**
-7. C₂H₅OH + 3 O₂ → 2 CO₂ + 3 H₂O: **Combustion**
-8. 2 AgNO₃ + CaCl₂ → 2 AgCl + Ca(NO₃)₂: **Double replacement**
-9. 2 Na₃PO₄ + 3 CaCl₂ → Ca₃(PO₄)₂ + 6 NaCl: **Double replacement**
+7. 2 Na + 2 H₂O → 2 NaOH + H₂: **Single replacement**
+8. CuCl₂ + 2 NaOH → Cu(OH)₂ + 2 NaCl: **Double replacement**
+9. 3 Fe + 4 H₂O → Fe₃O₄ + 4 H₂: **Single replacement**
 10. 4 C₃H₅(NO₃)₃ → 12 CO₂ + 10 H₂O + 6 N₂ + O₂: **Decomposition**

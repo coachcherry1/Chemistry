@@ -235,6 +235,16 @@ ok(new Set(Steps.SORT.map((id) => Rx.get(id).type)).size === 6 && Steps.SORT.ind
 ok(Rx.get('nitroglycerin').type === 'D' && Chem.balance(Rx.get('nitroglycerin')).join() === '4,12,10,6,1', 'nitroglycerin: a decomposition, 4, 12, 10, 6, 1');
 ok(Chem.classify(Rx.get('mgo')) === 'S' && Chem.classify(Rx.get('caoh2hcl')) === 'N' && Chem.classify(Rx.get('ethanol')) === 'C' && Chem.classify(Rx.get('nawater')) === 'SR', 'the tie-break rules');
 
+/* ------------------------------ no lesson reaction comes back in the graded part */
+Rx.REACTIONS.filter((r) => r.lesson).map((r) => r.id).concat(Gen.SEEN).forEach((id) => ok(Rx.get(id), 'unknown lesson reaction ' + id));
+for (let seed = 1; seed <= 400; seed++) {
+  Gen.set(seed * 7919 + 13).forEach((p) => ok(p.id === Gen.CORE || (!p.rx.lesson && Gen.SEEN.indexOf(p.id) < 0), 'seed ' + seed + ': the lesson reaction ' + p.id + ' is graded'));
+  Gen.quiz(seed * 7919 + 13).forEach((q) => ok(!q.rxid || Gen.SEEN.indexOf(q.rxid) < 0, 'seed ' + seed + ': the lesson reaction ' + q.rxid + ' is in a graded question'));
+}
+
+for (let seed = 1; seed <= 400; seed++) {
+  Gen.quiz(seed * 7919 + 13).forEach((q) => ok(q.fbs && q.fbs.length === q.choices.length && q.fbs.every((t, k) => (k === q.right) === (t === null) && (k === q.right || (typeof t === 'string' && t.length > 15 && !/undefined|\bNaN\b/.test(t)))), 'seed ' + seed + ' ' + q.id + ': every wrong choice needs its own reason'));
+}
 /* ----------------------------------------------------------- graded work */
 const seenRx = {}, seenQ = {};
 if (CL) gradedTypes(); else gradedBalancing();
@@ -283,17 +293,18 @@ function gradedTypes() {
   Gen.TYPE_RULES.forEach((r) => {
     ok(seenQ[r.id], r.id + ' never comes up');
     ok(r.c.slice(1).some((c) => c.length > r.c[0].length), r.id + ': the right answer is the longest');
-    if (/^t-(neutral|burn|nitro)$/.test(r.id)) ok(r.c[0] === Chem.TYPES[r.type].name, r.id + ': answer and type disagree');
+    if (/^t-(neutral|burn|soda)$/.test(r.id)) ok(r.c[0] === Chem.TYPES[r.type].name, r.id + ': answer and type disagree');
   });
-  ok(/2 Mg \+ O₂ → 2 MgO/.test(Gen.TYPE_RULES[1].stem) && Chem.classify(Rx.get('mgo')) === 'S', 'the burning magnesium rule');
-  ok(Gen.TYPE_RULES[2].stem.indexOf(Chem.equation(Rx.get('nitroglycerin'))) === 0, 'the nitroglycerin equation in its question');
+  const sr = { l: ['Sr', 'O2'], r: ['SrO'] }, soda = { l: ['NaHCO3'], r: ['Na2CO3', 'H2O', 'CO2'] };
+  ok(Gen.TYPE_RULES[1].stem.indexOf(Chem.equation(sr, Chem.balance(sr))) === 0 && Chem.classify(sr) === 'S', 'the burning metal rule');
+  ok(Gen.TYPE_RULES[2].stem.indexOf(Chem.equation(soda, Chem.balance(soda))) === 0 && Chem.classify(soda) === 'D', 'the baking soda rule');
   /* nitroglycerin is every student's last graded reaction: its coefficients must not be shown before */
   const srcText = ['steps.js', 'app.js', 'problems.js'].map((f) => fs.readFileSync(path.join(SRC, 'js', f), 'utf8')).join('');
   ok(!/12 CO₂ \+ 10 H₂O/.test(srcText) && /Chem\.equation\(r\) \}\),\n\s+h\('p', \{ class: 'prompt', text: 'What type of reaction is this\?'/.test(srcText), 'the balanced nitroglycerin equation is given away before the graded part');
 }
 
 function gradedBalancing() {
-  const graded = Rx.REACTIONS.filter((r) => !r.lesson && !r.big);
+  const graded = Rx.REACTIONS.filter((r) => !r.lesson && Gen.SEEN.indexOf(r.id) < 0 && !r.big);
   graded.forEach((r) => ok(Chem.balance(r).some((x) => x > 1), r.id + ': a graded equation whose answer is all 1s'));
   Gen.PLAN.forEach((pl) => ok(Gen.pool(pl[0]).length >= pl[1] + 4, 'pool for level ' + pl[0] + ' too small'));
   ok(Gen.COUNT === 10 && Gen.QUIZ === 6 && App.ITEMS === 16, 'the plan: 10 equations and 6 questions');
