@@ -420,3 +420,13 @@ input.coef.inv-in { width: 34px; height: 24px; font-size: 1rem; border: 1.5px so
 
 .choice.struck { text-decoration: line-through; opacity: 0.75; }
 .rules-card { max-width: 900px; }
+
+.worked-lines { list-style: none; margin: 4px 0 8px; padding: 0; display: grid; gap: 6px; }
+.worked-lines li { padding: 6px 10px; border-left: 3px solid var(--line); font-size: 0.95rem; }
+.worked-lines li.now { border-left-color: var(--accent); background: var(--accent-soft); }
+.worked-lines .w-name { font-weight: 700; margin-right: 6px; }
+.worked-lines .w-eq { display: block; font-weight: 700; margin-top: 2px; }
+.worked-lines .struck { text-decoration: line-through; color: var(--muted); }
+.worked-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 12px; align-items: start; }
+.worked .bk-svg { max-height: 300px; }
+@media (max-width: 900px) { .worked-grid { grid-template-columns: minmax(0, 1fr); } }

@@ -66,7 +66,7 @@ There is no "slightly soluble": what a novice would see as a solid is insoluble,
 
 **Worked problems**
 
-- Predict the products: a metal and a salt: 2 Al + 3 CuCl₂ → 2 AlCl₃ + 3 Cu. Aluminum comes before copper on the activity series, so it takes its place.
+- A worked example: a metal and a salt: 2 Al + 3 CuCl₂ → 2 AlCl₃ + 3 Cu. Aluminum comes before copper on the activity series, so it takes its place.
 - Predict the products: a metal and an acid: Mg + 2 HCl → MgCl₂ + H₂. Magnesium comes before hydrogen on the activity series, so it takes its place.
 - Predict the products: a solid forms: Pb(NO₃)₂(aq) + 2 KI(aq) → PbI₂(s) + 2 KNO₃(aq). Lead(II) iodide, PbI₂, is insoluble: a solid forms, so there is a reaction.
 - Predict the products: or does it?: NaCl(aq) + KNO₃(aq) → no reaction. Both possible products, NaNO₃ and KCl, are soluble. Nothing leaves the solution: no reaction.

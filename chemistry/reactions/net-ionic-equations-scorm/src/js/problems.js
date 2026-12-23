@@ -101,7 +101,7 @@ var Gen = (function () {
     function fresh(list) { return UI.shuffle(list.filter(function (p) { return !used[key(p.l)]; }), rand); }
     function shuffled(right, wrong, extra) {
       var all = UI.shuffle([right].concat(wrong), rand);
-      return { choices: all.map(function (c) { return c.t; }), pics: all.map(function (c) { return c.pic || null; }), right: all.indexOf(right), why: extra };
+      return { choices: all.map(function (c) { return c.t; }), pics: all.map(function (c) { return c.pic || null; }), right: all.indexOf(right), why: extra, fbs: all.map(function (c) { return c === right ? null : c.fb; }) };
     }
     var qs = [];
 
@@ -115,9 +115,9 @@ var Gen = (function () {
     var ions = Net.solution(f, units), pr = Net.partsOf(f);
     var rt = ions.map(function (t) { return t.n; });
     var r1 = { t: 'Picture with the ions apart, ' + rt[0] + ' and ' + rt[1], pic: { free: ions } };
-    var w1 = { t: 'Picture with the ions apart, the same number of each', pic: { free: ions.map(function (t) { return { key: t.key, q: t.q, n: units }; }) } };
-    var w2 = { t: 'Picture with the ions still joined as ' + Net.pretty(f), pic: { units: { f: f, n: units } } };
-    var w3 = { t: 'Picture with a solid on the bottom', pic: { solid: { f: f, n: units } } };
+    var w1 = { fb: 'Count them. The formula sets the ratio: each ' + Net.pretty(f) + ' does not give one of each ion.', t: 'Picture with the ions apart, the same number of each', pic: { free: ions.map(function (t) { return { key: t.key, q: t.q, n: units }; }) } };
+    var w2 = { fb: 'The ions are still joined there. (aq) means they have come apart in the water.', t: 'Picture with the ions still joined as ' + Net.pretty(f), pic: { units: { f: f, n: units } } };
+    var w3 = { fb: 'A solid on the bottom is (s). This one is (aq).', t: 'Picture with a solid on the bottom', pic: { solid: { f: f, n: units } } };
     var q1 = shuffled(r1, [w1, w2, w3], Net.pretty(f) + '(aq) is dissolved: its ions move apart. Each ' + Net.pretty(f) + ' gives ' +
       rt[0] / units + ' ' + Net.ionText(pr.cat, Net.charge(pr.cat, true)) + ' and ' + rt[1] / units + ' ' + Net.ionText(pr.an, Net.charge(pr.an, false)) +
       ', so ' + units + ' of them give ' + rt[0] + ' and ' + rt[1] + '. Joined ions or a solid on the bottom would be (s).');
@@ -128,7 +128,8 @@ var Gen = (function () {
     var ps = fresh(P.solid)[0];
     var sl = ps.ionic.left.filter(function (t) { return ps.spect.indexOf(t.key) < 0; });
     var txt = Net.ionsText;
-    var q2 = shuffled({ t: Net.spectText(ps) }, [{ t: txt(sl) }, { t: txt(ps.ionic.left) }, { t: 'None: every ion reacted' }],
+    var q2 = shuffled({ t: Net.spectText(ps) }, [{ t: txt(sl), fb: 'Those are the ions in the solid on the bottom. Spectators are the ones still moving.' },
+      { t: txt(ps.ionic.left), fb: 'Some of those are in the solid on the bottom now. Which ones are still moving?' }, { t: 'None: every ion reacted', fb: 'Look above the solid: some ions are still moving on their own.' }],
       Net.spectText(ps) + ' are still moving about in the solution, as they were before mixing: the spectators. ' + txt(sl) + ' are in the solid, ' + Net.pretty(ps.solids[0]) + '.');
     q2.id = 'spect-' + ps.id; q2.kind = 'spect'; q2.pic = { after: ps.l };
     q2.stem = 'Solutions of ' + Net.name(ps.l[0]) + ' and ' + Net.name(ps.l[1]) + ' were mixed. This is the beaker afterwards. Which ions are the spectators?';
@@ -136,11 +137,12 @@ var Gen = (function () {
 
     /* 3. The net ionic equation */
     var pn = fresh(rand() < 0.5 ? P.water.filter(reduces) : P.solid)[0];
-    var wrongs = [{ t: Net.ionicText(pn) }, { t: Net.molecularText(pn) }, { t: 'No reaction: every ion is a spectator.' }];
+    var wrongs = [{ t: Net.ionicText(pn), fb: 'That is the complete ionic equation. The spectators are still in it.' }, { t: Net.molecularText(pn), fb: 'That is the molecular equation. The dissolved substances are not split into ions.' },
+      { t: 'No reaction: every ion is a spectator.', fb: 'Something does change here. Look up both products.' }];
     /* for a reaction that reduces, the net ionic equation not in lowest terms */
     if (reduces(pn)) {
       var times = function (list) { return list.map(function (t) { var c = Net.merge([t])[0]; c.n = t.n * pn.net.k; return c; }); };
-      wrongs[1] = { t: Net.sideText(times(pn.net.left)) + ' → ' + Net.sideText(times(pn.net.right)) };
+      wrongs[1] = { t: Net.sideText(times(pn.net.left)) + ' → ' + Net.sideText(times(pn.net.right)), fb: 'The right ions, but not the lowest whole numbers. Every coefficient can be divided by ' + pn.net.k + '.' };
     }
     var q3 = shuffled({ t: Net.netText(pn) }, wrongs, 'Write the complete ionic equation, strike out the spectators (' + Net.spectText(pn) + ') and write what is left in lowest terms: ' + Net.netText(pn));
     q3.id = 'net-' + pn.id; q3.kind = 'net'; q3.pic = { before: pn.l };
@@ -151,6 +153,10 @@ var Gen = (function () {
     var kind = ['solid', 'water', 'none'][Math.floor(rand() * 3)];
     var pw = fresh(P[kind].filter(function (p) { return p.id !== pn.id && p.id !== ps.id; }))[0];
     var C = { solid: { t: 'A solid forms' }, water: { t: 'Water, HOH, forms' }, none: { t: 'No reaction: every ion stays in the solution' }, both: { t: 'A solid and water both form' } };
+    C.solid.fb = 'Look up both products: neither one is an insoluble solid.';
+    C.water.fb = 'Water needs both H⁺ and OH⁻. Are they both here?';
+    C.none.fb = 'Something forms. Check both products: is one of them a solid, or water?';
+    C.both.fb = kind === 'solid' ? 'Water needs both H⁺ and OH⁻, and they are not both here.' : kind === 'water' ? 'Look up the salt: it is soluble, so there is no solid.' : 'Look up both products, then look for H⁺ with OH⁻.';
     var q4 = shuffled(C[kind], ['solid', 'water', 'none', 'both'].filter(function (k) { return k !== kind; }).map(function (k) { return C[k]; }), Net.why(pw));
     q4.id = 'what-' + pw.id; q4.kind = 'what'; q4.pic = { before: pw.l };
     q4.stem = 'Solutions of ' + Net.name(pw.l[0]) + ', ' + Net.pretty(pw.l[0]) + ', and ' + Net.name(pw.l[1]) + ', ' + Net.pretty(pw.l[1]) + ', are mixed. What happens?';

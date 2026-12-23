@@ -181,7 +181,18 @@ var Gen = (function () {
     var all = UI.shuffle([{ t: right, ok: 1 }].concat(wrong.map(function (t) { return { t: t }; })), rand);
     q.choices = all.map(function (c) { return c.t; });
     q.right = all.map(function (c) { return !!c.ok; }).indexOf(true);
+    /* what is wrong with each wrong choice (q.no gives it from the choice's text) */
+    q.fbs = q.choices.map(function (t, k) { return k === q.right ? null : q.no(t); });
+    delete q.no;
     return q;
+  }
+  /* why a soluble compound is soluble, by the table */
+  function whySoluble(f) {
+    var p = Ions.BY[f], c = Ions.CATIONS[p.cat][2], x;
+    if (Ions.TABLE.always.indexOf(p.cat) >= 0) return pretty(f) + ' is soluble: compounds of ' + c + ' always are.';
+    x = Ions.row(p.an);
+    return pretty(f) + ' is soluble: ' + (x.soluble ? Ions.ANIONS[p.an][2] + ' is soluble, and ' + c + ' is not one of its exceptions.'
+      : c + ' is one of the exceptions for ' + Ions.ANIONS[p.an][2] + '.');
   }
   function quiz(seed) {
     var rand = UI.rng(seed ^ 0x2545f491), out = [], P = pools();
@@ -190,6 +201,7 @@ var Gen = (function () {
     var above = pick(METALS.filter(function (m) { return Ions.replaces(m, n); }), rand);
     var below = UI.shuffle(METALS.filter(function (m) { return m !== n && !Ions.replaces(m, n); }), rand).slice(0, 3);
     out.push(finish({ id: 'q-series', kind: 'series', target: n,
+      no: function (t) { return t + ' comes after ' + elName(n) + ' on the activity series, so it cannot take its place.'; },
       stem: 'Which of these metals will replace ' + elName(n) + ' from a solution of one of its compounds?',
       why: cap(elName(above)) + ' comes before ' + elName(n) + ' on the activity series. ' + below.map(function (m) { return cap(elName(m)); }).join(', ') + ' come after it.'
     }, cap(elName(above)), below.map(function (m) { return cap(elName(m)); }), rand));
@@ -197,6 +209,7 @@ var Gen = (function () {
     var inert = pick(['Cu', 'Ag'], rand);
     var active = UI.shuffle(METALS.filter(function (m) { return Ions.replaces(m, 'H') && m !== 'Pb'; }), rand).slice(0, 3);
     out.push(finish({ id: 'q-acid', kind: 'acid',
+      no: function (t) { return t + ' comes before hydrogen on the activity series, so it does react with an acid.'; },
       stem: 'Which of these metals will NOT react with hydrochloric acid, HCl?',
       why: cap(elName(inert)) + ' comes after hydrogen on the activity series, so it cannot replace the hydrogen of an acid. The others come before hydrogen.'
     }, cap(elName(inert)), active.map(function (m) { return cap(elName(m)); }), rand));
@@ -205,6 +218,7 @@ var Gen = (function () {
     var solid = pick(all.filter(function (f) { return Ions.state(f) === 's'; }), rand);
     var sol = UI.shuffle(all.filter(function (f) { return Ions.state(f) === 'aq' && Ions.BY[f].cat !== Ions.BY[solid].cat && Ions.BY[f].an !== Ions.BY[solid].an; }), rand).slice(0, 3);
     out.push(finish({ id: 'q-insoluble', kind: 'insoluble',
+      no: function (t) { return whySoluble(sol[sol.map(pretty).indexOf(t)]); },
       stem: 'Which of these compounds is insoluble in water, so that it would form as a solid?',
       why: cap(Ions.name(solid)) + ', ' + pretty(solid) + ', is insoluble by the solubility table. The other three are soluble.'
     }, pretty(solid), sol.map(pretty), rand));
@@ -212,6 +226,7 @@ var Gen = (function () {
     function pair(p) { return pretty(p.l[0]) + ' and ' + pretty(p.l[1]); }
     var nr = pick(P.drNo, rand), yes = UI.shuffle(P.drYes, rand).slice(0, 3);
     out.push(finish({ id: 'q-noreaction', kind: 'noreaction',
+      no: function (t) { return 'Trade the partners: ' + yes[yes.map(pair).indexOf(t)].solids.map(pretty).join(' and ') + ' is insoluble, so a solid forms.'; },
       stem: 'Which pair of solutions gives NO reaction when they are mixed?',
       why: 'Trade the partners: ' + nr.products.map(pretty).join(' and ') + ' are both soluble, so nothing forms. Each other pair makes a solid: ' +
            yes.map(function (p) { return p.solids.map(pretty).join(' and '); }).join('; ') + '.'

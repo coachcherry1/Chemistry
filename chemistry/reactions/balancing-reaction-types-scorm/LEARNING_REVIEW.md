@@ -1,5 +1,12 @@
 # Learning review: Balancing and Reaction Types
 
+## 2026-12-23, v3 (the teacher: a second try, and one worked example)
+
+- **Done, fix 7:** a wrong choice to a graded question is struck out with its own reason and the student answers again until it is right. Only the first answer counts. The validator checks that every wrong choice has a reason.
+- **Done, fix 3:** a new step before the sort works Cl₂ + KI: the questions in order, then the balancing. Its place in the
+  sort went to Mg + AgNO₃, so the graded pool is now 43.
+- **Still open:** fixes 1, 2, 5, 6 and 9.
+
 ## 2026-12-23, v2 (the teacher: mistakes first, then the biggest problem)
 
 - **Done, fix 4:** no card or sort reaction comes back in the graded part, except nitroglycerin, which every student still

@@ -190,7 +190,7 @@ ok(Gen.equation(Gen.make('Pb(NO3)2', 'KI'), true) === 'Pb(NO₃)₂(aq) + 2 KI(a
 const lessonPairs = Gen.LESSON.willit.concat(Gen.LESSON.plate, Gen.LESSON.mix, [Gen.LESSON.sr1, Gen.LESSON.sr2, Gen.LESSON.dr1, Gen.LESSON.dr2]);
 lessonPairs.forEach((l) => ok(Gen.SEEN[Gen.key(l)], l.join(' + ') + ' is in the lesson but not marked as seen'));
 Object.keys(P).forEach((k) => P[k].forEach((p) => ok(!Gen.SEEN[Gen.key(p.l)], k + ' ' + p.id + ': a lesson reaction in a graded pool')));
-ok(App.STEPS.filter((s) => s.kind === 'ladder').every((s) => lessonPairs.indexOf(s.l) >= 0), 'every worked problem comes from Gen.LESSON');
+ok(App.STEPS.filter((s) => s.l).every((s) => lessonPairs.indexOf(s.l) >= 0), 'every worked problem comes from Gen.LESSON');
 const ladderSrc = fs.readFileSync(path.join(SRC, 'js', 'ladder.js'), 'utf8');
 ok(/SHOWN\.forEach/.test(ladderSrc) && !/p\.rungs\.forEach\(function \(r, k\) \{\s*var st/.test(ladderSrc), 'the strip of steps must be the same whether or not there is a reaction');
 ok(/Scene\.show\(area, p/.test(ladderSrc), 'a finished problem shows its reaction as particles');
@@ -198,7 +198,7 @@ const ids = {};
 App.STEPS.forEach((s, i) => {
   ok(!ids[s.id], 'step id twice: ' + s.id); ids[s.id] = 1;
   ok(i === 0 || s.part >= App.STEPS[i - 1].part, 'parts out of order at ' + s.id);
-  if (s.kind === 'ladder') checkProblem(Gen.make(s.l[0], s.l[1]), 'lesson');
+  if (s.l) checkProblem(Gen.make(s.l[0], s.l[1]), 'lesson');
 });
 const lesson = (id) => { const s = App.STEPS.filter((x) => x.id === id)[0]; return Gen.make(s.l[0], s.l[1]); };
 ok(lesson('sr1').reacts && lesson('sr2').sub === 'acid' && lesson('sr2').reacts && lesson('dr1').reacts && !lesson('dr2').reacts, 'the four lesson problems');
@@ -214,6 +214,9 @@ Gen.LESSON.willit.forEach((w) => { const q = Gen.make(w[0], w[1]); ok(q.sub === 
 ok(Steps.RULES.length === 6 && Steps.RULES.every((r) => r.c.length === 3 && r.c.filter((c) => c.ok).length === 1 && r.c.every((c) => c.fb && c.t)), 'the rules from memory');
 ok(App.STEPS.map((s) => s.id).indexOf('rules') === App.STEPS.map((s) => s.id).indexOf('quiz') - 1, 'the rules come just before the graded part');
 
+for (let seed = 1; seed <= 400; seed++) {
+  Gen.quiz(seed * 7919 + 13).forEach((q) => ok(q.fbs && q.fbs.length === q.choices.length && q.fbs.every((t, k) => (k === q.right) === (t === null) && (k === q.right || (typeof t === 'string' && t.length > 15 && !/undefined|\bNaN\b/.test(t)))), 'seed ' + seed + ' ' + q.id + ': every wrong choice needs its own reason'));
+}
 /* ----------------------------------------------------------- graded work */
 const seen = {};
 for (let seed = 1; seed <= 400; seed++) {

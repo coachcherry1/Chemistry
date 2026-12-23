@@ -242,6 +242,9 @@ for (let seed = 1; seed <= 400; seed++) {
   Gen.quiz(seed * 7919 + 13).forEach((q) => ok(!q.rxid || Gen.SEEN.indexOf(q.rxid) < 0, 'seed ' + seed + ': the lesson reaction ' + q.rxid + ' is in a graded question'));
 }
 
+for (let seed = 1; seed <= 400; seed++) {
+  Gen.quiz(seed * 7919 + 13).forEach((q) => ok(q.fbs && q.fbs.length === q.choices.length && q.fbs.every((t, k) => (k === q.right) === (t === null) && (k === q.right || (typeof t === 'string' && t.length > 15 && !/undefined|\bNaN\b/.test(t)))), 'seed ' + seed + ' ' + q.id + ': every wrong choice needs its own reason'));
+}
 /* ----------------------------------------------------------- graded work */
 const seenRx = {}, seenQ = {};
 if (CL) gradedTypes(); else gradedBalancing();

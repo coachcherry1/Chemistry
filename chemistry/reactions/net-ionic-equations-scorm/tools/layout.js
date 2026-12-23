@@ -121,11 +121,21 @@ const shots = process.env.SHOTS;
         await page.click('.io-btn[data-sp="split"]');
         await page.click('.rung-check');
         await fits(v, 'answered', ['.io-row', '.split-pic svg', '.fb.show'], '.ladder');
+      } else if (v.kind === 'worked') {
+        for (let k = 1; ; k++) {
+          const more = await page.isVisible('.worked-next');
+          await fits(v, 'step-' + k, ['.worked-lines'].concat(more ? ['.worked-next'] : [], await page.locator('.worked .bk-svg').count() ? ['.worked .bk-svg'] : []), '.worked');
+          if (!more) break;
+          await page.click('.worked-next');
+        }
       } else if (v.kind === 'quiz') {
         for (let k = 0; k < 4; k++) {
           const pic = await page.locator('.quiz .q-pic').count();
           await fits(v, 'question-' + (k + 1), ['.quiz .prompt', '.quiz .choice', '.quiz .submit-answer', '.ref .ref-tabs'].concat(pic ? ['.quiz .q-pic svg'] : []), '.ladder');
-          await page.locator('.quiz .choice').first().click();
+          await page.locator('.quiz .choice').nth(await page.evaluate((k) => (App.questions()[k].right + 1) % App.questions()[k].choices.length, k)).click();
+          await page.click('.quiz .submit-answer');
+          await fits(v, 'second-try-' + (k + 1), ['.quiz .choice', '.quiz .fb.show', '.quiz .submit-answer'], '.ladder');
+          await page.locator('.quiz .choice').nth(await page.evaluate((k) => App.questions()[k].right, k)).click();
           await page.click('.quiz .submit-answer');
           await fits(v, 'answered-' + (k + 1), ['.quiz .choice', '.quiz .fb.show', '.quiz .quiz-next'], '.ladder');
           if (k < 3) await page.click('.quiz .quiz-next');

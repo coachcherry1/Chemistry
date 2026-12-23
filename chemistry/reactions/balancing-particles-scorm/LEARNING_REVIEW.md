@@ -1,5 +1,11 @@
 # Learning review: Balancing Equations with Particles
 
+## 2026-12-23, v6 (the teacher: a second try, and one worked example)
+
+- **Done, fix 5:** a wrong choice to a graded question is struck out with its own reason and the student answers again until it is right. Only the first answer counts. The validator checks that every wrong choice has a reason.
+- **Done, fix 1:** water is worked one step at a time beside its particles and inventory; the student starts with ammonia.
+- **Still open:** fixes 2, 3, 6 and 7.
+
 ## 2026-12-23, v5 (the teacher: mistakes first, then the biggest problem)
 
 - **Done, fix 4:** the four conservation cards (H₂ + Cl₂, Mg + O₂, H₂O₂, Zn + HCl) no longer come back in the graded

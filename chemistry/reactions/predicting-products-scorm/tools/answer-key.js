@@ -61,7 +61,7 @@ Steps.SOL.forEach((f, i) => p((i + 1) + '. ' + Chem.pretty(f) + ', ' + Ions.name
 p('');
 p('**Worked problems**');
 p('');
-App.STEPS.filter((s) => s.kind === 'ladder').forEach((s) => { const q = Gen.make(s.l[0], s.l[1]); p('- ' + s.title + ': ' + Gen.equation(q, true) + '. ' + q.why); });
+App.STEPS.filter((s) => s.l).forEach((s) => { const q = Gen.make(s.l[0], s.l[1]); p('- ' + s.title + ': ' + Gen.equation(q, true) + '. ' + q.why); });
 p('');
 p('## Graded problems: the pools');
 p('');

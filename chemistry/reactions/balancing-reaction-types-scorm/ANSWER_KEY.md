@@ -31,7 +31,7 @@ Each student gets 4 graded questions and 10 graded reactions, each balanced and 
 **Which type?**
 
 1. 2 KClO₃ → 2 KCl + 3 O₂: **Decomposition**
-2. Cl₂ + 2 KI → 2 KCl + I₂: **Single replacement**
+2. Mg + 2 AgNO₃ → Mg(NO₃)₂ + 2 Ag: **Single replacement**
 3. 2 Cu + O₂ → 2 CuO: **Synthesis**
 4. Al₂(SO₄)₃ + 3 BaCl₂ → 3 BaSO₄ + 2 AlCl₃: **Double replacement**
 5. C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O: **Combustion**
@@ -72,12 +72,11 @@ Each student gets 4 graded questions and 10 graded reactions, each balanced and 
 | Al₂(SO₄)₃ → Al₂O₃ + SO₃ | Al₂(SO₄)₃ → Al₂O₃ + 3 SO₃ | 1, 1, 3 | Medium |
 | C₃H₅(NO₃)₃ → CO₂ + H₂O + N₂ + O₂ | 4 C₃H₅(NO₃)₃ → 12 CO₂ + 10 H₂O + 6 N₂ + O₂ | 4, 12, 10, 6, 1 | Hard (every student, last) |
 
-### Single replacement (8)
+### Single replacement (7)
 
 | Unbalanced | Balanced | Coefficients | Level |
 | --- | --- | --- | --- |
 | Mg + HCl → MgCl₂ + H₂ | Mg + 2 HCl → MgCl₂ + H₂ | 1, 2, 1, 1 | Easy |
-| Mg + AgNO₃ → Mg(NO₃)₂ + Ag | Mg + 2 AgNO₃ → Mg(NO₃)₂ + 2 Ag | 1, 2, 1, 2 | Easy |
 | Na + H₂O → NaOH + H₂ | 2 Na + 2 H₂O → 2 NaOH + H₂ | 2, 2, 2, 1 | Medium |
 | Al + CuCl₂ → AlCl₃ + Cu | 2 Al + 3 CuCl₂ → 2 AlCl₃ + 3 Cu | 2, 3, 2, 3 | Medium |
 | Al + CuSO₄ → Al₂(SO₄)₃ + Cu | 2 Al + 3 CuSO₄ → Al₂(SO₄)₃ + 3 Cu | 2, 3, 1, 3 | Medium |
@@ -140,23 +139,23 @@ Each student gets 4 graded questions and 10 graded reactions, each balanced and 
    - Decomposition
    - Single replacement
 3. Which of these is a decomposition reaction?
+   - Mg(OH)₂ + 2 HCl → MgCl₂ + 2 HOH
    - **2 N₂O₅ → 4 NO₂ + O₂**
-   - N₂ + O₂ → 2 NO
-   - 2 HNO₃ + Ca(OH)₂ → Ca(NO₃)₂ + 2 HOH
-   - 2 Na + 2 H₂O → 2 NaOH + H₂
-4. What type of reaction does this picture show? (picture: 2 Li + F₂ → 2 LiF)
-   - **Synthesis**
+   - C₂H₅OH + 3 O₂ → 2 CO₂ + 3 H₂O
+   - 4 Al + 3 O₂ → 2 Al₂O₃
+4. What type of reaction does this picture show? (picture: Al₂(SO₄)₃ → Al₂O₃ + 3 SO₃)
+   - **Decomposition**
    - Double replacement
-   - Decomposition
-   - Neutralization
+   - Combustion
+   - Synthesis
 
-1. 2 H₂O₂ → 2 H₂O + O₂: **Decomposition**
+1. Na₂SO₄ + BaCl₂ → BaSO₄ + 2 NaCl: **Double replacement**
 2. 2 Ca + O₂ → 2 CaO: **Synthesis**
-3. Na₂SO₄ + BaCl₂ → BaSO₄ + 2 NaCl: **Double replacement**
-4. 3 Mg + N₂ → Mg₃N₂: **Synthesis**
-5. CuCl₂ + 2 NaOH → Cu(OH)₂ + 2 NaCl: **Double replacement**
+3. 6 Li + N₂ → 2 Li₃N: **Synthesis**
+4. 2 KNO₃ → 2 KNO₂ + O₂: **Decomposition**
+5. C₂H₅OH + 3 O₂ → 2 CO₂ + 3 H₂O: **Combustion**
 6. 2 HNO₃ + Ca(OH)₂ → Ca(NO₃)₂ + 2 HOH: **Neutralization**
-7. C₂H₅OH + 3 O₂ → 2 CO₂ + 3 H₂O: **Combustion**
-8. 3 Fe + 4 H₂O → Fe₃O₄ + 4 H₂: **Single replacement**
-9. C₅H₁₂ + 8 O₂ → 5 CO₂ + 6 H₂O: **Combustion**
+7. 2 Na + 2 H₂O → 2 NaOH + H₂: **Single replacement**
+8. CuCl₂ + 2 NaOH → Cu(OH)₂ + 2 NaCl: **Double replacement**
+9. 3 Fe + 4 H₂O → Fe₃O₄ + 4 H₂: **Single replacement**
 10. 4 C₃H₅(NO₃)₃ → 12 CO₂ + 10 H₂O + 6 N₂ + O₂: **Decomposition**

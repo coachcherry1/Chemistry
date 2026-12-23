@@ -137,6 +137,48 @@ var Steps = (function () {
     return { done: !!st.r };
   }
 
+  /* --------------------------------------------------------- a worked example */
+  /* Pb(NO3)2 + KI worked a step at a time, by the five steps every problem has; the equations come
+     from the model, the last step pours it in the beaker */
+  var WORKED = [
+    { n: 'Balance', t: 'PbI₂ has two I, so write 2 KI. That gives two K, so write 2 KNO₃. NO₃ is on both sides, so it is counted as one piece: 2 and 2.', eq: function (p) { return Net.molecularText(p, false); } },
+    { n: 'States', t: 'Look up each product. Iodides are soluble except with a few ions, and Pb²⁺ is one of them: PbI₂ is a solid. Potassium compounds are always soluble.', eq: function (p) { return Net.molecularText(p); } },
+    { n: 'Complete ionic', t: 'Everything (aq) splits into its ions. The solid stays together.', eq: function (p) { return Net.ionicText(p); } },
+    { n: 'Spectators', t: 'K⁺ and NO₃⁻ are in the solution on both sides, unchanged. Strike them out.', strike: 1 },
+    { n: 'Net ionic', t: 'What is left is what happened. 1, 2 and 1 cannot be divided any further.', eq: function (p) { return Net.netText(p); } },
+    { n: 'See it', t: 'Pb²⁺ and I⁻ come together as a solid. K⁺ and NO₃⁻ keep moving.', play: 1 }
+  ];
+  function worked(host, st, cb) {
+    var p = Net.make(Gen.LESSON.exSolid[0], Gen.LESSON.exSolid[1]);
+    var main = h('div', { class: 'worked' }), root = h('div', { class: 'ladder' }, [main, Ref.panel('table').el]);
+    host.appendChild(root);
+    function struck() {
+      function side(terms) {
+        var out = [];
+        terms.forEach(function (t, j) { if (j) out.push(' + '); out.push(h('span', { class: t.t === 'ion' && p.spect.indexOf(t.key) >= 0 ? 'struck' : '', text: Net.termText(t) })); });
+        return out;
+      }
+      return h('span', { class: 'w-eq' }, side(p.ionic.left).concat([' → '], side(p.ionic.right)));
+    }
+    function show() {
+      main.innerHTML = '';
+      var k = Math.min(st.k || 0, WORKED.length - 1), now = WORKED[k], last = k === WORKED.length - 1, pic = h('div');
+      root.classList.toggle('wide', !!now.play);
+      var lines = h('ol', { class: 'worked-lines' }, WORKED.slice(0, k + 1).map(function (x, j) {
+        return h('li', { class: j === k ? 'now' : '' }, [h('span', { class: 'w-name', text: x.n + (/\?$/.test(x.n) ? '' : ':') }), last && !x.play ? null : x.t, x.strike ? struck() : x.eq ? h('span', { class: 'w-eq', text: x.eq(p) }) : null]);
+      }));
+      var btn = h('button', { type: 'button', class: 'primary worked-next', hidden: last, text: 'Show the next step →', onclick: function () { st.k = k + 1; if (st.k === WORKED.length - 1) st.r = 1; cb.save(); show(); } });
+      var left = h('div', null, [lines, h('div', { class: 'btnrow' }, [btn])]);
+      main.appendChild(panel('Worked example', 'step ' + (k + 1) + ' of ' + WORKED.length, [
+        h('p', { class: 'prompt small', text: p.prompt }), h('p', { class: 'pic-eq', text: p.unbalanced }),
+        now.play ? h('div', { class: 'worked-grid' }, [left, pic]) : left]));
+      if (now.play) Beaker.show(pic, p, { auto: true, highlight: true });
+      if (last) cb.complete('Those are the five steps of every problem. Your turn after the next pour.'); else btn.focus({ preventScroll: true });
+    }
+    show();
+    return { done: !!st.r };
+  }
+
   /* ------------------------------------------------- watch: predict, then pour */
   var WATCH = {
     solid: { l: Gen.LESSON.solid, title: 'Silver nitrate + sodium chloride',
@@ -188,44 +230,64 @@ var Steps = (function () {
   }
 
   /* ------------------------------------------------------------------- quiz */
-  /* st.a: [{ p: index picked, ok: 1 or 0 }]. Clicking a choice only selects it; Submit answer grades it, once. */
+  /* st.a: [{ p: index picked first, ok: 1 or 0, x: [wrong ones tried], d: 1 once put right }]. Clicking a choice only selects it; Submit answer grades it, once. */
+  /* a question is finished once it is right: a.ok on the first Submit, a.d after a miss */
+  function solved(a) { return !!a && !!(a.ok || a.d); }
   function quiz(host, questions, st, cb) {
     st.a = st.a || [];
     var box = h('div', { class: 'quiz' });
     host.appendChild(beside(box, 'table'));
     function show(i) {
       box.innerHTML = '';
-      var q = questions[i], done = st.a[i], sel = done ? done.p : -1, last = i === questions.length - 1;
+      var q = questions[i], done = st.a[i], sel = -1, last = i === questions.length - 1;
       var fb = h('p', { class: 'fb', role: 'status' });
       var nextBtn = h('button', { type: 'button', class: 'primary quiz-next', hidden: true, text: last ? 'On to the problems →' : 'Next question →', onclick: function () {
         if (last) cb.finish(); else show(i + 1);
       } });
       var submit = h('button', { type: 'button', class: 'primary submit-answer', disabled: true, text: 'Submit answer', onclick: function () {
-        if (sel < 0 || st.a[i]) return;
+        var a = st.a[i];
+        if (sel < 0 || solved(a)) return;
         var ok = sel === q.right ? 1 : 0;
-        st.a[i] = { p: sel, ok: ok };
-        cb.answer(i, ok, q, q.choices[sel]);
+        /* the first Submit is the one that counts; after a miss the student goes on until it is right */
+        if (!a) {
+          a = st.a[i] = { p: sel, ok: ok };
+          if (!ok) a.x = [sel];
+          cb.answer(i, ok, q, q.choices[sel]);
+        } else if (ok) a.d = 1;
+        else a.x.push(sel);
+        cb.tried();
         mark();
       } });
       var pics = q.pics && q.pics.some(Boolean);
       var buttons = q.choices.map(function (text, k) {
         return h('button', { type: 'button', class: 'choice' + (pics ? ' pic-choice' : ''), 'aria-pressed': 'false', 'aria-label': pics ? 'Picture ' + LETTERS[k] + ': ' + text : null,
           text: pics ? null : text, onclick: function () {
-            if (st.a[i]) return;
+            if (solved(st.a[i])) return;
             sel = k;
             buttons.forEach(function (b, j) { b.classList.toggle('selected', j === k); b.setAttribute('aria-pressed', j === k ? 'true' : 'false'); });
             submit.disabled = false;
           } }, pics ? picChoice(q.pics[k], k, text) : null);
       });
+      /* a wrong choice is struck out with its own reason; the right one shows only once it is chosen */
       function mark() {
-        var a = st.a[i];
+        var a = st.a[i], end = solved(a), x = a.ok ? [] : a.x || [a.p];
         buttons.forEach(function (b, j) {
-          b.disabled = true; b.classList.remove('selected');
-          if (j === q.right) b.classList.add('right'); else if (j === a.p) b.classList.add('wrong');
+          var out = x.indexOf(j) >= 0;
+          b.classList.remove('selected');
+          b.setAttribute('aria-pressed', 'false');
+          b.classList.toggle('wrong', out); b.classList.toggle('struck', out);
+          b.disabled = end || out;
+          if (end && j === q.right) { b.classList.add('right'); b.setAttribute('aria-pressed', 'true'); }
         });
+        if (!end) {
+          sel = -1; submit.disabled = true;
+          fb.textContent = 'Not this one. ' + q.fbs[x[x.length - 1]] + ' Try again.';
+          fb.className = 'fb show bad';
+          return;
+        }
         if (submit.parentNode) submit.parentNode.removeChild(submit);
-        fb.textContent = (a.ok ? 'Right. ' : 'Not this time. ') + q.why;
-        fb.className = 'fb show ' + (a.ok ? 'good' : 'bad');
+        fb.textContent = 'Right. ' + q.why + (a.ok ? '' : ' (Your first answer is the one that counts.)');
+        fb.className = 'fb show good';
         nextBtn.hidden = false;
       }
       var stemPic = q.pic ? h('div', { class: 'q-pic' }, [Beaker.picture(q.pic)]) : null;
@@ -236,10 +298,10 @@ var Steps = (function () {
       if (done) mark();
     }
     var at = 0;
-    while (at < questions.length - 1 && st.a[at]) at++;
+    while (at < questions.length - 1 && solved(st.a[at])) at++;
     show(at);
     return { show: show };
   }
 
-  return { aq: aq, split: split, watchSolid: watch('solid'), watchWater: watch('water'), watchNone: watch('none'), quiz: quiz, WATCH: WATCH, aqCards: aqCards };
+  return { worked: worked, WORKED: WORKED, aq: aq, split: split, watchSolid: watch('solid'), watchWater: watch('water'), watchNone: watch('none'), quiz: quiz, solved: solved, WATCH: WATCH, aqCards: aqCards };
 })();

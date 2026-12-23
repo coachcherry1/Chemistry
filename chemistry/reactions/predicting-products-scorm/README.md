@@ -6,7 +6,7 @@ the two balancing packages first.
 **Web version:** https://coachcherry1.github.io/Chemistry/chemistry/reactions/predicting-products-scorm/src/index.html
 (works once this branch is merged into `main`)
 
-**Upload to Schoology:** `dist/predicting-products-v5.zip`
+**Upload to Schoology:** `dist/predicting-products-v6.zip`
 
 ## What students do
 
@@ -23,7 +23,7 @@ question. The same data makes two printable sheets in `../reference-sheet/`: the
 
 | Part | Steps | Graded |
 | --- | --- | --- |
-| 1 Single replacement | Reading the series (eight pairs, two of them a metal in cold water); zinc in copper(II) sulfate and copper in zinc sulfate as particle animations, after a prediction; Al + CuCl₂ and Mg + HCl worked step by step | no |
+| 1 Single replacement | Reading the series (eight pairs, two of them a metal in cold water); zinc in copper(II) sulfate and copper in zinc sulfate as particle animations, after a prediction; Al + CuCl₂ as a worked example, then Mg + HCl step by step by the student | no |
 | 2 Double replacement | Reading the rules (eight compounds); AgNO₃ + NaCl and NaCl + KNO₃ as animations, after a prediction; Pb(NO₃)₂ + KI and NaCl + KNO₃ worked step by step | no |
 | 3 Graded | Six rules from memory, with the tables put away (not graded); then 4 questions (select, then Submit answer), then 10 problems | yes |
 | 4 Results | Score by kind of step, every problem with its equation and reason, a new attempt | |
@@ -55,6 +55,7 @@ copied from the reactant, a formula not in lowest terms, the reactants built aga
   double replacements that give a solid and one that does not). Score = items right the first time / 34.
 - A Check with something left unchosen is not counted. After a miss the student keeps going until the step is right (Show
   me after three misses).
+- Questions: the first Submit counts; a wrong choice is struck out with its reason until the student has it right.
 - Retakes give new questions and problems; the gradebook keeps the best score. Progress is saved in `cmi.suspend_data`.
 
 ## The reference, corrected (November 2026)

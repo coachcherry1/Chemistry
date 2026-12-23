@@ -106,6 +106,13 @@ const shots = process.env.SHOTS;
         await fits(v, 'played', ['.ladder .scene-svg', '.ladder .scene-play', '.ladder .scene-cap', '.ladder .ladder-next'], '.ladder .final-eq');
       } else if (v.kind === 'willit' || v.kind === 'sol') {
         await fits(v, 'card', ['.panel .pic-eq', '.panel .tile', '.ref .ref-body'], '.ladder');
+      } else if (v.kind === 'worked') {
+        for (let k = 1; ; k++) {
+          const more = await page.isVisible('.worked-next');
+          await fits(v, 'step-' + k, ['.worked-lines'].concat(more ? ['.worked-next'] : [], await page.locator('.worked .worked-grid svg').count() ? ['.worked .worked-grid svg'] : []), '.worked');
+          if (!more) break;
+          await page.click('.worked-next');
+        }
       } else if (v.kind === 'rules') {
         await fits(v, 'rule', ['.rules-card .prompt', '.rules-card .choice'], '.rules-card');
         await page.locator('.rules-card .choice').first().click();
@@ -113,7 +120,10 @@ const shots = process.env.SHOTS;
       } else if (v.kind === 'quiz') {
         for (let k = 0; k < 4; k++) {
           await fits(v, 'question-' + (k + 1), ['.quiz .prompt', '.quiz .choice', '.quiz .submit-answer', '.ref .ref-body'], '.ladder');
-          await page.locator('.quiz .choice').first().click();
+          await page.locator('.quiz .choice').nth(await page.evaluate((k) => (App.questions()[k].right + 1) % App.questions()[k].choices.length, k)).click();
+          await page.click('.quiz .submit-answer');
+          await fits(v, 'second-try-' + (k + 1), ['.quiz .choice', '.quiz .fb.show', '.quiz .submit-answer'], '.ladder');
+          await page.locator('.quiz .choice').nth(await page.evaluate((k) => App.questions()[k].right, k)).click();
           await page.click('.quiz .submit-answer');
           if (k < 3) await page.click('.quiz .quiz-next');
         }

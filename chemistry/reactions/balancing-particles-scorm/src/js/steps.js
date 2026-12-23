@@ -190,6 +190,43 @@ var Steps = (function () {
     'Combustion is kept for a compound of carbon and hydrogen reacting with O₂ to make CO₂ and H₂O. A metal burning in O₂ makes one product: a synthesis.'
   ];
 
+  /* ------------------------------------------------------- a worked example */
+  /* One reaction worked a step at a time (Show the next step): water balanced (package 1), or a reaction
+     classified by the questions in order and then balanced (package 2). c: the coefficients after that step. */
+  var WORKED = {
+    water: [
+      { n: 'Start the inventory', c: [1, 1, 1], t: 'H is 2 and 2. O is 2 and 1, so O does not match. Start there.' },
+      { n: 'Fix O', c: [1, 1, 2], t: 'Two O atoms in the reactants, so write 2 H₂O. O matches now, but H went up to 4: a coefficient counts every atom in the formula.' },
+      { n: 'Fix H', c: [2, 1, 2], t: 'H is 2 and 4, so write 2 H₂. That changes nothing else, because H₂ has only H.' },
+      { n: 'Read down every row', c: [2, 1, 2], t: 'H is 4 and 4, O is 2 and 2: balanced. 2, 1, 2 cannot be divided any further, and no subscript was touched.' }],
+    type: [
+      { n: 'Count the substances', c: [1, 1, 1, 1], t: 'Two reactants and two products. One product would be a synthesis, and one reactant a decomposition. It is neither.' },
+      { n: 'Acid and base? C and H with O₂?', c: [1, 1, 1, 1], t: 'KI is not an acid or a base, so it is not a neutralization. There is no carbon, so it is not a combustion.' },
+      { n: 'An element on its own?', c: [1, 1, 1, 1], t: 'Yes: Cl₂ before, I₂ after. Chlorine took the place of iodine in the compound. That is a single replacement.' },
+      { n: 'Now balance: fix I', c: [1, 2, 1, 1], t: 'I is 1 and 2, so write 2 KI. That makes K 2 and 1.' },
+      { n: 'Fix K, then read every row', c: [1, 2, 2, 1], t: 'Write 2 KCl. K is 2 and 2, Cl is 2 and 2, I is 2 and 2: balanced.' }]
+  };
+  function worked(host, st, cb) {
+    var key = CONFIG.classify ? 'type' : 'water', r = Rx.get(Gen.LESSON.worked[key]), list = WORKED[key];
+    var box = h('div');
+    host.appendChild(box);
+    function show() {
+      box.innerHTML = '';
+      var k = st.k || 0, now = list[k], last = k === list.length - 1;
+      var lines = h('ol', { class: 'worked-lines' }, list.slice(0, k + 1).map(function (x, j) {
+        return h('li', { class: j === k ? 'now' : '' }, [h('span', { class: 'w-name', text: x.n + (/\?$/.test(x.n) ? '' : ':') }), x.t]);
+      }));
+      var btn = h('button', { type: 'button', class: 'primary worked-next', hidden: last, text: 'Show the next step →', onclick: function () { st.k = k + 1; if (st.k === list.length - 1) st.r = 1; cb.save(); show(); } });
+      box.appendChild(panel('Worked example', 'step ' + (k + 1) + ' of ' + list.length, [
+        h('div', { class: 'worked-grid' }, [h('div', null, [lines, h('div', { class: 'btnrow' }, [btn])]),
+          Bench.picture(Bench.items(r, now.c), { tally: true, h: 170, w: 300, eq: Chem.equation(r, now.c) })])], 'worked'));
+      if (last) cb.complete(CONFIG.classify ? 'Ask those questions in that order for every reaction. Your turn next.' : 'Fix one row, then look at the others again. Your turn next.');
+      else btn.focus({ preventScroll: true });
+    }
+    show();
+    return { done: !!st.r };
+  }
+
   /* a card for each type: tap all six */
   function types(host, st, cb) {
     st.seen = st.seen || {};
@@ -278,46 +315,63 @@ var Steps = (function () {
 
   /* ------------------------------------------------------------------- quiz */
 
-  /* st.a: [{ p: index picked, ok: 1 or 0 }]. Clicking a choice only selects it;
+  /* st.a: [{ p: index picked first, ok: 1 or 0, x: [wrong ones tried], d: 1 once put right }]. Clicking a choice only selects it;
      Submit answer grades it, once. */
+  /* a question is finished once it is right: a.ok on the first Submit, a.d after a miss */
+  function solved(a) { return !!a && !!(a.ok || a.d); }
   function quiz(host, questions, st, cb) {
     st.a = st.a || [];
     var box = h('div', { class: 'quiz' });
     host.appendChild(box);
     function show(i) {
       box.innerHTML = '';
-      var q = questions[i], done = st.a[i], sel = done ? done.p : -1, last = i === questions.length - 1;
+      var q = questions[i], done = st.a[i], sel = -1, last = i === questions.length - 1;
       var fb = h('p', { class: 'fb', role: 'status' });
       var nextBtn = h('button', { type: 'button', class: 'primary quiz-next', hidden: true, text: last ? (CONFIG.classify ? 'On to the reactions →' : 'On to the equations →') : 'Next question →', onclick: function () {
         if (last) cb.finish(); else show(i + 1);
       } });
       var submit = h('button', { type: 'button', class: 'primary submit-answer', disabled: true, text: 'Submit answer', onclick: function () {
-        if (sel < 0 || st.a[i]) return;
+        var a = st.a[i];
+        if (sel < 0 || solved(a)) return;
         var ok = sel === q.right ? 1 : 0;
-        st.a[i] = { p: sel, ok: ok };
-        cb.answer(i, ok, q, q.choices[sel]);
+        /* the first Submit is the one that counts; after a miss the student goes on until it is right */
+        if (!a) {
+          a = st.a[i] = { p: sel, ok: ok };
+          if (!ok) a.x = [sel];
+          cb.answer(i, ok, q, q.choices[sel]);
+        } else if (ok) a.d = 1;
+        else a.x.push(sel);
+        cb.tried();
         mark();
       } });
       var buttons = q.choices.map(function (text, k) {
         return h('button', { type: 'button', class: 'choice', 'aria-pressed': 'false', text: text, onclick: function () {
-          if (st.a[i]) return;
+          if (solved(st.a[i])) return;
           sel = k;
           buttons.forEach(function (b, j) { b.classList.toggle('selected', j === k); b.setAttribute('aria-pressed', j === k ? 'true' : 'false'); });
           submit.disabled = false;
         } });
       });
+      /* a wrong choice is struck out with its own reason; the right one shows only once it is chosen */
       function mark() {
-        var a = st.a[i];
+        var a = st.a[i], end = solved(a), x = a.ok ? [] : a.x || [a.p];
         buttons.forEach(function (b, j) {
-          b.disabled = true;
+          var out = x.indexOf(j) >= 0;
           b.classList.remove('selected');
-          if (j === q.right) b.classList.add('right');
-          else if (j === a.p) b.classList.add('wrong');
-          if (j === a.p) b.setAttribute('aria-pressed', 'true');
+          b.setAttribute('aria-pressed', 'false');
+          b.classList.toggle('wrong', out); b.classList.toggle('struck', out);
+          b.disabled = end || out;
+          if (end && j === q.right) { b.classList.add('right'); b.setAttribute('aria-pressed', 'true'); }
         });
+        if (!end) {
+          sel = -1; submit.disabled = true;
+          fb.textContent = 'Not this one. ' + q.fbs[x[x.length - 1]] + ' Try again.';
+          fb.className = 'fb show bad';
+          return;
+        }
         if (submit.parentNode) submit.parentNode.removeChild(submit);
-        fb.textContent = (a.ok ? 'Right. ' : 'Not this time. ') + q.why;
-        fb.className = 'fb show ' + (a.ok ? 'good' : 'bad');
+        fb.textContent = 'Right. ' + q.why + (a.ok ? '' : ' (Your first answer is the one that counts.)');
+        fb.className = 'fb show good';
         nextBtn.hidden = false;
         if (q.fig) { fig.innerHTML = ''; fig.appendChild(Bench.picture(Bench.items(q.fig.rx, q.fig.coefs), { tally: true, h: 140, w: 480 })); }
       }
@@ -333,10 +387,10 @@ var Steps = (function () {
       if (done) mark();
     }
     var at = 0;
-    while (at < questions.length - 1 && st.a[at]) at++;
+    while (at < questions.length - 1 && solved(st.a[at])) at++;
     show(at);
     return { show: show };
   }
 
-  return { count: count, change: change, conserved: conserved, types: types, sort: sort, quiz: quiz, CARDS: CARDS, COUNT: COUNT, EXAMPLES: EXAMPLES, SORT: SORT, RULES3: RULES3 };
+  return { worked: worked, WORKED: WORKED, count: count, change: change, conserved: conserved, types: types, sort: sort, quiz: quiz, solved: solved, CARDS: CARDS, COUNT: COUNT, EXAMPLES: EXAMPLES, SORT: SORT, RULES3: RULES3 };
 })();

@@ -2,6 +2,12 @@
 
 Reviews against the three checks in `CLAUDE.md` (Learning design), newest first. Not part of the zip.
 
+## 2026-12-23, v5 (the teacher: a second try, and one worked example)
+
+- **Done, fix 5:** a wrong choice to a graded question is struck out with its own reason and the student answers again until it is right. Only the first answer counts. The validator checks that every wrong choice has a reason.
+- **Done, fix 2:** Pb(NO₃)₂ + KI is worked through the five steps and then poured; the student starts with H₂SO₄ + KOH.
+- **Still open:** fixes 3, 4 and 6 to 8.
+
 ## 2026-12-23, v4 (the teacher: mistakes first)
 
 - **Done, fix 1:** the acid and base rule now says "when the salt is soluble", in the water step and in Big ideas, so it no

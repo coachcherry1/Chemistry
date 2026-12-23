@@ -1,5 +1,13 @@
 # Learning review: Predicting Products
 
+## 2026-12-23, v6 (the teacher: a second try, and one worked example)
+
+- **Done, fix 8:** a wrong choice to a graded question is struck out with its own reason and the student answers again until it is right. Only the first answer counts. The validator checks that every wrong choice has a reason.
+  "Will it react?" inside a problem has only two choices, so a miss there still shows the answer.
+- **Done, fix 2:** Al + CuCl₂ is worked step by step beside the series and then played; the student starts with Mg + HCl.
+  The double replacement problems still start with the student.
+- **Still open:** fixes 5 to 7, 9 and 10.
+
 ## 2026-12-23, v5 (the teacher: mistakes first, then the biggest problem)
 
 - **Done, fix 1:** a metal comes "before" or "after" another on the series, everywhere. The validator fails on "above" and "below".

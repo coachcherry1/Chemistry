@@ -241,6 +241,7 @@ for (let seed = 1; seed <= 400; seed++) {
   const qs = Gen.quiz(seed * 7919);
   if (qs.length !== Gen.QUIZ) fail(tag + ': ' + qs.length + ' questions');
   qs.forEach((q) => {
+    if (!(q.fbs && q.fbs.every((x, k) => (k === q.right ? x === null : typeof x === 'string' && x.length > 15 && !/undefined|\bNaN\b/.test(x))))) fail(tag + ' ' + q.id + ': every wrong choice needs its own reason');
     if (!(q.right >= 0 && q.right < q.choices.length)) fail(tag + ' ' + q.id + ': no right answer');
     if (new Set(q.choices).size !== q.choices.length) fail(tag + ' ' + q.id + ': two choices the same: ' + q.choices.join(' | '));
     if (/\u2014/.test(q.stem + q.choices.join('') + q.why)) fail(tag + ': em dash in a question');

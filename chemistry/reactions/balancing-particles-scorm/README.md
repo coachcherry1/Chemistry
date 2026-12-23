@@ -7,7 +7,7 @@ in both, and each validator fails if they differ, so a fix goes into both.
 **Web version:** https://coachcherry1.github.io/Chemistry/chemistry/reactions/balancing-particles-scorm/src/index.html
 (works once this branch is merged into `main`)
 
-**Upload to Schoology:** `dist/balancing-particles-v5.zip`
+**Upload to Schoology:** `dist/balancing-particles-v6.zip`
 
 ## What students do
 
@@ -20,7 +20,7 @@ same: every row of the inventory matches (the law of conservation of mass).
 | --- | --- | --- |
 | 1 Reading the picture | Subscripts and coefficients (count atoms in 3 H₂O, 2 Al₂O₃, 2 Ca(OH)₂); what may you change (a coefficient, never a subscript) | no |
 | 2 Is it conserved? | Four pictures: are the atoms conserved? | no |
-| 3 Balancing | Water, ammonia and methane with the live inventory; then iron and oxygen, where the student types the starting inventory first, with the tips | no |
+| 3 Balancing | Water worked step by step; then ammonia and methane with the live inventory; then iron and oxygen, where the student types the starting inventory first, with the tips | no |
 | 4 Polyatomic ions | Na₃PO₄ + Ca(C₂H₃O₂)₂: the ions are on both sides, so each is one row (Na, PO₄, Ca, C₂H₃O₂). P₄O₁₀ + H₂O → H₃PO₄: PO₄ is on one side only, so atom by atom. NaOH + H₂SO₄: a neutralization, so water is written HOH and OH stays together (Na, OH, H, SO₄). Each starts with the student typing the inventory. Every kept ion is outlined in colour in the boxes and ringed the same colour in its inventory row | no |
 | 5 Graded | 6 choice questions (select, then Submit answer), then 10 equations (3 easy, 4 medium, 3 hard) | yes |
 | 6 Results | Score, every equation and question with its answer, a new attempt | |
@@ -28,7 +28,8 @@ same: every row of the inventory matches (the law of conservation of mass).
 ## Grading
 
 - 16 graded items. Score = items right the first time / 16, sent to the gradebook as 0 to 100 after every item.
-- **Questions:** clicking a choice only selects it; Submit answer grades it, once.
+- **Questions:** clicking a choice only selects it; the first Submit counts, and a wrong choice is
+  struck out with its reason until the student has it right.
 - **Equations:** the inventory follows the coefficients, but no row is marked right or wrong until the first Check, so
   students compare the two columns themselves, and that first Check is what counts. After a miss the rows are marked and
   they keep going until it is balanced (Show me after three misses).

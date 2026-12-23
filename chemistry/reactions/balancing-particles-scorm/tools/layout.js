@@ -80,7 +80,7 @@ const shots = process.env.SHOTS;
       await page.waitForTimeout(40);
       if (v.question) {
         for (let k = 1; k < v.question; k++) {
-          await page.locator('.quiz .choice').first().click();
+          await page.locator('.quiz .choice').nth(await page.evaluate((j) => App.questions()[j].right, k - 1)).click();
           await page.click('.quiz .submit-answer');
           await page.click('.quiz .quiz-next');
         }
@@ -108,6 +108,17 @@ const shots = process.env.SHOTS;
         await fits(v, 'miss', parts.concat([bench + ' .fb.show']), bench);
       } else if (v.kind === 'quiz') {
         await fits(v, 'question', ['.quiz .prompt', '.quiz .choice', '.quiz .submit-answer'].concat(await page.locator('.quiz .pbox').count() ? ['.quiz .pbox'] : []), '.quiz .panel');
+        /* a miss: the reason, the choices left and Submit answer together */
+        await page.locator('.quiz .choice').nth(await page.evaluate((j) => (App.questions()[j].right + 1) % App.questions()[j].choices.length, (v.question || 1) - 1)).click();
+        await page.click('.quiz .submit-answer');
+        await fits(v, 'second-try', ['.quiz .choice', '.quiz .fb.show', '.quiz .submit-answer'], '.quiz .panel');
+      } else if (v.kind === 'worked') {
+        for (let k = 1; ; k++) {
+          const more = await page.isVisible('.worked-next');
+          await fits(v, 'step-' + k, ['.worked-lines'].concat(more ? ['.worked-next'] : [], await page.locator('.worked .bench').count() ? ['.worked .bench'] : []), '.worked');
+          if (!more) break;
+          await page.click('.worked-next');
+        }
       } else if (v.kind === 'types') {
         for (const t of ['S', 'D', 'SR', 'DR', 'C', 'N']) {
           await page.click('.type-tabs .type-btn[data-type="' + t + '"]');

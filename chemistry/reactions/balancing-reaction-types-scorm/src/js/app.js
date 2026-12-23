@@ -25,7 +25,7 @@ var App = (function () {
 
   /* Bump whenever the steps, the pools or a reaction change: a save from an
      older release is then discarded. */
-  var SCHEMA = 5;
+  var SCHEMA = 6;
 
   var h = UI.h;
 
@@ -51,11 +51,11 @@ var App = (function () {
     { id: 'conserved', part: 2, kind: 'conserved', title: 'Is it conserved?',
       text: 'The law of conservation of mass: in a chemical reaction atoms are not made and not destroyed, only rearranged. So every atom in the ' +
             'reactants box must be in the products box. Four pictures: decide for each.' },
-    { id: 'first', part: 3, kind: 'bench', rx: 'water', title: 'Balance it: water',
+    { id: 'first', part: 3, kind: 'worked', title: 'A worked example: water',
       text: 'Now fix the water picture. The inventory runs down the middle, under the arrow: atoms in the reactants on its left, atoms in the ' +
-            'products on its right. Use + and − (or type) to change the coefficients until every row matches, then Check. Not graded.' },
+            'products on its right. Watch it balanced one step at a time. Not graded.' },
     { id: 'second', part: 3, kind: 'bench', rx: 'ammonia', title: 'Balance it: ammonia',
-      text: 'Nitrogen and hydrogen make ammonia. Watch the inventory and the boxes as you add particles. Not graded.' },
+      text: 'Your turn: nitrogen and hydrogen make ammonia. Use + and − (or type) to change the coefficients until every row matches, then Check. Not graded.' },
     { id: 'third', part: 3, kind: 'bench', rx: 'methane', title: 'Balance it: burning methane',
       text: 'Four substances this time. Oxygen is in both products, so leave it for last. Not graded.' },
     { id: 'strategy', part: 3, kind: 'bench', rx: 'rust', typed: true, tips: true, title: 'Start the inventory yourself',
@@ -79,7 +79,7 @@ var App = (function () {
       text: 'Sodium hydroxide and sulfuric acid: a neutralization. Water is written HOH. The H row counts only the hydrogen that is not in ' +
             'an OH: the H of the acid, and the H of HOH. Not graded.' },
     { id: 'quiz', part: 5, kind: 'quiz', title: 'Graded questions',
-      text: Gen.QUIZ + ' questions. Click a choice to select it (you can change it), then press Submit answer. Your first Submit counts.' },
+      text: Gen.QUIZ + ' questions. Click a choice to select it (you can change it), then press Submit answer. Your first Submit counts; a wrong answer is crossed out and you try again.' },
     { id: 'set', part: 5, kind: 'set', title: 'Graded equations',
       text: Gen.COUNT + ' equations. The inventory follows your coefficients, but nothing is marked right or wrong until you Check, and your ' +
             'first Check of each equation counts: compare the two columns row by row first. After a miss, keep going until it is balanced.' },
@@ -104,8 +104,10 @@ var App = (function () {
       { id: 'types', part: 2, kind: 'types', title: 'The six types of reaction',
         text: 'Chemists sort reactions by what the reactants and products look like. Tap each of the six types to see its general form, ' +
               'what gives it away, and an example as particles.' },
+      { id: 'example', part: 2, kind: 'worked', title: 'A worked example: which type?',
+        text: 'One reaction, classified by asking the questions in order, then balanced. Chlorine is added to a solution of potassium iodide. Not graded.' },
       { id: 'sort', part: 2, kind: 'sort', title: 'Which type?',
-        text: 'Eight reactions, not balanced yet: the type does not depend on the coefficients. Classify each one. Count the reactants ' +
+        text: 'Your turn. Eight reactions, not balanced yet: the type does not depend on the coefficients. Classify each one. Count the reactants ' +
               'and the products first. Not graded.' },
       { id: 'both1', part: 3, kind: 'bench', rx: 'h3po4', classify: true, title: 'Balance and classify',
         text: 'Now both at once, as in the graded part. Balance the equation and choose its type, in either order, then Check: it judges ' +
@@ -113,7 +115,7 @@ var App = (function () {
       { id: 'both2', part: 3, kind: 'bench', rx: 'methane', classify: true, title: 'Balance and classify: one more',
         text: 'Methane and oxygen. Balance it and choose the type, then Check. Not graded.' },
       { id: 'quiz', part: 4, kind: 'quiz', title: 'Graded questions',
-        text: Gen.QUIZ + ' questions on the six types. Click a choice to select it (you can change it), then press Submit answer. Your first Submit counts.' },
+        text: Gen.QUIZ + ' questions on the six types. Click a choice to select it (you can change it), then press Submit answer. Your first Submit counts; a wrong answer is crossed out and you try again.' },
       { id: 'set', part: 4, kind: 'set', title: 'Graded reactions',
         text: Gen.COUNT + ' reactions. Balance each one AND choose its type, then Check. Your first Check counts for both: one point for ' +
               'the coefficients, one for the type. After a miss, keep going until both are right.' },
@@ -160,7 +162,7 @@ var App = (function () {
   /* every graded part of this reaction right on the first Check */
   function clean(w) { return !!w && w.g === 1 && (!CL || w.k === 1); }
   function rightItems() { return rightQuiz() + rightSet() + rightTypes(); }
-  function quizDone() { for (var i = 0; i < Gen.QUIZ; i++) if (!state.q.a[i]) return false; return true; }
+  function quizDone() { for (var i = 0; i < Gen.QUIZ; i++) if (!Steps.solved(state.q.a[i])) return false; return true; }
   function solvedCount() { var n = 0; for (var i = 0; i < Gen.COUNT; i++) if (state.p[i] && state.p[i].r) n++; return n; }
   function current() { for (var i = 0; i < Gen.COUNT; i++) if (!(state.p[i] && state.p[i].r)) return i; return Gen.COUNT; }
   function attemptPercent() { return 100 * rightItems() / ITEMS; }
@@ -236,7 +238,7 @@ var App = (function () {
       if (state.done[s.id]) nav('next', 'disabled', false);
     };
   }
-  ['count', 'change', 'conserved', 'types', 'sort'].forEach(lesson);
+  ['count', 'change', 'conserved', 'worked', 'types', 'sort'].forEach(lesson);
 
   /* ---- a lesson workbench: one reaction, not graded. s.ask: a prediction
      (answered on the click) that must be made before the bench opens. */
@@ -289,8 +291,8 @@ var App = (function () {
         persist();
         reportScore();
         paintParts();
-        if (quizDone()) complete();
       },
+      tried: function () { persist(); if (quizDone()) complete(); },
       finish: function () { if (quizDone()) goTo(state.step + 1); }
     });
     if (quizDone()) nav('next', 'disabled', false);

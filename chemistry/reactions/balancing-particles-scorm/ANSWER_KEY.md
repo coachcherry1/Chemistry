@@ -23,8 +23,6 @@ Each student gets 6 graded questions and 10 graded equations (3 easy, 4 medium, 
 
 **Balancing and polyatomic ions** (the inventory is shown for the equation as written, reactants | row | products)
 
-- Balance it: water: 2 H₂ + O₂ → 2 H₂O
-  - Inventory: 2 | H | 2; 2 | O | 1
 - Balance it: ammonia: N₂ + 3 H₂ → 2 NH₃
   - Inventory: 2 | N | 1; 2 | H | 3
 - Balance it: burning methane: CH₄ + 2 O₂ → CO₂ + 2 H₂O
