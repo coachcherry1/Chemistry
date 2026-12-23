@@ -2,6 +2,55 @@
 
 Reviews against the three checks in `CLAUDE.md` (Learning design), newest first. Not part of the zip.
 
+## 2026-12-23, v3 as merged (full review; nothing changed yet)
+
+The entries below are from the build. This one looks at the finished package again, with counts from running the
+package's own code. Closed since v1: ion charges (the class knows them) and the labels on tiny ions (now beside the ion).
+
+### 1. Written for a novice chemist
+
+- **Strong:** one outcome per part (a solid, water, nothing), with the same five steps every time. "(aq)", "spectator",
+  "complete ionic" and "net ionic" are explained where they first appear. Hints are on the lesson problems and gone from
+  the graded ones. Each step asks only for its new idea.
+- **Missing:**
+  - **The acid and base rule is too broad.** Big ideas and the water step say every strong acid with every strong base gives
+    H⁺(aq) + OH⁻(aq) → HOH(l). The last graded problem, Ba(OH)₂ + H₂SO₄, is the exception: BaSO₄ is a solid too. A
+    student who trusts the rule is wrong on the challenge, and then reads the rule again on the results page.
+  - The five steps are never worked through once. The first full problem has hints, but the student does all of it.
+- **Proposed fix:** (1) add "when the salt is soluble" to the rule in both places. (2) Work Pb(NO₃)₂ + KI with Show step,
+  then let the student do the water and no-reaction problems with the hints.
+
+### 2. Cognitive science
+
+- **Strong:** generation (Pour is locked until a prediction is made); interleaving (3 solids, 2 waters, 2 no reactions and the
+  challenge); spacing (balancing from package 1 and solubility from package 3 in every problem); calibration; no lesson reaction
+  is graded; nothing gives a no-reaction problem away.
+- **Missing:**
+  - Elaboration (still open from v1): no one is asked why an ion is a spectator, or why different acids and bases share one
+    net ionic equation.
+  - The right prediction is always the first choice, in all three pours.
+  - A wrong answer to a graded question shows the right one, with the same explanation for every wrong choice.
+  - No check before the graded part, so a student can reach it still splitting solids into ions.
+- **Proposed fix:** (3) one "why" question: HCl + NaOH and HNO₃ + KOH have the same net ionic equation; which reason is
+  right? (4) Shuffle the predictions. (5) Strike out a wrong choice with its own feedback and let the student answer again;
+  only the first counts. (6) Move the "which picture" question to a checkpoint after Part 1.
+
+### 3. Dual coding
+
+- **Strong:** the best of the four. Every reaction has its beaker, to scale, beside its equations. All four graded questions
+  have pictures. Students go from a formula to a picture (the cards and question 1) and from a picture to words (question 2).
+- **Missing:**
+  - Since v2 the split drill shows its picture only after the answer, so the lesson no longer practises reading a picture
+    into words; the first time is graded.
+  - The struck-out spectators in the equation and the moving ones in the beaker are linked only by a button the
+    student has to press.
+- **Proposed fix:** (7) make one or two split cards start from the beaker ("which substance is this?"). (8) When a problem is
+  finished, ring the spectators in the beaker by itself for a few seconds.
+
+### If only three are done
+
+(1) the acid and base rule, (2) one problem worked through, and (3) the "why" question.
+
 ## 2026-11-14: v3 (zip only; SCHEMA unchanged), the teacher's second look
 
 - **Water looked wrong, and the H swelled when H⁺ joined OH⁻ ("almost comical").** OH⁻ and HOH are now drawn the same way:
