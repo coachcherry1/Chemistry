@@ -86,19 +86,22 @@ var SCORM = (function () {
     try { json = JSON.stringify(obj); } catch (e) { return 'none'; }
     if (json.length > 4000) return 'none';
 
-    var local = false;
-    try { localStorage.setItem(KEY, json); local = true; } catch (e) { /* private mode */ }
-
-    if (connected && set('cmi.suspend_data', json)) {
+    /* inside an LMS, progress lives only in cmi.suspend_data, which belongs to
+       one learner's attempt. localStorage belongs to the browser: using it there
+       would hand the next student on the same Chromebook somebody else's
+       progress. It is used only when there is no LMS. */
+    if (connected) {
+      var ok = set('cmi.suspend_data', json);
       commit();
-      return 'lms';
+      return ok ? 'lms' : 'none';
     }
-    return local ? 'local' : 'none';
+    try { localStorage.setItem(KEY, json); return 'local'; } catch (e) { return 'none'; }
   }
 
   function loadState() {
-    var json = get('cmi.suspend_data');
-    if (!json) {
+    var json = '';
+    if (connected) json = get('cmi.suspend_data');
+    else {
       try { json = localStorage.getItem(KEY) || ''; } catch (e) { json = ''; }
     }
     if (!json) return null;

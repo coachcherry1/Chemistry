@@ -196,7 +196,7 @@ of spectra forward and never sees your edits.
 ## Building and uploading
 
 ```bash
-./build.sh                    # → dist/ir-diagnostic-region-v1.zip
+./build.sh                    # → dist/ir-diagnostic-region-v2.zip
 ./build.sh ir-unit7-practice  # → dist/ir-unit7-practice.zip
 ```
 
@@ -207,7 +207,7 @@ produce a package Schoology rejects.
 To upload:
 
 1. In your Schoology course, **Add Materials → Add File/Link/External Tool → Add File**
-   and upload `dist/ir-diagnostic-region-v1.zip`, or use **Add Materials → Package** if
+   and upload `dist/ir-diagnostic-region-v2.zip`, or use **Add Materials → Package** if
    your install shows it.
 2. Schoology detects the SCORM manifest and creates a SCORM item.
 3. Open the item's settings and enable the gradebook column if you want completion tracked.
@@ -311,7 +311,7 @@ ir-spectroscopy-scorm/
 No CDN, no web fonts, no network calls of any kind — about 76 KB of source, a 28 KB zip,
 and it works offline inside a locked-down LMS iframe.
 
-A built `dist/ir-diagnostic-region-v1.zip` is committed, so you can download and upload it
+A built `dist/ir-diagnostic-region-v2.zip` is committed, so you can download and upload it
 without running the build.
 
 ## Accessibility

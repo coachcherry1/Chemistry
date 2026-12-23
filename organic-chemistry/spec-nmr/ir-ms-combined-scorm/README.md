@@ -249,8 +249,9 @@ To report a percent instead, set `cmi.core.score.raw` alongside the status in
 `markComplete()` in `src/js/scorm.js` and add an `<adlcp:masteryscore>` to
 `src/imsmanifest.xml`.
 
-Progress is saved to `cmi.suspend_data` after every answer and when the activity opens, and
-mirrored to `localStorage` for use outside an LMS. A save is about 350 characters, well
+Progress is saved to `cmi.suspend_data` after every answer and when the activity opens. Outside an LMS it
+goes to `localStorage` instead; inside one the browser's copy is never read or written, so a student on a
+shared Chromebook cannot pick up the last student's place. A save is about 350 characters, well
 inside SCORM 1.2's 4096. The **Save progress** button says where the save landed, and a
 returning student is met with "Welcome back — your progress was saved. You are on Level 2, compound 3 of 4". Resuming
 restarts the compound the student was on, not the level.
@@ -267,12 +268,12 @@ than resumed with a stale lineup.
 ## Building and uploading
 
 ```bash
-./build.sh                       # → dist/ir-ms-two-spectra-v1.zip
+./build.sh                       # → dist/ir-ms-two-spectra-v2.zip
 ./build.sh irms-unit9-practice   # → dist/irms-unit9-practice.zip
 ```
 
 `imsmanifest.xml` has to sit at the root of the zip, which is why `build.sh` zips from
-inside `src/`. A built `dist/ir-ms-two-spectra-v1.zip` is committed.
+inside `src/`. A built `dist/ir-ms-two-spectra-v2.zip` is committed.
 
 To upload: in Schoology, **Add Materials → Add File/Link/External Tool → Add File** (or
 **Package** if your install shows it) and upload the zip. Enable the gradebook column in

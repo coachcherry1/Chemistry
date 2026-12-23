@@ -150,25 +150,30 @@ var IR = (function () {
     ctx.fillStyle = tone('--paper', '#ffffff');
     ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
 
-    /* grid + axis labels */
-    ctx.strokeStyle = grid;
+    /* grid + axis labels: a line every 100 cm⁻¹ (heavier every 500) and every
+       10 % T (heavier every 50), so a band's place can be read off the plot */
     ctx.lineWidth = 1;
+    [false, true].forEach(function (heavy) {
+      ctx.strokeStyle = heavy ? tone('--grid-major', '#b9c7d3') : grid;
+      for (var t = 0; t <= 100; t += 10) {
+        if ((t % 50 === 0) !== heavy) continue;
+        var y = Math.round(yOfT(t, rect)) + 0.5;
+        ctx.beginPath(); ctx.moveTo(rect.x, y); ctx.lineTo(rect.x + rect.w, y); ctx.stroke();
+      }
+      for (var v = V_MAX; v >= V_MIN; v -= 100) {
+        if ((v % 500 === 0) !== heavy) continue;
+        var x = Math.round(xOfV(v, rect)) + 0.5;
+        ctx.beginPath(); ctx.moveTo(x, rect.y); ctx.lineTo(x, rect.y + rect.h + (heavy ? 5 : 3)); ctx.stroke();
+      }
+    });
     ctx.font = '11px system-ui, sans-serif';
     ctx.fillStyle = muted;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
-    for (var v = 4000; v >= 400; v -= 500) {
-      var x = Math.round(xOfV(v, rect)) + 0.5;
-      ctx.beginPath(); ctx.moveTo(x, rect.y); ctx.lineTo(x, rect.y + rect.h); ctx.stroke();
-      ctx.fillText(String(v), x, rect.y + rect.h + 6);
-    }
+    for (var vv = 4000; vv >= 500; vv -= 500) ctx.fillText(String(vv), xOfV(vv, rect), rect.y + rect.h + 6);
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
-    for (var t = 0; t <= 100; t += 20) {
-      var y = Math.round(yOfT(t, rect)) + 0.5;
-      ctx.beginPath(); ctx.moveTo(rect.x, y); ctx.lineTo(rect.x + rect.w, y); ctx.stroke();
-      ctx.fillText(String(t), rect.x - 7, y);
-    }
+    for (var tt = 0; tt <= 100; tt += 20) ctx.fillText(String(tt), rect.x - 7, yOfT(tt, rect));
 
     /* axis titles */
     ctx.save();
@@ -184,7 +189,7 @@ var IR = (function () {
     ctx.fillText('Wavenumber (cm⁻¹)', rect.x + rect.w / 2, cssH - 4);
 
     /* frame */
-    ctx.strokeStyle = grid;
+    ctx.strokeStyle = tone('--grid-major', '#b9c7d3');
     ctx.strokeRect(rect.x + 0.5, rect.y + 0.5, rect.w - 1, rect.h - 1);
 
     /* the trace */

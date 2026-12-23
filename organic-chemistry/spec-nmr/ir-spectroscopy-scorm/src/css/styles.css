@@ -8,7 +8,7 @@
   --ink:     #12212e;
   --muted:   #5d7283;
   --line:    #dde5ec;
-  --grid:    #e2eaf1;
+  --grid:    #e6edf3; --grid-major: #b9c7d3;
   --trace:   #0f5d8f;
   --divider: #a879c4;
   --accent:  #0f5d8f;
@@ -27,7 +27,7 @@
     --ink:     #e6edf3;
     --muted:   #93a7b6;
     --line:    #243444;
-    --grid:    #21303d;
+    --grid:    #1e2d3a; --grid-major: #40566a;
     --trace:   #5fb3e6;
     --divider: #c79ae0;
     --accent:  #5fb3e6;
