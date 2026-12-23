@@ -1,6 +1,15 @@
 # Electron Configurations (AP chemistry): plan
 
-Status: **draft, waiting for the teacher's approval. Nothing is built yet.** (2026-12-23)
+Status: **built (zip v1, 2026-12-23).** Where this plan and the teacher's answers disagree, the answers win.
+
+## The teacher's answers
+
+1. **No photoelectron spectra.**
+2. **4s before 3d**, always. As built, a right answer with 3d first is sent back to be rewritten and is not counted as a miss.
+3. **Shell and subshell**, the College Board's words, not energy level and sublevel (named once, where each is defined).
+4. **Arrows in the boxes: yes.**
+
+As built, the graded elements stop at I (no Cs or Ba), and the lesson's atoms and ions (P, S, As, Sr, Fe, Zn) are never graded.
 
 - **Folder:** `ap-chemistry/atomic-structure/electron-configurations-scorm/` (a new topic folder)
 - **Time:** 10 to 12 minutes of required work
@@ -122,11 +131,3 @@ as valence in Br.
   each neutral atom's sequence against the table position and types the ions' configurations a second time.
 - Files: `elements.js`, `config.js`, `species.js`, `model.js` (configurations, parser, slips), `ptable.js`, `diagram.js`,
   `entry.js`, `problems.js`, `steps.js`, `app.js`, `scorm.js`, `util.js`; the usual four tools; README; answer key; zip.
-
-## Questions for the teacher (the recommendation is what gets built unless changed)
-
-1. **Photoelectron spectra:** leave out? Recommended: yes. It would take the activity past 12 minutes and suits a sequel that
-   uses the same diagram.
-2. **Order of 4s and 3d:** show 4s² 3d⁵ (table order) and accept both? Recommended: yes.
-3. **Words:** "energy level" and "sublevel" throughout, with "shell" and "subshell" given once as the exam's other words? Recommended: yes.
-4. **Arrows in the boxes:** fill one electron per orbital before pairing, stated in one line and never graded? Recommended: yes.
