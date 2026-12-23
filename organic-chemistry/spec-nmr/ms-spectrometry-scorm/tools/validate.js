@@ -12,6 +12,10 @@
  *
  * with no negative atom counts anywhere. A mistyped m/z cannot survive that.
  */
+/* students do not have the textbook: its author, tables and figures are never named in student text */
+var NAMED = require('../../../../tools/no_author.js').check(require('path').join(__dirname, '..', 'src'));
+if (NAMED.length) { console.error(NAMED.join('\n')); process.exit(1); }
+
 const fs = require('fs');
 const path = require('path');
 

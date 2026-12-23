@@ -13,22 +13,22 @@ projection.
 
 | Interaction | Eclipsed | Gauche | Source of eclipsed value | Source of gauche value |
 | --- | ---: | ---: | --- | --- |
-| H / H | 4 | 0 | Klein, Organic Chemistry (table of interaction costs) | Taken as zero, as Klein does for any gauche pair involving H |
-| H / CH₃ | 6 | 0 | Klein, Organic Chemistry (table of interaction costs) | Taken as zero, as Klein does for any gauche pair involving H |
-| CH₃ / CH₃ | 11 | 3.8 | Klein, Organic Chemistry (table of interaction costs) | Klein, Organic Chemistry (table of interaction costs) |
-| H / Cl | 7.5 | 0 | Measured rotation barrier of the haloethane CH₃–CH₂X, minus two H/H eclipsing costs | Taken as zero, as Klein does for any gauche pair involving H |
-| H / Br | 7.5 | 0 | Measured rotation barrier of the haloethane CH₃–CH₂X, minus two H/H eclipsing costs | Taken as zero, as Klein does for any gauche pair involving H |
-| H / I | 5.5 | 0 | Measured rotation barrier of the haloethane CH₃–CH₂X, minus two H/H eclipsing costs | Taken as zero, as Klein does for any gauche pair involving H |
-| CH₃ / Cl | 10 | 1 | Estimate for this activity; no textbook value exists | Half the axial–equatorial energy difference of the substituted cyclohexane, the same reasoning that makes axial methylcyclohexane cost two gauche interactions (7.6) |
-| CH₃ / Br | 10 | 1 | Estimate for this activity; no textbook value exists | Half the axial–equatorial energy difference of the substituted cyclohexane, the same reasoning that makes axial methylcyclohexane cost two gauche interactions (7.6) |
-| CH₃ / I | 9 | 1 | Estimate for this activity; no textbook value exists | Half the axial–equatorial energy difference of the substituted cyclohexane, the same reasoning that makes axial methylcyclohexane cost two gauche interactions (7.6) |
-| Cl / Cl | 15 | 5 | Estimate for this activity; no textbook value exists | Measured gauche − anti energy difference of the 1,2-dihaloethane (gas phase) |
-| Br / Br | 17 | 7 | Estimate for this activity; no textbook value exists | Measured gauche − anti energy difference of the 1,2-dihaloethane (gas phase) |
-| I / I | 19 | 9 | Estimate for this activity; no textbook value exists | Estimate for this activity; no textbook value exists |
-| H / CH(CH₃)₂ | 6.5 | 0 | Estimate for this activity; no textbook value exists | Taken as zero, as Klein does for any gauche pair involving H |
-| CH₃ / CH(CH₃)₂ | 13 | 4.6 | Estimate for this activity; no textbook value exists | Half the axial–equatorial energy difference of the substituted cyclohexane, the same reasoning that makes axial methylcyclohexane cost two gauche interactions (7.6) |
-| H / C(CH₃)₃ | 8 | 0 | Estimate for this activity; no textbook value exists | Taken as zero, as Klein does for any gauche pair involving H |
-| CH₃ / C(CH₃)₃ | 20 | 11.4 | Estimate for this activity; no textbook value exists | Half the axial–equatorial energy difference of the substituted cyclohexane, the same reasoning that makes axial methylcyclohexane cost two gauche interactions (7.6) |
+| H / H | 4 | 0 | Standard interaction costs | Taken as zero, as for any gauche pair involving H |
+| H / CH₃ | 6 | 0 | Standard interaction costs | Taken as zero, as for any gauche pair involving H |
+| CH₃ / CH₃ | 11 | 3.8 | Standard interaction costs | Standard interaction costs |
+| H / Cl | 7.5 | 0 | Measured rotation barrier of the haloethane CH₃–CH₂X, minus two H/H eclipsing costs | Taken as zero, as for any gauche pair involving H |
+| H / Br | 7.5 | 0 | Measured rotation barrier of the haloethane CH₃–CH₂X, minus two H/H eclipsing costs | Taken as zero, as for any gauche pair involving H |
+| H / I | 5.5 | 0 | Measured rotation barrier of the haloethane CH₃–CH₂X, minus two H/H eclipsing costs | Taken as zero, as for any gauche pair involving H |
+| CH₃ / Cl | 10 | 1 | Estimate for this activity; no standard value exists | Half the axial–equatorial energy difference of the substituted cyclohexane, the same reasoning that makes axial methylcyclohexane cost two gauche interactions (7.6) |
+| CH₃ / Br | 10 | 1 | Estimate for this activity; no standard value exists | Half the axial–equatorial energy difference of the substituted cyclohexane, the same reasoning that makes axial methylcyclohexane cost two gauche interactions (7.6) |
+| CH₃ / I | 9 | 1 | Estimate for this activity; no standard value exists | Half the axial–equatorial energy difference of the substituted cyclohexane, the same reasoning that makes axial methylcyclohexane cost two gauche interactions (7.6) |
+| Cl / Cl | 15 | 5 | Estimate for this activity; no standard value exists | Measured gauche − anti energy difference of the 1,2-dihaloethane (gas phase) |
+| Br / Br | 17 | 7 | Estimate for this activity; no standard value exists | Measured gauche − anti energy difference of the 1,2-dihaloethane (gas phase) |
+| I / I | 19 | 9 | Estimate for this activity; no standard value exists | Estimate for this activity; no standard value exists |
+| H / CH(CH₃)₂ | 6.5 | 0 | Estimate for this activity; no standard value exists | Taken as zero, as for any gauche pair involving H |
+| CH₃ / CH(CH₃)₂ | 13 | 4.6 | Estimate for this activity; no standard value exists | Half the axial–equatorial energy difference of the substituted cyclohexane, the same reasoning that makes axial methylcyclohexane cost two gauche interactions (7.6) |
+| H / C(CH₃)₃ | 8 | 0 | Estimate for this activity; no standard value exists | Taken as zero, as for any gauche pair involving H |
+| CH₃ / C(CH₃)₃ | 20 | 11.4 | Estimate for this activity; no standard value exists | Half the axial–equatorial energy difference of the substituted cyclohexane, the same reasoning that makes axial methylcyclohexane cost two gauche interactions (7.6) |
 
 ## Builds
 

@@ -249,7 +249,7 @@
         pics.appendChild(h('div', { class: 'pair-row' }, list));
         if (pr.f === 3) {
           pics.appendChild(U.reveal([U.verdict(P.faces, pr.pfaces) + 'The two faces are equally open, so both products form in equal amounts. They are mirror images: a pair of enantiomers. ' +
-            'Klein draws both, or one with “+ En”.']));
+            'Draw both, or one with “+ En”.']));
           pics.appendChild(U.wordCard('racemic'));
           pics.appendChild(U.sayBack({
             text: ['The carbocation is ', 0, ', so Br⁻ attacks ', 1, ' equally. Equal amounts of the two enantiomers are a ', 2, '.'],
@@ -315,7 +315,7 @@
       area.appendChild(drawChain(s, pr, function () {
         U.complete('Both rearrangements drawn. Through a carbocation, always ask: can it rearrange to a more stable one?');
       }, { hint: 'products: major, then minor' }));
-      area.appendChild(U.reveal(['Klein: when a shift is possible, HX addition gives a mixture of the rearranged and the unrearranged products, so it is only useful when rearrangements are not a concern. ' +
+      area.appendChild(U.reveal(['When a shift is possible, HX addition gives a mixture of the rearranged and the unrearranged products, so it is only useful when rearrangements are not a concern. ' +
         'The rearranged product (from the more stable carbocation) is the major one here.']));
       area.appendChild(h('div', { class: 'pair-row' }, [U.wordCard('hydrideShift', { recall: true, cls: 'small' }), U.wordCard('methylShift', { recall: true, cls: 'small' })]));
       if (fresh) U.showArea(area);
@@ -345,7 +345,7 @@
           U.reveal([U.verdict(P.hydration, pr.phydration) + 'The OH goes to the more substituted carbon, just as Br did: the same carbocation decides it.']), U.wordCard('acidHydration')]),
         U.panel('The acid is given back', null, [Viz.cycle(), U.wordCard('catalyst')])
       ]));
-      area.appendChild(U.panel('The more stable the carbocation, the faster', 'Klein’s relative rates', [rates,
+      area.appendChild(U.panel('The more stable the carbocation, the faster', 'relative rates', [rates,
         h('p', { class: 'muted', text: 'Each alkyl group on the carbocation makes it more stable and the reaction many times faster.' })]));
       area.appendChild(U.panel('Say it back', null, [U.sayBack({
         text: ['With H₃O⁺, the OH goes to the ', 0, ' carbon. The acid is a ', 1, ': the H⁺ it gives in step 1 comes ', 2, ' in step 3.'],

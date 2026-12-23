@@ -407,7 +407,7 @@ const fakeLMS = () => {
   await page.click('.chips .chip >> nth=1');
   await setRange('.prog-range', 0);
   await page.waitForTimeout(60);
-  await page.click('.panel:has-text("Klein problem 7.18") .predict .choice[data-choice="0"] >> nth=0');
+  await page.click('.panel:has-text("Which is faster?") .predict .choice[data-choice="0"] >> nth=0');
   await next();
   /* sort */
   /* one reaction at a time, drawn out */

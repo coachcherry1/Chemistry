@@ -247,7 +247,7 @@
             placed.push(key);
             pr.ok = placed.join(','); U.persist();
             U.say(r.text + ': ' + React.FUNCTIONS[fn].short.toLowerCase() + '. ' + r.why, 'good');
-            if (placed.length === React.REAGENT_ORDER.length) U.complete('Every reagent sorted. Klein’s first step is done for all of them.');
+            if (placed.length === React.REAGENT_ORDER.length) U.complete('Every reagent sorted. The first step is done for all of them.');
             paint();
           } else {
             U.say('Not ' + React.FUNCTIONS[fn].short.toLowerCase() + '. ' + r.why, 'bad');
@@ -477,7 +477,7 @@
       var notes = [];
       for (var i = 0; i < n; i++) notes.push(NOTES[i]);
       var prod = n === 3 ? h('div', null, [h('p', { class: 'muted', text: 'Substitution product:' }), U.molCard(major(s.mol, 'EtOH'))]) : null;
-      right.appendChild(U.panel('Energy diagram', 'Klein, Figure 7.15', [eb.node, notes.length ? U.reveal(notes) : null, prod]));
+      right.appendChild(U.panel('Energy diagram', null, [eb.node, notes.length ? U.reveal(notes) : null, prod]));
     }
     paint();
   };
@@ -570,7 +570,7 @@
       })]));
       if (pr.p != null) top.appendChild(U.reveal([U.verdict(P.shift, pr.p) +
         'A hydride shift: the H on the next carbon moves over with its pair of electrons, and the positive charge moves to that carbon, which is 3°. ' +
-        'Klein’s table marks 2° substrates with a weak nucleophile ✗, because they react this way only slowly; when a 2° carbocation does form, look for a shift.']));
+        'The decision table marks 2° substrates with a weak nucleophile ✗, because they react this way only slowly; when a 2° carbocation does form, look for a shift.']));
     }
     paintTop();
     var k = pr.a0 ? 1 : 0;

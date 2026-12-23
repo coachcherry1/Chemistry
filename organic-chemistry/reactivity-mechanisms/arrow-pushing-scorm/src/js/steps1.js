@@ -149,7 +149,7 @@
       area.appendChild(h('div', { class: 'work' }, [
         U.panel('Pull them apart', 'slider', [h('div', { class: 'mol-wrap' }, [pic]), h('div', { class: 'range-row' }, [h('span', { text: 'Bonded' }), sl, h('span', { text: 'Apart' })]),
           h('div', { class: 'btnrow' }, [letGo]), meter]),
-        U.panel('Energy', null, [plot, U.reveal(['The bottom of the curve is the bond. The climb to the flat part is the bond dissociation energy: the energy that breaking the bond homolytically (one electron to each atom) takes in. Klein’s Table 6.1 gives 431 kJ/mol for H–Cl.'])])
+        U.panel('Energy', null, [plot, U.reveal(['The bottom of the curve is the bond. The climb to the flat part is the bond dissociation energy: the energy that breaking the bond homolytically (one electron to each atom) takes in. For H–Cl it is 431 kJ/mol.'])])
       ]));
     }
     paint();
@@ -279,7 +279,7 @@
       ['Both electrons to Cl (one curved arrow) makes:', ['Two ions', 'Two radicals'], 0,
         'Ions: Cl gets both electrons (Cl⁻, an anion) and H is left with none (H⁺, a cation).'],
       ['Ionic mechanisms, everything in the rest of this activity, use:', ['Heterolytic steps, with curved arrows', 'Homolytic steps, with fish-hooks'], 0,
-        'Ionic reactions move electrons in pairs: every arrow from here on is a curved arrow with a full head. Radicals come later (Klein chapter 10).']
+        'Ionic reactions move electrons in pairs: every arrow from here on is a curved arrow with a full head. Radicals come later in the course.']
     ];
     var box = h('div');
     stage().appendChild(U.panel('What did you see?', null, [box]));
@@ -387,8 +387,8 @@
         q.appendChild(U.choiceRow(['Exothermic: more energy comes out', 'Endothermic: more energy goes in'], ans, S.ans, function (c) {
           S.ans = c; U.persist();
           if (c === ans) {
-            var msg = ans === 0 ? 'Exothermic: the bonds formed are stronger than the bonds broken, so more energy comes out than goes in. Klein: ΔH° = −' + Math.abs(sc.kleinH) + ' kJ/mol.'
-                                : 'Endothermic: the bonds broken are stronger than the bonds formed, so more energy goes in than comes out. Klein: ΔH° = +' + sc.kleinH + ' kJ/mol.';
+            var msg = ans === 0 ? 'Exothermic: the bonds formed are stronger than the bonds broken, so more energy comes out than goes in: ΔH° = −' + Math.abs(sc.kleinH) + ' kJ/mol.'
+                                : 'Endothermic: the bonds broken are stronger than the bonds formed, so more energy goes in than comes out: ΔH° = +' + sc.kleinH + ' kJ/mol.';
             if (ids.every(function (x, j) { return isDone(j); })) U.complete(msg);
             else { U.say(msg + ' On to the next reaction.', 'good'); k = Math.min(ids.length - 1, k + 1); pr.k = k; U.persist(); }
             paint();
@@ -396,7 +396,7 @@
         }));
       }
       paintQ();
-      return U.panel('Energy in, energy out', 'bar heights from Klein Table 6.1', [svg, sl.node, q]);
+      return U.panel('Energy in, energy out', 'bar heights from bond dissociation energies', [svg, sl.node, q]);
     }
     paint();
   };
@@ -441,8 +441,8 @@
   var DS_CARDS = [
     { id: 's1', before: function () { return SC.brLoss.before; }, after: function () { return SC.brLoss.after; }, text: 'A C–Br bond breaks: one molecule becomes two ions.' },
     { id: 's2', before: function () { return SC.nWaterTbu.before; }, after: function () { return SC.nWaterTbu.after; }, text: 'Water and a carbocation join into one ion.' },
-    { id: 's3', before: function () { return SC.da.before; }, after: function () { return SC.da.after; }, text: 'Two molecules join and close a ring (Klein 6.3a).' },
-    { id: 's4', before: function () { return SC.da.after; }, after: function () { return SC.da.before; }, text: 'A ring opens and splits into two molecules (Klein 6.3c).' },
+    { id: 's3', before: function () { return SC.da.before; }, after: function () { return SC.da.after; }, text: 'Two molecules join and close a ring.' },
+    { id: 's4', before: function () { return SC.da.after; }, after: function () { return SC.da.before; }, text: 'A ring opens and splits into two molecules.' },
     { id: 's5', before: function () { return SC.nCyclize.before; }, after: function () { return SC.nCyclize.after; }, text: 'An open chain closes into a ring.' }
   ];
 
@@ -477,8 +477,8 @@
           Render.draw(a, { scale: 24, label: 'After' })]), h('p', { class: 'muted', text: c.text }), row]));
       });
       area.appendChild(h('div', { class: 'work' }, [
-        U.panel('Free expansion', 'Klein Figure 6.6', [h('div', { class: 'mol-wrap' }, [gas.node]), sl.node]),
-        U.panel('The sign of ΔS for the system', 'Klein Figure 6.7', [cards])
+        U.panel('Free expansion', null, [h('div', { class: 'mol-wrap' }, [gas.node]), sl.node]),
+        U.panel('The sign of ΔS for the system', null, [cards])
       ]));
     }
     paint();
@@ -543,7 +543,7 @@
             pr.t[i] = c; U.persist();
             var why = ['Both terms help: ΔH is negative and −TΔS is negative, so ΔG < 0 at any temperature.',
                        'Both terms hurt: ΔH is positive and −TΔS is positive, so ΔG > 0 at any temperature.',
-                       'ΔH helps and −TΔS hurts. At low T the −TΔS term is small, so ΔH wins: favorable only at low temperature. (Klein’s diene and alkene making a ring.)',
+                       'ΔH helps and −TΔS hurts. At low T the −TΔS term is small, so ΔH wins: favorable only at low temperature. (The example: a diene and an alkene making a ring.)',
                        'ΔH hurts and −TΔS helps. At high T the −TΔS term is large enough to win: favorable only at high temperature.'][ans];
             if (c === ans) {
               if (SIGNS.every(function (x, j) { return pr.t[j] === when(x[0], x[1]); })) U.complete(why + ' Table done.');
@@ -569,8 +569,8 @@
       'The peaks on either side are transition states, where bonds are partly broken and partly formed.', function () { paint(); U.showArea(area); }));
     stage().appendChild(area);
     var RXN = [
-      { key: 'f623', title: 'Two steps: 2-bromo-2-methylpropane and Cl⁻', hint: 'Klein Figure 6.23', chain: SC.f623 },
-      { key: 'f622', title: 'One step: bromomethane and Cl⁻', hint: 'Klein Figure 6.22', scene: SC.f622 }
+      { key: 'f623', title: 'Two steps: 2-bromo-2-methylpropane and Cl⁻', hint: 'an intermediate in between', chain: SC.f623 },
+      { key: 'f622', title: 'One step: bromomethane and Cl⁻', hint: 'no intermediate', scene: SC.f622 }
     ];
     function need(r) { return Energy.kinds(SCENES.PROFILES[r.key]); }
     function doneAll() { return RXN.every(function (r) { var n = need(r); return Object.keys(n).every(function (i) { return pr.f[r.key + i]; }); }); }
@@ -629,7 +629,7 @@
     var area = h('div');
     stage().appendChild(U.predictBox(P.poor, pr, 'p',
       'Cl is more electronegative than C, so it pulls electron density away: the carbon of CH₃Cl is δ+, electron-poor. Li is less electronegative than C, ' +
-      'so the carbon of CH₃Li is δ−, electron-rich. Opposite charges attract: these two react with each other (Klein Figure 6.26).',
+      'so the carbon of CH₃Li is δ−, electron-rich. Opposite charges attract: these two react with each other.',
       function () { paint(); if (!U.isDone(s.id)) U.complete(); U.showArea(area); }));
     stage().appendChild(area);
     function card(id) {
@@ -684,7 +684,7 @@
     var pr = U.progress(s.id);
     pr.c = pr.c || {};
     var box = h('div', { class: 'cards' });
-    stage().appendChild(U.panel('Nucleophile or electrophile?', 'Klein 6.8 and Table 6.3', [box]));
+    stage().appendChild(U.panel('Nucleophile or electrophile?', null, [box]));
     function paint() {
       box.innerHTML = '';
       U.shuffle(SORT_IDS, U.rng(U.seed() ^ 19)).forEach(function (id) {
@@ -747,7 +747,7 @@
         var other = phase === 'nuc' ? n.elec : n.nuc;
         var at = Chem.atom(st, id);
         if (hit(other, id) >= 0) U.say(phase === 'nuc' ? 'That is an electrophilic centre. First the nucleophilic ones.' : 'That one is nucleophilic; you found it already.', 'bad');
-        else if (at.el === 'O' && Chem.neighbours(st, id).some(function (x) { return x.o === 2; })) U.say('Klein does not count the O of a C=O as a nucleophile in this course: a carbonyl group reacts as an electrophile, at its carbon.', 'bad');
+        else if (at.el === 'O' && Chem.neighbours(st, id).some(function (x) { return x.o === 2; })) U.say('In this course the O of a C=O does not count as a nucleophile: a carbonyl group reacts as an electrophile, at its carbon.', 'bad');
         else if (Chem.HALOGEN.indexOf(at.el) >= 0) U.say('The halogen of an alkyl halide is not the reactive centre. It makes the carbon it is bonded to δ+: click that carbon as an electrophilic centre.', 'bad');
         else U.say('That atom is neither: no charge, no lone pair, no pi bond and no polar bond to Cl, Br or O.', 'bad');
       });

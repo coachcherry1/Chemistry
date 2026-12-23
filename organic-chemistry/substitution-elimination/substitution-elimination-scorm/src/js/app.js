@@ -34,13 +34,13 @@ var App = (function () {
 
   var STEPS = [
     { id: 'warmup', part: 1, kind: 'warmup', title: 'Warm-up: the four patterns', figs: ['sn1loss', 'sn1attack', 'sn1pt', 'shiftH'],
-      text: 'From the arrow-pushing activity, from memory: every mechanism in this activity is built from Klein’s four patterns. Read the arrows in each step and name its pattern.' },
+      text: 'From the arrow-pushing activity, from memory: every mechanism in this activity is built from the four patterns. Read the arrows in each step and name its pattern.' },
     { id: 'players', part: 1, kind: 'players', title: 'Substitution or elimination?',
       mols: ['bromomethane', 'bromobutane1', 'bromopentane2', 'ccmb'],
       text: 'In substitution, a nucleophile replaces the leaving group. In elimination, a base removes a proton and the ' +
             'leaving group leaves, making a C=C bond. Predict first.' },
     { id: 'function', part: 1, kind: 'sortfn', title: 'The function of the reagent',
-      text: 'Klein’s first step: decide what the reagent can do. Sort every reagent into its group. Na⁺ and K⁺ are ' +
+      text: 'The first step: decide what the reagent can do. Sort every reagent into its group. Na⁺ and K⁺ are ' +
             'spectator ions: the function belongs to the anion.' },
     { id: 'quiz-A', part: 1, kind: 'quiz', quiz: 'A', title: 'Checkpoint 1', text: '' },
 
@@ -66,7 +66,7 @@ var App = (function () {
     { id: 'anti', part: 3, kind: 'newman', mode: 'anti', mol: 'bmb', title: 'Anti-coplanar',
       text: 'Predict, then turn the back carbon until an H is anti-coplanar to the Br. Then eliminate.' },
     { id: 'regio', part: 3, kind: 'regio', mols: ['ccmh', 'bmb'], title: 'Regioselective: Zaitsev or Hofmann',
-      text: 'Klein’s four steps for the regiochemistry of an E2. Work through them in order.' },
+      text: 'Four steps for the regiochemistry of an E2. Work through them in order.' },
     { id: 'stereosel', part: 3, kind: 'newman', mode: 'selective', mol: 'bp3', title: 'Stereoselective',
       text: 'The β carbon of 3-bromopentane has two H atoms. Turn the back carbon to put each one anti-coplanar to the ' +
             'Br, and eliminate from both.' },
@@ -87,12 +87,12 @@ var App = (function () {
       text: 'Sort each reaction by what it shows: a regiochemical or a stereochemical outcome, a preference or the only possible product.' },
     { id: 'quiz-D', part: 4, kind: 'quiz', quiz: 'D', title: 'Checkpoint 4', text: '' },
 
-    { id: 'table', part: 5, kind: 'table', title: 'Klein’s decision table',
-      text: 'Klein’s second step: the substrate decides which mechanisms are possible. Fill in the table: choose a ' +
+    { id: 'table', part: 5, kind: 'table', title: 'The decision table',
+      text: 'The second step: the substrate decides which mechanisms are possible. Fill in the table: choose a ' +
             'result, then a cell (or drag it there).' },
     { id: 'predict', part: 5, kind: 'predict', title: 'Predict the products',
       problems: [['cpR', 'NaOEt'], ['bromobutane1', 'NaOMe'], ['bromobutane1', 'tBuOK'], ['bbR', 'NaCN'], ['bmb', 'EtOH']],
-      text: 'Klein’s three steps for each problem: the function of the reagent, the mechanism, then the products.' },
+      text: 'Three steps for each problem: the function of the reagent, the mechanism, then the products.' },
     { id: 'quiz-E', part: 5, kind: 'quiz', quiz: 'E', title: 'Checkpoint 5', text: '' },
 
     { id: 'results', part: 6, kind: 'results', title: 'Results', text: '' }
@@ -129,7 +129,7 @@ var App = (function () {
       choices: ['The axial H, pointing down', 'The equatorial H', 'Neither of them'], answer: 0 },
     locked: { q: 'Which reacts much faster by E2 with NaOEt?',
       choices: ['cis-1-Bromo-4-tert-butylcyclohexane', 'trans-1-Bromo-4-tert-butylcyclohexane', 'Both react equally fast'], answer: 0 },
-    k718: { q: 'Klein problem 7.18: which of these undergoes E2 more rapidly?',
+    k718: { q: 'Which of these undergoes E2 more rapidly?',
       choices: ['trans-1-tert-Butyl-3-chlorocyclohexane', 'cis-1-tert-Butyl-3-chlorocyclohexane'], answer: 0 }
   };
 
@@ -889,7 +889,7 @@ var App = (function () {
   /* ---------------------------------------------------------------- results */
 
   var BIG_IDEAS = [
-    'Klein’s three steps: the function of the reagent, then the substrate (methyl, 1°, 2°, 3°), then the regiochemistry and stereochemistry of the products.',
+    'The three steps: the function of the reagent, then the substrate (methyl, 1°, 2°, 3°), then the regiochemistry and stereochemistry of the products.',
     'SN2 is concerted: nucleophilic attack and loss of the leaving group in one step, by back-side attack, with inversion of configuration. Steric hindrance at the back side stops it at a 3° carbon.',
     'SN1 goes through a flat carbocation: loss of the leaving group, then nucleophilic attack from either face (and a proton transfer for a neutral nucleophile). A carbocation can rearrange first.',
     'E2 is concerted: proton transfer and loss of the leaving group in one step. The H and the leaving group must be anti-coplanar; on a ring, trans-diaxial.',
@@ -984,7 +984,7 @@ var App = (function () {
     el.mechBody.appendChild(dl);
     el.howBody.appendChild(h('ol', { class: 'ref-steps' }, [
       'Determine the function of the reagent: nucleophile only, strong nucleophile and strong base, base only, or weak nucleophile and weak base.',
-      'Analyze the substrate (methyl, 1°, 2° or 3°) and decide which mechanisms are possible, as in Klein’s table.',
+      'Analyze the substrate (methyl, 1°, 2° or 3°) and decide which mechanisms are possible, as in the decision table.',
       'Consider the regiochemical and stereochemical requirements, and decide the major and minor products.'
     ].map(function (t) { return h('li', { text: t }); })));
     var dl2 = h('dl', { class: 'vocab' });
@@ -998,7 +998,7 @@ var App = (function () {
     var box = h('div', { class: 'screen-box', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'introTitle' }, [
       h('h2', { id: 'introTitle', text: 'SN1, SN2, E1 and E2' }),
       h('p', { text: 'An alkyl halide and a reagent: substitution or elimination, in one step or two? By the end you will ' +
-                     'predict the major and minor products the way Klein does, in three steps.' }),
+                     'predict the major and minor products in three steps.' }),
       h('ul', { class: 'screen-list' }, [
         h('li', { text: 'Part 1, Who’s who: the substrate, and the function of the reagent.' }),
         h('li', { text: 'Part 2, Substitution: SN2, SN1 and carbocation rearrangements.' }),

@@ -216,7 +216,7 @@ var Builder = (function () {
       }
       var L = Layout.layout(b.mol, { ref: frame });
       var centre = Mol.isCentre(b.mol, b.at);
-      if (st.mark && !centre) return { ok: false, kind: 'wedge', msg: 'The carbon with the new ' + groupText() + ' is not a chirality centre (two of its groups are the same), so its bonds are drawn in the page: no wedge or dash. That is Klein’s common mistake.' };
+      if (st.mark && !centre) return { ok: false, kind: 'wedge', msg: 'The carbon with the new ' + groupText() + ' is not a chirality centre (two of its groups are the same), so its bonds are drawn in the page: no wedge or dash. That is a common mistake.' };
       if (centre && !st.mark) return { ok: false, kind: 'stereo', msg: 'The carbon with the new ' + groupText() + ' is a chirality centre. Show its configuration with a wedge or a dash.' };
       var mine = compounds(b, L);
       if (Add.sameSet(mine, an.isomers)) return { ok: true, msg: 'Right: ' + an.name + '.' };

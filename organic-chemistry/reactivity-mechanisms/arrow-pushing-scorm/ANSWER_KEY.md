@@ -170,20 +170,20 @@ indented lines) and picks again, or redraws the arrows (Show me after three miss
 - **a-hetero** Heterolytic cleavage of H–Cl gives these ions. It is drawn with: *One curved arrow: both electrons to one atom* Heterolytic: both electrons of the bond go to one atom, shown by one curved arrow with a full head. It makes a cation and an anion: ions.
   - Two fish-hook arrows: one electron to each atom: Two fish-hooks move one electron each: that is homolytic cleavage. Hetero means different: both electrons go to one atom.
   - A straight reaction arrow between the atoms: A reaction arrow separates reactants from products; it never shows where electrons go. Electrons move along curved arrows.
-- **a-647** For a reaction with ΔH° < 0, which must be true? (Klein 6.47) *The bonds broken are weaker than the bonds formed* Breaking the old bonds takes energy in; making the new ones gives energy out. If more comes out than goes in (exothermic), the bonds formed must be stronger than the bonds broken.
+- **a-647** For a reaction with ΔH° < 0, which must be true? *The bonds broken are weaker than the bonds formed* Breaking the old bonds takes energy in; making the new ones gives energy out. If more comes out than goes in (exothermic), the bonds formed must be stronger than the bonds broken.
   - The bonds broken are stronger than the bonds formed: If the bonds broken were stronger, more energy would go in than comes out, and ΔH would be positive. Compare energy in with energy out.
   - Every bond is broken homolytically: How a bond breaks does not set the sign of ΔH. Compare the strength of the bonds broken with the bonds formed.
   - Every bond is broken heterolytically: How a bond breaks does not set the sign of ΔH. Compare the strength of the bonds broken with the bonds formed.
 - **a-endo** What does this energy diagram show? *Endergonic: not thermodynamically favorable* The products sit higher than the reactants, so ΔG > 0: endergonic, not thermodynamically favorable, and K < 1.
   - Exergonic: thermodynamically favorable: Exergonic needs the products lower than the reactants. Look where the products sit compared with the reactants.
   - Exergonic: not thermodynamically favorable: Exergonic and not favorable never go together: exergonic is ΔG < 0, which is favorable. And here the products sit higher.
-- **a-valley** On this energy diagram, the marked valley between two peaks is: *An intermediate* Every peak is a transition state and every valley between peaks is an intermediate (Klein Figure 6.21).
+- **a-valley** On this energy diagram, the marked valley between two peaks is: *An intermediate* Every peak is a transition state and every valley between peaks is an intermediate.
   - A transition state: A transition state is a peak, the top of a hill. The marked valley is a species that lives for a moment.
   - The activation energy: Eₐ is a height (the climb from the reactants to a peak), not a point on the curve.
 - **a-ts** The marked peak is a transition state. A transition state: *Has partial bonds and cannot be isolated* A transition state is the top of a hill: bonds are partly broken and partly formed at once. The reaction passes through it; it cannot be isolated. An intermediate sits in a valley and lives for a short time.
   - Sits in a valley and lives a short time: That describes an intermediate. A transition state is the top of a peak.
   - Is another name for an intermediate: An intermediate sits in a valley and can last a short time. A transition state is the peak, with bonds half made and half broken.
-- **a-dS** Which change makes ΔS of the system positive? *One molecule breaks into two* More molecules, or an open chain instead of a ring, means more ways to arrange the system: higher entropy (Klein Figure 6.7).
+- **a-dS** Which change makes ΔS of the system positive? *One molecule breaks into two* More molecules, or an open chain instead of a ring, means more ways to arrange the system: higher entropy.
   - Two molecules join into one: Fewer molecules means fewer ways to arrange them: ΔS < 0. Look for the change that makes more pieces.
   - An open chain closes into a ring: A ring is held in place, so it has fewer ways to arrange itself than an open chain: ΔS < 0.
 - **a-highT** ΔH > 0 and ΔS > 0. When is the reaction thermodynamically favorable? *Only at high temperature* ΔG = ΔH − TΔS. With ΔH > 0 and ΔS > 0, the −TΔS term wins only when T is large enough: favorable at high temperature.
@@ -218,7 +218,7 @@ indented lines) and picks again, or redraws the arrows (Show me after three miss
 - **b-empty** Why is the carbon of a carbocation, like this one, electrophilic? *It has an empty p orbital* A carbocation has only three bonds and no lone pair. Its empty p orbital can accept a pair of electrons.
   - It has a lone pair to give: A carbocation has no lone pair; a pair to give would make it a nucleophile.
   - It has four bonds: Count again: the C⁺ has only three bonds. That is why it has room for a pair.
-- **b-polar** Why are I⁻ and HS⁻ such strong nucleophiles? *They are large and polarizable* Polarizability: the electron cloud of a large atom (I, S) distorts easily toward an electrophile. Klein: I⁻ and HS⁻ are among the strongest nucleophiles known.
+- **b-polar** Why are I⁻ and HS⁻ such strong nucleophiles? *They are large and polarizable* Polarizability: the electron cloud of a large atom (I, S) distorts easily toward an electrophile. I⁻ and HS⁻ are among the strongest nucleophiles known.
   - They hold their electrons very tightly: Electrons held tightly are hard to give. I and S are large, so their electron clouds shift easily toward an electrophile.
   - They carry a positive charge: Both carry a negative charge (the ⁻ in I⁻ and HS⁻). A positive charge would make them electrophiles.
 - **b-weak** Water and alcohols (ROH), like methanol, are: *Weak nucleophiles* Their O has lone pairs, so they can attack, but with no negative charge they are weak nucleophiles.
@@ -227,7 +227,7 @@ indented lines) and picks again, or redraws the arrows (Show me after three miss
 - **b-spect** In a mechanism, NaOH, LiOH and KOH are all: *The same nucleophile: hydroxide* Na⁺, Li⁺ and K⁺ are counter-ions that just balance the charge. All three supply the same nucleophile, HO⁻.
   - Three different nucleophiles: The metal ions only balance the charge; all three deliver the same HO⁻.
   - Electrophiles, because of the metal: Na⁺, Li⁺ and K⁺ are spectator ions. The part that reacts is HO⁻, a nucleophile.
-- **b-count** How many electrophilic centres does this compound have? *2* Two: the C of the C=O and the C bonded to Cl. The OH is its one nucleophilic centre (Klein SkillBuilder 6.2).
+- **b-count** How many electrophilic centres does this compound have? *2* Two: the C of the C=O and the C bonded to Cl. The OH is its one nucleophilic centre.
   - 1: Look for every δ+ carbon: the C of the C=O, and the carbon bonded to Cl.
   - 3: The O of the OH is electron-rich: a nucleophilic centre, not an electrophilic one. Count only the δ+ carbons.
   - 0: There are δ+ carbons here: the C of the C=O, and the carbon bonded to Cl.
@@ -265,7 +265,7 @@ indented lines) and picks again, or redraws the arrows (Show me after three miss
 - **c-head** Look at the curved arrow. Its head shows: *A new bond or a new lone pair* The head shows where the electrons end up: a new bond (or pi bond), or a new lone pair.
   - Where the electrons came from: That is the tail. The head points to where the electrons end up.
   - A positive charge leaving: Arrows move electrons, not charges. The head shows a new bond or a new lone pair; the charges follow from that.
-- **c-rule** Which drawing breaks one of Klein’s rules for curved arrows? *the drawing that starts its arrow on the carbocation* Its arrow starts on the carbocation. Never put the tail on a positive charge: it has no electrons to give. The tail goes on a lone pair or a bond.
+- **c-rule** Which drawing breaks one of the rules for curved arrows? *the drawing that starts its arrow on the carbocation* Its arrow starts on the carbocation. Never put the tail on a positive charge: it has no electrons to give. The tail goes on a lone pair or a bond.
   - drawing 2: This arrow starts on a lone pair of Br⁻ and ends on the C⁺: it follows every rule.
   - drawing 3: This arrow starts on the C–Br bond and ends on Br: it follows every rule.
   - drawing 4: Both tails sit on electrons (a lone pair, then an O–H bond) and the H keeps one bond: it follows every rule.
@@ -282,7 +282,7 @@ indented lines) and picks again, or redraws the arrows (Show me after three miss
 - **c-r1** Will this carbocation rearrange? *Yes: a hydride shift* It is 2°. The carbon next door carries an H; if that H shifts over, the new carbocation is 3°. So a hydride shift.
   - Yes: a methyl shift: A methyl shift here would not give a more stable carbocation. Check each neighbour of the C⁺ for an H whose move makes it more substituted.
   - No: A shift does pay here: moving an H from a neighbouring carbon gives a more stable carbocation. Check each neighbour of the C⁺.
-- **c-r6** Will this carbocation rearrange? *Yes: a methyl shift* It is 2°. An H from the other neighbour would only give another 2° carbocation, but a CH₃ from the carbon with two CH₃ groups gives a 3° one. So a methyl shift (Klein SkillBuilder 6.6).
+- **c-r6** Will this carbocation rearrange? *Yes: a methyl shift* It is 2°. An H from the other neighbour would only give another 2° carbocation, but a CH₃ from the carbon with two CH₃ groups gives a 3° one. So a methyl shift.
   - Yes: a hydride shift: Moving an H here does not give a more stable carbocation. Look at the neighbour that carries the CH₃ groups.
   - No: A shift does pay here: moving a CH₃ from a neighbouring carbon gives a more stable carbocation. Check each neighbour of the C⁺.
 - **c-r3** Will this carbocation rearrange? *No* It is 2°. A hydride shift from either neighbour gives another 2° (or a 1°) carbocation, which is no more stable. So it does not rearrange.
@@ -306,10 +306,10 @@ indented lines) and picks again, or redraws the arrows (Show me after three miss
 - **d-d2** (graded drawing, first Check counts) Draw the curved arrows for hydroxide attacking acetyl chloride. *1. A lone pair on the O of hydroxide makes a new bond to the C of the C=O. 2. The C=O pi bond breaks, and its pair becomes a lone pair on the O of the C=O.*
 - **d-d3** (graded drawing, first Check counts) Draw the curved arrows: the pi bond takes the H of HBr, making a 3° carbocation. *1. The C=C pi bond gives its pair to a new bond between C2 and the H of HBr. 2. The H–Br bond breaks, and its pair becomes a lone pair on Br.*
 - **d-d4** (graded drawing, first Check counts) Draw the curved arrows for the methyl anion attacking acetone. *1. A lone pair on the CH₃⁻ makes a new bond to the C of the C=O. 2. The C=O pi bond breaks, and its pair becomes a lone pair on the O of the C=O.*
-- **d-s1** What is the sequence of patterns in this mechanism (Klein Figure 6.31)? *Proton transfer, loss of a leaving group, carbocation rearrangement, nucleophilic attack* HBr protonates the OH, water leaves, a CH₃ shifts to make a 3° carbocation, and Br⁻ attacks: all four patterns, one per step.
+- **d-s1** What is the sequence of patterns in this mechanism? *Proton transfer, loss of a leaving group, carbocation rearrangement, nucleophilic attack* HBr protonates the OH, water leaves, a CH₃ shifts to make a 3° carbocation, and Br⁻ attacks: all four patterns, one per step.
   - Nucleophilic attack, loss of a leaving group, carbocation rearrangement, proton transfer: The first step makes no bond to carbon: HBr gives its H to the O. Read each step’s arrows in order.
   - Proton transfer, carbocation rearrangement, loss of a leaving group, nucleophilic attack: The rearrangement needs a carbocation first, and that comes from water leaving. Read each step in order.
-- **d-s2** What is the sequence of patterns in this mechanism (Klein SkillBuilder 6.4)? *Nucleophilic attack, loss of a leaving group, proton transfer* Hydroxide attacks the C=O, the alkoxide (CH₃O⁻) is pushed out, and it takes a proton from the acid. Klein: dozens of reactions follow this same three-step sequence.
+- **d-s2** What is the sequence of patterns in this mechanism? *Nucleophilic attack, loss of a leaving group, proton transfer* Hydroxide attacks the C=O, the alkoxide (CH₃O⁻) is pushed out, and it takes a proton from the acid. Dozens of reactions follow this same three-step sequence.
   - Proton transfer, nucleophilic attack, loss of a leaving group: Step 1 moves no H between atoms: hydroxide’s lone pair makes a bond to the C of the C=O.
   - Loss of a leaving group, nucleophilic attack, proton transfer: Nothing leaves first: step 1 makes a bond to the C of the C=O. Read each step’s arrows in order.
 - **d-why2** Why does this proton transfer need two curved arrows? *Without the second, the H would have two bonds* The first arrow makes a new bond to the H. An H can only have one bond, so its old O–H bond must break: the second arrow moves that pair onto the O.
@@ -324,11 +324,11 @@ indented lines) and picks again, or redraws the arrows (Show me after three miss
 - **d-brattack** When Br⁻ attacks a carbocation, as here, energy is: *Released: a bond forms* Nothing breaks in that step and a C–Br bond forms. Bond making is exothermic, so energy is released.
   - Taken in: a bond breaks: No bond breaks in this step: Br⁻ only makes a new bond to the C⁺.
   - Unchanged: no bond changes: A new C–Br bond forms, and bond making gives energy out.
-- **d-four** How many characteristic patterns of arrow pushing do all ionic mechanisms combine? *Four* Four: nucleophilic attack, loss of a leaving group, proton transfer and carbocation rearrangement. Every ionic mechanism is a combination of them (Klein 6.9).
+- **d-four** How many characteristic patterns of arrow pushing do all ionic mechanisms combine? *Four* Four: nucleophilic attack, loss of a leaving group, proton transfer and carbocation rearrangement. Every ionic mechanism is a combination of them.
   - Two: Count them: nucleophilic attack, loss of a leaving group, proton transfer and carbocation rearrangement.
   - Six: Count them: nucleophilic attack, loss of a leaving group, proton transfer and carbocation rearrangement.
   - Ten: Count them: nucleophilic attack, loss of a leaving group, proton transfer and carbocation rearrangement.
-- **d-which** In Klein’s Figure 6.31, which step is the carbocation rearrangement? *A CH₃ moves from C3 to C2* The 2° carbocation on C2 takes a CH₃ (with its pair) from C3, which becomes a 3° carbocation.
+- **d-which** In this mechanism, which step is the carbocation rearrangement? *A CH₃ moves from C3 to C2* The 2° carbocation on C2 takes a CH₃ (with its pair) from C3, which becomes a 3° carbocation.
   - The H of HBr moves to O: An H moving to the O is a proton transfer, the first step.
   - Water leaves from C2: Water leaving is loss of a leaving group: it makes the carbocation that then rearranges.
 - **d-ints** How many intermediates does this energy diagram show? *3* Four steps, four hills (transition states), and a valley between each pair of hills: three intermediates.
@@ -348,17 +348,17 @@ indented lines) and picks again, or redraws the arrows (Show me after three miss
 - **e-d2** (graded drawing, first Check counts) Draw the curved arrow for this step: iodide leaves. *1. The C–I bond breaks, and its pair becomes a lone pair on I.*
 - **e-d3** (graded drawing, first Check counts) This carbocation rearranges. Draw the curved arrow. *1. The C–C bond gives its pair to a new bond between a CH₃ on the next carbon and the carbocation.*
 - **e-d4** (graded drawing, first Check counts) Draw the curved arrows for this step: hydroxide takes the proton of acetic acid. *1. A lone pair on the O of hydroxide makes a new bond to the H of the acid. 2. The H–O bond breaks, and its pair becomes a lone pair on the O it was on.*
-- **e-d5** (graded drawing, first Check counts) Draw the curved arrows for this concerted step (Klein 6.29). *1. A lone pair on the O of ethoxide makes a new bond to the carbon of CH₃I. 2. The C–I bond breaks, and its pair becomes a lone pair on I.*
+- **e-d5** (graded drawing, first Check counts) Draw the curved arrows for this concerted step. *1. A lone pair on the O of ethoxide makes a new bond to the carbon of CH₃I. 2. The C–I bond breaks, and its pair becomes a lone pair on I.*
 - **e-d6** (graded drawing, first Check counts) Draw the curved arrows for ammonia attacking acetyl chloride. *1. A lone pair on the N of ammonia makes a new bond to the C of the C=O. 2. The C=O pi bond breaks, and its pair becomes a lone pair on the O of the C=O.*
-- **e-s1** What is the sequence of patterns in this mechanism (Klein 6.49)? *Proton transfer, loss of a leaving group* First the O takes the H of HBr (two arrows: a proton transfer). Then the C–O bond breaks and water leaves: loss of a leaving group.
+- **e-s1** What is the sequence of patterns in this mechanism? *Proton transfer, loss of a leaving group* First the O takes the H of HBr (two arrows: a proton transfer). Then the C–O bond breaks and water leaves: loss of a leaving group.
   - Loss of a leaving group, proton transfer: Water cannot leave until it is water: the OH must take the H first. Read step 1 again.
   - Nucleophilic attack, proton transfer: No new bond to carbon forms in step 1: the O takes the H of HBr.
   - Proton transfer, nucleophilic attack: Step 2 makes no new bond: the C–O bond breaks and water leaves.
-- **e-s2** What is the sequence of patterns in this mechanism (Klein 6.33)? *Nucleophilic attack, loss of a leaving group* Hydroxide attacks the C of the C=O (the pi pair moves onto O). Then the O⁻ pushes a pair back down and Cl⁻ is pushed out: loss of a leaving group.
+- **e-s2** What is the sequence of patterns in this mechanism? *Nucleophilic attack, loss of a leaving group* Hydroxide attacks the C of the C=O (the pi pair moves onto O). Then the O⁻ pushes a pair back down and Cl⁻ is pushed out: loss of a leaving group.
   - Loss of a leaving group, nucleophilic attack: Nothing leaves first: step 1 is hydroxide’s pair making a bond to the C of the C=O.
   - Proton transfer, loss of a leaving group: No H moves in step 1: hydroxide attacks the carbon.
   - Nucleophilic attack, proton transfer: No H moves in step 2: the C=O re-forms and Cl⁻ is pushed out.
-- **e-s3** What is the sequence of patterns in this mechanism? *Proton transfer, loss of a leaving group, nucleophilic attack* HCl protonates the OH, water leaves to give a 3° carbocation, and Cl⁻ attacks it. It is Klein’s Figure 6.31 without the rearrangement: the carbocation is already 3°.
+- **e-s3** What is the sequence of patterns in this mechanism? *Proton transfer, loss of a leaving group, nucleophilic attack* HCl protonates the OH, water leaves to give a 3° carbocation, and Cl⁻ attacks it. It is the four-pattern mechanism without the rearrangement: the carbocation is already 3°.
   - Loss of a leaving group, proton transfer, nucleophilic attack: HO⁻ is a poor leaving group; it leaves only after it takes an H and becomes water. Step 1 is the proton transfer.
   - Proton transfer, nucleophilic attack, loss of a leaving group: Cl⁻ cannot attack until there is a carbocation, and that needs water to leave first.
   - Nucleophilic attack, loss of a leaving group, proton transfer: Read step 1: HCl gives its H to the O; no bond to carbon forms.
@@ -378,7 +378,7 @@ indented lines) and picks again, or redraws the arrows (Show me after three miss
   - Nucleophilic attack: Nucleophilic attack would show a lone pair or a pi bond making a new bond to an electrophile. Follow each tail and head, then name what they do.
   - Loss of a leaving group: Loss of a leaving group would show a bond breaking, with its pair going onto the group that leaves. Follow each tail and head, then name what they do.
   - Proton transfer: A proton transfer would show two arrows moving an H from one atom to another, without its electrons. Follow each tail and head, then name what they do.
-- **e-nuc** In this step, which is the nucleophile (Klein 6.29)? *Ethoxide, CH₃CH₂O⁻* Ethoxide has a negative charge on an O with lone pairs: it is electron-rich and gives a pair. The carbon of CH₃I is δ+ because I pulls electron density away: it is the electrophile.
+- **e-nuc** In this step, which is the nucleophile? *Ethoxide, CH₃CH₂O⁻* Ethoxide has a negative charge on an O with lone pairs: it is electron-rich and gives a pair. The carbon of CH₃I is δ+ because I pulls electron density away: it is the electrophile.
   - Iodomethane, CH₃I: The C of CH₃I is δ+: it receives the pair, so it is the electrophile.
   - Neither: both are electrophiles: Ethoxide carries a negative charge and lone pairs: it is electron-rich, a nucleophile.
 - **e-elec** A nucleophile attacks acetone. Which atom does it attack? *The carbon of the C=O* The carbon of a C=O is δ+: O pulls electron density away from it. A nucleophile is attracted to that electron-poor carbon.
@@ -387,7 +387,7 @@ indented lines) and picks again, or redraws the arrows (Show me after three miss
 - **e-in** Iodide leaves this molecule, and no new bond forms. Why does that step take energy in? *A bond breaks and none forms to pay it back* Bond breaking is endothermic. With no new bond to give energy back out, the step is uphill.
   - The I⁻ that leaves carries energy away with it: The I⁻ does not carry energy away. The step is uphill because a bond breaks and none forms.
   - Breaking the C–I bond releases stored energy: Breaking a bond never releases energy: it takes energy in. Energy comes out only when a bond forms.
-- **e-r8** Will this carbocation rearrange? *Yes: a methyl shift* It is 2°. The carbon next door has two CH₃ groups and no H; if one CH₃ shifts over, the new carbocation is 3°. A methyl shift (Klein 6.41).
+- **e-r8** Will this carbocation rearrange? *Yes: a methyl shift* It is 2°. The carbon next door has two CH₃ groups and no H; if one CH₃ shifts over, the new carbocation is 3°. A methyl shift.
   - Yes: a hydride shift: Moving an H here does not give a more stable carbocation. Look at the neighbour that carries the CH₃ groups.
   - No: A shift does pay here: moving a CH₃ from a neighbouring carbon gives a more stable carbocation. Check each neighbour of the C⁺.
 - **e-r9** Will this carbocation rearrange? *No* It is 2°, and a hydride shift from either neighbour would only make another 2° carbocation. Nothing is gained, so it does not rearrange.

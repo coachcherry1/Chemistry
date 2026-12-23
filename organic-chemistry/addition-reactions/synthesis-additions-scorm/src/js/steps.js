@@ -226,7 +226,7 @@
         body.appendChild(U.reveal([A.name + '. ' + qs.map(function (q) { return q.reason; }).slice(1).join(' ')]));
         finish();
       }
-    }, function () { U.complete('Klein’s three questions, five times: the path first, then which groups, where, and which faces.'); });
+    }, function () { U.complete('The three questions, five times: the path first, then which groups, where, and which faces.'); });
     if (!host.querySelector('.word-card')) host.parentNode.insertBefore(h('div', { class: 'pair-row' }, [U.wordCard('synAddition', { recall: true, cls: 'small' }), U.wordCard('antiAddition', { recall: true, cls: 'small' })]), host);
   };
 
@@ -343,7 +343,7 @@
           var deg = ALKENES[c[0]] ? 0 : React.degree(m), fn = ALKENES[c[0]] ? '' : React.FUNCTIONS[React.REAGENTS[c[1]].fn].short.toLowerCase();
           U.say(ch === A.bin ? 'Right: ' + (A.bin === 0 ? 'an alkene adds.' : 'a ' + deg + '° alkyl halide with ' + React.REAGENTS[c[1]].text + ' (' + fn + '): ' + BINS[A.bin] + '.')
             : ALKENES[c[0]] ? 'This is an alkene: it has a C=C to add to, and no leaving group.' : ch === 0 ? 'An alkyl halide has no C=C to add to: it is substituted or eliminated.'
-            : 'Look at the carbon with the Br (' + deg + '°) and the function of ' + React.REAGENTS[c[1]].text + ' (' + fn + '): then Klein’s table.', ch === A.bin ? 'good' : 'bad');
+            : 'Look at the carbon with the Br (' + deg + '°) and the function of ' + React.REAGENTS[c[1]].text + ' (' + fn + '): then the decision table.', ch === A.bin ? 'good' : 'bad');
           paint();
           if (s.cards.every(function (x, j) { return pr.c[j] === sortAnswer(x).bin; }) && !done(s.id)) U.complete('Addition for an alkene; substitution or elimination for an alkyl halide.');
         }));

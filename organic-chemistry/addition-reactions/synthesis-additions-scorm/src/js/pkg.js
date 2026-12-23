@@ -49,10 +49,10 @@ var PKG = {
     { id: 'reagents', part: 1, kind: 'reagentsort', title: 'From memory: the chart', alk: 'mb2',
       cards: ['HBr', 'HCl', 'H3O', 'HBrROOR', 'Br2', 'Cl2', 'Br2H2O', 'HgOAc', 'RCO3H', 'BH3', 'H2', 'OsO4', 'O3'],
       text: 'Every reagent of the unit on one alkene. Put each card in its column from memory; its product is drawn when it is placed.' },
-    { id: 'klein', part: 1, kind: 'kleinq', title: 'Klein’s three questions',
+    { id: 'klein', part: 1, kind: 'kleinq', title: 'Three questions',
       /* [alkene, reagent, how many questions are worked ('all' for a worked example)] */
       problems: [['mch', 'Br2', 'all'], ['pent2Z', 'OsO4', 2], ['mpe1', 'BH3', 1], ['hex1', 'HBr', 0], ['emch', 'H2', 0]],
-      text: 'First: carbocation, bridge or one step? Then Klein’s three questions. The first problem is worked, the next two partly; then they are yours.' },
+      text: 'First: carbocation, bridge or one step? Then three questions: which groups, where, which faces. The first problem is worked, the next two partly; then they are yours.' },
     { id: 'predict', part: 1, kind: 'predict', title: 'Predict the products',
       problems: [['m3b1', 'HCl', 'faded'], ['hex3Z', 'Br2', 'alone'], ['mpe2', 'HBrROOR', 'alone'], ['ech', 'BH3', 'alone'], ['mpe2', 'HgOAc', 'alone'], ['hex2Z', 'OsO4', 'alone'], ['chx', 'RCO3H', 'alone']],
       text: 'Seven additions, every path mixed. Build each product the way the mechanism makes it.' },
@@ -95,7 +95,7 @@ var PKG = {
   },
 
   BIG_IDEAS: [
-    'First: carbocation, bridge or one step? Then Klein’s three questions: which two groups add, Markovnikov or anti-Markovnikov, and syn or anti (it matters only when two new chirality centres form).',
+    'First: carbocation, bridge or one step? Then three questions: which two groups add, Markovnikov or anti-Markovnikov, and syn or anti (it matters only when two new chirality centres form).',
     'A synthesis turns the question round: the product is given and the reagents are asked. Compare the start with the target: which groups were added, where, and on which faces.',
     'When two reagents give the same product, both are right: H₃O⁺ or Hg(OAc)₂ when nothing can rearrange, OsO₄ or cold KMnO₄.',
     'An alkene adds; an alkyl halide is substituted or eliminated. NaOEt eliminates at a 2° or 3° carbon (Zaitsev, the more substituted alkene) but substitutes at a 1° carbon; t-BuOK eliminates even at a 1° carbon (Hofmann, the less substituted alkene).',
@@ -107,7 +107,7 @@ var PKG = {
     title: 'Addition reactions 5: predicting products and planning a synthesis',
     lead: 'Every path is taught: carbocation, bridge and one step. Now you mix them, predict any addition product, and then turn the question round: given a product, choose the reagents that make it, in one step or two.',
     parts: [
-      'Part 1, Predicting products: the chart from memory, Klein’s three questions (worked, partly worked, then yours), seven products built.',
+      'Part 1, Predicting products: the chart from memory, three questions about the product (worked, partly worked, then yours), seven products built.',
       'Part 2, Planning a synthesis: one-step syntheses, addition or substitution or elimination, moving a Br, moving a C=C, then five plans of your own.'
     ]
   },

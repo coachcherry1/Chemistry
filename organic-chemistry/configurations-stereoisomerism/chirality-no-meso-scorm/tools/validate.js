@@ -12,6 +12,10 @@
  * groups and no reversing of answers anywhere in what students read, the
  * teacher's "rockwise" in exactly three places, no calculations, no em dashes.
  */
+/* students do not have the textbook: its author, tables and figures are never named in student text */
+var NAMED = require('../../../../tools/no_author.js').check(require('path').join(__dirname, '..', 'src'));
+if (NAMED.length) { console.error(NAMED.join('\n')); process.exit(1); }
+
 const fs = require('fs');
 const path = require('path');
 

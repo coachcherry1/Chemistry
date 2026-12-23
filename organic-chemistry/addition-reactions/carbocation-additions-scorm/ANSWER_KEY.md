@@ -109,12 +109,12 @@ Draws 4: one from each core group (a-why-markov / a-why-markov2; a-vocab-regio /
   - Not: Cl⁻ attacks the carbocation from the back side, as in SN2, so it inverts. Back-side attack is SN2, with a leaving group still attached. A flat carbocation has no back side: both faces are open.
   - Not: The H⁺ adds to both faces of C1, so C1 comes out both ways round. C1 ends up as CH₃: not a chirality centre. The new chirality centre is C2, the carbocation.
   - Not: Hex-1-ene itself is a pair of enantiomers, so it gives a pair of products. Hex-1-ene has no chirality centre. The chirality centre is made in step 2.
-- **a-step-name** Which of Klein’s patterns is this step? [Picture: step 1 of hept-1-ene + HBr.]
+- **a-step-name** Which of the four patterns is this step? [Picture: step 1 of hept-1-ene + HBr.]
   - Answer: **Proton transfer**. An H moves from HBr to the alkene without its electrons, with two arrows: a proton transfer.
   - Not: Nucleophilic attack. Nucleophilic attack is one arrow from a lone pair or π bond to an electrophile, making a bond. Here an H moves from Br to the carbon.
   - Not: Loss of a leaving group. Nothing leaves the alkene. An H moves onto it.
   - Not: Carbocation rearrangement. Nothing in a carbocation moves here: an H moves from HBr to the alkene.
-- **a-step2-name** Which of Klein’s patterns is this step? [Picture: step 2 of 1-ethylcyclohexene + HBr.]
+- **a-step2-name** Which of the four patterns is this step? [Picture: step 2 of 1-ethylcyclohexene + HBr.]
   - Answer: **Nucleophilic attack**. A lone pair of Br⁻ makes a new bond to the carbocation: a nucleophilic attack.
   - Not: Proton transfer. A proton transfer moves an H. Here a lone pair of Br⁻ makes a new bond to C⁺.
   - Not: Loss of a leaving group. Nothing leaves: a new bond forms.

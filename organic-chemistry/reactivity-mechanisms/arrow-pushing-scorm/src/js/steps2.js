@@ -108,8 +108,8 @@
     pr.c = pr.c || {};
     var demo = U.playerBox(SC.demoPT, { scale: 44 });
     stage().appendChild(h('div', { class: 'work' }, [
-      U.panel('A curved arrow, played', 'Klein 6.8', [demo.node]),
-      U.panel('Klein’s rules for curved arrows', '6.10', [h('p', { class: 'muted', text: 'Each curved arrow moves one pair of electrons: from the tail (where they are) to the head (where they go).' }), rulesList()])
+      U.panel('A curved arrow, played', null, [demo.node]),
+      U.panel('The rules for curved arrows', null, [h('p', { class: 'muted', text: 'Each curved arrow moves one pair of electrons: from the tail (where they are) to the head (where they go).' }), rulesList()])
     ]));
     var box = h('div', { class: 'cards' });
     stage().appendChild(U.panel('Follows the rules, or breaks one?', null, [box]));
@@ -170,7 +170,7 @@
     if (s.hole) {
       var hp = holePic(), hs = U.slider(hp.set, { from: 'A hole', to: 'Filled', ms: 2200 });
       live.push(hs);
-      top.appendChild(U.panel('Klein’s analogy', 'a hole in the ground', [h('div', { class: 'work' }, [h('div', { class: 'mol-wrap' }, [hp.node]),
+      top.appendChild(U.panel('An analogy', 'a hole in the ground', [h('div', { class: 'work' }, [h('div', { class: 'mol-wrap' }, [hp.node]),
         h('p', { class: 'muted', text: 'A carbocation is a hole: a place where electron density is missing. Digging a new hole next door, and using its dirt to fill the first, leaves a new hole. In a hydride shift the H moves over with its pair of electrons and fills the empty p orbital; the carbon it left becomes the new C⁺. It only happens when the new carbocation is more stable.' })]), hs.node]));
     }
     function isDone(i) { return !!pr['a' + i] && !!pr['w' + i]; }
@@ -363,7 +363,7 @@
         if (playNow && !U.reduceMotion) { var go = live.play; setTimeout(function () { go.click(); }, 300); }
       }
       playNow = false;
-      area.appendChild(U.panel(sc.title, 'Klein SkillBuilder 6.6', [chips, h('div', { class: 'work' }, [h('div', { class: 'mol-wrap big' }, [svg]), h('div', null, [side, anim])])]));
+      area.appendChild(U.panel(sc.title, null, [chips, h('div', { class: 'work' }, [h('div', { class: 'mol-wrap big' }, [svg]), h('div', null, [side, anim])])]));
     }
     paint();
     return { destroy: function () { if (live) live.stop(); } };
@@ -488,7 +488,7 @@
           h('span', { class: 'fig-arrow', 'aria-hidden': 'true', text: '⟶' })]));
       });
       row.appendChild(h('div', { class: 'fig-mol' }, [Render.draw(steps[steps.length - 1].after, { scale: 24, label: '2-Bromo-2,3-dimethylbutane and water' })]));
-      fig.appendChild(U.panel('Klein Figure 6.31', 'all four patterns in one mechanism', [row,
+      fig.appendChild(U.panel('Four steps', 'all four patterns in one mechanism', [row,
         h('p', { class: 'muted', text: 'The overall reaction: 3,3-dimethylbutan-2-ol and HBr give 2-bromo-2,3-dimethylbutane. Each curved arrow and pattern name appears here once you have drawn that step.' })]));
     }
     function paint() {
@@ -584,11 +584,11 @@
           U.choiceRow(NAMES.map(function (n) { return PN[n]; }), ans, pr.q[i], function (c) {
             pr.q[i] = c; U.persist();
             U.say(c === ans ? 'Step ' + (i + 1) + ': ' + PN[x.patterns[0]].toLowerCase() + '.' : 'Read the arrows of step ' + (i + 1) + ' again: what forms, what breaks, what moves?', c === ans ? 'good' : 'bad');
-            if (seqDone() && !U.isDone(s.id)) U.complete('Nucleophilic attack, loss of a leaving group, proton transfer: a mechanism is a sequence of patterns. Klein: fewer than a dozen sequences cover more than 100 mechanisms.');
+            if (seqDone() && !U.isDone(s.id)) U.complete('Nucleophilic attack, loss of a leaving group, proton transfer: a mechanism is a sequence of patterns. Fewer than a dozen sequences cover more than 100 mechanisms.');
             paintSeq();
           })]);
       });
-      bottom.appendChild(U.panel('A sequence of patterns', 'Klein SkillBuilder 6.4: an ester and hydroxide', rows));
+      bottom.appendChild(U.panel('A sequence of patterns', 'an ester and hydroxide', rows));
     }
     paintSeq();
   };

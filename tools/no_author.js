@@ -12,6 +12,10 @@
 'use strict';
 var fs = require('fs'), path = require('path');
 var RE = /Klein|SkillBuilder|\b(?:Table|Tables|Figure|Figures|Fig\.|Mechanism|Mechanisms|Section|Sections|section|sections|Chapter|chapter|Ch\.) ?\d+(?:\.\d+)?|\b(?:your|the|our) (?:text)?book\b/g;
+/* the index page and the question banks: "Ch. 7" is the teacher's own filter
+   there, and AP and honors items share the page (an AP question may say
+   "Table 1"), so only the author and the book's sections are looked for */
+var BANK = /Klein|SkillBuilder|\b[Ss]ections? \d+\.\d+|\b(?:Table|Figure|Mechanism|Fig\.) ?\d+\.\d+|\bof the text\b|\byour (?:text)?book\b/g;
 
 /* a script without its comments (strings and regular text kept) */
 function strip(js) {
@@ -39,10 +43,11 @@ function files(dir, list) {
   });
   return list;
 }
-function find(text) {
+function find(text, re) {
   var hits = [], m;
-  RE.lastIndex = 0;
-  while ((m = RE.exec(text))) hits.push(text.slice(Math.max(0, m.index - 50), m.index + 50).replace(/\s+/g, ' '));
+  re = re || RE;
+  re.lastIndex = 0;
+  while ((m = re.exec(text))) hits.push(text.slice(Math.max(0, m.index - 50), m.index + 50).replace(/\s+/g, ' '));
   return hits;
 }
 /* every mention in a package's src/ folder, as "file: ...words..." */
@@ -68,9 +73,10 @@ if (require.main === module) {
       else if (depth < 3) walk(p, depth + 1);
     });
   })(path.join(root, 'organic-chemistry'), 0);
-  ['index.html'].forEach(function (f) {
-    find(fs.readFileSync(path.join(root, f), 'utf8')).forEach(function (h) { bad++; console.log(f + ': "' + h + '"'); });
+  ['index.html', 'organic-chemistry/question-bank/questions.json',
+   'organic-chemistry/substitution-elimination/problem-bank/problems.json'].forEach(function (f) {
+    find(fs.readFileSync(path.join(root, f), 'utf8'), BANK).forEach(function (h) { bad++; console.log(f + ': "' + h + '"'); });
   });
-  console.log(bad ? bad + ' mention(s) of the textbook in student text' : 'OK: ' + n + ' organic packages and the index page never name the textbook.');
+  console.log(bad ? bad + ' mention(s) of the textbook in student text' : 'OK: ' + n + ' organic packages, the index page and the question banks never name the textbook.');
   process.exit(bad ? 1 : 0);
 }

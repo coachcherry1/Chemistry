@@ -209,7 +209,7 @@ then discarded rather than resumed.
 ## Building and uploading
 
 ```bash
-./build.sh                     # → dist/nmr-intro-v1.zip
+./build.sh                     # → dist/nmr-intro-v2.zip
 ./build.sh nmr-unit8-practice  # → dist/nmr-unit8-practice.zip
 ```
 
@@ -220,7 +220,7 @@ produce a package Schoology rejects.
 To upload:
 
 1. In your Schoology course, **Add Materials → Add File/Link/External Tool → Add File**
-   and upload `dist/nmr-intro-v1.zip`, or use **Add Materials → Package** if your install
+   and upload `dist/nmr-intro-v2.zip`, or use **Add Materials → Package** if your install
    shows it.
 2. Schoology detects the SCORM manifest and creates a SCORM item.
 3. Open the item's settings and enable the gradebook column if you want completion tracked.
@@ -347,7 +347,7 @@ nmr-intro-scorm/
 No CDN, no web fonts, no network calls of any kind, and it works offline inside a
 locked-down LMS iframe.
 
-A built `dist/nmr-intro-v1.zip` is committed, so you can download and upload it without
+A built `dist/nmr-intro-v2.zip` is committed, so you can download and upload it without
 running the build.
 
 ## Accessibility

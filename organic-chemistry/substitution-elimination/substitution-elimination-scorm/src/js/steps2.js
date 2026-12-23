@@ -344,7 +344,7 @@
         function (i) { return i === 0 || pr.st[0] >= 4; }, function (i) { k = i; pr.k = k; U.persist(); paint(); });
       var list = h('div', { class: 'step-list' });
       var side = h('div', null, [klein()]);
-      area.appendChild(U.panel('Klein’s four steps', molName(m), [chips, h('div', { class: 'work work-wide' }, [list, side])]));
+      area.appendChild(U.panel('The four steps', molName(m), [chips, h('div', { class: 'work work-wide' }, [list, side])]));
       if (st >= 4) {
         /* each base's major product, played */
         var plays = regioPlays(m);
@@ -436,7 +436,7 @@
         bodies.push(U.choiceRow(opts, ans, pr.q[key], function (i) {
           pr.q[key] = i; U.persist();
           U.say(i === ans ? (xi ? 't-BuO⁻ is too crowded to reach the H atoms on the inner β carbon; it takes the more accessible H on the outer one: Hofmann.' :
-            'EtO⁻ is small: it reaches every β H, and the more stable, more substituted alkene forms faster: Zaitsev.') : 'Look at Klein’s table: an ordinary base gives the Zaitsev product as major, a sterically hindered base the Hofmann product.', i === ans ? 'good' : 'bad');
+            'EtO⁻ is small: it reaches every β H, and the more stable, more substituted alkene forms faster: Zaitsev.') : 'Look at the table of bases: an ordinary base gives the Zaitsev product as major, a sterically hindered base the Hofmann product.', i === ans ? 'good' : 'bad');
           if (pr.q[k + 'NaOEt'] === opts.indexOf(Name.name(prods.filter(function (p) { return p.role === 'major'; })[0].mol)) &&
               pr.q[k + 'tBuOK'] === opts.indexOf(Name.name(hind.filter(function (p) { return p.role === 'major'; })[0].mol))) {
             pr.st[k] = 4; U.persist();
@@ -467,7 +467,7 @@
         h('tr', null, [h('td', { text: 'Not sterically hindered (EtO⁻)' }), h('td', { text: 'Major' }), h('td', { text: 'Minor' })]),
         h('tr', null, [h('td', { text: 'Sterically hindered (t-BuO⁻)' }), h('td', { text: 'Minor' }), h('td', { text: 'Major' })])
       ]);
-      return U.panel('Step 4: the base', 'Klein', [t, h('p', { class: 'muted', text: 'Zaitsev: the more substituted alkene. Hofmann: the less substituted alkene.' })]);
+      return U.panel('Step 4: the base', null, [t, h('p', { class: 'muted', text: 'Zaitsev: the more substituted alkene. Hofmann: the less substituted alkene.' })]);
     }
     paint();
   };
@@ -517,7 +517,7 @@
               h('span', { class: 'tagline', text: p.mech + ', ' + p.role + (p.regio ? ' (' + p.regio + ')' : '') })]);
           }));
           kids.push(row);
-          kids.push(U.reveal([U.verdict(P.e1major, pr.p) + 'Ethanol can attack the carbocation (SN1) or take a β H (E1), so both products form. Klein’s rule: SN1 is usually favoured, but E1 is favoured when the alkene is tri- or tetrasubstituted. 2-Methylbut-2-ene is trisubstituted, so here E1 is major. (tert-Butyl bromide gives only a disubstituted alkene, so there SN1 is major.)',
+          kids.push(U.reveal([U.verdict(P.e1major, pr.p) + 'Ethanol can attack the carbocation (SN1) or take a β H (E1), so both products form. The rule: SN1 is usually favoured, but E1 is favoured when the alkene is tri- or tetrasubstituted. 2-Methylbut-2-ene is trisubstituted, so here E1 is major. (tert-Butyl bromide gives only a disubstituted alkene, so there SN1 is major.)',
             'E1 is regioselective: the Zaitsev product is the major alkene. A hindered base cannot change that, because the base is not in the rate-determining step.',
             'E1 is not stereospecific: the carbocation is flat, so where a C=C can be E or Z, the more stable E is favoured (stereoselective).']));
         }
@@ -875,7 +875,7 @@
       var pick = pr.q;
       var Pq = P.k718;
       var opts = [{ ring: MOLS.transTbCl.ring }, { ring: MOLS.cisTbCl.ring }];
-      tail.appendChild(U.panel('Klein problem 7.18', null, [U.predictCard(Pq, pick, function (i) { pr.q = i; U.persist(); paintTail(); if (!U.isDone(s.id)) U.complete(); }),
+      tail.appendChild(U.panel('Which is faster?', null, [U.predictCard(Pq, pick, function (i) { pr.q = i; U.persist(); paintTail(); if (!U.isDone(s.id)) U.complete(); }),
         h('div', { class: 'pair-row' }, opts.map(function (o, i) { return U.molCard(Mol.fromRing(o.ring)); }))]));
       if (pick != null) tail.appendChild(U.reveal([U.verdict(Pq, pick) + 'The tert-butyl group stays equatorial. In the trans isomer that puts the Cl axial, with axial H atoms anti to it on C2 and C4: fast E2. ' +
         'In the cis isomer the Cl is equatorial and locked there: very slow.']));

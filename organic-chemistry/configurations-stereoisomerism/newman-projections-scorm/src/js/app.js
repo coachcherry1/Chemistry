@@ -1773,12 +1773,12 @@ var App = (function () {
         h('td', { text: STRAIN.NAMES[r[0]] + ' / ' + STRAIN.NAMES[r[1]] }),
         h('td', { class: 'num', text: fmt(r[2]) + (r[4] === 'klein' ? '' : ' *') }),
         h('td', { class: 'num', text: r[3] ? fmt(r[3]) + (r[5] === 'klein' ? '' : ' *') : '0' }),
-        h('td', { class: 'note', text: est ? '' : 'Klein' })
+        h('td', { class: 'note', text: est ? '' : 'standard' })
       ]));
     });
     wrap.appendChild(t);
-    wrap.appendChild(h('p', { class: 'ref-foot', text: 'Rows marked Klein are the textbook values. Values ' +
-      'marked * are not in the textbook: they are estimates built from measured data. ' +
+    wrap.appendChild(h('p', { class: 'ref-foot', text: 'Rows marked standard are the usual values for these interactions. Values ' +
+      'marked * are estimates built from measured data. ' +
       'Gauche interactions with H are counted as 0. Anti (180°) and 120° cost nothing.' }));
     return wrap;
   }

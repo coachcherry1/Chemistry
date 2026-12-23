@@ -179,7 +179,7 @@ questions and notes then need rewording.
 ## Building and uploading
 
 ```bash
-./build.sh                      # → dist/cyclohexane-chairs-v2.zip
+./build.sh                      # → dist/cyclohexane-chairs-v3.zip
 ./build.sh cyclohexane-unit5    # → dist/cyclohexane-unit5.zip
 ```
 
@@ -189,7 +189,7 @@ Zipping the `src` folder itself produces a package Schoology rejects.
 To upload:
 
 1. In your Schoology course, **Add Materials → Add File/Link/External Tool → Add File** and upload
-   `dist/cyclohexane-chairs-v2.zip`, or use **Add Materials → Package** if your install shows it.
+   `dist/cyclohexane-chairs-v3.zip`, or use **Add Materials → Package** if your install shows it.
 2. Schoology detects the SCORM manifest and creates a SCORM item.
 3. Open the item's settings and enable the gradebook column. It receives the 0–100 score.
 4. Open it once as a student (Preview as Student) and check that the badge in the top right reads
@@ -202,7 +202,7 @@ If that badge reads **Standalone: no LMS detected** inside Schoology, the SCO co
 SCORM API. That is almost always because Schoology served the zip as a plain file rather than launching it
 as SCORM.
 
-A built `dist/cyclohexane-chairs-v2.zip` is committed, so you can upload it without running anything.
+A built `dist/cyclohexane-chairs-v3.zip` is committed, so you can upload it without running anything.
 
 **Replacing v1.** If you posted the first zip, post v2 as a new item and delete or unpublish the old one.
 Saves from v1 are ignored, so every student starts v2 from step 1 with an empty gradebook column; the old

@@ -160,7 +160,7 @@ chirality centre, isotopes in the priority rules.
 ## Building and uploading
 
 ```bash
-./build.sh                    # → dist/chirality-v1.zip
+./build.sh                    # → dist/chirality-v2.zip
 ./build.sh chirality-unit6    # → dist/chirality-unit6.zip
 ```
 
@@ -170,7 +170,7 @@ chirality centre, isotopes in the priority rules.
 To upload:
 
 1. In your Schoology course, **Add Materials → Add File/Link/External Tool → Add File** and upload
-   `dist/chirality-v1.zip`, or use **Add Materials → Package** if your install shows it.
+   `dist/chirality-v2.zip`, or use **Add Materials → Package** if your install shows it.
 2. Schoology detects the SCORM manifest and creates a SCORM item.
 3. Open the item's settings and enable the gradebook column. It receives the 0–100 score.
 4. Open it once as a student (Preview as Student) and check that the badge in the top right reads **Connected to
@@ -182,7 +182,7 @@ the Newman and chairs packages with its own gradebook column.
 If that badge reads **Standalone: no LMS detected** inside Schoology, the SCO could not find the SCORM API. That is
 almost always because Schoology served the zip as a plain file rather than launching it as SCORM.
 
-A built `dist/chirality-v1.zip` is committed, so you can upload it without running anything.
+A built `dist/chirality-v2.zip` is committed, so you can upload it without running anything.
 
 ### Testing without an LMS
 

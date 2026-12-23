@@ -28,7 +28,7 @@
   function reason(deg, fn, got) {
     var sn2 = /SN2/.test(got), sn1 = /SN1/.test(got), e2 = /E2/.test(got);
     if (deg === 3 && sn2) return 'At a 3° carbon, steric hindrance blocks back-side attack: never SN2.';
-    if (fn === 'weak' && deg < 3) return 'A weak nucleophile and weak base cannot do SN2 or E2, and a 1° or 2° carbocation is too unstable to form readily. Klein marks these ✗.';
+    if (fn === 'weak' && deg < 3) return 'A weak nucleophile and weak base cannot do SN2 or E2, and a 1° or 2° carbocation is too unstable to form readily. The table marks these ✗.';
     if (fn === 'weak') return 'A weak nucleophile and weak base waits for the carbocation: SN1 and E1 together.';
     if (fn === 'base' && (sn2 || sn1)) return 'A base only is a weak nucleophile, so it cannot substitute. It eliminates: E2.';
     if (fn === 'nuc' && e2) return 'A nucleophile only is a weak base, so it substitutes.' + (deg === 3 ? ' At a 3° carbon it cannot do SN2, so it waits for the carbocation: SN1.' : '');
@@ -86,7 +86,7 @@
           if (RESULTS[+i] === ans) {
             var g = filled(); g[key] = 1; pr.c = Object.keys(g).join(','); U.persist();
             U.say(deg + '°, ' + React.FUNCTIONS[fn].short.toLowerCase() + ': ' + ans + '.', 'good');
-            if (Object.keys(g).length === 12) U.complete('Klein’s table is complete. It is in the reference drawer below.');
+            if (Object.keys(g).length === 12) U.complete('The table is complete. It is in the reference drawer below.');
             paint();
             picker && picker.clear();
           } else U.say(reason(deg, fn, RESULTS[+i]), 'bad');

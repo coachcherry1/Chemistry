@@ -201,7 +201,7 @@ and every dash on the right; `tools/validate.js` checks this.
 ## Building and uploading
 
 ```bash
-./build.sh                       # → dist/newman-projections-v2.zip
+./build.sh                       # → dist/newman-projections-v3.zip
 ./build.sh newman-unit4-practice # → dist/newman-unit4-practice.zip
 ```
 
@@ -211,7 +211,7 @@ Zipping the `src` folder itself produces a package Schoology rejects.
 To upload:
 
 1. In your Schoology course, **Add Materials → Add File/Link/External Tool → Add File** and upload
-   `dist/newman-projections-v2.zip`, or use **Add Materials → Package** if your install shows it.
+   `dist/newman-projections-v3.zip`, or use **Add Materials → Package** if your install shows it.
 2. Schoology detects the SCORM manifest and creates a SCORM item.
 3. Open the item's settings and enable the gradebook column. It receives the 0–100 score.
 4. Open it once as a student (Preview as Student) and check that the badge in the top right reads
@@ -226,7 +226,7 @@ If that badge reads **Standalone: no LMS detected** inside Schoology, the SCO co
 SCORM API. That is almost always because Schoology served the zip as a plain file rather than launching it
 as SCORM.
 
-A built `dist/newman-projections-v2.zip` is committed, so you can upload it without running anything.
+A built `dist/newman-projections-v3.zip` is committed, so you can upload it without running anything.
 
 ### Testing without an LMS
 

@@ -69,7 +69,7 @@ def build(b):
     b.fr('10.1', 3, 'Draw the two resonance structures of the allyl radical.', 'CH₂=CH-CH₂• ↔ •CH₂-CH=CH₂; the radical is shared by the two terminal carbons.', 'Move one electron with fishhook arrows.', aimg=S('C=C[CH2]', '[CH2]C=C', radical=True))
     b.fr('10.1', 3, 'Why is a vinylic radical not stabilised by resonance?', 'The unpaired electron is in an sp² orbital in the plane of the molecule, perpendicular to the π system, so it cannot overlap with the π bond.', 'Consider orbital alignment.')
     b.fr('10.2', 1, 'Name the three stages of a radical chain mechanism.', 'Initiation, propagation and termination.', 'Start, continue, end.')
-    b.fr('10.2', 2, 'List the six kinds of radical steps.', 'Homolytic cleavage, addition to a π bond, hydrogen abstraction, halogen abstraction, elimination and coupling.', 'Klein section 10.2.')
+    b.fr('10.2', 2, 'List the six kinds of radical steps.', 'Homolytic cleavage, addition to a π bond, hydrogen abstraction, halogen abstraction, elimination and coupling.', 'Homolytic cleavage makes radicals, coupling uses them up, and the other four turn one radical into another.')
     b.fr('10.2', 2, 'Classify Cl• + CH₄ → HCl + CH₃• as initiation, propagation or termination, and as a step type.', 'Propagation; hydrogen abstraction.', 'One radical consumed, one produced.')
     b.fr('10.2', 3, 'Explain why a termination step ends the chain.', 'Two radicals combine into a stable molecule, so no radical is left to continue the cycle.', 'Radicals are consumed.')
     b.fr('10.3', 2, 'Write the initiation step of the chlorination of methane.', 'Cl-Cl → 2 Cl• (homolytic cleavage by light or heat).', 'Weakest bond.')

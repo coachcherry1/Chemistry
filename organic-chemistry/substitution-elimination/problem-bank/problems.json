@@ -9,7 +9,7 @@
   "explanation": "Substrate: methyl alkyl halide; Leaving group: excellent leaving group (I); Nucleophile/base: cyanide is a strong nucleophile and a weak base; Solvent: DMSO is aprotic. These favor SN2.",
   "question_image": "images/P001_q.png",
   "answer_image": "images/P001_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CI",
    "product": "CC#N"
@@ -25,7 +25,7 @@
   "explanation": "Substrate: primary (1°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: azide is a strong nucleophile and a weak base; Solvent: DMF is aprotic. These favor SN2.",
   "question_image": "images/P002_q.png",
   "answer_image": "images/P002_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCBr",
    "product": "CCN=[N+]=[N-]"
@@ -41,7 +41,7 @@
   "explanation": "Substrate: primary (1°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: hydrosulfide is a strong nucleophile and a weak base; Solvent: DMSO is aprotic. These favor SN2.",
   "question_image": "images/P003_q.png",
   "answer_image": "images/P003_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCCBr",
    "product": "CCCS"
@@ -57,7 +57,7 @@
   "explanation": "Substrate: secondary (2°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: cyanide is a strong nucleophile and a weak base; Solvent: DMSO is aprotic. These favor SN2.",
   "question_image": "images/P004_q.png",
   "answer_image": "images/P004_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CC(C)Br",
    "product": "CC(C)C#N"
@@ -73,7 +73,7 @@
   "explanation": "Substrate: secondary (2°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: hydrosulfide is a strong nucleophile and a weak base; Solvent: DMSO is aprotic. These favor SN2.",
   "question_image": "images/P005_q.png",
   "answer_image": "images/P005_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCC(C)Br",
    "product": "CCC(C)S"
@@ -89,7 +89,7 @@
   "explanation": "Substrate: tertiary (3°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: water is a weak nucleophile and a weak base; Solvent: H2O is protic. These favor SN1. Competing pathway: E1 (minor; favored by heat).",
   "question_image": "images/P006_q.png",
   "answer_image": "images/P006_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CC(C)(C)Br",
    "product": "CC(C)(C)O"
@@ -105,7 +105,7 @@
   "explanation": "Substrate: secondary (2°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: ethoxide is a strong nucleophile and a strong base; Solvent: EtOH is protic. These favor E2. Competing pathway: SN1/E1 do not compete under strongly basic conditions.",
   "question_image": "images/P007_q.png",
   "answer_image": "images/P007_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CC(C)Br",
    "product": "C=CC"
@@ -121,7 +121,7 @@
   "explanation": "Substrate: secondary (2°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: ethoxide is a strong nucleophile and a strong base; Solvent: EtOH is protic. These favor E2. Competing pathway: SN1/E1 do not compete under strongly basic conditions.",
   "question_image": "images/P008_q.png",
   "answer_image": "images/P008_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CCC(C)Br",
    "product": "C/C=C/C"
@@ -137,7 +137,7 @@
   "explanation": "Substrate: tertiary (3°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: tert-butoxide is a strong nucleophile and a strong base (bulky); Solvent: tBuOH is protic. These favor E2. Competing pathway: SN1/E1 do not compete under strongly basic conditions.",
   "question_image": "images/P009_q.png",
   "answer_image": "images/P009_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CCC(C)(C)Br",
    "product": "C=C(C)CC"
@@ -153,7 +153,7 @@
   "explanation": "Substrate: secondary (2°) alkyl halide; Leaving group: excellent leaving group (I); Nucleophile/base: tert-butoxide is a strong nucleophile and a strong base (bulky); Solvent: tBuOH is protic. These favor E2. Competing pathway: SN1/E1 do not compete under strongly basic conditions.",
   "question_image": "images/P010_q.png",
   "answer_image": "images/P010_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CCC(C)I",
    "product": "C=CCC"
@@ -169,7 +169,7 @@
   "explanation": "Substrate: primary (1°) alkyl halide; Leaving group: excellent leaving group (I); Nucleophile/base: cyanide is a strong nucleophile and a weak base; Solvent: CH3CN is aprotic. These favor SN2.",
   "question_image": "images/P011_q.png",
   "answer_image": "images/P011_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCCCI",
    "product": "CCCCC#N"
@@ -185,7 +185,7 @@
   "explanation": "Substrate: primary (1°) alkyl halide; Leaving group: good leaving group (Cl); Nucleophile/base: iodide is a strong nucleophile and a weak base; Solvent: acetone is aprotic. These favor SN2.",
   "question_image": "images/P012_q.png",
   "answer_image": "images/P012_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCCCCl",
    "product": "CCCCI"
@@ -201,7 +201,7 @@
   "explanation": "Substrate: primary (1°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: methoxide is a strong nucleophile and a strong base; Solvent: MeOH is protic. These favor SN2. Competing pathway: E2 (minor).",
   "question_image": "images/P013_q.png",
   "answer_image": "images/P013_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCCBr",
    "product": "CCCOC"
@@ -217,7 +217,7 @@
   "explanation": "Substrate: secondary (2°) alkyl halide; Leaving group: excellent leaving group (I); Nucleophile/base: azide is a strong nucleophile and a weak base; Solvent: DMF is aprotic. These favor SN2.",
   "question_image": "images/P014_q.png",
   "answer_image": "images/P014_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCC(C)I",
    "product": "CCC(C)N=[N+]=[N-]"
@@ -233,7 +233,7 @@
   "explanation": "Substrate: secondary (2°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: azide is a strong nucleophile and a weak base; Solvent: DMF is aprotic. These favor SN2.",
   "question_image": "images/P015_q.png",
   "answer_image": "images/P015_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "C1CCCCC1Br",
    "product": "[N-]=[N+]=NC1CCCCC1"
@@ -249,7 +249,7 @@
   "explanation": "Substrate: tertiary (3°) alkyl halide; Leaving group: good leaving group (Cl); Nucleophile/base: ethanol is a weak nucleophile and a weak base; Solvent: EtOH is protic. These favor SN1. Competing pathway: E1 (minor; favored by heat).",
   "question_image": "images/P016_q.png",
   "answer_image": "images/P016_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCC(C)(C)Cl",
    "product": "CCOC(C)(C)CC"
@@ -265,7 +265,7 @@
   "explanation": "Substrate: tertiary (3°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: methanol is a weak nucleophile and a weak base; Solvent: MeOH is protic. These favor SN1. Competing pathway: E1 (minor; favored by heat).",
   "question_image": "images/P017_q.png",
   "answer_image": "images/P017_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CC1(Br)CCCCC1",
    "product": "COC1(C)CCCCC1"
@@ -281,7 +281,7 @@
   "explanation": "Substrate: secondary (2°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: hydroxide is a strong nucleophile and a strong base; Solvent: EtOH is protic. These favor E2. Competing pathway: SN1/E1 do not compete under strongly basic conditions.",
   "question_image": "images/P018_q.png",
   "answer_image": "images/P018_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CCCC(C)Br",
    "product": "C/C=C/CC"
@@ -297,7 +297,7 @@
   "explanation": "Substrate: secondary (2°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: ethoxide is a strong nucleophile and a strong base; Solvent: EtOH is protic. These favor E2. Competing pathway: SN1/E1 do not compete under strongly basic conditions.",
   "question_image": "images/P019_q.png",
   "answer_image": "images/P019_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "C1CCCCC1Br",
    "product": "C1=CCCCC1"
@@ -313,7 +313,7 @@
   "explanation": "Substrate: tertiary (3°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: tert-butoxide is a strong nucleophile and a strong base (bulky); Solvent: tBuOH is protic. These favor E2. Competing pathway: SN1/E1 do not compete under strongly basic conditions.",
   "question_image": "images/P020_q.png",
   "answer_image": "images/P020_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CC1(Br)CCCCC1",
    "product": "C=C1CCCCC1"
@@ -329,7 +329,7 @@
   "explanation": "Substrate: primary (1°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: azide is a strong nucleophile and a weak base; Solvent: DMF is aprotic. These favor SN2.",
   "question_image": "images/P021_q.png",
   "answer_image": "images/P021_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCBr",
    "product": "CCN=[N+]=[N-]"
@@ -345,7 +345,7 @@
   "explanation": "Substrate: primary (1°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: acetate is a weak nucleophile and a weak base; Solvent: DMF is aprotic. These favor SN2.",
   "question_image": "images/P022_q.png",
   "answer_image": "images/P022_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCCCBr",
    "product": "CCCCOC(C)=O"
@@ -361,7 +361,7 @@
   "explanation": "Substrate: tertiary (3°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: ethanol is a weak nucleophile and a weak base; Solvent: EtOH is protic. These favor SN1. Competing pathway: E1 (minor; favored by heat).",
   "question_image": "images/P023_q.png",
   "answer_image": "images/P023_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCC(C)(CC)Br",
    "product": "CCOC(C)(CC)CC"
@@ -377,7 +377,7 @@
   "explanation": "Substrate: tertiary (3°) alkyl halide; Leaving group: excellent leaving group (I); Nucleophile/base: acetic acid is a weak nucleophile and a weak base; Solvent: AcOH is protic. These favor SN1. Competing pathway: E1 (minor; favored by heat).",
   "question_image": "images/P024_q.png",
   "answer_image": "images/P024_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CC(C)(C)I",
    "product": "CC(=O)OC(C)(C)C"
@@ -393,7 +393,7 @@
   "explanation": "Substrate: secondary (2°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: hydroxide is a strong nucleophile and a strong base; Solvent: EtOH is protic. These favor E2. Competing pathway: SN1/E1 do not compete under strongly basic conditions.",
   "question_image": "images/P025_q.png",
   "answer_image": "images/P025_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CCCC(C)Br",
    "product": "C/C=C/CC"
@@ -409,7 +409,7 @@
   "explanation": "Substrate: primary (1°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: tert-butoxide is a strong nucleophile and a strong base (bulky); Solvent: tBuOH is protic. These favor E2. Competing pathway: SN2 (minor).",
   "question_image": "images/P026_q.png",
   "answer_image": "images/P026_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CCCBr",
    "product": "C=CC"
@@ -425,7 +425,7 @@
   "explanation": "Substrate: tertiary (3°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: methoxide is a strong nucleophile and a strong base; Solvent: MeOH is protic. These favor E2. Competing pathway: SN1/E1 do not compete under strongly basic conditions.",
   "question_image": "images/P027_q.png",
   "answer_image": "images/P027_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CCC(CC)(C)Br",
    "product": "CC=C(C)CC"
@@ -441,7 +441,7 @@
   "explanation": "Substrate: primary (1°) alkyl halide; Leaving group: good leaving group (Cl); Nucleophile/base: iodide is a strong nucleophile and a weak base; Solvent: acetone is aprotic. These favor SN2.",
   "question_image": "images/P028_q.png",
   "answer_image": "images/P028_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCCCCl",
    "product": "CCCCI"
@@ -457,7 +457,7 @@
   "explanation": "Substrate: tertiary (3°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: ethoxide is a strong nucleophile and a strong base; Solvent: EtOH is protic. These favor E2. Competing pathway: SN1/E1 do not compete under strongly basic conditions.",
   "question_image": "images/P029_q.png",
   "answer_image": "images/P029_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CCC(C)(C)Br",
    "product": "CC=C(C)C"
@@ -473,7 +473,7 @@
   "explanation": "SN2 proceeds by back-side attack, so the α carbon inverts like an umbrella in the wind. Note that the R/S label changes only if the CIP priorities keep the same order; the geometry always inverts. Substrate: secondary (2°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: hydrosulfide is a strong nucleophile and a weak base; Solvent: DMSO is aprotic. These favor SN2.",
   "question_image": "images/P030_q.png",
   "answer_image": "images/P030_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "C[C@H](Br)CC",
    "product": "CC[C@@H](C)S"
@@ -489,7 +489,7 @@
   "explanation": "SN2 proceeds by back-side attack, so the α carbon inverts like an umbrella in the wind. Note that the R/S label changes only if the CIP priorities keep the same order; the geometry always inverts. Substrate: secondary (2°) alkyl halide; Leaving group: good leaving group (Cl); Nucleophile/base: cyanide is a strong nucleophile and a weak base; Solvent: DMSO is aprotic. These favor SN2.",
   "question_image": "images/P031_q.png",
   "answer_image": "images/P031_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCC[C@H](C)Cl",
    "product": "CCC[C@@H](C)C#N"
@@ -505,7 +505,7 @@
   "explanation": "SN2 proceeds by back-side attack, so the α carbon inverts like an umbrella in the wind. Note that the R/S label changes only if the CIP priorities keep the same order; the geometry always inverts. Substrate: secondary (2°) alkyl halide; Leaving group: excellent leaving group (I); Nucleophile/base: azide is a strong nucleophile and a weak base; Solvent: DMF is aprotic. These favor SN2.",
   "question_image": "images/P032_q.png",
   "answer_image": "images/P032_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CC[C@@H](I)CCC",
    "product": "CCC[C@H](CC)N=[N+]=[N-]"
@@ -521,7 +521,7 @@
   "explanation": "SN2 proceeds by back-side attack, so the α carbon inverts like an umbrella in the wind. Note that the R/S label changes only if the CIP priorities keep the same order; the geometry always inverts. Substrate: secondary (2°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: iodide is a strong nucleophile and a weak base; Solvent: acetone is aprotic. These favor SN2.",
   "question_image": "images/P033_q.png",
   "answer_image": "images/P033_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCCC[C@@H](C)Br",
    "product": "CCCC[C@H](C)I"
@@ -537,7 +537,7 @@
   "explanation": "The leaving group departs first to give a planar carbocation, which the solvent attacks from either face, so the stereocenter racemizes. Substrate: tertiary (3°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: methanol is a weak nucleophile and a weak base; Solvent: MeOH is protic. These favor SN1. Competing pathway: E1 (minor; favored by heat).",
   "question_image": "images/P034_q.png",
   "answer_image": "images/P034_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCC[C@](C)(Br)CC",
    "product_inversion": "CCC[C@](C)(CC)OC",
@@ -554,7 +554,7 @@
   "explanation": "The leaving group departs first to give a planar carbocation, which the solvent attacks from either face, so the stereocenter racemizes. Substrate: tertiary (3°) alkyl halide; Leaving group: good leaving group (Cl); Nucleophile/base: ethanol is a weak nucleophile and a weak base; Solvent: EtOH is protic. These favor SN1. Competing pathway: E1 (minor; favored by heat).",
   "question_image": "images/P035_q.png",
   "answer_image": "images/P035_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CC[C@](C)(Cl)CCC",
    "product_inversion": "CCC[C@@](C)(CC)OCC",
@@ -571,7 +571,7 @@
   "explanation": "The leaving group departs first to give a planar carbocation, which the solvent attacks from either face, so the stereocenter racemizes. Substrate: tertiary (3°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: water is a weak nucleophile and a weak base; Solvent: H2O is protic. These favor SN1. Competing pathway: E1 (minor; favored by heat).",
   "question_image": "images/P036_q.png",
   "answer_image": "images/P036_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCC[C@@](C)(Br)CC",
    "product_inversion": "CCC[C@](C)(O)CC",
@@ -588,7 +588,7 @@
   "explanation": "Substrate: secondary (2°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: ethoxide is a strong nucleophile and a strong base; Solvent: EtOH is protic. These favor E2. Competing pathway: SN1/E1 do not compete under strongly basic conditions. Anti-periplanar elimination; the more stable trans (E) alkene predominates.",
   "question_image": "images/P037_q.png",
   "answer_image": "images/P037_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {}
  },
  {
@@ -601,7 +601,7 @@
   "explanation": "Each ionic mechanism is built from nucleophilic attack, loss of a leaving group, proton transfer and rearrangement. Substrate: primary (1°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: azide is a strong nucleophile and a weak base; Solvent: DMF is aprotic. These favor SN2.",
   "question_image": "images/P038_q.png",
   "answer_image": "images/P038_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCBr",
    "product": "CCN=[N+]=[N-]"
@@ -617,7 +617,7 @@
   "explanation": "Each ionic mechanism is built from nucleophilic attack, loss of a leaving group, proton transfer and rearrangement. Substrate: primary (1°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: methoxide is a strong nucleophile and a strong base; Solvent: MeOH is protic. These favor SN2. Competing pathway: E2 (minor).",
   "question_image": "images/P039_q.png",
   "answer_image": "images/P039_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCCBr",
    "product": "CCCOC"
@@ -633,7 +633,7 @@
   "explanation": "Each ionic mechanism is built from nucleophilic attack, loss of a leaving group, proton transfer and rearrangement. Substrate: tertiary (3°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: water is a weak nucleophile and a weak base; Solvent: H2O is protic. These favor SN1. Competing pathway: E1 (minor; favored by heat).",
   "question_image": "images/P040_q.png",
   "answer_image": "images/P040_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CC(C)(C)Br",
    "product": "CC(C)(C)O"
@@ -649,7 +649,7 @@
   "explanation": "Each ionic mechanism is built from nucleophilic attack, loss of a leaving group, proton transfer and rearrangement. Substrate: tertiary (3°) alkyl halide; Leaving group: good leaving group (Cl); Nucleophile/base: ethanol is a weak nucleophile and a weak base; Solvent: EtOH is protic. These favor SN1. Competing pathway: E1 (minor; favored by heat).",
   "question_image": "images/P041_q.png",
   "answer_image": "images/P041_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCC(C)(C)Cl",
    "product": "CCOC(C)(C)CC"
@@ -665,7 +665,7 @@
   "explanation": "Each ionic mechanism is built from nucleophilic attack, loss of a leaving group, proton transfer and rearrangement. Substrate: secondary (2°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: ethoxide is a strong nucleophile and a strong base; Solvent: EtOH is protic. These favor E2. Competing pathway: SN1/E1 do not compete under strongly basic conditions.",
   "question_image": "images/P042_q.png",
   "answer_image": "images/P042_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CCC(C)Br",
    "product": "C/C=C/C"
@@ -681,7 +681,7 @@
   "explanation": "Each ionic mechanism is built from nucleophilic attack, loss of a leaving group, proton transfer and rearrangement. Substrate: secondary (2°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: hydrosulfide is a strong nucleophile and a weak base; Solvent: DMSO is aprotic. These favor SN2.",
   "question_image": "images/P043_q.png",
   "answer_image": "images/P043_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCC(C)Br",
    "product": "CCC(C)S"
@@ -697,7 +697,7 @@
   "explanation": "Each ionic mechanism is built from nucleophilic attack, loss of a leaving group, proton transfer and rearrangement. Substrate: primary (1°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: ethanol is a weak nucleophile and a weak base; Solvent: EtOH is protic. These favor SN2. Competing pathway: none significant (slow solvolysis).",
   "question_image": "images/P044_q.png",
   "answer_image": "images/P044_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CC(C)(C)CBr",
    "product": "CCOCC(C)(C)C"
@@ -713,7 +713,7 @@
   "explanation": "Each ionic mechanism is built from nucleophilic attack, loss of a leaving group, proton transfer and rearrangement. Substrate: tertiary (3°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: methanol is a weak nucleophile and a weak base; Solvent: MeOH is protic. These favor SN1. Competing pathway: E1 (minor; favored by heat).",
   "question_image": "images/P045_q.png",
   "answer_image": "images/P045_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCC(C)(C)Br",
    "product": "CCC(C)(C)OC"
@@ -729,7 +729,7 @@
   "explanation": "Apply the four factors in order: substrate, nucleophile/base, leaving group, solvent.",
   "question_image": "images/P046_q.png",
   "answer_image": "images/P046_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CC(C)(C)Br"
   }
@@ -744,7 +744,7 @@
   "explanation": "Apply the four factors in order: substrate, nucleophile/base, leaving group, solvent.",
   "question_image": "images/P047_q.png",
   "answer_image": null,
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CC(C)(C)CBr"
   }
@@ -759,7 +759,7 @@
   "explanation": "Apply the four factors in order: substrate, nucleophile/base, leaving group, solvent.",
   "question_image": "images/P048_q.png",
   "answer_image": null,
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "C=CBr"
   }
@@ -774,7 +774,7 @@
   "explanation": "Apply the four factors in order: substrate, nucleophile/base, leaving group, solvent.",
   "question_image": "images/P049_q.png",
   "answer_image": null,
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "Brc1ccccc1"
   }
@@ -789,7 +789,7 @@
   "explanation": "Apply the four factors in order: substrate, nucleophile/base, leaving group, solvent.",
   "question_image": "images/P050_q.png",
   "answer_image": null,
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCCCO"
   }
@@ -804,7 +804,7 @@
   "explanation": "Apply the four factors in order: substrate, nucleophile/base, leaving group, solvent.",
   "question_image": "images/P051_q.png",
   "answer_image": "images/P051_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCC(C)Br"
   }
@@ -819,7 +819,7 @@
   "explanation": "Apply the four factors in order: substrate, nucleophile/base, leaving group, solvent.",
   "question_image": "images/P052_q.png",
   "answer_image": null,
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCCF"
   }
@@ -834,7 +834,7 @@
   "explanation": "(a) Substrate: secondary (2°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: cyanide is a strong nucleophile and a weak base; Solvent: DMSO is aprotic. These favor SN2. (b) Substrate: secondary (2°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: ethoxide is a strong nucleophile and a strong base; Solvent: EtOH is protic. These favor E2.",
   "question_image": "images/P053_q.png",
   "answer_image": "images/P053_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CC(C)Br",
    "product_a": "CC(C)C#N",
@@ -851,7 +851,7 @@
   "explanation": "(a) Substrate: tertiary (3°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: ethanol is a weak nucleophile and a weak base; Solvent: EtOH is protic. These favor SN1. (b) Substrate: tertiary (3°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: ethoxide is a strong nucleophile and a strong base; Solvent: EtOH is protic. These favor E2.",
   "question_image": "images/P054_q.png",
   "answer_image": "images/P054_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CCC(C)(C)Br",
    "product_a": "CCOC(C)(C)CC",
@@ -868,7 +868,7 @@
   "explanation": "(a) Substrate: primary (1°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: ethoxide is a strong nucleophile and a strong base; Solvent: EtOH is protic. These favor SN2. (b) Substrate: primary (1°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: tert-butoxide is a strong nucleophile and a strong base (bulky); Solvent: tBuOH is protic. These favor E2.",
   "question_image": "images/P055_q.png",
   "answer_image": "images/P055_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CCCBr",
    "product_a": "CCCOCC",
@@ -885,7 +885,7 @@
   "explanation": "(a) Substrate: secondary (2°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: azide is a strong nucleophile and a weak base; Solvent: DMF is aprotic. These favor SN2. (b) Substrate: secondary (2°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: tert-butoxide is a strong nucleophile and a strong base (bulky); Solvent: tBuOH is protic. These favor E2.",
   "question_image": "images/P056_q.png",
   "answer_image": "images/P056_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CCC(C)Br",
    "product_a": "CCC(C)N=[N+]=[N-]",
@@ -902,7 +902,7 @@
   "explanation": "(a) Substrate: tertiary (3°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: water is a weak nucleophile and a weak base; Solvent: H2O is protic. These favor SN1. (b) Substrate: tertiary (3°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: hydroxide is a strong nucleophile and a strong base; Solvent: EtOH is protic. These favor E2.",
   "question_image": "images/P057_q.png",
   "answer_image": "images/P057_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CC(C)(C)Br",
    "product_a": "CC(C)(C)O",
@@ -919,7 +919,7 @@
   "explanation": "(a) Substrate: secondary (2°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: hydrosulfide is a strong nucleophile and a weak base; Solvent: DMSO is aprotic. These favor SN2. (b) Substrate: secondary (2°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: methoxide is a strong nucleophile and a strong base; Solvent: MeOH is protic. These favor E2.",
   "question_image": "images/P058_q.png",
   "answer_image": "images/P058_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "C1CCCCC1Br",
    "product_a": "SC1CCCCC1",
@@ -936,7 +936,7 @@
   "explanation": "Hydroxide is a bad leaving group, so the OH must be activated first: protonated by HX (SN1 for tertiary, SN2 for primary), or converted to a tosylate (TsCl/pyridine) or halide (PBr₃, SOCl₂) for SN2. Tosylate formation does not touch the stereocenter, so one inversion occurs in the substitution step.",
   "question_image": "images/P059_q.png",
   "answer_image": "images/P059_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "C[C@H](O)CC",
    "product": "CC[C@@H](C)Br"
@@ -952,7 +952,7 @@
   "explanation": "Hydroxide is a bad leaving group, so the OH must be activated first: protonated by HX (SN1 for tertiary, SN2 for primary), or converted to a tosylate (TsCl/pyridine) or halide (PBr₃, SOCl₂) for SN2. Tosylate formation does not touch the stereocenter, so one inversion occurs in the substitution step.",
   "question_image": "images/P060_q.png",
   "answer_image": "images/P060_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CC(C)(C)O",
    "product": "CC(C)(C)Br"
@@ -968,7 +968,7 @@
   "explanation": "Hydroxide is a bad leaving group, so the OH must be activated first: protonated by HX (SN1 for tertiary, SN2 for primary), or converted to a tosylate (TsCl/pyridine) or halide (PBr₃, SOCl₂) for SN2. Tosylate formation does not touch the stereocenter, so one inversion occurs in the substitution step.",
   "question_image": "images/P061_q.png",
   "answer_image": "images/P061_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCCCO",
    "product": "CCCCBr"
@@ -984,7 +984,7 @@
   "explanation": "Hydroxide is a bad leaving group, so the OH must be activated first: protonated by HX (SN1 for tertiary, SN2 for primary), or converted to a tosylate (TsCl/pyridine) or halide (PBr₃, SOCl₂) for SN2. Tosylate formation does not touch the stereocenter, so one inversion occurs in the substitution step.",
   "question_image": "images/P062_q.png",
   "answer_image": "images/P062_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CC(C)O",
    "product": "CC(C)Cl"
@@ -1000,7 +1000,7 @@
   "explanation": "Hydroxide is a bad leaving group, so the OH must be activated first: protonated by HX (SN1 for tertiary, SN2 for primary), or converted to a tosylate (TsCl/pyridine) or halide (PBr₃, SOCl₂) for SN2. Tosylate formation does not touch the stereocenter, so one inversion occurs in the substitution step.",
   "question_image": "images/P063_q.png",
   "answer_image": "images/P063_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "C[C@@H](O)CCC",
    "product": "CCC[C@H](C)C#N"
@@ -1016,7 +1016,7 @@
   "explanation": "Hydroxide is a bad leaving group, so the OH must be activated first: protonated by HX (SN1 for tertiary, SN2 for primary), or converted to a tosylate (TsCl/pyridine) or halide (PBr₃, SOCl₂) for SN2. Tosylate formation does not touch the stereocenter, so one inversion occurs in the substitution step.",
   "question_image": "images/P064_q.png",
   "answer_image": "images/P064_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCCCO",
    "product": "CCCCN=[N+]=[N-]"
@@ -1032,7 +1032,7 @@
   "explanation": "(1) Loss of the leaving group gives a planar carbocation (rate-determining step). (2) Carbocation rearrangement (hydride shift) gives a more stable carbocation. (3) Nucleophilic attack on the carbocation (either face). (4) Proton transfer removes the positive charge from the oxonium ion. Substrate: secondary (2°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: ethanol is a weak nucleophile and a weak base; Solvent: EtOH is protic. These favor SN1.",
   "question_image": "images/P065_q.png",
   "answer_image": "images/P065_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CC(C)C(C)Br",
    "product": "CCOC(C)(C)CC"
@@ -1048,7 +1048,7 @@
   "explanation": "(1) One concerted step: the nucleophile attacks the α carbon from the back side while the leaving group departs (inversion). (2) Proton transfer: a base removes the proton from the positively charged nucleophile atom. Substrate: primary (1°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: ethanol is a weak nucleophile and a weak base; Solvent: EtOH is protic. These favor SN2.",
   "question_image": "images/P066_q.png",
   "answer_image": "images/P066_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CC(C)(C)CBr",
    "product": "CCOCC(C)(C)C"
@@ -1064,7 +1064,7 @@
   "explanation": "(1) Loss of the leaving group gives a planar carbocation (rate-determining step). (2) Carbocation rearrangement (methyl shift) gives a more stable carbocation. (3) Nucleophilic attack on the carbocation (either face). (4) Proton transfer removes the positive charge from the oxonium ion. Substrate: secondary (2°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: methanol is a weak nucleophile and a weak base; Solvent: MeOH is protic. These favor SN1.",
   "question_image": "images/P067_q.png",
   "answer_image": "images/P067_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CC(C)(C)C(C)Br",
    "product": "COC(C)(C)C(C)C"
@@ -1080,7 +1080,7 @@
   "explanation": "(1) Loss of the leaving group gives a planar carbocation (rate-determining step). (2) Carbocation rearrangement (hydride shift) gives a more stable carbocation. (3) Nucleophilic attack on the carbocation (either face). (4) Proton transfer removes the positive charge from the oxonium ion. Substrate: secondary (2°) alkyl halide; Leaving group: good leaving group (Br); Nucleophile/base: methanol is a weak nucleophile and a weak base; Solvent: MeOH is protic. These favor SN1.",
   "question_image": "images/P068_q.png",
   "answer_image": "images/P068_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "CCC(C)C(C)Br",
    "product": "CCC(C)(CC)OC"
@@ -1096,7 +1096,7 @@
   "explanation": "(1) Proton transfer: the acid protonates the OH group. (2) Loss of water gives a carbocation (rate-determining step). (3) Carbocation rearrangement (hydride shift) gives a more stable carbocation. (4) A base (water or HSO₄⁻) removes a β hydrogen next to the cation, forming the alkene. Zaitsev elimination from the rearranged tertiary cation.",
   "question_image": "images/P069_q.png",
   "answer_image": "images/P069_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CC(C)C(C)O",
    "product": "CC=C(C)C"
@@ -1112,7 +1112,7 @@
   "explanation": "(1) Proton transfer: the acid protonates the OH group. (2) Loss of water gives a carbocation (rate-determining step). (3) A base (water or HSO₄⁻) removes a β hydrogen next to the cation, forming the alkene.",
   "question_image": "images/P070_q.png",
   "answer_image": "images/P070_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CC(C)(C)O",
    "product": "C=C(C)C"
@@ -1128,7 +1128,7 @@
   "explanation": "(1) Proton transfer: the acid protonates the OH group. (2) Loss of water gives a carbocation (rate-determining step). (3) A base (water or HSO₄⁻) removes a β hydrogen next to the cation, forming the alkene.",
   "question_image": "images/P071_q.png",
   "answer_image": "images/P071_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CCC(C)(C)O",
    "product": "CC=C(C)C"
@@ -1144,7 +1144,7 @@
   "explanation": "(1) Proton transfer: the acid protonates the OH group. (2) Loss of water gives a carbocation (rate-determining step). (3) A base (water or HSO₄⁻) removes a β hydrogen next to the cation, forming the alkene.",
   "question_image": "images/P072_q.png",
   "answer_image": "images/P072_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CC1(O)CCCCC1",
    "product": "CC1=CCCCC1"
@@ -1160,7 +1160,7 @@
   "explanation": "(1) Proton transfer: the acid protonates the OH group. (2) Loss of water gives a carbocation (rate-determining step). (3) A base (water or HSO₄⁻) removes a β hydrogen next to the cation, forming the alkene.",
   "question_image": "images/P073_q.png",
   "answer_image": "images/P073_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CCC(C)O",
    "product": "C/C=C/C"
@@ -1176,7 +1176,7 @@
   "explanation": "A small base removes the β hydrogen that leads to the more stable, more substituted alkene (Zaitsev). A bulky base removes the more accessible, less hindered hydrogen (Hofmann).",
   "question_image": "images/P074_q.png",
   "answer_image": "images/P074_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CCC(C)(C)Br",
    "zaitsev": "CC=C(C)C",
@@ -1193,7 +1193,7 @@
   "explanation": "A small base removes the β hydrogen that leads to the more stable, more substituted alkene (Zaitsev). A bulky base removes the more accessible, less hindered hydrogen (Hofmann).",
   "question_image": "images/P075_q.png",
   "answer_image": "images/P075_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CCC(C)Br",
    "zaitsev": "C/C=C/C",
@@ -1210,7 +1210,7 @@
   "explanation": "A small base removes the β hydrogen that leads to the more stable, more substituted alkene (Zaitsev). A bulky base removes the more accessible, less hindered hydrogen (Hofmann).",
   "question_image": "images/P076_q.png",
   "answer_image": "images/P076_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CCCC(C)Br",
    "zaitsev": "C/C=C/CC",
@@ -1227,7 +1227,7 @@
   "explanation": "A small base removes the β hydrogen that leads to the more stable, more substituted alkene (Zaitsev). A bulky base removes the more accessible, less hindered hydrogen (Hofmann).",
   "question_image": "images/P077_q.png",
   "answer_image": "images/P077_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CC1(Br)CCCCC1",
    "zaitsev": "CC1=CCCCC1",
@@ -1244,7 +1244,7 @@
   "explanation": "A small base removes the β hydrogen that leads to the more stable, more substituted alkene (Zaitsev). A bulky base removes the more accessible, less hindered hydrogen (Hofmann).",
   "question_image": "images/P078_q.png",
   "answer_image": "images/P078_a.png",
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {
    "substrate": "CCC(CC)(C)Br",
    "zaitsev": "CC=C(C)CC",
@@ -1261,7 +1261,7 @@
   "explanation": "The Williamson ether synthesis is an SN2 reaction, so the halide must be methyl or primary. A secondary or tertiary halide with a strongly basic alkoxide gives E2 elimination.",
   "question_image": "images/P079_q.png",
   "answer_image": "images/P079_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "target": "COC(C)(C)C"
   }
@@ -1276,7 +1276,7 @@
   "explanation": "The Williamson ether synthesis is an SN2 reaction, so the halide must be methyl or primary. A secondary or tertiary halide with a strongly basic alkoxide gives E2 elimination.",
   "question_image": "images/P080_q.png",
   "answer_image": "images/P080_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "target": "CCOC(C)C"
   }
@@ -1291,7 +1291,7 @@
   "explanation": "The Williamson ether synthesis is an SN2 reaction, so the halide must be methyl or primary. A secondary or tertiary halide with a strongly basic alkoxide gives E2 elimination.",
   "question_image": "images/P081_q.png",
   "answer_image": "images/P081_a.png",
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "target": "CC(C)(C)OCC"
   }
@@ -1306,7 +1306,7 @@
   "explanation": "Intramolecular SN2 is favored because the nucleophile and electrophile are tethered together; 5- and 6-membered rings form fastest.",
   "question_image": "images/P082_q.png",
   "answer_image": null,
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "BrCCCCO",
    "product": "C1CCCO1"
@@ -1322,7 +1322,7 @@
   "explanation": "Intramolecular SN2 is favored because the nucleophile and electrophile are tethered together; 5- and 6-membered rings form fastest.",
   "question_image": "images/P083_q.png",
   "answer_image": null,
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {
    "substrate": "BrCCCCCO",
    "product": "C1CCCCO1"
@@ -1338,7 +1338,7 @@
   "explanation": "In protic solvents the small anions are strongly solvated by hydrogen bonding and are tied up; in polar aprotic solvents anions are not solvated, so basicity (F⁻ most basic) tracks nucleophilicity.",
   "question_image": null,
   "answer_image": null,
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {}
  },
  {
@@ -1351,7 +1351,7 @@
   "explanation": "Strong nucleophiles speed up SN2; the rate of SN1 does not depend on the nucleophile, so weak nucleophiles disfavor SN2 and let SN1 compete.",
   "question_image": null,
   "answer_image": null,
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {}
  },
  {
@@ -1364,7 +1364,7 @@
   "explanation": "SN2 is limited by steric hindrance in the transition state; SN1 is limited by carbocation stability.",
   "question_image": "images/P086_q.png",
   "answer_image": null,
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {}
  },
  {
@@ -1377,7 +1377,7 @@
   "explanation": "Steric hindrance at the β position slows SN2 almost as much as α branching.",
   "question_image": "images/P087_q.png",
   "answer_image": null,
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {}
  },
  {
@@ -1390,7 +1390,7 @@
   "explanation": "Good leaving groups are weak bases, the conjugate bases of strong acids. Iodide is the conjugate base of HI; water is the conjugate base of H₃O⁺; tosylate is the conjugate base of a strong sulfonic acid.",
   "question_image": null,
   "answer_image": null,
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {}
  },
  {
@@ -1403,7 +1403,7 @@
   "explanation": "The rate of SN2 depends on the leaving group: iodide is the weakest base and the best leaving group.",
   "question_image": "images/P089_q.png",
   "answer_image": null,
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {}
  },
  {
@@ -1416,7 +1416,7 @@
   "explanation": "Protic solvents have an H on an electronegative atom; they stabilize ions and intermediates (SN1) but solvate and weaken anionic nucleophiles. Polar aprotic solvents leave the nucleophile unsolvated.",
   "question_image": null,
   "answer_image": null,
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {}
  },
  {
@@ -1429,7 +1429,7 @@
   "explanation": "See the effect of polar aprotic solvents on nucleophile energy in the SN2 energy diagram.",
   "question_image": null,
   "answer_image": null,
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {}
  },
  {
@@ -1442,7 +1442,7 @@
   "explanation": "The rate law reflects the species in the rate-determining step.",
   "question_image": null,
   "answer_image": null,
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {}
  },
  {
@@ -1455,7 +1455,7 @@
   "explanation": "The rate law reflects the species in the rate-determining step.",
   "question_image": null,
   "answer_image": null,
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {}
  },
  {
@@ -1468,7 +1468,7 @@
   "explanation": "The rate law reflects the species in the rate-determining step.",
   "question_image": null,
   "answer_image": null,
-  "source": "Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF",
+  "source": "Standard elimination conventions (Zaitsev and Hofmann)",
   "smiles": {}
  },
  {
@@ -1481,7 +1481,7 @@
   "explanation": "The rate law reflects the species in the rate-determining step.",
   "question_image": null,
   "answer_image": null,
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {}
  },
  {
@@ -1494,7 +1494,7 @@
   "explanation": "Methyl/primary favor SN2, tertiary favors SN1, secondary can go either way, and aryl/vinyl halides do not react.",
   "question_image": "images/P096_q.png",
   "answer_image": null,
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {}
  },
  {
@@ -1507,7 +1507,7 @@
   "explanation": "This is the first of the four factors; secondary substrates need the nucleophile and solvent to decide.",
   "question_image": "images/P097_q.png",
   "answer_image": null,
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {}
  },
  {
@@ -1520,7 +1520,7 @@
   "explanation": "SN2 rate falls as steric hindrance increases; SN1 rate rises with carbocation stability.",
   "question_image": null,
   "answer_image": null,
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {}
  },
  {
@@ -1533,7 +1533,7 @@
   "explanation": "The number of humps equals the number of steps; the highest hump is the rate-determining step.",
   "question_image": null,
   "answer_image": null,
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {}
  },
  {
@@ -1546,7 +1546,7 @@
   "explanation": "SN2 is concerted; SN1 is stepwise.",
   "question_image": null,
   "answer_image": null,
-  "source": "Klein Ch. 7 framework (four factors)",
+  "source": "Four factors: substrate, nucleophile, leaving group, solvent",
   "smiles": {}
  }
 ]

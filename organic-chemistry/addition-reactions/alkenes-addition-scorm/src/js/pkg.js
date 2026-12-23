@@ -24,7 +24,7 @@ var PKG = {
     { id: 'warmup', part: 1, kind: 'warmup', title: 'From memory',
       text: 'Four things you learned before that this module builds on. Answer from memory; nothing here is graded.',
       items: [
-        { from: 'Arrow patterns', q: 'Which of Klein’s four patterns is this step?', fig: { mech: ['mp', 'HBr', 0] },
+        { from: 'Arrow patterns', q: 'Which of the four patterns is this step?', fig: { mech: ['mp', 'HBr', 0] },
           choices: ['Proton transfer', 'Nucleophilic attack', 'Loss of a leaving group', 'Carbocation rearrangement'],
           why: 'Two arrows move the H from Br onto a carbon without its electrons: a proton transfer.',
           wrong: ['A nucleophilic attack is one arrow from a lone pair or π bond to an electrophile. Here two arrows move an H.',
@@ -60,7 +60,7 @@ var PKG = {
       text: 'Tap a carbon of every C=C in each molecule.' },
     { id: 'naming', part: 1, kind: 'naming', title: 'Naming alkenes',
       problems: [['mpe2', 'worked'], ['ethylb1', 'faded'], ['m4p2E', 'alone'], ['dm33b1', 'alone']],
-      text: 'Klein’s steps, one at a time: the parent chain, the numbering, the C=C’s number, the branches, then E or Z.' },
+      text: 'One step at a time: the parent chain, the numbering, the C=C’s number, the branches, then E or Z.' },
     { id: 'subst', part: 1, kind: 'subst', title: 'Degree of substitution',
       tap: ['mb2', 'chx'],
       sort: ['but1', 'mp', 'mcy', 'mch', 'mpe2', 'dmb2'],
@@ -125,7 +125,7 @@ var PKG = {
     'Bond-line structures, and σ and π bonds.',
     'Naming alkanes: the parent chain, numbering it, naming the branches.',
     'E and Z for a C=C.',
-    'Nucleophiles, electrophiles and Klein’s four arrow patterns, from the arrow-pushing activity.',
+    'Nucleophiles, electrophiles and the four arrow patterns, from the arrow-pushing activity.',
     'ΔG = ΔH − TΔS, and ΔG < 0 means thermodynamically favorable.',
     'Eliminations (E1 and E2) and the Zaitsev product, from the substitution and elimination activity.'
   ],

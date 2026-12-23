@@ -129,7 +129,7 @@ var PKG = {
     'Module 2: Markovnikov addition, carbocations and their rearrangements, racemic mixtures.',
     'SN2: back-side attack and inversion of configuration.',
     'Chirality centres and enantiomers.',
-    'Klein’s four arrow patterns: proton transfer, nucleophilic attack, loss of a leaving group, carbocation rearrangement.',
+    'The four arrow patterns: proton transfer, nucleophilic attack, loss of a leaving group, carbocation rearrangement.',
     'Polarizability: a large atom’s electron cloud is easily pushed aside.'
   ],
 

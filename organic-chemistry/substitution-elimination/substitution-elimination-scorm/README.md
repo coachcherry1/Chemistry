@@ -144,7 +144,7 @@ each configuration, cis or trans for each E or Z.
 - Score 0–100 to `cmi.core.score.raw`, `completed` at the results screen, no masteryscore.
 - Saves only in `cmi.suspend_data` (localStorage only when standalone), key `substitution-elimination-state`,
   identifiers `SUBELIM_*`, `SCHEMA` 3 in `app.js`.
-- Zip: `dist/substitution-elimination-v6.zip` (v6: the learning review's suggestions 1 to 4; v5: the four-pattern warm-up from the arrow-pushing activity; v4: checked against Klein's chapter 7, SN1 beside E1 by Klein's rule,
+- Zip: `dist/substitution-elimination-v7.zip` (v6: the learning review's suggestions 1 to 4; v5: the four-pattern warm-up from the arrow-pushing activity; v4: checked against Klein's chapter 7, SN1 beside E1 by Klein's rule,
   cleaner animations; v2: every reaction played, steric hindrance, the sort drawn out).
 
 ## Before every commit (in this folder)

@@ -53,13 +53,13 @@ var App = (function () {
     { id: 'rich', part: 2, kind: 'rich', title: 'Electron-rich, electron-poor',
       text: 'Ionic reactions happen when an electron-rich atom meets an electron-poor one. Predict first, then compare two compounds.' },
     { id: 'sort', part: 2, kind: 'sort', title: 'Nucleophile or electrophile?',
-      text: 'Sort every compound or ion by how it will react (Klein Table 6.3 and Problem 6.8). Na⁺, Li⁺ and K⁺ are spectator ions.' },
+      text: 'Sort every compound or ion by how it will react. Na⁺, Li⁺ and K⁺ are spectator ions.' },
     { id: 'centres', part: 2, kind: 'centres', title: 'Find the centres',
       text: 'One molecule can have both kinds of centre. Click every nucleophilic centre, then every electrophilic centre.' },
     { id: 'quiz-B', part: 2, kind: 'quiz', quiz: 'B', title: 'Checkpoint 2', text: '' },
 
     { id: 'read', part: 3, kind: 'read', title: 'Reading a curved arrow',
-      text: 'The tail of a curved arrow is where the electrons are; the head is where they go. Play it, then judge five drawings by Klein’s rules.' },
+      text: 'The tail of a curved arrow is where the electrons are; the head is where they go. Play it, then judge five drawings by the rules.' },
     { id: 'nuc', part: 3, kind: 'draw', scenes: ['brAttack', 'acylAttack'], fade: ['worked', 'given'], title: 'Pattern 1: nucleophilic attack',
       text: 'A nucleophile attacks an electrophile. The first one is worked for you: play it and say it in words. In the second, one arrow is given; draw the other.' },
     { id: 'lg', part: 3, kind: 'draw', scenes: ['brLoss', 'tetLoss'], fade: ['worked', 'given'], title: 'Pattern 2: loss of a leaving group',
@@ -71,16 +71,16 @@ var App = (function () {
     { id: 'shift', part: 3, kind: 'draw', scenes: ['shiftH', 'shiftMe'], fade: ['worked', 'tail'], hole: true, title: 'Pattern 4: carbocation rearrangement',
       text: 'An H or a CH₃ next door moves over, with its pair of electrons, to make a more stable carbocation. Watch the worked hydride shift, then draw the methyl shift.' },
     { id: 'rearrange', part: 3, kind: 'rearrange', mols: ['r1', 'r3', 'r6', 'r4', 'r5', 'r7'], title: 'Will it rearrange?',
-      text: 'Klein’s steps: find the carbons next to the C⁺, look at the H and CH₃ groups on them, and ask whether moving one makes a more stable carbocation.' },
+      text: 'Three steps: find the carbons next to the C⁺, look at the H and CH₃ groups on them, and ask whether moving one makes a more stable carbocation.' },
     { id: 'name', part: 3, kind: 'name',
       scenes: ['nAllylLoss', 'nAllylWater', 'nArenium', 'nTbuClLoss', 'nPhShift', 'nCyclize', 'nAllylShift', 'nOxDeprot'],
-      title: 'Name the pattern', text: 'Read the curved arrows in each step and name its pattern (Klein 6.11 and 6.27).' },
+      title: 'Name the pattern', text: 'Read the curved arrows in each step and name its pattern.' },
     { id: 'recall', part: 3, kind: 'recall', scenes: ['shiftH', 'protKetone', 'brAttack', 'brLoss'], title: 'The four patterns, from memory',
       text: 'The four patterns are hidden for this step. From memory: pick the four patterns of arrow pushing, then name the pattern in each picture.' },
     { id: 'quiz-C', part: 3, kind: 'quiz', quiz: 'C', title: 'Checkpoint 3', text: '' },
 
     { id: 'sequence', part: 4, kind: 'sequence', chain: 'f631', title: 'One mechanism, four patterns',
-      text: 'Klein’s Figure 6.31, shown below: four steps, one of each pattern. For each step, name the pattern, then draw its arrows.' },
+      text: 'The mechanism shown below has four steps, one of each pattern. For each step, name the pattern, then draw its arrows.' },
     { id: 'concerted', part: 4, kind: 'concerted', title: 'Two patterns at once',
       text: 'Sometimes one step does two patterns at the same time: a concerted step. Draw both arrows, watch it, and say it in words.' },
     { id: 'seqread', part: 4, kind: 'seqread', title: 'A sequence of patterns',
@@ -605,7 +605,7 @@ var App = (function () {
        and never in the final check. */
     var pats = k === 'C' || k === 'D' ? h('div', { class: 'side-patterns' }, [h('h4', { text: 'The four patterns' }), patternsNode()]) : null;
     var gone = pats ? h('p', { class: 'muted side-gone', hidden: true, text: 'The four patterns are hidden for this question: name it from memory.' }) : null;
-    return panel(k === 'B' || k === 'E' ? 'Klein Table 6.3' : 'Klein Table 6.3 and the four patterns', null, [tableNode(), pats, gone], 'side');
+    return panel(k === 'B' || k === 'E' ? 'Nucleophiles and electrophiles' : 'Nucleophiles, electrophiles and the four patterns', null, [tableNode(), pats, gone], 'side');
   }
 
   /* Does this question ask the student to name a pattern from memory? */
@@ -921,10 +921,10 @@ var App = (function () {
 
   /* What this activity assumes (Klein chapters 1 to 3 and AP Chemistry). */
   var PREREQS = [
-    'Draw a Lewis structure with every lone pair, and find an atom’s formal charge (Klein chapters 1 and 2).',
+    'Draw a Lewis structure with every lone pair, and find an atom’s formal charge.',
     'Mark δ+ and δ− on a polar bond from electronegativity.',
     'Call a carbon 1°, 2° or 3° by the number of carbons bonded to it.',
-    'Know that a carbon with three bonds and a + charge has an empty p orbital (Klein chapter 1).',
+    'Know that a carbon with three bonds and a + charge has an empty p orbital.',
     'Use ΔH, ΔS, ΔG and K as in AP Chemistry (no calculations here).'
   ];
 
@@ -932,7 +932,7 @@ var App = (function () {
     var box = h('div', { class: 'screen-box', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'introTitle' }, [
       h('h2', { id: 'introTitle', text: 'Reactivity and Arrow Pushing' }),
       h('p', { text: 'Every ionic mechanism in this course is built from four patterns of curved arrows. By the end you will ' +
-                     'draw the arrows for each one and name the pattern in any step you read (Klein, chapter 6).' }),
+                     'draw the arrows for each one and name the pattern in any step you read.' }),
       h('ul', { class: 'screen-list' }, [
         h('li', { text: 'Part 1, Energy and bonds: breaking and making bonds, ΔG, energy diagrams.' }),
         h('li', { text: 'Part 2, Nucleophiles and electrophiles.' }),

@@ -564,7 +564,7 @@ var App = (function () {
       var go = h('button', { type: 'button', class: 'primary', text: 'Check sentence', disabled: picks.some(function (x) { return x == null; }) });
       go.addEventListener('click', function () {
         var bad = picks.map(function (x, k) { return x === 0 ? -1 : k; }).filter(function (k) { return k >= 0; });
-        if (!bad.length) { pr[key] = 1; persist(); say('Right, in Klein’s words.', 'good'); paint(); if (done) done(true); return; }
+        if (!bad.length) { pr[key] = 1; persist(); say('Right, in the words chemists use.', 'good'); paint(); if (done) done(true); return; }
         var k = bad[0];
         var why = spec.why && spec.why[k] && spec.why[k][picks[k] - 1];
         say('Blank ' + (k + 1) + ' is not right yet. ' + (why || 'Look at the picture again.'), 'bad');

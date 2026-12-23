@@ -25,9 +25,9 @@ var AVAL = (function () {
   'use strict';
 
   var SOURCES = {
-    klein:  'Klein: an axial CH₃ costs two gauche-butane interactions, 2 × 3.8 kJ/mol',
+    klein:  'An axial CH₃ costs two gauche-butane interactions, 2 × 3.8 kJ/mol',
     newman: 'Twice the 1,3-diaxial value in the Newman packages\' strain table (from measured A-values)',
-    syn:    'Measured syn-diaxial CH₃/CH₃ interaction, about 3.7 kcal/mol (Allinger and Miller); not in Klein'
+    syn:    'Measured syn-diaxial CH₃/CH₃ interaction, about 3.7 kcal/mol (Allinger and Miller)'
   };
 
   /* [group, A-value in kJ/mol, source] */

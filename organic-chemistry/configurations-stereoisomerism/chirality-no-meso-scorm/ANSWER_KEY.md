@@ -588,7 +588,7 @@ Figure: 2-Bromobutane: C2: H (wedge), Br (dash); C3: H (wedge), H (dash) = (2S).
 - Constitutional isomers
 - The same molecule
 
-> Follow Klein’s chart: same connectivity and nonsuperimposable makes them stereoisomers. Then one question decides it: mirror images or not? Mirror images are enantiomers; NOT mirror images, diastereomers.
+> Follow the chart of isomers: same connectivity and nonsuperimposable makes them stereoisomers. Then one question decides it: mirror images or not? Mirror images are enantiomers; NOT mirror images, diastereomers.
 
 **`d-which-dia`** Which two stereoisomers of 2-bromo-3-chlorobutane are diastereomers?
 

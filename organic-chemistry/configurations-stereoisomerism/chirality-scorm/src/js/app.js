@@ -40,7 +40,7 @@ var App = (function () {
             'Molecules can be like that too. Predict, then try to make the mirror image fit onto the molecule.' },
     { id: 'drawmirror', part: 1, kind: 'drawmirror', mol: 'amphetamine',
       title: 'Three mirrors, one enantiomer',
-      text: 'Your textbook holds a mirror up to amphetamine in three places: next to it, behind it and beneath it. First ' +
+      text: 'Hold a mirror up to amphetamine in three places: next to it, behind it and beneath it. First ' +
             'build one image yourself, in the mirror behind it. Then compare all three.' },
     { id: 'centres', part: 1, kind: 'centres', mols: ['butanol_line', 'methylpentane', 'chloropentane3', 'bromohexane3',
       'dimethylpentane', 'bcb_line'],
@@ -74,7 +74,7 @@ var App = (function () {
             'counterclockwise is S. Click 1, then 2, then 3, and decide.' },
     { id: 'rotate', part: 3, kind: 'rotate', mols: ['alanine_w', 'bcfe_plane'],
       title: 'If 4 is not on the dash, rotate',
-      text: 'Here 4 is not on the dash, so rotate the molecule until it is, the way your textbook does: spear it through ' +
+      text: 'Here 4 is not on the dash, so rotate the molecule until it is: spear it through ' +
             'the carbon, between the two bonds in the page, and rotate it about the spear. 4 on the wedge: rotate 180°. 4 in ' +
             'the page: rotate 90°. Click an arrow on the spear, in the drawing or the 3D model. Then read 1 → 2 → 3.' },
     { id: 'hidden', part: 3, kind: 'hidden', mol: 'butanol_hidden',
@@ -1068,7 +1068,7 @@ var App = (function () {
           h('figcaption', { text: 'Mirror ' + x.name.toLowerCase() })]);
       });
       var box = h('div');
-      host.appendChild(panel('Klein’s three mirrors', null, [h('div', { class: 'three-mirrors' }, figs), box]));
+      host.appendChild(panel('Three mirrors', null, [h('div', { class: 'three-mirrors' }, figs), box]));
       box.appendChild(predictCard(P, pr.p, function (i) { pr.p = i; save(); paint(); }));
       if (pr.p == null) return;
       box.appendChild(reveal([verdict(P, pr.p) + 'One molecule: the enantiomer of amphetamine, drawn three ways. The drawings ' +
@@ -1812,7 +1812,7 @@ var App = (function () {
         h('div', null, [tray, h('div', { class: 'btnrow' }, [check]), h('p', { class: 'muted', text: 'Ask one question about ' +
           'each pair: are they mirror images? Press Mirror on a row to hold the first one up to a mirror behind it.' })])]),
         mirrorHost,
-        h('details', { class: 'reference chart-wrap', open: true }, [h('summary', { text: 'Kinds of isomers (Klein)' }),
+        h('details', { class: 'reference chart-wrap', open: true }, [h('summary', { text: 'Kinds of isomers' }),
           Draw.isomerChart()])]));
       /* the first of a pair in a mirror behind it, beside the second: do they match? */
       function showMirror(pq) {
@@ -2509,7 +2509,7 @@ var App = (function () {
     var box = h('div', { class: 'quiz' });
     var side = s.quiz !== 'A'
       ? h('div', { class: 'quiz-table' }, [h('details', { class: 'reference', open: true }, [h('summary', { text: 'Atomic numbers' }), zTable()]),
-          s.quiz === 'D' ? h('details', { class: 'reference chart-wrap', open: true }, [h('summary', { text: 'Kinds of isomers (Klein)' }),
+          s.quiz === 'D' ? h('details', { class: 'reference chart-wrap', open: true }, [h('summary', { text: 'Kinds of isomers' }),
             Draw.isomerChart()]) : null])
       : null;
     el.stage.appendChild(h('div', { class: 'quiz-grid' + (side ? '' : ' single') }, [panel(Q.title, null, [box]), side]));

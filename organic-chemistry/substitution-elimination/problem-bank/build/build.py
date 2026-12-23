@@ -66,9 +66,8 @@ def key():
     d = Document(); setup(d, 'Substitution and Elimination: Answer Key')
     h = d.add_paragraph(); h.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r = h.add_run('Substitution and Elimination: Answer Key'); r.bold = True; r.font.size = Pt(16)
-    n = d.add_paragraph('Substitution reasoning follows the four-factor framework in Klein, Organic Chemistry, Ch. 7. '
-                        'Elimination items (E1/E2, Zaitsev/Hofmann, alcohol dehydration) use standard textbook conventions and were not '
-                        'checked against an elimination chapter; compare them with your text. Items are tagged in the source field of problems.json.')
+    n = d.add_paragraph('Substitution reasoning uses the four factors: substrate, nucleophile, leaving group and solvent. '
+                        'Elimination items (E1/E2, Zaitsev/Hofmann, alcohol dehydration) use the standard conventions.')
     n.runs[0].italic = True
     for p in P:
         c = block(d)

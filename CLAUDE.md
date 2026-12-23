@@ -59,26 +59,25 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `organic-chemistry/spec-nmr/ir-spectroscopy-scorm/` | IR diagnostic-region drag and drop |
 | `organic-chemistry/spec-nmr/ms-spectrometry-scorm/` | Mass spectrometry: reading the fragments |
 | `organic-chemistry/spec-nmr/ir-ms-combined-scorm/` | IR and mass spec together: two spectra, one compound |
-| `organic-chemistry/spec-nmr/nmr-intro-scorm/` | Intro 1H NMR in Klein's words: chemically equivalent protons, chemical shift (benchmark + Table 15.1 estimates), integration, multiplicity; key terms, glossary and a term check after each level |
-| `organic-chemistry/spec-nmr/ir-nmr-combined-scorm/` | IR and 1H NMR together, Klein's integrated problems: a formula (HDI shown), both spectra, identify the compound; Klein's five steps of 15.10 with the IR added; worked example, then read both spectra, which isomer, build the case, deduce the structure from pieces; 10 problems from a bank of 72 in isomer sets, scored (about 35 min) |
+| `organic-chemistry/spec-nmr/nmr-intro-scorm/` | Intro 1H NMR: chemically equivalent protons, chemical shift (benchmark values and estimates), integration, multiplicity; key terms, glossary and a term check after each level |
+| `organic-chemistry/spec-nmr/ir-nmr-combined-scorm/` | IR and 1H NMR together: a formula (HDI shown), both spectra, identify the compound; the IR read by bond (every C=O is a carbonyl), the NMR as one trace read by H, peaks and shift zone; worked example, then read both spectra, which isomer, build the case, deduce the structure from pieces; 10 problems from a bank of 72 in isomer sets, scored (about 35 min) |
 | `organic-chemistry/configurations-stereoisomerism/newman-projections-scorm/` | Newman projections, with calculations |
 | `organic-chemistry/configurations-stereoisomerism/newman-projections-qualitative-scorm/` | Same, qualitative (no calculations) |
 | `organic-chemistry/configurations-stereoisomerism/cyclohexane-chairs-scorm/` | Chairs, ring flips, 1,3-diaxial crowding (qualitative) |
 | `organic-chemistry/configurations-stereoisomerism/chirality-scorm/` | Chirality, R and S, enantiomers, diastereomers and meso compounds (qualitative) |
 | `organic-chemistry/configurations-stereoisomerism/chirality-no-meso-scorm/` | Same, without meso compounds, for a weaker group |
-| `organic-chemistry/reactivity-mechanisms/arrow-pushing-scorm/` | Klein 6, before SN1/SN2: bond breaking and making, ΔG, energy diagrams, nucleophiles and electrophiles, drawing curved arrows, the four patterns, a final check (about 55 min) |
+| `organic-chemistry/reactivity-mechanisms/arrow-pushing-scorm/` | Before SN1/SN2: bond breaking and making, ΔG, energy diagrams, nucleophiles and electrophiles, drawing curved arrows, the four patterns, a final check (about 55 min) |
 | `organic-chemistry/substitution-elimination/substitution-elimination-scorm/` | SN1, SN2, E1 and E2: reagent function, mechanisms with curved arrows, regio- and stereochemistry, rings, predicting products (about 50 min) |
-| `organic-chemistry/addition-reactions/alkenes-addition-scorm/` | Klein 8.1 to 8.4, module 1 of 6: what an addition is (HBr adding across ethylene, the π lobes shrinking as two σ bonds grow, then backwards), the six additions named for what they add (words to picture and picture to words), alkenes in everyday things, naming alkenes in Klein's steps (worked, faded, alone), the degree of substitution, temperature and ΔG = ΔH − TΔS (bars and a box of molecules), the π bond's first attack and the three paths (about 25 min) |
-| `organic-chemistry/addition-reactions/carbocation-additions-scorm/` | Klein 8.5 to 8.6, module 2 of 6: HX, HBr with peroxides and acid-catalyzed hydration, through a carbocation: Markovnikov by the more stable carbocation (a race over two hills), Mechanisms 8.1 and 8.2 worked, faded and alone, either face in 3D, hydride and methyl shifts, dilute or concentrated acid, the product builder, word cards (about 35 min). The unit's plan is `organic-chemistry/addition-reactions/PLAN.md` |
-| `organic-chemistry/addition-reactions/bridged-additions-scorm/` | Klein 8.7, 8.10 and 8.11, module 3 of 6: Br₂ and Cl₂, halohydrins, oxymercuration-demercuration and anti dihydroxylation, through a bridge: the puzzle a carbocation cannot explain (only trans), Br₂ polarized by the π bond, the bromonium ion's three arrows worked, faded and alone, back-side opening in 3D (anti), a cis alkene's bridge opened at either carbon (both enantiomers; no meso compounds), water among the bridges, the mercurinium ion beside H₃O⁺ rearranging, the protonated epoxide, three bridges matched, carbocation-or-bridge builds (about 40 min) |
-| `organic-chemistry/addition-reactions/onestep-additions-scorm/` | Klein 8.8, 8.9, 8.12 and 8.13, module 4 of 6: hydroboration-oxidation, catalytic hydrogenation, syn dihydroxylation and ozonolysis, in one step: syn beside anti (two O atoms onto one face, a bridge opened from below), B δ+ and H δ− (electronegativity, with sterics), hydroboration's two arrows worked, faded and alone, the OH where the B was, three ways to add water on one alkene, H₂ on a metal, OsO₄'s syn diol beside the peroxy acid's anti diol, cutting a C=C into two C=O (dienes too, a cyclic one included) and working backwards, every path mixed on the builder (about 40 min) |
-| `organic-chemistry/addition-reactions/synthesis-additions-scorm/` | Klein 8.14 and 8.15, module 5 of 6: every path mixed: the chart from memory (thirteen reagents sorted, each product drawn), Klein's three questions after the path (worked, faded, alone), seven builds; then a synthesis: one-step (the target given, the questions turned round, two reagents may both count), addition or SN2, SN1, E2, E1 sorted, move a Br (eliminate, then add), move a C=C (add, then eliminate), five plans of one or two steps, retrosynthesis (about 40 min) |
-| `organic-chemistry/addition-reactions/review-additions-scorm/` | Klein 7 and 8, module 6 of 6, counted: a mixed test review, 30 questions a run from 64 (a third substitution and elimination), an order of the student's own with topics spread out, a missed question back four later (ungraded, twice at most), a 4 s lock after a wrong answer, one graded build and one graded arrow drawing, results by topic with where to go back to (about 45 min) |
+| `organic-chemistry/addition-reactions/alkenes-addition-scorm/` | Module 1 of 6: what an addition is (HBr adding across ethylene, the π lobes shrinking as two σ bonds grow, then backwards), the six additions named for what they add (words to picture and picture to words), alkenes in everyday things, naming alkenes step by step (worked, faded, alone), the degree of substitution, temperature and ΔG = ΔH − TΔS (bars and a box of molecules), the π bond's first attack and the three paths (about 25 min) |
+| `organic-chemistry/addition-reactions/carbocation-additions-scorm/` | Module 2 of 6: HX, HBr with peroxides and acid-catalyzed hydration, through a carbocation: Markovnikov by the more stable carbocation (a race over two hills), the mechanisms of HX and of hydration worked, faded and alone, either face in 3D, hydride and methyl shifts, dilute or concentrated acid, the product builder, word cards (about 35 min). The unit's plan is `organic-chemistry/addition-reactions/PLAN.md` |
+| `organic-chemistry/addition-reactions/bridged-additions-scorm/` | Module 3 of 6: Br₂ and Cl₂, halohydrins, oxymercuration-demercuration and anti dihydroxylation, through a bridge: the puzzle a carbocation cannot explain (only trans), Br₂ polarized by the π bond, the bromonium ion's three arrows worked, faded and alone, back-side opening in 3D (anti), a cis alkene's bridge opened at either carbon (both enantiomers; no meso compounds), water among the bridges, the mercurinium ion beside H₃O⁺ rearranging, the protonated epoxide, three bridges matched, carbocation-or-bridge builds (about 40 min) |
+| `organic-chemistry/addition-reactions/onestep-additions-scorm/` | Module 4 of 6: hydroboration-oxidation, catalytic hydrogenation, syn dihydroxylation and ozonolysis, in one step: syn beside anti (two O atoms onto one face, a bridge opened from below), B δ+ and H δ− (electronegativity, with sterics), hydroboration's two arrows worked, faded and alone, the OH where the B was, three ways to add water on one alkene, H₂ on a metal, OsO₄'s syn diol beside the peroxy acid's anti diol, cutting a C=C into two C=O (dienes too, a cyclic one included) and working backwards, every path mixed on the builder (about 40 min) |
+| `organic-chemistry/addition-reactions/synthesis-additions-scorm/` | Module 5 of 6: every path mixed: the chart from memory (thirteen reagents sorted, each product drawn), three questions after the path (worked, faded, alone), seven builds; then a synthesis: one-step (the target given, the questions turned round, two reagents may both count), addition or SN2, SN1, E2, E1 sorted, move a Br (eliminate, then add), move a C=C (add, then eliminate), five plans of one or two steps, retrosynthesis (about 40 min) |
+| `organic-chemistry/addition-reactions/review-additions-scorm/` | Module 6 of 6, counted: a mixed test review, 30 questions a run from 64 (a third substitution and elimination), an order of the student's own with topics spread out, a missed question back four later (ungraded, twice at most), a 4 s lock after a wrong answer, one graded build and one graded arrow drawing, results by topic with where to go back to (about 45 min) |
 
 **Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, the addition-reactions packages, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages, the AP midterm review, AP electron configurations, NMR and IR + NMR contains em
-dashes (the Lewis, resonance and drawing-tool validators allow them). The mass spec, IR + mass spec,
-naming, acids and ionization energy packages still load a browser save inside an LMS when
-`cmi.suspend_data` is empty (fixed in IR, NMR, Newman, chairs, chirality, Lewis and resonance). Only Newman,
+dashes (the Lewis, resonance and drawing-tool validators allow them). The mass spec, naming, acids and ionization energy packages still load a browser save inside an LMS when
+`cmi.suspend_data` is empty (fixed in IR, IR + mass spec, NMR, Newman, chairs, chirality, Lewis and resonance). Only Newman,
 chairs, chirality, SN1/SN2, arrow pushing, the addition-reactions packages, mole conversions, the formula packages, the two balancing packages, predicting products, net ionic equations, the two nuclear packages, the AP midterm review, AP electron configurations and IR + NMR have `tools/layout.js`. The acetone kinetics lab still grades a choice on the
 click, with no Submit answer button. Bring a package up to the rules when you next change it.
 
@@ -87,6 +86,16 @@ click, with no Submit answer button. Bring a package up to the rules when you ne
 - Plan first and get approval before building a new activity. The plan has a **Learning design** section (see
   **Learning design** below).
 - No em dashes anywhere (each validator fails on one). Spelling as in the existing files: colour, centre, neighbour.
+- **The textbook is never named in anything a student sees** (the teacher, asked twice, Dec 2026: Klein is the teacher's own
+  reference; the students have no textbook). No author, no "your textbook", no table, figure, problem or section numbers in
+  any activity, the index page, the Word documents or the question banks (chapter numbers stay only as the teacher's own filters on the
+  index page and in the names of the Word documents): say what the thing is ("the decision table", "the four
+  patterns", "three questions"). The name may stay in code comments and teacher notes (READMEs, plans, this file), but not in the
+  table of packages above, which is where the index page gets its descriptions. `tools/no_author.js` checks; every organic validator
+  calls it, and `node tools/no_author.js` checks all of them and the index page. Where a note below says "Klein's ...", that is the
+  source, not the wording on screen.
+- **Spectra are read, not measured** (the teacher, Dec 2026): no question turns on an exact wavenumber or shift, every C=O is a
+  carbonyl, plots have gridlines (IR every 100 cm⁻¹), and values on screen are typical ones, never offered as literature values.
 - Organic packages: kJ/mol, Klein's values. Honors packages: the teacher's 5 Lewis rules and Pauling
   electronegativities, as in `lewis-structures-scorm/`. Qualitative packages never ask for a calculation; a reference table sits beside the checkpoints instead.
 - Same shell in every package: ungraded builds and predictions with specific feedback, graded checkpoints
@@ -296,34 +305,33 @@ Playwright lives at `/opt/node22/lib/node_modules/playwright` with Chromium prei
 step, open `src/index.html?step=<id or number>`. To keep context small, screenshot the panel you need,
 not the full page.
 
-## ir-nmr-combined-scorm (zip v1, SCHEMA 1; the plan and the teacher's answers are its `PLAN.md`)
+## ir-nmr-combined-scorm (zip v2, SCHEMA 2; the plan, the teacher's answers and the review of v1 are its `PLAN.md`)
 
-- **Key objective:** from a molecular formula, an IR spectrum and an ¹H NMR spectrum, identify the compound (Klein's integrated
-  problems, chapter 15). The routine is Klein's five steps of 15.10 with the IR added as step 2, on screen in every problem.
+- **Key objective:** from a molecular formula, an IR spectrum and an ¹H NMR spectrum, identify the compound. A six-step routine (formula,
+  read the IR, count the signals, read each signal, put the pieces together, check) is on screen in every problem.
 - Warm-up (6 cards), worked example (methyl propanoate, never an answer), then 10 problems: Level 1 (2, named, label both
   spectra, ungraded), Level 2 (3, case file practice, the pick graded), Level 3 (3, everything graded, reference closed, Hint),
   Level 4 (2, everything graded, the pieces put together in a row; the C, H, N, O count beside the formula). A *Which spectrum?*
   card (structure to spectrum, ungraded) opens Levels 2 to 4; a term check ends each level. Score = first try / graded, best kept.
 - **The teacher's answers (Dec 2026):** pieces for Level 4; scored; HDI shown, never asked; rings only where the ring protons are
-  singlets; amines and nitriles in; "piece" on screen (Klein: fragment, in the glossary); 10 problems, big bank; values may be
-  empirical (group frequency, Klein-style) and literature, checked against NIST.
-- **¹H NMR at 300 MHz** (not the NMR intro's 60 MHz: overlaps), J = 7 Hz, first order. Each signal has a numbered close-up box
-  (δ on top, integration value underneath, square-root heights for five or more peaks), which is also the drop target. Labile
-  O–H and N–H neither split nor are split; an aldehyde H is a singlet and does not split its neighbours (Klein 15.7).
+  singlets; amines and nitriles in; "piece" on screen; 10 problems, big bank.
+- **The teacher's review of v1, built into v2:** the IR asked for too much precision, the NMR did not look like one, the author was named, and
+  effort went into literature values nobody needs. So:
+  - **IR by bond:** one question, *What does the IR show?*, with six fixed choices (`READS`: O–H, N–H, C≡N, a carbonyl, a carbonyl
+    and an O–H, none of these). **Every C=O is "a carbonyl"**; never ester or ketone by wavenumber. Lines every 100 cm⁻¹, no captions on the trace.
+  - **NMR is one continuous trace,** 12 to 0 ppm, a tick every 0.1, areas under the axis, drawn as at 100 MHz (J = 7 Hz, first order) so
+    splitting is read off the trace. An enlarged copy appears only above a signal with five or more peaks. The student clicks the peak itself.
+  - **Shifts by zone** (`ZONES` in `data.js`): no shift is printed or asked; a signal is "near 2.5". Values in `compounds.js` are typical,
+    rounded to 0.05, not measured, and are not checked against a database (the NIST check of v1 was deleted at the teacher's request).
+  - The spectrum being read is large (Enlarge swaps); each case-file line lights its band or peak; each piece choice is drawn.
 - **One model:** each compound is one SMILES line with its shifts in `compounds.js`; `mol.js` reads it (symmetry classes checked by
-  automorphism search, condensed drawing, formula, HDI, Level 4 tiles); `model.js` gives the signals, Klein's estimate (quoted only
-  within 0.5 ppm, otherwise the range), the functional group, the IR bands (group frequencies plus the compound's own values),
-  every question with one named slip per wrong choice, the reasons, and the draw (`Model.plan`). Amine and nitrile values are
-  starred as not in Klein's tables. The validator refuses chirality centres and diastereotopic protons (3-pentanol), signals that
-  overlap at 300 MHz, a right answer that is the longest choice, and isomers neither spectrum can tell apart; every Level 2 and 3
-  problem has a wrong option only the NMR can reject.
-- **Checked against NIST and PubChem (2026-12-23, `NIST_CHECK.md`, not in the zip):** IR bands against the NIST WebBook (58 of 72 have
-  a spectrum, 29 liquid or solution and 29 gas only; gas-phase-only values kept at their liquid literature values), ¹H shifts against
-  PubChem's PUG-View peak lists (31 compounds; 55 of 60 CDCl₃ signals within 0.03 ppm). The rest are unchecked literature values. The check moved the para rings' scored C=C to the strong band near 1510 (window
-  1480 to 1650), added second C–O bands (`ir.extra`) and took the measured NH₂ shifts of the two primary amines. The `Chemistry`
-  cloud environment allows webbook.nist.gov and pubchem.ncbi.nlm.nih.gov; PubChem's name lookup (PUG-REST) refused as busy, PUG-View worked.
-- **Open (the learning review):** piece choices are words without a drawing, and a case-file line does not light its band or signal.
-- Teacher links `?compound=<id>&level=<1-4>`, `?seed=<n>`. SCORM ids `IRNMR_*`, save key `irnmr-state`, zip `dist/ir-nmr-v1.zip`.
+  automorphism search, condensed drawing, formula, HDI, Level 4 tiles); `model.js` gives the signals, the zones, the bonds in the IR, every
+  question with one named slip per wrong choice, the reasons, and the draw (`Model.plan`). Seven compounds whose signals overlap are never
+  drawn, only wrong options (`c.clear`). The validator refuses chirality centres and diastereotopic protons (3-pentanol), a right answer
+  that is the longest choice, a wavenumber or shift in student text, and isomers neither spectrum can tell apart; every Level 2 and 3
+  problem has a wrong option only the NMR can reject. Labile O–H and N–H neither split nor are split; an aldehyde H is a singlet.
+- `ir-spectroscopy-scorm/` and `ir-ms-combined-scorm/` have the same gridlines (their `spectrum.js` is one file in two folders).
+- Teacher links `?compound=<id>&level=<1-4>`, `?seed=<n>`. SCORM ids `IRNMR_*`, save key `irnmr-state`, zip `dist/ir-nmr-v2.zip`.
 
 ## electron-configurations-scorm (AP; zip v3, SCHEMA 3; the plan and the teacher's answers are its `PLAN.md`)
 
@@ -347,7 +355,7 @@ not the full page.
 - `util.js` and `scorm.js` are the nuclear packages' files (the validator fails if they differ). SCORM ids `ECONFIG_*`, save key
   `electron-configurations-state`. Teacher link `?step=set&seed=<n>&question=<1 to 10>`.
 
-## cyclohexane-chairs-scorm (branch `cyclohexane-chairs`, zip v2, SCHEMA 3)
+## cyclohexane-chairs-scorm (branch `cyclohexane-chairs`, zip v3, SCHEMA 3)
 
 - **Key objective:** steric strain from axial groups (1,3-diaxial interactions); equatorial avoids it.
 - 21 steps in 4 parts; 18 graded questions (4+4+5+5) from a pool of 51. The A-value table is open beside checkpoints 3–4.
@@ -375,7 +383,7 @@ not the full page.
   - `app.js`: `STEPS`, `PREDICT`, renderers
   - `quiz.js`: question bank
 
-## chirality-scorm (branch `claude/hopeful-feynman-fuhl6t`, zip v1, SCHEMA 5)
+## chirality-scorm (branch `claude/hopeful-feynman-fuhl6t`, zip v2, SCHEMA 5)
 
 - **Key objective:** name a chirality centre R or S by rotating the molecule until 4 is on the dash, never by swapping
   groups; then tell enantiomers, diastereomers and meso compounds apart.
@@ -433,7 +441,7 @@ not the full page.
   - `app.js`: `STEPS`, `PREDICT`, renderers
   - `quiz.js`: question bank
 
-## chirality-no-meso-scorm (zip v1, SCHEMA 5)
+## chirality-no-meso-scorm (zip v2, SCHEMA 5)
 
 - A copy of `chirality-scorm/` for weaker years: Parts 1–3 identical; Part 4 keeps the four stereoisomers and Rings
   (trans-1,3, cis- and trans-1,4 only: chiral or no chirality centres). No meso tutorial, no Molecules A and B, no cis-1,3.
@@ -501,7 +509,7 @@ not the full page.
 - **Walkthrough harness (both new packages):** the fake LMS reads and writes sessionStorage on every call and never stages
   the next load's data; staging made the reload check fail at random (still the case in the older packages' walkthroughs).
 
-## substitution-elimination-scorm (branch `claude/compassionate-allen-hwn3ov`, zip v6, SCHEMA 3)
+## substitution-elimination-scorm (branch `claude/compassionate-allen-hwn3ov`, zip v7, SCHEMA 3)
 
 - **Key objective:** Klein's three steps (7.9): the function of the reagent, the substrate and Klein's table, then
   regio- and stereochemistry; major and minor products.
@@ -566,7 +574,7 @@ not the full page.
   strongest first, predict each `[prop, most]`, then run the liquid bench (drop on plastic, pipet draining, drop left
   out). Reduced motion shows a still partway through with the order in words.
 
-## arrow-pushing-scorm (branch `claude/charming-gauss-ear0ac`, zip v4, SCHEMA 5)
+## arrow-pushing-scorm (branch `claude/charming-gauss-ear0ac`, zip v5, SCHEMA 5)
 
 - **Key objective:** recognise and draw Klein's four patterns (6.8): nucleophilic attack, loss of a leaving group,
   proton transfer, carbocation rearrangement; vocabulary adoption. Comes before `substitution-elimination-scorm/`.
@@ -620,7 +628,7 @@ not the full page.
 - **Files:** `chem.js`, `scenes.js`, `judge.js`, `render.js`, `arrows.js`, `energy.js`, `picker.js`, `quiz.js`, `scorm.js`,
   `app.js`, `steps1.js` (Parts 1-2), `steps2.js` (Parts 3-4).
 
-## addition-reactions unit (Klein chapter 8; six modules, modules 1 (zip v2, SCHEMA 1), 2 (zip v3, SCHEMA 2), 3 (zip v4, SCHEMA 3), 4 (zip v2, SCHEMA 2), 5 (zip v2, SCHEMA 1) and 6 (zip v2, SCHEMA 1) built: the unit is complete)
+## addition-reactions unit (Klein chapter 8; six modules, modules 1 (zip v3, SCHEMA 1), 2 (zip v4, SCHEMA 2), 3 (zip v5, SCHEMA 3), 4 (zip v3, SCHEMA 2), 5 (zip v3, SCHEMA 1) and 6 (zip v3, SCHEMA 1) built: the unit is complete)
 
 - **The plan** is `organic-chemistry/addition-reactions/PLAN.md` (approved with the teacher's answers at its top; they win).
   Six packages: 1 alkenes and addition (8.1 to 8.4), 2 through a carbocation (8.5, 8.6), 3 through a bridge (8.10, 8.7,

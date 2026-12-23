@@ -269,7 +269,7 @@ var QUIZZES = {
                   'The angle strain of a flat ring',
                   'The attraction between opposite charges'],
         why: 'Each CH₃/H 1,3-diaxial interaction is a gauche-butane interaction in disguise (the CH₃ is gauche to a ' +
-             'ring carbon), so Klein gives each one the same value as gauche butane.' },
+             'ring carbon), so each one gets the same value as gauche butane.' },
       { id: 'c-eq-none',
         q: 'How many 1,3-diaxial interactions does an equatorial CH₃ have?',
         choices: ['None', 'One', 'Two', 'Four'],

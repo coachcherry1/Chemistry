@@ -71,7 +71,7 @@ function withLead(fig, on, i) {
   const kids = [];
   kids.push(para([run('Reactions and Mechanisms Study Guide', { bold: true, size: 28 }), run('\t\tName______________________________')],
     { tabStops: [{ type: D.TabStopType.RIGHT, position: 10800 }], spacing: { after: 60 } }));
-  kids.push(para([run('Klein, Chapter 6. Every question stands alone, so you can work them in any order. Answers are in the separate answer key.', { italics: true, size: 20 })], { spacing: { after: 200 } }));
+  kids.push(para([run('Every question stands alone, so you can work them in any order. Answers are in the separate answer key.', { italics: true, size: 20 })], { spacing: { after: 200 } }));
 
   const stem = (q) => para([run(q.id + ') ', { bold: true }), run(q.stem)], { keepNext: true, spacing: { before: 200, after: 80 } });
   const MCS = (q, pt) => {

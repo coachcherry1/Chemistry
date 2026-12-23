@@ -1359,7 +1359,7 @@ var Game = (function () {
       'number of signals.'
     ]));
 
-    var sh = refSection('shift', 'Predicting a chemical shift (Klein Table 15.1)');
+    var sh = refSection('shift', 'Predicting a chemical shift');
     sh.appendChild(make('p', 'ref-foot',
       'Start from the benchmark value, then add for each functional group next door. One ' +
       'carbon farther away, add about one-fifth as much.'));
@@ -1374,7 +1374,7 @@ var Game = (function () {
       }), [null, 'num', 'num']));
     sh.appendChild(make('p', 'ref-foot',
       'Example: the CH₂ of ethyl acetate is next to the ester O: 1.2 + 3 ≈ 4.2 ppm (actual 4.1).'));
-    sh.appendChild(make('h3', 'ref-h', 'Types of protons (Klein Table 15.2)'));
+    sh.appendChild(make('h3', 'ref-h', 'Types of protons'));
     sh.appendChild(table(['Type of proton', 'Structure', 'δ (ppm)'], PROTON_TYPES,
                          [null, null, 'num']));
     sh.appendChild(make('p', 'ref-foot',
@@ -1394,14 +1394,14 @@ var Game = (function () {
       'dividing by 5.02 and rounding. The ratio adds up to 4. C₄H₈O₂ has 8 H, so each ' +
       '1.0 in the ratio is worth 2 protons: the signals are 3H, 2H and 3H.'));
 
-    var sp = refSection('split', 'Multiplicity (Klein Table 15.3)');
+    var sp = refSection('split', 'Multiplicity');
     var rows = [];
     for (var n = 0; n <= 6; n++) {
       rows.push([String(n), String(n + 1), MULTIPLICITY[n], NMR.pascal(n).join(' : ')]);
     }
     sp.appendChild(table(['Neighbouring protons (n)', 'Peaks (n + 1)', 'Multiplicity',
                           'Relative peak heights'], rows, ['num', 'num', null, 'num']));
-    sp.appendChild(make('h3', 'ref-h', 'Patterns worth knowing (Klein Figure 15.18)'));
+    sp.appendChild(make('h3', 'ref-h', 'Patterns worth knowing'));
     sp.appendChild(list('ul', [
       'Isolated ethyl group, CH₃CH₂–: a 3H triplet and a 2H quartet.',
       'Isopropyl group, (CH₃)₂CH–: a 6H doublet and a 1H septet.',

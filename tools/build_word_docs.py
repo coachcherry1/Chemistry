@@ -146,7 +146,7 @@ def main():
         rows.append((t['id'], t['short'], n, qn, kn))
         print(f"Ch {t['id']}: {n} questions -> {qn}")
     lines = ['# Organic chemistry Word documents', '',
-             'One question document and one answer key per chapter (Klein Ch. 2 to 11). Download from the table, or from the **Downloads** button on the index page.', '',
+             'One question document and one answer key per chapter (Ch. 2 to 11). Download from the table, or from the **Downloads** button on the index page.', '',
              '| Chapter | Questions | Question document | Answer key |', '| --- | --- | --- | --- |']
     for cid, short, n, qn, kn in rows:
         lines.append(f'| Ch. {cid} {short} | {n} | [{qn}]({qn}) | [{kn}]({kn}) |')

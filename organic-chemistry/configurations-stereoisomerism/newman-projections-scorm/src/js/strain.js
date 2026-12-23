@@ -25,13 +25,13 @@ var STRAIN = (function () {
   'use strict';
 
   var SOURCES = {
-    klein:   'Klein, Organic Chemistry (table of interaction costs)',
-    zero:    'Taken as zero, as Klein does for any gauche pair involving H',
+    klein:   'Standard interaction costs',
+    zero:    'Taken as zero, as for any gauche pair involving H',
     barrier: 'Measured rotation barrier of the haloethane CH₃–CH₂X, minus two H/H eclipsing costs',
     aval:    'Half the axial–equatorial energy difference of the substituted cyclohexane, ' +
              'the same reasoning that makes axial methylcyclohexane cost two gauche interactions (7.6)',
     dihalo:  'Measured gauche − anti energy difference of the 1,2-dihaloethane (gas phase)',
-    est:     'Estimate for this activity; no textbook value exists'
+    est:     'Estimate for this activity; no standard value exists'
   };
 
   /* [group, group, eclipsed, gauche, source of eclipsed, source of gauche]

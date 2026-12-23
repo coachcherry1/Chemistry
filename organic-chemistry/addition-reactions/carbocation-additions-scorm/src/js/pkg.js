@@ -25,7 +25,7 @@ var PKG = {
         { from: 'Carbocations', q: 'Which carbocation is the most stable?', choices: [{ cation: ['mp', 'HBr'] }, { cation: ['propene', 'HBr'] }, { cation: ['propene', null, 1] }],
           why: 'A 3° carbocation is the most stable: three alkyl groups are electron-donating and spread out its + charge.',
           wrong: ['That is a 2° carbocation: two alkyl groups. A 3° one has three, and is more stable.', 'That is a 1° carbocation: one alkyl group. It is the least stable of the three.'] },
-        { from: 'Arrow patterns', q: 'Which of Klein’s patterns is this step?', fig: { mech: ['m3b1', 'HCl', 1] },
+        { from: 'Arrow patterns', q: 'Which of the four patterns is this step?', fig: { mech: ['m3b1', 'HCl', 1] },
           choices: ['Carbocation rearrangement', 'Nucleophilic attack', 'Proton transfer', 'Loss of a leaving group'],
           why: 'An H next to the C⁺ moves over with its pair of electrons: a carbocation rearrangement (a hydride shift).',
           wrong: ['Nucleophilic attack makes a new bond from a lone pair or a π bond to an electrophile. Here an H moves within the carbocation.',
@@ -121,7 +121,7 @@ var PKG = {
   PREREQS: [
     'Module 1: what an addition is, naming alkenes, vinylic carbons and the degree of substitution.',
     'Carbocations: 3° is more stable than 2°, and 2° than 1°.',
-    'Klein’s four arrow patterns, from the arrow-pushing activity: proton transfer, nucleophilic attack, loss of a leaving group, carbocation rearrangement.',
+    'The four arrow patterns, from the arrow-pushing activity: proton transfer, nucleophilic attack, loss of a leaving group, carbocation rearrangement.',
     'Chirality centres and enantiomers.',
     'SN1 and E1: the flat carbocation, attacked from either face; acid-catalyzed dehydration.',
     'Le Châtelier’s principle (from chemistry).'

@@ -329,7 +329,7 @@ var QUIZZES = {
         q: 'Two stereoisomers have the same connectivity and are not superimposable, and they are NOT mirror images of each ' +
            'other. They are…',
         choices: ['Diastereomers', 'Enantiomers', 'Constitutional isomers', 'The same molecule'],
-        why: 'Follow Klein’s chart: same connectivity and nonsuperimposable makes them stereoisomers. Then one question ' +
+        why: 'Follow the chart of isomers: same connectivity and nonsuperimposable makes them stereoisomers. Then one question ' +
              'decides it: mirror images or not? Mirror images are enantiomers; NOT mirror images, diastereomers.' },
       { id: 'd-which-dia',
         q: 'Which two stereoisomers of 2-bromo-3-chlorobutane are diastereomers?',

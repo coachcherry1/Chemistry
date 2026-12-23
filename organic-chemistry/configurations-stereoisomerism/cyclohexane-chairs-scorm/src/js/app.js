@@ -75,7 +75,7 @@ var App = (function () {
     { id: 'newman', part: 3, kind: 'newman', mol: 'methyl',
       title: 'Axial crowding in Newman projections',
       text: 'You have met this kind of crowding before, in Newman projections. Look down the C1–C2 and C5–C4 ' +
-            'bonds of each chair, as in your textbook. Predict first.' },
+            'bonds of each chair. Predict first.' },
     { id: 'swap', part: 3, kind: 'swap',
       title: 'Bigger groups push harder',
       text: 'An axial group always crowds the two axial H atoms on its face. How much it crowds them depends on ' +
@@ -1981,7 +1981,7 @@ var App = (function () {
     wrap.appendChild(t);
     wrap.appendChild(h('p', { class: 'ref-foot', text: 'The A-value is how much higher in energy the chair with the ' +
       'group axial is than the chair with it equatorial. An axial group has two 1,3-diaxial interactions, so each ' +
-      'costs half the A-value. A bigger A-value means a stronger preference for equatorial. * Not in the textbook: a ' +
+      'costs half the A-value. A bigger A-value means a stronger preference for equatorial. * A ' +
       'measured value.' }));
     return wrap;
   }

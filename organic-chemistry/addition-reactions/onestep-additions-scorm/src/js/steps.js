@@ -460,7 +460,7 @@
       if (opened) return;
       opened = true;
       area.appendChild(h('div', { class: 'work' }, [
-        U.panel('How Klein cuts it', null, [h('ol', { class: 'cut-steps' }, [
+        U.panel('How to cut it', null, [h('ol', { class: 'cut-steps' }, [
           h('li', { text: 'Find the C=C and cut it: erase the double bond.' }),
           h('li', { text: 'Put an O on each end: each carbon of the old C=C becomes C=O.' }),
           h('li', { text: 'Name each C=O: an aldehyde if that carbon carries an H, a ketone if it carries two carbons.' })

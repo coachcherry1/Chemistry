@@ -13,10 +13,10 @@ Chair 1 is the chair each molecule is first shown in; chair 2 is the chair after
 | --- | ---: | ---: | --- |
 | Cl | 2 | Cl/H 1 | Twice the 1,3-diaxial value in the Newman packages' strain table (from measured A-values) |
 | Br | 2 | Br/H 1 | Twice the 1,3-diaxial value in the Newman packages' strain table (from measured A-values) |
-| CH₃ | 7.6 | CH₃/H 3.8 | Klein: an axial CH₃ costs two gauche-butane interactions, 2 × 3.8 kJ/mol |
+| CH₃ | 7.6 | CH₃/H 3.8 | An axial CH₃ costs two gauche-butane interactions, 2 × 3.8 kJ/mol |
 | CH(CH₃)₂ | 9.2 | CH(CH₃)₂/H 4.6 | Twice the 1,3-diaxial value in the Newman packages' strain table (from measured A-values) |
 | C(CH₃)₃ | 22.8 | C(CH₃)₃/H 11.4 | Twice the 1,3-diaxial value in the Newman packages' strain table (from measured A-values) |
-| two axial CH₃ on one face | | CH₃/CH₃ 15.4 | Measured syn-diaxial CH₃/CH₃ interaction, about 3.7 kcal/mol (Allinger and Miller); not in Klein |
+| two axial CH₃ on one face | | CH₃/CH₃ 15.4 | Measured syn-diaxial CH₃/CH₃ interaction, about 3.7 kcal/mol (Allinger and Miller) |
 
 A chair's energy is the sum of its 1,3-diaxial interactions. Shares of molecules are Boltzmann ratios at 25 °C.
 
@@ -243,7 +243,7 @@ Each attempt draws 4 + 4 + 5 + 5 = 18 questions. Core questions (★) are always
 10. **The steric strain of an axial CH₃ is the same kind of strain as…** `c-same`
    - Answer: The gauche interaction between the two CH₃ groups in butane
    - Distractors: The torsional strain of eclipsed ethane · The angle strain of a flat ring · The attraction between opposite charges
-   - Explanation shown: Each CH₃/H 1,3-diaxial interaction is a gauche-butane interaction in disguise (the CH₃ is gauche to a ring carbon), so Klein gives each one the same value as gauche butane.
+   - Explanation shown: Each CH₃/H 1,3-diaxial interaction is a gauche-butane interaction in disguise (the CH₃ is gauche to a ring carbon), so each one gets the same value as gauche butane.
 11. **How many 1,3-diaxial interactions does an equatorial CH₃ have?** `c-eq-none`
    - Answer: None
    - Distractors: One · Two · Four

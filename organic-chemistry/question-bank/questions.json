@@ -1120,7 +1120,7 @@
 "fmt": "FR",
 "d": 1,
 "stem": "Name two drawing styles other than wedge-and-dash that show three-dimensional structure.",
-"why": "Both are covered in Section 2.6 of the text.",
+"why": "A Fischer projection shows a chain with its chirality centers; a Haworth projection shows a ring, such as a sugar.",
 "a": "Fischer projections and Haworth projections."
 },
 {
@@ -1904,7 +1904,7 @@
 "fmt": "FR",
 "d": 2,
 "stem": "State the first and second rules used to decide which resonance structure is more significant.",
-"why": "These are two of the four rules in Section 2.11.",
+"why": "Filled octets come first: a structure with more filled octets wins even when it has more formal charges.",
 "a": "First, the structure with the greatest number of filled octets is more significant. Second, the structure with fewer formal charges is more significant."
 },
 {
@@ -1941,7 +1941,7 @@
 "fmt": "FR",
 "d": 3,
 "stem": "List the four guidelines for judging the significance of resonance structures.",
-"why": "These are the rules in Section 2.11.",
+"why": "Apply them in this order: a later guideline only decides between structures that tie on the earlier ones.",
 "a": "(1) Most filled octets; (2) fewest formal charges; (3) negative charge on the more electronegative atom (positive on the less); (4) equally good structures contribute equally."
 },
 {
@@ -9253,7 +9253,7 @@
 "fmt": "FR",
 "d": 1,
 "stem": "List the four patterns of arrow pushing.",
-"why": "Klein section 6.8.",
+"why": "Every ionic mechanism is a combination of these four patterns.",
 "a": "Nucleophilic attack, loss of a leaving group, proton transfer and carbocation rearrangement."
 },
 {
@@ -12282,7 +12282,7 @@
 "fmt": "MC",
 "d": 3,
 "stem": "What three questions help you predict an addition product?",
-"why": "These are the questions listed in Klein section 8.14.",
+"why": "Together they fix the product: what is added, to which carbon, and to which faces.",
 "a": "C",
 "o": [
 {
@@ -13015,7 +13015,7 @@
 "fmt": "FR",
 "d": 2,
 "stem": "List the three questions used to predict the product of an addition reaction.",
-"why": "Klein 8.14.",
+"why": "Answer them in this order; the third one matters only when the addition makes two new chirality centers.",
 "a": "Which groups are added, what regiochemistry (Markovnikov or anti-Markovnikov), and what stereochemistry (syn or anti)."
 },
 {
@@ -16922,7 +16922,7 @@
 "fmt": "FR",
 "d": 2,
 "stem": "List the six kinds of radical steps.",
-"why": "Klein section 10.2.",
+"why": "Homolytic cleavage makes radicals, coupling uses them up, and the other four turn one radical into another.",
 "a": "Homolytic cleavage, addition to a π bond, hydrogen abstraction, halogen abstraction, elimination and coupling."
 },
 {
@@ -17990,7 +17990,7 @@
 "fmt": "MC",
 "d": 2,
 "stem": "Which reaction forms a new C-C bond?",
-"why": "Alkylation of alkynides is the Klein C-C bond-forming reaction in these chapters.",
+"why": "The alkynide carbon attacks the alkyl halide and joins the two carbon chains. The other three change only the functional group.",
 "a": "C",
 "o": [
 {
@@ -18174,7 +18174,7 @@
 "fmt": "MC",
 "d": 1,
 "stem": "What two questions should be asked first in a synthesis problem?",
-"why": "Klein section 11.3 states these two questions.",
+"why": "A change in the skeleton calls for a C-C bond-forming (or breaking) step; a change in the functional group tells you what else is needed.",
 "a": "C",
 "o": [
 {
@@ -19340,7 +19340,7 @@
 "fmt": "FR",
 "d": 2,
 "stem": "List the two questions to ask when approaching a synthesis problem.",
-"why": "Klein 11.3.",
+"why": "The first tells you whether a C-C bond must be made or broken; the second tells you which functional group steps are needed.",
 "a": "Is there any change in the carbon skeleton? Is there any change in the identity and/or location of the functional group?"
 },
 {

@@ -150,7 +150,7 @@ Molecules: cis-1-bromo-4-tert-butylcyclohexane; trans-1-bromo-4-tert-butylcycloh
 - cis-1-bromo-4-tert-butylcyclohexane: the chair with the leaving group axial is the more stable chair. NaOEt gives 4-tert-butylcyclohexene (E2, major).
 - trans-1-bromo-4-tert-butylcyclohexane: the chair with the leaving group axial is the less stable chair (locked: E2 drastically slower). NaOEt gives 4-tert-butylcyclohexene (E2, major).
 - Prediction: Which reacts much faster by E2 with NaOEt? **cis-1-Bromo-4-tert-butylcyclohexane**
-- Prediction: Klein problem 7.18: which of these undergoes E2 more rapidly? **trans-1-tert-Butyl-3-chlorocyclohexane**
+- Prediction: Which of these undergoes E2 more rapidly? **trans-1-tert-Butyl-3-chlorocyclohexane**
 
 ### 22. Selective or specific?
 
@@ -163,7 +163,7 @@ Molecules: cis-1-bromo-4-tert-butylcyclohexane; trans-1-bromo-4-tert-butylcycloh
 - trans-1-bromo-2-methylcyclohexane + NaOEt: regiospecific
 - (R)-2-bromobutane + NaOEt: stereoselective
 
-### 24. Klein’s decision table
+### 24. The decision table
 
 
 ### 25. Predict the products
@@ -193,7 +193,7 @@ Draws 4 of 13; always asks: a-nash, a-dbu.
   - Why: DBU is a strong base, but the N that would attack is crowded by the rings around it, so it is a weak nucleophile.
   - If Nucleophile only (strong nucleophile, weak base): DBU is a strong base, and its N cannot reach a carbon easily: the rings around it get in the way. Which group is strong base, weak nucleophile?
   - If Strong nucleophile and strong base: DBU is a strong base, but the rings around its N make it a weak nucleophile. Ask the nucleophile question again.
-  - If Weak nucleophile, weak base: DBU is neutral, but it is a strong base (Klein: its protonated form is stabilized). Ask the base question again.
+  - If Weak nucleophile, weak base: DBU is neutral, but it is a strong base (its protonated form is stabilized). Ask the base question again.
 - **a-naoet**: What is the function of NaOEt? [NaOEt (EtO⁻)]
   - Answer: **Strong nucleophile and strong base**
   - Other choices: Nucleophile only (strong nucleophile, weak base); Base only (strong base, weak nucleophile); Weak nucleophile, weak base
@@ -492,8 +492,8 @@ Draws 5 of 16; always asks: c-fn-tbuok, c-e2-major.
 - **c-e1-sn1**: What is the major product of 2-bromo-2-methylbutane in ethanol? [2-bromo-2-methylbutane + EtOH]
   - Answer: **2-methylbut-2-ene**
   - Other choices: 2-ethoxy-2-methylbutane; 2-methylbut-1-ene
-  - Why: A 3° substrate in ethanol, a weak nucleophile and weak base: SN1 and E1. The Zaitsev alkene, 2-methylbut-2-ene, is trisubstituted, so E1 is favoured over SN1 here (Klein). The ether and the Hofmann alkene are minor.
-  - If 2-ethoxy-2-methylbutane: The SN1 product forms, but here it is minor: 2-methylbut-2-ene is trisubstituted, so E1 is favoured over SN1 (Klein).
+  - Why: A 3° substrate in ethanol, a weak nucleophile and weak base: SN1 and E1. The Zaitsev alkene, 2-methylbut-2-ene, is trisubstituted, so E1 is favoured over SN1 here. The ether and the Hofmann alkene are minor.
+  - If 2-ethoxy-2-methylbutane: The SN1 product forms, but here it is minor: 2-methylbut-2-ene is trisubstituted, so E1 is favoured over SN1.
   - If 2-methylbut-1-ene: E1 always favours the Zaitsev product. This alkene is the less substituted one.
 - **c-e1-hofmann**: Why can a bulky base not turn E1 toward the Hofmann product?
   - Answer: **The base is not in the slow step**
@@ -566,7 +566,7 @@ Draws 4 of 12; always asks: d-fn-nah, d-locked.
   - If The tert-butyl group acts as a hindered base: The tert-butyl group is part of the substrate, not the base. What does it do to the ring?
   - If Its Br is held axial, too crowded to leave: In trans, the tert-butyl group is equatorial, so the Br is equatorial too, not axial.
   - If C2 and C6 have no H atoms to remove: C2 and C6 do have H atoms. Are any of them anti to an equatorial Br?
-- **d-k718**: Klein problem 7.18: which undergoes E2 more rapidly?
+- **d-k718**: Which undergoes E2 more rapidly?
   - Answer: **trans-1-tert-butyl-3-chlorocyclohexane**
   - Other choices: cis-1-tert-butyl-3-chlorocyclohexane
   - Why: With the tert-butyl group equatorial, the trans isomer has its Cl axial (fast E2); the cis isomer has its Cl equatorial and locked there (very slow).
@@ -596,7 +596,7 @@ Draws 5 of 15; always asks: e-fn-h2o, e-klein.
   - If Nucleophile only (strong nucleophile, weak base): Water is neutral and its O is small and not polarizable: a weak nucleophile.
   - If Strong nucleophile and strong base: Water has no charge: a weak nucleophile and a weak base. HO⁻ is the strong one.
   - If Base only (strong base, weak nucleophile): Water is a weak base: it is neutral, and its conjugate acid, H₃O⁺, is a strong acid. It is a weak nucleophile too.
-- **e-klein**: Klein’s worked example: what is the major product of (R)-2-chloropentane with NaOEt? [(R)-2-chloropentane + NaOEt]
+- **e-klein**: What is the major product of (R)-2-chloropentane with NaOEt? [(R)-2-chloropentane + NaOEt]
   - Answer: **(E)-pent-2-ene**
   - Other choices: (Z)-pent-2-ene; pent-1-ene; (S)-2-ethoxypentane
   - Why: Strong nucleophile and strong base, 2° substrate: E2 major, SN2 minor. Zaitsev regiochemistry, and the E isomer is favoured: (E)-pent-2-ene. The others all form, as minor products.
@@ -610,28 +610,28 @@ Draws 5 of 15; always asks: e-fn-h2o, e-klein.
   - If (S)-2-ethoxypentane: This one forms: SN2 with inversion, as a minor product. Look for the one that needs attack from the front.
   - If (Z)-pent-2-ene: This one forms, as a minor product: C3 has two H atoms, so either can be anti. Look for the one SN2 cannot make.
   - If pent-1-ene: This one forms, as the minor Hofmann product. Look for the one SN2 cannot make.
-- **e-mech-1both**: A 1° alkyl halide reacts with NaOEt. What does Klein’s table predict? [1-bromobutane + NaOEt]
+- **e-mech-1both**: A 1° alkyl halide reacts with NaOEt. What does the decision table predict? [1-bromobutane + NaOEt]
   - Answer: **SN2, some E2**
   - Other choices: E2, some SN2; SN1; E2
   - Why: Little steric hindrance at a 1° carbon: a strong nucleophile and strong base mostly substitutes (SN2), with some E2.
   - If E2, some SN2: That is a hindered base like t-BuOK. NaOEt is not hindered: at a 1° carbon there is little steric hindrance, so SN2 wins.
   - If SN1: SN1 needs a weak nucleophile and a stable carbocation; a 1° carbocation is not stable.
   - If E2: At a 1° carbon EtO⁻ reaches the back side easily, so it substitutes as well. Which is major?
-- **e-mech-2both**: A 2° alkyl halide reacts with NaOMe. What does Klein’s table predict? [2-bromopentane + NaOMe]
+- **e-mech-2both**: A 2° alkyl halide reacts with NaOMe. What does the decision table predict? [2-bromopentane + NaOMe]
   - Answer: **E2, some SN2**
   - Other choices: SN2, some E2; SN1 and E1; SN2
   - Why: At a 2° carbon the strong base mostly eliminates: E2 major, SN2 minor.
   - If SN2, some E2: At a 2° carbon there is more steric hindrance at the back side, so the strong base mostly eliminates.
   - If SN1 and E1: NaOMe is a strong nucleophile and strong base: no carbocation, no SN1 or E1.
   - If SN2: At a 2° carbon a strong base also eliminates, and more than it substitutes.
-- **e-mech-3weak**: A 3° alkyl halide in ethanol. What does Klein’s table predict? [2-bromo-2-methylbutane + EtOH]
+- **e-mech-3weak**: A 3° alkyl halide in ethanol. What does the decision table predict? [2-bromo-2-methylbutane + EtOH]
   - Answer: **SN1 and E1**
   - Other choices: E2; SN2; No reaction
   - Why: Weak nucleophile, weak base, 3° substrate: the carbocation forms, then SN1 and E1 compete. E1 is favoured when its alkene is tri- or tetrasubstituted, as here; otherwise SN1.
   - If E2: Ethanol is a weak base: E2 needs a strong one. It waits for the carbocation.
   - If SN2: A 3° carbon blocks SN2: steric hindrance at the back side.
   - If No reaction: A 3° substrate in ethanol does react, slowly, through its carbocation.
-- **e-mech-3nuc**: A 3° alkyl halide with NaSH. What does Klein’s table predict? [2-bromo-2-methylbutane + NaSH]
+- **e-mech-3nuc**: A 3° alkyl halide with NaSH. What does the decision table predict? [2-bromo-2-methylbutane + NaSH]
   - Answer: **SN1**
   - Other choices: SN2; E2; No reaction
   - Why: A nucleophile only cannot do SN2 at a 3° carbon and is too weak a base for E2, so it waits for the carbocation: SN1.

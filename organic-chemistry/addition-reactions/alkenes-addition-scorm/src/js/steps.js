@@ -451,7 +451,7 @@
     function paintExtra() {
       extra.innerHTML = '';
       if (!s.problems.every(function (p, i) { return isDone(i); })) return;
-      extra.appendChild(U.panel('Common names you will meet', 'Klein uses these too', [h('div', { class: 'pair-row compare four' }, [
+      extra.appendChild(U.panel('Common names you will meet', null, [h('div', { class: 'pair-row compare four' }, [
         U.figure({ alk: 'ethylene', name: 'ethylene (ethene)' }), U.figure({ alk: 'propene', name: 'propylene (propene)' }),
         U.figure({ smiles: 'C=CCl', name: 'vinyl chloride' }), U.figure({ smiles: 'C=CCBr', name: 'allyl bromide' })
       ]), U.reveal(['A vinyl group is CH₂=CH– (the C=C carries the next atom directly); an allyl group is CH₂=CHCH₂– (one CH₂ in between).'])]));

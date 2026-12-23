@@ -21,7 +21,7 @@ RING = {canon(k): v for k, v in {
     'C1CCCO1': 'tetrahydrofuran (oxolane)', 'C1CCCCO1': 'tetrahydropyran (oxane)', 'Brc1ccccc1': 'bromobenzene',
     'C=CBr': 'bromoethene (vinyl bromide)', 'BrCCCCO': '4-bromobutan-1-ol', 'BrCCCCCO': '5-bromopentan-1-ol',
     'IC1CCCCC1': 'iodocyclohexane'}.items()}
-SRC_SN, SRC_E = 'Klein Ch. 7 framework (four factors)', 'Standard elimination conventions (Zaitsev/Hofmann); not from the provided PDF'
+SRC_SN, SRC_E = 'Four factors: substrate, nucleophile, leaving group, solvent', 'Standard elimination conventions (Zaitsev and Hofmann)'
 P = []
 
 
