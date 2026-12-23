@@ -8,7 +8,7 @@ from `sims.json` by `build.py`, so the zip names here always match the files in 
 - **Minutes** are student time. "est." means I estimated it from the package (the README does not give a time); please correct
   these after you or a student run each one.
 - **Grading:** "Completion" packages mark done when the student finishes. "Score + completion" packages also send a 0 to 100 score
-  to the Schoology gradebook (first answer counts, retakes keep the best score).
+  to the Schoology gradebook (first answer counts, retakes keep the best score; the two Naming in 20 Minutes packages also give half credit for a second try).
 - **Web version** is the same package running as an ordinary page (no Schoology needed), good for previewing: the address is
   `https://coachcherry1.github.io/Chemistry/` plus the path shown.
 
@@ -22,9 +22,9 @@ from `sims.json` by `build.py`, so the zip names here always match the files in 
 | 1 | Transition metals (Roman numerals; Sn and Pb as the class teaches them) | Transition Metal Compound Builder; Naming Ionic Compounds | Ready |
 | 1 | **Polyatomic ions: memorizing the class list** | Used inside Naming Ionic Compounds, but there is **no drill to learn the ions** | **Gap G3** |
 | 1 | Ionic compounds with polyatomic ions | Naming Ionic Compounds (Levels 2 and 3) | Ready |
-| 1 | Covalent compounds (prefixes) and deciding ionic vs covalent | Ionic or Covalent? | Ready |
-| 1 | Acids (binary and oxyacids) | Acids, Ionic and Covalent | Ready |
-| 1 | Mixed naming of all four kinds | Acids, Ionic and Covalent (Levels 2 and 3) | Ready |
+| 1 | Covalent compounds (prefixes) and deciding ionic vs covalent | Ionic or Covalent?; Naming in 20 Minutes, Part 1 | Ready |
+| 1 | Acids (binary and oxyacids) | Acids, Ionic and Covalent; Naming in 20 Minutes, Part 2 | Ready |
+| 1 | Mixed naming of all four kinds | Acids, Ionic and Covalent (Levels 2 and 3); Naming in 20 Minutes, Part 2 | Ready |
 | 2 Moles | Dimensional analysis, significant figures | DimAnalysis and sig fig sims (skills check) | Ready |
 | 2 | Molar mass of elements and compounds | Molar Mass of Compounds; typed molar masses inside Mole Conversions | Ready |
 | 2 | Particles and Avogadro's number | Single-element Mole Conversions; Mole Conversions | Ready |
@@ -64,6 +64,8 @@ from `sims.json` by `build.py`, so the zip names here always match the files in 
 | Core | Naming Ionic Compounds | Names and formulas, with and without transition metals and with polyatomic ions; three levels from guided to typed. | est. 30 | Completion | `U1-05-ionic-naming.zip` | [open](https://coachcherry1.github.io/Chemistry/chemistry/nomenclature/ionic-naming-scorm/src/index.html) |
 | Core | Ionic or Covalent? | Choose the naming rules (ionic, ionic with a Roman numeral, or covalent with prefixes), then name and write formulas. | est. 30 | Completion | `U1-06-ionic-or-covalent.zip` | [open](https://coachcherry1.github.io/Chemistry/chemistry/nomenclature/ionic-covalent-scorm/src/index.html) |
 | Core | Acids, Ionic and Covalent | Binary acids and oxyacids (hydro-/-ic/-ous), then all four kinds of compound mixed together. | est. 30 | Completion | `U1-07-acids.zip` | [open](https://coachcherry1.github.io/Chemistry/chemistry/nomenclature/acids-scorm/src/index.html) |
+| Core | Naming in 20 Minutes, Part 1: Ionic or Covalent? | Teaches each rule as it is needed (main group charges read from the periodic table), then mixed names and formulas: ionic, Roman numerals and covalent; find the mistake; a four-question exit check. | est. 20 | Score + completion | `U1-08-naming-20-min-part-1.zip` | [open](https://coachcherry1.github.io/Chemistry/ap-chemistry-prep/naming-prep-scorm/src/index.html) |
+| Core | Naming in 20 Minutes, Part 2: Acids | A warm-up from Part 1, binary acids and oxyacids taught by worked example, then all four kinds of compound mixed; find the mistake; a four-question exit check. | est. 20 | Score + completion | `U1-09-naming-20-min-part-2.zip` | [open](https://coachcherry1.github.io/Chemistry/ap-chemistry-prep/naming-prep-scorm/src/part-2.html) |
 | Stretch | Chemical Bonding Type Prediction | Predict ionic, covalent or metallic bonding from position on the periodic table and electronegativity. | est. 15 | Completion | `U1-S01-chemical-bonding-prediction.zip` | [open](https://coachcherry1.github.io/Chemistry/to-merge/Honors%20Chemistry/Bonding/chemical-bonding-prediction/chemical-bonding-prediction.html) |
 
 ### Unit 2: Moles

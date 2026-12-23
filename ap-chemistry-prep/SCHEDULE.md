@@ -33,7 +33,7 @@ Version 0.1. **Assumptions I made, please correct them:**
 
 | Unit | Weeks | Core sim time | Videos | Per week |
 | --- | --- | --- | --- | --- |
-| 1 Nomenclature | 3 | about 2.5 h (+ drill) | about 40 min | about 65 min |
+| 1 Nomenclature | 3 | about 2.5 h (+ drill); 3.2 h if students do both the 30 and the 20-minute naming sims | about 40 min | about 65 min |
 | 2 Moles | 2 | about 1 h (+ skills check) | about 30 min | about 45 min |
 | 3 Reactions | 3 | about 2.5 h (+ two new sims) | about 40 min | about 90 min |
 | 4 Stoichiometry | 2 | about 1.5 h (+ BCA, yield) | about 40 min | about 80 min |

@@ -18,9 +18,9 @@ A suggested layout so the course is quick to build. Suggested course name: **AP 
 4. **Topic 1.3: Transition metals and Roman numerals.** video link: Naming Ionic Compounds with Transition Metals Introduction; video link: Naming Ionic Compounds with Transition Metals Practice Problems; `U1-04-transition-metal-compound-builder.zip`; `U1-05-ionic-naming.zip`
 5. **Topic 1.4: Polyatomic ions: learn the class list, then use it.** video link: How to Memorize The Polyatomic Ions - Formulas, Charges, Naming; `U1-05-ionic-naming.zip`; **GAP G3** (to be built)
 6. **Topic 1.5: Covalent compounds and prefixes.** video link: Naming Covalent Molecular Compounds; video link: How to Name Covalent Compounds; `U1-06-ionic-or-covalent.zip`
-7. **Topic 1.6: Ionic or covalent? Choosing the rules.** video link: The Easiest Way to Name Ionic & Covalent Compounds; `U1-06-ionic-or-covalent.zip`; `U1-S01-chemical-bonding-prediction.zip` (stretch, optional)
+7. **Topic 1.6: Ionic or covalent? Choosing the rules.** video link: The Easiest Way to Name Ionic & Covalent Compounds; `U1-06-ionic-or-covalent.zip`; `U1-08-naming-20-min-part-1.zip`; `U1-S01-chemical-bonding-prediction.zip` (stretch, optional)
 8. **Topic 1.7: Acids: binary acids and oxyacids.** video link: How To Name Acids - The Fast & Easy Way!; `U1-07-acids.zip`
-9. **Topic 1.8: Mixed naming of all four kinds.** video link: Naming Ionic and Molecular Compounds | How to Pass Chem; `U1-07-acids.zip`
+9. **Topic 1.8: Mixed naming of all four kinds.** video link: Naming Ionic and Molecular Compounds | How to Pass Chem; `U1-07-acids.zip`; `U1-09-naming-20-min-part-2.zip`
 10. **Quiz: Unit 1 checkpoint.** Unit 1 checkpoint, scored; 10 to 12 questions from the unit bank.
 
 ## 02 Unit 2: Moles (Weeks 4 and 5)
@@ -71,5 +71,5 @@ A suggested layout so the course is quick to build. Suggested course name: **AP 
 ## Grading suggestions (yours to change)
 
 - Completion simulations: count as done/not done; do not put points on them.
-- Score-reporting simulations (Mole Conversions, the Reactions packages): the first-answer score goes to the gradebook; retakes keep the best score. Consider counting them as practice only.
+- Score-reporting simulations (Naming in 20 Minutes, Mole Conversions, the Reactions packages): the first-answer score goes to the gradebook (Naming gives half credit for a second try); retakes keep the best score. Consider counting them as practice only.
 - The scored items are the four unit checkpoints and the entrance exam.

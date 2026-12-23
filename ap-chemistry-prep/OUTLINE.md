@@ -4,7 +4,7 @@ Version 0.1, a base outline for review. Four units, about 2.5 months (early Febr
 
 | Unit | Weeks | Core sim time | New sims still needed |
 | --- | --- | --- | --- |
-| 1. Nomenclature | Weeks 1 to 3 | about 150 min | G3 |
+| 1. Nomenclature | Weeks 1 to 3 | about 190 min | G3 |
 | 2. Moles | Weeks 4 and 5 | about 60 min | none |
 | 3. Reactions | Weeks 6 to 8 | about 145 min | G4, G5 |
 | 4. Stoichiometry | Weeks 9 and 10 | about 25 min | G1, G2, G6 |
@@ -36,9 +36,9 @@ How to read the tables: **Learn** is what students watch or read first (the firs
 | 1.3 | Transition metals and Roman numerals <br>*Naming Ionic Compounds Level 1 is the transition metal decision.* | Core | Watch: [Naming Ionic Compounds with Transition Metals Introduction](https://www.youtube.com/watch?v=Rq0A-AHdB74), Tyler DeWitt, 2.5M views<br>Watch: [Naming Ionic Compounds with Transition Metals Practice Problems](https://www.youtube.com/watch?v=8KSWRy2MMyM), Tyler DeWitt, 990k views | Transition Metal Compound Builder (`U1-04-transition-metal-compound-builder.zip`)<br>Naming Ionic Compounds (`U1-05-ionic-naming.zip`) |
 | 1.4 | Polyatomic ions: learn the class list, then use it <br>*Naming Ionic Compounds Levels 2 and 3 mix polyatomic ions in.* | Core | Watch: [How to Memorize The Polyatomic Ions - Formulas, Charges, Naming](https://www.youtube.com/watch?v=FXBEh7nd9KQ), The Organic Chemistry Tutor, 2.2M views | **GAP G3:** Polyatomic ion drill (new package)<br>Naming Ionic Compounds (`U1-05-ionic-naming.zip`) |
 | 1.5 | Covalent compounds and prefixes | Core | Watch: [Naming Covalent Molecular Compounds](https://www.youtube.com/watch?v=DejkvR4pvRw), Tyler DeWitt, 2.1M views<br>Watch: [How to Name Covalent Compounds](https://www.youtube.com/watch?v=g6DVK-oaTvM), The Science Classroom, 42k views | Ionic or Covalent? (`U1-06-ionic-or-covalent.zip`) |
-| 1.6 | Ionic or covalent? Choosing the rules <br>*The bonding prediction sim is optional.* | Core | Watch: [The Easiest Way to Name Ionic & Covalent Compounds](https://www.youtube.com/watch?v=9XUsOLaz3zY), Mr. Causey, 792k views | Ionic or Covalent? (`U1-06-ionic-or-covalent.zip`)<br>(stretch) Chemical Bonding Type Prediction (`U1-S01-chemical-bonding-prediction.zip`) |
+| 1.6 | Ionic or covalent? Choosing the rules <br>*Naming in 20 Minutes, Part 1 covers 1.2 to 1.6 in one sitting. The bonding prediction sim is optional.* | Core | Watch: [The Easiest Way to Name Ionic & Covalent Compounds](https://www.youtube.com/watch?v=9XUsOLaz3zY), Mr. Causey, 792k views | Ionic or Covalent? (`U1-06-ionic-or-covalent.zip`)<br>Naming in 20 Minutes, Part 1: Ionic or Covalent? (`U1-08-naming-20-min-part-1.zip`)<br>(stretch) Chemical Bonding Type Prediction (`U1-S01-chemical-bonding-prediction.zip`) |
 | 1.7 | Acids: binary acids and oxyacids <br>*Level 1 of the Acids sim is acids only.* | Core | Watch: [How To Name Acids - The Fast & Easy Way!](https://www.youtube.com/watch?v=VhgpkmAaiAk), The Organic Chemistry Tutor, 1.2M views | Acids, Ionic and Covalent (`U1-07-acids.zip`) |
-| 1.8 | Mixed naming of all four kinds <br>*Levels 2 and 3 of the Acids sim mix ionic, transition metal, covalent and acids.* | Core | Watch: [Naming Ionic and Molecular Compounds | How to Pass Chem](https://www.youtube.com/watch?v=nijb6UMvZuE), Melissa Maribel, 3.4M views | Acids, Ionic and Covalent (`U1-07-acids.zip`) |
+| 1.8 | Mixed naming of all four kinds <br>*Levels 2 and 3 of the Acids sim mix ionic, transition metal, covalent and acids. Naming in 20 Minutes, Part 2 covers 1.7 and 1.8 in one sitting; do Part 1 first.* | Core | Watch: [Naming Ionic and Molecular Compounds | How to Pass Chem](https://www.youtube.com/watch?v=nijb6UMvZuE), Melissa Maribel, 3.4M views | Acids, Ionic and Covalent (`U1-07-acids.zip`)<br>Naming in 20 Minutes, Part 2: Acids (`U1-09-naming-20-min-part-2.zip`) |
 
 **Unit checkpoint.** Unit 1 checkpoint (Schoology quiz, 12 items drawn from the Unit 1 question bank).
 

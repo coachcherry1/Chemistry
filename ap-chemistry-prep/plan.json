@@ -96,9 +96,10 @@
      ],
      "practice": [
       "ionic-covalent",
+      "naming-prep-1",
       "bond-predict"
      ],
-     "note": "The bonding prediction sim is optional."
+     "note": "Naming in 20 Minutes, Part 1 covers 1.2 to 1.6 in one sitting. The bonding prediction sim is optional."
     },
     {
      "id": "1.7",
@@ -120,9 +121,10 @@
       "yt_maribel_naming"
      ],
      "practice": [
-      "acids"
+      "acids",
+      "naming-prep-2"
      ],
-     "note": "Levels 2 and 3 of the Acids sim mix ionic, transition metal, covalent and acids."
+     "note": "Levels 2 and 3 of the Acids sim mix ionic, transition metal, covalent and acids. Naming in 20 Minutes, Part 2 covers 1.7 and 1.8 in one sitting; do Part 1 first."
     }
    ],
    "checkpoint": "Unit 1 checkpoint (Schoology quiz, 12 items drawn from the Unit 1 question bank)."

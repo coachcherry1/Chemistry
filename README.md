@@ -45,6 +45,8 @@ Every activity also runs as a web page on GitHub Pages, outside Schoology (the a
 | --- | --- |
 | `ap-chemistry/bonding/resonance-scorm/` | <https://coachcherry1.github.io/Chemistry/ap-chemistry/bonding/resonance-scorm/src/index.html> |
 | `ap-chemistry/kinetics/acetone-kinetics-scorm/` | <https://coachcherry1.github.io/Chemistry/ap-chemistry/kinetics/acetone-kinetics-scorm/src/index.html> |
+| `ap-chemistry-prep/naming-prep-scorm/` (Part 1) | <https://coachcherry1.github.io/Chemistry/ap-chemistry-prep/naming-prep-scorm/src/index.html> |
+| `ap-chemistry-prep/naming-prep-scorm/` (Part 2) | <https://coachcherry1.github.io/Chemistry/ap-chemistry-prep/naming-prep-scorm/src/part-2.html> |
 | `chemistry/bonding/lewis-drawing-tool/` | <https://coachcherry1.github.io/Chemistry/chemistry/bonding/lewis-drawing-tool/src/index.html> |
 | `chemistry/bonding/lewis-structures-scorm/` | <https://coachcherry1.github.io/Chemistry/chemistry/bonding/lewis-structures-scorm/src/index.html> |
 | `chemistry/bonding/vsepr-polarity-scorm/` | <https://coachcherry1.github.io/Chemistry/chemistry/bonding/vsepr-polarity-scorm/src/index.html> |

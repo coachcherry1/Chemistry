@@ -21,7 +21,7 @@ the 2.5 months allow. **This is a base outline (version 0.1) for you to react to
 
 | Weeks | Unit | Core simulations ready now | Still to build |
 | --- | --- | --- | --- |
-| 1 to 3 | 1. Nomenclature (ionic, transition metals, polyatomic, covalent, acids) | 7 | Polyatomic ion drill (G3) |
+| 1 to 3 | 1. Nomenclature (ionic, transition metals, polyatomic, covalent, acids) | 9 | Polyatomic ion drill (G3) |
 | 4 to 5 | 2. Moles (grams, particles, liters at STP) | 3 | none |
 | 6 to 8 | 3. Reactions (writing, balancing, types, predicting, activity series, solubility) | 5 | Writing equations from words (G4); predicting synthesis, decomposition and combustion (G5) |
 | 9 to 10 | 4. Stoichiometry (mole ratios, **BCA tables**, percent yield) | 1 | **BCA tables (G1)**, mole ratio chains (G2), percent yield (G6) |
@@ -39,6 +39,7 @@ These decide what I do next. Short answers are fine.
 5. **Notes and paper practice.** Which of your existing packets and problem sets go with which topic? I have not linked any (they are in your School_Stuff repository, not this one).
 6. **Times.** Several simulation times are my estimates; tell me the real ones after you run them and I will fix the plan.
 7. **Unit gates.** Should a student have to finish a unit before the next opens, or is it open all along (see `SCHEDULE.md`)?
+8. **Naming: long or short versions?** Unit 1 now has both the 30-minute honors sims (Ionic or Covalent?, Acids) and the 20-minute versions made for this course (`naming-prep-scorm/`, Parts 1 and 2). They cover the same topics. I recommend assigning the 20-minute pair and keeping the long ones for students who need more practice; that would bring Unit 1 from about 190 to about 130 minutes. Nothing is removed until you say so, and the week 3 schedule still lists the long ones.
 
 ## How the folder is built
 

@@ -117,7 +117,7 @@
   "min": 30,
   "est": true,
   "grade": "Completion",
-  "src": "chemistry/nomenclature/ionic-covalent-scorm/dist/ionic-covalent-v1.zip",
+  "src": "chemistry/nomenclature/ionic-covalent-scorm/dist/ionic-covalent-v3.zip",
   "web": "chemistry/nomenclature/ionic-covalent-scorm/src/index.html",
   "slug": "ionic-or-covalent"
  },
@@ -130,9 +130,35 @@
   "min": 30,
   "est": true,
   "grade": "Completion",
-  "src": "chemistry/nomenclature/acids-scorm/dist/acids-v1.zip",
+  "src": "chemistry/nomenclature/acids-scorm/dist/acids-v3.zip",
   "web": "chemistry/nomenclature/acids-scorm/src/index.html",
   "slug": "acids"
+ },
+ {
+  "key": "naming-prep-1",
+  "unit": 1,
+  "tier": "core",
+  "title": "Naming in 20 Minutes, Part 1: Ionic or Covalent?",
+  "what": "Teaches each rule as it is needed (main group charges read from the periodic table), then mixed names and formulas: ionic, Roman numerals and covalent; find the mistake; a four-question exit check.",
+  "min": 20,
+  "est": true,
+  "grade": "Score + completion",
+  "src": "ap-chemistry-prep/naming-prep-scorm/dist/ap-prep-1-ionic-covalent-v3.zip",
+  "web": "ap-chemistry-prep/naming-prep-scorm/src/index.html",
+  "slug": "naming-20-min-part-1"
+ },
+ {
+  "key": "naming-prep-2",
+  "unit": 1,
+  "tier": "core",
+  "title": "Naming in 20 Minutes, Part 2: Acids",
+  "what": "A warm-up from Part 1, binary acids and oxyacids taught by worked example, then all four kinds of compound mixed; find the mistake; a four-question exit check.",
+  "min": 20,
+  "est": true,
+  "grade": "Score + completion",
+  "src": "ap-chemistry-prep/naming-prep-scorm/dist/ap-prep-2-acids-v3.zip",
+  "web": "ap-chemistry-prep/naming-prep-scorm/src/part-2.html",
+  "slug": "naming-20-min-part-2"
  },
  {
   "key": "bond-predict",

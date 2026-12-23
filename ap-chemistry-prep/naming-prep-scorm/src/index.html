@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Chem Prep: Naming</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="titles">
+    <h1 id="title"></h1>
+    <p id="sub" class="blurb"></p>
+  </div>
+  <span id="lms" class="lms off">&nbsp;</span>
+</header>
+
+<main>
+  <div class="statusline">
+    <h2 id="section"></h2>
+    <span class="status-right">
+      <span id="counter" class="counter"></span>
+      <button id="nextTop" type="button" class="primary" hidden>Next &rarr;</button>
+      <button id="refButton" type="button" class="secondary">Reference</button>
+      <button id="ptButton" type="button" class="secondary">Periodic table</button>
+    </span>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+  <div id="stage" class="stage">
+    <section id="card" class="card" aria-label="Current question"></section>
+    <aside id="side" class="side pt-inline" hidden></aside>
+  </div>
+
+  <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+  <div class="controls"><button id="next" type="button" class="primary" hidden>Next &rarr;</button></div>
+</main>
+
+<div id="modal" class="screen" hidden>
+  <div class="screen-box pt-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="pt-head">
+      <h2 id="modalTitle"></h2>
+      <button id="modalClose" type="button" class="secondary">Close</button>
+    </div>
+    <div id="ptPane">
+      <div id="ptBody"></div>
+      <p class="pt-foot">Laid out like the College Board AP Chemistry table, plus the metal/nonmetal line.
+        <a id="ptLink" target="_blank" rel="noopener">Open the official College Board table (PDF)</a></p>
+    </div>
+    <div id="refPane" hidden><div id="refBody"></div></div>
+  </div>
+</div>
+
+<div id="screen" class="screen" hidden></div>
+
+<script src="js/part.js"></script>
+<script src="js/data.js"></script>
+<script src="js/chem.js"></script>
+<script src="js/content.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/ptable.js"></script>
+<script src="js/scorm.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

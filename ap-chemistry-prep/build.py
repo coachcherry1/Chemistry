@@ -220,7 +220,7 @@ C += ["## 05 Entrance Exam", "",
       "4. **Assessment: Entrance exam** (week 12). Blueprint in `ENTRANCE-EXAM.md`.", "",
       "## Grading suggestions (yours to change)", "",
       "- Completion simulations: count as done/not done; do not put points on them.",
-      "- Score-reporting simulations (Mole Conversions, the Reactions packages): the first-answer score goes to the gradebook; retakes keep the best score. "
+      "- Score-reporting simulations (Naming in 20 Minutes, Mole Conversions, the Reactions packages): the first-answer score goes to the gradebook (Naming gives half credit for a second try); retakes keep the best score. "
       "Consider counting them as practice only.",
       "- The scored items are the four unit checkpoints and the entrance exam.", ""]
 open(os.path.join(HERE, "SCHOOLOGY-COURSE-MAP.md"), "w").write("\n".join(C))

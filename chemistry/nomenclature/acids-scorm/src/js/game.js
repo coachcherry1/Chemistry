@@ -977,7 +977,7 @@ var Game = (function () {
     else if (act === 'chip') { s.sel[t.dataset.row] = t.dataset.val; say(''); paintCard(); }
     else if (act === 'count') {
       var k = t.dataset.row;
-      s.sel[k] = Math.max(1, Math.min(6, s.sel[k] + (+t.dataset.d)));
+      s.sel[k] = Math.max(1, Math.min(10, s.sel[k] + (+t.dataset.d)));
       paintCard();
     }
     else if (act === 'submit-name') submitName(s);

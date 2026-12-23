@@ -880,6 +880,11 @@ not the full page.
 - **Teacher's course details used:** stoichiometry uses **BCA tables** for limiting reactants (no online source matches; gap G1); nomenclature covers ionic, transition metals,
   polyatomic ions, covalent and acids; moles are atoms, particles, liters at STP and grams; reactions are writing, predicting, types, solubility rules and the activity series.
   Net ionic equations, empirical and molecular formulas, hydrates, molarity and the virtual labs are **stretch** only.
+- **The one package that lives here:** `naming-prep-scorm/` (zips v3, SCHEMA 2), "Naming in 20 Minutes": Part 1 ionic, Roman numerals and covalent; Part 2 acids, then all four
+  mixed. One source, two zips (`part.js` says which part; on the web `src/part-2.html` opens Part 2). Made for students who have not watched the videos, so each rule is taught by a
+  worked example at first use. Teacher's decisions: main group charges are never listed or stated, they are read from the group on the periodic table; it sends a score (full credit
+  first time, half after a retry, none if the answer is shown); no typing; Sn and Pb take a Roman numeral, Ag and Zn never do; no Hg 1+; no (aq). Whether it replaces the 30-minute
+  honors sims in Unit 1 is question 8 in the folder's README.
 - **Gaps (simulations not built yet):** G1 BCA tables (top priority), G2 mole ratio chains, G3 polyatomic ion drill, G4 writing equations from words, G5 predicting synthesis,
   decomposition and combustion products, G6 percent yield. The packages' zips are never edited here, only copied.
 - Videos were checked by reading their titles and channels back from YouTube, not watched; the README of the folder lists the decisions waiting on the teacher.
