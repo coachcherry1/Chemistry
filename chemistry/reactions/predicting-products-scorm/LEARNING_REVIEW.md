@@ -1,5 +1,13 @@
 # Learning review: Predicting Products
 
+## 2026-12-23, v7 (the teacher chose two changes for each activity)
+
+- **Done, fixes 6 and 7:** predictions are in an order of the student's own, and the last lesson problem is CaCl₂ + KNO₃,
+  which no one has watched before.
+- **Done, fix 9, with a change:** the no-reaction question shows four beakers just after pouring, not after mixing. A beaker with
+  no solid would answer the question by itself. What happened is drawn once a beaker is struck out or the question is finished.
+- **Still open:** fixes 5 and 10, and a worked double replacement.
+
 ## 2026-12-23, v6 (the teacher: a second try, and one worked example)
 
 - **Done, fix 8:** a wrong choice to a graded question is struck out with its own reason and the student answers again until it is right. Only the first answer counts. The validator checks that every wrong choice has a reason.

@@ -17,7 +17,7 @@ var App = (function () {
 
   /* Bump whenever the steps, the pools or the handout data change: a save
      from an older release is then discarded. */
-  var SCHEMA = 2;
+  var SCHEMA = 3;
 
   var h = UI.h;
 
@@ -35,6 +35,8 @@ var App = (function () {
       text: 'An acid and a base. Predict first, then press Pour.' },
     { id: 'exwater', part: 3, kind: 'ladder', l: Gen.LESSON.exWater, title: 'Net ionic equation: water forms',
       text: 'Your turn, by the same five steps. At the end, write the net ionic equation in the lowest whole numbers. Not graded.' },
+    { id: 'why', part: 3, kind: 'why', title: 'Why is it the same equation?',
+      text: 'Two mixes of an acid and a base, both after mixing. Not graded.' },
     { id: 'mixnone', part: 4, kind: 'watchNone', title: 'Watch nothing happen',
       text: 'Predict first, then press Pour.' },
     { id: 'exnone', part: 4, kind: 'ladder', l: Gen.LESSON.exNone, title: 'Net ionic equation: or is there one?',
@@ -159,8 +161,8 @@ var App = (function () {
   /* ------------------------------------------------------------ renderers */
 
   var RENDER = {};
-  function cbFor() { return { save: persist, say: say, complete: function (msg, kind) { complete(msg, kind); } }; }
-  ['aq', 'split', 'worked', 'watchSolid', 'watchWater', 'watchNone'].forEach(function (name) {
+  function cbFor() { return { seed: state.seed, save: persist, say: say, complete: function (msg, kind) { complete(msg, kind); } }; }
+  ['aq', 'split', 'worked', 'why', 'watchSolid', 'watchWater', 'watchNone'].forEach(function (name) {
     RENDER[name] = function (s) {
       var st = state.d[s.id] || (state.d[s.id] = {});
       var r = Steps[name](el.stage, st, cbFor());

@@ -2,6 +2,13 @@
 
 Reviews against the three checks in `CLAUDE.md` (Learning design), newest first. Not part of the zip.
 
+## 2026-12-23, v6 (the teacher chose two changes for each activity)
+
+- **Done, fix 4:** the three predictions are in an order of the student's own.
+- **Done, fix 3:** a new ungraded step after the water problem: HCl + NaOH and HNO₃ + KOH side by side after mixing; why is the net
+  ionic equation the same? A wrong reason is struck out and answered; the right one strikes the spectators in both equations.
+- **Still open:** fixes 6 to 8.
+
 ## 2026-12-23, v5 (the teacher: a second try, and one worked example)
 
 - **Done, fix 5:** a wrong choice to a graded question is struck out with its own reason and the student answers again until it is right. Only the first answer counts. The validator checks that every wrong choice has a reason.

@@ -7,7 +7,7 @@ done package 1, `../balancing-particles-scorm/`, first. The two packages share o
 **Web version:** https://coachcherry1.github.io/Chemistry/chemistry/reactions/balancing-reaction-types-scorm/src/index.html
 (works once this branch is merged into `main`)
 
-**Upload to Schoology:** `dist/balancing-reaction-types-v3.zip`
+**Upload to Schoology:** `dist/balancing-reaction-types-v4.zip`
 
 ## What students do
 

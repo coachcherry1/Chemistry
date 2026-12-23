@@ -228,6 +228,16 @@ var Steps = (function () {
   }
 
   /* a card for each type: tap all six */
+  /* what the rules depend on: spotting an acid, a base and an element on its own */
+  var SPOT = [
+    ['Acid', 'the formula starts with H, like HCl or H₂SO₄ (but not H₂O or H₂O₂).'],
+    ['Base', 'a metal with OH, like NaOH or Ca(OH)₂.'],
+    ['Element on its own', 'one kind of atom, like Zn or Cl₂.']
+  ];
+  function rulesPanel() {
+    return panel('Three rules for close calls', null, [h('ol', { class: 'rules3' }, RULES3.map(function (t) { return h('li', { text: t }); })),
+      h('ul', { class: 'spot' }, SPOT.map(function (x) { return h('li', null, [h('b', { text: x[0] + ': ' }), x[1]]); }))]);
+  }
   function types(host, st, cb) {
     st.seen = st.seen || {};
     var card = h('div', { class: 'type-card' });
@@ -258,7 +268,7 @@ var Steps = (function () {
     });
     host.appendChild(h('div', { class: 'with-side' }, [
       panel('The six types', 'tap each one', [tabs, card]),
-      panel('Three rules for close calls', null, [h('ol', { class: 'rules3' }, RULES3.map(function (t) { return h('li', { text: t }); }))])
+      rulesPanel()
     ]));
     show(Chem.TYPE_ORDER.filter(function (x) { return !st.seen[x]; })[0] || 'S');
     return { done: !!st.r };
@@ -272,7 +282,7 @@ var Steps = (function () {
   function sort(host, st, cb) {
     st.a = st.a || [];
     var box = h('div');
-    host.appendChild(box);
+    host.appendChild(h('div', { class: 'with-side' }, [box, rulesPanel()]));
     function show(i) {
       box.innerHTML = '';
       var r = Rx.get(SORT[i]), last = i === SORT.length - 1, answered = st.a[i] != null;
@@ -392,5 +402,5 @@ var Steps = (function () {
     return { show: show };
   }
 
-  return { worked: worked, WORKED: WORKED, count: count, change: change, conserved: conserved, types: types, sort: sort, quiz: quiz, solved: solved, CARDS: CARDS, COUNT: COUNT, EXAMPLES: EXAMPLES, SORT: SORT, RULES3: RULES3 };
+  return { worked: worked, WORKED: WORKED, count: count, change: change, conserved: conserved, types: types, sort: sort, quiz: quiz, solved: solved, CARDS: CARDS, COUNT: COUNT, EXAMPLES: EXAMPLES, SORT: SORT, RULES3: RULES3, SPOT: SPOT, rulesPanel: rulesPanel };
 })();

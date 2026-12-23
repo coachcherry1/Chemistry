@@ -7,7 +7,7 @@ in both, and each validator fails if they differ, so a fix goes into both.
 **Web version:** https://coachcherry1.github.io/Chemistry/chemistry/reactions/balancing-particles-scorm/src/index.html
 (works once this branch is merged into `main`)
 
-**Upload to Schoology:** `dist/balancing-particles-v6.zip`
+**Upload to Schoology:** `dist/balancing-particles-v7.zip`
 
 ## What students do
 

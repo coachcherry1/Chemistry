@@ -217,6 +217,11 @@ ok(App.STEPS.map((s) => s.id).indexOf('rules') === App.STEPS.map((s) => s.id).in
 for (let seed = 1; seed <= 400; seed++) {
   Gen.quiz(seed * 7919 + 13).forEach((q) => ok(q.fbs && q.fbs.length === q.choices.length && q.fbs.every((t, k) => (k === q.right) === (t === null) && (k === q.right || (typeof t === 'string' && t.length > 15 && !/undefined|\bNaN\b/.test(t)))), 'seed ' + seed + ' ' + q.id + ': every wrong choice needs its own reason'));
 }
+for (let seed = 1; seed <= 400; seed++) {
+  const q = Gen.quiz(seed * 31 + 5).filter((x) => x.kind === 'noreaction')[0];
+  ok(q.pairs && q.pairs.length === 4 && q.pairs.every((l, k) => Gen.make(l[0], l[1]).reacts === (k !== q.right)), 'seed ' + seed + ': only the right beaker has no reaction');
+}
+ok(!Gen.LESSON.mix.some((l) => Gen.key(l) === Gen.key(Gen.LESSON.dr2)), 'the last lesson problem must not have been watched already');
 /* ----------------------------------------------------------- graded work */
 const seen = {};
 for (let seed = 1; seed <= 400; seed++) {

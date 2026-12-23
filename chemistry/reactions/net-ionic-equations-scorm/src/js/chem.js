@@ -196,6 +196,41 @@ var Chem = (function () {
     });
   }
 
+  /* What to try next when the coefficients do not balance, worked out from the inventory: a row that is in
+     one substance on each side first (it fixes how those two compare), then the substance that brings only
+     the row still off. It asks a question; it never gives a coefficient. */
+  function nextMove(rx, coefs) {
+    var inv = rows(rx), sp = species(rx), nl = inv.nl, now = inventory(rx, coefs), off = [], i, r;
+    function users(per, right) { return per.map(function (n, j) { return j; }).filter(function (j) { return per[j] > 0 && (j >= nl) === right; }); }
+    for (i = 0; i < now.length; i++) if (!now[i].ok) off.push(i);
+    if (!off.length) return '';
+    for (i = 0; i < off.length; i++) {
+      r = inv.rows[off[i]];
+      var L = users(r.per, false), R = users(r.per, true);
+      if (L.length !== 1 || R.length !== 1) continue;
+      var a = L[0], b = R[0], na = r.per[a], nb = r.per[b], A = show(rx, sp[a]), Bn = show(rx, sp[b]);
+      if (na === nb) return 'Each ' + A + ' and each ' + Bn + ' has the same number of ' + r.label + ', so those two need the same coefficient.';
+      if (na % nb === 0 || nb % na === 0) {
+        var big = na > nb;
+        return 'One ' + (big ? A : Bn) + ' has ' + Math.max(na, nb) + ' ' + r.label + ' and one ' + (big ? Bn : A) + ' has ' + Math.min(na, nb) + '. How many ' + (big ? Bn : A) + ' match one ' + (big ? A : Bn) + '?';
+      }
+      return r.label + ' comes ' + na + ' at a time in ' + A + ' and ' + nb + ' at a time in ' + Bn + '. What number can you reach counting by ' + na + ' and by ' + nb + '?';
+    }
+    if (off.length === 1) {
+      r = inv.rows[off[0]];
+      for (var side = 0; side < 2; side++) {
+        var u = users(r.per, !!side);
+        if (u.length !== 1) continue;
+        var j = u[0], alone = inv.rows.every(function (x) { return x === r || !x.per[j]; });
+        if (!alone) continue;
+        var per = r.per[j], need = side ? now[off[0]].left : now[off[0]].right, X = show(rx, sp[j]);
+        if (need % per === 0) return 'Only ' + r.label + ' is left, and ' + X + ' changes nothing else. Each ' + X + ' has ' + per + ' ' + r.label + ': how many make ' + need + '?';
+        if (per === 2) return need + ' ' + r.label + ' is odd, but ' + X + ' brings 2 at a time. Double every other coefficient, then fix ' + X + ' last.';
+      }
+    }
+    return 'Raise a coefficient on the side with less ' + inv.rows[off[0]].label + ', then read every row again.';
+  }
+
   function conserved(rx, coefs) { return tally(rx, coefs).every(function (t) { return t.ok; }); }
 
   /* What a set of coefficients is:
@@ -278,7 +313,7 @@ var Chem = (function () {
     return '';
   }
 
-  return { TYPES: TYPES, TYPE_ORDER: TYPE_ORDER, classify: classify, parse: parse, pretty: pretty, species: species, elements: elements, balance: balance, tally: tally,
+  return { nextMove: nextMove, TYPES: TYPES, TYPE_ORDER: TYPE_ORDER, classify: classify, parse: parse, pretty: pretty, species: species, elements: elements, balance: balance, tally: tally,
            conserved: conserved, judge: judge, equation: equation, gcd: gcd,
            IONS: IONS, ionCount: ionCount, isHOH: isHOH, show: show, rows: rows, inventory: inventory };
 })();

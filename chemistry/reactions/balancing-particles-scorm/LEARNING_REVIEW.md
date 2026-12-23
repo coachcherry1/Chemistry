@@ -1,5 +1,14 @@
 # Learning review: Balancing Equations with Particles
 
+## 2026-12-23, v7 (the teacher chose two changes for each activity)
+
+- **Done, fix 2:** "polyatomic ion" is defined beside each step that rests on it (and in the tips and Big ideas), tied to the
+  coloured outline in the pictures. In the graded part it is one line that opens when tapped.
+- **Done, fix 3:** a miss now gives a next move, worked out from the inventory. It asks a question ("One O₂ has 2 O and one CaO
+  has 1. How many CaO match one O₂?") and never gives a coefficient. The same workbench is in all four packages.
+- **Not done:** "acid", "base" and "salt" are still not defined here (acid and base are, in package 2).
+- **Still open:** fixes 6 and 7.
+
 ## 2026-12-23, v6 (the teacher: a second try, and one worked example)
 
 - **Done, fix 5:** a wrong choice to a graded question is struck out with its own reason and the student answers again until it is right. Only the first answer counts. The validator checks that every wrong choice has a reason.

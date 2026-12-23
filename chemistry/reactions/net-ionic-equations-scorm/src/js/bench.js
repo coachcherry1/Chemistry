@@ -223,7 +223,7 @@ var Bench = (function () {
       var r = j.rows[0];
       var more = j.rows.length > 1 ? ' (' + (j.rows.length - 1) + ' more row' + (j.rows.length > 2 ? 's do' : ' does') + ' not match either.)' : '';
       return 'Not balanced yet. ' + cap(rowName(r)) + ': ' + r.left + ' in the reactants, ' + r.right + ' in the products.' + more +
-        ' Change a coefficient, never a subscript.';
+        ' Next: ' + Chem.nextMove(rx, coefs());
     }
     /* ---- the type of reaction (the classifying package) */
     var typeBtns = [], typeRow = null;

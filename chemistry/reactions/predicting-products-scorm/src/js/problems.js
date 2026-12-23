@@ -91,7 +91,7 @@ var Gen = (function () {
     willit: [['Zn', 'CuSO4'], ['Cu', 'MgCl2'], ['Mg', 'HCl'], ['Ag', 'HCl'], ['Na', 'HOH'], ['Zn', 'HOH'], ['Cl2', 'NaBr'], ['I2', 'KCl']],
     plate: [['Zn', 'CuSO4'], ['Cu', 'ZnSO4']],
     mix: [['AgNO3', 'NaCl'], ['NaCl', 'KNO3']],
-    sr1: ['Al', 'CuCl2'], sr2: ['Mg', 'HCl'], dr1: ['Pb(NO3)2', 'KI'], dr2: ['NaCl', 'KNO3']
+    sr1: ['Al', 'CuCl2'], sr2: ['Mg', 'HCl'], dr1: ['Pb(NO3)2', 'KI'], dr2: ['CaCl2', 'KNO3']
   };
   function key(l) { return l.slice().sort().join('+'); }
   var SEEN = {};
@@ -186,6 +186,9 @@ var Gen = (function () {
     delete q.no;
     return q;
   }
+  /* ions in the equation as written: 12 at most fit a small beaker */
+  function ionsIn(p) { return p.l.reduce(function (n, f, k) { var pr = Ions.parts(f), r = Ions.ratio(pr.cat, pr.an); return n + p.coefs[k] * (r[0] + r[1]); }, 0); }
+  function few(p) { return p.coefs && ionsIn(p) <= 12; }
   /* why a soluble compound is soluble, by the table */
   function whySoluble(f) {
     var p = Ions.BY[f], c = Ions.CATIONS[p.cat][2], x;
@@ -224,13 +227,16 @@ var Gen = (function () {
     }, pretty(solid), sol.map(pretty), rand));
     /* which pair gives no reaction? */
     function pair(p) { return pretty(p.l[0]) + ' and ' + pretty(p.l[1]); }
-    var nr = pick(P.drNo, rand), yes = UI.shuffle(P.drYes, rand).slice(0, 3);
+    /* drawn as beakers of ions, so only pairs with few enough ions to see */
+    var nr = pick(P.drNo.filter(few), rand), yes = UI.shuffle(P.drYes.filter(few), rand).slice(0, 3);
     out.push(finish({ id: 'q-noreaction', kind: 'noreaction',
       no: function (t) { return 'Trade the partners: ' + yes[yes.map(pair).indexOf(t)].solids.map(pretty).join(' and ') + ' is insoluble, so a solid forms.'; },
-      stem: 'Which pair of solutions gives NO reaction when they are mixed?',
+      stem: 'Each beaker shows two solutions just poured together. In which one will there be NO reaction?',
       why: 'Trade the partners: ' + nr.products.map(pretty).join(' and ') + ' are both soluble, so nothing forms. Each other pair makes a solid: ' +
            yes.map(function (p) { return p.solids.map(pretty).join(' and '); }).join('; ') + '.'
     }, pair(nr), yes.map(pair), rand));
+    var q4 = out[out.length - 1];
+    q4.pairs = q4.choices.map(function (t) { return [nr].concat(yes).filter(function (p) { return pair(p) === t; })[0].l; });
     return out;
   }
 

@@ -21,11 +21,13 @@ var Gen = (function () {
     aq: ['Na2SO4', 'CaCl2', 'AgCl'],
     split: [['Na2SO4', 1], ['MgCl2', 1], ['KNO3', 2], ['Al(NO3)3', 1], ['K3PO4', 2], ['H2SO4', 1], ['BaSO4', 2], ['H2O', 2]],
     solid: ['AgNO3', 'NaCl'], water: ['HCl', 'NaOH'], none: ['KCl', 'NaNO3'],
-    exSolid: ['Pb(NO3)2', 'KI'], exWater: ['H2SO4', 'KOH'], exNone: ['CuSO4', 'NaNO3']
+    exSolid: ['Pb(NO3)2', 'KI'], exWater: ['H2SO4', 'KOH'], exNone: ['CuSO4', 'NaNO3'],
+    why: [['HCl', 'NaOH'], ['HNO3', 'KOH']]
   };
   function key(l) { return l.slice().sort().join('+'); }
   var SEEN = {};
   ['solid', 'water', 'none', 'exSolid', 'exWater', 'exNone'].forEach(function (k) { SEEN[key(LESSON[k])] = 1; });
+  LESSON.why.forEach(function (l) { SEEN[key(l)] = 1; });
   var CHALLENGE = ['Ba(OH)2', 'H2SO4'];
 
   /* every compound that can be a reactant */
