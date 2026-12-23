@@ -28,7 +28,7 @@ const sizes = (process.argv[2] || '1366x650,1366x520,1280x560,1100x600,900x600,3
         const res = [];
         if (document.documentElement.scrollWidth > innerWidth + 1) res.push('scrolls sideways ' + (document.documentElement.scrollWidth - innerWidth));
         if (!both) return res;
-        const t = document.querySelector('.stage .ask, .stage .two'); window.scrollTo(0, t.getBoundingClientRect().top + scrollY - 4);
+        const t = document.querySelector('.stage .ask, .stage .two, .stage .cloudgrid, .stage .card-body'); window.scrollTo(0, t.getBoundingClientRect().top + scrollY - 4);
         list.forEach((s) => document.querySelectorAll('.stage ' + s).forEach((e) => { const q = e.getBoundingClientRect(); if (!q.width) return; if (q.bottom > innerHeight + 1 || q.top < -1) res.push(s + ' ends at ' + Math.round(q.bottom)); }));
         document.querySelectorAll('.stage .panel *').forEach((e) => { const p = e.closest('.panel').getBoundingClientRect(), q = e.getBoundingClientRect(); if (q.width && q.right > p.right + 1) res.push((e.className.baseVal || e.className || e.tagName) + ' sticks out of its panel'); });
         return res;
@@ -36,9 +36,9 @@ const sizes = (process.argv[2] || '1366x650,1366x520,1280x560,1100x600,900x600,3
       if (r.length) { bad++; out.push(name + ': ' + [...new Set(r)].join('; ')); }
       if (process.env.SHOTS) { require('fs').mkdirSync(process.env.SHOTS, { recursive: true }); await page.screenshot({ path: path.join(process.env.SHOTS, w + 'x' + hh + '-' + name + '.png') }); }
     };
-    const ALL = ['.prompt', '.control', '.btnrow button', '.fb.show', '.diagram', '.pt-grid', '.worklist', '.choices'];
+    const ALL = ['.prompt', '.control', '.btnrow button', '.fb.show', '.diagram', '.pt-grid', '.worklist', '.choices', 'canvas'];
     /* lesson: every card, opened as finished cards are */
-    for (const id of ['words', 'read', 'ions']) {
+    for (const id of ['clouds', 'words', 'read', 'ions']) {
       await page.goto(URL + '?step=' + id);
       const cards = await page.locator('.cardbar .pnum').count();
       for (let k = 0; k < cards; k++) {
@@ -46,6 +46,12 @@ const sizes = (process.argv[2] || '1366x650,1366x520,1280x560,1100x600,900x600,3
         await page.evaluate(([i, kk]) => { const s = App.state(); s.d[i] = { k: kk, c: [] }; document.querySelectorAll('.tab')[s.step].click(); }, [id, k]);
         while (await page.locator('.show-next:visible').count()) await page.click('.show-next');
         await check(id + '-' + (k + 1), ALL);
+        if (id === 'clouds') {
+          if (k === 0) await page.locator('.choice').first().click();
+          if (k === 1) for (const i of [0, 1, 2]) await page.evaluate((j) => document.querySelector('[data-part="orb:2p:' + j + '"]').dispatchEvent(new MouseEvent('click', { bubbles: true })), i);
+          if (k === 2) await page.click('[data-s="1s"]');
+          await check(id + '-' + (k + 1) + '-shown', ALL);
+        }
         if (await page.locator('.cfg').count()) { await page.fill('.cfg', '1s2 2s2 2p6 3s2 3p6 4s2 4d10 4p3'); await page.click('.check'); await check(id + '-' + (k + 1) + '-wrong', ALL); }
         if (id === 'ions' && k === 1) { await page.click('.choice:text-is("3d")'); await check('ions-2-reveal', ALL); }
       }

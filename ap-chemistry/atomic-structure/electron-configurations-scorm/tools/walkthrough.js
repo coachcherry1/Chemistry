@@ -45,11 +45,24 @@ const fakeLMS = () => {
 
   /* a standalone save is not resumed in the LMS */
   await page.goto(URL);
-  await page.evaluate((k) => { localStorage.setItem(k, JSON.stringify({ v: 1, seed: 1, step: 3, max: 3, a: [], done: {}, d: {} })); sessionStorage.clear(); }, STORE);
+  await page.evaluate((k) => { localStorage.setItem(k, JSON.stringify({ v: 2, seed: 1, step: 3, max: 3, a: [], done: {}, d: {} })); sessionStorage.clear(); }, STORE);
   await page.reload();
   expect((await page.evaluate(() => App.state().step)) === 0, 'a browser save was resumed inside the LMS');
   await snap('intro');
   await page.click('#screen .primary');
+
+  /* clouds */
+  expect(await page.locator('canvas.cloud').count() === 1, 'only 1s before the prediction');
+  await snap('1s'); await page.click('.choice:text-is("The same size, but a different shape")');
+  expect(/bigger/.test(await fb()) && await page.locator('canvas.cloud').count() === 3, '2s and 3s not shown'); await page.waitForTimeout(process.env.MOTION ? 2000 : 50); await snap('sizes'); await page.click('.card-next');
+  await part('orb:2p:0'); await snap('one-2p'); await part('orb:2p:1'); expect(await page.isHidden('.card-next'), 'done after two of three'); await page.focus('[data-part="orb:2p:2"]'); await page.keyboard.press('Enter');
+  expect(/three directions/.test(await fb()), '2p not finished');
+  const ink = () => page.evaluate(() => document.querySelector('canvas.cloud').toDataURL().length + document.querySelector('canvas.cloud').toDataURL().slice(500, 900));
+  const was = await ink(); await page.focus('canvas.cloud'); await page.keyboard.press('ArrowRight'); expect(await ink() !== was, 'the cloud did not turn'); await snap('2p');
+  await part('sub:2p'); await part('sub:3d'); expect(/all five 3d orbitals/.test(await page.locator('.cloudbox .pic-head').textContent()), '3d label'); await snap('3d'); await page.click('.card-next');
+  await page.click('[data-s="1s"]'); expect(/shell 2 is bigger/.test(await fb()), 'size slip'); await page.click('[data-s="2p"]'); expect(/are round/.test(await fb()), 'shape slip'); await page.click('[data-s="2s"]');
+  await snap('which');
+  expect(!(await page.isDisabled('#next')), 'Next closed after clouds'); await page.click('#next');
 
   /* words */
   await part('orb:3p:0'); expect(/That is one box/.test(await fb()), 'orbital for shell: ' + await fb());
@@ -70,8 +83,7 @@ const fakeLMS = () => {
   await page.fill('.cfg', '1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p3'); await page.click('.check'); expect(/4s comes before 3d/.test(await fb()), '3d first');
   await page.fill('.cfg', '1s22s22p63s23p64s23d104p3'); await snap('As-typing'); await page.click('.check'); expect(/^(Right|Now)/.test(await fb()), 'As refused: ' + await fb());
   await snap('As'); await page.click('.ask-next');
-  await page.fill('.num', '15'); await page.click('.check'); expect(/3d is in shell 3/.test(await fb()), 'As 15 valence'); await page.fill('.num', '5'); await page.keyboard.press('Enter'); await page.click('.ask-next');
-  await page.fill('.cfg', '[Kr]5s2'); await page.keyboard.press('Enter'); expect(/Right/.test(await fb()), 'Sr'); await snap('Sr'); await page.click('#next');
+  await page.fill('.num', '15'); await page.click('.check'); expect(/3d is in shell 3/.test(await fb()), 'As 15 valence'); await page.fill('.num', '5'); await page.keyboard.press('Enter'); await page.click('#next');
 
   /* ions */
   while (await page.isVisible('.show-next')) await page.click('.show-next');
@@ -157,8 +169,8 @@ const fakeLMS = () => {
 
   /* no LMS */
   const solo = await browser.newPage(); solo.on('pageerror', (e) => bad.push('no LMS: ' + e.message));
-  await solo.goto(URL); await solo.click('#screen .primary'); await solo.locator('[data-part="shell:3"]').click({ position: { x: 12, y: 14 } }); await solo.reload();
-  expect(/Continue/.test(await solo.locator('#screen .primary').textContent()) || (await solo.evaluate(() => App.state().d.words.k)) === 1, 'standalone save');
+  await solo.goto(URL); await solo.click('#screen .primary'); await solo.locator('.choice').first().click(); await solo.reload();
+  expect(/Continue/.test(await solo.locator('#screen .primary').textContent()) || (await solo.evaluate(() => App.state().d.clouds.k)) === 1, 'standalone save');
   await browser.close();
   if (bad.length) { console.error('seed ' + SEED + '\n' + bad.join('\n')); process.exit(1); }
   console.log('Walkthrough passed (seed ' + SEED + ').');

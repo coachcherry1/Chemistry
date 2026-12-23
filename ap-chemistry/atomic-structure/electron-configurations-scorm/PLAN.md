@@ -1,6 +1,6 @@
 # Electron Configurations (AP chemistry): plan
 
-Status: **built (zip v1, 2026-12-23).** Where this plan and the teacher's answers disagree, the answers win.
+Status: **built (zip v2, 2026-12-23).** Where this plan and the teacher's answers disagree, the answers win.
 
 ## The teacher's answers
 
@@ -9,7 +9,10 @@ Status: **built (zip v1, 2026-12-23).** Where this plan and the teacher's answer
 3. **Shell and subshell**, the College Board's words, not energy level and sublevel (named once, where each is defined).
 4. **Arrows in the boxes: yes.**
 
-As built, the graded elements stop at I (no Cs or Ba), and the lesson's atoms and ions (P, S, As, Sr, Fe, Zn) are never graded.
+As built, the graded elements stop at I (no Cs or Ba), and the lesson's atoms and ions (P, S, As, Fe, Zn) are never graded.
+
+**Zip v2, the teacher's request:** the orbitals themselves are seen first, so students get a feel for 1s against 2s (`clouds` step, about
+1 minute). To stay within 12 minutes the separate Sr problem went; its practice, noble gas form, is now in Zn²⁺. Estimate: about 12 minutes.
 
 - **Folder:** `ap-chemistry/atomic-structure/electron-configurations-scorm/` (a new topic folder)
 - **Time:** 10 to 12 minutes of required work

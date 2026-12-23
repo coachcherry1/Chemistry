@@ -8,6 +8,8 @@
  *     gone  counts that have just left (drawn as leaving)
  *     hl    a part to outline: { t: 'shell', n } | { t: 'sub', s } | { t: 'orb', s, i }
  *     sel   the part the student selected (same shape)
+ *     rows  the number of shells drawn (5 unless given); bare: no nucleus line
+ *     lit   { '2p:0': 1 }: orbitals coloured because their cloud is showing
  *     pick  makes every part a button; pick(part) is called
  */
 var Diagram = (function () {
@@ -34,8 +36,8 @@ var Diagram = (function () {
 
   function draw(o) {
     var c = o.counts || {}, prev = o.prev, gone = o.gone || {};
-    var rows = Math.max(5, Object.keys(c).concat(o.open || []).reduce(function (m, s) { return Math.max(m, +s[0]); }, 0));
-    var H = rows * RH + 34;
+    var rows = Math.max(o.rows || 5, Object.keys(c).concat(o.open || []).reduce(function (m, s) { return Math.max(m, +s[0]); }, 0));
+    var H = rows * RH + (o.bare ? 2 : 34);
     var svg = g('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'diagram' + (o.pick ? ' pickable' : ''), role: o.pick ? 'group' : 'img',
       'aria-label': o.label || (Object.keys(c).length ? 'Orbital diagram: ' + EC.text(c) : 'Orbital diagram, empty') });
 
@@ -66,7 +68,7 @@ var Diagram = (function () {
           bk.push(g('rect', { class: 'orb', x: bx, y: y + 6, width: B, height: B }));
           if (all >= 1) bk.push(arrow(bx + (8), y + 6, true, e < 1 ? 'leaving' : was < 1 ? 'fresh' : ''));
           if (all >= 2) bk.push(arrow(bx + (16), y + 6, false, e < 2 ? 'leaving' : was < 2 ? 'fresh' : ''));
-          sk.push(part({ t: 'orb', s: s, i: i }, 'orbital', 'one box in ' + s, bk));
+          sk.push(part({ t: 'orb', s: s, i: i }, 'orbital' + (o.lit && o.lit[s + ':' + i] ? ' lit l' + i : ''), 'one box in ' + s, bk));
         }
         kids.push(part({ t: 'sub', s: s }, 'sub ' + l + (on ? ' on' : ''), 'the group of boxes ' + s, sk));
       });
@@ -81,6 +83,7 @@ var Diagram = (function () {
       else r = [X[l] + 23 + p.i * B, yy + 6, B, B];
       svg.appendChild(g('rect', { class: 'outline ' + z[0], x: r[0], y: r[1], width: r[2], height: r[3], rx: p.t === 'orb' ? 2 : 6 }));
     });
+    if (o.bare) return svg;
     var ny = rows * RH + 18;
     svg.appendChild(g('circle', { class: 'nucleus', cx: 26, cy: ny, r: 14 }));
     if (o.Z) svg.appendChild(g('text', { class: 'nuc-t', x: 26, y: ny + 4, 'text-anchor': 'middle', text: o.Z + '+' }));

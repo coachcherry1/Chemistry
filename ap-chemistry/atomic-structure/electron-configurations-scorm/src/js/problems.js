@@ -7,8 +7,8 @@
 var Gen = (function () {
   'use strict';
   var COUNT = 10;
-  var LESSON = { words: 15, read: [16, 33, 38], ions: [{ Z: 16, q: -2 }, { Z: 26, q: 2 }, { Z: 30, q: 2 }] };
-  var TAUGHT = [15, 16, 33, 38, 26, 30];
+  var LESSON = { words: 15, read: [16, 33], ions: [{ Z: 16, q: -2 }, { Z: 26, q: 2 }, { Z: 30, q: 2 }] };
+  var TAUGHT = [15, 16, 33, 26, 30];
   function Z(list) { return list.split(' ').map(El.Z); }
   function ions(list) { return list.split(' ').map(function (x) { var m = /^([A-Za-z]+)([+-]\d)$/.exec(x); return { Z: El.Z(m[1]), q: +m[2] }; }); }
   var POOL = {

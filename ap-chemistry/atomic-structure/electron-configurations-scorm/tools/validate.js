@@ -19,7 +19,7 @@ const { load, scripts, SRC } = require('./load');
 const ROOT = path.join(__dirname, '..');
 const errors = [];
 const fail = (m) => errors.push(m);
-const { El, EC, Gen, Ask, Ptable, Steps, App, Diagram, CONFIG, UI } = load();
+const { El, EC, Gen, Ask, Ptable, Steps, App, Diagram, Clouds, CONFIG, UI } = load();
 
 /* ---- house rules */
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (e.name === 'dist' ? [] : walk(path.join(d, e.name))) : [path.join(d, e.name)]));
@@ -81,6 +81,18 @@ for (let Z = 1; Z <= 54; Z++) {
 if (EC.text(EC.fill(26)).indexOf('4s² 3d⁶') < 0) fail('4s must be written before 3d');
 /* Hund: electrons spread out before they pair */
 [[4, [2, 1, 1]], [3, [1, 1, 1]], [2, [1, 1, 0]], [6, [2, 2, 2]]].forEach(([k, w]) => { if (w.some((v, i) => Diagram.inBox('p', k, i) !== v)) fail('p' + k + ' boxes'); });
+
+/* ---- the clouds: average distance from the nucleus against the exact hydrogen values (3n2 - l(l+1))/2 */
+Object.keys(Clouds.R).forEach((s) => {
+  const n = +s[0], l = 'spd'.indexOf(s[1]), exact = (3 * n * n - l * (l + 1)) / 2;
+  for (let i = 0; i < Diagram.N[s[1]]; i++) {
+    const a = Clouds.sample(s, i, 20000); let t = 0, c = [0, 0, 0], inside = 0;
+    for (let k = 0; k < a.length; k += 3) { const d = Math.hypot(a[k], a[k + 1], a[k + 2]); t += d; if (d < Clouds.REACH) inside++; for (let j = 0; j < 3; j++) c[j] += a[k + j] / 20000; }
+    if (Math.abs(t / 20000 / exact - 1) > 0.02) fail(s + ' cloud: average distance ' + (t / 20000).toFixed(2) + ', should be ' + exact);
+    if (c.some((x) => Math.abs(x) > 0.25)) fail(s + ' cloud is off centre');
+    if (inside / 20000 < 0.94) fail(s + ' cloud leaves its picture: ' + inside / 200 + '% inside');
+  }
+});
 
 /* ---- the judge */
 const sp = (k) => { const m = /^([A-Za-z]+)([+-]\d)?$/.exec(k); return { Z: El.Z(m[1]), q: +(m[2] || 0) }; };

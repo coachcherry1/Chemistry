@@ -1,6 +1,6 @@
 /* app.js: the steps, their order, saving and scoring.
  *
- * Three short lesson steps (not graded), a graded set of 10 mixed questions,
+ * Four short lesson steps (not graded), a graded set of 10 mixed questions,
  * results, then optional practice. The first Check or Submit answer on each
  * graded question counts, and a wrong answer is put right before Next.
  * Score = questions right the first time / 10, sent as cmi.core.score.raw
@@ -12,24 +12,24 @@ var App = (function () {
 
   /* Bump whenever the steps, the pools or the question types change: a save
      from an older release is then discarded. */
-  var SCHEMA = 1;
+  var SCHEMA = 2;
   var h = UI.h;
 
-  var PARTS = ['Shell, subshell, orbital', 'Read the periodic table', 'Ions', 'Graded set', 'Results', 'Extra practice'];
+  var PARTS = ['See the orbitals', 'Shell, subshell, orbital', 'Read the periodic table', 'Ions', 'Graded set', 'Results', 'Extra practice'];
   var STEPS = [
-    { id: 'words', part: 1, kind: 'words', title: 'Shell, subshell, orbital', text: 'Three words, three parts of one picture. Not graded.' },
-    { id: 'read', part: 2, kind: 'read', title: 'Read the periodic table', text: 'The row gives the shell and the block gives the subshell, so the periodic table gives you the whole sequence. Not graded.' },
-    { id: 'ions', part: 3, kind: 'ions', title: 'Ions', text: 'A negative ion keeps filling. A positive ion loses electrons from its highest shell first. Not graded.' },
-    { id: 'set', part: 4, kind: 'set', title: 'Graded set', text: 'Ten mixed questions with a plain periodic table, like the one on the exam. Your first answer to each counts; a wrong answer is put right before you go on.' },
-    { id: 'results', part: 5, kind: 'results', title: 'Results', text: '' },
-    { id: 'practice', part: 6, kind: 'practice', title: 'Extra practice', text: 'Optional and not graded. Choose the kinds you want and stop whenever you like.' }
+    { id: 'clouds', part: 1, kind: 'clouds', title: 'See the orbitals', text: 'Where the electrons are: clouds of the hydrogen atom’s orbitals, all drawn at one scale. Not graded.' },
+    { id: 'words', part: 2, kind: 'words', title: 'Shell, subshell, orbital', text: 'Three words, three parts of one picture. Not graded.' },
+    { id: 'read', part: 3, kind: 'read', title: 'Read the periodic table', text: 'The row gives the shell and the block gives the subshell, so the periodic table gives you the whole sequence. Not graded.' },
+    { id: 'ions', part: 4, kind: 'ions', title: 'Ions', text: 'A negative ion keeps filling. A positive ion loses electrons from its highest shell first. Not graded.' },
+    { id: 'set', part: 5, kind: 'set', title: 'Graded set', text: 'Ten mixed questions with a plain periodic table, like the one on the exam. Your first answer to each counts; a wrong answer is put right before you go on.' },
+    { id: 'results', part: 6, kind: 'results', title: 'Results', text: '' },
+    { id: 'practice', part: 7, kind: 'practice', title: 'Extra practice', text: 'Optional and not graded. Choose the kinds you want and stop whenever you like.' }
   ];
-  var RESULTS = 4;
 
   var VOCAB = [
     ['Shell', 'how far out the electrons are, on average: the number in front. Also called an energy level.'],
-    ['Subshell', 'a set of orbitals inside a shell: the number and letter, such as 3p. Also called a sublevel.'],
-    ['Orbital', 'a space for up to 2 electrons. An s subshell has 1 orbital, p has 3 and d has 5.'],
+    ['Subshell', 'the orbitals of one shape inside a shell: the number and letter, such as 3p. Also called a sublevel.'],
+    ['Orbital', 'a region where up to 2 electrons are likely to be found. An s subshell has 1 orbital, p has 3 and d has 5.'],
     ['Electron configuration', 'the list of subshells with the number of electrons in each, in the order of the periodic table.'],
     ['Noble gas form', 'a shorter way to write it: the last noble gas in brackets stands for its electrons.'],
     ['Valence electrons', 'the electrons in the highest shell.'],
@@ -65,7 +65,7 @@ var App = (function () {
     var keep = { best: Math.max(state.best || 0, state.fin ? attemptPercent() : 0), att: (state.att || 1) + 1, max: stepIndex('set') };
     state = newState();
     state.best = keep.best; state.att = keep.att; state.max = keep.max;
-    ['words', 'read', 'ions'].forEach(function (id) { state.done[id] = 1; });
+    ['clouds', 'words', 'read', 'ions'].forEach(function (id) { state.done[id] = 1; });
     persist(); reportScore();
     goTo(stepIndex('set'));
   }
@@ -85,7 +85,7 @@ var App = (function () {
     PARTS.forEach(function (name, k) {
       var open = k <= state.max;
       el.parts.appendChild(h('button', { type: 'button', class: 'tab' + (k === state.step ? ' current' : '') + (open ? '' : ' locked'), disabled: !open,
-        'aria-current': k === state.step ? 'step' : null, onclick: function () { goTo(k); } }, [k < 4 ? (k + 1) + '  ' + name : name]));
+        'aria-current': k === state.step ? 'step' : null, onclick: function () { goTo(k); } }, [k < 5 ? (k + 1) + '  ' + name : name]));
     });
     el.score.textContent = 'Score: ' + rightItems() + ' / ' + Gen.COUNT + (state.att > 1 ? '  ·  best ' + Math.round(state.best || 0) + '%' : '');
   }
@@ -110,7 +110,7 @@ var App = (function () {
 
   /* ------------------------------------------------------------ renderers */
   var RENDER = {};
-  ['words', 'read', 'ions'].forEach(function (id) {
+  ['clouds', 'words', 'read', 'ions'].forEach(function (id) {
     RENDER[id] = function (s) {
       var st = state.d[id] || (state.d[id] = {});
       Steps[id](el.stage, st, { save: persist, done: function () { complete(); say('Step finished. Press Next.', 'good'); } });
@@ -144,7 +144,7 @@ var App = (function () {
         if (current() >= Gen.COUNT) complete();
       },
       next: { label: last ? 'See your results →' : 'Next question →', onClick: function () {
-        if (last) { goTo(RESULTS); return; }
+        if (last) { goTo(stepIndex('results')); return; }
         state.view = view + 1; goTo(state.step);
       } }
     });
@@ -225,7 +225,7 @@ var App = (function () {
         h('ul', { class: 'screen-list' }, [
           h('li', { text: 'The atomic number is the number of protons. A neutral atom has the same number of electrons.' }),
           h('li', { text: 'A positive ion has lost electrons. A negative ion has gained electrons.' })]),
-        h('p', { text: 'Three short lesson steps, then ' + Gen.COUNT + ' graded questions: your first answer to each counts. About ' + CONFIG.minutes + ' minutes. Your progress is saved if you leave.' }),
+        h('p', { text: 'Four short lesson steps, then ' + Gen.COUNT + ' graded questions: your first answer to each counts. About ' + CONFIG.minutes + ' minutes. Your progress is saved if you leave.' }),
         h('p', { class: 'screen-note', text: 'Everything works with a mouse, a touch screen or the keyboard.' }), go]),
         h('div', null, [h('p', null, [h('b', { text: 'O atom: ' }), EC.text(ex)]), Diagram.draw({ counts: ex, Z: 8 })])])]));
     el.screen.hidden = false;

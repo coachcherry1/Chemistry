@@ -11,7 +11,7 @@ w('`src/index.html?step=set&seed=<n>&question=<1 to 10>`. Either the full or the
 w('form is asked for. 4s is written before 3d; the other order is sent back to be rewritten and is not counted as a miss.'); w();
 w('## The lesson (not graded)'); w();
 w('- **Words:** shell 3, the 3p subshell, one 3p orbital on the diagram of P. In 3p³: 3 is the shell, p the type of subshell, ³ the number of electrons.');
-w('- **S (worked):** ' + EC.text(EC.fill(16)) + '; 6 valence electrons. **As:** ' + EC.text(EC.fill(33)) + ', or ' + EC.noble(EC.fill(33)) + '; 5 valence electrons. **Sr:** ' + EC.noble(EC.fill(38)) + '.');
+w('- **S (worked):** ' + EC.text(EC.fill(16)) + '; 6 valence electrons. **As:** ' + EC.text(EC.fill(33)) + ', or ' + EC.noble(EC.fill(33)) + '; 5 valence electrons.');
 w('- **S²⁻ (worked):** ' + EC.text(EC.fill(18)) + '. **Fe²⁺:** 4s loses first, ' + EC.noble(EC.counts({ Z: 26, q: 2 })) + '. **Zn²⁺:** ' + EC.noble(EC.counts({ Z: 30, q: 2 })) + '.'); w();
 w('## Every atom and ion the graded set can use'); w();
 w('| Species | Electrons | Complete | Noble gas form | In the highest shell |'); w('| --- | --- | --- | --- | --- |');

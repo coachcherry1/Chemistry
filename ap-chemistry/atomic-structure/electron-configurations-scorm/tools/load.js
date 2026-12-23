@@ -24,7 +24,7 @@ function load() {
   vm.createContext(sandbox);
   let code = '';
   scripts().forEach((f) => { code += fs.readFileSync(path.join(SRC, f), 'utf8') + '\n;'; });
-  code += '\nthis.out = { CONFIG, UI, El, EC, Diagram, Ptable, Gen, Ask, Steps, App };';
+  code += '\nthis.out = { CONFIG, UI, El, EC, Diagram, Clouds, Ptable, Gen, Ask, Steps, App };';
   vm.runInContext(code, sandbox, { filename: 'activity.js' });
   return sandbox.out;
 }

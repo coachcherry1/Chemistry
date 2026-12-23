@@ -1,11 +1,13 @@
-/* steps.js: the three lesson steps. Each saves its place in st and calls
+/* steps.js: the four lesson steps. Each saves its place in st and calls
  * cb.done() when finished.
  *
+ *   clouds  the orbitals themselves: 1s, then 2s predicted (and 3s); the three 2p
+ *           orbitals switched on from their boxes; then which cloud is which
  *   words   shell, subshell, orbital: a definition with an example outlined on
  *           phosphorus's diagram, then the student finds one; then what each
  *           part of 3p3 means
- *   read    reading the periodic table: S worked, As partly worked, Sr alone
- *   ions    S2- worked, which electrons Fe loses predicted, Zn2+ alone
+ *   read    reading the periodic table: S worked, As partly worked
+ *   ions    S2- worked, which electrons Fe loses predicted, Zn2+ alone, in noble gas form
  */
 var Steps = (function () {
   'use strict';
@@ -42,12 +44,102 @@ var Steps = (function () {
     draw();
   }
 
+  /* ---------------------------------------------------------------- clouds */
+  function cloudPanel(s, i, o) {
+    var v = Clouds.view(o), cap = h('b', { text: o.name });
+    return { el: h('section', { class: 'panel cloudbox' }, [h('div', { class: 'pic-head' }, [cap]), v.el]), view: v, draw: function (build) { v.show([{ s: s, i: i }], build); } };
+  }
+  var SIZE = { name: '1s, 2s, 3s', draw: function (host, c, k) {
+    var f = fbBox(), row = h('div', { class: 'choices one' }), pics = h('div', { class: 'clouds3' });
+    var nx = h('button', { type: 'button', class: 'primary card-next', text: k.label, hidden: true, onclick: k.go });
+    var OPT = ['Bigger, and still round', 'The same size, but a different shape', 'Smaller, and still round'];
+    function add(s, build) { var p = cloudPanel(s, 0, { name: s + ' orbital', label: s + ' cloud' }); pics.appendChild(p.el); p.draw(build); }
+    function reveal(build) {
+      add('2s', build); add('3s', build);
+      show(f, (c.g === 0 ? 'Right. ' : 'It is bigger, and still round. ') + 'The number is the shell: a higher shell is a bigger cloud, so its electrons are farther out on average. The letter s means round.', c.g === 0 ? 'good' : 'tip');
+      Array.prototype.forEach.call(row.children, function (b, i) { b.disabled = true; if (i === 0) b.classList.add('right'); else if (i === c.g) b.classList.add('wrong'); });
+      nx.hidden = false;
+    }
+    OPT.forEach(function (t, i) { row.appendChild(h('button', { type: 'button', class: 'choice', text: t, onclick: function () { c.g = i; c.r = 1; reveal(true); k.done(); nx.focus({ preventScroll: true }); } })); });
+    host.appendChild(h('div', { class: 'cloudgrid' }, [h('section', { class: 'panel work' }, [
+      h('p', { class: 'note', text: 'An orbital is a region where an electron is likely to be found. Each dot is one place it could be; where the dots are crowded, it is more likely. The nucleus is the red dot.' }),
+      h('p', { class: 'prompt', text: 'This is 1s. What do you predict 2s looks like?' }), row, f, h('div', { class: 'btnrow' }, [nx])]), pics]));
+    add('1s', !c.r);
+    if (c.r) reveal(false);
+  } };
+
+  var WD = ['', 'one', 'two', 'three', 'four', 'five'];
+  var SHAPES = { name: '2s and 2p', draw: function (host, c, k) {
+    var on = { '2s:0': 1 }, f = fbBox(), dia = h('div', { class: 'dia' }), v = Clouds.view({ label: 'Clouds showing' }), now = h('b');
+    var nx = h('button', { type: 'button', class: 'primary card-next', text: k.label, hidden: !c.r, onclick: k.go });
+    c.s = c.s || {};
+    function list() { return Object.keys(on).filter(function (x) { return on[x]; }).map(function (x) { var p = x.split(':'); return { s: p[0], i: +p[1] }; }); }
+    function name() {
+      var n = {}, t = [];
+      list().forEach(function (x) { n[x.s] = (n[x.s] || 0) + 1; });
+      EC.ORDER.forEach(function (s) { if (n[s]) t.push(s[1] === 's' ? s : n[s] === Diagram.N[s[1]] ? 'all ' + WD[n[s]] + ' ' + s + ' orbitals' : WD[n[s]] + ' of the ' + WD[Diagram.N[s[1]]] + ' ' + s + ' orbitals'); });
+      return t.length ? 'Showing ' + t.join(', ') : 'Nothing showing: click a box';
+    }
+    function pick(p) {
+      var keys = [];
+      ['s', 'p', 'd'].forEach(function (l) { for (var n = 1; n <= 3; n++) { if ((l === 'p' && n < 2) || (l === 'd' && n < 3)) continue; for (var i = 0; i < Diagram.N[l]; i++) {
+        if (p.t === 'shell' ? p.n === n : p.s === n + l && (p.t === 'sub' || p.i === i)) keys.push(n + l + ':' + i); } } });
+      var all = keys.every(function (x) { return on[x]; });
+      /* the first 2p cloud takes the place of 2s, so the shape is seen to change in place */
+      if (!Object.keys(c.s).length && p.s === '2p') on['2s:0'] = 0;
+      keys.forEach(function (x) { on[x] = all ? 0 : 1; if (!all && x.slice(0, 2) === '2p') c.s[x] = 1; });
+      paint();
+      if (!c.r && Object.keys(c.s).length === 3) {
+        c.r = 1; told(); nx.hidden = false; k.done();
+      } else k.save();
+    }
+    function told() { show(f, 'The letter is the shape: each p orbital has two lobes. The three 2p orbitals point in three directions (the lines), and together they are the 2p subshell. Same shell as 2s, so about the same size.', 'good'); }
+    function paint() {
+      var old = document.activeElement && document.activeElement.getAttribute('data-part');
+      dia.innerHTML = '';
+      dia.appendChild(Diagram.draw({ counts: {}, rows: 3, bare: true, lit: on, pick: pick, label: 'Boxes for shells 1 to 3: each box switches its cloud on or off' }));
+      if (old) { var e = dia.querySelector('[data-part="' + old + '"]'); if (e) e.focus({ preventScroll: true }); }
+      now.textContent = name(); v.show(list());
+    }
+    host.appendChild(h('div', { class: 'two shapes' }, [
+      h('section', { class: 'panel work' }, [h('p', { class: 'prompt', text: 'Each box is one orbital. You start with 2s on; click the three 2p boxes to switch on their clouds.' }), dia, f,
+        h('div', { class: 'btnrow' }, [nx]), h('p', { class: 'muted', text: 'Curious? Any box, subshell label or shell label works, 3d too.' })]),
+      h('section', { class: 'panel cloudbox big' }, [h('div', { class: 'pic-head' }, [now, h('span', { class: 'hint', text: 'drag to turn it' })]), v.el])]));
+    paint(); if (c.r) told();
+  } };
+
+  /* which cloud is which: shape and size have to be used together */
+  var WHICH = { name: 'Which is which?', draw: function (host, c, k) {
+    var SET = [['3p', 0], ['1s', 0], ['2p', 0], ['2s', 0]], ASK = ['2s'];
+    c.i = c.i || 0;
+    var f = fbBox(), q = h('p', { class: 'prompt' }), pics = h('div', { class: 'clouds4' }), caps = [];
+    function draw() {
+      q.textContent = c.i < ASK.length ? 'Which cloud is a ' + ASK[c.i] + ' orbital? All four are at the same scale.' : 'The number gives the size and the letter gives the shape.';
+      SET.forEach(function (x, i) { if (c.i >= ASK.length || ASK.slice(0, c.i).indexOf(x[0]) >= 0) caps[i].textContent = x[0]; });
+    }
+    SET.forEach(function (x, i) {
+      var v = Clouds.view({ still: true, label: 'Cloud ' + 'ABCD'[i] }), cap = h('b', { text: 'Cloud ' + 'ABCD'[i] });
+      caps.push(cap);
+      pics.appendChild(h('button', { type: 'button', class: 'panel cloudbox pickcloud', 'data-s': x[0], onclick: function () {
+        if (c.i >= ASK.length) return;
+        var w = ASK[c.i];
+        if (x[0] === w) { c.i++; draw(); show(f, 'Right. ' + '2s is round like 1s, but bigger. 2p and 3p have two lobes.', 'good'); if (c.i >= ASK.length) k.done(); else k.save(); return; }
+        show(f, (x[0][1] !== w[1] ? 'Check the shape: ' + w[1] + ' orbitals ' + (w[1] === 's' ? 'are round.' : 'have two lobes.') : 'Right shape. Now check the size: shell ' + w[0] + ' is ' + (x[0][0] < w[0] ? 'bigger.' : 'smaller.')) + ' Try again.', 'bad');
+      } }, [h('div', { class: 'pic-head' }, [cap]), v.el]));
+      v.show([{ s: x[0], i: x[1] }]);
+      v.el.setAttribute('aria-label', 'Cloud ' + 'ABCD'[i] + ': ' + Clouds.SHAPE[x[0][1]] + ', reaching ' + { 1: 'a short way', 2: 'a medium way', 3: 'a long way' }[x[0][0]] + ' from the nucleus');
+    });
+    host.appendChild(h('section', { class: 'panel work' }, [q, f])); host.appendChild(pics);
+    draw();
+  } };
+  function clouds(host, st, cb) { cards(host, st, [SIZE, SHAPES, WHICH], cb); }
+
   /* ---------------------------------------------------------------- words */
   var P3 = EC.fill(L.words);
   var WORDS = [
-    { w: 'Shell', d: 'how far out the electrons are, on average. The whole row. (Also called an energy level.)' },
-    { w: 'Subshell', d: 'a set of orbitals inside a shell: s, p or d. One group of boxes. (Also called a sublevel.)' },
-    { w: 'Orbital', d: 'a space for up to 2 electrons. One box. An arrow is one electron; electrons spread out, one per orbital, before they pair.' }
+    { w: 'Shell', d: 'how far out the electrons are, on average (the size of the cloud). The whole row. (Also called an energy level.)' },
+    { w: 'Subshell', d: 'the orbitals of one shape inside a shell: s, p or d. One group of boxes. (Also called a sublevel.)' },
+    { w: 'Orbital', d: 'one cloud, a space for up to 2 electrons. One box. An arrow is one electron; electrons spread out, one per orbital, before they pair.' }
   ];
   function wordCard(i, ex, want, ask) {
     return { name: WORDS[i].w, draw: function (host, c, k) {
@@ -167,9 +259,7 @@ var Steps = (function () {
       askCard('As, finish it', { kind: 'write', type: 'full', sp: { Z: 33, q: 0 }, form: 'full', prompt: 'Finish the electron configuration of an As atom.',
         note: 'Shells 1 to 3p are done. Keep reading across row 4. In the d block the shell number is one less than the row.',
         why: 'Row 4 is 4s², 3d¹⁰, 4p³. Noble gas form: [Ar] 4s² 3d¹⁰ 4p³, where [Ar] stands for argon’s 18 electrons.' }, { prefill: '1s2 2s2 2p6 3s2 3p6 ' }),
-      askCard('As, valence', valenceAs(), { count: false }),
-      askCard('Sr, on your own', { kind: 'write', type: 'noble', sp: { Z: 38, q: 0 }, form: 'noble', prompt: 'Write the electron configuration of an Sr atom in noble gas form.',
-        note: 'Start with the last noble gas before Sr in brackets, then keep reading across.', why: '[Kr] stands for the first 36 electrons. Row 5 starts with 5s².' })
+      askCard('As, valence', valenceAs(), { count: false })
     ];
   };
   function valenceAs() {
@@ -218,10 +308,10 @@ var Steps = (function () {
     cards(host, st, [
       { name: 'S²⁻, worked', draw: function (hst, c, k) { worked(hst, c, k, ION_S); } },
       fe,
-      askCard('Zn²⁺, on your own', { kind: 'write', type: 'dIon', sp: { Z: 30, q: 2 }, form: 'any', prompt: 'Write the electron configuration of the Zn²⁺ ion.',
-        note: 'Write the atom first (on paper or in your head), then take 2 electrons from the highest shell. Either form is accepted.', why: EC.explain({ Z: 30, q: 2 }) })
+      askCard('Zn²⁺, on your own', { kind: 'write', type: 'dIon', sp: { Z: 30, q: 2 }, form: 'noble', prompt: 'Write the electron configuration of the Zn²⁺ ion in noble gas form.',
+        note: 'Write the atom first (on paper or in your head), then take 2 electrons from the highest shell. Start with the last noble gas before Zn in brackets.', why: EC.explain({ Z: 30, q: 2 }) })
     ], cb);
   }
 
-  return { words: words, read: read, ions: ions, WORDS: WORDS, READ: READ, READ_S: READ_S, ION_S: ION_S };
+  return { clouds: clouds, words: words, read: read, ions: ions, WORDS: WORDS, READ: READ, READ_S: READ_S, ION_S: ION_S };
 })();

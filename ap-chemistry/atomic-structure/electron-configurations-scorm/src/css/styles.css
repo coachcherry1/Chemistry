@@ -210,11 +210,11 @@ h3 { font-size: 0.74rem; margin: 0; text-transform: uppercase; letter-spacing: 0
 @media (max-width: 560px) { body { padding: 6px 8px 14px; } }
 
 /* ------------------------------------------------------------- the three blocks */
-:root { --s: #1f6fc4; --s-bg: #dcebfb; --p: #b85c00; --p-bg: #fdebd6; --d: #7a3fc0; --d-bg: #ede2fb; }
+:root { --s: #1f6fc4; --s-bg: #dcebfb; --p: #b85c00; --p2: #d9a200; --p3: #8c2f55; --p-bg: #fdebd6; --d: #7a3fc0; --d-bg: #ede2fb; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --s: #7fbdf5; --s-bg: #14304a; --p: #f2ad66; --p-bg: #3b2710; --d: #c3a1f2; --d-bg: #2e2047; }
+  :root:not([data-theme="light"]) { --s: #7fbdf5; --s-bg: #14304a; --p: #f2ad66; --p2: #fff09a; --p3: #e8709c; --p-bg: #3b2710; --d: #c3a1f2; --d-bg: #2e2047; }
 }
-:root[data-theme="dark"] { --s: #7fbdf5; --s-bg: #14304a; --p: #f2ad66; --p-bg: #3b2710; --d: #c3a1f2; --d-bg: #2e2047; }
+:root[data-theme="dark"] { --s: #7fbdf5; --s-bg: #14304a; --p: #f2ad66; --p2: #fff09a; --p3: #e8709c; --p-bg: #3b2710; --d: #c3a1f2; --d-bg: #2e2047; }
 
 .prompt { font-size: 1.02rem; font-weight: 600; margin: 0 0 6px; line-height: 1.4; }
 .note { margin: 0 0 6px; padding: 5px 10px; border-radius: var(--radius); background: var(--note-bg); border: 1px solid var(--line); font-size: 0.85rem; }
@@ -315,3 +315,21 @@ button.pt-el:hover { border-color: var(--accent); }
 .missed { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
 .missed .diagram { max-width: 340px; }
 .types { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.85rem; margin: 0 0 6px; }
+
+/* ------------------------------------------------------------- the orbital clouds */
+.cloudgrid { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(0, 960px); gap: 10px; align-items: start; }
+.clouds3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.clouds4 { display: grid; grid-template-columns: repeat(4, minmax(0, 300px)); gap: 10px; }
+@media (max-width: 1000px) { .cloudgrid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { .clouds4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cloudbox { padding: 6px 8px 8px; }
+.cloud { display: block; width: 100%; max-width: 300px; aspect-ratio: 1; margin: 0 auto; background: var(--paper); border-radius: 6px; touch-action: pan-y; }
+.cloudbox.big .cloud { max-width: 370px; }
+.shapes { grid-template-columns: minmax(330px, 560px) minmax(300px, 420px); }
+@media (max-width: 760px) { .shapes { grid-template-columns: minmax(0, 1fr); } }
+canvas.cloud[tabindex] { cursor: grab; }
+.pickcloud { font: inherit; color: inherit; cursor: pointer; border: 1.5px solid var(--tile-line); }
+.pickcloud:hover { border-color: var(--accent); }
+.choices.one { grid-template-columns: minmax(0, 1fr); }
+.sub.s .lit .orb { fill: var(--s); } .sub.p .lit .orb { fill: var(--p); } .sub.p .lit.l1 .orb { fill: var(--p2); } .sub.p .lit.l2 .orb { fill: var(--p3); } .sub.d .lit .orb { fill: var(--d); }
+.lit .orb { stroke: var(--paper); stroke-width: 2; }
