@@ -1,0 +1,30 @@
+# Learning review: Electron Configurations
+
+## 2026-12-23, v2 (the orbitals seen first, the teacher's request)
+
+- **Novice:** the clouds come before the three words, so shell = size, subshell = shape and orbital = one cloud have something to
+  point at. Shells 1 to 3 only, hydrogen's orbitals; the dots inside 2s and 3s (the gaps) are not explained unless a student asks.
+- **Cognitive science:** 2s is predicted before it is shown; picking 2s out of four clouds needs size and shape together.
+- **Dual code:** each box switches on its own cloud, in the box's colour, so a box is tied to a real region of space.
+- **Watch:** Sr was removed to hold the time, so the lesson has no atom written wholly alone before the graded set (Zn²⁺ is).
+
+## 2026-12-23, v1 (built from the approved plan)
+
+### 1. Written for a novice chemist
+- **Strong:** two prerequisites, named on the opening screen. One word per card, with an example outlined before the student finds
+  one. Atoms and ions both go worked, then helped, then alone. Shell, subshell and orbital stay in Vocabulary. A wrong answer names
+  the slip (4d for 3d, 3d emptied before 4s, the charge the wrong way, the wrong noble gas).
+- **Missing:** noble gas form is explained in one line after As and used alone on Sr (on Zn²⁺ since v2); a student who skims As may need Show me.
+- **Proposed fix:** if a class struggles there, add a worked noble gas card (about 30 seconds).
+
+### 2. Cognitive science
+- **Strong:** the graded set mixes ten types, never two alike in a row, with atoms and ions the lesson has not used and with the
+  periodic table's colours and labels gone. Fe is predicted before it is shown. First answers count; every miss is put right.
+- **Missing:** spacing is only the retake and the optional practice, since this is one short sitting. Main-group positive ions are first
+  met in the graded set (the rule is taught on Fe and Zn), a deliberate small step of transfer.
+- **Proposed fix:** assign the retake a week later.
+
+### 3. Dual code
+- **Strong:** the diagram and the periodic table are beside every question, labelled on the picture. The diagram is drawn from what the
+  student types, and questions run both ways (picture to words, words to picture).
+- **Missing:** the diagram shows shells as rows, not as distance; "higher shell = farther out" is written on it.

@@ -44,6 +44,7 @@ for checking each AP activity against how the exam asks; it is not an activity a
 
 | Folder | Activity |
 | --- | --- |
+| `ap-chemistry/atomic-structure/electron-configurations-scorm/` | Electron configurations of atoms and ions for fluency: the orbitals seen as clouds (1s, 2s, 2p ...), then shell, subshell and orbital on an orbital diagram drawn from what the student types, the subshell sequence read from the periodic table, ions; 10 mixed graded questions, optional endless practice (about 10 to 12 min) |
 | `ap-chemistry/bonding/resonance-scorm/` | Resonance structures and the hybrid, same 5 rules and builder |
 | `ap-chemistry/kinetics/acetone-kinetics-scorm/` | Virtual lab: iodination of acetone by initial rates |
 | `ap-chemistry/acids-bases/titration-curves-scorm/` | Titration curves: a particle diagram at five points, strong acid (HCl) vs weak acid (HF), why the equivalence point differs, acetic acid review (conceptual) |
@@ -74,11 +75,11 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `organic-chemistry/addition-reactions/synthesis-additions-scorm/` | Klein 8.14 and 8.15, module 5 of 6: every path mixed: the chart from memory (thirteen reagents sorted, each product drawn), Klein's three questions after the path (worked, faded, alone), seven builds; then a synthesis: one-step (the target given, the questions turned round, two reagents may both count), addition or SN2, SN1, E2, E1 sorted, move a Br (eliminate, then add), move a C=C (add, then eliminate), five plans of one or two steps, retrosynthesis (about 40 min) |
 | `organic-chemistry/addition-reactions/review-additions-scorm/` | Klein 7 and 8, module 6 of 6, counted: a mixed test review, 30 questions a run from 64 (a third substitution and elimination), an order of the student's own with topics spread out, a missed question back four later (ungraded, twice at most), a 4 s lock after a wrong answer, one graded build and one graded arrow drawing, results by topic with where to go back to (about 45 min) |
 
-**Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, the addition-reactions packages, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages, the AP midterm review, NMR and IR + NMR contains em
+**Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, the addition-reactions packages, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages, the AP midterm review, AP electron configurations, NMR and IR + NMR contains em
 dashes (the Lewis, resonance and drawing-tool validators allow them). The mass spec, IR + mass spec,
 naming, acids and ionization energy packages still load a browser save inside an LMS when
 `cmi.suspend_data` is empty (fixed in IR, NMR, Newman, chairs, chirality, Lewis and resonance). Only Newman,
-chairs, chirality, SN1/SN2, arrow pushing, the addition-reactions packages, mole conversions, the formula packages, the two balancing packages, predicting products, net ionic equations, the two nuclear packages, the AP midterm review and IR + NMR have `tools/layout.js`. The acetone kinetics lab still grades a choice on the
+chairs, chirality, SN1/SN2, arrow pushing, the addition-reactions packages, mole conversions, the formula packages, the two balancing packages, predicting products, net ionic equations, the two nuclear packages, the AP midterm review, AP electron configurations and IR + NMR have `tools/layout.js`. The acetone kinetics lab still grades a choice on the
 click, with no Submit answer button. Bring a package up to the rules when you next change it.
 
 ## House rules
@@ -323,6 +324,23 @@ not the full page.
   cloud environment allows webbook.nist.gov and pubchem.ncbi.nlm.nih.gov; PubChem's name lookup (PUG-REST) refused as busy, PUG-View worked.
 - **Open (the learning review):** piece choices are words without a drawing, and a case-file line does not light its band or signal.
 - Teacher links `?compound=<id>&level=<1-4>`, `?seed=<n>`. SCORM ids `IRNMR_*`, save key `irnmr-state`, zip `dist/ir-nmr-v1.zip`.
+
+## electron-configurations-scorm (AP; zip v2, SCHEMA 2; the plan and the teacher's answers are its `PLAN.md`)
+
+- **Key objective:** write and read ground-state configurations of atoms and ions fluently, using only the periodic table; keep shell,
+  subshell and orbital apart. Half the class has had no honors chemistry. The teacher's limit: 10 to 12 minutes of required work.
+- **Teacher's rules:** the words are **shell and subshell** (the College Board's; energy level and sublevel named once, where defined);
+  **4s is written before 3d** (a right answer with 3d first is sent back, not counted); the sequence comes only from the periodic
+  table, never a diagonal-arrow diagram; no photoelectron spectra, exceptions, f subshells or quantum numbers. The validator checks all of it.
+- **The orbitals first (zip v2, the teacher):** `clouds.js` draws dot clouds sampled from hydrogen's orbitals, 1s to 3d, always at one scale
+  (`REACH`), each p orbital in its own shade, the same as its box; the validator checks average distances against the exact values.
+  Sr was taken out of `read` to hold the 12 minutes; anything added must be paid for.
+- 7 steps: `clouds`, `words` (P), `read` (S worked, As finished), `ions` (S²⁻ worked, Fe²⁺ predicted, Zn²⁺ alone in noble gas form), `set` (10 graded, one of
+  each type, no neighbours alike, plain periodic table), `results`, `practice` (optional, ungraded). Lesson elements are never graded.
+- **One model (`model.js`):** a species is `{ Z, q }`; the answer, diagram, accepted forms and named slips come from it. Full or noble gas
+  form is accepted unless noble gas form is asked for (as in the scoring guidelines); an answer that is only [Ar] must be written out.
+- `util.js` and `scorm.js` are the nuclear packages' files (the validator fails if they differ). SCORM ids `ECONFIG_*`, save key
+  `electron-configurations-state`. Teacher link `?step=set&seed=<n>&question=<1 to 10>`.
 
 ## cyclohexane-chairs-scorm (branch `cyclohexane-chairs`, zip v2, SCHEMA 3)
 
