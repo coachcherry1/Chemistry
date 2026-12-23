@@ -59,12 +59,13 @@ groups, with its own literature values on top (`ir` in `compounds.js`); only the
 next to an amine N +1.4, next to a C≡N +1.1 (a fifth as much one carbon farther away).
 
 **Checked against NIST and PubChem (2026-12-23; `NIST_CHECK.md`).** Every compound's IR bands were compared with the
-NIST WebBook (64 of 72 have a NIST spectrum; liquid or solution spectra preferred): where NIST has a liquid spectrum
-the C=O, O–H and C–O agree within about 15 cm⁻¹. The check moved the scored ring C=C of the para-disubstituted rings
+NIST WebBook (58 of 72 have a NIST spectrum: 29 liquid or solution, 29 gas only; 14 have none). In the liquid and
+solution spectra the C=O, O–H and C–O agree within 22 cm⁻¹, 28 of 30 within 15. The check moved the scored ring C=C of the para-disubstituted rings
 to their strong band near 1510 and added a second strong C–O band to tert-butyl methyl ether and methyl
 2-methylpropanoate. Gas-phase-only values were kept at their liquid literature values (gas C=O sits 15 to 30 cm⁻¹
-higher). The ¹H shifts were compared with PubChem's peak lists (30 compounds): every signal measured in CDCl₃ agrees
-within 0.07 ppm, most within 0.02; the two primary amines' NH₂ singlets now use the measured values.
+higher). The ¹H shifts were compared with PubChem's peak lists (31 compounds; the other 41 were not checked). Of 60 signals
+measured in CDCl₃, 55 agree within 0.03 ppm; the middle CH₂ signals of butyl acetate and methyl pentanoate overlap at
+90 MHz, so those four are not confirmed. The two primary amines' NH₂ singlets now use the measured values.
 
 ## The bank
 

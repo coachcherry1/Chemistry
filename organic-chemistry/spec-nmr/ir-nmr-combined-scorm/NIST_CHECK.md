@@ -4,7 +4,7 @@
 
 ## IR: the NIST Chemistry WebBook
 
-All 72 compounds were found by name with a matching formula; 64 have at least one IR spectrum (129 JCAMP files, read in the build session). A liquid or solution spectrum was used where NIST has one, otherwise the gas-phase spectrum. The strongest peak near each scored band (and the fingerprint C–O) was compared with the activity's value.
+All 72 compounds were found by name with a matching formula; 58 have at least one IR spectrum (129 JCAMP files, read in the build session): 29 were compared with a liquid or solution spectrum and 29 with a gas-phase one. The other 14 have none, so their IR values are unchecked group-frequency or literature values. A liquid or solution spectrum was used where NIST has one, otherwise the gas-phase spectrum. The strongest peak near each scored band (and the fingerprint C–O) was compared with the activity's value.
 
 **What changed after the check:** the ring C=C of every para-disubstituted ring is now scored at its strong band near 1510 (p-xylene 1517, durene 1506, 1,4-dimethoxybenzene 1510, 1,4-di-tert-butylbenzene 1509, dimethyl terephthalate 1505), with the weak 1600 band drawn as its partner; the ring window is 1480–1650 cm⁻¹. tert-Butyl methyl ether (C–O 1095 and 1210) and methyl 2-methylpropanoate (1158 and 1198) now draw both strong C–O bands.
 
@@ -173,9 +173,9 @@ All 72 compounds were found by name with a matching formula; 64 have at least on
 
 ## ¹H NMR: PubChem peak lists
 
-NIST has no NMR. PubChem's PUG-View pages give ¹H peak lists (line positions) for 30 of the compounds; for each signal the intensity-weighted centre of the lines near it was compared with the activity's shift. O–H and N–H signals move with concentration and were not compared, except that the two primary amines' NH₂ singlets now use the measured values (1-propanamine 1.24, 2-propanamine 1.22). PubChem's name and formula lookup refused every request as busy during the build, so compound numbers were taken from memory and kept only when the record's title matched; five did not and were dropped.
+NIST has no NMR. PubChem's PUG-View pages give ¹H peak lists (line positions) for 31 of the compounds (the other 41 were not checked); for each signal the intensity-weighted centre of the lines near it was compared with the activity's shift. O–H and N–H signals move with concentration and were not compared, except that the two primary amines' NH₂ singlets now use the measured values (1-propanamine 1.24, 2-propanamine 1.22). PubChem's name and formula lookup refused every request as busy during the build, so compound numbers were taken from memory and kept only when the record's title matched; six did not and were dropped, and a seventh was not found.
 
-**Result:** every signal compared in CDCl₃ agrees within 0.07 ppm, most within 0.02. The differences shown come from spectra run in D₂O or water (ionised acids, solvent shifts) or from two middle CH₂ multiplets that overlap at 90 MHz, so the line centre mixes them. No shift was changed.
+**Result:** of 60 signals measured in CDCl₃ (20 compounds), 55 agree within 0.03 ppm. The other five: 2-methyl-1-propanol's CH (1.77) reads 1.94 only because the O–H line at 2.07 falls in its window (its own lines run from 1.62 to 1.84); the two middle CH₂ signals of butyl acetate and of methyl pentanoate overlap at 90 MHz, so those four shifts are neither confirmed nor contradicted. Spectra run in D₂O or water differ more (ionised acids, solvent shifts). The two primary amines, compared by eye, agree. No C–H shift was changed.
 
 | Compound | Signals: activity vs PubChem centre |
 | --- | --- |
