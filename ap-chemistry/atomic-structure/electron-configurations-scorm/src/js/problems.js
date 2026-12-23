@@ -16,7 +16,10 @@ var Gen = (function () {
     noble: Z('Ti V Mn Co Ni Ga Ge Se Br Zr Tc Cd In Sn Sb Te I'),
     mainIon: ions('Na+1 Mg+2 Al+3 K+1 Ca+2 Rb+1 N-3 O-2 F-1 Cl-1 Se-2 Br-1'),
     dIon: ions('Ti+2 V+2 V+3 Mn+2 Co+2 Co+3 Ni+2 Cd+2'),
-    lose: ions('Ti+2 V+2 Mn+2 Co+2 Ni+2 Cd+2 Al+3 Ga+3 In+3'),
+    /* graded: always a transition metal, where the electrons written last (3d) are not the ones that leave;
+       the extra practice adds atoms where they are, so that 'never the last' does not become a shortcut */
+    lose: ions('Ti+2 V+2 Mn+2 Co+2 Ni+2 Cd+2'),
+    loseMain: ions('Al+3 Ga+3 In+3'),
     find: ions('Na+1 Mg+2 Al+3 K+1 Ca+2 Rb+1 N-3 O-2 F-1 Cl-1 Se-2 Br-1 I-1 Te-2 Ti+2 V+2 Mn+2 Co+2 Ni+2'),
     draw: Z('Ti V Mn Co Ni Ga Ge Se Br Kr Zr Tc Cd In Sn Sb Te I'),
     valence: Z('N O F Al Si Cl Ga Ge Se Br In Sn Sb Te I'),
@@ -49,13 +52,16 @@ var Gen = (function () {
 
     lose: function (sp, rand) {
       var a = EC.fill(sp.Z), first = EC.outermost(a), n = EC.shellOf(first), sym = El.get(sp.Z).sym, mid = first[1] === 's';
-      var opts = mid ? [first, (n - 1) + 'd', (n - 1) + 'p', n + 'p'] : [first, n + 's', (n - 1) + 'p', n + 'd'];
+      /* every choice is in the configuration on screen; the d subshell, written after 4s, is the trap */
+      var d = a[(n - 1) + 'd'] ? (n - 1) + 'd' : '', ion = EC.counts(sp);
+      var opts = mid ? [first, d, (n - 1) + 'p', (n - 1) + 's'] : [first, n + 's', d || (n - 1) + 's', (n - 1) + 'p'];
       return {
         kind: 'choice', prompt: 'From which subshell are electrons lost first when ' + sym + ' forms ' + EC.label(sp) + '?',
-        fig: { counts: a, Z: sp.Z }, why: EC.explain(sp),
+        /* the written configuration is the question; the diagram, which gives it away, waits for the first answer */
+        given: { sp: sp, atom: a, ion: ion }, fig: { counts: a, Z: sp.Z },
+        why: mid ? 'Written last is not farthest out: ' + d + ' is in shell ' + (n - 1) + ', and ' + first + ' is in shell ' + n + ', the highest. ' + EC.plural(a[first], 'electron') + ' leave ' + first + ', so ' + EC.label(sp) + ' is ' + EC.noble(ion) + '.' : EC.explain(sp),
         choices: UI.shuffle(opts.map(function (s, i) {
-          return { t: s, ok: i === 0, why: i === 0 ? '' : !a[s] ? article(sym).replace('a', 'A') + ' ' + sym + ' atom has no ' + s + ' electrons to lose.'
-            : s[1] === 'd' ? s + ' was the last to fill, but shell ' + (n - 1) + ' is closer to the nucleus than shell ' + n + '. The highest shell loses electrons first.'
+          return { t: s, ok: i === 0, why: i === 0 ? '' : s[1] === 'd' ? (mid ? s + ' is written last, but that is the order of filling. ' : '') + 'The number is the shell: ' + s + ' is in shell ' + (n - 1) + '. Find the highest shell in the configuration.'
             : +s[0] === n ? s + ' is in the highest shell too, but its electrons are held more tightly than the ' + first + ' electrons.'
             : s + ' is an inner subshell. The highest shell loses electrons first.' };
         }), rand)
@@ -104,7 +110,9 @@ var Gen = (function () {
       var c = EC.fill(sp.Z), core = o && o.core, v = EC.valence(c), n = EC.top(c), want = core ? sp.Z - v : v, sym = El.get(sp.Z).sym;
       var d = (c[(n - 1) + 'd'] || 0);
       return {
-        kind: 'number', want: want, prompt: 'How many ' + (core ? 'core' : 'valence') + ' electrons does ' + atom(sp.Z) + ' have?', fig: { counts: c, Z: sp.Z },
+        kind: 'number', want: want, prompt: 'How many ' + (core ? 'core' : 'valence') + ' electrons does ' + atom(sp.Z) + ' have?',
+        /* counted from the written configuration; the diagram's rows would do the sorting, so it waits too */
+        given: { sp: sp, atom: c, shell: n }, fig: { counts: c, Z: sp.Z, hl: { t: 'shell', n: n } },
         why: 'The highest shell is shell ' + n + ': ' + EC.valenceText(c) + ', ' + EC.plural(v, 'valence electron') + '. The other ' + (sp.Z - v) + ' are core electrons.',
         slip: function (x) {
           if (x === (core ? v : sp.Z - v)) return 'That is the number of ' + (core ? 'valence' : 'core') + ' electrons. ' + (core ? 'Core electrons are all the ones below the highest shell.' : 'Valence electrons are the ones in the highest shell.');
@@ -142,7 +150,7 @@ var Gen = (function () {
   }
 
   /* a question of one type about a species not in 'used' (element numbers) */
-  function make(id, rand, used, avoid) {
+  function make(id, rand, used, avoid, wide) {
     var ok = function (x) { return used.indexOf(x) < 0; };
     var sp, o = {}, core = false, q;
     if (id === 'valence') { core = rand() < 0.35; sp = { Z: pick(POOL[core ? 'core' : 'valence'].filter(ok), rand), q: 0 }; o.core = core; }
@@ -159,7 +167,7 @@ var Gen = (function () {
       /* one ion like each of the other noble gases, then a transition metal ion */
       o.others = oth.filter(function (x) { var k = POOL.dIon.indexOf(x) >= 0 ? 'd' : EC.total(EC.counts(x)); if (seen[k]) return false; seen[k] = 1; return true; }).slice(0, 3);
     } else {
-      sp = pick(POOL[id].filter(function (x) { return ok(x.Z || x); }), rand);
+      sp = pick((wide && id === 'lose' ? POOL.lose.concat(POOL.loseMain) : POOL[id]).filter(function (x) { return ok(x.Z || x); }), rand);
       if (typeof sp === 'number') sp = { Z: sp, q: 0 };
     }
     q = MAKE[id](sp, rand, o);
@@ -187,7 +195,7 @@ var Gen = (function () {
   /* practice: any type that is switched on, lesson atoms allowed, never the last element again */
   function practice(seed, types, last) {
     var rand = UI.rng(seed);
-    return make(pick(types, rand), rand, last ? [last] : [], null);
+    return make(pick(types, rand), rand, last ? [last] : [], null, true);
   }
 
   return { COUNT: COUNT, LESSON: LESSON, TAUGHT: TAUGHT, POOL: POOL, TYPES: TYPES, type: type, set: set, make: make, practice: practice, partSlip: partSlip, atom: atom };

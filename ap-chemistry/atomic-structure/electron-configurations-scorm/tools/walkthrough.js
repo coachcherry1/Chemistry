@@ -45,7 +45,7 @@ const fakeLMS = () => {
 
   /* a standalone save is not resumed in the LMS */
   await page.goto(URL);
-  await page.evaluate((k) => { localStorage.setItem(k, JSON.stringify({ v: 2, seed: 1, step: 3, max: 3, a: [], done: {}, d: {} })); sessionStorage.clear(); }, STORE);
+  await page.evaluate((k) => { localStorage.setItem(k, JSON.stringify({ v: 3, seed: 1, step: 3, max: 3, a: [], done: {}, d: {} })); sessionStorage.clear(); }, STORE);
   await page.reload();
   expect((await page.evaluate(() => App.state().step)) === 0, 'a browser save was resumed inside the LMS');
   await snap('intro');
@@ -83,11 +83,13 @@ const fakeLMS = () => {
   await page.fill('.cfg', '1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p3'); await page.click('.check'); expect(/4s comes before 3d/.test(await fb()), '3d first');
   await page.fill('.cfg', '1s22s22p63s23p64s23d104p3'); await snap('As-typing'); await page.click('.check'); expect(/^(Right|Now)/.test(await fb()), 'As refused: ' + await fb());
   await snap('As'); await page.click('.ask-next');
-  await page.fill('.num', '15'); await page.click('.check'); expect(/3d is in shell 3/.test(await fb()), 'As 15 valence'); await page.fill('.num', '5'); await page.keyboard.press('Enter'); await page.click('#next');
+  expect(!(await page.locator('.stage .diagram').count()) && /3d¹⁰/.test(await page.locator('.given').textContent()), 'the diagram gives the As count away');
+  await page.fill('.num', '15'); await page.click('.check'); expect(await page.locator('.stage .diagram').count() === 1, 'no diagram after a wrong As count'); expect(/3d is in shell 3/.test(await fb()), 'As 15 valence'); await page.fill('.num', '5'); await page.keyboard.press('Enter'); await page.click('#next');
 
   /* ions */
   while (await page.isVisible('.show-next')) await page.click('.show-next');
   await snap('worked-S2'); await page.click('.card-next');
+  expect(!(await page.locator('.stage .diagram').count()) && /3d⁶/.test(await page.locator('.echo.big').textContent()), 'the diagram gives Fe away');
   await page.click('.choice:text-is("3d")'); expect(/natural guess/.test(await fb()), 'Fe prediction'); expect(await page.locator('.arr.leaving').count() === 2, 'two electrons leave'); await snap('Fe'); await page.click('.card-next');
   await page.fill('.cfg', '[Ar] 4s2 3d8'); await page.click('.check'); expect(/4s before 3d/.test(await fb()), 'Zn slip: ' + await fb());
   await page.fill('.cfg', '[Ar] 3d10'); await page.click('.check'); expect(/Now it is right/.test(await fb()), 'Zn'); await snap('Zn');
@@ -109,8 +111,9 @@ const fakeLMS = () => {
       for (const k of plain.replace(/ /g, '').match(/\[\w+\]|./g)) await page.click('.key:text-is("' + k + '")');
       expect((await page.locator('.echo').textContent()).trim() === q.ans, 'echo ' + await page.locator('.echo').textContent());
       await page.click('.check');
-    } else if (q.kind === 'number') { if (miss) { await page.fill('.num', '0'); await page.click('.check'); } await page.fill('.num', q.ans); await page.press('.num', 'Enter'); }
+    } else if (q.kind === 'number') { expect(!(await page.locator('.stage .diagram').count()), 'the diagram gives the count away'); await snap('ask-valence'); if (miss) { await page.fill('.num', '0'); await page.click('.check'); } await page.fill('.num', q.ans); await page.press('.num', 'Enter'); }
     else if (q.kind === 'choice') {
+      if (q.type === 'lose') { expect(!(await page.locator('.stage .diagram').count()), 'the diagram gives the lose question away'); await snap('ask-lose'); }
       if (miss) { await page.locator('.choice').nth((q.right + 1) % 4).click(); await page.click('.submit-answer'); expect(await page.locator('.choice.wrong').count() === 1, 'not struck out'); expect(/Choose again/.test(await fb()), 'choice feedback'); await snap('miss-' + q.type); }
       await page.locator('.choice').nth((q.right + 2) % 4).click(); expect((await page.evaluate((k) => App.state().a[k].r, i)) == null, 'a click graded');
       await page.locator('.choice').nth(q.right).click(); await page.click('.submit-answer');

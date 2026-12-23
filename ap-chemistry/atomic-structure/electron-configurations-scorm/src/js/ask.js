@@ -27,6 +27,18 @@ var Ask = (function () {
     if (q.kind === 'number') return String(q.want);
     return q.want.t === 'shell' ? 'shell ' + q.want.n : q.want.t === 'sub' ? 'the ' + q.want.s + ' subshell' : 'one ' + q.want.s + ' orbital';
   }
+  /* 'Co: 1s2 ... 4s2 3d7' written out in full. Once answered: for an ion, the subshell that empties is struck and the
+     ion is under it; for a count, the highest shell is underlined */
+  function configLine(g, answered) {
+    var line = h('div', null, [h('span', { text: El.get(g.sp.Z).sym + ': ' })]);
+    EC.inOrder(g.atom).forEach(function (s) { line.appendChild(h(answered && g.ion && !g.ion[s] ? 's' : 'span', { class: answered && g.shell === EC.shellOf(s) ? 'top' : '', text: s + EC.sup(g.atom[s]) })); line.appendChild(document.createTextNode(' ')); });
+    return h('div', null, [line, answered && g.ion ? h('div', { text: EC.label(g.sp) + ': ' + EC.text(g.ion) }) : null]);
+  }
+  function leaving(g) {
+    var gone = {};
+    Object.keys(g.atom).forEach(function (s) { if (g.atom[s] > (g.ion[s] || 0)) gone[s] = g.atom[s] - (g.ion[s] || 0); });
+    return { counts: g.ion, gone: gone, Z: g.sp.Z, hl: { t: 'sub', s: EC.outermost(g.atom) } };
+  }
   function partRight(w, p) { return p.t === w.t && (w.t === 'shell' ? p.n === w.n : p.s === w.s); }
   function partText(p) { return p.t === 'shell' ? 'shell ' + p.n : p.t === 'sub' ? p.s + ' subshell' : 'one ' + p.s + ' orbital'; }
 
@@ -40,8 +52,9 @@ var Ask = (function () {
     var nextB = o.next ? h('button', { type: 'button', class: 'primary ask-next', text: o.next.label, hidden: true, onclick: o.next.onClick }) : null;
     var dia = h('div', { class: 'dia' }), cap = h('span', { class: 'hint' });
     var table = Ptable.create({ blocks: o.blocks, pick: q.kind === 'table' ? function (z) { if (st.r) return; sel = z; table.select(z); act.disabled = false; } : null });
+    var given = q.given ? h('div', { class: 'echo big given' }) : null;
     var root = h('div', { class: 'ask', 'data-kind': q.kind, 'data-type': q.type }, [
-      h('section', { class: 'panel work' }, [h('p', { class: 'prompt', text: q.prompt }), q.note ? h('p', { class: 'note', text: q.note }) : null, control,
+      h('section', { class: 'panel work' }, [h('p', { class: 'prompt', text: q.prompt }), given, q.note ? h('p', { class: 'note', text: q.note }) : null, control,
         h('div', { class: 'btnrow' }, [act, showMe, nextB]), fb]),
       h('section', { class: 'panel pic' }, [h('div', { class: 'pic-head' }, [h('b', { text: 'Orbital diagram' }), cap]), dia]),
       h('div', { class: 'panel pic-t' }, [table.el])
@@ -108,6 +121,12 @@ var Ask = (function () {
 
     function figure() {
       if (q.kind === 'write') { live(); return; }
+      /* a configuration to read: no diagram until the first answer, then the electrons leaving */
+      if (given) {
+        given.innerHTML = ''; given.appendChild(configLine(q.given, st.r));
+        if (st.f == null) { dia.innerHTML = ''; dia.appendChild(h('p', { class: 'muted', text: 'Answer from the configuration first. The diagram is drawn after your first answer.' })); return; }
+        paint(st.r ? (q.given.ion ? leaving(q.given) : q.fig) : { counts: q.given.atom, Z: q.given.sp.Z }); return;
+      }
       cap.textContent = q.type === 'find' ? 'the ion’s electrons' : '';
       paint({ counts: q.fig.counts, Z: q.fig.Z, hl: q.fig.hl, sel: q.kind === 'part' ? sel : null,
               pick: q.kind === 'part' && !st.r ? function (p) { sel = p; act.disabled = false; figure(); } : null });
@@ -126,6 +145,7 @@ var Ask = (function () {
     function wrong(ans, msg) {
       first(false, ans);
       st.m = (st.m || 0) + 1;
+      if (given) figure();
       show(msg + (o.graded || q.kind === 'choice' ? '' : ' Try again.'), 'bad');
       if (st.m >= 3 && q.kind !== 'choice') showMe.hidden = false;
       if (o.onSave) o.onSave();
@@ -137,6 +157,7 @@ var Ask = (function () {
       root.classList.add('done');
       buttons.forEach(function (b, i) { b.disabled = true; b.classList.remove('selected'); if (q.choices[i].ok) b.classList.add('right'); });
       if (q.kind === 'table') { table.select(0); table.mark(q.want, 'right'); }
+      if (given) figure();
       if (q.kind === 'part') { sel = sel || { t: q.want.t, n: q.want.t === 'shell' ? q.want.n : undefined, s: q.want.t === 'shell' ? undefined : q.want.s, i: q.want.t === 'orb' ? 0 : undefined }; figure(); }
       show((msg || (st.f ? 'Right. ' : 'Now it is right. ')) + q.why, 'good');
       if (nextB) nextB.hidden = false;
@@ -178,5 +199,5 @@ var Ask = (function () {
     }
     return { destroy: function () {} };
   }
-  return { create: create, answerText: answerText, pretty: pretty };
+  return { create: create, configLine: configLine, leaving: leaving, answerText: answerText, pretty: pretty };
 })();

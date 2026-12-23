@@ -12,15 +12,15 @@ var App = (function () {
 
   /* Bump whenever the steps, the pools or the question types change: a save
      from an older release is then discarded. */
-  var SCHEMA = 2;
+  var SCHEMA = 3;
   var h = UI.h;
 
   var PARTS = ['See the orbitals', 'Shell, subshell, orbital', 'Read the periodic table', 'Ions', 'Graded set', 'Results', 'Extra practice'];
   var STEPS = [
-    { id: 'clouds', part: 1, kind: 'clouds', title: 'See the orbitals', text: 'Where the electrons are: clouds of the hydrogen atom’s orbitals, all drawn at one scale. Not graded.' },
+    { id: 'clouds', part: 1, kind: 'clouds', title: 'See the orbitals', text: 'The hydrogen atom’s orbitals, all drawn at one scale. Not graded.' },
     { id: 'words', part: 2, kind: 'words', title: 'Shell, subshell, orbital', text: 'Three words, three parts of one picture. Not graded.' },
     { id: 'read', part: 3, kind: 'read', title: 'Read the periodic table', text: 'The row gives the shell and the block gives the subshell, so the periodic table gives you the whole sequence. Not graded.' },
-    { id: 'ions', part: 4, kind: 'ions', title: 'Ions', text: 'A negative ion keeps filling. A positive ion loses electrons from its highest shell first. Not graded.' },
+    { id: 'ions', part: 4, kind: 'ions', title: 'Ions', text: 'What happens to the configuration when an atom gains or loses electrons. Not graded.' },
     { id: 'set', part: 5, kind: 'set', title: 'Graded set', text: 'Ten mixed questions with a plain periodic table, like the one on the exam. Your first answer to each counts; a wrong answer is put right before you go on.' },
     { id: 'results', part: 6, kind: 'results', title: 'Results', text: '' },
     { id: 'practice', part: 7, kind: 'practice', title: 'Extra practice', text: 'Optional and not graded. Choose the kinds you want and stop whenever you like.' }
@@ -29,7 +29,7 @@ var App = (function () {
   var VOCAB = [
     ['Shell', 'how far out the electrons are, on average: the number in front. Also called an energy level.'],
     ['Subshell', 'the orbitals of one shape inside a shell: the number and letter, such as 3p. Also called a sublevel.'],
-    ['Orbital', 'a region where up to 2 electrons are likely to be found. An s subshell has 1 orbital, p has 3 and d has 5.'],
+    ['Orbital', 'the region where there is a 90% chance of finding an electron. It holds up to 2 electrons. An s subshell has 1 orbital, p has 3 and d has 5.'],
     ['Electron configuration', 'the list of subshells with the number of electrons in each, in the order of the periodic table.'],
     ['Noble gas form', 'a shorter way to write it: the last noble gas in brackets stands for its electrons.'],
     ['Valence electrons', 'the electrons in the highest shell.'],
@@ -49,6 +49,12 @@ var App = (function () {
   /* ------------------------------------------------------------------ state */
   function newState() { return { v: SCHEMA, seed: Math.floor(Math.random() * 1e9), step: 0, max: 0, done: {}, d: {}, a: [], view: 0, fin: 0, best: 0, att: 1 }; }
   function restore(s) {
+    /* version 2 had other graded questions for the same seed: a new set, with the best score kept */
+    if (s && s.v === 2 && Array.isArray(s.a)) {
+      var n = newState(), pct = 100 * s.a.filter(function (x) { return x && x.f === 1; }).length / Gen.COUNT;
+      n.best = Math.max(+s.best || 0, s.fin ? pct : 0); n.att = (+s.att || 1) + (s.fin ? 1 : 0);
+      return n;
+    }
     if (!s || s.v !== SCHEMA || typeof s.seed !== 'number' || !Array.isArray(s.a)) return null;
     s.done = s.done || {}; s.d = s.d || {};
     return s;

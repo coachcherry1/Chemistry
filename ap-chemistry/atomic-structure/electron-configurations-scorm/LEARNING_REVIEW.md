@@ -1,5 +1,16 @@
 # Learning review: Electron Configurations
 
+## 2026-12-23, v3 (the teacher's review)
+
+- **Novice:** an orbital now has a definition students can see: the 90% region, its boundary drawn, 9 of every 10 dots inside it.
+- **Cognitive science:** the real error, taking the electrons written last, was hidden because the diagram answered the question. It is now
+  asked from the written configuration alone, so the misconception has to be met and put right.
+- **Dual code:** the diagram comes after the first answer as the explanation: 4s² struck out in words and leaving in the picture.
+- **Also, the teacher's answers:** the graded question is always a transition metal, so every student meets the trap; Al, Ga and In stay in the
+  extra practice so that "never the last one" is not a shortcut. Valence and core electrons are counted from the written configuration, the
+  highest shell underlined there and outlined on the diagram afterwards.
+- **Watch:** some valence questions (N, O, F, Al, Si, Cl) have no d electrons, so the 3d slip is met by everyone only with As in the lesson.
+
 ## 2026-12-23, v2 (the orbitals seen first, the teacher's request)
 
 - **Novice:** the clouds come before the three words, so shell = size, subshell = shape and orbital = one cloud have something to

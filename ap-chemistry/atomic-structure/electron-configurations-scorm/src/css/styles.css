@@ -333,3 +333,8 @@ canvas.cloud[tabindex] { cursor: grab; }
 .choices.one { grid-template-columns: minmax(0, 1fr); }
 .sub.s .lit .orb { fill: var(--s); } .sub.p .lit .orb { fill: var(--p); } .sub.p .lit.l1 .orb { fill: var(--p2); } .sub.p .lit.l2 .orb { fill: var(--p3); } .sub.d .lit .orb { fill: var(--d); }
 .lit .orb { stroke: var(--paper); stroke-width: 2; }
+
+/* a configuration to read, not typed */
+.given s, .echo s { color: var(--bad); text-decoration-thickness: 2px; }
+.given { margin: 2px 0 8px; }
+.given .top { color: var(--good); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
