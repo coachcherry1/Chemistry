@@ -1,5 +1,11 @@
 # Learning review: Balancing Equations with Particles
 
+## 2026-12-23, v5 (the teacher: mistakes first, then the biggest problem)
+
+- **Done, fix 4:** the four conservation cards (H₂ + Cl₂, Mg + O₂, H₂O₂, Zn + HCl) no longer come back in the graded
+  equations or picture questions. The validator checks 400 students. Two neutralizations were added to the pool.
+- **Still open:** fixes 1 to 3 and 5 to 7 below.
+
 ## 2026-12-23, v4 as merged (first review; nothing changed yet)
 
 Built before the learning design rule, so reviewed for the first time against the three checks in `CLAUDE.md`. Counts below

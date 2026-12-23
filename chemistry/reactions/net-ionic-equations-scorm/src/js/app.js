@@ -276,7 +276,7 @@ var App = (function () {
       'Complete ionic equation: write every (aq) substance as its ions. The coefficient counts: 3 CaCl₂(aq) is 3 Ca²⁺ + 6 Cl⁻.',
       'A spectator is an ion that is in the solution, unchanged, on both sides. Strike it out on both sides.',
       'The net ionic equation is what is left, in the lowest whole numbers, with states.',
-      'Every strong acid with every strong base: H⁺(aq) + OH⁻(aq) → HOH(l).',
+      'A strong acid with a strong base makes water. When the salt is soluble, that is all that changes: H⁺(aq) + OH⁻(aq) → HOH(l). An insoluble salt forms a solid too.',
       'If no solid and no water form, every ion is a spectator: no reaction.'
     ];
     el.stage.appendChild(h('div', { class: 'grid2' }, [box, panel('Big ideas', null, [h('ul', { class: 'keylist' }, ideas.map(function (t) { return h('li', { text: t }); }))])]));

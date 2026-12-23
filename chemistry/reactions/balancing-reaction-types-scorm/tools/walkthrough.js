@@ -166,6 +166,7 @@ const fakeLMS = () => {
       await page.click('.panel .types .type-btn[data-type="' + t + '"]');
       expect(new RegExp(i === 0 ? 'Not that one' : 'Right').test(await fb()), 'sort ' + i + ': feedback ' + await fb());
       expect(await page.locator('.panel .types .type-btn.right').count() === 1, 'sort ' + i + ': the right type should be shown');
+      expect(await page.locator('.sort-pic .pbox svg').count() === 2, 'sort ' + i + ': the reaction should be drawn after the answer');
       if (i === 7) await snap('sort');
       if (i < sort.length - 1) await page.click('.panel .btnrow .primary');
     }

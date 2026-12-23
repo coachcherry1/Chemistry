@@ -49,7 +49,7 @@ var Gen = (function () {
       p.why = info.kind === 'water'
         ? (info.reacts ? cap(lone) + ' is one of the metals that react with cold water (lithium to sodium on the series), so it takes the place of a hydrogen in HOH.'
                        : cap(lone) + ' does not react with cold water: only the metals from lithium to sodium do. No reaction.')
-        : cap(lone) + ' is ' + (info.reacts ? 'above ' : 'below ') + pushed + ' in the ' + (isHal ? 'halogens' : 'activity series') + ', so it ' +
+        : cap(lone) + ' comes ' + (info.reacts ? 'before ' : 'after ') + pushed + (isHal ? ' in the list of halogens' : ' on the activity series') + ', so it ' +
           (info.reacts ? 'takes its place' : 'cannot take its place: no reaction') + '.';
       /* no states in a single replacement: the teacher writes them only where they matter */
       p.rungs = info.reacts ? ['react', 'products', 'balance'] : ['react'];
@@ -185,20 +185,20 @@ var Gen = (function () {
   }
   function quiz(seed) {
     var rand = UI.rng(seed ^ 0x2545f491), out = [], P = pools();
-    /* which metal replaces N? exactly one of the four is above it */
+    /* which metal replaces N? exactly one of the four comes before it */
     var n = pick(['Al', 'Zn', 'Fe'], rand);
     var above = pick(METALS.filter(function (m) { return Ions.replaces(m, n); }), rand);
     var below = UI.shuffle(METALS.filter(function (m) { return m !== n && !Ions.replaces(m, n); }), rand).slice(0, 3);
     out.push(finish({ id: 'q-series', kind: 'series', target: n,
       stem: 'Which of these metals will replace ' + elName(n) + ' from a solution of one of its compounds?',
-      why: cap(elName(above)) + ' is above ' + elName(n) + ' in the activity series. ' + below.map(function (m) { return cap(elName(m)); }).join(', ') + ' are below it.'
+      why: cap(elName(above)) + ' comes before ' + elName(n) + ' on the activity series. ' + below.map(function (m) { return cap(elName(m)); }).join(', ') + ' come after it.'
     }, cap(elName(above)), below.map(function (m) { return cap(elName(m)); }), rand));
     /* which metal does not react with an acid? */
     var inert = pick(['Cu', 'Ag'], rand);
     var active = UI.shuffle(METALS.filter(function (m) { return Ions.replaces(m, 'H') && m !== 'Pb'; }), rand).slice(0, 3);
     out.push(finish({ id: 'q-acid', kind: 'acid',
       stem: 'Which of these metals will NOT react with hydrochloric acid, HCl?',
-      why: cap(elName(inert)) + ' is below hydrogen in the activity series, so it cannot replace the hydrogen of an acid. The others are above hydrogen.'
+      why: cap(elName(inert)) + ' comes after hydrogen on the activity series, so it cannot replace the hydrogen of an acid. The others come before hydrogen.'
     }, cap(elName(inert)), active.map(function (m) { return cap(elName(m)); }), rand));
     /* which compound is insoluble? */
     var all = Object.keys(Ions.BY).filter(function (f) { return Ions.BY[f].cat !== 'H' && DR_CATS.indexOf(Ions.BY[f].cat) >= 0; });

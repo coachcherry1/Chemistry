@@ -1,5 +1,14 @@
 # Learning review: Predicting Products
 
+## 2026-12-23, v5 (the teacher: mistakes first, then the biggest problem)
+
+- **Done, fix 1:** a metal comes "before" or "after" another on the series, everywhere. The validator fails on "above" and "below".
+- **Done, fix 4:** a new step just before the graded part asks six rules from memory with the tables put away. A wrong
+  choice is struck out with its reason and the student tries again. In the graded part the note on how to use the series is gone
+  from beside the table. The solubility table never had one.
+- **Also:** diatomic is now explained where it first appears (part of fix 3).
+- **Still open:** fixes 2 and 5 to 10 below. Some graded steps still carry a line of help in the question itself.
+
 ## 2026-12-23, v4 as merged (first review; nothing changed yet)
 
 Built before the learning design rule, so reviewed for the first time against the three checks in `CLAUDE.md`.

@@ -127,9 +127,7 @@ var Steps = (function () {
 
   /* -------------------------------------------------------------- conserved */
 
-  var CARDS = [
-    { rx: 'hcl', c: [1, 1, 2] }, { rx: 'mgo', c: [1, 1, 1] }, { rx: 'peroxide', c: [2, 2, 1] }, { rx: 'znhcl', c: [1, 1, 1, 1] }
-  ];
+  var CARDS = Gen.LESSON.cards;
 
   function conserved(host, st, cb) {
     st.a = st.a || [];
@@ -185,7 +183,7 @@ var Steps = (function () {
 
   /* ------------------------------------------------- the six types (package 2) */
 
-  var EXAMPLES = { S: 'mgo', D: 'electrolysis', SR: 'znhcl', DR: 'pbi2', C: 'methane', N: 'caoh2hcl' };
+  var EXAMPLES = Gen.LESSON.examples;
   var RULES3 = [
     'One product: synthesis. One reactant: decomposition. Count the substances first.',
     'An acid with a base makes a salt and water (HOH). The partners trade, but it is called a neutralization, not a double replacement.',
@@ -232,7 +230,7 @@ var Steps = (function () {
   /* classify eight reactions, one at a time; answered on the click, not graded.
      The equations are shown without coefficients: the type does not depend on
      them, and nitroglycerin is still to be balanced in the graded part. */
-  var SORT = ['kclo3', 'cl2ki', 'cuo', 'baso4', 'propane', 'h3po4naoh', 'hno3', 'nitroglycerin'];
+  var SORT = Gen.LESSON.sort;
 
   function sort(host, st, cb) {
     st.a = st.a || [];
@@ -246,7 +244,13 @@ var Steps = (function () {
       function explain(ok) {
         fb.textContent = (ok ? 'Right. ' : 'Not that one. ') + Chem.TYPES[r.type].name + ': ' + Chem.TYPES[r.type].clue;
         fb.className = 'fb show ' + (ok ? 'good' : 'bad');
+        /* the reaction as particles: one of each substance, since nothing is balanced here
+           (and nitroglycerin's coefficients are not given away) */
+        pic.innerHTML = '';
+        pic.appendChild(h('p', { class: 'muted sort-note', text: 'One particle of each substance. The equation is not balanced yet, but the type already shows.' }));
+        pic.appendChild(Bench.picture(Bench.items(r, r.l.concat(r.r).map(function () { return 1; })), { tally: false, h: 120, w: 440 }));
       }
+      var pic = h('div', { class: 'sort-pic' });
       var tiles = h('div', { class: 'types', role: 'group', 'aria-label': 'Type of reaction' }, Chem.TYPE_ORDER.map(function (t) {
         return h('button', { type: 'button', class: 'type-btn', 'data-type': t, disabled: answered, text: Chem.TYPES[t].name, onclick: function (ev) {
           st.a[i] = t === r.type ? 1 : 0;
@@ -264,7 +268,7 @@ var Steps = (function () {
       }
       box.appendChild(panel('Reaction ' + (i + 1) + ' of ' + SORT.length, 'not graded', [
         h('p', { class: 'pic-eq', text: Chem.equation(r) }),
-        h('p', { class: 'prompt', text: 'What type of reaction is this?' }), tiles, fb, h('div', { class: 'btnrow' }, [nextBtn])]));
+        h('p', { class: 'prompt', text: 'What type of reaction is this?' }), tiles, fb, h('div', { class: 'btnrow' }, [nextBtn]), pic]));
     }
     var first = 0;
     while (first < SORT.length - 1 && st.a[first] != null) first++;

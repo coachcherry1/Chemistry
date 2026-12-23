@@ -50,6 +50,8 @@ const srcText = OWN.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
 [/slightly soluble/i, /electrolyte/i, /H₂O/, /H3O\+|H₃O|hydronium/i, /CH3COOH|acetic acid/i, /\bHF\b/, /H2CO3|H3PO4|NH3\b/, /spontaneous/i].forEach((re) => {
   if (re.test(srcText)) fail('banned word or formula in src/: ' + re);
 });
+/* Ba(OH)2 + H2SO4 breaks it: the net ionic equation is H+ + OH- -> HOH only when the salt is soluble */
+if (/every strong acid|every strong base/i.test(srcText)) fail('the acid and base rule needs "when the salt is soluble"');
 const html = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8');
 if (/(src|href)="\//.test(html)) fail('index.html has an absolute path');
 const manifest = fs.readFileSync(path.join(SRC, 'imsmanifest.xml'), 'utf8');

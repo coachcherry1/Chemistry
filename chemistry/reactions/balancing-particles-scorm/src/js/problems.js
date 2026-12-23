@@ -21,9 +21,24 @@ var Gen = (function () {
   var QUIZ = CLASSIFY ? 4 : 6;
   var CORE = 'nitroglycerin';                    /* classifying package: every student's last reaction (the teacher's) */
 
+  /* Every reaction a lesson step shows without a full bench (those are tagged
+     lesson in reactions.js): the conservation pictures, or the type cards and
+     the sort. None comes back as a graded reaction or a graded picture (the
+     teacher: meeting a lesson reaction again teaches nothing). steps.js takes
+     its reactions from here. Nitroglycerin is the one exception: it is sorted,
+     not balanced, and is every student's last reaction. */
+  var LESSON = {
+    cards: [{ rx: 'hcl', c: [1, 1, 2] }, { rx: 'mgo', c: [1, 1, 1] }, { rx: 'peroxide', c: [2, 2, 1] }, { rx: 'znhcl', c: [1, 1, 1, 1] }],
+    examples: { S: 'mgo', D: 'electrolysis', SR: 'znhcl', DR: 'pbi2', C: 'methane', N: 'caoh2hcl' },
+    sort: ['kclo3', 'cl2ki', 'cuo', 'baso4', 'propane', 'h3po4naoh', 'hno3', 'nitroglycerin']
+  };
+  var SEEN = CLASSIFY ? LESSON.sort.concat(Object.keys(LESSON.examples).map(function (t) { return LESSON.examples[t]; }))
+                      : LESSON.cards.map(function (c) { return c.rx; });
+  function fresh(r) { return !r.lesson && SEEN.indexOf(r.id) < 0; }
+
   function pick(list, rand) { return list[Math.floor(rand() * list.length)]; }
   function pool(level) {
-    return Rx.REACTIONS.filter(function (r) { return r.level === level && !r.lesson && !r.big; });
+    return Rx.REACTIONS.filter(function (r) { return r.level === level && fresh(r) && !r.big; });
   }
   function sig(r) { return r.l.length + '>' + r.r.length + ':' + Chem.balance(r).join(','); }
 
@@ -31,7 +46,7 @@ var Gen = (function () {
      one of each of the six types, easiest first, and the decomposition of
      nitroglycerin last for everyone. */
   function typedPool() {
-    return Rx.REACTIONS.filter(function (r) { return r.type && !r.lesson && r.id !== CORE; });
+    return Rx.REACTIONS.filter(function (r) { return r.type && fresh(r) && r.id !== CORE; });
   }
   function setTypes(seed) {
     var rand = UI.rng(seed ^ 0x5bd1e995), all = UI.shuffle(typedPool(), rand), got = [], n = {};
@@ -100,7 +115,7 @@ var Gen = (function () {
   function small() {
     return Rx.REACTIONS.filter(function (r) {
       var c = Chem.balance(r);
-      return !r.big && r.level < 3 && c.reduce(function (a, b) { return a + b; }, 0) <= 7 && Chem.elements(r).length <= 3;
+      return !r.big && SEEN.indexOf(r.id) < 0 && r.level < 3 && c.reduce(function (a, b) { return a + b; }, 0) <= 7 && Chem.elements(r).length <= 3;
     });
   }
 
@@ -235,12 +250,12 @@ var Gen = (function () {
     { id: 't-neutral', type: 'N', stem: 'HCl + NaOH → NaCl + HOH: the partners trade places. What is this reaction called in this class?',
       c: ['Neutralization', 'Double replacement', 'Single replacement', 'Decomposition'],
       why: 'An acid and a base make a salt and water. The partners do trade, but acid + base gets its own name: neutralization.' },
-    { id: 't-burn', type: 'S', stem: '2 Mg + O₂ → 2 MgO: magnesium burns with a bright flame. What type of reaction is it?',
+    { id: 't-burn', type: 'S', stem: '2 Sr + O₂ → 2 SrO: strontium burns with a red flame. What type of reaction is it?',
       c: ['Synthesis', 'Combustion', 'Decomposition', 'Single replacement'],
       why: 'There is only one product, so it is a synthesis. Combustion is kept for a compound of carbon and hydrogen making CO₂ and H₂O.' },
-    { id: 't-nitro', type: 'D', stem: 'C₃H₅(NO₃)₃ → CO₂ + H₂O + N₂ + O₂ (not balanced yet) makes CO₂ and H₂O. What type of reaction is it?',
+    { id: 't-soda', type: 'D', stem: '2 NaHCO₃ → Na₂CO₃ + H₂O + CO₂: baking soda is heated and makes CO₂ and H₂O. What type of reaction is it?',
       c: ['Decomposition', 'Combustion', 'Double replacement', 'Single replacement'],
-      why: 'There is only one reactant, so it is a decomposition. Nothing reacts with O₂ here: oxygen is a product.' },
+      why: 'There is only one reactant, so it is a decomposition. Nothing reacts with O₂ here, so it is not a combustion.' },
     { id: 't-one-product', type: 'S', stem: 'What does every synthesis reaction have?',
       c: ['One product', 'Two elements as the reactants', 'Oxygen as one of the reactants', 'A product that is a solid'],
       why: 'Synthesis: however many reactants, and whether they are elements or compounds, they join into one product.' },
@@ -276,7 +291,7 @@ var Gen = (function () {
     return (quizCache[seed] = out);
   }
 
-  return { PLAN: PLAN, QUIZ: QUIZ, CLASSIFY: CLASSIFY, CORE: CORE, typedPool: typedPool, TYPE_RULES: TYPE_RULES, COUNT: PLAN.reduce(function (t, p) { return t + p[1]; }, 0), set: set, quiz: quiz, pool: pool,
+  return { PLAN: PLAN, QUIZ: QUIZ, CLASSIFY: CLASSIFY, CORE: CORE, typedPool: typedPool, TYPE_RULES: TYPE_RULES, LESSON: LESSON, SEEN: SEEN, COUNT: PLAN.reduce(function (t, p) { return t + p[1]; }, 0), set: set, quiz: quiz, pool: pool,
            RULES: RULES, ionList: ionList, COUNT_PLAIN: COUNT_PLAIN, COUNT_BRACKET: COUNT_BRACKET, countQ: countQ, small: small };
 })();
 

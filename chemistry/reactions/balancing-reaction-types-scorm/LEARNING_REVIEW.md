@@ -1,5 +1,14 @@
 # Learning review: Balancing and Reaction Types
 
+## 2026-12-23, v2 (the teacher: mistakes first, then the biggest problem)
+
+- **Done, fix 4:** no card or sort reaction comes back in the graded part, except nitroglycerin, which every student still
+  balances last. The two close calls already answered in the lesson are now strontium burning and baking soda heated.
+- **Done, fix 8:** every sort reaction is drawn after the answer, one particle of each substance, since it is not balanced yet.
+- **What is weaker now:** fewer reactions to draw from (44, not 54), so a retake repeats more. Two neutralizations were
+  added so that type still varies.
+- **Still open:** fixes 1 to 3, 5 to 7 and 9 below.
+
 ## 2026-12-23, v1 as merged (first review; nothing changed yet)
 
 Built before the learning design rule, so reviewed for the first time against the three checks in `CLAUDE.md`. Counts below

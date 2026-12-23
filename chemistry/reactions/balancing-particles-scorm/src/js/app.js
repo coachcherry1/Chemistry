@@ -25,7 +25,7 @@ var App = (function () {
 
   /* Bump whenever the steps, the pools or a reaction change: a save from an
      older release is then discarded. */
-  var SCHEMA = 4;
+  var SCHEMA = 5;
 
   var h = UI.h;
 

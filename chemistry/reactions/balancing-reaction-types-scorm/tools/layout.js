@@ -115,6 +115,11 @@ const shots = process.env.SHOTS;
         }
       } else if (v.kind === 'sort') {
         await fits(v, 'card', ['.panel .pic-eq', '.panel .type-btn'], '.stage .panel');
+        for (let k = 0; k < 8; k++) {
+          await page.locator('.panel .type-btn').first().click();
+          await fits(v, 'answered-' + (k + 1), ['.panel .pic-eq', '.panel .type-btn', '.panel .fb.show', '.sort-pic .pbox'], '.stage .panel');
+          if (k < 7) await page.click('.panel .btnrow .primary');
+        }
       } else if (v.kind === 'conserved') {
         await fits(v, 'picture', ['.panel .pbox', '.panel .tile'], '.stage .panel');
       } else if (v.kind === 'change') {

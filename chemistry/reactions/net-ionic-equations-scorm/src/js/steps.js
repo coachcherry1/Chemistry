@@ -153,7 +153,7 @@ var Steps = (function () {
         { t: 'Water, HOH', ok: 1, fb: 'Yes. A hydrogen ion and a hydroxide ion make HOH, water: H⁺(aq) + OH⁻(aq) → HOH(l).' },
         { t: 'A solid that sinks', fb: 'NaCl is soluble, so no solid forms. H⁺ and OH⁻ become water, HOH.' },
         { t: 'Nothing: they stay ions', fb: 'H⁺ and OH⁻ do not stay apart: they make water, HOH, a liquid.' }],
-      done: 'Every strong acid with every strong base: H⁺(aq) + OH⁻(aq) → HOH(l). Na⁺ and Cl⁻ are spectators.' },
+      done: 'A strong acid with a strong base makes water. NaCl is soluble, so Na⁺ and Cl⁻ are spectators and the water is all that changes: H⁺(aq) + OH⁻(aq) → HOH(l).' },
     none: { l: Gen.LESSON.none, title: 'Potassium chloride + sodium nitrate',
       q: 'Potassium chloride solution is poured into sodium nitrate solution. Trading partners would make NaCl and KNO₃. What will you see?',
       choices: [

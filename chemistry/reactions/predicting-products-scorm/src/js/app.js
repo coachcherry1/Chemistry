@@ -17,7 +17,7 @@ var App = (function () {
 
   /* Bump whenever the steps, the pools or the handout data change: a save
      from an older release is then discarded. */
-  var SCHEMA = 4;
+  var SCHEMA = 5;
 
   var h = UI.h;
 
@@ -33,7 +33,7 @@ var App = (function () {
       text: 'Work down the steps: will it react, what forms, and balance. The new compound is made of ions, so its formula comes from their ' +
             'charges, not from the old formula. (No state symbols here: they do not matter in a single replacement.) Not graded.' },
     { id: 'sr2', part: 1, kind: 'ladder', l: Gen.LESSON.sr2, title: 'Predict the products: a metal and an acid',
-      text: 'A metal above hydrogen replaces the hydrogen of an acid. Hydrogen on its own is a diatomic gas. Not graded.' },
+      text: 'A metal that comes before hydrogen on the series replaces the hydrogen of an acid. Hydrogen on its own is diatomic: its atoms go in pairs, H₂. Not graded.' },
     { id: 'sol', part: 2, kind: 'sol', title: 'Reading the solubility rules',
       text: 'In a double replacement the states matter. A dissolved compound is written (aq); one that does not dissolve is a solid, (s). Find the negative ion in the rules, then check ' +
             'whether the positive ion is listed as an exception. Not graded.' },
@@ -43,6 +43,8 @@ var App = (function () {
       text: 'Trade the partners and build both possible products, look up their states, then decide whether anything happens. Not graded.' },
     { id: 'dr2', part: 2, kind: 'ladder', l: Gen.LESSON.dr2, title: 'Predict the products: or does it?',
       text: 'Same steps. Be ready for either answer. Not graded.' },
+    { id: 'rules', part: 3, kind: 'rules', title: 'The rules from memory',
+      text: 'On a test you get the tables, but not how to use them. So first, with the tables put away: how do you use them? Not graded.' },
     { id: 'quiz', part: 3, kind: 'quiz', title: 'Graded questions',
       text: Gen.QUIZ + ' questions. Click a choice to select it (you can change it), then press Submit answer. Your first Submit counts.' },
     { id: 'set', part: 3, kind: 'set', title: 'Graded problems',
@@ -165,7 +167,7 @@ var App = (function () {
 
   var RENDER = {};
   function cbFor() { return { save: persist, say: say, complete: function (msg, kind) { complete(msg, kind); } }; }
-  ['willit', 'plate', 'sol', 'mix'].forEach(function (name) {
+  ['willit', 'plate', 'sol', 'mix', 'rules'].forEach(function (name) {
     RENDER[name] = function (s) {
       var st = state.d[s.id] || (state.d[s.id] = {});
       var r = Steps[name](el.stage, st, cbFor());
@@ -327,7 +329,7 @@ var App = (function () {
         h('li', null, [h('b', { text: 'Single replacement: ' }), 'the activity series says whether a lone element can take another\'s place.']),
         h('li', null, [h('b', { text: 'Double replacement: ' }), 'the solubility rules say whether trading partners makes a solid.'])
       ]),
-      h('p', { text: 'Both tables stay beside your work the whole time. The lesson comes first and is not graded. Then ' + Gen.QUIZ +
+      h('p', { text: 'Both tables stay beside your work; in the graded part you use them from memory, without the notes on how. The lesson comes first and is not graded. Then ' + Gen.QUIZ +
                      ' graded questions and ' + Gen.COUNT + ' graded problems: your first answer to each step counts. About ' + CONFIG.minutes +
                      ' minutes. Your progress is saved if you leave.' }),
       h('p', { class: 'screen-note', text: 'Everything works with a mouse, a touch screen or the keyboard (Tab between buttons, Enter or Space to press).' })

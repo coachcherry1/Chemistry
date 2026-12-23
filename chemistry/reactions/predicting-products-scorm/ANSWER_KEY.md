@@ -44,14 +44,14 @@ There is no "slightly soluble": what a novice would see as a solid is insoluble,
 
 **Reading the activity series**
 
-1. Zn + CuSO₄ → ZnSO₄ + Cu. Zinc is above copper in the activity series, so it takes its place.
-2. Cu + MgCl₂ → no reaction. Copper is below magnesium in the activity series, so it cannot take its place: no reaction.
-3. Mg + 2 HCl → MgCl₂ + H₂. Magnesium is above hydrogen in the activity series, so it takes its place.
-4. Ag + HCl → no reaction. Silver is below hydrogen in the activity series, so it cannot take its place: no reaction.
+1. Zn + CuSO₄ → ZnSO₄ + Cu. Zinc comes before copper on the activity series, so it takes its place.
+2. Cu + MgCl₂ → no reaction. Copper comes after magnesium on the activity series, so it cannot take its place: no reaction.
+3. Mg + 2 HCl → MgCl₂ + H₂. Magnesium comes before hydrogen on the activity series, so it takes its place.
+4. Ag + HCl → no reaction. Silver comes after hydrogen on the activity series, so it cannot take its place: no reaction.
 5. 2 Na + 2 HOH → 2 NaOH + H₂. Sodium is one of the metals that react with cold water (lithium to sodium on the series), so it takes the place of a hydrogen in HOH.
 6. Zn + HOH → no reaction. Zinc does not react with cold water: only the metals from lithium to sodium do. No reaction.
-7. Cl₂ + 2 NaBr → 2 NaCl + Br₂. Chlorine is above bromine in the halogens, so it takes its place.
-8. I₂ + KCl → no reaction. Iodine is below chlorine in the halogens, so it cannot take its place: no reaction.
+7. Cl₂ + 2 NaBr → 2 NaCl + Br₂. Chlorine comes before bromine in the list of halogens, so it takes its place.
+8. I₂ + KCl → no reaction. Iodine comes after chlorine in the list of halogens, so it cannot take its place: no reaction.
 
 **Reading the solubility rules**
 
@@ -66,8 +66,8 @@ There is no "slightly soluble": what a novice would see as a solid is insoluble,
 
 **Worked problems**
 
-- Predict the products: a metal and a salt: 2 Al + 3 CuCl₂ → 2 AlCl₃ + 3 Cu. Aluminum is above copper in the activity series, so it takes its place.
-- Predict the products: a metal and an acid: Mg + 2 HCl → MgCl₂ + H₂. Magnesium is above hydrogen in the activity series, so it takes its place.
+- Predict the products: a metal and a salt: 2 Al + 3 CuCl₂ → 2 AlCl₃ + 3 Cu. Aluminum comes before copper on the activity series, so it takes its place.
+- Predict the products: a metal and an acid: Mg + 2 HCl → MgCl₂ + H₂. Magnesium comes before hydrogen on the activity series, so it takes its place.
 - Predict the products: a solid forms: Pb(NO₃)₂(aq) + 2 KI(aq) → PbI₂(s) + 2 KNO₃(aq). Lead(II) iodide, PbI₂, is insoluble: a solid forms, so there is a reaction.
 - Predict the products: or does it?: NaCl(aq) + KNO₃(aq) → no reaction. Both possible products, NaNO₃ and KCl, are soluble. Nothing leaves the solution: no reaction.
 
@@ -375,10 +375,19 @@ There is no "slightly soluble": what a novice would see as a solid is insoluble,
 
 Ag₂CO₃, Ag₂S, Ag₂SO₄, Ag₃PO₄, AgBr, AgCl, AgI, Al(OH)₃, AlPO₄, Ba₃(PO₄)₂, BaCO₃, BaSO₄, Ca(OH)₂, Ca₃(PO₄)₂, CaCO₃, CaSO₄, Cu(OH)₂, Cu₃(PO₄)₂, CuCO₃, CuS, Fe(OH)₂, Fe₃(PO₄)₂, FeCO₃, FeS, Mg(OH)₂, Mg₃(PO₄)₂, MgCO₃, Pb(OH)₂, Pb₃(PO₄)₂, PbBr₂, PbCO₃, PbCl₂, PbI₂, PbS, PbSO₄, Sr(OH)₂, Sr₃(PO₄)₂, SrCO₃, SrSO₄, Zn(OH)₂, Zn₃(PO₄)₂, ZnCO₃, ZnS.
 
+## The rules from memory (not graded, no tables on screen)
+
+1. A lone element replaces an element in a compound only if, on the activity series, it comes ... **before that element**
+2. Which metals replace the hydrogen of an acid? **the ones before hydrogen**
+3. How do you find the two possible products of a double replacement? **the positive ions trade partners**
+4. Where do the subscripts of a new compound come from? **the charges of its ions**
+5. You look up a product in the solubility rules. What do you do first? **find its negative ion, then check the exceptions**
+6. When does a double replacement happen? **when at least one product is insoluble**
+
 ## Graded questions
 
-1. Which of four metals will replace aluminum, zinc or iron: the one above it in the series.
-2. Which of four metals will not react with hydrochloric acid: copper or silver (below hydrogen).
+1. Which of four metals will replace aluminum, zinc or iron: the one that comes before it on the series.
+2. Which of four metals will not react with hydrochloric acid: copper or silver (they come after hydrogen).
 3. Which of four compounds is insoluble: by the rules.
 4. Which of four pairs of solutions gives no reaction: the pair whose two products are both soluble.
 

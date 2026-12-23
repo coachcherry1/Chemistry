@@ -16,14 +16,15 @@ var Ref = (function () {
     return h('span', { class: 'ion' }, [Chem.pretty(sym), h('sup', { text: SUP[q] + sign })]);
   }
 
-  function series() {
+  /* plain: only how the two columns run, without the rule for using them (the graded part) */
+  function series(plain) {
     var list = h('ol', { class: 'series' }, Ions.SERIES.map(function (m) {
       return h('li', { class: (m[0] === 'H' ? 'hyd' : 'tier-' + Ions.tier(m[0])), title: m[1] }, [
         h('b', { text: m[0] === 'H' ? 'H₂' : m[0] }), h('span', { class: 'series-n', text: ' ' + m[1] }), h('span', { class: 'series-i' }, [ion(m[0], m[2], '+')])
       ]);
     }));
     return h('div', { class: 'ref-series' }, [
-      h('p', { class: 'ref-note', text: 'Most active first: read down the left column, then down the right. An element replaces any element AFTER it.' }),
+      h('p', { class: 'ref-note', text: 'Most active first: read down the left column, then down the right.' + (plain ? '' : ' An element replaces any element AFTER it.') }),
       list,
       h('ul', { class: 'tier-key' }, Ions.TIERS.map(function (t) {
         var first = t.key === 'water' ? 'Li' : Ions.SERIES[Ions.rank(Ions.TIERS[Ions.TIERS.indexOf(t) - 1].last) + (t.key === 'none' ? 2 : 1)][0];
@@ -64,12 +65,12 @@ var Ref = (function () {
     ]);
   }
 
-  function panel(which) {
+  function panel(which, plain) {
     var body = h('div', { class: 'ref-body' });
     var tabs = {};
     function show(k) {
       body.innerHTML = '';
-      body.appendChild(k === 'series' ? series() : table(false));
+      body.appendChild(k === 'series' ? series(plain) : table(false));
       Object.keys(tabs).forEach(function (x) { tabs[x].setAttribute('aria-pressed', x === k ? 'true' : 'false'); tabs[x].classList.toggle('selected', x === k); });
     }
     tabs.series = h('button', { type: 'button', class: 'ref-tab', text: 'Activity series', onclick: function () { show('series'); } });

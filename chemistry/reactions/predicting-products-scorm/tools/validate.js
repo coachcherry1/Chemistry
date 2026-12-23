@@ -206,6 +206,14 @@ ok(Steps.WILLIT.filter((w) => Gen.make(w[0], w[1]).reacts).length === 4 && Steps
 ok(Steps.SOL.filter((f) => Ions.state(f) === 's').length === 4 && Steps.SOL.length === 8 && Steps.SOL.every((f) => Ions.BY[f]), 'soluble or not: four of each');
 ok(App.STEPS[App.STEPS.length - 1].kind === 'results' && App.PARTS.length === 4, 'results last');
 
+/* the series is in two columns on screen, so a place on it is never "above" or "below" */
+const words = ['app.js', 'steps.js', 'problems.js', 'ladder.js', 'ref.js'].map((f) => fs.readFileSync(path.join(SRC, 'js', f), 'utf8')).join('').replace(/\/\*[\s\S]*?\*\//g, '');
+ok(!/\b(is|are|metal|one) (above|below)\b|'(above|below) '/.test(words), 'say before or after on the series, not above or below');
+Gen.LESSON.willit.forEach((w) => { const q = Gen.make(w[0], w[1]); ok(q.sub === 'water' || (q.why.indexOf(' comes before ') > 0) === q.reacts, q.id + ': the reason'); });
+/* the rules from memory: one right choice, feedback for each */
+ok(Steps.RULES.length === 6 && Steps.RULES.every((r) => r.c.length === 3 && r.c.filter((c) => c.ok).length === 1 && r.c.every((c) => c.fb && c.t)), 'the rules from memory');
+ok(App.STEPS.map((s) => s.id).indexOf('rules') === App.STEPS.map((s) => s.id).indexOf('quiz') - 1, 'the rules come just before the graded part');
+
 /* ----------------------------------------------------------- graded work */
 const seen = {};
 for (let seed = 1; seed <= 400; seed++) {

@@ -7,7 +7,7 @@ done package 1, `../balancing-particles-scorm/`, first. The two packages share o
 **Web version:** https://coachcherry1.github.io/Chemistry/chemistry/reactions/balancing-reaction-types-scorm/src/index.html
 (works once this branch is merged into `main`)
 
-**Upload to Schoology:** `dist/balancing-reaction-types-v1.zip`
+**Upload to Schoology:** `dist/balancing-reaction-types-v2.zip`
 
 ## What students do
 
@@ -17,7 +17,7 @@ the inventory down the centre, and six type buttons. One Check judges the coeffi
 | Part | Steps | Graded |
 | --- | --- | --- |
 | 1 Balancing recap | Iron and oxygen (type the inventory, then balance); NaOH + H₂SO₄ with water as HOH | no |
-| 2 The six types | A card for each type (general form, what gives it away, an example as particles) beside the three rules for close calls; then eight reactions to classify | no |
+| 2 The six types | A card for each type (general form, what gives it away, an example as particles) beside the three rules for close calls; then eight reactions to classify, each drawn as particles after the answer | no |
 | 3 Balance and classify | P₄O₁₀ + H₂O → H₃PO₄ and CH₄ + O₂: balance and choose the type, one Check for both | no |
 | 4 Graded | 4 questions on the types (select, then Submit answer), then 10 reactions | yes |
 | 5 Results | Score, every reaction with its type, a new attempt | |
@@ -39,6 +39,7 @@ Synthesis (A + B → AB), decomposition (AB → A + B), single replacement (A + 
 - **Reactions:** clicking a type only selects it. The first Check counts for both items; a Check with no type chosen, or
   with an empty coefficient, is not counted. After a miss the student keeps going until both are right (Show me after
   three misses).
+- **No card or sort reaction is graded**, except nitroglycerin.
 - **Every student's set** has all six types, easiest first, and ends with the **decomposition of nitroglycerin**
   (4 C₃H₅(NO₃)₃ → 12 CO₂ + 10 H₂O + 6 N₂ + O₂). Its coefficients are never shown before that.
 - Retakes give a new set (nitroglycerin stays); the gradebook keeps the best score. Progress is saved in `cmi.suspend_data`.

@@ -106,6 +106,10 @@ const shots = process.env.SHOTS;
         await fits(v, 'played', ['.ladder .scene-svg', '.ladder .scene-play', '.ladder .scene-cap', '.ladder .ladder-next'], '.ladder .final-eq');
       } else if (v.kind === 'willit' || v.kind === 'sol') {
         await fits(v, 'card', ['.panel .pic-eq', '.panel .tile', '.ref .ref-body'], '.ladder');
+      } else if (v.kind === 'rules') {
+        await fits(v, 'rule', ['.rules-card .prompt', '.rules-card .choice'], '.rules-card');
+        await page.locator('.rules-card .choice').first().click();
+        await fits(v, 'answered', ['.rules-card .choice', '.rules-card .fb.show'], '.rules-card');
       } else if (v.kind === 'quiz') {
         for (let k = 0; k < 4; k++) {
           await fits(v, 'question-' + (k + 1), ['.quiz .prompt', '.quiz .choice', '.quiz .submit-answer', '.ref .ref-body'], '.ladder');

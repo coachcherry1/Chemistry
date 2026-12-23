@@ -37,7 +37,7 @@ var Ladder = (function () {
   function create(host, p, work, opts) {
     opts = opts || {};
     work.i = work.i || 0; work.g = work.g || {}; work.n = work.n || {}; work.v = work.v || {};
-    var ref = Ref.panel(p.kind === 'sr' ? 'series' : 'table');
+    var ref = Ref.panel(p.kind === 'sr' ? 'series' : 'table', opts.graded);
     var strip = h('ol', { class: 'rungs' });
     var done = h('div', { class: 'rung-done' });
     var area = h('div', { class: 'rung-area' });

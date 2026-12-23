@@ -330,3 +330,5 @@ input.coef.inv-in { width: 34px; height: 24px; font-size: 1rem; border: 1.5px so
 .eq-side.tight input.coef { width: 30px; }
 .eq-side.tight .formula { font-size: 1.12rem; }
 .eq-side.tight .term { gap: 3px; }
+
+.sort-note { margin: 6px 0 2px; font-size: 0.8rem; text-align: center; }

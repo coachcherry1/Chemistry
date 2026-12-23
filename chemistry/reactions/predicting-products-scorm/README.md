@@ -6,7 +6,7 @@ the two balancing packages first.
 **Web version:** https://coachcherry1.github.io/Chemistry/chemistry/reactions/predicting-products-scorm/src/index.html
 (works once this branch is merged into `main`)
 
-**Upload to Schoology:** `dist/predicting-products-v4.zip`
+**Upload to Schoology:** `dist/predicting-products-v5.zip`
 
 ## What students do
 
@@ -25,7 +25,7 @@ question. The same data makes two printable sheets in `../reference-sheet/`: the
 | --- | --- | --- |
 | 1 Single replacement | Reading the series (eight pairs, two of them a metal in cold water); zinc in copper(II) sulfate and copper in zinc sulfate as particle animations, after a prediction; Al + CuCl₂ and Mg + HCl worked step by step | no |
 | 2 Double replacement | Reading the rules (eight compounds); AgNO₃ + NaCl and NaCl + KNO₃ as animations, after a prediction; Pb(NO₃)₂ + KI and NaCl + KNO₃ worked step by step | no |
-| 3 Graded | 4 questions (select, then Submit answer), then 10 problems | yes |
+| 3 Graded | Six rules from memory, with the tables put away (not graded); then 4 questions (select, then Submit answer), then 10 problems | yes |
 | 4 Results | Score by kind of step, every problem with its equation and reason, a new attempt | |
 
 ## A problem, step by step
@@ -81,7 +81,7 @@ The teacher asked for the handout to be made more accurate. What changed from th
 
 ## Teacher links
 
-- `src/index.html?step=<id or number>` opens one step (ids: willit, plate, sr1, sr2, sol, mix, dr1, dr2, quiz, set, results).
+- `src/index.html?step=<id or number>` opens one step (ids: willit, plate, sr1, sr2, sol, mix, dr1, dr2, rules, quiz, set, results).
 - `?step=set&seed=<n>&problem=<1 to 10>&rung=<n>` opens one graded problem of one student's set at one step; `&done` in
   place of `&rung=<n>` opens it finished, with its animation.
 - `ANSWER_KEY.md` has the reference tables, every single replacement in the pools and the solids the double replacements make.

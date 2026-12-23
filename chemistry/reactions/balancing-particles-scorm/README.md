@@ -7,7 +7,7 @@ in both, and each validator fails if they differ, so a fix goes into both.
 **Web version:** https://coachcherry1.github.io/Chemistry/chemistry/reactions/balancing-particles-scorm/src/index.html
 (works once this branch is merged into `main`)
 
-**Upload to Schoology:** `dist/balancing-particles-v4.zip`
+**Upload to Schoology:** `dist/balancing-particles-v5.zip`
 
 ## What students do
 
@@ -47,8 +47,8 @@ same: every row of the inventory matches (the law of conservation of mass).
 
 - `chem.js` reads formulas and **balances every equation by solving it**; no coefficient is typed anywhere. It also writes the
   inventory: a polyatomic ion (NO₃, SO₄, PO₄, CO₃, OH, ClO₃, C₂H₃O₂, NH₄) is one row only when it is in the reactants and in
-  the products; otherwise its atoms are counted. In a neutralization water is written HOH (a hydroxide and a hydrogen). `reactions.js` holds 88 substances (name and particle drawing) and 65
-  reactions (56 in the graded pool), each tagged with its type for the classifying package that follows.
+  the products; otherwise its atoms are counted. In a neutralization water is written HOH (a hydroxide and a hydrogen). `reactions.js` holds 91 substances (name and particle drawing) and 67
+  reactions (54 in the graded pool; no lesson reaction is graded), each tagged with its type for the classifying package that follows.
 - `particles.js` draws each particle from the atoms that touch: lettered circles coloured by element, bigger atoms drawn
   bigger (from covalent radii, squeezed so H still holds its letter). Both boxes always use one scale.
 - `bench.js` is the workbench; `steps.js` the other lesson steps and the choice questions; `problems.js` one student's

@@ -2,6 +2,12 @@
 
 Reviews against the three checks in `CLAUDE.md` (Learning design), newest first. Not part of the zip.
 
+## 2026-12-23, v4 (the teacher: mistakes first)
+
+- **Done, fix 1:** the acid and base rule now says "when the salt is soluble", in the water step and in Big ideas, so it no
+  longer contradicts Ba(OH)₂ + H₂SO₄. The validator fails if "every strong acid" returns.
+- **Still open:** fixes 2 to 8 below.
+
 ## 2026-12-23, v3 as merged (full review; nothing changed yet)
 
 The entries below are from the build. This one looks at the finished package again, with counts from running the

@@ -266,6 +266,22 @@ const fakeLMS = () => {
   expect(!nr.p.reacts && /no reaction/.test(await page.textContent('.final-eq')), 'dr2 should end with no reaction');
   await next();
 
+  /* ---- the rules from memory: no reference, a wrong choice is struck out and tried again */
+  expect(await stepId() === 'rules' && await page.locator('.ref').count() === 0, 'the rules, with no tables on screen');
+  const rl = await page.evaluate(() => Steps.RULES.map((r) => ({ ok: r.c.filter((c) => c.ok)[0].t, no: r.c.filter((c) => !c.ok)[0].t })));
+  for (let i = 0; i < rl.length; i++) {
+    if (i < 2) {
+      await page.locator('.choice', { hasText: rl[i].no }).click();
+      expect(/Try again/.test(await fb()) && await page.locator('.choice.struck').count() === 1 && await page.locator('.choice.right').count() === 0, 'rule ' + i + ': a wrong choice should be struck out, without the answer');
+    }
+    await page.locator('.choice', { hasText: rl[i].ok }).click();
+    expect(/^Right/.test(await fb()), 'rule ' + i + ': ' + await fb());
+    if (i === 1) await snap('rules');
+    if (i < rl.length - 1) await page.click('.rule-next');
+  }
+  await next();
+  expect(!/replaces any/.test(await page.textContent('.ref')), 'the graded part should not show how to use the series');
+
   /* ---- graded questions */
   expect(await stepId() === 'quiz', 'the questions should follow the lesson');
   const qs = await page.evaluate(() => App.questions().map((q) => ({ right: q.right, n: q.choices.length })));
