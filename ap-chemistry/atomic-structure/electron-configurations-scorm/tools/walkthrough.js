@@ -88,6 +88,7 @@ const fakeLMS = () => {
   /* ions */
   while (await page.isVisible('.show-next')) await page.click('.show-next');
   await snap('worked-S2'); await page.click('.card-next');
+  expect(!(await page.locator('.stage .diagram').count()) && /3d⁶/.test(await page.locator('.echo.big').textContent()), 'the diagram gives Fe away');
   await page.click('.choice:text-is("3d")'); expect(/natural guess/.test(await fb()), 'Fe prediction'); expect(await page.locator('.arr.leaving').count() === 2, 'two electrons leave'); await snap('Fe'); await page.click('.card-next');
   await page.fill('.cfg', '[Ar] 4s2 3d8'); await page.click('.check'); expect(/4s before 3d/.test(await fb()), 'Zn slip: ' + await fb());
   await page.fill('.cfg', '[Ar] 3d10'); await page.click('.check'); expect(/Now it is right/.test(await fb()), 'Zn'); await snap('Zn');
@@ -111,6 +112,7 @@ const fakeLMS = () => {
       await page.click('.check');
     } else if (q.kind === 'number') { if (miss) { await page.fill('.num', '0'); await page.click('.check'); } await page.fill('.num', q.ans); await page.press('.num', 'Enter'); }
     else if (q.kind === 'choice') {
+      if (q.type === 'lose') { expect(!(await page.locator('.stage .diagram').count()), 'the diagram gives the lose question away'); await snap('ask-lose'); }
       if (miss) { await page.locator('.choice').nth((q.right + 1) % 4).click(); await page.click('.submit-answer'); expect(await page.locator('.choice.wrong').count() === 1, 'not struck out'); expect(/Choose again/.test(await fb()), 'choice feedback'); await snap('miss-' + q.type); }
       await page.locator('.choice').nth((q.right + 2) % 4).click(); expect((await page.evaluate((k) => App.state().a[k].r, i)) == null, 'a click graded');
       await page.locator('.choice').nth(q.right).click(); await page.click('.submit-answer');

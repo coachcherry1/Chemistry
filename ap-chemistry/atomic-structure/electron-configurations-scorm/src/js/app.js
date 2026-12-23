@@ -17,10 +17,10 @@ var App = (function () {
 
   var PARTS = ['See the orbitals', 'Shell, subshell, orbital', 'Read the periodic table', 'Ions', 'Graded set', 'Results', 'Extra practice'];
   var STEPS = [
-    { id: 'clouds', part: 1, kind: 'clouds', title: 'See the orbitals', text: 'Where the electrons are: clouds of the hydrogen atom’s orbitals, all drawn at one scale. Not graded.' },
+    { id: 'clouds', part: 1, kind: 'clouds', title: 'See the orbitals', text: 'The hydrogen atom’s orbitals, all drawn at one scale. Not graded.' },
     { id: 'words', part: 2, kind: 'words', title: 'Shell, subshell, orbital', text: 'Three words, three parts of one picture. Not graded.' },
     { id: 'read', part: 3, kind: 'read', title: 'Read the periodic table', text: 'The row gives the shell and the block gives the subshell, so the periodic table gives you the whole sequence. Not graded.' },
-    { id: 'ions', part: 4, kind: 'ions', title: 'Ions', text: 'A negative ion keeps filling. A positive ion loses electrons from its highest shell first. Not graded.' },
+    { id: 'ions', part: 4, kind: 'ions', title: 'Ions', text: 'What happens to the configuration when an atom gains or loses electrons. Not graded.' },
     { id: 'set', part: 5, kind: 'set', title: 'Graded set', text: 'Ten mixed questions with a plain periodic table, like the one on the exam. Your first answer to each counts; a wrong answer is put right before you go on.' },
     { id: 'results', part: 6, kind: 'results', title: 'Results', text: '' },
     { id: 'practice', part: 7, kind: 'practice', title: 'Extra practice', text: 'Optional and not graded. Choose the kinds you want and stop whenever you like.' }
@@ -29,7 +29,7 @@ var App = (function () {
   var VOCAB = [
     ['Shell', 'how far out the electrons are, on average: the number in front. Also called an energy level.'],
     ['Subshell', 'the orbitals of one shape inside a shell: the number and letter, such as 3p. Also called a sublevel.'],
-    ['Orbital', 'a region where up to 2 electrons are likely to be found. An s subshell has 1 orbital, p has 3 and d has 5.'],
+    ['Orbital', 'the region where there is a 90% chance of finding an electron. It holds up to 2 electrons. An s subshell has 1 orbital, p has 3 and d has 5.'],
     ['Electron configuration', 'the list of subshells with the number of electrons in each, in the order of the periodic table.'],
     ['Noble gas form', 'a shorter way to write it: the last noble gas in brackets stands for its electrons.'],
     ['Valence electrons', 'the electrons in the highest shell.'],

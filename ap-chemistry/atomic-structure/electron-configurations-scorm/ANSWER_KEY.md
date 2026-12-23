@@ -83,8 +83,8 @@ form is asked for. 4s is written before 3d; the other order is sent back to be r
    **One 3p orbital.** An orbital is one box. The outline is around one of the 3 orbitals of 3p.
 6. Write the electron configuration of an Sn atom in noble gas form.  
    **[Kr] 5s² 4d¹⁰ 5p².** Sn has 50 electrons: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰ 5p², or [Kr] 5s² 4d¹⁰ 5p².
-7. From which subshell are electrons lost first when Ni forms Ni²⁺? (3d; 4s; 4p; 3p)  
-   **4s.** Ni is [Ar] 4s² 3d⁸. The highest shell loses first: 2 electrons from 4s. That leaves [Ar] 3d⁸.
+7. From which subshell are electrons lost first when Ni forms Ni²⁺? (3d; 4s; 3s; 3p)  
+   **4s.** Written last is not farthest out: 3d is in shell 3, and 4s is in shell 4, the highest. 2 electrons leave 4s, so Ni²⁺ is [Ar] 3d⁸.
 8. Write the electron configuration of the Co³⁺ ion.  
    **[Ar] 3d⁶.** Co is [Ar] 4s² 3d⁷. The highest shell loses first: 2 electrons from 4s, then 1 electron from 3d. That leaves [Ar] 3d⁶.
 9. How many valence electrons does an Se atom have?  

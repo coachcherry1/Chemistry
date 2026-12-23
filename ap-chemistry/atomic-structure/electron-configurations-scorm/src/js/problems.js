@@ -49,13 +49,16 @@ var Gen = (function () {
 
     lose: function (sp, rand) {
       var a = EC.fill(sp.Z), first = EC.outermost(a), n = EC.shellOf(first), sym = El.get(sp.Z).sym, mid = first[1] === 's';
-      var opts = mid ? [first, (n - 1) + 'd', (n - 1) + 'p', n + 'p'] : [first, n + 's', (n - 1) + 'p', n + 'd'];
+      /* every choice is in the configuration on screen; the d subshell, written after 4s, is the trap */
+      var d = a[(n - 1) + 'd'] ? (n - 1) + 'd' : '', ion = EC.counts(sp);
+      var opts = mid ? [first, d, (n - 1) + 'p', (n - 1) + 's'] : [first, n + 's', d || (n - 1) + 's', (n - 1) + 'p'];
       return {
         kind: 'choice', prompt: 'From which subshell are electrons lost first when ' + sym + ' forms ' + EC.label(sp) + '?',
-        fig: { counts: a, Z: sp.Z }, why: EC.explain(sp),
+        /* the written configuration is the question; the diagram, which gives it away, waits for the first answer */
+        given: { sp: sp, atom: a, ion: ion }, fig: { counts: a, Z: sp.Z },
+        why: mid ? 'Written last is not farthest out: ' + d + ' is in shell ' + (n - 1) + ', and ' + first + ' is in shell ' + n + ', the highest. ' + EC.plural(a[first], 'electron') + ' leave ' + first + ', so ' + EC.label(sp) + ' is ' + EC.noble(ion) + '.' : EC.explain(sp),
         choices: UI.shuffle(opts.map(function (s, i) {
-          return { t: s, ok: i === 0, why: i === 0 ? '' : !a[s] ? article(sym).replace('a', 'A') + ' ' + sym + ' atom has no ' + s + ' electrons to lose.'
-            : s[1] === 'd' ? s + ' was the last to fill, but shell ' + (n - 1) + ' is closer to the nucleus than shell ' + n + '. The highest shell loses electrons first.'
+          return { t: s, ok: i === 0, why: i === 0 ? '' : s[1] === 'd' ? (mid ? s + ' is written last, but that is the order of filling. ' : '') + 'The number is the shell: ' + s + ' is in shell ' + (n - 1) + '. Find the highest shell in the configuration.'
             : +s[0] === n ? s + ' is in the highest shell too, but its electrons are held more tightly than the ' + first + ' electrons.'
             : s + ' is an inner subshell. The highest shell loses electrons first.' };
         }), rand)

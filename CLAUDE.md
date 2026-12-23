@@ -44,7 +44,7 @@ for checking each AP activity against how the exam asks; it is not an activity a
 
 | Folder | Activity |
 | --- | --- |
-| `ap-chemistry/atomic-structure/electron-configurations-scorm/` | Electron configurations of atoms and ions for fluency: the orbitals seen as clouds (1s, 2s, 2p ...), then shell, subshell and orbital on an orbital diagram drawn from what the student types, the subshell sequence read from the periodic table, ions; 10 mixed graded questions, optional endless practice (about 10 to 12 min) |
+| `ap-chemistry/atomic-structure/electron-configurations-scorm/` | Electron configurations of atoms and ions for fluency: the orbitals seen as 90% regions (1s, 2s, 2p ...), then shell, subshell and orbital on an orbital diagram drawn from what the student types, the subshell sequence read from the periodic table, ions; 10 mixed graded questions, optional endless practice (about 10 to 12 min) |
 | `ap-chemistry/bonding/resonance-scorm/` | Resonance structures and the hybrid, same 5 rules and builder |
 | `ap-chemistry/kinetics/acetone-kinetics-scorm/` | Virtual lab: iodination of acetone by initial rates |
 | `ap-chemistry/acids-bases/titration-curves-scorm/` | Titration curves: a particle diagram at five points, strong acid (HCl) vs weak acid (HF), why the equivalence point differs, acetic acid review (conceptual) |
@@ -325,15 +325,18 @@ not the full page.
 - **Open (the learning review):** piece choices are words without a drawing, and a case-file line does not light its band or signal.
 - Teacher links `?compound=<id>&level=<1-4>`, `?seed=<n>`. SCORM ids `IRNMR_*`, save key `irnmr-state`, zip `dist/ir-nmr-v1.zip`.
 
-## electron-configurations-scorm (AP; zip v2, SCHEMA 2; the plan and the teacher's answers are its `PLAN.md`)
+## electron-configurations-scorm (AP; zip v3, SCHEMA 2; the plan and the teacher's answers are its `PLAN.md`)
 
 - **Key objective:** write and read ground-state configurations of atoms and ions fluently, using only the periodic table; keep shell,
   subshell and orbital apart. Half the class has had no honors chemistry. The teacher's limit: 10 to 12 minutes of required work.
 - **Teacher's rules:** the words are **shell and subshell** (the College Board's; energy level and sublevel named once, where defined);
   **4s is written before 3d** (a right answer with 3d first is sent back, not counted); the sequence comes only from the periodic
   table, never a diagonal-arrow diagram; no photoelectron spectra, exceptions, f subshells or quantum numbers. The validator checks all of it.
-- **The orbitals first (zip v2, the teacher):** `clouds.js` draws dot clouds sampled from hydrogen's orbitals, 1s to 3d, always at one scale
-  (`REACH`), each p orbital in its own shade, the same as its box; the validator checks average distances against the exact values.
+- **The orbitals first (zip v2, the teacher):** `clouds.js` draws hydrogen's orbitals, 1s to 3d, always at one scale (`REACH`), each p orbital
+  in its own shade, the same as its box. **An orbital is the region with a 90% chance of finding the electron** (zip v3, the teacher): its
+  boundary surface is solved to hold 90% (`bound`), dots inside; the validator counts the dots and checks average distances.
+  **Which electrons leave first is asked from the complete written configuration, never the diagram** (zip v3, the teacher: students take the
+  electrons written last, 3d, and the diagram hides that error); the diagram comes after the first answer. Fe's prediction too.
   Sr was taken out of `read` to hold the 12 minutes; anything added must be paid for.
 - 7 steps: `clouds`, `words` (P), `read` (S worked, As finished), `ions` (S²⁻ worked, Fe²⁺ predicted, Zn²⁺ alone in noble gas form), `set` (10 graded, one of
   each type, no neighbours alike, plain periodic table), `results`, `practice` (optional, ungraded). Lesson elements are never graded.

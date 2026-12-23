@@ -90,6 +90,8 @@ Object.keys(Clouds.R).forEach((s) => {
     for (let k = 0; k < a.length; k += 3) { const d = Math.hypot(a[k], a[k + 1], a[k + 2]); t += d; if (d < Clouds.REACH) inside++; for (let j = 0; j < 3; j++) c[j] += a[k + j] / 20000; }
     if (Math.abs(t / 20000 / exact - 1) > 0.02) fail(s + ' cloud: average distance ' + (t / 20000).toFixed(2) + ', should be ' + exact);
     if (c.some((x) => Math.abs(x) > 0.25)) fail(s + ' cloud is off centre');
+    let in90 = 0; for (let k = 0; k < a.length; k += 3) if (Clouds.inside(s, i, a[k], a[k + 1], a[k + 2])) in90++;
+    if (Math.abs(in90 / 20000 - 0.9) > 0.012) fail(s + ' boundary holds ' + in90 / 200 + '% of the dots, not 90%');
     if (inside / 20000 < 0.94) fail(s + ' cloud leaves its picture: ' + inside / 200 + '% inside');
   }
 });
