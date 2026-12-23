@@ -264,7 +264,7 @@ var Steps = (function () {
   };
   function valenceAs() {
     var c = EC.fill(33);
-    return { kind: 'number', type: 'valence', want: 5, prompt: 'How many valence electrons does an As atom have?', fig: { counts: c, Z: 33 },
+    return { kind: 'number', type: 'valence', want: 5, prompt: 'How many valence electrons does an As atom have?', given: { sp: { Z: 33, q: 0 }, atom: c, shell: 4 }, fig: { counts: c, Z: 33, hl: { t: 'shell', n: 4 } },
       why: 'The highest shell is shell 4: 4s² 4p³, 5 valence electrons. The 3d electrons are in shell 3, so they are core electrons.',
       slip: function (x) {
         return x === 15 ? '3d is in shell 3, not in the highest shell, so its electrons are core electrons here.' : x === 3 ? 'That is only 4p. Shell 4 includes 4s too.'

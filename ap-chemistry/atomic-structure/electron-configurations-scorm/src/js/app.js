@@ -12,7 +12,7 @@ var App = (function () {
 
   /* Bump whenever the steps, the pools or the question types change: a save
      from an older release is then discarded. */
-  var SCHEMA = 2;
+  var SCHEMA = 3;
   var h = UI.h;
 
   var PARTS = ['See the orbitals', 'Shell, subshell, orbital', 'Read the periodic table', 'Ions', 'Graded set', 'Results', 'Extra practice'];
@@ -49,6 +49,12 @@ var App = (function () {
   /* ------------------------------------------------------------------ state */
   function newState() { return { v: SCHEMA, seed: Math.floor(Math.random() * 1e9), step: 0, max: 0, done: {}, d: {}, a: [], view: 0, fin: 0, best: 0, att: 1 }; }
   function restore(s) {
+    /* version 2 had other graded questions for the same seed: a new set, with the best score kept */
+    if (s && s.v === 2 && Array.isArray(s.a)) {
+      var n = newState(), pct = 100 * s.a.filter(function (x) { return x && x.f === 1; }).length / Gen.COUNT;
+      n.best = Math.max(+s.best || 0, s.fin ? pct : 0); n.att = (+s.att || 1) + (s.fin ? 1 : 0);
+      return n;
+    }
     if (!s || s.v !== SCHEMA || typeof s.seed !== 'number' || !Array.isArray(s.a)) return null;
     s.done = s.done || {}; s.d = s.d || {};
     return s;

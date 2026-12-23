@@ -16,7 +16,9 @@ As built, the graded elements stop at I (no Cs or Ba), and the lesson's atoms an
 
 **Zip v3, the teacher's review:** (1) which electrons leave first is asked from the complete written configuration, where 3d comes last and
 draws students to it; the orbital diagram gave the answer away, so it is drawn only after the first answer (Fe in the lesson and the graded
-type). (2) An orbital is defined as the region with a 90% chance of finding the electron, and that boundary is drawn.
+type). (2) An orbital is defined as the region with a 90% chance of finding the electron, and that boundary is drawn. (3) Every student meets the
+3d trap in the graded set: that question is always a transition metal (Al, Ga and In, which do lose the last written first, are in the extra
+practice only). (4) Valence and core electrons are counted from the written configuration too, with the diagram after the first answer.
 
 - **Folder:** `ap-chemistry/atomic-structure/electron-configurations-scorm/` (a new topic folder)
 - **Time:** 10 to 12 minutes of required work

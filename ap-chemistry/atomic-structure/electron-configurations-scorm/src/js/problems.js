@@ -16,7 +16,10 @@ var Gen = (function () {
     noble: Z('Ti V Mn Co Ni Ga Ge Se Br Zr Tc Cd In Sn Sb Te I'),
     mainIon: ions('Na+1 Mg+2 Al+3 K+1 Ca+2 Rb+1 N-3 O-2 F-1 Cl-1 Se-2 Br-1'),
     dIon: ions('Ti+2 V+2 V+3 Mn+2 Co+2 Co+3 Ni+2 Cd+2'),
-    lose: ions('Ti+2 V+2 Mn+2 Co+2 Ni+2 Cd+2 Al+3 Ga+3 In+3'),
+    /* graded: always a transition metal, where the electrons written last (3d) are not the ones that leave;
+       the extra practice adds atoms where they are, so that 'never the last' does not become a shortcut */
+    lose: ions('Ti+2 V+2 Mn+2 Co+2 Ni+2 Cd+2'),
+    loseMain: ions('Al+3 Ga+3 In+3'),
     find: ions('Na+1 Mg+2 Al+3 K+1 Ca+2 Rb+1 N-3 O-2 F-1 Cl-1 Se-2 Br-1 I-1 Te-2 Ti+2 V+2 Mn+2 Co+2 Ni+2'),
     draw: Z('Ti V Mn Co Ni Ga Ge Se Br Kr Zr Tc Cd In Sn Sb Te I'),
     valence: Z('N O F Al Si Cl Ga Ge Se Br In Sn Sb Te I'),
@@ -107,7 +110,9 @@ var Gen = (function () {
       var c = EC.fill(sp.Z), core = o && o.core, v = EC.valence(c), n = EC.top(c), want = core ? sp.Z - v : v, sym = El.get(sp.Z).sym;
       var d = (c[(n - 1) + 'd'] || 0);
       return {
-        kind: 'number', want: want, prompt: 'How many ' + (core ? 'core' : 'valence') + ' electrons does ' + atom(sp.Z) + ' have?', fig: { counts: c, Z: sp.Z },
+        kind: 'number', want: want, prompt: 'How many ' + (core ? 'core' : 'valence') + ' electrons does ' + atom(sp.Z) + ' have?',
+        /* counted from the written configuration; the diagram's rows would do the sorting, so it waits too */
+        given: { sp: sp, atom: c, shell: n }, fig: { counts: c, Z: sp.Z, hl: { t: 'shell', n: n } },
         why: 'The highest shell is shell ' + n + ': ' + EC.valenceText(c) + ', ' + EC.plural(v, 'valence electron') + '. The other ' + (sp.Z - v) + ' are core electrons.',
         slip: function (x) {
           if (x === (core ? v : sp.Z - v)) return 'That is the number of ' + (core ? 'valence' : 'core') + ' electrons. ' + (core ? 'Core electrons are all the ones below the highest shell.' : 'Valence electrons are the ones in the highest shell.');
@@ -145,7 +150,7 @@ var Gen = (function () {
   }
 
   /* a question of one type about a species not in 'used' (element numbers) */
-  function make(id, rand, used, avoid) {
+  function make(id, rand, used, avoid, wide) {
     var ok = function (x) { return used.indexOf(x) < 0; };
     var sp, o = {}, core = false, q;
     if (id === 'valence') { core = rand() < 0.35; sp = { Z: pick(POOL[core ? 'core' : 'valence'].filter(ok), rand), q: 0 }; o.core = core; }
@@ -162,7 +167,7 @@ var Gen = (function () {
       /* one ion like each of the other noble gases, then a transition metal ion */
       o.others = oth.filter(function (x) { var k = POOL.dIon.indexOf(x) >= 0 ? 'd' : EC.total(EC.counts(x)); if (seen[k]) return false; seen[k] = 1; return true; }).slice(0, 3);
     } else {
-      sp = pick(POOL[id].filter(function (x) { return ok(x.Z || x); }), rand);
+      sp = pick((wide && id === 'lose' ? POOL.lose.concat(POOL.loseMain) : POOL[id]).filter(function (x) { return ok(x.Z || x); }), rand);
       if (typeof sp === 'number') sp = { Z: sp, q: 0 };
     }
     q = MAKE[id](sp, rand, o);
@@ -190,7 +195,7 @@ var Gen = (function () {
   /* practice: any type that is switched on, lesson atoms allowed, never the last element again */
   function practice(seed, types, last) {
     var rand = UI.rng(seed);
-    return make(pick(types, rand), rand, last ? [last] : [], null);
+    return make(pick(types, rand), rand, last ? [last] : [], null, true);
   }
 
   return { COUNT: COUNT, LESSON: LESSON, TAUGHT: TAUGHT, POOL: POOL, TYPES: TYPES, type: type, set: set, make: make, practice: practice, partSlip: partSlip, atom: atom };

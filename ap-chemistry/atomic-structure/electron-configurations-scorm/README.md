@@ -17,11 +17,14 @@ completed at the results screen; no mastery score. Retakes keep the best score.
    box from 1s to 3d works, and the picture turns); then pick 2s out of four.
 2. **Shell, subshell, orbital:** one definition at a time with an example outlined on the diagram of P, then the student clicks one;
    then what each part of 3p³ means.
-3. **Read the periodic table:** S worked, As finished by the student (4s, then 3d, then 4p), then its valence electrons.
+3. **Read the periodic table:** S worked, As finished by the student (4s, then 3d, then 4p), then its valence electrons, counted from the written
+   configuration (the diagram is drawn after the first answer).
 4. **Ions:** S²⁻ worked; predict which electrons Fe loses from its written configuration (3d last, no diagram), then watch them leave 4s; Zn²⁺ alone, in noble gas form.
 5. **Graded set:** 10 mixed questions, one of each type, with a plain periodic table: a complete configuration, a noble gas form, a
    main-group ion, a transition metal ion, which subshell loses electrons first, the element from its ion's configuration, naming an
-   outlined part of the diagram, finding a part, valence or core electrons, the same configuration as a noble gas.
+   outlined part of the diagram, finding a part, valence or core electrons, the same configuration as a noble gas. Which subshell loses
+   electrons first (always a transition metal, so 3d or 4d is written last) and the electron counts are asked from the written configuration;
+   the diagram is drawn after the first answer.
 6. **Results**, with each missed question explained and drawn. A retake starts at a new graded set.
 7. **Extra practice** (optional, never graded): endless questions of the kinds chosen.
 

@@ -27,11 +27,12 @@ var Ask = (function () {
     if (q.kind === 'number') return String(q.want);
     return q.want.t === 'shell' ? 'shell ' + q.want.n : q.want.t === 'sub' ? 'the ' + q.want.s + ' subshell' : 'one ' + q.want.s + ' orbital';
   }
-  /* 'Co: 1s2 ... 4s2 3d7' written out in full; once answered, the subshell that empties is struck and the ion is under it */
+  /* 'Co: 1s2 ... 4s2 3d7' written out in full. Once answered: for an ion, the subshell that empties is struck and the
+     ion is under it; for a count, the highest shell is underlined */
   function configLine(g, answered) {
     var line = h('div', null, [h('span', { text: El.get(g.sp.Z).sym + ': ' })]);
-    EC.inOrder(g.atom).forEach(function (s) { line.appendChild(h(answered && !g.ion[s] ? 's' : 'span', { text: s + EC.sup(g.atom[s]) })); line.appendChild(document.createTextNode(' ')); });
-    return h('div', null, [line, answered ? h('div', { text: EC.label(g.sp) + ': ' + EC.text(g.ion) }) : null]);
+    EC.inOrder(g.atom).forEach(function (s) { line.appendChild(h(answered && g.ion && !g.ion[s] ? 's' : 'span', { class: answered && g.shell === EC.shellOf(s) ? 'top' : '', text: s + EC.sup(g.atom[s]) })); line.appendChild(document.createTextNode(' ')); });
+    return h('div', null, [line, answered && g.ion ? h('div', { text: EC.label(g.sp) + ': ' + EC.text(g.ion) }) : null]);
   }
   function leaving(g) {
     var gone = {};
@@ -124,7 +125,7 @@ var Ask = (function () {
       if (given) {
         given.innerHTML = ''; given.appendChild(configLine(q.given, st.r));
         if (st.f == null) { dia.innerHTML = ''; dia.appendChild(h('p', { class: 'muted', text: 'Answer from the configuration first. The diagram is drawn after your first answer.' })); return; }
-        paint(st.r ? leaving(q.given) : { counts: q.given.atom, Z: q.given.sp.Z }); return;
+        paint(st.r ? (q.given.ion ? leaving(q.given) : q.fig) : { counts: q.given.atom, Z: q.given.sp.Z }); return;
       }
       cap.textContent = q.type === 'find' ? 'the ion’s electrons' : '';
       paint({ counts: q.fig.counts, Z: q.fig.Z, hl: q.fig.hl, sel: q.kind === 'part' ? sel : null,
@@ -144,6 +145,7 @@ var Ask = (function () {
     function wrong(ans, msg) {
       first(false, ans);
       st.m = (st.m || 0) + 1;
+      if (given) figure();
       show(msg + (o.graded || q.kind === 'choice' ? '' : ' Try again.'), 'bad');
       if (st.m >= 3 && q.kind !== 'choice') showMe.hidden = false;
       if (o.onSave) o.onSave();
@@ -180,7 +182,6 @@ var Ask = (function () {
         buttons[sel].disabled = true; buttons[sel].classList.remove('selected'); buttons[sel].classList.add('wrong');
         sel = null; act.disabled = true;
         wrong(c.t, c.why + ' Choose again.');
-        if (given) figure();
       } else if (q.kind === 'table') {
         if (sel === q.want) right(El.get(sel).sym); else { var z = sel; sel = null; act.disabled = true; table.select(0); wrong(El.get(z).sym, q.slip(z)); }
       } else {

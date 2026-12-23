@@ -325,7 +325,7 @@ not the full page.
 - **Open (the learning review):** piece choices are words without a drawing, and a case-file line does not light its band or signal.
 - Teacher links `?compound=<id>&level=<1-4>`, `?seed=<n>`. SCORM ids `IRNMR_*`, save key `irnmr-state`, zip `dist/ir-nmr-v1.zip`.
 
-## electron-configurations-scorm (AP; zip v3, SCHEMA 2; the plan and the teacher's answers are its `PLAN.md`)
+## electron-configurations-scorm (AP; zip v3, SCHEMA 3; the plan and the teacher's answers are its `PLAN.md`)
 
 - **Key objective:** write and read ground-state configurations of atoms and ions fluently, using only the periodic table; keep shell,
   subshell and orbital apart. Half the class has had no honors chemistry. The teacher's limit: 10 to 12 minutes of required work.
@@ -337,6 +337,8 @@ not the full page.
   boundary surface is solved to hold 90% (`bound`), dots inside; the validator counts the dots and checks average distances.
   **Which electrons leave first is asked from the complete written configuration, never the diagram** (zip v3, the teacher: students take the
   electrons written last, 3d, and the diagram hides that error); the diagram comes after the first answer. Fe's prediction too.
+  Graded, it is always a transition metal (`POOL.lose`; Al, Ga, In in the extra practice only, `loseMain`). Valence and core counts work the same
+  way (`given` in `ask.js`), As in the lesson included.
   Sr was taken out of `read` to hold the 12 minutes; anything added must be paid for.
 - 7 steps: `clouds`, `words` (P), `read` (S worked, As finished), `ions` (S²⁻ worked, Fe²⁺ predicted, Zn²⁺ alone in noble gas form), `set` (10 graded, one of
   each type, no neighbours alike, plain periodic table), `results`, `practice` (optional, ungraded). Lesson elements are never graded.

@@ -156,6 +156,9 @@ for (let seed = 1; seed <= 1000; seed++) {
   if (s.length !== 10 || new Set(s.map((q) => q.type)).size !== 10) fail(at + ': types');
   if (new Set(s.map((q) => q.spec.Z)).size !== 10) fail(at + ': an element twice');
   s.forEach((q, i) => { seen[q.id] = 1; checkQ(q, at + ' ' + q.id); if (taught.has(q.spec.Z)) fail(at + ': lesson element ' + q.id); if (i && q.group === s[i - 1].group) fail(at + ': neighbours alike'); });
+  { const q = s.filter((x) => x.type === 'lose')[0], d = Object.keys(q.given.atom).filter((x) => x[1] === 'd').pop(), all = EC.inOrder(q.given.atom);
+    if (all[all.length - 1] !== d || !q.choices.some((c) => c.t === d && !c.ok)) fail(at + ': the graded ion question does not have the d electrons last'); }
+  if (s.some((q) => (q.type === 'lose' || q.type === 'valence') && !q.given)) fail(at + ': asked from the diagram, not the configuration');
   if (s.filter((q) => q.type === 'part')[0].partType === s.filter((q) => q.type === 'tap')[0].partType) fail(at + ': the same part twice');
   if (JSON.stringify(s.map((q) => q.id)) !== JSON.stringify(Gen.set(seed).map((q) => q.id))) fail(at + ': not repeatable');
   Gen.TYPES.forEach((t) => checkQ(Gen.practice(seed, [t.id], 0), 'practice ' + t.id + ' ' + seed));

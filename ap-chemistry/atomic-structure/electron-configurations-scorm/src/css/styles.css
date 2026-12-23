@@ -337,3 +337,4 @@ canvas.cloud[tabindex] { cursor: grab; }
 /* a configuration to read, not typed */
 .given s, .echo s { color: var(--bad); text-decoration-thickness: 2px; }
 .given { margin: 2px 0 8px; }
+.given .top { color: var(--good); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
