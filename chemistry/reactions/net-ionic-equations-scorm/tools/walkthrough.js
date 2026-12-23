@@ -328,6 +328,13 @@ const fakeLMS = () => {
   await workedExample('exsolid', '.worked .bk-svg');
   await watch('mixwater', 'Water, HOH');
   await lesson('exwater', 'water');
+  expect(await stepId() === 'why' && await page.locator('.why-pair .bk-svg').count() === 2, 'the why step: two beakers');
+  await page.click('.choice:has-text("same salt")');
+  expect(/^Not this one/.test(await fb('.panel')) && await page.locator('.choice.struck').count() === 1 && await page.locator('.choice.right').count() === 0, 'why: a wrong reason is struck out');
+  await page.click('.choice:has-text("Only H")');
+  expect(await page.locator('.why-eq:visible .struck').count() === 8, 'why: the spectators struck out in both equations');
+  await snap('why');
+  await next();
   await watch('mixnone', 'Nothing happens');
   await lesson('exnone', 'none');
 

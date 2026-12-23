@@ -140,6 +140,11 @@ const shots = process.env.SHOTS;
           await fits(v, 'answered-' + (k + 1), ['.quiz .choice', '.quiz .fb.show', '.quiz .quiz-next'], '.ladder');
           if (k < 3) await page.click('.quiz .quiz-next');
         }
+      } else if (v.kind === 'why') {
+        await fits(v, 'question', ['.why-pair .bk-svg', '.prompt', '.choice'], '.stage .panel');
+        await page.click('.choice:has-text("same salt")');
+        await page.click('.choice:has-text("Only H")');
+        await fits(v, 'answered', ['.why-pair .bk-svg', '.why-eq', '.choice', '.fb.show'], '.stage .panel');
       } else if (/^watch/.test(v.kind)) {
         await fits(v, 'prediction', ['.bk-svg', '.bk-play', '.side-col .prompt', '.side-col .tile'], '.ladder');
         await page.locator('.side-col .tile').first().click();

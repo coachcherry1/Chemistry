@@ -977,7 +977,7 @@ not the full page.
   `drills.js`, `scenes.js`, `scorm.js`, `app.js`. Walkthrough harness as in the VSEPR and IMF packages (the fake LMS reads and writes
   sessionStorage on every call); each run picks random problems and prints its seed, `SEED=n` replays one.
 
-## balancing-particles-scorm (zip v6, SCHEMA 6), balancing-reaction-types-scorm (zip v3, SCHEMA 6) and the reactions unit
+## balancing-particles-scorm (zip v7, SCHEMA 6), balancing-reaction-types-scorm (zip v4, SCHEMA 6) and the reactions unit
 
 - **The unit is four packages** in `chemistry/reactions/`; `PLAN.md` there holds the approved plan, the teacher's answers
   and the reference (activity series, solubility rules; the corrected version is the data in package 3's `ions.js`).
@@ -1002,6 +1002,10 @@ not the full page.
   (`a.ok`); a wrong choice is struck out with its own reason (`q.fbs`, one per wrong choice, checked by the validator) and
   the student goes on until it is right (`a.d`; `Steps.solved`). `Steps.worked` shows one problem a step at a time
   (`WORKED`): water, Cl₂ + KI, Al + CuCl₂, Pb(NO₃)₂ + KI. Students do the next one alone.
+- **After a miss** the workbench gives a next move from the inventory (`Chem.nextMove`, all four packages): a question, never a
+  coefficient; the validator checks it against the balanced equation. "Polyatomic ion" is defined beside every step that
+  uses it (`POLY` in `app.js`). In package 2 the three rules and how to spot an acid, a base and an element on its own
+  (`Steps.rulesPanel`) stay beside the sort and the practice, never in the graded part.
 - **No lesson reaction is graded** (the teacher's rule, all four packages): `Gen.LESSON` in `problems.js` lists the conservation
   cards, type cards and sort; `Gen.SEEN` is kept out of the graded reactions and questions (nitroglycerin excepted). Each sort
   reaction is drawn after the answer, one particle of each substance (never nitroglycerin's coefficients).
@@ -1038,7 +1042,7 @@ not the full page.
   `tools/load.js` loads them for the validator and answer key. Teacher links: `?step=<id or number>`,
   `?step=set&seed=<n>&problem=<1 to 10>`.
 
-## predicting-products-scorm (zip v6, SCHEMA 5) and reference-sheet
+## predicting-products-scorm (zip v7, SCHEMA 6) and reference-sheet
 
 - **Key objective:** from the reactants alone, decide whether a reaction happens, write the products from ion charges,
   balance. Only single replacement (activity series) and double replacement that makes a solid (solubility rules);
@@ -1046,6 +1050,8 @@ not the full page.
 - **Say before and after on the series, never above or below** (it is in two columns on screen; the validator checks). A step
   `rules` just before the graded part asks six rules from memory with no tables; graded work passes `plain` to `Ref.panel`,
   which leaves out how to use the series.
+- **Predictions are shuffled per student** (packages 3 and 4; `st.pick` is the choice's own number). The no-reaction question
+  shows four beakers just poured (`q.pairs`, `Scene.still`); what happened is drawn only once a beaker is ruled out or it is over.
 - 12 steps in 4 parts; 34 graded items: 4 questions and 30 problem steps (10 problems: 5 single, 3 metal + salt, 1 metal
   + acid or cold water, 1 halogen, two of the five with no reaction; 5 double, one with no reaction).
 - **State symbols only where they matter (the teacher):** a single replacement has no states rung and its equations
@@ -1102,12 +1108,12 @@ not the full page.
   `Gen.quiz`), `ref.js`, `scene.js`, `bench.js`, `ladder.js`, `steps.js`, `scorm.js`, `app.js`. Teacher links:
   `?step=<id or number>`, `?step=set&seed=<n>&problem=<1 to 10>&rung=<n>` (or `&done` for the finished problem with its animation).
 
-## net-ionic-equations-scorm (zip v5, SCHEMA 2; package 4 of the reactions unit)
+## net-ionic-equations-scorm (zip v6, SCHEMA 3; package 4 of the reactions unit)
 
 - **Key objective:** a dissolved strong electrolyte is its ions, apart; the ions the same on both sides are spectators;
   the net ionic equation is what is left: a solid, H⁺(aq) + OH⁻(aq) → HOH(l), or no reaction. Never say every strong acid and
   base gives only that: it holds when the salt is soluble (Ba(OH)₂ + H₂SO₄ also makes BaSO₄).
-- 11 steps in 6 parts; 44 graded items: 4 questions and 8 problems × 5 steps (3 solid, three kinds of solid; 2 water, one
+- 12 steps in 6 parts; 44 graded items: 4 questions and 8 problems × 5 steps (3 solid, three kinds of solid; 2 water, one
   that must be reduced to lowest terms; 2 no reaction, never first; **Ba(OH)₂ + H₂SO₄ always last**, the teacher's challenge).
 - **Every problem gives the unbalanced molecular equation** (the teacher) and has the same five steps (`Gen.RUNGS`):
   balance (the balancing workbench, inventory down the centre), states ((aq), (s), (l)), complete ionic (only **splits into
@@ -1140,7 +1146,7 @@ not the full page.
 - **Lesson:** `aq` picture cards (words to picture; no table beside them, the pictures take the full width), `split`
   drill (splits or stays together for 8 substances, the first a worked example; each then written out and drawn in
   water), three predict-then-pour steps with the beaker beside the prediction and the
-  reference, three lesson problems. `Gen.LESSON` lists every lesson reaction and compound; none is graded or asked.
+  reference, three lesson problems, and `why` (ungraded: HCl + NaOH and HNO₃ + KOH, one net ionic equation). `Gen.LESSON` lists every lesson reaction and compound; none is graded or asked.
 - **Questions (one of each):** which picture shows this solution (pictures as choices), which ions are the spectators in
   this beaker (drawn after mixing), the net ionic equation, what happens (both drawn before mixing).
 - **Shared code:** `chem.js`, `bench.js`, `util.js`, `scorm.js` are the balancing packages' files; `ions.js` and

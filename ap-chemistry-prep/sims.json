@@ -253,7 +253,7 @@
   "what": "Reactants and products boxes follow the coefficients; conservation of mass; polyatomic ions kept together. 10 graded equations and 6 questions.",
   "min": 30,
   "grade": "Score + completion",
-  "src": "chemistry/reactions/balancing-particles-scorm/dist/balancing-particles-v6.zip",
+  "src": "chemistry/reactions/balancing-particles-scorm/dist/balancing-particles-v7.zip",
   "web": "chemistry/reactions/balancing-particles-scorm/src/index.html",
   "slug": "balancing-particles"
  },
@@ -278,7 +278,7 @@
   "what": "Balance and classify each reaction at once: synthesis, decomposition, single and double replacement, combustion, neutralization.",
   "min": 35,
   "grade": "Score + completion",
-  "src": "chemistry/reactions/balancing-reaction-types-scorm/dist/balancing-reaction-types-v3.zip",
+  "src": "chemistry/reactions/balancing-reaction-types-scorm/dist/balancing-reaction-types-v4.zip",
   "web": "chemistry/reactions/balancing-reaction-types-scorm/src/index.html",
   "slug": "balancing-and-reaction-types"
  },
@@ -303,7 +303,7 @@
   "what": "Single replacement by the activity series; double replacement by the solubility rules (a solid forms, or no reaction). Reference drawn beside every problem.",
   "min": 40,
   "grade": "Score + completion",
-  "src": "chemistry/reactions/predicting-products-scorm/dist/predicting-products-v6.zip",
+  "src": "chemistry/reactions/predicting-products-scorm/dist/predicting-products-v7.zip",
   "web": "chemistry/reactions/predicting-products-scorm/src/index.html",
   "slug": "predicting-products"
  },
@@ -315,7 +315,7 @@
   "what": "Two solutions poured together in a beaker drawn to scale; five steps from the unbalanced molecular equation. AP Unit 4 content; stretch only.",
   "min": 45,
   "grade": "Score + completion",
-  "src": "chemistry/reactions/net-ionic-equations-scorm/dist/net-ionic-equations-v5.zip",
+  "src": "chemistry/reactions/net-ionic-equations-scorm/dist/net-ionic-equations-v6.zip",
   "web": "chemistry/reactions/net-ionic-equations-scorm/src/index.html",
   "slug": "net-ionic-equations"
  },

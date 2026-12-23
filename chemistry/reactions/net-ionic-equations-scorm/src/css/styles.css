@@ -562,3 +562,8 @@ input.coef.inv-in { width: 34px; height: 24px; font-size: 1rem; border: 1.5px so
 .worked-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 12px; align-items: start; }
 .worked .bk-svg { max-height: 300px; }
 @media (max-width: 900px) { .worked-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.why-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.why-pair .bk-svg { display: block; width: 100%; max-height: clamp(165px, 36vh, 290px); }
+.why-eq { text-align: center; margin: 2px 0; font-size: 0.86rem; font-weight: 700; }
+.why-eq .struck { text-decoration: line-through; color: var(--muted); }

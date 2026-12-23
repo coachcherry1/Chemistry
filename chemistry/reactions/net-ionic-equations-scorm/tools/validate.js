@@ -186,6 +186,7 @@ const L = Gen.LESSON;
   checkProblem(p, 'lesson ' + k);
   if (p.kind !== kind) fail('lesson ' + k + ' is ' + p.kind + ', not ' + kind);
 });
+if (new Set(L.why.map((l) => Net.netText(Net.make(l[0], l[1])))).size !== 1 || L.why.some((l) => Net.make(l[0], l[1]).kind !== 'water' || !Gen.SEEN[Gen.key(l)])) fail('the why step needs two mixes with the same net ionic equation, never graded');
 if (!Gen.reduces(Net.make(L.exWater[0], L.exWater[1]))) fail('the lesson\'s water problem does not need reducing');
 L.aq.forEach((f) => { if (Net.state(f) === 'aq' && !Net.reactantOK(f)) fail('lesson picture ' + f + ' is not a strong electrolyte'); });
 if (Net.state(L.aq[2]) !== 's') fail('the third picture card should be a solid');

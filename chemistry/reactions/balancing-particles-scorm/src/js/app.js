@@ -34,10 +34,13 @@ var App = (function () {
     'Start with an element that is in only one particle on each side.',
     'Leave a lone element (like O₂ or Fe) for last: its coefficient changes nothing else.',
     'An odd number on one side and an even number on the other? Double the odd one.',
-    'A polyatomic ion that is on both sides, like SO₄ or NO₃, is counted as one piece.',
+    'A polyatomic ion is a group of atoms that stays together and has a charge, like SO₄²⁻. If it is on both sides, count it as one piece.',
     'In a neutralization write water as HOH: a hydroxide and a hydrogen.',
     'Never touch a subscript.'
   ];
+
+  /* the word that Part 4 rests on: beside every step that uses it, and folded away in the graded part */
+  var POLY = 'a group of atoms that stays together and has a charge, like SO₄²⁻ or OH⁻. Its atoms are outlined together in the pictures.';
 
   var CL = !!CONFIG.classify;
 
@@ -107,8 +110,8 @@ var App = (function () {
       { id: 'example', part: 2, kind: 'worked', title: 'A worked example: which type?',
         text: 'One reaction, classified by asking the questions in order, then balanced. Chlorine is added to a solution of potassium iodide. Not graded.' },
       { id: 'sort', part: 2, kind: 'sort', title: 'Which type?',
-        text: 'Your turn. Eight reactions, not balanced yet: the type does not depend on the coefficients. Classify each one. Count the reactants ' +
-              'and the products first. Not graded.' },
+        text: 'Your turn. Eight reactions, not balanced yet: the type does not depend on the coefficients. Classify each one. The rules are beside ' +
+              'you here, but not in the graded part. Not graded.' },
       { id: 'both1', part: 3, kind: 'bench', rx: 'h3po4', classify: true, title: 'Balance and classify',
         text: 'Now both at once, as in the graded part. Balance the equation and choose its type, in either order, then Check: it judges ' +
               'the coefficients and the type together. Not graded.' },
@@ -217,6 +220,9 @@ var App = (function () {
     el.counter.textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
     el.instructions.textContent = s.text || '';
     el.instructions.hidden = !s.text;
+    if (s.kind === 'quiz' || s.kind === 'set') {
+      el.instructions.appendChild(h('details', { class: 'word-key' }, [h('summary', { text: 'What is a polyatomic ion?' }), h('span', { text: 'A polyatomic ion is ' + POLY })]));
+    }
     el.stage.innerHTML = '';
     say('');
     nav('back', 'disabled', i === 0);
@@ -246,6 +252,12 @@ var App = (function () {
     var work = state.d[s.id] || (state.d[s.id] = {});
     var host = el.stage;
     function open() {
+      if (s.classify) {
+        /* the rules stay beside the practice; the graded part is without them */
+        var room = h('div', { class: 'side-main' });
+        host.appendChild(h('div', { class: 'with-side' }, [room, Steps.rulesPanel()]));
+        host = room;
+      }
       if (s.tips) {
         var main = h('div', { class: 'side-main' });
         host.appendChild(h('div', { class: 'with-side' }, [main,
@@ -276,6 +288,7 @@ var App = (function () {
       };
       el.stage.appendChild(h('section', { class: 'panel ask' }, [
         h('p', { class: 'pic-eq', text: s.id === 'mixed' ? 'NaOH + H₂SO₄ → Na₂SO₄ + H₂O' : Chem.equation(Rx.get(s.rx)) }),
+        h('p', { class: 'word' }, [h('b', { text: 'Polyatomic ion: ' }), POLY]),
         h('p', { class: 'prompt', text: s.ask.q }), tiles, fb]));
       if (work.a != null) { answered(tiles.children[work.a], s.ask.c[work.a]); open(); }
     } else open();
@@ -376,7 +389,7 @@ var App = (function () {
       'Balanced means every element has the same number of atoms in the reactants and in the products.',
       'A coefficient says how many particles. Atoms of an element = coefficient × subscript.',
       'Only coefficients may change. A different subscript is a different substance.',
-      'Keep an inventory: a row for each element, or for a polyatomic ion when it is on both sides. If the ion is on one side only, count its atoms.',
+      'Keep an inventory: a row for each element, or for a polyatomic ion (a group of atoms that stays together and has a charge) when it is on both sides. If the ion is on one side only, count its atoms.',
       'In a neutralization write water as HOH, so the hydroxide stays together.',
       'Write the lowest whole-number coefficients.'
     ];

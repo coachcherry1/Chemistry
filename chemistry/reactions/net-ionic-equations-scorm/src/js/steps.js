@@ -148,24 +148,25 @@ var Steps = (function () {
     { n: 'Net ionic', t: 'What is left is what happened. 1, 2 and 1 cannot be divided any further.', eq: function (p) { return Net.netText(p); } },
     { n: 'See it', t: 'Pb²⁺ and I⁻ come together as a solid. K⁺ and NO₃⁻ keep moving.', play: 1 }
   ];
+  /* the complete ionic equation with its spectators struck out */
+  function struck(p) {
+    function side(terms) {
+      var out = [];
+      terms.forEach(function (t, j) { if (j) out.push(' + '); out.push(h('span', { class: t.t === 'ion' && p.spect.indexOf(t.key) >= 0 ? 'struck' : '', text: Net.termText(t) })); });
+      return out;
+    }
+    return h('span', { class: 'w-eq' }, side(p.ionic.left).concat([' → '], side(p.ionic.right)));
+  }
   function worked(host, st, cb) {
     var p = Net.make(Gen.LESSON.exSolid[0], Gen.LESSON.exSolid[1]);
     var main = h('div', { class: 'worked' }), root = h('div', { class: 'ladder' }, [main, Ref.panel('table').el]);
     host.appendChild(root);
-    function struck() {
-      function side(terms) {
-        var out = [];
-        terms.forEach(function (t, j) { if (j) out.push(' + '); out.push(h('span', { class: t.t === 'ion' && p.spect.indexOf(t.key) >= 0 ? 'struck' : '', text: Net.termText(t) })); });
-        return out;
-      }
-      return h('span', { class: 'w-eq' }, side(p.ionic.left).concat([' → '], side(p.ionic.right)));
-    }
     function show() {
       main.innerHTML = '';
       var k = Math.min(st.k || 0, WORKED.length - 1), now = WORKED[k], last = k === WORKED.length - 1, pic = h('div');
       root.classList.toggle('wide', !!now.play);
       var lines = h('ol', { class: 'worked-lines' }, WORKED.slice(0, k + 1).map(function (x, j) {
-        return h('li', { class: j === k ? 'now' : '' }, [h('span', { class: 'w-name', text: x.n + (/\?$/.test(x.n) ? '' : ':') }), last && !x.play ? null : x.t, x.strike ? struck() : x.eq ? h('span', { class: 'w-eq', text: x.eq(p) }) : null]);
+        return h('li', { class: j === k ? 'now' : '' }, [h('span', { class: 'w-name', text: x.n + (/\?$/.test(x.n) ? '' : ':') }), last && !x.play ? null : x.t, x.strike ? struck(p) : x.eq ? h('span', { class: 'w-eq', text: x.eq(p) }) : null]);
       }));
       var btn = h('button', { type: 'button', class: 'primary worked-next', hidden: last, text: 'Show the next step →', onclick: function () { st.k = k + 1; if (st.k === WORKED.length - 1) st.r = 1; cb.save(); show(); } });
       var left = h('div', null, [lines, h('div', { class: 'btnrow' }, [btn])]);
@@ -205,13 +206,52 @@ var Steps = (function () {
       done: 'If no solid and no water form, every ion is a spectator. Everything cancels: no reaction.' }
   };
   /* the beaker first (the first solution already moving); Pour opens once the prediction is made */
+  /* ------------------------------------------------- why: two mixes, one net ionic equation */
+  var WHY = {
+    q: 'A different acid and a different base each time, but the net ionic equation is the same: H⁺(aq) + OH⁻(aq) → HOH(l). Why?',
+    choices: [
+      { t: 'Only H⁺ and OH⁻ change; the other ions are spectators', ok: 1, fb: 'Yes. The acid brings H⁺ and the base brings OH⁻. The salt is soluble both times, so its ions are struck out. (With an insoluble salt a solid would form too.)' },
+      { t: 'Both mixes make the same salt', fb: 'Read the products: one makes NaCl, the other KNO₃. What do the two mixes have in common?' },
+      { t: 'Every ion in the beaker reacts', fb: 'Look at the beakers: Na⁺ and Cl⁻, or K⁺ and NO₃⁻, are still moving on their own. Which ions are not?' },
+      { t: 'Both salts are insoluble, so they drop out', fb: 'No solid is on the bottom of either beaker. Look up NaCl and KNO₃: both are soluble.' }]
+  };
+  function why(host, st, cb) {
+    st.x = st.x || [];
+    var order = UI.shuffle(WHY.choices.map(function (c, i) { return i; }), UI.rng((cb.seed || 0) ^ UI.hash(WHY.q)));
+    var fb = h('p', { class: 'fb', role: 'status' }), eqs = [];
+    var mixes = Gen.LESSON.why.map(function (l) {
+      var p = Net.make(l[0], l[1]), eq = h('p', { class: 'why-eq', hidden: true }, [struck(p)]);
+      eqs.push(eq);
+      return h('div', null, [h('p', { class: 'pic-eq', text: Net.molecularText(p) }), Beaker.picture({ after: l }), eq]);
+    });
+    function tell(c) { fb.textContent = (c.ok ? '' : 'Not this one. ') + c.fb + (c.ok ? '' : ' Try again.'); fb.className = 'fb show ' + (c.ok ? 'good' : 'bad'); }
+    function finish() { btns.forEach(function (b) { b.disabled = true; }); eqs.forEach(function (e) { e.hidden = false; }); }
+    var btns = order.map(function (i) {
+      var c = WHY.choices[i], out = st.x.indexOf(i) >= 0;
+      return h('button', { type: 'button', class: 'choice' + (out ? ' wrong struck' : '') + (st.r && c.ok ? ' right' : ''), disabled: out, text: c.t, onclick: function (ev) {
+        var b = ev.currentTarget;
+        if (st.r) return;
+        tell(c);
+        if (!c.ok) { st.x.push(i); b.classList.add('wrong', 'struck'); b.disabled = true; cb.save(); return; }
+        st.r = 1; b.classList.add('right'); finish(); cb.save();
+        cb.complete('Strike out the spectators and both equations become the same one.');
+      } });
+    });
+    host.appendChild(panel('After mixing', 'not graded', [h('div', { class: 'why-pair' }, mixes), h('p', { class: 'prompt', text: WHY.q }),
+      h('div', { class: 'choices', role: 'group', 'aria-label': 'Choices' }, btns), fb]));
+    if (st.r) { finish(); tell(WHY.choices.filter(function (c) { return c.ok; })[0]); }
+    return { done: !!st.r };
+  }
   function watch(kind) {
     return function (host, st, cb) {
       var o = WATCH[kind], p = Net.make(o.l[0], o.l[1]);
       var fb = h('p', { class: 'fb' });
       var box = h('div');
       var left = panel(o.title, 'predict, then Pour', [h('p', { class: 'pic-eq', text: Net.molecularText(p) }), box]);
-      var tiles = h('div', { class: 'tiles stack', role: 'group', 'aria-label': 'Prediction' }, o.choices.map(function (c, i) {
+      /* in an order of the student's own, so the right prediction is not always first; st.pick is the choice's own number */
+      var order = UI.shuffle(o.choices.map(function (c, i) { return i; }), UI.rng((cb.seed || 0) ^ UI.hash(o.q)));
+      var tiles = h('div', { class: 'tiles stack', role: 'group', 'aria-label': 'Prediction' }, order.map(function (i) {
+        var c = o.choices[i];
         return h('button', { type: 'button', class: 'tile' + (st.pick === i ? (c.ok ? ' on' : ' wrong') : ''), disabled: st.pick != null, text: c.t, onclick: function (ev) {
           st.pick = i;
           Array.prototype.forEach.call(tiles.children, function (b) { b.disabled = true; });
@@ -303,5 +343,5 @@ var Steps = (function () {
     return { show: show };
   }
 
-  return { worked: worked, WORKED: WORKED, aq: aq, split: split, watchSolid: watch('solid'), watchWater: watch('water'), watchNone: watch('none'), quiz: quiz, solved: solved, WATCH: WATCH, aqCards: aqCards };
+  return { why: why, WHY: WHY, worked: worked, WORKED: WORKED, aq: aq, split: split, watchSolid: watch('solid'), watchWater: watch('water'), watchNone: watch('none'), quiz: quiz, solved: solved, WATCH: WATCH, aqCards: aqCards };
 })();

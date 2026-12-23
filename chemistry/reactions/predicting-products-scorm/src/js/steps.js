@@ -96,7 +96,10 @@ var Steps = (function () {
       });
       sceneBox.appendChild(grid);
     }
-    var tiles = h('div', { class: 'tiles', role: 'group', 'aria-label': 'Prediction' }, o.choices.map(function (c, i) {
+    /* in an order of the student's own, so the right prediction is not always first; st.pick is the choice's own number */
+    var order = UI.shuffle(o.choices.map(function (c, i) { return i; }), UI.rng((cb.seed || 0) ^ UI.hash(o.q)));
+    var tiles = h('div', { class: 'tiles', role: 'group', 'aria-label': 'Prediction' }, order.map(function (i) {
+      var c = o.choices[i];
       return h('button', { type: 'button', class: 'tile' + (st.pick === i ? (c.ok ? ' on' : ' wrong') : ''), disabled: st.pick != null, text: c.t, onclick: function (ev) {
         st.pick = i;
         Array.prototype.forEach.call(tiles.children, function (b) { b.disabled = true; });
@@ -259,13 +262,18 @@ var Steps = (function () {
         mark();
       } });
       var buttons = q.choices.map(function (text, k) {
-        return h('button', { type: 'button', class: 'choice', 'aria-pressed': 'false', text: text, onclick: function () {
+        return h('button', { type: 'button', class: 'choice' + (q.pairs ? ' pic-choice' : ''), 'aria-pressed': 'false', text: text, onclick: function () {
           if (solved(st.a[i])) return;
           sel = k;
           buttons.forEach(function (b, j) { b.classList.toggle('selected', j === k); b.setAttribute('aria-pressed', j === k ? 'true' : 'false'); });
           submit.disabled = false;
         } });
       });
+      /* two solutions as choices: the ions just poured together; what happened to them shows only once
+         that choice is struck out or the question is finished */
+      var pics = (q.pairs || []).map(function (l, k) { var b = h('span', { class: 'pic-mix' }); buttons[k].appendChild(b); return b; });
+      function drawMix(k, after) { pics[k].innerHTML = ''; pics[k].appendChild(Scene.still(Gen.make(q.pairs[k][0], q.pairs[k][1]), after)); }
+      pics.forEach(function (b, k) { drawMix(k, false); });
       /* a wrong choice is struck out with its own reason; the right one shows only once it is chosen */
       function mark() {
         var a = st.a[i], end = solved(a), x = a.ok ? [] : a.x || [a.p];
@@ -275,6 +283,7 @@ var Steps = (function () {
           b.setAttribute('aria-pressed', 'false');
           b.classList.toggle('wrong', out); b.classList.toggle('struck', out);
           b.disabled = end || out;
+          if (q.pairs && b.disabled) drawMix(j, true);
           if (end && j === q.right) { b.classList.add('right'); b.setAttribute('aria-pressed', 'true'); }
         });
         if (!end) {
@@ -291,7 +300,8 @@ var Steps = (function () {
       box.appendChild(panel('Question ' + (i + 1) + ' of ' + questions.length, 'graded: your first Submit counts', [
         h('p', { class: 'prompt', text: q.stem }),
         h('div', { class: 'choices', role: 'group', 'aria-label': 'Choices' }, buttons),
-        h('div', { class: 'btnrow' }, [submit, nextBtn]), fb]));
+        q.pairs ? h('div', { class: 'quiz-row' }, [h('div', { class: 'btnrow' }, [submit, nextBtn]), fb]) : h('div', { class: 'btnrow' }, [submit, nextBtn]),
+        q.pairs ? null : fb]));
       if (done) mark();
     }
     var at = 0;

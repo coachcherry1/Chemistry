@@ -6,7 +6,7 @@ done the two balancing packages and predicting products first.
 **Web version:** https://coachcherry1.github.io/Chemistry/chemistry/reactions/net-ionic-equations-scorm/src/index.html
 (works once this branch is merged into `main`)
 
-**Upload to Schoology:** `dist/net-ionic-equations-v5.zip`
+**Upload to Schoology:** `dist/net-ionic-equations-v6.zip`
 
 ## What students do
 
@@ -40,7 +40,7 @@ strip never gives away a "no reaction" problem. **Every finished problem plays i
 | --- | --- | --- |
 | 1 Dissolved ions | What (aq) looks like: three picture cards (words to picture); splits into ions or stays together: eight cards (salts, H₂SO₄, a solid, water), the first a worked example, each then written out and drawn in water | no |
 | 2 A solid forms | Predict, then pour AgNO₃ into NaCl; Pb(NO₃)₂ + KI as a worked example, through the five steps | no |
-| 3 Water forms | Predict, then pour HCl into NaOH; H₂SO₄ + KOH (reduced to H⁺ + OH⁻ → HOH) | no |
+| 3 Water forms | Predict, then pour HCl into NaOH; H₂SO₄ + KOH (reduced to H⁺ + OH⁻ → HOH); why HCl + NaOH and HNO₃ + KOH have the same net ionic equation | no |
 | 4 No reaction | Predict, then pour KCl into NaNO₃; CuSO₄ + NaNO₃ (everything cancels) | no |
 | 5 Graded | 4 questions (select, then Submit answer), then 8 problems | yes |
 | 6 Results | Score by step, every problem with its net ionic equation, a new attempt | |

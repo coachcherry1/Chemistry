@@ -69,7 +69,7 @@ There is no "slightly soluble": what a novice would see as a solid is insoluble,
 - A worked example: a metal and a salt: 2 Al + 3 CuCl₂ → 2 AlCl₃ + 3 Cu. Aluminum comes before copper on the activity series, so it takes its place.
 - Predict the products: a metal and an acid: Mg + 2 HCl → MgCl₂ + H₂. Magnesium comes before hydrogen on the activity series, so it takes its place.
 - Predict the products: a solid forms: Pb(NO₃)₂(aq) + 2 KI(aq) → PbI₂(s) + 2 KNO₃(aq). Lead(II) iodide, PbI₂, is insoluble: a solid forms, so there is a reaction.
-- Predict the products: or does it?: NaCl(aq) + KNO₃(aq) → no reaction. Both possible products, NaNO₃ and KCl, are soluble. Nothing leaves the solution: no reaction.
+- Predict the products: or does it?: CaCl₂(aq) + KNO₃(aq) → no reaction. Both possible products, Ca(NO₃)₂ and KCl, are soluble. Nothing leaves the solution: no reaction.
 
 ## Graded problems: the pools
 
@@ -371,7 +371,7 @@ There is no "slightly soluble": what a novice would see as a solid is insoluble,
 
 ### Double replacement
 
-588 pairs of solutions give a solid and 1069 give no reaction: every pair of soluble compounds of Na+, K+, NH₄+, Mg2+, Ca2+, Ba2+, Sr2+, Al3+, Zn2+, Fe2+, Pb2+, Cu2+, Ag+ with Cl−, Br−, I−, NO₃−, SO₄2−, CO₃2−, PO₄3−, OH−, C₂H₃O₂−, S2− whose products are both usable. The solids that can form:
+588 pairs of solutions give a solid and 1068 give no reaction: every pair of soluble compounds of Na+, K+, NH₄+, Mg2+, Ca2+, Ba2+, Sr2+, Al3+, Zn2+, Fe2+, Pb2+, Cu2+, Ag+ with Cl−, Br−, I−, NO₃−, SO₄2−, CO₃2−, PO₄3−, OH−, C₂H₃O₂−, S2− whose products are both usable. The solids that can form:
 
 Ag₂CO₃, Ag₂S, Ag₂SO₄, Ag₃PO₄, AgBr, AgCl, AgI, Al(OH)₃, AlPO₄, Ba₃(PO₄)₂, BaCO₃, BaSO₄, Ca(OH)₂, Ca₃(PO₄)₂, CaCO₃, CaSO₄, Cu(OH)₂, Cu₃(PO₄)₂, CuCO₃, CuS, Fe(OH)₂, Fe₃(PO₄)₂, FeCO₃, FeS, Mg(OH)₂, Mg₃(PO₄)₂, MgCO₃, Pb(OH)₂, Pb₃(PO₄)₂, PbBr₂, PbCO₃, PbCl₂, PbI₂, PbS, PbSO₄, Sr(OH)₂, Sr₃(PO₄)₂, SrCO₃, SrSO₄, Zn(OH)₂, Zn₃(PO₄)₂, ZnCO₃, ZnS.
 
@@ -408,19 +408,19 @@ Ag₂CO₃, Ag₂S, Ag₂SO₄, Ag₃PO₄, AgBr, AgCl, AgI, Al(OH)₃, AlPO₄,
    - Ba(OH)₂
    - **PbCl₂**
    - BaI₂
-4. Which pair of solutions gives NO reaction when they are mixed?
-   - Na₃PO₄ and CaI₂
-   - Na₂CO₃ and BaBr₂
-   - **Ba(NO₃)₂ and CuBr₂**
-   - Na₃PO₄ and CuCl₂
+4. Each beaker shows two solutions just poured together. In which one will there be NO reaction?
+   - (NH₄)₂SO₄ and CaI₂
+   - (NH₄)₂SO₄ and SrBr₂
+   - KOH and ZnSO₄
+   - **Ca(C₂H₃O₂)₂ and Ba(NO₃)₂**
 
 1. A piece of barium is placed in a solution of iron(II) nitrate, Fe(NO₃)₂. **Ba + Fe(NO₃)₂ → Ba(NO₃)₂ + Fe**
-2. Solutions of aluminum bromide, AlBr₃, and iron(II) nitrate, Fe(NO₃)₂, are mixed. **AlBr₃(aq) + Fe(NO₃)₂(aq) → no reaction**
-3. Iodine, I₂, is added to a solution of sodium chloride, NaCl. **I₂ + NaCl → no reaction**
-4. Solutions of barium hydroxide, Ba(OH)₂, and strontium nitrate, Sr(NO₃)₂, are mixed. **Ba(OH)₂(aq) + Sr(NO₃)₂(aq) → Ba(NO₃)₂(aq) + Sr(OH)₂(s)**
-5. A piece of zinc is dropped into hydrochloric acid, HCl. **Zn + 2 HCl → ZnCl₂ + H₂**
-6. Solutions of sodium phosphate, Na₃PO₄, and magnesium nitrate, Mg(NO₃)₂, are mixed. **2 Na₃PO₄(aq) + 3 Mg(NO₃)₂(aq) → 6 NaNO₃(aq) + Mg₃(PO₄)₂(s)**
-7. A piece of aluminum is placed in a solution of magnesium nitrate, Mg(NO₃)₂. **Al + Mg(NO₃)₂ → no reaction**
-8. Solutions of potassium hydroxide, KOH, and copper(II) nitrate, Cu(NO₃)₂, are mixed. **2 KOH(aq) + Cu(NO₃)₂(aq) → 2 KNO₃(aq) + Cu(OH)₂(s)**
-9. Solutions of ammonium carbonate, (NH₄)₂CO₃, and magnesium chloride, MgCl₂, are mixed. **(NH₄)₂CO₃(aq) + MgCl₂(aq) → 2 NH₄Cl(aq) + MgCO₃(s)**
-10. A piece of potassium is placed in a solution of lead(II) acetate, Pb(C₂H₃O₂)₂. **2 K + Pb(C₂H₃O₂)₂ → 2 KC₂H₃O₂ + Pb**
+2. Solutions of potassium hydroxide, KOH, and copper(II) nitrate, Cu(NO₃)₂, are mixed. **2 KOH(aq) + Cu(NO₃)₂(aq) → 2 KNO₃(aq) + Cu(OH)₂(s)**
+3. A piece of zinc is dropped into hydrochloric acid, HCl. **Zn + 2 HCl → ZnCl₂ + H₂**
+4. Iodine, I₂, is added to a solution of sodium chloride, NaCl. **I₂ + NaCl → no reaction**
+5. Solutions of barium hydroxide, Ba(OH)₂, and strontium nitrate, Sr(NO₃)₂, are mixed. **Ba(OH)₂(aq) + Sr(NO₃)₂(aq) → Ba(NO₃)₂(aq) + Sr(OH)₂(s)**
+6. A piece of aluminum is placed in a solution of magnesium nitrate, Mg(NO₃)₂. **Al + Mg(NO₃)₂ → no reaction**
+7. Solutions of zinc bromide, ZnBr₂, and iron(II) chloride, FeCl₂, are mixed. **ZnBr₂(aq) + FeCl₂(aq) → no reaction**
+8. Solutions of ammonium carbonate, (NH₄)₂CO₃, and magnesium chloride, MgCl₂, are mixed. **(NH₄)₂CO₃(aq) + MgCl₂(aq) → 2 NH₄Cl(aq) + MgCO₃(s)**
+9. A piece of potassium is placed in a solution of lead(II) acetate, Pb(C₂H₃O₂)₂. **2 K + Pb(C₂H₃O₂)₂ → 2 KC₂H₃O₂ + Pb**
+10. Solutions of sodium phosphate, Na₃PO₄, and magnesium nitrate, Mg(NO₃)₂, are mixed. **2 Na₃PO₄(aq) + 3 Mg(NO₃)₂(aq) → 6 NaNO₃(aq) + Mg₃(PO₄)₂(s)**

@@ -1,5 +1,13 @@
 # Learning review: Balancing and Reaction Types
 
+## 2026-12-23, v4 (the teacher chose two changes for each activity)
+
+- **Done, fix 1:** the three rules stay beside the sort and both practice reactions, and are gone in the graded part.
+- **Done, fix 2:** under the rules, how to spot an acid, a base and an element on its own. The validator checks that the acid
+  and base clues pick out every neutralization and nothing else.
+- **Also:** the definition of a polyatomic ion and the next move after a miss, shared with package 1.
+- **Still open:** fixes 5, 6 and 9.
+
 ## 2026-12-23, v3 (the teacher: a second try, and one worked example)
 
 - **Done, fix 7:** a wrong choice to a graded question is struck out with its own reason and the student answers again until it is right. Only the first answer counts. The validator checks that every wrong choice has a reason.

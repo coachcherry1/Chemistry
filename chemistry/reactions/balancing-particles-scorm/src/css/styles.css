@@ -344,3 +344,9 @@ input.coef.inv-in { width: 34px; height: 24px; font-size: 1rem; border: 1.5px so
 .worked-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 12px; align-items: start; }
 .worked .bk-svg { max-height: 300px; }
 @media (max-width: 900px) { .worked-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.word { margin: 2px 0 6px; padding: 5px 10px; border-left: 3px solid var(--accent); background: var(--accent-soft); font-size: 0.92rem; }
+.word-key { margin-top: 2px; font-size: 0.88rem; }
+.word-key summary { cursor: pointer; color: var(--accent); }
+.spot { list-style: none; margin: 6px 0 0; padding: 6px 0 0; border-top: 1px solid var(--line); font-size: 0.84rem; }
+.spot li { margin-bottom: 3px; }

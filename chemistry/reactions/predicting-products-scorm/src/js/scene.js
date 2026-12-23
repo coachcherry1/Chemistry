@@ -285,5 +285,28 @@ var Scene = (function () {
     return p.kind === 'dr' ? mix(host, p, o) : p.sub === 'halogen' ? halogen(host, p, o) : plate(host, p, o);
   }
 
-  return { show: show, plate: plate, halogen: halogen, mix: mix };
+  /* a small beaker of the ions of both solutions, one equation's worth, for a question: just poured
+     together, or (after) with the ions of any solid settled on the bottom */
+  function still(p, after) {
+    var w = 330, hh = 84, svg = s('svg', { viewBox: '0 0 ' + w + ' ' + hh, class: 'mix-svg', role: 'img',
+      'aria-label': !after ? 'Ions just mixed' : p.reacts ? 'A solid on the bottom' : 'Every ion still apart' });
+    svg.appendChild(s('path', { d: 'M4 4 V' + (hh - 4) + ' H' + (w - 4) + ' V4', class: 'sc-glass' }));
+    svg.appendChild(s('rect', { x: 5, y: 9, width: w - 10, height: hh - 14, class: 'sc-water still' }));
+    var ions = [], solid = {};
+    p.l.forEach(function (f, k) {
+      var pr = Ions.parts(f), r = Ions.ratio(pr.cat, pr.an), i;
+      for (i = 0; i < p.coefs[k] * r[0]; i++) ions.push({ key: pr.cat, q: Ions.CATIONS[pr.cat][1], sign: '+' });
+      for (i = 0; i < p.coefs[k] * r[1]; i++) ions.push({ key: pr.an, q: Ions.ANIONS[pr.an][1], sign: '−' });
+    });
+    if (after) p.solids.forEach(function (f) { var pr = Ions.parts(f); solid[pr.cat] = solid[pr.an] = 1; });
+    var down = ions.filter(function (x) { return solid[x.key]; }), up = ions.filter(function (x) { return !solid[x.key]; });
+    var pos = down.filter(function (x) { return x.sign === '+'; }), neg = down.filter(function (x) { return x.sign !== '+'; }), row = [];
+    while (pos.length || neg.length) { if (pos.length) row.push(pos.shift()); if (neg.length) row.push(neg.shift()); }
+    row.forEach(function (x, k) { x.x = w / 2 + (k - (row.length - 1) / 2) * Math.min(30, (w - 44) / row.length); x.y = hh - 22; });
+    var at = scatter(up.length, 16, 14, w - 16, row.length ? hh - 40 : hh - 10, UI.hash(p.l.join('+')));
+    up.forEach(function (x, k) { x.x = at[k].x; x.y = Math.max(26, Math.min(row.length ? hh - 56 : hh - 22, at[k].y)); });
+    ions.forEach(function (x) { var d = dot(x.key, x.q, x.sign); d.set(solid[x.key] ? 0 : x.q); d.at(x.x, x.y); svg.appendChild(d.g); });
+    return svg;
+  }
+  return { still: still, show: show, plate: plate, halogen: halogen, mix: mix };
 })();

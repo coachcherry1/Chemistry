@@ -245,6 +245,24 @@ for (let seed = 1; seed <= 400; seed++) {
 for (let seed = 1; seed <= 400; seed++) {
   Gen.quiz(seed * 7919 + 13).forEach((q) => ok(q.fbs && q.fbs.length === q.choices.length && q.fbs.every((t, k) => (k === q.right) === (t === null) && (k === q.right || (typeof t === 'string' && t.length > 15 && !/undefined|\bNaN\b/.test(t)))), 'seed ' + seed + ' ' + q.id + ': every wrong choice needs its own reason'));
 }
+/* a miss gives a next move worked out from the inventory; what it says must hold for the balanced equation */
+Rx.REACTIONS.forEach((r) => {
+  const want = Chem.balance(r), sp = Chem.species(r), nl = r.l.length;
+  for (let k = 0; k < 40; k++) {
+    const c = k ? sp.map((x, j) => 1 + ((k * 7 + j * 5 + k * j) % 6)) : sp.map(() => 1);
+    if (Chem.inventory(r, c).every((x) => x.ok)) continue;
+    const t = Chem.nextMove(r, c);
+    ok(t.length > 20 && !/undefined|\bNaN\b/.test(t), r.id + ': a next move: ' + t);
+    const same = t.match(/^Each (\S+) and each (\S+) has the same/), m = t.match(/^One (\S+) has (\d+) \S+ and one (\S+) has (\d+)\./), by = t.match(/comes (\d+) at a time in (\S+) and (\d+) at a time in (\S+)\./);
+    const co = (n, right) => want[sp.findIndex((f, j) => (right == null || (j >= nl) === right) && Chem.show(r, f) === n)];
+    if (same) ok(co(same[1], false) === co(same[2], true), r.id + ': ' + t);
+    if (m) ok(co(m[1]) * m[2] === co(m[3]) * m[4], r.id + ': ' + t);
+    if (by) ok(co(by[2], false) * by[1] === co(by[4], true) * by[3], r.id + ': ' + t);
+  }
+  /* the line on spotting an acid and a base settles every neutralization */
+  const acid = r.l.some((f) => /^H/.test(f) && f !== 'H2O' && f !== 'H2O2' && f !== 'H2'), base = r.l.some((f) => /^(?!H)[A-Z][a-z]?(OH|\(OH\))/.test(f));
+  ok((acid && base) === (r.type === 'N'), r.id + ': the acid and base clue against its type');
+});
 /* ----------------------------------------------------------- graded work */
 const seenRx = {}, seenQ = {};
 if (CL) gradedTypes(); else gradedBalancing();

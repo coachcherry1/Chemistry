@@ -17,7 +17,7 @@ var App = (function () {
 
   /* Bump whenever the steps, the pools or the handout data change: a save
      from an older release is then discarded. */
-  var SCHEMA = 5;
+  var SCHEMA = 6;
 
   var h = UI.h;
 
@@ -166,7 +166,7 @@ var App = (function () {
   /* ------------------------------------------------------------ renderers */
 
   var RENDER = {};
-  function cbFor() { return { save: persist, say: say, complete: function (msg, kind) { complete(msg, kind); } }; }
+  function cbFor() { return { seed: state.seed, save: persist, say: say, complete: function (msg, kind) { complete(msg, kind); } }; }
   ['willit', 'plate', 'sol', 'mix', 'worked', 'rules'].forEach(function (name) {
     RENDER[name] = function (s) {
       var st = state.d[s.id] || (state.d[s.id] = {});
