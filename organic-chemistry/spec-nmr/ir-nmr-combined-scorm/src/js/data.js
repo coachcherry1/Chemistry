@@ -1,176 +1,135 @@
-/* data.js: the words of the activity. The ¹H NMR tables follow Klein,
- * Organic Chemistry, Chapter 15 (Tables 15.1 and 15.2); the IR labels follow
- * the IR package of this unit. This is the file to edit to make the
- * activity speak the way you teach.
+/* data.js: the words of the activity: the shift zones, the IR bands, the
+ * bonds an IR spectrum shows and the key terms. This is the file to edit to
+ * make the activity speak the way you teach.
  *
- * A value Klein's tables do not give (amines and nitriles) is starred, and
- * says so wherever it appears, as the chairs package does for a value that
- * is not in Klein.
+ * Every position is a round, typical one. Students read a spectrum by zone
+ * and by shape, never by an exact number, and nothing here is quoted as a
+ * measured value. A ketone's and an ester's C=O are both "a carbonyl".
+ * No author, book, table or figure is ever named in student text.
  */
 
 /* --------------------------------------------------------------- ¹H NMR */
 
-/* Every kind of proton falls in one region. `range` is the window the
-   validator holds the literature shift to; `show` is what students see. */
-var REGIONS = {
-  alkyl: {
-    label: 'Alkyl (methyl, methylene, methine)', where: 'alkyl protons', range: [0.8, 2.0], show: '0.9–1.7',
-    hint: 'No electronegative atom nearby, so these protons stay shielded and appear upfield.'
-  },
-  carbonyl: {
-    label: 'Next to a C=O', where: 'protons next to a C=O', range: [1.9, 2.8], show: '~2–2.7',
-    hint: 'The C=O deshields protons on the next carbon: add about 1 to the benchmark value.'
-  },
-  nitrile: {
-    label: 'Next to a C≡N *', where: 'protons next to a C≡N', range: [1.9, 2.8], show: '~2.3 *', star: true,
-    hint: 'The C≡N deshields protons on the next carbon: add about 1.1 to the benchmark value (not in Klein’s table).'
-  },
-  benzylic: {
-    label: 'Aromatic methyl (a CH₃ on a benzene ring)', where: 'an aromatic methyl', range: [2.1, 2.8], show: '~2.5',
-    hint: 'A methyl group on a benzene ring appears near 2.3 to 2.5 ppm.'
-  },
-  nitrogen: {
-    label: 'Next to the N of an amine *', where: 'protons on a carbon bonded to N', range: [2.1, 3.2], show: '~2.2–3 *', star: true,
-    hint: 'Nitrogen is electronegative, a little less than oxygen: add about 1.4 to the benchmark value (not in Klein’s table).'
-  },
-  halide: {
-    label: 'Alkyl halide (on the carbon bonded to Br)', where: 'protons on a carbon bonded to Br', range: [2.0, 4.3], show: '2–4',
-    hint: 'Bromine is electronegative: it deshields protons on the carbon it is bonded to.'
-  },
-  oxygen: {
-    label: 'Next to an O (alcohol, ether or ester)', where: 'protons on a carbon bonded to O', range: [3.0, 5.2], show: '~3–5',
-    hint: 'Oxygen deshields protons on the carbon it is bonded to: add 2.5 to the benchmark (3 for the O of an ester).'
-  },
-  aromatic: {
-    label: 'Aryl (on a benzene ring)', where: 'aryl protons', range: [6.5, 8.2], show: '6.5–8',
-    hint: 'Protons on a benzene ring appear at 6.5 to 8 ppm.'
-  },
-  aldehyde: {
-    label: 'Aldehyde (on the C=O carbon)', where: 'an aldehyde proton', range: [9.0, 10.5], show: '~10',
-    hint: 'The aldehyde proton appears near 10 ppm, where almost nothing else does. It is usually a singlet.'
-  },
-  acid: {
-    label: 'Carboxylic acid O–H', where: 'a carboxylic acid O–H', range: [10.0, 13.0], show: '~12', broad: true,
-    hint: 'The farthest downfield signal you will meet: a broad singlet near 12 ppm.'
-  },
-  alcohol: {
-    label: 'Alcohol O–H', where: 'an alcohol O–H', range: [2.0, 5.0], show: '2–5', broad: true,
-    hint: 'The O–H proton is labile (it exchanges quickly), so its shift wanders: a broad singlet found by elimination.'
-  },
-  amine: {
-    label: 'Amine N–H *', where: 'an amine N–H', range: [0.5, 3.0], show: '0.5–3 *', broad: true, star: true,
-    hint: 'Like an O–H, an N–H is labile: a broad singlet that does not split and is not split (not in Klein’s table).'
-  }
+/* The shift zones, downfield first. `range` is where the validator holds
+   every typical shift; `show` is what students read. The gaps between the
+   ranges keep every signal clearly inside one zone. */
+var ZONES = {
+  acid:  { range: [11.0, 11.8], show: '11 to 12', what: 'the O–H of a carboxylic acid', chart: 'acid O–H', bar: [11, 12] },
+  ald:   { range: [9.4, 10.1],  show: '9 to 10',  what: 'the H of an aldehyde (on the C=O carbon)', chart: 'aldehyde H', bar: [9, 10.2] },
+  ring:  { range: [6.8, 8.1],   show: '7 to 8',   what: 'H on a benzene ring', chart: 'ring H', bar: [6.8, 8.2] },
+  on:    { range: [3.1, 5.0],   show: '3 to 5',   what: 'C–H on a carbon bonded to an O or a Br', chart: 'on an O or Br', bar: [3, 5] },
+  next:  { range: [2.05, 2.95], show: '2 to 3',   what: 'C–H on a carbon bonded to a C=O, a C≡N, an N or a benzene ring', chart: 'on a C=O, C≡N, N or ring', bar: [2, 3] },
+  plain: { range: [0.8, 1.9],   show: 'below 2',  what: 'C–H on a plain carbon, with nothing electronegative on it', chart: 'plain C–H', bar: [0.7, 2] }
 };
 
-/* Klein Table 15.1: the benchmark for each kind of group, and what a
-   neighbouring group adds (one carbon farther away, about a fifth as much).
-   The starred rows are not in Klein's table. */
-var BENCHMARKS = { 3: { name: 'methyl', v: 0.9 }, 2: { name: 'methylene', v: 1.2 }, 1: { name: 'methine', v: 1.7 } };
-var ADJUSTMENTS = {
-  ether:    { alpha: 2.5, beta: 0.5, near: 'next to the O', far: 'one carbon from the O', label: 'Oxygen of an alcohol or ether' },
-  ester:    { alpha: 3,   beta: 0.6, near: 'next to the ester O', far: 'one carbon from the ester O', label: 'Oxygen of an ester' },
-  carbonyl: { alpha: 1,   beta: 0.2, near: 'next to the C=O', far: 'one carbon from the C=O', label: 'Carbonyl group (C=O)' },
-  amine:    { alpha: 1.4, beta: 0.3, near: 'next to the N', far: 'one carbon from the N', label: 'Nitrogen of an amine *', star: true },
-  nitrile:  { alpha: 1.1, beta: 0.2, near: 'next to the C≡N', far: 'one carbon from the C≡N', label: 'Nitrile group (C≡N) *', star: true }
+/* the zone of each kind of proton (model.js finds the kind from the structure);
+   an O–H or N–H wanders, so it has no zone of its own */
+var ZONE_OF = {
+  alkyl: 'plain', carbonyl: 'next', nitrile: 'next', benzylic: 'next', nitrogen: 'next',
+  halide: 'on', oxygen: 'on', aromatic: 'ring', aldehyde: 'ald', acid: 'acid',
+  alcohol: null, amine: null
 };
-
-/* Klein Table 15.2, as printed in the reference, plus the starred rows */
-var PROTON_TYPES = [
-  ['Methyl', 'R–CH₃', '~0.9'],
-  ['Methylene', 'R–CH₂–R', '~1.2'],
-  ['Methine', 'R₃C–H', '~1.7'],
-  ['Aromatic methyl', 'Ar–CH₃', '~2.5'],
-  ['Alkyl halide', 'R₂CH–X', '2–4'],
-  ['Alcohol', 'R–O–H', '2–5'],
-  ['Aryl', 'Ar–H', '6.5–8'],
-  ['Aldehyde', 'R–CHO', '~10'],
-  ['Carboxylic acid', 'R–COOH', '~12'],
-  ['Amine N–H *', 'R–NH₂, R₂NH', '0.5–3'],
-  ['Next to an amine N *', 'R₂N–CH', '~2.2–3'],
-  ['Next to a C≡N *', 'N≡C–CH', '~2.3']
-];
 
 var MULTIPLICITY = ['singlet', 'doublet', 'triplet', 'quartet', 'quintet', 'sextet', 'septet', 'octet', 'nonet'];
 
-function rangeText(r) { return r.show || (r.range[0].toFixed(1) + '–' + r.range[1].toFixed(1)); }
-
 /* ------------------------------------------------------------------- IR */
 
+/* the labels of Level 1 */
 var IR_FAMILIES = {
-  oh:       { label: 'O–H',  aka: 'O–H stretch' },
-  nh:       { label: 'N–H',  aka: 'N–H stretch' },
-  ch:       { label: 'C–H',  aka: 'C–H stretch' },
-  triple:   { label: 'C≡N',  aka: 'triple-bond stretch' },
-  carbonyl: { label: 'C=O',  aka: 'carbonyl stretch' },
-  cc:       { label: 'C=C',  aka: 'ring stretch' },
-  cosingle: { label: 'C–O',  aka: 'C–O single-bond stretch' }
+  oh:       { label: 'O–H', at: 'near 3300' },
+  nh:       { label: 'N–H', at: 'near 3300' },
+  ch:       { label: 'C–H', at: 'near 3000' },
+  triple:   { label: 'C≡N', at: 'near 2250' },
+  carbonyl: { label: 'C=O', at: 'near 1700' },
+  cc:       { label: 'C=C (ring)', at: '1600 and 1500' }
 };
 
-/* `tol` is the window a label may be dropped in; scored bands sit above
+/* `tol` is the window a scored band must sit in; scored bands sit above
    1500 cm⁻¹ (the fingerprint region is drawn, never scored). */
 var IR_GROUPS = {
   oh_alcohol: {
-    family: 'oh', label: 'O–H (alcohol)', range: '3200–3600', tol: [3180, 3620],
-    hint: 'Broad and rounded, and it ends before about 3100: an alcohol O–H, not an acid.'
+    family: 'oh', label: 'O–H (alcohol)', at: 'near 3300', tol: [3180, 3620],
+    hint: 'Broad and rounded, and it ends before the C–H bands: an alcohol O–H.'
   },
   oh_acid: {
-    family: 'oh', label: 'O–H (carboxylic acid)', range: '2500–3300', tol: [2480, 3320],
-    hint: 'Enormously broad: it swallows the C–H peaks and runs down past 2600. Only a carboxylic acid does that.'
+    family: 'oh', label: 'O–H (carboxylic acid)', at: '3300 to 2500', tol: [2480, 3320],
+    hint: 'Enormously broad: it swallows the C–H bands. Only a carboxylic acid does that.'
   },
   nh_amine1: {
-    family: 'nh', label: 'N–H (1° amine)', range: '3300–3400', tol: [3245, 3500],
-    hint: 'Count the spikes: two of them means two N–H bonds, an NH₂, so a primary (1°) amine.'
+    family: 'nh', label: 'N–H (an NH₂)', at: 'near 3300', tol: [3245, 3500],
+    hint: 'Two small spikes: two N–H bonds, an NH₂.'
   },
   nh_amine2: {
-    family: 'nh', label: 'N–H (2° amine)', range: '3280–3350', tol: [3200, 3460],
-    hint: 'Count the spikes: one weak N–H means a single N–H bond, so a secondary (2°) amine.'
+    family: 'nh', label: 'N–H (an NH)', at: 'near 3300', tol: [3200, 3460],
+    hint: 'One small spike: a single N–H bond.'
   },
   ch_sp3: {
-    family: 'ch', label: 'C–H (sp³)', range: '2850–3000', tol: [2840, 3000],
-    hint: 'Right of the 3000 line: the H is on an sp³ carbon. Almost every organic spectrum has this.'
+    family: 'ch', label: 'C–H (sp³)', at: 'just right of 3000', tol: [2840, 3000],
+    hint: 'Just right of 3000: the H is on an sp³ carbon. Almost every organic spectrum has this.'
   },
   ch_sp2: {
-    family: 'ch', label: 'C–H (sp² ring)', range: '3000–3100', tol: [3000, 3140],
-    hint: 'Left of the 3000 line: the H is on an sp² carbon, here a benzene ring.'
+    family: 'ch', label: 'C–H (sp² ring)', at: 'just left of 3000', tol: [3000, 3140],
+    hint: 'Just left of 3000: the H is on an sp² carbon, here a benzene ring.'
   },
   ch_aldehyde: {
-    family: 'ch', label: 'C–H (aldehyde)', range: '2700–2850', tol: [2680, 2840],
-    hint: 'The two weak peaks near 2820 and 2720 are the aldehyde C–H: they prove a –CHO.'
+    family: 'ch', label: 'C–H (aldehyde)', at: '2800 and 2700', tol: [2680, 2840],
+    hint: 'Two small bands near 2800 and 2700: the C–H of an aldehyde.'
   },
   cn_nitrile: {
-    family: 'triple', label: 'C≡N (nitrile)', range: '2210–2260', tol: [2180, 2300],
-    hint: 'Sharp and medium strength near 2250, where almost nothing else absorbs: a nitrile.'
+    family: 'triple', label: 'C≡N', at: 'near 2250', tol: [2180, 2300],
+    hint: 'Sharp, near 2250, where almost nothing else absorbs.'
   },
   co_carbonyl: {
-    family: 'carbonyl', label: 'C=O (carbonyl)', range: '1650–1800', tol: [1620, 1900],
-    hint: 'Strong, sharp, and by far the deepest band between 1650 and 1800: a carbonyl.'
+    family: 'carbonyl', label: 'C=O (a carbonyl)', at: 'near 1700', tol: [1620, 1900],
+    hint: 'Strong and sharp near 1700: a carbonyl.'
   },
   cc_arene: {
-    family: 'cc', label: 'C=C (aromatic ring)', range: '1500–1620', tol: [1480, 1650],
+    family: 'cc', label: 'C=C (benzene ring)', at: '1600 and 1500', tol: [1480, 1650],
     hint: 'A pair of bands near 1600 and 1500: a benzene ring.'
   },
   co_single: {
-    family: 'cosingle', label: 'C–O (single bond)', range: '1000–1300', fingerprint: true,
-    hint: 'A strong band in the fingerprint region. It backs up an ester, ether or alcohol, but it is not one of the bands you label.'
+    family: 'cosingle', label: 'C–O (single bond)', at: '1000 to 1300', fingerprint: true,
+    hint: 'In the fingerprint region, so it is not one of the bands you label.'
   }
 };
 
-/* --------------------------------------------- functional-group classes */
+/* why a label is wrong for a band: what that bond's band looks like */
+var IR_LOOK = {
+  oh: 'an O–H band is broad and rounded near 3300 (in an acid, enormously broad from 3300 to 2500)',
+  nh: 'an N–H band is one or two small spikes near 3300',
+  ch: 'C–H bands sit close to 3000',
+  triple: 'a C≡N band is sharp and near 2250, where almost nothing else absorbs',
+  carbonyl: 'a C=O band is strong and sharp near 1700',
+  cc: 'a ring C=C gives a pair of bands near 1600 and 1500'
+};
 
+/* What an IR spectrum is asked for: which of these bonds does it show?
+   `win` is the stretch of the axis lit when the case file points at it. */
+var BONDS = {
+  oh:   { name: 'an O–H', look: 'a broad, rounded band near 3300', win: [3650, 3080] },
+  acid: { name: 'an acid O–H', look: 'one enormously broad band from 3300 to 2500', win: [3400, 2480] },
+  nh:   { name: 'an N–H', look: 'one or two small spikes near 3300', win: [3460, 3200] },
+  cn:   { name: 'a C≡N', look: 'a sharp band near 2250', win: [2310, 2190] },
+  co:   { name: 'a carbonyl (C=O)', look: 'a strong, sharp band near 1700', win: [1810, 1630] }
+};
+
+/* The choices of "What does the IR show?": the same six, in the same order,
+   every time (left to right along the axis), so nothing but the spectrum
+   gives the answer away. */
+var READS = [
+  { id: 'oh',    bonds: ['oh'],         text: 'An O–H' },
+  { id: 'nh',    bonds: ['nh'],         text: 'An N–H' },
+  { id: 'cn',    bonds: ['cn'],         text: 'A C≡N' },
+  { id: 'co',    bonds: ['co'],         text: 'A carbonyl (C=O)' },
+  { id: 'cooh',  bonds: ['co', 'acid'], text: 'A carbonyl and an O–H' },
+  { id: 'none',  bonds: [],             text: 'None of these: only C–H' }
+];
+
+/* functional-group families (the answer key and the draw; never asked) */
 var CLASSES = {
-  alcohol:  { name: 'an alcohol', opt: 'an alcohol: a broad O–H near 3300, no C=O', short: 'broad O–H, no C=O', ir: 'a broad O–H near 3300 and no C=O' },
-  ether:    { name: 'an ether', opt: 'an ether: no O–H, no C=O, an O in the formula', short: 'no O–H or C=O, but an O in the formula', ir: 'no O–H and no C=O, yet the formula has an O' },
-  ketone:   { name: 'a ketone', opt: 'a ketone: a C=O near 1715, no aldehyde C–H', short: 'C=O, no O–H, no aldehyde C–H', ir: 'a C=O near 1715, no O–H and no aldehyde C–H' },
-  aldehyde: { name: 'an aldehyde', opt: 'an aldehyde: a C=O and the C–H pair near 2720', short: 'C=O and the aldehyde C–H pair', ir: 'a C=O near 1730 and the aldehyde C–H pair near 2820 and 2720' },
-  acid:     { name: 'a carboxylic acid', opt: 'an acid: a C=O and a huge O–H, 3300 to 2500', short: 'C=O and a very broad O–H', ir: 'a C=O and an enormously broad O–H from 3300 down past 2600' },
-  ester:    { name: 'an ester', opt: 'an ester: a C=O near 1740, no O–H, two O atoms', short: 'C=O, no O–H, a second O', ir: 'a C=O near 1740 and no O–H, and the formula has a second O' },
-  amine1:   { name: 'a 1° amine', opt: 'a 1° amine: two N–H spikes near 3370 and 3290', short: 'two N–H spikes', ir: 'two N–H spikes near 3370 and 3290' },
-  amine2:   { name: 'a 2° amine', opt: 'a 2° amine: one weak N–H spike near 3290', short: 'one N–H spike', ir: 'one weak N–H spike near 3290' },
-  amine3:   { name: 'a 3° amine', opt: 'a 3° amine: no N–H, but an N in the formula', short: 'no N–H, but an N in the formula', ir: 'no N–H and no C≡N, yet the formula has an N' },
-  nitrile:  { name: 'a nitrile', opt: 'a nitrile: a sharp, medium C≡N band near 2250', short: 'C≡N near 2250', ir: 'a sharp C≡N near 2250' },
-  halide:   { name: 'an alkyl halide', opt: 'an alkyl halide: only C–H bands; Br in formula', short: 'only C–H; the Br is in the formula', ir: 'only C–H bands; the Br is in the formula, not the IR' },
-  arene:    { name: 'an aromatic hydrocarbon', opt: 'an aromatic ring: ring C–H and C=C near 1600', short: 'ring C–H and the ring C=C pair', ir: 'C–H left of 3000 and the ring pair near 1600 and 1500' }
+  alcohol: 'an alcohol', ether: 'an ether', ketone: 'a ketone', aldehyde: 'an aldehyde', acid: 'a carboxylic acid',
+  ester: 'an ester', amine1: 'a 1° amine', amine2: 'a 2° amine', amine3: 'a 3° amine', nitrile: 'a nitrile',
+  halide: 'an alkyl halide', arene: 'an aromatic hydrocarbon'
 };
 
 /* ------------------------------------------------------------ key terms
@@ -180,10 +139,10 @@ var TERMS = {
   1: [
     ['molecular formula', 'The number of atoms of each element in one molecule, such as C₄H₈O₂. Here it tells you how many H the signals share.'],
     ['HDI', 'Hydrogen deficiency index: the number of rings plus π bonds. A C=O is one π bond, a C≡N two, a benzene ring four.'],
-    ['functional group', 'The reactive part of a molecule (O–H, C=O, C≡N, N–H ...). The IR names it.'],
-    ['diagnostic region', 'The IR spectrum above 1500 cm⁻¹, where each band belongs to one kind of bond.'],
-    ['chemical shift (δ)', 'Where a signal sits, in ppm. Protons near an electronegative atom are deshielded and appear farther downfield.'],
-    ['integration (I)', 'The area under a signal. Divided by the smallest, it gives the ratio of H; scaled to the formula, the H in each signal.'],
+    ['carbonyl', 'A C=O. In the IR it is the strong, sharp band near 1700.'],
+    ['fingerprint region', 'The part of an IR spectrum below 1500 cm⁻¹: many overlapping bands, so you do not read it bond by bond.'],
+    ['chemical shift (δ)', 'Where a signal sits on the ppm axis. Protons near an electronegative atom appear farther downfield.'],
+    ['integration (I)', 'The relative area under a signal. Scaled to the formula, it gives the number of H in the signal.'],
     ['multiplicity (m)', 'How many peaks a signal is split into: n neighbouring H give n + 1 peaks.']
   ],
   2: [
@@ -195,23 +154,20 @@ var TERMS = {
     ['tert-butyl group', 'A 9H singlet: three CH₃ on one carbon that has no H.']
   ],
   3: [
-    ['piece', 'What one signal tells you about one part of the structure: the group, its neighbouring H and what it sits on. Klein calls it a fragment.'],
+    ['piece', 'What one signal tells you about one part of the structure: the group, its neighbouring H and what it is bonded to.'],
+    ['shift zone', 'A stretch of the ppm axis where one kind of proton appears, such as 3 to 5 for a C–H on a carbon bonded to an O.'],
     ['deshielded', 'A proton whose electrons are pulled away by a nearby electronegative atom: its signal moves downfield (higher δ).'],
-    ['labile', 'An O–H or N–H proton that exchanges quickly: a broad singlet that neither splits nor is split.'],
-    ['benchmark value', 'Klein’s starting point for an sp³ C–H: methyl 0.9, methylene 1.2, methine 1.7 ppm.']
+    ['labile', 'An O–H or N–H proton that exchanges quickly: a broad singlet that neither splits nor is split.']
   ],
   4: [
-    ['assemble', 'Klein’s step 4: join the pieces into one structure that uses every atom of the formula.'],
-    ['verify', 'Klein’s step 5: check that the structure explains every IR band and every NMR signal.'],
+    ['assemble', 'Join the pieces into one structure that uses every atom of the formula.'],
+    ['verify', 'Check that the structure explains every IR band you can read and every NMR signal.'],
     ['upfield', 'Toward the right of an NMR spectrum, lower δ: shielded protons.'],
     ['downfield', 'Toward the left of an NMR spectrum, higher δ: deshielded protons.']
   ]
 };
 
-var TERM_LEVEL_NAMES = { 1: 'Read both spectra', 2: 'Which isomer?', 3: 'Build the case', 4: 'Deduce the structure' };
-
 if (typeof module !== 'undefined') {
-  module.exports = { REGIONS: REGIONS, BENCHMARKS: BENCHMARKS, ADJUSTMENTS: ADJUSTMENTS, PROTON_TYPES: PROTON_TYPES,
-                     MULTIPLICITY: MULTIPLICITY, rangeText: rangeText, IR_FAMILIES: IR_FAMILIES, IR_GROUPS: IR_GROUPS,
-                     CLASSES: CLASSES, TERMS: TERMS, TERM_LEVEL_NAMES: TERM_LEVEL_NAMES };
+  module.exports = { ZONES: ZONES, ZONE_OF: ZONE_OF, MULTIPLICITY: MULTIPLICITY, IR_FAMILIES: IR_FAMILIES, IR_GROUPS: IR_GROUPS,
+                     IR_LOOK: IR_LOOK, BONDS: BONDS, READS: READS, CLASSES: CLASSES, TERMS: TERMS };
 }

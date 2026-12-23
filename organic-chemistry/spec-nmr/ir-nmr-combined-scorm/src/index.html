@@ -9,10 +9,15 @@
 <body>
 <div class="app" id="app">
   <header class="topbar">
-    <div class="titles">
-      <h1>IR and ¹H NMR: identify the compound</h1>
-      <p class="blurb" id="blurb">A molecular formula, an IR spectrum and an ¹H NMR spectrum: find the compound.</p>
-    </div>
+    <h1>IR and ¹H NMR</h1>
+    <ol class="routine" id="routine" aria-label="The routine">
+      <li data-step="1" data-long="Formula: count the H."><b>1</b> Formula</li>
+      <li data-step="2" data-long="Read the IR: which bonds does it show?"><b>2</b> Read the IR</li>
+      <li data-step="3" data-long="Count the NMR signals and the H in each."><b>3</b> Count the signals</li>
+      <li data-step="4" data-long="Read each signal: how many H, how many peaks, which zone. That is one piece."><b>4</b> Read each signal</li>
+      <li data-step="5" data-long="Put the pieces together."><b>5</b> Put the pieces together</li>
+      <li data-step="6" data-long="Check: does the structure explain both spectra?"><b>6</b> Check</li>
+    </ol>
     <div class="topright">
       <span class="lms" id="lms"></span>
       <button type="button" class="ghost" id="refBtn" aria-expanded="false">Reference</button>
@@ -22,15 +27,6 @@
 
   <nav class="tabs" id="tabs" aria-label="Progress"></nav>
 
-  <ol class="routine" id="routine" aria-label="The routine">
-    <li data-step="1"><b>1</b> Formula: count the H</li>
-    <li data-step="2"><b>2</b> IR: name the functional group</li>
-    <li data-step="3"><b>3</b> NMR: count the signals and the H in each</li>
-    <li data-step="4"><b>4</b> NMR: δ, I and m of each signal give its piece</li>
-    <li data-step="5"><b>5</b> Put the pieces together</li>
-    <li data-step="6"><b>6</b> Check every band and every signal</li>
-  </ol>
-
   <div class="statusline">
     <span id="where"></span>
     <span class="statusright"><span id="tally"></span><button type="button" class="next top" id="nextTop" hidden>Next</button></span>
@@ -39,12 +35,12 @@
   <main class="stage" id="stage">
     <section class="spectra" id="spectra">
       <div class="plot ir" id="irWrap">
-        <div class="plot-title">IR spectrum</div>
+        <div class="plot-title"><span>IR spectrum</span><button type="button" class="enlarge" id="irBig">Enlarge</button></div>
         <div class="canvas-box"><canvas id="irCanvas" aria-label="IR spectrum"></canvas><div class="overlay" id="irOverlay"></div></div>
       </div>
       <div class="candpanel" id="candPanel" hidden></div>
       <div class="plot nmr" id="nmrWrap">
-        <div class="plot-title">¹H NMR spectrum (300 MHz, CDCl₃): each numbered box is one signal, enlarged, with its δ and integration</div>
+        <div class="plot-title"><span>¹H NMR spectrum <i>(orange: relative area)</i></span><button type="button" class="enlarge" id="nmrBig">Enlarge</button></div>
         <div class="canvas-box"><canvas id="nmrCanvas" aria-label="1H NMR spectrum"></canvas><div class="overlay" id="nmrOverlay"></div></div>
       </div>
       <div class="assembly" id="assembly" hidden></div>

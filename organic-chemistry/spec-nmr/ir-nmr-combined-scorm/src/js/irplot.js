@@ -1,5 +1,5 @@
-/* irplot.js: turns a band table into a drawn IR spectrum (the IR package's
- * renderer, with a highlight added).
+/* irplot.js: turns a band table into a drawn IR spectrum, on a grid with a
+ * line every 100 cm⁻¹ (heavier every 500) and every 10 % T, as printed.
  *
  *     T(v) = baseline(v) × PRODUCT over bands of (1 − depth × profile(v))
  *
@@ -68,9 +68,8 @@ var IRPlot = (function () {
 
   function vAt(i, n) { return V_MAX - (V_MAX - V_MIN) * (i / (n - 1)); }
 
-  function plotRect(w, h, small) {
-    return small ? { x: 6, y: 4, w: Math.max(40, w - 12), h: Math.max(30, h - 4 - 16) }
-                 : { x: 40, y: 8, w: Math.max(40, w - 40 - 10), h: Math.max(40, h - 8 - 30) };
+  function plotRect(w, h) {
+    return { x: 36, y: 6, w: Math.max(40, w - 36 - 12), h: Math.max(30, h - 6 - 32) };
   }
   function xOfV(v, rect) { return rect.x + rect.w * (V_MAX - v) / (V_MAX - V_MIN); }
   function vOfX(px, rect) { return V_MAX - (px - rect.x) / rect.w * (V_MAX - V_MIN); }
@@ -97,7 +96,7 @@ var IRPlot = (function () {
     return c && c.trim() ? c.trim() : fallback;
   }
 
-  /* opts.focus: [v0, v1] a window to light up; opts.small: a thumbnail */
+  /* opts.focus: windows to light up, [[v0, v1], ...] */
   function draw(canvas, spec, opts) {
     opts = opts || {};
     var dpr = window.devicePixelRatio || 1;
@@ -108,88 +107,55 @@ var IRPlot = (function () {
     var ctx = canvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, cssW, cssH);
-    var small = !!opts.small;
-    var rect = plotRect(cssW, cssH, small);
-    var grid = tone('--grid', '#d8e2ea'), trace = tone('--trace', '#0f5d8f'), muted = tone('--muted', '#5d7283');
+    var rect = plotRect(cssW, cssH), low = rect.h < 100;
+    var minor = tone('--grid', '#e6edf3'), major = tone('--grid-major', '#b9c7d3'), ink = tone('--axis', '#33485a');
 
     ctx.fillStyle = tone('--paper', '#ffffff');
-    ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
+    ctx.fillRect(0, 0, cssW, cssH);
 
-    if (opts.focus) {
-      var fx0 = xOfV(Math.max(opts.focus[0], opts.focus[1]), rect), fx1 = xOfV(Math.min(opts.focus[0], opts.focus[1]), rect);
+    (opts.focus || []).forEach(function (f) {
+      var fx0 = xOfV(Math.max(f[0], f[1]), rect), fx1 = xOfV(Math.min(f[0], f[1]), rect);
       ctx.fillStyle = tone('--focus', 'rgba(15,93,143,0.12)');
       ctx.fillRect(fx0, rect.y, Math.max(4, fx1 - fx0), rect.h);
-    }
+    });
 
-    ctx.strokeStyle = grid;
     ctx.lineWidth = 1;
-    ctx.font = (small ? 9 : 11) + 'px system-ui, sans-serif';
-    ctx.fillStyle = muted;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'top';
-    for (var v = 4000; v >= 500; v -= 500) {
-      var x = Math.round(xOfV(v, rect)) + 0.5;
-      ctx.beginPath(); ctx.moveTo(x, rect.y); ctx.lineTo(x, rect.y + rect.h); ctx.stroke();
-      if (!small || v % 1000 === 0) ctx.fillText(String(v), x, rect.y + rect.h + 4);
-    }
-    if (!small) {
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'middle';
-      for (var t = 0; t <= 100; t += 50) {
+    ctx.font = '11.5px system-ui, sans-serif';
+    ctx.fillStyle = ink;
+    function line(x0, y0, x1, y1, col) { ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); }
+    /* the light lines first, so the heavy ones cross over them */
+    [false, true].forEach(function (heavy) {
+      for (var t = 0; t <= 100; t += low ? 25 : 10) {
+        if ((t % 50 === 0) !== heavy) continue;
         var y = Math.round(yOfT(t, rect)) + 0.5;
-        ctx.beginPath(); ctx.moveTo(rect.x, y); ctx.lineTo(rect.x + rect.w, y); ctx.stroke();
-        ctx.fillText(String(t), rect.x - 5, y);
+        line(rect.x, y, rect.x + rect.w, y, heavy ? major : minor);
       }
-      ctx.save();
-      ctx.translate(10, rect.y + rect.h / 2);
-      ctx.rotate(-Math.PI / 2);
-      ctx.textAlign = 'center';
-      ctx.fillText('% T', 0, 0);
-      ctx.restore();
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'alphabetic';
-      ctx.fillText('Wavenumber (cm⁻¹)', rect.x + rect.w / 2, cssH - 3);
-    }
-    ctx.strokeStyle = grid;
-    ctx.strokeRect(rect.x + 0.5, rect.y + 0.5, rect.w - 1, rect.h - 1);
+      for (var v = V_MAX; v >= V_MIN; v -= 100) {
+        if ((v % 500 === 0) !== heavy) continue;
+        var x = Math.round(xOfV(v, rect)) + 0.5;
+        line(x, rect.y, x, rect.y + rect.h + (heavy ? 6 : 3), heavy ? major : minor);
+      }
+    });
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'right';
+    for (var tt = 0; tt <= 100; tt += low ? 50 : 20) ctx.fillText(String(tt), rect.x - 5, yOfT(tt, rect));
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'center';
+    for (var vv = V_MAX; vv >= 500; vv -= 500) ctx.fillText(String(vv), xOfV(vv, rect), rect.y + rect.h + 7);
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('Wavenumber (cm⁻¹)', rect.x + rect.w / 2, cssH - 2);
+    ctx.textAlign = 'left';
+    ctx.fillText('% T', 2, cssH - 2);
 
     ctx.beginPath();
     for (var i = 0; i < spec.n; i++) {
       var px = xOfV(vAt(i, spec.n), rect), py = yOfT(spec.curve[i], rect);
       if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
     }
-    ctx.strokeStyle = trace;
-    ctx.lineWidth = small ? 1 : 1.4;
+    ctx.strokeStyle = tone('--trace', '#111111');
+    ctx.lineWidth = 1.4;
     ctx.lineJoin = 'round';
     ctx.stroke();
-
-    if (!small) {
-      /* the 3000 line (sp² against sp³ C–H) and the 1500 line (diagnostic
-         against fingerprint), captions on chips so they stay readable */
-      ctx.font = '10px system-ui, sans-serif';
-      ctx.textBaseline = 'middle';
-      var divider = function (vv, capY, leftText, rightText) {
-        var xd = Math.round(xOfV(vv, rect)) + 0.5;
-        ctx.save();
-        ctx.setLineDash([5, 4]);
-        ctx.strokeStyle = tone('--divider', '#b48ac8');
-        ctx.beginPath(); ctx.moveTo(xd, rect.y); ctx.lineTo(xd, rect.y + rect.h); ctx.stroke();
-        ctx.restore();
-        [[leftText, false], [rightText, true]].forEach(function (pair) {
-          var tw = ctx.measureText(pair[0]).width;
-          var cx = pair[1] ? xd + 4 : xd - 4 - tw;
-          ctx.fillStyle = tone('--paper', '#ffffff');
-          ctx.globalAlpha = 0.88;
-          ctx.fillRect(cx - 2, capY - 7, tw + 4, 13);
-          ctx.globalAlpha = 1;
-          ctx.fillStyle = muted;
-          ctx.textAlign = 'left';
-          ctx.fillText(pair[0], cx, capY);
-        });
-      };
-      divider(3000, rect.y + rect.h * 0.9, '← sp² C–H', 'sp³ C–H →');
-      divider(1500, rect.y + rect.h * 0.9, '← diagnostic', 'fingerprint →');
-    }
     return rect;
   }
 

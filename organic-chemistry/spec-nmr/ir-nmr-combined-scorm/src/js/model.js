@@ -1,21 +1,27 @@
 /* model.js: everything about a compound that the activity shows or asks,
- * worked out from its SMILES (mol.js) and its literature shifts
- * (compounds.js): the kinds of protons and their splitting, Klein's shift
- * estimates, the functional group, the IR band table, the pieces each
- * signal gives, the case-file questions with their wrong answers, and the
- * reasons a wrong compound is wrong. No DOM: the tools load it under Node.
+ * worked out from its SMILES (mol.js) and its typical shifts (compounds.js):
+ * the kinds of protons and their splitting, the shift zone of each, the IR
+ * band table, the bonds the IR shows, the pieces each signal gives, the
+ * case-file questions with their wrong answers, and the reasons a wrong
+ * compound is wrong. No DOM: the tools load it under Node.
  *
- * Splitting is first order and counted the way Klein teaches it: n
- * neighbouring H give n + 1 peaks; equivalent protons do not split each
- * other; an O–H or N–H is labile, so it neither splits nor is split; an
- * aldehyde H is a singlet and does not split its neighbours (Klein 15.7:
- * that coupling is too small to see).
+ * Splitting is first order: n neighbouring H give n + 1 peaks; equivalent
+ * protons do not split each other; an O–H or N–H is labile, so it neither
+ * splits nor is split; an aldehyde H is a singlet and does not split its
+ * neighbours (that coupling is too small to see).
+ *
+ * Two rules from the teacher shape the questions. The IR is read by bond:
+ * every C=O is "a carbonyl", and the formula and the NMR settle which kind.
+ * Shifts are read by zone (ZONES in data.js), never as exact numbers.
  */
 
 var Model = (function () {
   'use strict';
 
-  var FIELD = 300, J = 7;                 /* MHz, Hz */
+  /* The splitting is drawn as on a 100 MHz instrument, so singlets to
+     quartets can be read straight off the trace without a close-up. */
+  var FIELD = 100, J = 7;                 /* MHz, Hz */
+  var GAP = 0.05;                         /* ppm that must stay clear between two signals */
   var LETTERS = 'abcdefghij';
   var COUNT = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
   var cache = {};
@@ -44,16 +50,7 @@ var Model = (function () {
     return g.adj[j].some(function (x) { return hasOxo(g, x.j); }) ? 'ester' : 'ether';
   }
 
-  /* the group next door that moves a C–H downfield (Table 15.1 and the starred rows) */
-  function effectOf(g, j) {
-    var a = g.atoms[j];
-    if (a.el === 'C' && hasOxo(g, j)) return 'carbonyl';
-    if (a.el === 'C' && isNitrileC(g, j)) return 'nitrile';
-    if (a.el === 'N') return 'amine';
-    return oxygenKind(g, j);
-  }
-
-  /* the region of a kind of proton, from its first atom */
+  /* what the carbon of a kind of proton is bonded to, from its first atom */
   function regionOf(g, k, kind) {
     if (kind === 'acid' || kind === 'alcohol' || kind === 'amine') return kind;
     if (kind === 'ald') return 'aldehyde';
@@ -73,38 +70,7 @@ var Model = (function () {
     return 'alkyl';
   }
 
-  /* Klein's estimate for an sp³ C–H: benchmark plus what each group adds */
-  function estimate(g, k) {
-    var a = g.atoms[k];
-    if (kindOf(g, k) !== 'sp3' || !BENCHMARKS[a.h]) return null;
-    var parts = [{ text: BENCHMARKS[a.h].name, v: BENCHMARKS[a.h].v }], ok = true;
-    g.adj[k].forEach(function (x) {
-      if (!ok) return;
-      var j = x.j, b = g.atoms[j], fx = effectOf(g, j);
-      if (b.el === 'Br' || b.el === 'Cl' || b.arom) { ok = false; return; }
-      if (fx) { parts.push({ text: ADJUSTMENTS[fx].near, v: ADJUSTMENTS[fx].alpha, star: ADJUSTMENTS[fx].star }); return; }
-      if (b.el !== 'C') { ok = false; return; }
-      g.adj[j].forEach(function (y) {
-        if (!ok || y.j === k) return;
-        var c = g.atoms[y.j];
-        if (c.el === 'Br' || c.el === 'Cl') { ok = false; return; }
-        var far = effectOf(g, y.j);
-        if (far) parts.push({ text: ADJUSTMENTS[far].far, v: ADJUSTMENTS[far].beta, star: ADJUSTMENTS[far].star });
-      });
-    });
-    if (!ok) return null;
-    var sum = parts.reduce(function (t, p) { return t + p.v; }, 0);
-    return { parts: parts, value: Math.round(sum * 10) / 10 };
-  }
-
-  function estimateText(est) {
-    var head = est.parts[0], text = head.text + ' ' + head.v.toFixed(1);
-    est.parts.slice(1).forEach(function (p) { text += ' + ' + p.v + ' (' + p.text + (p.star ? ' *' : '') + ')'; });
-    if (est.parts.length === 1) text += ' (nothing electronegative nearby)';
-    return text + ' ≈ ' + est.value.toFixed(1) + ' ppm';
-  }
-
-  /* neighbouring H that split atom k (first order, Klein's rules) */
+  /* neighbouring H that split atom k (first order) */
   function splitCount(g, cls, k) {
     var kind = kindOf(g, k);
     if (kind !== 'sp3' && kind !== 'ring') return 0;
@@ -125,7 +91,7 @@ var Model = (function () {
 
   function placeText(r) {
     return { oxygen: 'on an O atom', halide: 'on the Br', nitrogen: 'on the N atom', benzylic: 'on the ring',
-             carbonyl: 'on the C=O', nitrile: 'on the C≡N', alkyl: 'on a plain C',
+             carbonyl: 'on the C=O', nitrile: 'on the C≡N', alkyl: 'on a plain carbon',
              aromatic: 'on the ring', aldehyde: 'on the C=O' }[r] || '';
   }
 
@@ -138,7 +104,7 @@ var Model = (function () {
     if (set.kind === 'ald') return n > 1 ? 'the two aldehyde H, each on a C=O carbon' : 'the aldehyde H, on the C=O carbon';
     if (set.kind === 'ring') return 'the ' + COUNT[n] + ' ring H';
     var head = n > 1 ? 'the ' + COUNT[n] + ' ' + set.label + ' groups' : 'the ' + set.label;
-    if (set.r === 'oxygen') return head + ' on the ' + (oxygenKind(g, g.adj[k].filter(function (x) { return g.atoms[x.j].el === 'O'; })[0].j) === 'ester' ? 'ester O' : 'O');
+    if (set.r === 'oxygen') return head + ' on the O';
     if (set.r !== 'alkyl') return head + ' ' + placeText(set.r);
     var nbs = hNeighbours(g, k).map(function (j) { return Mol.label(g, j); });
     var uniq = nbs.filter(function (x, i) { return nbs.indexOf(x) === i; });
@@ -183,8 +149,8 @@ var Model = (function () {
   }
 
   /* ------------------------------------------------------------ IR bands
-   * Group-frequency values (empirical), with the bank's own values in
-   * compound.ir on top. Scored bands carry their group's window.
+   * Typical positions for each group, with the bank's own in compound.ir on
+   * top. Scored bands carry their group's window.
    */
   function irBands(c, ov) {
     ov = ov || {};
@@ -211,8 +177,7 @@ var Model = (function () {
     var cls = c.cls;
     if (c.irGroups.indexOf('ch_sp2') >= 0) {
       band('ch_sp2', 3035, 24, 0.3);
-      /* the stronger ring band is scored (near 1510 in a para ring, near
-         1605 in mesitylene: NIST); its partner is drawn weaker */
+      /* the stronger ring band is scored; its partner is drawn weaker */
       band('cc_arene', ov.ring || 1605, 16, 0.5);
       band(null, ov.ring2 || 1510, 16, 0.2);
       band(null, ov.oop || 820, 24, 0.78);
@@ -254,8 +219,25 @@ var Model = (function () {
     return bands;
   }
 
-  /* -------------------------------------------------------- patterns
-     Klein Figure 15.18: isolated ethyl, isopropyl and tert-butyl. */
+  /* ---------------------------------------- what the IR is read for */
+
+  /* the bonds of BONDS that a structure shows, left to right along the axis */
+  function bondsOf(irGroups) {
+    var has = function (x) { return irGroups.indexOf(x) >= 0; }, out = [];
+    if (has('oh_alcohol')) out.push('oh');
+    if (has('nh_amine1') || has('nh_amine2')) out.push('nh');
+    if (has('cn_nitrile')) out.push('cn');
+    if (has('co_carbonyl')) out.push('co');
+    if (has('oh_acid')) out.push('acid');
+    return out;
+  }
+  function readOf(irGroups) {
+    var key = bondsOf(irGroups).join();
+    return READS.filter(function (r) { return r.bonds.join() === key; })[0] || null;
+  }
+
+  /* -------------------------------------------------------- patterns:
+     isolated ethyl, isopropyl and tert-butyl. */
   function patternsOf(c) {
     var g = c.g, out = [], seen = {};
     function setOf(k) { return c.setOfAtom[k]; }
@@ -291,6 +273,34 @@ var Model = (function () {
     return p.name + ': ' + p.sets.map(function (s) { return s.nH + 'H ' + s.mult; }).join(' + ');
   }
 
+  /* ------------------------------------------- how wide a signal is drawn */
+
+  function pascal(n) {
+    var row = [1];
+    for (var k = 0; k < n; k++) {
+      var next = [1];
+      for (var i = 1; i < row.length; i++) next.push(row[i - 1] + row[i]);
+      next.push(1);
+      row = next;
+    }
+    return row;
+  }
+  /* half the width of a signal, in ppm: its lines, except the outermost ones
+     that are too small to see (under 3% of the tallest), and its own width */
+  function halfWidth(s) {
+    var row = pascal(s.n), top = Math.max.apply(null, row), first = 0;
+    while (row[first] / top < 0.03) first++;
+    return (s.n / 2 - first) * J / FIELD + (s.labile ? (s.kind === 'acid' ? 0.2 : 0.08) : 0.015);
+  }
+  /* pairs of neighbouring signals with less than `gap` ppm between them */
+  function overlaps(signals, gap) {
+    var iv = signals.map(function (s) { var h = halfWidth(s); return [s.d - h, s.d + h, s.num]; })
+                    .sort(function (a, b) { return a[0] - b[0]; });
+    var out = [];
+    for (var i = 0; i + 1 < iv.length; i++) if (iv[i + 1][0] - iv[i][1] < gap - 1e-9) out.push([iv[i][2], iv[i + 1][2]]);
+    return out;
+  }
+
   /* -------------------------------------------------------------- build */
 
   function build(def) {
@@ -318,8 +328,7 @@ var Model = (function () {
       };
       s.n = splitCount(g, cls, k);
       s.mult = MULTIPLICITY[s.n] || (s.n + 1) + ' lines';
-      s.est = estimate(g, k);
-      s.estFits = !!(s.est && s.d != null && Math.abs(s.est.value - s.d) <= 0.5);
+      s.zone = ZONE_OF[s.r];
       return s;
     });
     /* letters run left to right across the drawing, then top to bottom */
@@ -342,6 +351,8 @@ var Model = (function () {
     c.cls = classOf(g);
     c.hasEsterO = g.atoms.some(function (a, k) { return oxygenKind(g, k) === 'ester'; });
     c.irGroups = irGroupsOf(g);
+    c.read = readOf(c.irGroups);
+    c.clear = !overlaps(c.signals.map(function (s) { return Object.assign({ set: s }, s); }), GAP).length;
     c.bands = irBands(c, def.ir);
     c.patterns = patternsOf(c);
     c.tiles = Mol.tiles(g);
@@ -374,27 +385,30 @@ var Model = (function () {
   /* ------------------------------------------------- comparing compounds */
 
   function signature(c) {
-    return c.sets.map(function (s) { return s.nH + '|' + s.n + '|' + s.r; }).sort().join(',');
+    return c.sets.map(function (s) { return s.nH + '|' + s.n + '|' + (s.zone || s.r); }).sort().join(',');
   }
 
-  function irDiffers(a, b) { return a.irGroups.join() !== b.irGroups.join(); }
+  /* only what a student is asked to read: which bonds the IR shows */
+  function irDiffers(a, b) { return a.read !== b.read; }
   function nmrDiffers(a, b) { return signature(a) !== signature(b); }
 
-  function at(s) { return 'δ ' + s.d.toFixed(2); }
+  /* a signal is named by where it sits, to the nearest 0.1 on the axis */
+  function near(s) { return 'near ' + (Math.round(s.d * 10 + 1e-6) / 10).toFixed(1); }
 
-  /* where a kind of proton would sit, in words */
-  function whereText(s) {
-    if (s.est && (s.estFits || s.d == null)) return estimateText(s.est);
-    var r = REGIONS[s.r];
-    return 'the range for ' + r.where + ', ' + rangeText(r) + ' ppm';
+  /* the zone a kind of proton sits in, in words */
+  function zoneText(s) {
+    var z = s.zone && ZONES[s.zone];
+    if (!z) return s.kind === 'amine' ? 'an N–H can sit almost anywhere from 1 to 5' : 'an O–H can sit almost anywhere from 1 to 5';
+    return zoneName(s.zone) + ': ' + z.what;
   }
+  function zoneName(id) { return ZONES[id].show.indexOf('below') === 0 ? 'the zone ' + ZONES[id].show : 'the ' + ZONES[id].show + ' zone'; }
 
   /* The first NMR evidence against `dec` in the spectrum of `ans`, in the
      order a student checks: number of signals, H in each, multiplicity,
      chemical shift. */
   function nmrReason(ans, dec) {
     var A = ans.signals, D = dec.sets.slice().sort(function (x, y) { return y.nH - x.nH; });
-    var name = dec.name;
+    var name = lower(dec.name);
     if (A.length !== D.length) {
       return 'Number of signals: ' + name + ' has ' + D.length + (D.length === 1 ? ' kind of proton' : ' kinds of protons') +
              ', so it would give ' + D.length + (D.length === 1 ? ' signal' : ' signals') + '. This spectrum has ' + A.length + '.';
@@ -415,7 +429,7 @@ var Model = (function () {
     if (unmatched.length) {
       var u = unmatched[0], other = pool.filter(function (x) { return x.nH === u.nH; })[0];
       if (other) {
-        return 'Multiplicity: the ' + u.nH + 'H signal at ' + at(u) + ' is a ' + u.mult + '. In ' + name + ', ' + other.env +
+        return 'Multiplicity: the ' + u.nH + 'H signal ' + near(u) + ' is a ' + u.mult + '. In ' + name + ', ' + other.env +
                ' would give a ' + other.mult + ': ' + (other.labile ? 'it is labile, so it is not split'
                : other.kind === 'ald' ? 'an aldehyde H is a singlet' : neighbourPhrase(other.n)) + '.';
       }
@@ -424,13 +438,12 @@ var Model = (function () {
     for (var m = 0; m < A.length; m++) {
       var s = A[m];
       var same = left.filter(function (x) { return x.nH === s.nH && x.n === s.n; });
-      var hit = same.filter(function (x) { return x.r === s.r; })[0];
+      var hit = same.filter(function (x) { return (x.zone || x.r) === (s.zone || s.r); })[0];
       if (hit) { left.splice(left.indexOf(hit), 1); continue; }
       var twin = same[0];
-      if (!twin) continue;
-      var rs = REGIONS[s.r];
-      return 'Chemical shift: the ' + s.nH + 'H ' + s.mult + ' at ' + at(s) + ' sits in the range for ' + rs.where + ' (' +
-             rangeText(rs) + ' ppm). In ' + name + ' it would come from ' + twin.env + ': ' + whereText(twin) + '.';
+      if (!twin || !s.zone || !twin.zone) continue;
+      return 'Chemical shift: the ' + s.nH + 'H ' + s.mult + ' ' + near(s) + ' is in ' + zoneText(s) + '. In ' + name +
+             ' it would come from ' + twin.env + ', in ' + zoneName(twin.zone) + '.';
     }
     return null;
   }
@@ -439,27 +452,14 @@ var Model = (function () {
     return n === 0 ? 'no neighbouring H' : n === 1 ? '1 neighbouring H' : n + ' neighbouring H';
   }
 
-  function nearBand(c, gid) {
-    var b = c.bands.filter(function (x) { return x.g === gid; })[0];
-    return b ? Math.round(b.c) : null;
-  }
-
   /* what the IR says against `dec`, or null when the IR cannot tell them apart */
   function irReason(ans, dec) {
-    var extra = ans.irGroups.filter(function (x) { return dec.irGroups.indexOf(x) < 0; });
-    var missing = dec.irGroups.filter(function (x) { return ans.irGroups.indexOf(x) < 0; });
-    var parts = [];
-    if (extra.length) {
-      var e = extra[0];
-      parts.push('this spectrum has ' + IR_GROUPS[e].label + ' (near ' + nearBand(ans, e) + ' cm⁻¹), which ' + dec.name + ' cannot give');
-    }
-    if (missing.length) {
-      var m = missing[0];
-      parts.push(dec.name + ' would show ' + IR_GROUPS[m].label + ' (' + IR_GROUPS[m].range + ' cm⁻¹), and this spectrum has none');
-    }
-    if (!parts.length) return null;
-    var text = parts.join('; ') + '.';
-    return 'IR: ' + text.charAt(0).toUpperCase() + text.slice(1);
+    var A = bondsOf(ans.irGroups), D = bondsOf(dec.irGroups);
+    var extra = A.filter(function (x) { return D.indexOf(x) < 0; });
+    var missing = D.filter(function (x) { return A.indexOf(x) < 0; });
+    if (extra.length) return 'IR: this spectrum shows ' + BONDS[extra[0]].name + ' (' + BONDS[extra[0]].look + '), and ' + lower(dec.name) + ' has none.';
+    if (missing.length) return 'IR: ' + lower(dec.name) + ' would show ' + BONDS[missing[0]].name + ' (' + BONDS[missing[0]].look + '), and this spectrum has none.';
+    return null;
   }
 
   function verdict(ans, dec) {
@@ -468,12 +468,8 @@ var Model = (function () {
 
   /* -------------------------------------------------- case-file questions */
 
-  var CONFUSE = {
-    acid: ['ester', 'alcohol', 'ketone'], ester: ['acid', 'ketone', 'ether'], ketone: ['aldehyde', 'ester', 'alcohol'],
-    aldehyde: ['ketone', 'acid', 'ester'], alcohol: ['ether', 'acid', 'ketone'], ether: ['alcohol', 'ester', 'ketone'],
-    amine1: ['amine2', 'amine3', 'nitrile'], amine2: ['amine1', 'amine3', 'alcohol'], amine3: ['amine2', 'amine1', 'ether'],
-    nitrile: ['amine1', 'amine3', 'ketone'], halide: ['ether', 'arene', 'alcohol'], arene: ['halide', 'ether', 'ketone']
-  };
+  /* a name inside a sentence: 2-Methylpropanal, but "in 2-methylpropanal" */
+  function lower(name) { return name.replace(/(^|-|\()([A-Z])(?=[a-z])/g, function (m, a, b) { return a + b.toLowerCase(); }); }
 
   function shuffle(arr, rand) {
     var a = arr.slice();
@@ -484,28 +480,59 @@ var Model = (function () {
     return a;
   }
 
-  /* Q: what functional group? options: the right class, the wrong
-     candidates' classes, then the usual confusions */
-  function classQuestion(ans, wrongs, rand) {
-    var pool = [];
-    (wrongs || []).forEach(function (w) { if (w.cls !== ans.cls && pool.indexOf(w.cls) < 0) pool.push(w.cls); });
-    CONFUSE[ans.cls].forEach(function (x) { if (pool.indexOf(x) < 0) pool.push(x); });
-    var opts = [ans.cls].concat(pool.slice(0, 3));
-    /* the right answer is never the longest choice: if it would be, the last
-       distractor gives way to the longest one not yet offered */
-    var len = function (k) { return CLASSES[k].opt.length; };
-    if (opts.slice(1).every(function (k) { return len(k) < len(ans.cls); })) {
-      var longer = Object.keys(CLASSES).filter(function (k) { return opts.indexOf(k) < 0 && len(k) >= len(ans.cls); });
-      if (longer.length) opts[3] = longer[0];
+  /* what the formula adds to the IR: the atoms the IR does not show */
+  function formulaClue(c) {
+    var n = Mol.counts(c.g), nCO = 0;
+    c.g.atoms.forEach(function (a, k) { if (Mol.isOxoO(c.g, k)) nCO++; });
+    var ring = c.g.rings.length ? ' An HDI of ' + c.hdi + ' and the pair of bands near 1600 and 1500 say there is a benzene ring.' : '';
+    if (c.read.id === 'co') {
+      return (n.O > nCO ? ' The formula has more O than that, and it is not an O–H, so it sits between two carbons.' : '') + ring;
     }
+    if (c.read.id === 'none') {
+      if (n.O) return ' The formula has an O that the IR does not show, so it sits between two carbons.' + ring;
+      if (n.N) return ' The formula has an N with no N–H and no C≡N, so the N is bonded to three carbons.';
+      if (n.Br || n.Cl) return ' The Br is in the formula; the part of the IR you read does not show it.';
+      return ring;
+    }
+    return ring;
+  }
+
+  /* what the case file keeps from the IR */
+  function readLine(c) {
+    var n = Mol.counts(c.g), nCO = 0;
+    c.g.atoms.forEach(function (a, k) { if (Mol.isOxoO(c.g, k)) nCO++; });
+    var t = { oh: 'an O–H', nh: 'an N–H', cn: 'a C≡N', co: 'a carbonyl, no O–H', cooh: 'a carbonyl and an O–H', none: 'no O–H, N–H, C=O or C≡N' }[c.read.id];
+    if (c.read.id === 'co' && n.O > nCO) t += '; another O between carbons';
+    if (c.read.id === 'none' && n.O) t += '; the O is between carbons';
+    if (c.read.id === 'none' && n.N) t += '; the N is on three carbons';
+    if (c.g.rings.length) t += '; a benzene ring';
+    return t;
+  }
+
+  /* Q: what does the IR show? The same six choices every time, read left to
+     right along the axis; each wrong one says which band is or is not there. */
+  function readQuestion(c) {
+    var A = c.read.bonds;
+    function lookOf(b) { return b !== 'nh' ? BONDS[b].look : c.cls === 'amine1' ? 'two small spikes near 3300' : 'one small spike near 3300'; }
+    function sentence(list) { return list.map(function (b) { return lookOf(b) + ', ' + BONDS[b].name; }).join(', and '); }
     return {
-      kind: 'class', prompt: 'IR and formula: what is the functional group?',
-      options: shuffle(opts, rand).map(function (k) {
-        return {
-          id: k, text: CLASSES[k].opt, right: k === ans.cls,
-          why: k === ans.cls ? 'Yes: ' + CLASSES[k].ir + '.' :
-               'Not ' + CLASSES[k].name + ': that would show ' + CLASSES[k].ir + '. This spectrum shows ' + CLASSES[ans.cls].ir + '.'
-        };
+      kind: 'read', prompt: 'What does the IR show?',
+      options: READS.map(function (o) {
+        var why;
+        if (o.id === c.read.id) {
+          why = A.length ? 'Yes: ' + sentence(A) + '.' : 'Yes: nothing broad or spiky near 3300, nothing near 2250 and nothing strong near 1700.';
+          if (o.id === 'cooh') why += ' Together they are a carboxylic acid.';
+          why += formulaClue(c);
+        } else {
+          var extra = o.bonds.filter(function (b) { return A.indexOf(b) < 0; });
+          var missed = A.filter(function (b) { return o.bonds.indexOf(b) < 0; });
+          var parts = [];
+          if (extra.length) parts.push(BONDS[extra[0]].name.charAt(0).toUpperCase() + BONDS[extra[0]].name.slice(1) + ' would be ' + BONDS[extra[0]].look + ', and this spectrum has none.');
+          if (missed.length) parts.push('Look again: there ' + (missed[0] === 'nh' && c.cls === 'amine1' ? 'are ' : 'is ') + lookOf(missed[0]) + '.');
+          why = parts.join(' ');
+          if (o.id === 'oh' && c.read.id === 'cooh') why = 'There is an O–H, but look again near 1700: there is also a strong, sharp band, a carbonyl.';
+        }
+        return { id: o.id, text: o.text, right: o.id === c.read.id, why: why };
       })
     };
   }
@@ -530,15 +557,17 @@ var Model = (function () {
     var swap = right.slice();
     if (swap.length > 2) { var t = swap[0]; swap[0] = swap[1]; swap[1] = t; add(swap, 'reversed'); }
     var ratioText = ratio.map(function (x) { return +x.toFixed(2); }).join(' : ');
+    var one = right.length === 1;
     return {
-      kind: 'hcount', prompt: 'NMR integration: how many H does each signal stand for (signal 1 first)?',
+      kind: 'hcount', prompt: one ? 'There is one signal. How many H does it stand for?' : 'How many H does each signal stand for, left to right?',
       options: shuffle(opts.slice(0, 4), rand).map(function (o) {
         var text = o.list.map(function (h) { return h + 'H'; }).join(', ');
         var why;
-        if (!o.slip) why = 'Yes: dividing by the smallest gives ' + ratioText + '; scaled so they add up to the ' + ans.H + ' H of ' + ans.formula + ', that is ' + right.join(' : ') + '.';
-        else if (o.slip === 'rounded') why = 'Dividing by the smallest gives ' + ratioText + '. Do not round a half: multiply every number until all are whole, and check they add up to the ' + ans.H + ' H of the formula.';
-        else if (o.slip === 'unscaled') why = 'That is the ratio, ' + ratioText + ', but it adds up to ' + ratio.reduce(function (a, b) { return a + b; }, 0) + ' H. Scale it so it adds up to the ' + ans.H + ' H of ' + ans.formula + '.';
-        else if (o.slip === 'reversed') why = 'Those are the right numbers in the wrong order. Signal 1 is the farthest left (downfield); read the integration under each box in turn.';
+        if (one) why = o.slip ? 'One signal has to stand for every H in the formula: ' + ans.formula + ' has ' + ans.H + '.' : 'Yes: one signal, so all ' + ans.H + ' H of ' + ans.formula + ' are equivalent.';
+        else if (!o.slip) why = 'Yes: the areas are ' + ratioText + (ratio.join() === right.join() ? ', and they add up to the ' + ans.H + ' H of ' + ans.formula + '.' : '; scaled so they add up to the ' + ans.H + ' H of ' + ans.formula + ', that is ' + right.join(' : ') + '.');
+        else if (o.slip === 'rounded') why = 'The areas are ' + ratioText + '. Do not round a half: multiply every number until all are whole, and check they add up to the ' + ans.H + ' H of the formula.';
+        else if (o.slip === 'unscaled') why = 'Those are the areas as printed, ' + ratioText + ', but they add up to ' + ratio.reduce(function (a, b) { return a + b; }, 0) + ' H. Scale them so they add up to the ' + ans.H + ' H of ' + ans.formula + '.';
+        else if (o.slip === 'reversed') why = 'Those are the right numbers in the wrong order. Read the orange numbers under the axis from left to right.';
         else why = 'Those add up to ' + o.list.reduce(function (a, b) { return a + b; }, 0) + ' H, but ' + ans.formula + ' has ' + ans.H + '.';
         return { id: o.list.join('-'), text: text, right: !o.slip, why: why };
       })
@@ -554,7 +583,7 @@ var Model = (function () {
     var present = ans.patterns.map(function (p) { return p.id; });
     var name = { ethyl: 'isolated ethyl group', isopropyl: 'isopropyl group', tbutyl: 'tert-butyl group' };
     return {
-      kind: 'pattern', prompt: 'NMR patterns: which of these is in the spectrum?',
+      kind: 'pattern', prompt: 'Which of these patterns is in the NMR spectrum?',
       options: PATTERN_OPTS.map(function (p) {
         var right = p[0] === 'none' ? !present.length : present.indexOf(p[0]) >= 0;
         var why;
@@ -570,8 +599,16 @@ var Model = (function () {
 
   /* --------------------------------------------------- pieces, per signal */
 
-  var PLACE_SLIP = { oxygen: 'carbonyl', carbonyl: 'oxygen', nitrogen: 'carbonyl', nitrile: 'nitrogen', alkyl: 'carbonyl',
-                     halide: 'oxygen', benzylic: 'carbonyl', aromatic: 'aldehyde', aldehyde: 'aromatic' };
+  /* a wrong place for a group, always in a different zone: first where another
+     signal of the same compound sits, then what the formula has, then a plain
+     carbon */
+  function placeSlip(c, s) {
+    var other = c.signals.filter(function (x) { return x.kind === 'sp3' && x.r !== s.r && x.zone !== s.zone; })[0];
+    if (other) return other.r;
+    if (s.zone !== 'plain') return 'alkyl';
+    var n = Mol.counts(c.g);
+    return n.O ? (c.read.bonds.indexOf('co') >= 0 ? 'carbonyl' : 'oxygen') : n.Br ? 'halide' : n.N ? (c.read.id === 'cn' ? 'nitrile' : 'nitrogen') : 'benzylic';
+  }
 
   function groupText(label, count) {
     if (count === 1) return 'a ' + label;
@@ -590,8 +627,7 @@ var Model = (function () {
     var right = { kind: s.kind, label: s.label, count: s.atoms.length, n: s.n, r: s.r };
     var slips = [];
     var nSlip = { p: Object.assign({}, right, { n: s.n + 1 }), slip: 'n' };
-    var other = PLACE_SLIP[s.r];
-    if (other && s.kind === 'sp3') slips.push({ p: Object.assign({}, right, { r: other }), slip: 'place' });
+    if (s.kind === 'sp3') slips.push({ p: Object.assign({}, right, { r: placeSlip(c, s) }), slip: 'place' });
     if (s.kind === 'sp3') {
       var alt = s.label === 'CH₃' && s.atoms.length === 1 ? { label: 'CH₂', count: 1 }
               : s.label === 'CH₂' ? { label: 'CH₃', count: 1 }
@@ -599,25 +635,23 @@ var Model = (function () {
               : { label: 'CH₂', count: 1 };
       slips.push({ p: Object.assign({}, right, alt), slip: 'group' });
     }
-    if (s.kind === 'ald' || s.kind === 'ring') slips.push({ p: Object.assign({}, right, { kind: s.kind === 'ald' ? 'ring' : 'ald', r: PLACE_SLIP[s.r] }), slip: 'place' });
-    if (s.kind === 'sp3' && s.r !== 'alkyl') slips.push({ p: Object.assign({}, right, { r: 'alkyl' }), slip: 'place' });
+    if (s.kind === 'ald' || s.kind === 'ring') slips.push({ p: Object.assign({}, right, { kind: s.kind === 'ald' ? 'ring' : 'ald', r: s.kind === 'ald' ? 'aromatic' : 'aldehyde' }), slip: 'place' });
     slips = slips.filter(function (x, i) { return slips.findIndex(function (y) { return pieceText(y.p) === pieceText(x.p); }) === i && pieceText(x.p) !== pieceText(right); });
     /* two slips: always the n slip (n + 1 read as n), written with the same
        digits, so the right answer is never the longest choice; then one more */
     slips = [nSlip].concat(shuffle(slips, rand).slice(0, 1));
     var why = {
       n: 'A ' + s.mult + ' has ' + (s.n + 1) + (s.n ? ' peaks' : ' peak') + ', so the group has ' + neighbourPhrase(s.n) + ' (n + 1 = ' + (s.n + 1) + ').',
-      place: at(s) + ' sits in the range for ' + REGIONS[s.r].where + ' (' + rangeText(REGIONS[s.r]) + ' ppm)' +
-             (s.estFits ? ': ' + estimateText(s.est) : '') + '.',
+      place: near(s).charAt(0).toUpperCase() + near(s).slice(1) + ' is in ' + zoneText(s) + '.' + (s.zone === 'next' ? ' Here that is ' + placeText(s.r).replace('on ', '') + '.' : ''),
       group: 'The signal stands for ' + s.nH + ' H: ' + groupText(s.label, s.atoms.length) + '.'
     };
     var opts = [{ p: right, slip: null }].concat(slips);
     return {
       kind: 'piece', signal: s.num, set: s.letter,
-      prompt: 'Signal ' + s.num + ' (' + at(s) + ', ' + s.nH + 'H): count the peaks in its box. Which piece?',
+      prompt: 'The signal ' + near(s) + ': which piece is it?',
       options: shuffle(opts, rand).map(function (o) {
-        return { id: pieceText(o.p), text: pieceText(o.p), right: !o.slip,
-                 why: o.slip ? why[o.slip] : 'Yes: ' + s.nH + 'H, a ' + s.mult + ', ' + why.place.replace(/^δ [0-9.]+ /, 'and its shift ') };
+        return { id: pieceText(o.p), text: pieceText(o.p), piece: o.p, right: !o.slip,
+                 why: o.slip ? why[o.slip] : 'Yes: ' + s.nH + 'H, a ' + s.mult + '. ' + why.place };
       })
     };
   }
@@ -657,7 +691,7 @@ var Model = (function () {
                 label: Mol.label(g, k), h: g.atoms[k].h, nH: g.atoms[k].h * atoms.length, r: regionOf(g, k, kind) };
       s.n = splitCount(g, cls, k);
       s.mult = MULTIPLICITY[s.n] || (s.n + 1) + ' lines';
-      s.est = estimate(g, k);
+      s.zone = ZONE_OF[s.r];
       s.d = null;
       s.env = envText(g, s);
       sets.push(s);
@@ -665,6 +699,7 @@ var Model = (function () {
     var c = { name: 'your structure', g: g, sets: sets, key: key };
     c.cls = classOf(g);
     c.irGroups = irGroupsOf(g);
+    c.read = readOf(c.irGroups);
     c.bands = [];
     return c;
   }
@@ -674,6 +709,8 @@ var Model = (function () {
    * two. Every answer is new; no two problems in a row share a formula; a
    * level mixes families; every Level 2 and 3 problem has a wrong option the
    * IR cannot reject (only the NMR can); Level 4 answers split into pieces.
+   * A compound whose signals would touch on the drawing is only ever a wrong
+   * option.
    * Then one Which spectrum? pair for each of Levels 2 to 4. */
   var FAM = { alcohol: 'O', ether: 'O', ketone: 'CO', aldehyde: 'CO', acid: 'COO', ester: 'COO',
               amine1: 'N', amine2: 'N', amine3: 'N', nitrile: 'CN', halide: 'X', arene: 'Ar' };
@@ -688,7 +725,7 @@ var Model = (function () {
   }
   function pick(a, r) { return a[Math.floor(r() * a.length)]; }
   function plan(seed) {
-    var r = rng(seed), bank = all().filter(function (c) { return !c.worked; });
+    var r = rng(seed), bank = all().filter(function (c) { return !c.worked && c.clear; });
     function twins(c) { return isomers(c).slice(1).filter(function (x) { return !irDiffers(c, x); }); }
     function ok2(c) { return isomers(c).length >= 3 && twins(c).length > 0; }
     function ok3(c) { return isomers(c).length >= 4 && twins(c).length > 0; }
@@ -726,8 +763,10 @@ var Model = (function () {
       cards: {}
     };
     [2, 3, 4].forEach(function (lv) {
-      var pool = bank.filter(function (c) { return !used[c.id] && isomers(c).length >= 2; });
-      var x = pick(pool, r), others = isomers(x).slice(1).filter(function (y) { return nmrDiffers(x, y); });
+      var pool = bank.filter(function (c) {
+        return !used[c.id] && isomers(c).slice(1).some(function (y) { return y.clear && nmrDiffers(c, y); });
+      });
+      var x = pick(pool, r), others = isomers(x).slice(1).filter(function (y) { return y.clear && nmrDiffers(x, y); });
       var y = pick(others, r);
       used[x.id] = true;
       plan.cards[lv] = [x.id, y.id, r() < 0.5 ? 0 : 1];
@@ -739,9 +778,10 @@ var Model = (function () {
     FIELD: FIELD, J: J, get: get, all: all, plan: plan, FAM: FAM, isomers: isomers, byId: byId,
     signature: signature, irDiffers: irDiffers, nmrDiffers: nmrDiffers,
     verdict: verdict, nmrReason: nmrReason, irReason: irReason,
-    estimateText: estimateText, whereText: whereText, patternText: patternText, neighbourPhrase: neighbourPhrase,
-    classQuestion: classQuestion, hQuestion: hQuestion, patternQuestion: patternQuestion, pieceQuestion: pieceQuestion,
-    pieceText: pieceText, assemblyReason: assemblyReason, guessCompound: guessCompound, shuffle: shuffle, kindOf: kindOf
+    near: near, zoneText: zoneText, zoneName: zoneName, placeText: placeText, patternText: patternText, neighbourPhrase: neighbourPhrase,
+    readQuestion: readQuestion, readLine: readLine, bondsOf: bondsOf, hQuestion: hQuestion, patternQuestion: patternQuestion, pieceQuestion: pieceQuestion,
+    pieceText: pieceText, assemblyReason: assemblyReason, guessCompound: guessCompound, shuffle: shuffle, kindOf: kindOf, lower: lower,
+    pascal: pascal, halfWidth: halfWidth, overlaps: overlaps, GAP: GAP
   };
 })();
 

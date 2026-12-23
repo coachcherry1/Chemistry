@@ -69,6 +69,11 @@ Driver.prototype.clickText = async function (sel, text) {
   throw new Error('No ' + sel + ' with text "' + text + '"');
 };
 
+/* a choice of a problem's question, by its id */
+Driver.prototype.clickOpt = async function (id) {
+  await this.f().locator('.work .opt').and(this.f().locator('[data-opt=' + JSON.stringify(String(id)) + ']')).first().click();
+};
+
 /* practice options: try each until one turns right */
 Driver.prototype.untilRight = async function (scope) {
   var f = this.f();
@@ -89,8 +94,8 @@ Driver.prototype.current = function () {
     var q = cur.qs[it.q] || null;
     return {
       level: st.level, index: st.index, q: it.q, done: it.done, kind: q && q.kind, graded: q && q.graded,
-      right: q && q.options ? q.options.filter(function (o) { return o.right; }).map(function (o) { return o.text; }) : null,
-      wrong: q && q.options ? q.options.filter(function (o) { return !o.right; }).map(function (o) { return o.text; }) : null,
+      right: q && q.options ? q.options.filter(function (o) { return o.right; }).map(function (o) { return o.id; }) : null,
+      wrong: q && q.options ? q.options.filter(function (o) { return !o.right; }).map(function (o) { return o.id; }) : null,
       cands: cur.cands, answer: cur.c.id, tiles: cur.c.tiles,
       ir: cur.irSpec.bands.filter(function (b) { return b.t; }).map(function (b) { return [b.g, IR_GROUPS[b.g].family]; }),
       nmr: cur.c.signals.map(function (s) { return [s.num, s.letter]; })
@@ -147,12 +152,12 @@ Driver.prototype.item = async function () {
       await this.clickText('.assembly button', 'Check');
     } else {
       if (wrong) {
-        await this.clickText('.work .opt', c.wrong[0]);
+        await this.clickOpt(c.wrong[0]);
         if (c.graded) await this.click('.submit-answer');
         await this.onView('L' + c.level + '-' + (c.index + 1) + '-' + c.kind + '-wrong');
         if (this.opts.afterWrong) await this.opts.afterWrong(this);
       }
-      await this.clickText('.work .opt', c.right[0]);
+      await this.clickOpt(c.right[0]);
       if (c.graded) await this.click('.submit-answer');
       await this.cont();
     }

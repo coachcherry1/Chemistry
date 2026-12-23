@@ -1,5 +1,44 @@
 # Learning review: IR and ¹H NMR, identify the compound
 
+## 2026-12-23, after the teacher's review (zip v2)
+
+The teacher's points: the IR asked for too much precision and had no minor gridlines; students were expected to tell
+esters from ketones; the NMR did not look like a real NMR; the textbook's author was named to students who do not have
+the book; too much care went into literature values.
+
+### Check 1: write for a novice chemist
+
+**Strong.** The IR has one question with the same six choices every time, all bonds: the student reads the axis left to
+right and looks for one shape at a time. Every C=O is a carbonyl. Shifts are six zones, in a picture and a table in the
+reference, and every question can be answered from the zone; none turns on a second decimal place. Feedback says what to
+look for ("an acid O–H would be one enormously broad band from 3300 to 2500, and this spectrum has none"). The header is
+one line and the spectrum being read takes most of the screen.
+
+**Missing.** The case file adds "another O between carbons" for an ester or an ether from the formula; a student who
+skims may not see where it came from (the feedback to the right answer says so once).
+
+### Check 2: use the best cognitive science
+
+**Strong.** Unchanged from v1: warm-up from memory, a worked example whose steps are predicted first, support that fades
+over four levels, first try counted, no opt out. The effort now goes into the reading of the spectra, not into measuring
+off a small plot. A labile O–H or N–H is found last, by elimination, as a chemist does.
+
+**Missing.** As in v1, the Level 2 case file is practice only, and nothing yet brings these problems back later.
+
+### Check 3: dual-code everything
+
+**Strong.** Both gaps named in the v1 review are closed: every piece choice is drawn (the H next door, the group, what it is
+bonded to) beside its words, and a case-file line has a show button that lights its band or peak. The reference has the IR
+and the ppm axis as pictures above their tables.
+
+**Missing.** The Hint is still words only.
+
+### Checked
+
+`node tools/validate.js` (the bank, every question, 300 draws; no exact wavenumber or shift in any question; no two signals
+of a drawn spectrum touch; the textbook never named), `node tools/walkthrough.js` (four runs), `node tools/layout.js` (every
+view at 1366x520 and 1366x650).
+
 ## 2026-12-21, first build (zip v1)
 
 Reviewed against the plan (`PLAN.md`, with the teacher's answers) and the three checks of the house rules.
@@ -59,5 +98,3 @@ hover and focus.
 `node tools/validate.js` (the bank, both spectra, 2,400 questions and 300 draws), `node tools/walkthrough.js`
 (three runs against a fake LMS: wrong first answers, a reload in the middle of a Level 3 problem, a retake that
 keeps the best score, the web version with no LMS), `node tools/layout.js` (every view at 1366x520 and 1366x650).
-The values were compared with NIST (IR) and PubChem (¹H NMR) on 2026-12-23 (`NIST_CHECK.md`); the ring C=C of the
-para rings, two C–O bands and two NH₂ shifts were corrected.

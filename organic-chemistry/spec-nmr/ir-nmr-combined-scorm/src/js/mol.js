@@ -285,7 +285,7 @@ var Mol = (function () {
     return out;
   }
 
-  /* Klein 14.16: HDI = (2C + 2 + N - H - X) / 2 */
+  /* HDI = (2C + 2 + N - H - X) / 2 */
   function hdi(g) {
     var n = counts(g);
     return (2 * n.C + 2 + n.N - n.H - n.Br - n.Cl) / 2;

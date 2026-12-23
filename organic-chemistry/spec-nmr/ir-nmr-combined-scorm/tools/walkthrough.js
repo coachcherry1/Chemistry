@@ -8,7 +8,8 @@
  * reload in the middle of a Level 3 problem (after a wrong answer) must
  * resume there with the wrong answer still struck and counted. The score
  * sent to the LMS must be first-try right / graded. Run 2: a retake, all
- * right: the best score is kept. Run 3: the web version, with no LMS. */
+ * right: the best score is kept. Run 3: the web version, with no LMS. Run 4:
+ * a teacher link, and the case-file lines that point at the spectra. */
 'use strict';
 var path = require('path'), fs = require('fs');
 var chromium = require('playwright').chromium;
@@ -101,6 +102,28 @@ function check(ok, what) { if (!ok) problems.push(what); console.log((ok ? '  ok
   await page3.reload();
   await page3.waitForTimeout(300);
   check(/Welcome back/.test(await page3.locator('.screen').innerText()), 'standalone: a reload says welcome back');
+
+  /* ---------------- a case-file line lights the band or the peak it came from */
+  console.log('Run 4: a teacher link, and the case file points at the spectra');
+  await page3.goto(srv.base + '/' + SRC + '/index.html?compound=ethylacetate&level=3');
+  await page3.waitForTimeout(300);
+  var d4 = new D.Driver(page3, function () { return page3.mainFrame(); }, {});
+  var lit = {};
+  for (var c4; (c4 = await d4.current()) && !c4.done;) {
+    if (c4.kind === 'piece' || c4.kind === 'pick') {
+      await page3.locator('.caseline').first().click();
+      lit[c4.kind] = await page3.evaluate(function () {
+        return document.getElementById('irCanvas').getBoundingClientRect().height > 100 && document.querySelector('.caseline').getAttribute('aria-pressed') === 'true';
+      });
+      await page3.locator('.caseline').first().click();
+      if (c4.kind === 'pick') { check(await page3.locator('.cand').first().isVisible(), 'the candidates come back when the IR line is closed'); break; }
+    }
+    await d4.clickOpt(c4.right[0]);
+    await d4.click('.submit-answer');
+    await d4.cont();
+  }
+  check(lit.piece, 'pressing the IR line enlarges the IR while reading a signal');
+  check(lit.pick, 'pressing the IR line brings the IR back while the candidates are shown');
 
   check(!errors.length, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''));
   await browser.close();

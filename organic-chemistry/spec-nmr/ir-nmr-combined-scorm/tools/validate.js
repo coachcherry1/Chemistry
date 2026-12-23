@@ -4,16 +4,26 @@
  *
  * It loads the model files exactly as the browser does (tools/load.js) and
  * checks the compounds, both spectra, every question a run can ask, and 300
- * random draws. It prints the "which spectrum does the work" figures and the
- * shifts Klein's Table 15.1 estimate misses by more than 0.5 ppm (allowed:
- * the feedback quotes the range instead for those). */
+ * random draws. The teacher's rules it holds: every C=O is "a carbonyl" and no
+ * question turns on an exact wavenumber or shift; no two signals of a drawn
+ * spectrum touch; and the textbook is never named in student text.
+ */
 'use strict';
 var fs = require('fs'), path = require('path');
 var L = require('./load.js');
-var Mol = L.Mol, Model = L.Model, NMRPlot = L.NMRPlot;
+var Mol = L.Mol, Model = L.Model;
+var textbook = require('../../../../tools/no_author.js');
+/* the only wavenumbers students ever read: round ones */
+var ROUND = [4000, 3500, 3300, 3000, 2800, 2700, 2500, 2250, 1700, 1600, 1500, 1300, 1000, 500];
 var PKG = path.join(__dirname, '..');
 var problems = [];
 function fail(msg) { problems.push(msg); }
+
+/* a wavenumber that is not a round one, or a shift to two decimals */
+function exact(text, where) {
+  (text.match(/\b[1-3]\d{3}\b/g) || []).forEach(function (n) { if (ROUND.indexOf(+n) < 0) fail(where + ' quotes ' + n + ' cm⁻¹: "' + text.slice(0, 90) + '"'); });
+  if (/\d\.\d\d/.test(text)) fail(where + ' quotes a shift to two decimals: "' + text.slice(0, 90) + '"');
+}
 
 /* ---------------------------------------------------- words and dashes */
 (function words() {
@@ -37,6 +47,12 @@ function fail(msg) { problems.push(msg); }
     [/anisotrop/i, /enantiotopic/i, /homotopic/i, /spontaneous/i, /step curve/i, /\bJ value/i].forEach(function (re) {
       if (re.test(text)) fail('"' + re.source + '" in ' + f);
     });
+  });
+  textbook.check(path.join(L.SRC, '..')).forEach(fail);
+  ['data.js', 'game.js'].forEach(function (f) {
+    var text = textbook.strip(fs.readFileSync(path.join(L.SRC, f), 'utf8'));
+    (text.match(/'(?:[^'\\]|\\.)*'/g) || []).forEach(function (str) { if (!/w3\.org/.test(str)) exact(str, f); });
+    if (/300 MHz|literature|NIST/i.test(text)) fail(f + ' talks about measured values');
   });
   var idx = fs.readFileSync(path.join(L.SRC, '..', 'index.html'), 'utf8');
   if (/(src|href)="\//.test(idx)) fail('index.html uses a path from the site root; use relative paths');
@@ -62,8 +78,9 @@ all.forEach(function (c) {
   var hz = Mol.stereoHazard(c.g);
   if (hz) fail(c.id + ': ' + hz + ' (its protons would not be equivalent)');
   c.sets.forEach(function (s) {
-    var r = L.REGIONS[s.r];
-    if (s.d < r.range[0] || s.d > r.range[1]) fail(c.id + ' ' + s.letter + ': δ ' + s.d + ' is outside ' + s.r + ' ' + r.range.join('–'));
+    var z = s.zone && L.ZONES[s.zone];
+    if (z ? s.d < z.range[0] || s.d > z.range[1] : s.d < 1 || s.d > 5) fail(c.id + ' ' + s.letter + ': δ ' + s.d + ' is outside its zone');
+    if (Math.abs(s.d * 20 - Math.round(s.d * 20)) > 1e-6) fail(c.id + ' ' + s.letter + ': δ ' + s.d + ' is not a typical value (nearest 0.05)');
     if (s.labile && s.n) fail(c.id + ' ' + s.letter + ': a labile H must not be split');
   });
   /* equivalence: every class is one orbit of the graph's symmetry */
@@ -72,19 +89,14 @@ all.forEach(function (c) {
     var first = cls.indexOf(k);
     if (first !== i && !Mol.automorphic(c.g, first, i)) fail(c.id + ': atoms ' + first + ' and ' + i + ' share a class but no symmetry swaps them');
   });
-  /* the spectrum: no two signals overlap, at the literature values or jittered */
-  var nominal = NMRPlot.build(Object.assign({}, c, { signals: c.signals }), 1);
-  nominal.signals.forEach(function (s) { s.d = s.set.d; });
-  NMRPlot.overlaps(nominal, 0.03).forEach(function (o) { fail(c.id + ': signals ' + o.join(' and ') + ' overlap at 300 MHz'); });
-  for (var seed = 1; seed <= 40; seed++) {
-    var o = NMRPlot.overlaps(NMRPlot.build(c, seed * 7919), 0.015);
-    if (o.length) { fail(c.id + ': signals ' + o[0].join(' and ') + ' touch when jittered (seed ' + seed + ')'); break; }
-  }
   /* the drawing */
   if (Mol.crowding(c.g, c.pos) < 0.99) fail(c.id + ': two atoms of the drawing are too close');
   c.g.atoms.forEach(function (a, k) {
     if (Mol.isOxoO(c.g, k) && !c.g.rings.length && Math.abs(c.pos[k].y - c.pos[c.g.adj[k][0].j].y) < 0.01) fail(c.id + ': a C=O oxygen is drawn sideways');
   });
+  /* the IR is read for bonds: one of the six choices, and every C=O alike */
+  if (!c.read) fail(c.id + ': none of the six IR readings fits it');
+  if (c.irGroups.indexOf('co_carbonyl') >= 0 && c.irGroups.indexOf('oh_acid') < 0 && c.read.id !== 'co') fail(c.id + ': its C=O is not read as a carbonyl');
   /* IR: the scored bands are exactly the groups the structure must show */
   var scored = c.bands.filter(function (b) { return b.t; });
   c.irGroups.forEach(function (gid) {
@@ -112,16 +124,25 @@ Object.keys(sets).forEach(function (f) {
       if (!Model.irDiffers(a, b)) twinLines.push(a.name + ' / ' + b.name);
       var v = Model.verdict(a, b);
       if (!v.ir && !v.nmr) fail(a.id + ' against ' + b.id + ': no reason in words');
+      [v.ir, v.nmr].forEach(function (t) { if (t) { exact(t, a.id + ' against ' + b.id); if (/\b(ester|ketone)\b/.test(t)) fail(a.id + ' against ' + b.id + ': the reason names the kind of carbonyl'); } });
     }
   }
 });
 
 /* ------------------------------------------------------------- questions */
+function rng(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
 var nQ = 0;
 for (var seed = 1; seed <= 6; seed++) {
-  var r = NMRPlot.rng(seed);
+  var r = rng(seed);
   all.forEach(function (c) {
-    var qs = [Model.classQuestion(c, Model.isomers(c).slice(1), r), Model.hQuestion(c, r), Model.patternQuestion(c)];
+    var qs = [Model.readQuestion(c), Model.hQuestion(c, r), Model.patternQuestion(c)];
     c.signals.forEach(function (s) { if (!s.labile) qs.push(Model.pieceQuestion(c, s, r)); });
     qs.forEach(function (q) {
       nQ++;
@@ -131,8 +152,12 @@ for (var seed = 1; seed <= 6; seed++) {
       if (!right.length) fail(c.id + ' ' + q.kind + ': no right answer');
       if (texts.some(function (t, i) { return texts.indexOf(t) !== i; })) fail(c.id + ' ' + q.kind + ': two options read the same');
       if (q.options.length < 3) fail(c.id + ' ' + q.kind + ': fewer than three options');
+      exact(q.prompt, c.id + ' ' + q.kind);
+      q.options.forEach(function (o) { exact(o.text + ' ' + o.why, c.id + ' ' + q.kind); });
+      if (q.kind === 'read' && /\b(ester|ketone|aldehyde)\b/.test(q.options.map(function (o) { return o.text + o.why; }).join())) fail(c.id + ': the IR question names the kind of carbonyl');
+      if (q.kind === 'read' && q.options.length !== 6) fail(c.id + ': the IR question does not have the six choices');
       q.options.forEach(function (o) { if (!o.why) fail(c.id + ' ' + q.kind + ': an option with no feedback'); });
-      if (q.kind !== 'pattern' && q.options.filter(function (o) { return !o.right; }).every(function (o) { return o.text.length < right[0].text.length; })) {
+      if (q.kind !== 'pattern' && q.kind !== 'read' && q.options.filter(function (o) { return !o.right; }).every(function (o) { return o.text.length < right[0].text.length; })) {
         fail(c.id + ' ' + q.kind + ': the right answer is the longest choice');
       }
     });
@@ -152,6 +177,7 @@ for (var s2 = 1; s2 <= 300; s2++) {
       var c = Model.get(e.a);
       if (seen[c.id]) fail('draw ' + s2 + ': ' + c.id + ' is an answer twice');
       if (c.worked) fail('draw ' + s2 + ': the worked example is an answer');
+      if (!c.clear) fail('draw ' + s2 + ': ' + c.id + ' is drawn, and two of its signals touch');
       seen[c.id] = true;
       if (lv >= 2) seq.push(c);
       if (lv === 4 && !c.tiles) fail('draw ' + s2 + ': ' + c.id + ' cannot be built from pieces');
@@ -169,6 +195,7 @@ for (var s2 = 1; s2 <= 300; s2++) {
   }
   [2, 3, 4].forEach(function (lv) {
     var cd = plan.cards[lv], x = Model.get(cd[0]), y = Model.get(cd[1]);
+    if (!x.clear || !y.clear) fail('draw ' + s2 + ': a Which spectrum? card draws signals that touch');
     if (x.formulaPlain !== y.formulaPlain || !Model.nmrDiffers(x, y)) fail('draw ' + s2 + ': the Which spectrum? card for Level ' + lv + ' is not a fair pair');
   });
 }
@@ -195,17 +222,17 @@ all.filter(function (c) { return c.tiles; }).forEach(function (c) {
 });
 
 /* --------------------------------------------------------------- report */
-var off = [];
-all.forEach(function (c) {
-  c.sets.forEach(function (s) { if (s.est && !s.estFits) off.push(c.name + ' ' + s.label + ' δ ' + s.d + ' (estimate ' + s.est.value + ')'); });
-});
 var l2 = all.filter(function (c) { return !c.worked && Model.isomers(c).length >= 3; }).length;
 console.log('Compounds: ' + all.length + ' in ' + Object.keys(sets).length + ' formulas; ' + Object.keys(sets).filter(function (f) { return sets[f].length >= 3; }).length +
             ' isomer sets of three or more (' + l2 + ' compounds).');
 console.log('Questions checked: ' + nQ + ' over 6 draws; draws checked: 300.');
 console.log('Wrong options over 300 draws: ' + ir.both + ' the IR rejects at a glance, ' + ir.nmr + ' only the NMR can reject.');
 console.log('Isomers the IR cannot tell apart: ' + twinLines.length + ' pairs.');
-console.log('Klein’s estimate misses by more than 0.5 ppm (the range is quoted instead): ' + (off.join('; ') || 'none'));
+console.log('Never drawn, only a wrong option (two signals would touch): ' + all.filter(function (c) { return !c.clear; }).map(function (c) { return c.name; }).join(', ') + '.');
+var zoom = [0, 0, 0, 0];
+all.forEach(function (c) { if (c.clear) zoom[c.signals.filter(function (s) { return s.n >= 4; }).length]++; });
+console.log('Enlarged copies in a spectrum: none in ' + zoom[0] + ', one in ' + zoom[1] + ', two in ' + zoom[2] + '.');
+if (zoom[3]) fail('a spectrum needs three enlarged copies');
 if (problems.length) {
   console.log('\n' + problems.length + ' problem(s):\n  ' + problems.slice(0, 60).join('\n  '));
   process.exit(1);

@@ -11,26 +11,21 @@
  * Levels 3 and 4. A wrong answer is struck out with its own reason and the
  * student answers again, so every problem ends right. Score = first-try
  * right / graded, 0 to 100, to cmi.core.score.raw; the best is kept.
+ *
+ * The spectrum being read is large and the other one small (setBig); a line
+ * of the case file lights the band or the peak it came from.
  */
 
 var Game = (function () {
   'use strict';
 
-  var SCHEMA = 1;
+  var SCHEMA = 2;
   var PER = { 1: 2, 2: 3, 3: 3, 4: 2 };
   var NAMES = { 1: 'Read both spectra', 2: 'Which isomer?', 3: 'Build the case', 4: 'Deduce the structure' };
-  var STEP = { 'label-ir': 2, 'label-nmr': 4, 'class': 2, hcount: 3, pattern: 3, piece: 4, build: 5, pick: 6 };
-  var CAT = { 'class': 'ir', hcount: 'h', piece: 'piece', pick: 'pick', build: 'build' };
-  var CAT_NAMES = { ir: 'IR and formula: the functional group', h: 'Integration: the H in each signal',
+  var STEP = { 'label-ir': 2, 'label-nmr': 4, read: 2, hcount: 3, pattern: 3, piece: 4, build: 5, pick: 6 };
+  var CAT = { read: 'ir', hcount: 'h', piece: 'piece', pick: 'pick', build: 'build' };
+  var CAT_NAMES = { ir: 'IR: the bonds it shows', h: 'Integration: the H in each signal',
                     piece: 'The piece each signal gives', pick: 'Choosing the compound', build: 'Putting the pieces together' };
-  var IR_FAM_TEXT = {
-    oh: 'an O–H is broad and rounded, centred near 3300 (or enormously broad from 3300 to 2500 in an acid)',
-    nh: 'an N–H is a weak, fairly sharp spike or two near 3300 to 3400',
-    ch: 'a C–H stretch sits near 2850 to 3100 (left of 3000 on an sp² carbon)',
-    triple: 'a C≡N is sharp and medium near 2250, where almost nothing else absorbs',
-    carbonyl: 'a C=O is the strongest, sharpest band between 1650 and 1800',
-    cc: 'a ring C=C is a pair of bands near 1600 and 1500'
-  };
   var DISTRACT = { ester: ['oh', 'cho'], acid: ['o', 'cho'], ketone: ['cho', 'oh'], aldehyde: ['co', 'oh'],
                    alcohol: ['o', 'co'], ether: ['oh', 'co'], amine1: ['nh', 'oh'], amine2: ['nh2', 'o'],
                    amine3: ['nh', 'nh2'], nitrile: ['nh2', 'co'], halide: ['oh', 'o'], arene: ['ch2', 'o'] };
@@ -50,6 +45,7 @@ var Game = (function () {
   function shuffle(a, r) { return Model.shuffle(a, r); }
   function pick(a, r) { return a[Math.floor(r() * a.length)]; }
   function C(id) { return Model.get(id); }
+  function lower(name) { return Model.lower(name); }
   function lettersIndex(letter) { return 'abcdefghij'.indexOf(letter); }
 
   /* ------------------------------------------------------------- saving */
@@ -121,8 +117,17 @@ var Game = (function () {
   function showStage(on) {
     el.stage.hidden = !on;
     el.screen.hidden = on;
-    el.routine.hidden = false;
+    document.body.classList.toggle('on-stage', on);
   }
+
+  /* the spectrum being read is large; the other stays in view, smaller */
+  function setBig(which) {
+    el.spectra.classList.toggle('big-ir', which === 'ir');
+    el.spectra.classList.toggle('big-nmr', which !== 'ir');
+    el.irBig.hidden = which === 'ir';
+    el.nmrBig.hidden = which !== 'ir';
+  }
+  function bigNow() { return el.spectra.classList.contains('big-ir') ? 'ir' : 'nmr'; }
 
   function hdiText(c) {
     var h = c.hdi;
@@ -134,7 +139,7 @@ var Game = (function () {
     el.card.innerHTML = '';
     var top = make('div');
     top.appendChild(make('span', 'formula', c.formula));
-    top.appendChild(make('span', 'hdi', '  ' + c.H + ' H · HDI ' + c.hdi + (c.hdi === 0 ? ': no rings or π bonds' : c.hdi === 1 ? ': one ring or π bond' : c.hdi < 4 ? ': ' + c.hdi + ' rings or π bonds' : ': look for a benzene ring')));
+    top.appendChild(make('span', 'hdi', '  ' + c.H + ' H · HDI ' + c.hdi + (c.hdi === 0 ? ': no rings or π bonds' : c.hdi === 1 ? ': one ring or π bond' : c.hdi < 4 ? ': ' + c.hdi + ' rings or π bonds' : ': enough for a benzene ring')));
     el.card.appendChild(top);
     if (named) {
       el.card.appendChild(make('div', 'cname', c.name));
@@ -146,14 +151,35 @@ var Game = (function () {
     }
   }
 
+  /* each line is [label, text, focus]; a line with a focus is a button that
+     lights the IR band or the NMR peak it came from (again: off) */
   function caseLines(lines) {
     el.casefile.innerHTML = '';
     if (!lines.length) return;
     var ul = make('ul');
     lines.forEach(function (l) {
-      var li = make('li');
-      li.appendChild(make('b', null, l[0] + ': '));
-      li.appendChild(document.createTextNode(l[1]));
+      var li = make('li'), host = li;
+      if (l[2]) {
+        host = make('button', 'caseline');
+        host.type = 'button';
+        host.title = 'Show it on the spectrum';
+        host.setAttribute('aria-pressed', 'false');
+        host.addEventListener('click', function () {
+          var on = host.getAttribute('aria-pressed') !== 'true';
+          Array.prototype.forEach.call(ul.querySelectorAll('.caseline'), function (b) { b.setAttribute('aria-pressed', 'false'); });
+          host.setAttribute('aria-pressed', String(on));
+          cur.focus = on ? l[2] : cur.own || {};
+          /* while candidates stand where the IR was, bring the IR back */
+          el.stage.classList.toggle('peek', !!(on && l[2].ir));
+          if (on && !el.stage.classList.contains('mode-pick')) setBig(l[2].ir ? 'ir' : 'nmr');
+          drawPlots();
+        });
+        li.appendChild(host);
+      }
+      var words = make('span');
+      words.appendChild(make('b', null, l[0] + ': '));
+      words.appendChild(document.createTextNode(l[1]));
+      host.appendChild(words);
       ul.appendChild(li);
     });
     el.casefile.appendChild(ul);
@@ -162,8 +188,8 @@ var Game = (function () {
   function drawPlots() {
     if (!cur) return;
     var focus = cur.focus || {};
-    lastGeo.ir = IRPlot.draw(el.irCanvas, cur.irSpec, { focus: focus.ir, small: el.irCanvas.clientHeight < 90 });
-    lastGeo.nmr = NMRPlot.draw(el.nmrCanvas, cur.nmrSpec, { focus: focus.nmr });
+    lastGeo.ir = IRPlot.draw(el.irCanvas, cur.irSpec, { focus: focus.ir });
+    lastGeo.nmr = NMRPlot.draw(el.nmrCanvas, cur.nmrSpec, { focus: focus.nmr, strip: bigNow() === 'ir' });
     placeTargets();
   }
 
@@ -177,7 +203,7 @@ var Game = (function () {
     var qs = [];
     if (lv === 1) qs = [{ kind: 'label-ir' }, { kind: 'label-nmr' }];
     else {
-      qs.push(Object.assign(Model.classQuestion(c, wrongs, r), { graded: lv >= 3 }));
+      qs.push(Object.assign(Model.readQuestion(c), { graded: lv >= 3 }));
       qs.push(Object.assign(Model.hQuestion(c, r), { graded: lv >= 3 }));
       if (lv === 2) qs.push(Object.assign(Model.patternQuestion(c), { graded: false }));
       else c.signals.forEach(function (s) { if (!s.labile) qs.push(Object.assign(Model.pieceQuestion(c, s, r), { graded: true })); });
@@ -199,7 +225,7 @@ var Game = (function () {
     el.assembly.hidden = true;
     el.assembly.innerHTML = '';
     paintTabs(); paintTally();
-    setWhere('Level ' + state.level + ': ' + NAMES[state.level] + ' · problem ' + (state.index + 1) + ' of ' + PER[state.level]);
+    setWhere('Level ' + state.level + ' of 4: ' + NAMES[state.level] + ' · problem ' + (state.index + 1) + ' of ' + PER[state.level]);
     paintCard(cur.c, state.level === 1);
     el.hintBtn.hidden = state.level < 3;
     el.refBtn.disabled = state.level >= 3;
@@ -208,21 +234,36 @@ var Game = (function () {
     persist();
   }
 
+  /* the stretches of the IR a reading came from */
+  function irFocus(c) {
+    var w = c.read.bonds.map(function (b) { return BONDS[b].win; });
+    return w.length ? { ir: w } : null;
+  }
+
   /* the case file so far: what the questions answered have established */
   function caseSoFar() {
     var c = cur.c, it = state.it, lines = [];
     var upto = it.done ? cur.qs.length : it.q;
     for (var k = 0; k < upto; k++) {
       var q = cur.qs[k];
-      if (q.kind === 'label-ir' || q.kind === 'class') lines.push(['IR', CLASSES[c.cls].name + ' (' + CLASSES[c.cls].short + ')']);
-      if (q.kind === 'hcount') lines.push(['Integration', c.signals.map(function (s) { return s.num + ': ' + s.nH + 'H'; }).join(', ')]);
-      if (q.kind === 'pattern') lines.push(['Pattern', c.patterns.length ? c.patterns.map(Model.patternText).join('; ') : 'none of the three']);
+      if (q.kind === 'label-ir' || q.kind === 'read') lines.push(['IR', Model.readLine(c), irFocus(c)]);
+      if (q.kind === 'hcount') lines.push(['H, left to right', c.signals.map(function (s) { return s.nH + 'H'; }).join(', ')]);
+      if (q.kind === 'pattern') {
+        lines.push(['Pattern', c.patterns.length ? c.patterns.map(Model.patternText).join('; ') : 'none of the three',
+          c.patterns.length ? { nmr: c.patterns.reduce(function (t, p) { return t.concat(p.sets.map(function (s) { return s.num; })); }, []) } : null]);
+      }
       if (q.kind === 'piece') {
         var s = c.signals[q.signal - 1];
-        lines.push(['Piece ' + q.signal, Model.pieceText({ kind: s.kind, label: s.label, count: s.atoms.length, n: s.n, r: s.r })]);
+        lines.push([Model.near(s), Model.pieceText({ kind: s.kind, label: s.label, count: s.atoms.length, n: s.n, r: s.r }), { nmr: s.num }]);
+        /* an O–H or N–H splits nothing and wanders, so it is found last, by elimination */
+        if (!cur.qs[k + 1] || cur.qs[k + 1].kind !== 'piece') {
+          c.signals.forEach(function (x) { if (x.labile) lines.push([Model.near(x), (x.kind === 'amine' ? 'the N–H' : 'the O–H') + ': broad, no neighbours', { nmr: x.num }]); });
+          var head = lines.filter(function (l) { return !(l[2] && typeof l[2].nmr === 'number'); });
+          lines = head.concat(lines.filter(function (l) { return head.indexOf(l) < 0; }).sort(function (x, y) { return x[2].nmr - y[2].nmr; }));
+        }
       }
       if (q.kind === 'label-nmr') {
-        c.signals.forEach(function (s) { lines.push(['Signal ' + s.num, s.letter + ', ' + s.env + ' (' + s.nH + 'H ' + s.mult + ')']); });
+        c.signals.forEach(function (s) { lines.push([Model.near(s), s.letter + ', ' + s.env + ' (' + s.nH + 'H ' + s.mult + ')', { nmr: s.num }]); });
       }
     }
     return lines;
@@ -236,11 +277,14 @@ var Game = (function () {
     caseLines(caseSoFar());
     cur.focus = {};
     el.stage.classList.toggle('mode-pick', !it.done && q.kind === 'pick');
+    el.stage.classList.remove('peek');
     el.candPanel.hidden = true;
     el.candPanel.innerHTML = '';
     if (it.done) return finishedView();
     paintRoutine(STEP[q.kind]);
     if (q.kind === 'piece') cur.focus.nmr = q.signal;
+    cur.own = Object.assign({}, cur.focus);
+    setBig(q.kind === 'read' || q.kind === 'label-ir' ? 'ir' : 'nmr');
     clearTargets();
     if (q.kind === 'label-ir' || q.kind === 'label-nmr') renderLabelling(q);
     else if (q.kind === 'pick') renderPick(q);
@@ -263,9 +307,11 @@ var Game = (function () {
     el.work.appendChild(head);
     var box = make('div', 'opts'), chosen = null, submit = null;
     q.options.forEach(function (o) {
-      var b = make('button', 'opt', o.text);
+      var b = make('button', 'opt', o.piece ? null : o.text);
       b.type = 'button';
+      b.setAttribute('data-opt', o.id);
       b.setAttribute('aria-pressed', 'false');
+      if (o.piece) { b.classList.add('withpic'); b.appendChild(pieceFigure(o.piece)); b.appendChild(make('span', null, o.text)); }
       if (it.struck.indexOf(o.id) >= 0) { b.classList.add('struck'); b.disabled = true; }
       b.addEventListener('click', function () {
         if (b.disabled) return;
@@ -310,6 +356,41 @@ var Game = (function () {
     }
   }
 
+  /* a piece drawn as its words say it: the H next door, the group itself, and
+     what the group is bonded to */
+  function pieceFigure(p) {
+    var NS = 'http://www.w3.org/2000/svg', W = 164, H = 34, y = 17;
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('class', 'piecefig');
+    svg.setAttribute('aria-hidden', 'true');
+    function add(tag, at, text) {
+      var n = document.createElementNS(NS, tag);
+      Object.keys(at).forEach(function (k) { n.setAttribute(k, at[k]); });
+      if (text != null) n.textContent = text;
+      svg.appendChild(n);
+    }
+    function bond(x0, x1, dy) { add('line', { x1: x0, x2: x1, y1: y + (dy || 0), y2: y + (dy || 0), 'class': 'pf-bond' }); }
+    add('rect', { x: 1, y: 5, width: 40, height: 24, rx: 5, 'class': 'pf-next' });
+    add('text', { x: 21, y: y + 4.5, 'class': 'pf-nexttext' }, p.n + ' H');
+    bond(41, 53);
+    var label = p.kind === 'ald' ? 'CHO' : p.kind === 'ring' ? p.count + ' H' : p.label;
+    add('rect', { x: 53, y: 3, width: 46, height: 28, rx: 14, 'class': 'pf-group' });
+    add('text', { x: 76, y: y + 5, 'class': 'pf-grouptext' }, label);
+    if (p.kind === 'ald') return svg;
+    if (p.count > 1 && p.kind !== 'ring') add('text', { x: 101, y: 10, 'class': 'pf-count' }, '×' + p.count);
+    bond(99, 117);
+    var cx = 134;
+    if (p.r === 'benzylic' || p.r === 'aromatic') {
+      var pts = [0, 1, 2, 3, 4, 5].map(function (k) { var a = Math.PI / 3 * k; return (cx + 15 * Math.cos(a)).toFixed(1) + ',' + (y + 15 * Math.sin(a)).toFixed(1); });
+      add('polygon', { points: pts.join(' '), 'class': 'pf-ring' });
+      add('circle', { cx: cx, cy: y, r: 8, 'class': 'pf-ring' });
+    } else {
+      add('text', { x: 120, y: y + 5.5, 'class': 'pf-place' }, { oxygen: 'O', carbonyl: 'C=O', nitrile: 'C≡N', nitrogen: 'N', halide: 'Br', alkyl: 'C' }[p.r]);
+    }
+    return svg;
+  }
+
   function advanceButton() {
     var it = state.it;
     var more = it.q + 1 < cur.qs.length;
@@ -329,13 +410,13 @@ var Game = (function () {
   function renderPick(q) {
     var it = state.it, c = cur.c;
     var head = make('div', 'prompt', cur.level === 2 ? 'Which isomer is it?' : 'The candidates: which one is it?');
-    head.appendChild(make('small', null, 'All are ' + c.formula + '. They are on the left, where the IR was: the case file has the IR’s answer. Choose one, then Submit answer. '));
+    head.appendChild(make('small', null, 'All are ' + c.formula + '. They are on the left, above the NMR; press show in the case file to see the IR again. Choose one, then Submit answer. '));
     head.lastChild.appendChild(gradedTag(q));
     el.work.appendChild(head);
     var grid = make('div', 'cands'), chosen = null;
     function reasonOf(w) {
       var v = Model.verdict(c, w);
-      return v.ir || 'NMR: ' + v.nmr;
+      return v.ir || 'NMR: ' + v.nmr.charAt(0).toLowerCase() + v.nmr.slice(1);
     }
     var submit = make('button', 'submit-answer', 'Submit answer');
     submit.type = 'button'; submit.disabled = true;
@@ -376,9 +457,9 @@ var Game = (function () {
           b.querySelector('.why').textContent = reasonOf(C(id));
         });
         submit.remove();
-        var needNmr = cur.wrongs.filter(function (w) { return !Model.irDiffers(c, w); }).map(function (w) { return w.name; });
-        say('Yes: ' + c.name + '. Each other card says how you could tell.' +
-            (needNmr.length ? ' The IR could not rule out ' + needNmr.join(' or ') + '; only the NMR could.' : ''), 'good');
+        var needNmr = cur.wrongs.filter(function (w) { return !Model.irDiffers(c, w); }).map(function (w) { return lower(w.name); });
+        say('Yes: ' + lower(c.name) + '. Each other card says how you could tell.' +
+            (needNmr.length ? ' The IR alone could not rule out ' + needNmr.join(' or ') + ': the NMR did.' : ''), 'good');
         advanceButton();
       } else {
         var w = C(chosen.id), v = Model.verdict(c, w);
@@ -388,7 +469,7 @@ var Game = (function () {
         chosen.card.querySelector('.why').textContent = reasonOf(w);
         it.struck.push(chosen.id);
         chosen = null; submit.disabled = true;
-        say('Not ' + w.name + ': ' + (v.ir ? v.ir.replace(/^IR: /, 'the IR says so. ') : 'the IR cannot tell them apart, but the NMR can.') + ' The reason is on its card. Choose again.', 'bad');
+        say('Not ' + lower(w.name) + ': ' + (v.ir ? 'the IR rules it out.' : 'the IR cannot tell them apart, but the NMR can.') + ' The reason is on its card. Choose again.', 'bad');
       }
       paintTally();
       persist();
@@ -406,21 +487,17 @@ var Game = (function () {
     var it = state.it, c = cur.c;
     var irMode = q.kind === 'label-ir';
     var head = make('div', 'prompt', irMode ? 'Label each marked IR band with the bond that made it.' :
-      'Drop each lettered group of protons on the signal it gives.');
+      'Put each lettered group of protons on the signal it gives.');
     head.appendChild(make('small', null, irMode ? 'Drag a label onto a ringed band, or tap the label and then the band. Practice.' :
-      'The letters are on the structure above. Drag a letter onto a numbered box, or tap the letter and then the box. Practice.'));
+      'The letters are on the structure above. Drag a letter onto its peak, or tap the letter and then the peak. Practice.'));
     el.work.appendChild(head);
     var tray = make('div', 'tray');
     tray.id = 'tray';
     if (irMode) {
       Object.keys(IR_FAMILIES).forEach(function (f) {
-        if (f === 'cosingle') return;
-        var ranges = Object.keys(IR_GROUPS).filter(function (g) { return IR_GROUPS[g].family === f; }).map(function (g) { return IR_GROUPS[g].range; });
-        var lo = Math.min.apply(null, ranges.map(function (x) { return +x.split('–')[0]; }));
-        var hi = Math.max.apply(null, ranges.map(function (x) { return +x.split('–')[1]; }));
         var t = make('button', 'tile', IR_FAMILIES[f].label);
         t.type = 'button';
-        t.appendChild(make('small', null, lo + '–' + hi));
+        t.appendChild(make('small', null, IR_FAMILIES[f].at));
         t.setAttribute('data-tile', f);
         tray.appendChild(t);
       });
@@ -455,18 +532,20 @@ var Game = (function () {
         t.type = 'button';
         t.style.left = x + 'px'; t.style.top = y + 'px';
         t.setAttribute('data-target', 'i:' + b.g);
-        t.setAttribute('aria-label', 'IR band near ' + Math.round(b.c) + ' cm⁻¹' + (done ? ', labelled ' + IR_GROUPS[b.g].label : ''));
+        t.setAttribute('aria-label', 'IR band near ' + Math.round(b.c / 100) * 100 + ' cm⁻¹' + (done ? ', labelled ' + IR_GROUPS[b.g].label : ''));
         el.irOverlay.appendChild(t);
       });
     }
     if (q.kind === 'label-nmr' && lastGeo.nmr) {
-      lastGeo.nmr.boxes.forEach(function (bx) {
-        var s = bx.sig.set, done = it.placed.indexOf(placedKey('n', s.letter)) >= 0;
-        var t = make('button', 'target box' + (done ? ' placed' : ''));
+      lastGeo.nmr.columns.forEach(function (col) {
+        var s = col.sig.set, done = it.placed.indexOf(placedKey('n', s.letter)) >= 0;
+        var t = make('button', 'target peak' + (done ? ' placed' : ''));
+        var y0 = Math.max(16, Math.min(col.y - 8, lastGeo.nmr.axis - 60));
         t.type = 'button';
-        t.style.left = bx.x + 'px'; t.style.top = bx.y + 'px'; t.style.width = bx.w + 'px'; t.style.height = bx.h + 'px';
-        t.setAttribute('data-target', 'n:' + bx.num);
-        t.setAttribute('aria-label', 'Signal ' + bx.num + ' at δ ' + bx.sig.d.toFixed(2) + (done ? ', labelled ' + s.letter : ''));
+        t.style.left = col.x0 + 'px'; t.style.width = (col.x1 - col.x0) + 'px';
+        t.style.top = y0 + 'px'; t.style.height = (lastGeo.nmr.axis - y0) + 'px';
+        t.setAttribute('data-target', 'n:' + col.num);
+        t.setAttribute('aria-label', 'The signal ' + Model.near(s) + (done ? ', labelled ' + s.letter : ''));
         if (done) { var l = make('span', 'lbl c' + lettersIndex(s.letter), s.letter); l.style.background = 'var(--c)'; t.appendChild(l); }
         el.nmrOverlay.appendChild(t);
       });
@@ -478,12 +557,11 @@ var Game = (function () {
     if (parts[0] === 'i') {
       var gid = parts[1], fam = IR_GROUPS[gid].family, key = placedKey('i', gid);
       if (it.placed.indexOf(key) >= 0) return;
-      var band = irTargets().filter(function (b) { return b.g === gid; })[0];
       if (tile === fam) {
         it.placed.push(key);
-        say('Yes: ' + IR_GROUPS[gid].label + ' near ' + Math.round(band.c) + ' cm⁻¹. ' + IR_GROUPS[gid].hint, 'good');
+        say('Yes: ' + IR_GROUPS[gid].label + '. ' + IR_GROUPS[gid].hint, 'good');
       } else {
-        say('Not ' + IR_FAMILIES[tile].label + ' at ' + Math.round(band.c) + ' cm⁻¹: ' + IR_FAM_TEXT[tile] + '. Look at where this band sits and how it is shaped.', 'bad');
+        say('Not ' + IR_FAMILIES[tile].label + ': ' + IR_LOOK[tile] + '. Look at where this band sits and at its shape.', 'bad');
         shakeTarget(target);
       }
     } else {
@@ -491,13 +569,13 @@ var Game = (function () {
       if (it.placed.indexOf(placedKey('n', s.letter)) >= 0) return;
       if (tile === s.letter) {
         it.placed.push(placedKey('n', s.letter));
-        say('Yes: signal ' + num + ' (δ ' + s.d.toFixed(2) + ') is ' + s.letter + ', ' + s.env + '. ' + s.nH + 'H; a ' + s.mult +
+        say('Yes: the signal ' + Model.near(s) + ' is ' + s.letter + ', ' + s.env + '. ' + s.nH + 'H; a ' + s.mult +
             (s.labile ? ' (labile, so not split)' : s.kind === 'ald' ? ' (an aldehyde H)' : ': ' + Model.neighbourPhrase(s.n) + ', n + 1 = ' + (s.n + 1)) +
-            '. Shift: ' + Model.whereText(s) + '.', 'good');
+            '. ' + sentenceCase(Model.near(s)) + (s.zone ? ' is in ' : ': ') + Model.zoneText(s) + '.', 'good');
       } else {
         var t = c.sets.filter(function (x) { return x.letter === tile; })[0];
-        say('Not ' + tile + ' (' + t.env + '): it holds ' + t.nH + ' H and would be a ' + t.mult + ', near ' + Model.whereText(t) +
-            '. Signal ' + num + ' stands for ' + s.nH + ' H and is a ' + s.mult + '.', 'bad');
+        say('Not ' + tile + ' (' + t.env + '): it holds ' + t.nH + ' H and would be a ' + t.mult + (t.zone ? ', in ' + Model.zoneName(t.zone) : '') +
+            '. The signal ' + Model.near(s) + ' stands for ' + s.nH + ' H and is a ' + s.mult + '.', 'bad');
         shakeTarget(target);
       }
     }
@@ -519,6 +597,9 @@ var Game = (function () {
       advanceButton();
     }
   }
+
+  function lowerFirst(t) { return t.charAt(0).toLowerCase() + t.slice(1); }
+  function sentenceCase(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
 
   function shakeTarget(target) {
     var n = document.querySelector('[data-target="' + target + '"]');
@@ -544,7 +625,7 @@ var Game = (function () {
     el.stage.classList.add('mode-build');
     el.assembly.hidden = false;
     var head = make('div', 'prompt', 'Put the pieces together.');
-    head.appendChild(make('small', null, 'Place every piece in the row below the spectra (tap a piece, then a slot; tap a placed piece to take it back), then Check. '));
+    head.appendChild(make('small', null, 'Fill the row below the spectra (tap a piece, then a slot; tap a placed piece to take it back), then Check. '));
     head.lastChild.appendChild(gradedTag(q));
     el.work.appendChild(head);
     if (!cur.pool) {
@@ -636,23 +717,23 @@ var Game = (function () {
   /* ---------------------------------------------------- a finished problem */
   function finishedView() {
     var c = cur.c, it = state.it;
-    el.stage.classList.remove('mode-pick');
+    el.stage.classList.remove('mode-pick', 'peek');
     paintRoutine(6, 7);
     el.work.innerHTML = '';
     el.candPanel.hidden = true;
     caseLines([]);
     paintCard(c, true);
-    var list = ['IR: ' + c.irGroups.map(function (g) {
-      var b = c.bands.filter(function (x) { return x.g === g; })[0];
-      return IR_GROUPS[g].label + ' ' + Math.round(b.c);
-    }).join(', ')];
+    setBig('nmr');
+    var list = ['IR: ' + Model.readLine(c)];
     c.signals.forEach(function (s) {
-      list.push(s.num + ' · δ ' + s.d.toFixed(2) + ' · ' + s.nH + 'H ' + s.mult + ' · ' + s.letter + ': ' + s.env);
+      list.push(Model.near(s) + ' · ' + s.nH + 'H ' + s.mult + ' · ' + s.letter + ': ' + s.env);
     });
-    say(c.name + ': every band and every signal explained.', 'good done', list);
+    say(c.name + ': the IR and every signal explained.', 'good done', list);
     if (state.level === 4) { el.assembly.hidden = false; paintAssembly(); }
     showNext(state.index + 1 < PER[state.level] ? 'Next problem' : 'Finish Level ' + state.level, nextItem);
     if (it) it.done = true;
+    cur.focus = {};
+    drawPlots();
     persist();
   }
 
@@ -765,18 +846,18 @@ var Game = (function () {
     screen(function (s) {
       s.appendChild(make('h2', null, 'Identify the compound from its IR and ¹H NMR spectra'));
       if (welcome) s.appendChild(make('p', 'keyterms', welcome));
-      s.appendChild(make('p', null, 'In each problem you get a molecular formula, an IR spectrum and an ¹H NMR spectrum, as in the integrated problems at the end of Klein’s chapter 15. The IR names the functional group; the NMR shows how the carbons and hydrogens are put together; the answer must explain every band and every signal.'));
+      s.appendChild(make('p', null, 'In each problem you get a molecular formula, an IR spectrum and an ¹H NMR spectrum of the same compound. The IR shows which bonds are there (a carbonyl, an O–H ...); the NMR shows how the carbons and hydrogens are put together; the answer must explain both.'));
       var row = make('div', 'row'), a = make('div', 'col'), b = make('div', 'col');
       a.appendChild(make('b', null, 'You need (from the IR and NMR activities):'));
       var ul = make('ul');
-      ['the IR diagnostic region: O–H (alcohol and acid), N–H, C–H and the 3000 line, C≡N, C=O, the aldehyde C–H pair',
+      ['reading an IR spectrum for an O–H, an N–H, a C≡N and a carbonyl (C=O)',
        'equivalent protons, chemical shift (δ), integration (I) and multiplicity (m)',
-       'the n + 1 rule, Klein’s benchmark values and Table 15.1',
-       'functional-group names; reading a molecular formula'].forEach(function (t) { ul.appendChild(make('li', null, t)); });
+       'the n + 1 rule',
+       'reading a molecular formula'].forEach(function (t) { ul.appendChild(make('li', null, t)); });
       a.appendChild(ul);
-      b.appendChild(make('b', null, 'The routine (Klein 15.10, with the IR added):'));
+      b.appendChild(make('b', null, 'The routine, in every problem:'));
       var ol = make('ol');
-      Array.prototype.forEach.call(el.routine.children, function (li) { ol.appendChild(make('li', null, li.textContent.replace(/^\d\s*/, ''))); });
+      Array.prototype.forEach.call(el.routine.children, function (li) { ol.appendChild(make('li', null, li.getAttribute('data-long'))); });
       b.appendChild(ol);
       row.appendChild(a); row.appendChild(b);
       s.appendChild(row);
@@ -800,27 +881,21 @@ var Game = (function () {
 
   /* --------------------------------------------- warm-up: from memory */
   function warmCards() {
-    function first(f) { return Model.all().filter(f)[0]; }
-    var alc = C('ethanol'), ket = C('acetone'), nit = C('propanenitrile');
     var ethyl = C('diethylether'), tbu = C('tbutylbromide');
-    var oh = alc.bands.filter(function (b) { return b.g === 'oh_alcohol'; })[0];
-    var co = ket.bands.filter(function (b) { return b.g === 'co_carbonyl'; })[0];
-    var cn = nit.bands.filter(function (b) { return b.g === 'cn_nitrile'; })[0];
-    var q = ethyl.signals.filter(function (s) { return s.n === 3; })[0];
-    var tb = tbu.signals[0];
-    void first;
+    var q = ethyl.signals.filter(function (s) { return s.n === 3; })[0], tb = tbu.signals[0];
+    var ask = 'Which bond made the band in the shaded window?';
     return [
-      { ir: alc, focus: [oh.c + 260, oh.c - 260], q: 'What made the band in the shaded window?', opts: [['O–H (alcohol)', 1], ['O–H (carboxylic acid)', 0], ['N–H', 0], ['C–H (sp³)', 0]],
-        why: 'Broad and rounded near 3300, ending before 3100: an alcohol O–H. An acid O–H runs from 3300 all the way down past 2600.' },
-      { ir: ket, focus: [co.c + 90, co.c - 90], q: 'What made the band in the shaded window?', opts: [['C=O', 1], ['C=C (ring)', 0], ['C≡N', 0], ['O–H', 0]],
-        why: 'The strongest, sharpest band between 1650 and 1800: a C=O.' },
-      { ir: nit, focus: [cn.c + 80, cn.c - 80], q: 'What made the band in the shaded window?', opts: [['C≡N', 1], ['C=O', 0], ['N–H', 0], ['C–H (aldehyde)', 0]],
-        why: 'Sharp and medium near 2250, where almost nothing else absorbs: a C≡N.' },
-      { nmr: ethyl, focusN: q.num, q: 'The lit signal is a quartet. How many neighbouring H does its group have?', opts: [['3', 1], ['4', 0], ['2', 0], ['1', 0]],
+      { ir: C('ethanol'), focus: [BONDS.oh.win], q: ask, opts: [['O–H (alcohol)', 1], ['O–H (carboxylic acid)', 0], ['N–H', 0], ['C–H', 0]],
+        why: 'Broad and rounded near 3300: an alcohol O–H. An acid O–H runs all the way from 3300 to 2500, and an N–H is one or two small spikes.' },
+      { ir: C('acetone'), focus: [BONDS.co.win], q: ask, opts: [['C=O', 1], ['C=C (ring)', 0], ['C≡N', 0], ['O–H', 0]],
+        why: 'Strong and sharp near 1700: a C=O, a carbonyl.' },
+      { ir: C('propanenitrile'), focus: [BONDS.cn.win], q: ask, opts: [['C≡N', 1], ['C=O', 0], ['N–H', 0], ['C–H', 0]],
+        why: 'Sharp, near 2250, where almost nothing else absorbs: a C≡N.' },
+      { nmr: ethyl, focusN: q.num, q: 'The shaded signal is a quartet. How many neighbouring H does its group have?', opts: [['3', 1], ['4', 0], ['2', 0], ['1', 0]],
         why: 'n + 1 = 4 peaks, so n = 3: the CH₂ sits next to a CH₃.' },
-      { nmr: ethyl, focusN: q.num, q: 'The lit signal is at δ ' + q.d.toFixed(2) + '. What is its carbon bonded to?', opts: [['an O', 1], ['a C=O', 0], ['nothing electronegative', 0], ['a benzene ring', 0]],
-        why: 'Near 3.5: a CH₂ on an O (Klein: 1.2 + 2.5 = 3.7). Next to a C=O it would be near 2.2.' },
-      { nmr: tbu, focusN: tb.num, q: 'A 9H singlet near ' + tb.d.toFixed(1) + ' ppm: which group?', opts: [['a tert-butyl group', 1], ['an isopropyl group', 0], ['an isolated ethyl group', 0], ['three separate CH₃ on different carbons', 0]],
+      { nmr: ethyl, focusN: q.num, q: 'The shaded signal is a CH₂ near ' + q.d.toFixed(1) + '. What is its carbon bonded to?', opts: [['an O', 1], ['a C=O', 0], ['only plain carbons', 0]],
+        why: 'It is in ' + Model.zoneName('on') + ': C–H on a carbon bonded to an O (or a Br). On a C=O it would be between 2 and 3, and on a plain carbon below 2.' },
+      { nmr: tbu, focusN: tb.num, q: 'This spectrum is one 9H singlet. Which group is it?', opts: [['a tert-butyl group', 1], ['an isopropyl group', 0], ['an isolated ethyl group', 0], ['three separate CH₃ on different carbons', 0]],
         why: 'Nine equivalent H with no neighbouring H: three CH₃ on one carbon that has no H, a tert-butyl group.' }
     ];
   }
@@ -833,7 +908,7 @@ var Game = (function () {
     screen(function (s) {
       var card = cards[k];
       s.appendChild(make('h2', null, 'Warm-up: from memory'));
-      s.appendChild(make('p', null, 'Six quick cards before the reference opens. Practice: nothing here is graded.'));
+      s.appendChild(make('p', null, 'Six quick cards, before you see the reference. Practice: nothing here is graded.'));
       var thumb = make('div', 'thumb tall'), cv = make('canvas');
       thumb.appendChild(cv);
       s.appendChild(thumb);
@@ -875,22 +950,27 @@ var Game = (function () {
 
   /* ------------------------------------------------ the worked example */
   function workedSteps(c) {
-    var s = c.signals;
-    var est = function (x) { return Model.whereText(x); };
+    var s = c.signals, near = Model.near, zone = Model.zoneName;
     return [
-      { step: 1, q: 'The formula is ' + c.formula + '. How many H will the NMR signals share between them?', opts: [['8', 1], ['4', 0], ['2', 0], ['10', 0]],
-        show: c.H + ' H. ' + hdiText(c) + '. Keep it in mind: a C=O would use the one π bond.', brief: c.formula + ', ' + c.H + ' H, HDI ' + c.hdi },
-      { step: 2, q: 'Look left of 3000 cm⁻¹. Is there an O–H?', ir: [3700, 2500], opts: [['No', 1], ['Yes, an alcohol O–H', 0], ['Yes, an acid O–H', 0]],
-        show: 'No O–H and no N–H. The strong band near 1740 is a C=O, and the formula has a second O that is not an O–H: an ester. (Its C–O band near 1200 is in the fingerprint region.)', brief: 'IR: an ester (C=O near 1740, no O–H)' },
-      { step: 3, q: 'How many kinds of protons (signals) are there?', opts: [['3', 1], ['4', 0], ['2', 0], ['8', 0]],
-        show: 'Three signals. Divide each integration value by the smallest and scale to the formula’s 8 H: ' + s.map(function (x) { return 'signal ' + x.num + ' ' + x.nH + 'H'; }).join(', ') + '.',
+      { step: 1, big: 'nmr', q: 'The formula is ' + c.formula + '. How many H will the NMR signals share between them?',
+        opts: [['8', 1], ['4', 0, 'That is the carbons.'], ['2', 0, 'That is the oxygens.'], ['10', 0, 'Read the number after the H in the formula.']],
+        show: c.H + ' H. ' + hdiText(c) + '.', brief: c.formula + ', ' + c.H + ' H, HDI ' + c.hdi },
+      { step: 2, big: 'ir', q: 'What does the IR show?', ir: [BONDS.co.win],
+        opts: [['An O–H', 0, 'An O–H is ' + BONDS.oh.look + ', and there is none.'], ['A carbonyl (C=O)', 1], ['A carbonyl and an O–H', 0, 'There is a carbonyl, but an acid O–H is ' + BONDS.acid.look + ', and there is none.'], ['None of these: only C–H', 0, 'Look near 1700.']],
+        show: 'The strong, sharp band near 1700 is a carbonyl, and nothing broad sits near 3300. The formula has a second O; it is not an O–H, so it sits between two carbons. That is all you need from the IR.', brief: Model.readLine(c) },
+      { step: 3, big: 'nmr', q: 'How many signals are there (not counting TMS at 0)?', opts: [['3', 1], ['4', 0, 'TMS, at 0, is not from the compound.'], ['2', 0, 'Count each group of peaks once, along the whole axis.'], ['8', 0, 'That counts every peak. The peaks of a quartet or triplet are one signal.']],
+        show: 'Three signals. The orange numbers under the axis are the relative areas, ' + c.signals.map(function (x) { return (x.nH / 2).toFixed(1); }).join(' : ') + '. Scaled so they add up to the 8 H of the formula: ' + s.map(function (x) { return x.nH + 'H'; }).join(', ') + '.',
         brief: '3 signals: ' + s.map(function (x) { return x.nH + 'H'; }).join(', ') },
-      { step: 4, q: 'Signal 1 is a 3H singlet at δ ' + s[0].d.toFixed(2) + '. What is that CH₃ on?', nmr: 1, opts: [['an O', 1], ['the C=O', 0], ['a plain carbon', 0]],
-        show: 'The pieces: signal 1, a CH₃ with no neighbouring H, on an O (' + est(s[0]) + '). Signal 2, a 2H quartet: a CH₂ next to 3 H, on the C=O (' + est(s[1]) + '). Signal 3, a 3H triplet: a CH₃ next to 2 H (' + est(s[2]) + '). Signals 2 and 3 together: an isolated ethyl group.', brief: 'CH₃ on an O; CH₂ on the C=O next to 3 H; CH₃ next to 2 H' },
-      { step: 5, q: 'Two ways to join CH₃–, CH₃CH₂– and –C(=O)–O–. Which fits the shifts?', opts: [['CH₃CH₂–C(=O)–O–CH₃', 1], ['CH₃–C(=O)–O–CH₂CH₃', 0]],
-        show: 'The quartet at ' + s[1].d.toFixed(2) + ' is a CH₂ on the C=O (1.2 + 1 = 2.2); on the ester O it would be near 4.2. So the singlet CH₃ is on the O: CH₃CH₂–C(=O)–O–CH₃, ' + c.name.toLowerCase() + '.', brief: 'CH₃CH₂–C(=O)–O–CH₃' },
-      { step: 6, q: 'Last step: does the structure explain everything?', opts: [['Yes, every band and every signal', 1]],
-        show: 'C=O near 1740 and no O–H: an ester ✓. Three signals, 3H, 2H and 3H ✓. Singlet, quartet and triplet ✓. Shifts on an O, on the C=O and plain ✓.', brief: 'checked' }
+      { step: 4, big: 'nmr', nmr: 1, q: 'The signal ' + near(s[0]) + ' is a 3H singlet. What is that CH₃ on?',
+        opts: [['an O', 1], ['the C=O', 0, 'On the C=O it would be between 2 and 3.'], ['a plain carbon', 0, 'On a plain carbon it would be below 2.']],
+        show: sentenceCase(near(s[0])) + ', ' + zone('on') + ': a CH₃ on the O; a singlet, so no neighbouring H. ' + sentenceCase(near(s[1])) + ', ' + zone('next') + ': a CH₂ on the C=O; a quartet, so 3 neighbouring H. ' + sentenceCase(near(s[2])) + ', ' + zone('plain') + ': a CH₃ on a plain carbon; a triplet, so 2 neighbouring H. The last two together are an isolated ethyl group.',
+        brief: 'CH₃ on the O; CH₂ on the C=O, next to 3 H; CH₃ next to 2 H' },
+      { step: 5, big: 'nmr', q: 'Two ways to join CH₃–, CH₃CH₂– and –C(=O)–O–. Which fits the shifts?',
+        opts: [['CH₃CH₂–C(=O)–O–CH₃', 1], ['CH₃–C(=O)–O–CH₂CH₃', 0, 'Here the CH₂ is on the O, so its quartet would be between 3 and 5.']],
+        show: 'The quartet is between 2 and 3, so the CH₂ is on the C=O; the singlet is between 3 and 5, so the CH₃ is on the O: CH₃CH₂–C(=O)–O–CH₃, ' + lower(c.name) + '.', brief: 'CH₃CH₂–C(=O)–O–CH₃' },
+      { step: 6, big: 'nmr', q: 'Last step: does the structure explain both spectra?',
+        opts: [['Yes, every bond in the IR and every signal', 1], ['No, one signal is left over', 0, 'Match them up: CH₃ on the O, CH₂ on the C=O, CH₃ next to the CH₂. That is all three.']],
+        show: 'A carbonyl and no O–H ✓. Three signals, 3H, 2H and 3H ✓. Singlet, quartet and triplet ✓. One on the O, one on the C=O, one on a plain carbon ✓.', brief: 'checked' }
     ];
   }
 
@@ -898,8 +978,9 @@ var Game = (function () {
     state.stage = 'worked';
     var c = C('methylpropanoate'), steps = workedSteps(c), k = Math.min(state.step || 0, steps.length - 1), st = steps[k];
     var seed = 424242;
-    cur = { level: 0, c: c, qs: [], irSpec: IRPlot.build(c, seed), nmrSpec: NMRPlot.build(c, seed), focus: { ir: st.ir, nmr: st.nmr } };
+    cur = { level: 0, c: c, qs: [], irSpec: IRPlot.build(c, seed), nmrSpec: NMRPlot.build(c, seed), focus: { nmr: st.nmr } };
     showStage(true);
+    setBig(st.big);
     el.stage.classList.remove('mode-build');
     el.assembly.hidden = true;
     el.hintBtn.hidden = true;
@@ -919,10 +1000,12 @@ var Game = (function () {
       var b = make('button', 'opt', o[0]);
       b.type = 'button';
       b.addEventListener('click', function () {
-        if (!o[1]) { b.classList.add('struck'); b.disabled = true; say('Not quite: look again, then choose again.', 'bad'); return; }
+        if (!o[1]) { b.classList.add('struck'); b.disabled = true; say('Not ' + (/^(An?|The) /.test(o[0]) ? lowerFirst(o[0]) : o[0].replace(/^(Yes|No), /, '')) + '. ' + o[2] + ' Choose again.', 'bad'); return; }
         b.classList.add('right');
         Array.prototype.forEach.call(box.children, function (x) { x.disabled = true; });
         say(st.show, 'good');
+        cur.focus = { ir: st.ir, nmr: st.nmr };
+        drawPlots();
         el.work.appendChild(button(k + 1 < steps.length ? 'Show the next step' : 'Start Level 1', function () {
           state.step = k + 1;
           if (state.step >= steps.length) { state.step = 0; state.level = 1; state.index = 0; state.it = null; persist(); startItem(); }
@@ -948,11 +1031,11 @@ var Game = (function () {
       s.appendChild(make('h2', null, 'Which spectrum? Structure to spectrum'));
       s.appendChild(make('p', null, 'The other way round: here is the structure. Which ¹H NMR spectrum does it give? Practice.'));
       var row = make('div', 'row'), left = make('div', 'col');
-      left.style.flex = '0 1 300px';
+      left.style.flex = '0 0 290px';
       left.appendChild(make('b', null, x.name + ' (' + x.formula + ')'));
       left.appendChild(Structure.render(x.mol, {}));
       row.appendChild(left);
-      var right = make('div', 'col'), pair = make('div', 'pair');
+      var right = make('div', 'col wide'), pair = make('div', 'pair');
       var canv = [];
       order.forEach(function (comp, i) {
         var cell = make('div');
@@ -963,7 +1046,6 @@ var Game = (function () {
       });
       right.appendChild(pair);
       var box = make('div', 'opts');
-      box.style.flexDirection = 'row';
       order.forEach(function (comp, i) {
         var b = make('button', 'opt', 'Spectrum ' + 'AB'.charAt(i));
         b.type = 'button';
@@ -977,17 +1059,17 @@ var Game = (function () {
           } else {
             b.classList.add('struck'); b.disabled = true;
             fb.className = 'feedback bad';
-            fb.textContent = 'Not that one. ' + (Model.nmrReason(y, x) || '') + ' Choose again.';
+            fb.textContent = 'Not that one. ' + (Model.nmrReason(y, x) || '').replace('This spectrum has', 'The one you chose has').replace('this spectrum’s signals stand', 'the signals of the one you chose stand') + ' Choose again.';
           }
         });
         box.appendChild(b);
       });
-      right.appendChild(box);
+      left.appendChild(box);
       var fb = make('div', 'feedback');
       fb.setAttribute('aria-live', 'polite');
-      right.appendChild(fb);
+      left.appendChild(fb);
       var act = make('div', 'actions');
-      right.appendChild(act);
+      left.appendChild(act);
       row.appendChild(right);
       s.appendChild(row);
       requestAnimationFrame(function () {
@@ -1069,6 +1151,8 @@ var Game = (function () {
 
   function showResults() {
     state.stage = 'results';
+    el.refBtn.disabled = false;
+    el.refBtn.title = '';
     var t = totals();
     state.best = state.best == null ? t.pct : Math.max(state.best, t.pct);
     SCORM.report(t.pct);
@@ -1083,9 +1167,9 @@ var Game = (function () {
       s.appendChild(make('p', null, t.right + ' of ' + t.total + ' graded answers right the first time.' +
         (state.best != null && state.best > t.pct ? ' Your best score, ' + state.best + '%, is the one kept.' : '')));
       var tb = make('table', 'ref'), hr = make('tr');
-      ['Routine step', 'First try', 'Where to go back to'].forEach(function (h) { hr.appendChild(make('th', null, h)); });
+      ['Step', 'First try', 'Where to go back to'].forEach(function (h) { hr.appendChild(make('th', null, h)); });
       tb.appendChild(hr);
-      var back = { ir: 'the IR activity (the diagnostic region)', h: 'the NMR activity, Level 3 (integration)', piece: 'the NMR activity, Levels 2 and 4 (shift and multiplicity)',
+      var back = { ir: 'the IR activity', h: 'the NMR activity: integration', piece: 'the NMR activity: chemical shift and multiplicity',
                    pick: 'this activity, Level 2', build: 'the worked example of this activity' };
       Object.keys(CAT_NAMES).forEach(function (k) {
         var v = state.tally[k];
@@ -1123,6 +1207,44 @@ var Game = (function () {
     return t;
   }
 
+  /* the two axes as pictures: which stretch belongs to which bond or proton */
+  function chart(hi, lo, step, rows, unit) {
+    var NS = 'http://www.w3.org/2000/svg', W = 480, L = 8, R = 472, RH = 21, H = rows.length * RH + 30;
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('class', 'refchart');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', rows.map(function (r) { return r.label + ' ' + r.bars.map(function (b) { return b.join(' to '); }).join(' and '); }).join('; '));
+    function add(tag, at, text) {
+      var n = document.createElementNS(NS, tag);
+      Object.keys(at).forEach(function (k) { n.setAttribute(k, at[k]); });
+      if (text != null) n.textContent = text;
+      svg.appendChild(n);
+    }
+    function x(v) { return L + (R - L) * (hi - v) / (hi - lo); }
+    for (var v = hi; v >= lo; v -= step) {
+      add('line', { x1: x(v), x2: x(v), y1: 2, y2: H - 26, 'class': 'rc-grid' });
+      add('text', { x: Math.max(L + 8, Math.min(R - 8, x(v))), y: H - 14, 'class': 'rc-tick' }, String(v));
+    }
+    rows.forEach(function (r, i) {
+      var y = 4 + i * RH;
+      r.bars.forEach(function (b) { add('rect', { x: x(b[0]), y: y, width: Math.max(4, x(b[1]) - x(b[0])), height: RH - 6, rx: 3, 'class': 'rc-bar' }); });
+      var right = x(r.bars[r.bars.length - 1][1]) + 6, roomRight = R - right > r.label.length * 6.6;
+      add('text', { x: roomRight ? right : x(r.bars[0][0]) - 6, y: y + 11.5, 'text-anchor': roomRight ? 'start' : 'end', 'class': 'rc-label' }, r.label);
+    });
+    add('text', { x: W / 2, y: H - 2, 'class': 'rc-tick' }, unit);
+    return svg;
+  }
+  function irChart() {
+    return chart(4000, 500, 500, [
+      { label: 'O–H (broad), N–H (spikes)', bars: [[3550, 3200]] }, { label: 'acid O–H (enormously broad)', bars: [[3300, 2500]] },
+      { label: 'C–H', bars: [[3100, 2850]] }, { label: 'C≡N', bars: [[2280, 2220]] }, { label: 'carbonyl, C=O', bars: [[1760, 1680]] },
+      { label: 'benzene ring', bars: [[1615, 1585], [1515, 1485]] }, { label: 'fingerprint region', bars: [[1500, 500]] }], 'cm⁻¹');
+  }
+  function shiftChart() {
+    return chart(12, 0, 1, Object.keys(ZONES).map(function (k) { return { label: ZONES[k].chart, bars: [[ZONES[k].bar[1], ZONES[k].bar[0]]] }; }), 'ppm');
+  }
+
   function openDrawer(kind) {
     var body = el.drawerBody;
     body.innerHTML = '';
@@ -1131,25 +1253,21 @@ var Game = (function () {
     el.refBtn.setAttribute('aria-expanded', kind === 'ref');
     el.glossBtn.setAttribute('aria-expanded', kind === 'gloss');
     if (kind === 'ref') {
-      body.appendChild(make('h3', null, 'IR: the diagnostic region'));
-      body.appendChild(table(['Bond', 'cm⁻¹', 'Looks like'], Object.keys(IR_GROUPS).map(function (g) {
-        return [IR_GROUPS[g].label, IR_GROUPS[g].range, IR_GROUPS[g].hint];
+      body.appendChild(make('h3', null, 'Reading an IR spectrum'));
+      body.appendChild(irChart());
+      body.appendChild(table(['Bond', 'Where (cm⁻¹)', 'Looks like'], ['oh_alcohol', 'oh_acid', 'nh_amine1', 'nh_amine2', 'cn_nitrile', 'co_carbonyl', 'ch_sp3', 'ch_sp2', 'ch_aldehyde', 'cc_arene'].map(function (g) {
+        return [IR_GROUPS[g].label, IR_GROUPS[g].at, IR_GROUPS[g].hint];
       })));
-      body.appendChild(make('h3', null, 'Klein Table 15.1: estimating a shift'));
-      body.appendChild(make('p', null, 'Start from the benchmark: methyl 0.9, methylene 1.2, methine 1.7 ppm. Add for each group next door (one carbon farther away, about a fifth as much).'));
-      body.appendChild(table(['Group next door', 'Adds (next door)', 'Adds (one carbon away)'], Object.keys(ADJUSTMENTS).map(function (k) {
-        var a = ADJUSTMENTS[k];
-        return [a.label, '+' + a.alpha, '+' + a.beta];
-      })));
-      body.appendChild(make('h3', null, 'Klein Table 15.2: types of proton'));
-      body.appendChild(table(['Type', 'Example', 'δ (ppm)'], PROTON_TYPES));
-      body.appendChild(make('p', 'star', '* Not in Klein’s tables: amines and nitriles. Values from the literature.'));
+      body.appendChild(make('p', null, 'Every C=O is a carbonyl: the IR does not have to tell you which kind. The formula and the NMR do that.'));
+      body.appendChild(make('h3', null, 'Chemical shift by zone'));
+      body.appendChild(shiftChart());
+      body.appendChild(table(['δ (ppm)', 'Which H'], Object.keys(ZONES).map(function (k) { return [ZONES[k].show, sentenceCase(ZONES[k].what)]; }).concat([['1 to 5', 'The O–H of an alcohol or an N–H: it wanders, so find it last']])));
       body.appendChild(make('h3', null, 'Multiplicity: the n + 1 rule'));
       body.appendChild(table(['Neighbouring H (n)', 'Peaks (n + 1)', 'Name'], MULTIPLICITY.slice(0, 9).map(function (m, i) { return [String(i), String(i + 1), m]; })));
       body.appendChild(make('p', null, 'An O–H or N–H is labile: a broad singlet that neither splits nor is split. An aldehyde H is a singlet and does not split its neighbours. Equivalent H do not split each other.'));
-      body.appendChild(make('h3', null, 'Patterns to know (Klein Fig. 15.18)'));
+      body.appendChild(make('h3', null, 'Patterns to know'));
       body.appendChild(table(['Pattern', 'Signals'], [['Isolated ethyl group', '3H triplet + 2H quartet'], ['Isopropyl group', '6H doublet + 1H septet'], ['tert-Butyl group', '9H singlet']]));
-      body.appendChild(make('h3', null, 'HDI (Klein 14.16)'));
+      body.appendChild(make('h3', null, 'HDI'));
       body.appendChild(make('p', null, 'HDI = (2C + 2 + N − H − X) ÷ 2. Each ring or π bond is one: a C=O is 1, a C≡N 2, a benzene ring 4.'));
     } else {
       var top = state.level || 1;
@@ -1176,11 +1294,11 @@ var Game = (function () {
     if (!q) return;
     state.hints++;
     var text = {
-      'class': 'Start left of 3000: a broad O–H, or one or two N–H spikes? Then the 1650 to 1800 window: a C=O? Then 2250: a C≡N? If there is no O–H, N–H, C=O or C≡N, use the formula: an O that shows nothing is an ether, an N that shows nothing a 3° amine.',
-      hcount: 'Divide each integration value by the smallest. If you get a half, double everything. Then check the numbers add up to the ' + c.H + ' H of ' + c.formula + '.',
-      piece: 'Count the peaks in box ' + (q.signal || '') + ': n + 1 peaks means n neighbouring H. Then find where its δ sits in Table 15.2, or estimate it with Table 15.1.',
-      pick: 'Work down the case file: which candidates have this functional group? Of those, which gives this many signals with these H in each?',
-      build: 'Start from the piece the most downfield signal gives and the functional group. A piece with one open bond goes at an end. Then check each shift: a CH₂ on an O sits near 3.5 to 4.2, on a C=O near 2.2 to 2.5.'
+      read: 'Go left to right. Near 3300: something broad, or one or two small spikes? Near 2250: a sharp band? Near 1700: a strong, sharp band? If none of these, the IR shows only C–H.',
+      hcount: 'Scale the orange numbers under the axis until they are all whole and add up to the ' + c.H + ' H of ' + c.formula + '.',
+      piece: 'Three readings: the area gives the H in the group; the number of peaks is n + 1, so take away one for the neighbouring H (a signal with five or more peaks is enlarged); the zone says what the group is on: below 2, 2 to 3, or 3 to 5.',
+      pick: 'Work down the case file. Which candidates show what the IR shows? Of those, which gives this many signals with these H in each? Then check the zones.',
+      build: 'Start with what the IR shows. A piece with one open bond goes at an end. Then check each zone: a group on an O is between 3 and 5, on a C=O between 2 and 3, on a plain carbon below 2.'
     }[q.kind];
     say('Hint: ' + text, null);
     persist();
@@ -1188,7 +1306,7 @@ var Game = (function () {
 
   /* ------------------------------------------------------------------ boot */
   function cacheDom() {
-    ['tabs', 'routine', 'where', 'tally', 'stage', 'spectra', 'candPanel', 'irCanvas', 'nmrCanvas', 'irOverlay', 'nmrOverlay', 'assembly',
+    ['tabs', 'routine', 'where', 'tally', 'stage', 'spectra', 'irBig', 'nmrBig', 'candPanel', 'irCanvas', 'nmrCanvas', 'irOverlay', 'nmrOverlay', 'assembly',
      'side', 'card', 'casefile', 'work', 'feedback', 'hintBtn', 'nextBtn', 'nextTop', 'screen', 'drawer', 'drawerTitle',
      'drawerBody', 'drawerClose', 'refBtn', 'glossBtn', 'lms'].forEach(function (id) { el[id] = $(id); });
     el.ghost = $('ghostTile');
@@ -1219,6 +1337,8 @@ var Game = (function () {
     el.drawerClose.addEventListener('click', closeDrawer);
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !el.drawer.hidden) closeDrawer(); });
     el.hintBtn.addEventListener('click', hint);
+    el.irBig.addEventListener('click', function () { setBig('ir'); drawPlots(); el.nmrBig.focus({ preventScroll: true }); });
+    el.nmrBig.addEventListener('click', function () { setBig('nmr'); drawPlots(); el.irBig.focus({ preventScroll: true }); });
     document.addEventListener('pointermove', onPointerMove);
     document.addEventListener('pointerup', onPointerUp);
     document.addEventListener('pointercancel', function () { drag = null; el.ghost.hidden = true; });
@@ -1234,7 +1354,7 @@ var Game = (function () {
     var pin = params.get('compound');
     if (pin) {
       try {
-        Model.get(pin);
+        if (!C(pin).clear) throw new Error('not drawn');
         var lv = Math.max(1, Math.min(4, +params.get('level') || 2));
         SCORM.saveState = function () { return false; };
         var w = Model.isomers(C(pin)).slice(1, lv === 3 ? 4 : 3).map(function (x) { return x.id; });

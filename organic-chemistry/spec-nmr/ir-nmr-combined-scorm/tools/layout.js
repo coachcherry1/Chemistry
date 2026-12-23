@@ -3,8 +3,8 @@
  * Plays a whole run at 1366x520 (the Chromebook in an LMS frame) and 1366x650,
  * and checks every view: no page scrolling sideways; on a problem, the side
  * column (formula, case file, question, feedback) needs no scrolling and
- * both spectra are tall enough to read; every NMR close-up box sits inside
- * its plot; the Level 4 row of pieces is on screen; a full-page screen (the
+ * the spectrum being read is the large one, and both are tall enough to
+ * read; every place a letter is dropped sits inside the NMR plot; the Level 4 row of pieces is on screen; a full-page screen (the
  * warm-up, a Which spectrum? card, a level's end) fits without scrolling.
  * A wrong answer is given on every pick and build, so the longest feedback
  * is checked too.
@@ -48,14 +48,19 @@ var problems = [];
               document.querySelectorAll('#candPanel .cand').forEach(function (c) {
                 if (c.scrollHeight > c.clientHeight + 2) out.push('a candidate card overflows (' + c.scrollHeight + ' > ' + c.clientHeight + ')');
               });
-            } else if (ir.height < (building ? 50 : 80)) out.push('IR plot only ' + Math.round(ir.height) + ' px tall');
-            if (nmr.height < 160) out.push('NMR plot only ' + Math.round(nmr.height) + ' px tall');
+            } else {
+              var big = document.getElementById('spectra').classList.contains('big-ir');
+              var need = building ? [70, 140] : big ? [200, 150] : [100, 240];
+              if (ir.height < need[0]) out.push('IR plot only ' + Math.round(ir.height) + ' px tall');
+              if (nmr.height < need[1]) out.push('NMR plot only ' + Math.round(nmr.height) + ' px tall');
+            }
+            if (picking && nmr.height < 200) out.push('NMR plot only ' + Math.round(nmr.height) + ' px tall');
             if (nmr.bottom > vh + 1 || ir.bottom > vh + 1) out.push('a plot runs off the bottom');
             var asm = document.getElementById('assembly');
             if (!asm.hidden && asm.getBoundingClientRect().bottom > vh + 1) out.push('the row of pieces runs off the bottom');
-            document.querySelectorAll('#nmrOverlay .target.box').forEach(function (t) {
+            document.querySelectorAll('#nmrOverlay .target.peak').forEach(function (t) {
               var b = t.getBoundingClientRect();
-              if (b.left < nmr.left - 1 || b.right > nmr.right + 1) out.push('an NMR box sits outside its plot');
+              if (b.left < nmr.left - 1 || b.right > nmr.right + 1) out.push('an NMR drop place sits outside its plot');
             });
           } else if (!scr.hidden) {
             if (scr.scrollHeight > scr.clientHeight + 2) out.push('the screen needs scrolling (' + scr.scrollHeight + ' > ' + scr.clientHeight + ')');

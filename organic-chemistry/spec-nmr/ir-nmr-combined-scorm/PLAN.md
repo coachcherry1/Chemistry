@@ -1,5 +1,19 @@
 # Plan: IR and ¹H NMR together, identify the compound
 
+## The teacher's review of zip v1 (2026-12-23): what v2 changes
+
+These win over everything below.
+
+- **IR by bond, never by exact number.** Every C=O is "a carbonyl"; students do not differentiate an ester from a ketone in
+  the IR. Gridlines every 100 cm⁻¹; no captions over the trace.
+- **The NMR looks like a real one:** one trace, no numbered close-up boxes; an enlarged copy only for a signal with five or
+  more peaks. Splitting drawn as at 100 MHz.
+- **Typical values, no literature values.** Shifts are read by zone; no exact shift is shown or asked. The NIST and PubChem
+  check is gone.
+- **The author of the textbook is never named** in student text, nor its tables, figures or sections: students do not have
+  the book. This holds for every activity (`tools/no_author.js`).
+- Each piece choice is drawn; a line of the case file lights the band or peak it came from; the spectrum being read is large.
+
 **Status:** approved with the teacher's answers below (2026-12-21). Where the plan underneath says
 otherwise, the answers win.
 
