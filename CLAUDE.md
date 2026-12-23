@@ -59,6 +59,7 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `organic-chemistry/spec-nmr/ms-spectrometry-scorm/` | Mass spectrometry: reading the fragments |
 | `organic-chemistry/spec-nmr/ir-ms-combined-scorm/` | IR and mass spec together: two spectra, one compound |
 | `organic-chemistry/spec-nmr/nmr-intro-scorm/` | Intro 1H NMR in Klein's words: chemically equivalent protons, chemical shift (benchmark + Table 15.1 estimates), integration, multiplicity; key terms, glossary and a term check after each level |
+| `organic-chemistry/spec-nmr/ir-nmr-combined-scorm/` | IR and 1H NMR together, Klein's integrated problems: a formula (HDI shown), both spectra, identify the compound; Klein's five steps of 15.10 with the IR added; worked example, then read both spectra, which isomer, build the case, deduce the structure from pieces; 10 problems from a bank of 72 in isomer sets, scored (about 35 min) |
 | `organic-chemistry/configurations-stereoisomerism/newman-projections-scorm/` | Newman projections, with calculations |
 | `organic-chemistry/configurations-stereoisomerism/newman-projections-qualitative-scorm/` | Same, qualitative (no calculations) |
 | `organic-chemistry/configurations-stereoisomerism/cyclohexane-chairs-scorm/` | Chairs, ring flips, 1,3-diaxial crowding (qualitative) |
@@ -73,11 +74,11 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `organic-chemistry/addition-reactions/synthesis-additions-scorm/` | Klein 8.14 and 8.15, module 5 of 6: every path mixed: the chart from memory (thirteen reagents sorted, each product drawn), Klein's three questions after the path (worked, faded, alone), seven builds; then a synthesis: one-step (the target given, the questions turned round, two reagents may both count), addition or SN2, SN1, E2, E1 sorted, move a Br (eliminate, then add), move a C=C (add, then eliminate), five plans of one or two steps, retrosynthesis (about 40 min) |
 | `organic-chemistry/addition-reactions/review-additions-scorm/` | Klein 7 and 8, module 6 of 6, counted: a mixed test review, 30 questions a run from 64 (a third substitution and elimination), an order of the student's own with topics spread out, a missed question back four later (ungraded, twice at most), a 4 s lock after a wrong answer, one graded build and one graded arrow drawing, results by topic with where to go back to (about 45 min) |
 
-**Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, the addition-reactions packages, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages, the AP midterm review and NMR contains em
+**Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, the addition-reactions packages, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages, the AP midterm review, NMR and IR + NMR contains em
 dashes (the Lewis, resonance and drawing-tool validators allow them). The mass spec, IR + mass spec,
 naming, acids and ionization energy packages still load a browser save inside an LMS when
 `cmi.suspend_data` is empty (fixed in IR, NMR, Newman, chairs, chirality, Lewis and resonance). Only Newman,
-chairs, chirality, SN1/SN2, arrow pushing, the addition-reactions packages, mole conversions, the formula packages, the two balancing packages, predicting products, net ionic equations, the two nuclear packages and the AP midterm review have `tools/layout.js`. The acetone kinetics lab still grades a choice on the
+chairs, chirality, SN1/SN2, arrow pushing, the addition-reactions packages, mole conversions, the formula packages, the two balancing packages, predicting products, net ionic equations, the two nuclear packages, the AP midterm review and IR + NMR have `tools/layout.js`. The acetone kinetics lab still grades a choice on the
 click, with no Submit answer button. Bring a package up to the rules when you next change it.
 
 ## House rules
@@ -293,6 +294,32 @@ graph it moves, a tray and its drop targets) must be on screen together at 1366x
 Playwright lives at `/opt/node22/lib/node_modules/playwright` with Chromium preinstalled. To look at a
 step, open `src/index.html?step=<id or number>`. To keep context small, screenshot the panel you need,
 not the full page.
+
+## ir-nmr-combined-scorm (zip v1, SCHEMA 1; the plan and the teacher's answers are its `PLAN.md`)
+
+- **Key objective:** from a molecular formula, an IR spectrum and an ¹H NMR spectrum, identify the compound (Klein's integrated
+  problems, chapter 15). The routine is Klein's five steps of 15.10 with the IR added as step 2, on screen in every problem.
+- Warm-up (6 cards), worked example (methyl propanoate, never an answer), then 10 problems: Level 1 (2, named, label both
+  spectra, ungraded), Level 2 (3, case file practice, the pick graded), Level 3 (3, everything graded, reference closed, Hint),
+  Level 4 (2, everything graded, the pieces put together in a row; the C, H, N, O count beside the formula). A *Which spectrum?*
+  card (structure to spectrum, ungraded) opens Levels 2 to 4; a term check ends each level. Score = first try / graded, best kept.
+- **The teacher's answers (Dec 2026):** pieces for Level 4; scored; HDI shown, never asked; rings only where the ring protons are
+  singlets; amines and nitriles in; "piece" on screen (Klein: fragment, in the glossary); 10 problems, big bank; values may be
+  empirical (group frequency, Klein-style) and literature, checked against NIST.
+- **¹H NMR at 300 MHz** (not the NMR intro's 60 MHz: overlaps), J = 7 Hz, first order. Each signal has a numbered close-up box
+  (δ on top, integration value underneath, square-root heights for five or more peaks), which is also the drop target. Labile
+  O–H and N–H neither split nor are split; an aldehyde H is a singlet and does not split its neighbours (Klein 15.7).
+- **One model:** each compound is one SMILES line with its shifts in `compounds.js`; `mol.js` reads it (symmetry classes checked by
+  automorphism search, condensed drawing, formula, HDI, Level 4 tiles); `model.js` gives the signals, Klein's estimate (quoted only
+  within 0.5 ppm, otherwise the range), the functional group, the IR bands (group frequencies plus the compound's own values),
+  every question with one named slip per wrong choice, the reasons, and the draw (`Model.plan`). Amine and nitrile values are
+  starred as not in Klein's tables. The validator refuses chirality centres and diastereotopic protons (3-pentanol), signals that
+  overlap at 300 MHz, a right answer that is the longest choice, and isomers neither spectrum can tell apart; every Level 2 and 3
+  problem has a wrong option only the NMR can reject.
+- **Not yet done:** the literature values have not been compared with NIST (IR) or PubChem (¹H NMR); those hosts are not in this
+  environment's network. The learning review lists two gaps against the plan: piece choices are words without a drawing, and a
+  case-file line does not light its band or signal.
+- Teacher links `?compound=<id>&level=<1-4>`, `?seed=<n>`. SCORM ids `IRNMR_*`, save key `irnmr-state`, zip `dist/ir-nmr-v1.zip`.
 
 ## cyclohexane-chairs-scorm (branch `cyclohexane-chairs`, zip v2, SCHEMA 3)
 

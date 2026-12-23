@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="IRNMR_MANIFEST" version="1.0"
+          xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+          xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
+                              http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd
+                              http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+
+  <organizations default="IRNMR_ORG">
+    <organization identifier="IRNMR_ORG">
+      <title>IR and 1H NMR: Identify the Compound</title>
+      <item identifier="IRNMR_ITEM" identifierref="IRNMR_RES" isvisible="true">
+        <!-- No masteryscore: the score (0 to 100, first try, best kept) is reported; completed at the results. -->
+        <title>IR and 1H NMR: Identify the Compound</title>
+      </item>
+    </organization>
+  </organizations>
+
+  <resources>
+    <resource identifier="IRNMR_RES" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="index.html"/>
+      <file href="css/styles.css"/>
+      <file href="js/data.js"/>
+      <file href="js/mol.js"/>
+      <file href="js/compounds.js"/>
+      <file href="js/model.js"/>
+      <file href="js/nmrplot.js"/>
+      <file href="js/irplot.js"/>
+      <file href="js/structures.js"/>
+      <file href="js/scorm.js"/>
+      <file href="js/game.js"/>
+    </resource>
+  </resources>
+
+</manifest>

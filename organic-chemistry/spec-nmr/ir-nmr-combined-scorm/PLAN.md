@@ -1,7 +1,37 @@
 # Plan: IR and ¹H NMR together, identify the compound
 
-**Status:** draft for the teacher's approval, 2026-12-21. Nothing is built yet. The questions at the
-end decide the open points; your answers win over anything below.
+**Status:** approved with the teacher's answers below (2026-12-21). Where the plan underneath says
+otherwise, the answers win.
+
+## The teacher's answers (2026-12-21)
+
+1. **Level 4 puts the pieces together** into the structure.
+2. **Scored:** the first try counts, 0 to 100 to Schoology.
+3. **HDI shown** with the formula, with one line on what it means (shown, never asked).
+4. **Rings only where the ring protons are singlets** (p-xylene, mesitylene and the like). No
+   monosubstituted rings, so the C₉H₁₂ and C₈H₈O sets below are replaced: rings appear in Level 1, in
+   Level 4 (no candidates are needed there) and in the *Which spectrum?* cards.
+5. **Amines and nitriles are in.** Their values are not in Klein's tables, so they are starred "not in
+   Klein's table", as the chairs package does: N–H about 0.5 to 3 ppm (broad, never splits, like an O–H),
+   H on a carbon next to the N about +1.4, H on a carbon next to C≡N about +1.
+6. **"Piece" on screen** (my choice, as offered), with "Klein: fragment" in the glossary.
+7. **Ten problems a run, from a big bank:** Level 1: 2, Level 2: 3, Level 3: 3, Level 4: 2, after the
+   worked example. The bank holds about 70 compounds in 14 isomer sets, so a retake meets new problems.
+8. **Values:** empirical (group-frequency and Klein-style) and literature values are acceptable; check
+   them against NIST. The NIST WebBook is not allowed in this session's network, so the session asks the
+   teacher to allow it (and PubChem, which has measured ¹H NMR shift lists; NIST has none) once the
+   build is done, then checks every spectrum.
+
+**Decisions that follow (mine, tell me if you disagree):**
+
+- **The NMR is simulated at 300 MHz,** like Klein's spectra, not at the NMR intro's 60 MHz: at 60 MHz a
+  sextet is 0.6 ppm wide and 17 of 65 candidate compounds had overlapping signals, nearly every amine
+  among them; at 300 MHz, 4. Each signal has a numbered close-up box above it (the multiplet stretched
+  sideways so its lines can be counted), which is also where a lettered group is dropped.
+- **No diastereotopic protons anywhere:** besides chirality centres, the validator rejects a compound
+  whose CH₂ protons are not equivalent for another reason (3-pentanol, for example).
+- Every compound is written once, as a SMILES string, with its shifts; the drawing, the sets of
+  equivalent protons, the H counts, the splitting, the formula and the HDI are computed from it.
 
 **Folder:** `organic-chemistry/spec-nmr/ir-nmr-combined-scorm/`
 **Web version (once built and merged):**
@@ -46,7 +76,7 @@ Klein's step 1 also calculates the HDI; see question 3.
 | 3. Build the case | 4 | the formula and both spectra; no tables, no ranges on the tiles; a Hint button | The case file from memory, including the piece each signal gives (three choices each); then four isomers appear and the student picks |
 | 4. Deduce the structure | 3 | the formula and both spectra only | Write the pieces as in Level 3, then put them together in a row of slots. A running count of C, H and O must match the formula. Check draws the structure with each group coloured by its signal; a wrong structure is told which signal it fails and why (below) |
 
-Twelve compounds and the worked example, about 40 minutes (question 7).
+Ten problems and the worked example, about 35 minutes (answer 7: 2 + 3 + 3 + 2).
 
 **Level 4, putting the pieces together.** Tiles with one open bond (CH₃–, (CH₃)₂CH–, (CH₃)₃C–, –OH, –Br,
 –CHO, C₆H₅–) and tiles with two (–CH₂–, –C(=O)–, –O–, –C₆H₄–) are placed in a row, so every compound used

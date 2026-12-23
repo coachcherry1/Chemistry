@@ -1,0 +1,62 @@
+# Learning review: IR and ¹H NMR, identify the compound
+
+## 2026-12-21, first build (zip v1)
+
+Reviewed against the plan (`PLAN.md`, with the teacher's answers) and the three checks of the house rules.
+
+### Check 1: write for a novice chemist
+
+**Strong.** The prerequisites are on the opening screen (the IR and NMR activities, Klein's Table 15.1). One
+routine, Klein's five steps of 15.10 with the IR added, stays on screen with the current step lit, in the same
+words every time. Support fades in order: a worked example (predict, then see each step), Level 1 with the
+compound named and the case file filling itself in, Level 2 with the candidates shown, Level 3 with the reference
+closed and the candidates only at the end, Level 4 with none. New words (constitutional isomers, piece, labile,
+assemble, verify) are defined where they first appear and kept in the glossary. Every wrong answer gets its own
+reason and the next move ("A septet has 7 peaks, so ..."; "Those add up to 9 H, but C₄H₈O₂ has 8"). Amine and
+nitrile values, which Klein's tables do not give, are starred everywhere.
+
+**Missing.** In Level 1 an ether, a 3° amine or an alkyl halide has only one IR band to label (C–H): the student
+learns that absence is the evidence, but only from the case-file line. The Hint in Levels 3 and 4 is the same for
+every problem of a kind.
+
+**Proposed fix.** In Level 1, ask "What is missing?" after labelling (no O–H, no C=O, no N–H) for those
+compounds. Make the hints name the signal or band in front of the student (the piece hint already does).
+
+### Check 2: use the best cognitive science
+
+**Strong.** Retrieval: the warm-up asks from memory before the reference opens; Level 3 closes the reference and
+takes the ranges off nothing but the case file; a term check ends each level (two terms of the level, one from
+earlier). Interleaving: no two problems in a row share a formula and each level mixes families (alcohols and
+ethers, carbonyls, acids and esters, amines, nitriles and halides). Generation: every worked step is predicted
+first, and each level opens with a *Which spectrum?* card. Calibration: the first try counts from Level 2 on.
+Plan for error and no opt out: every wrong option is one named slip (IR misread, the same pieces in the wrong
+places, n read as n + 1, a ratio not scaled to the formula), and a wrong answer is struck out and answered again.
+Elaboration: the reason under each wrong candidate says why, from the IR or the NMR.
+
+**Missing.** The Level 2 case file is practice (only the pick counts), so a student can click through it. Spacing
+reaches back to the IR and NMR activities but nothing yet brings this activity back later.
+
+**Proposed fix.** Count the Level 2 case file too, if the teacher wants it graded. Put two of these problems into
+the next review set (the addition-reactions review is the model).
+
+### Check 3: dual-code everything
+
+**Strong.** Both spectra stay on screen while the student works; the NMR signal a question is about is lit (the
+box and the trace), and each close-up box carries its δ and integration on the picture. Every candidate, every
+compound of Level 1 and every finished problem is drawn with its protons lettered and coloured. Both directions:
+the levels read spectra into words and structures; the *Which spectrum?* cards go from a structure to a spectrum.
+Level 4's count of C, H, N and O beside the formula is a picture of "use every atom".
+
+**Missing.** The piece choices in Levels 3 and 4 are words only ("a CH₂, 3 neighbouring H, on an O atom"); the plan
+asked for each piece to be drawn. A case-file line does not light the band or signal it came from.
+
+**Proposed fix.** Draw each piece choice as a small condensed fragment (the group in its signal's colour, its
+neighbours in grey, the atom it sits on) beside its words, and make each case-file line light its band or box on
+hover and focus.
+
+### Checked
+
+`node tools/validate.js` (the bank, both spectra, 2,400 questions and 300 draws), `node tools/walkthrough.js`
+(three runs against a fake LMS: wrong first answers, a reload in the middle of a Level 3 problem, a retake that
+keeps the best score, the web version with no LMS), `node tools/layout.js` (every view at 1366x520 and 1366x650).
+The literature values have not yet been compared with NIST and PubChem (see the README).

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IR and ¹H NMR: identify the compound</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="titles">
+      <h1>IR and ¹H NMR: identify the compound</h1>
+      <p class="blurb" id="blurb">A molecular formula, an IR spectrum and an ¹H NMR spectrum: find the compound.</p>
+    </div>
+    <div class="topright">
+      <span class="lms" id="lms"></span>
+      <button type="button" class="ghost" id="refBtn" aria-expanded="false">Reference</button>
+      <button type="button" class="ghost" id="glossBtn" aria-expanded="false">Glossary</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Progress"></nav>
+
+  <ol class="routine" id="routine" aria-label="The routine">
+    <li data-step="1"><b>1</b> Formula: count the H</li>
+    <li data-step="2"><b>2</b> IR: name the functional group</li>
+    <li data-step="3"><b>3</b> NMR: count the signals and the H in each</li>
+    <li data-step="4"><b>4</b> NMR: δ, I and m of each signal give its piece</li>
+    <li data-step="5"><b>5</b> Put the pieces together</li>
+    <li data-step="6"><b>6</b> Check every band and every signal</li>
+  </ol>
+
+  <div class="statusline">
+    <span id="where"></span>
+    <span class="statusright"><span id="tally"></span><button type="button" class="next top" id="nextTop" hidden>Next</button></span>
+  </div>
+
+  <main class="stage" id="stage">
+    <section class="spectra" id="spectra">
+      <div class="plot ir" id="irWrap">
+        <div class="plot-title">IR spectrum</div>
+        <div class="canvas-box"><canvas id="irCanvas" aria-label="IR spectrum"></canvas><div class="overlay" id="irOverlay"></div></div>
+      </div>
+      <div class="candpanel" id="candPanel" hidden></div>
+      <div class="plot nmr" id="nmrWrap">
+        <div class="plot-title">¹H NMR spectrum (300 MHz, CDCl₃): each numbered box is one signal, enlarged, with its δ and integration</div>
+        <div class="canvas-box"><canvas id="nmrCanvas" aria-label="1H NMR spectrum"></canvas><div class="overlay" id="nmrOverlay"></div></div>
+      </div>
+      <div class="assembly" id="assembly" hidden></div>
+    </section>
+    <aside class="side" id="side">
+      <div class="card" id="card"></div>
+      <div class="casefile" id="casefile"></div>
+      <div class="work" id="work"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="navrow">
+        <button type="button" class="ghost" id="hintBtn" hidden>Hint</button>
+        <button type="button" class="next" id="nextBtn" hidden>Next</button>
+      </div>
+    </aside>
+  </main>
+
+  <section class="screen" id="screen" hidden></section>
+
+  <aside class="drawer" id="drawer" hidden aria-label="Reference">
+    <div class="drawer-head"><h2 id="drawerTitle">Reference</h2><button type="button" class="ghost" id="drawerClose">Close</button></div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <div class="ghost-tile" id="ghostTile" hidden aria-hidden="true"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/mol.js"></script>
+<script src="js/compounds.js"></script>
+<script src="js/model.js"></script>
+<script src="js/nmrplot.js"></script>
+<script src="js/irplot.js"></script>
+<script src="js/structures.js"></script>
+<script src="js/scorm.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
