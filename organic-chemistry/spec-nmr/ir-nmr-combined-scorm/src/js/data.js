@@ -147,7 +147,7 @@ var IR_GROUPS = {
     hint: 'Strong, sharp, and by far the deepest band between 1650 and 1800: a carbonyl.'
   },
   cc_arene: {
-    family: 'cc', label: 'C=C (aromatic ring)', range: '1500–1620', tol: [1545, 1650],
+    family: 'cc', label: 'C=C (aromatic ring)', range: '1500–1620', tol: [1480, 1650],
     hint: 'A pair of bands near 1600 and 1500: a benzene ring.'
   },
   co_single: {

@@ -316,9 +316,12 @@ not the full page.
   starred as not in Klein's tables. The validator refuses chirality centres and diastereotopic protons (3-pentanol), signals that
   overlap at 300 MHz, a right answer that is the longest choice, and isomers neither spectrum can tell apart; every Level 2 and 3
   problem has a wrong option only the NMR can reject.
-- **Not yet done:** the literature values have not been compared with NIST (IR) or PubChem (¹H NMR); those hosts are not in this
-  environment's network. The learning review lists two gaps against the plan: piece choices are words without a drawing, and a
-  case-file line does not light its band or signal.
+- **Checked against NIST and PubChem (2026-12-23, `NIST_CHECK.md`, not in the zip):** IR bands against the NIST WebBook (64 of 72 have
+  a spectrum; liquid preferred; gas-phase-only values kept at their liquid literature values), ¹H shifts against PubChem's PUG-View
+  peak lists (30 compounds, CDCl₃ within 0.07 ppm). The check moved the para rings' scored C=C to the strong band near 1510 (window
+  1480 to 1650), added second C–O bands (`ir.extra`) and took the measured NH₂ shifts of the two primary amines. The `Chemistry`
+  cloud environment allows webbook.nist.gov and pubchem.ncbi.nlm.nih.gov; PubChem's name lookup (PUG-REST) refused as busy, PUG-View worked.
+- **Open (the learning review):** piece choices are words without a drawing, and a case-file line does not light its band or signal.
 - Teacher links `?compound=<id>&level=<1-4>`, `?seed=<n>`. SCORM ids `IRNMR_*`, save key `irnmr-state`, zip `dist/ir-nmr-v1.zip`.
 
 ## cyclohexane-chairs-scorm (branch `cyclohexane-chairs`, zip v2, SCHEMA 3)

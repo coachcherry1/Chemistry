@@ -11,8 +11,11 @@
  *              range that proton wanders over.
  *   ir         IR band positions (cm⁻¹) that differ from the group values in
  *              model.js: co (C=O), oh (O–H centre), nh (first N–H), cn (C≡N),
- *              cho (aldehyde C–H), co1 (C–O, fingerprint), ring (ring C=C),
- *              oop (ring C–H bend, fingerprint).
+ *              cho (aldehyde C–H), co1 (C–O, fingerprint),
+ *              ring (the scored ring C=C, the stronger band), ring2 (its weaker
+ *              partner), oop (ring C–H bend, fingerprint), extra (more
+ *              fingerprint bands, [cm⁻¹, depth]). Checked against NIST
+ *              (see the README).
  *   worked     the worked example: never an answer, can be a wrong option.
  *
  * Isomer sets are not typed: compounds that share a molecular formula form
@@ -20,8 +23,8 @@
  * Level 3 problem. Level 4 needs a compound that splits into a row of the
  * pieces in mol.js; Level 1 can use any compound.
  *
- * Every value here is a literature or group-frequency value. tools/check
- * notes record which ones were compared with NIST (IR) and PubChem (¹H NMR).
+ * Every value here is a literature or group-frequency value; NIST_CHECK.md
+ * records the comparison with NIST (IR) and PubChem (¹H NMR), 2026-12-23.
  */
 
 var COMPOUNDS = [
@@ -56,7 +59,7 @@ var COMPOUNDS = [
 
   /* C₅H₁₀O₂: four esters and an acid */
   { id: 'isopropylacetate', name: 'Isopropyl acetate', smiles: 'CC(=O)OC(C)C', d: [2.02, 5.00, 1.23], ir: { co: 1735, co1: 1245 } },
-  { id: 'methylisobutyrate', name: 'Methyl 2-methylpropanoate', smiles: 'CC(C)C(=O)OC', d: [1.17, 2.56, 3.67], ir: { co: 1738, co1: 1195 } },
+  { id: 'methylisobutyrate', name: 'Methyl 2-methylpropanoate', smiles: 'CC(C)C(=O)OC', d: [1.17, 2.56, 3.67], ir: { co: 1738, co1: 1158, extra: [[1198, 0.75]] } },
   { id: 'propylacetate', name: 'Propyl acetate', smiles: 'CCCOC(C)=O', d: [0.94, 1.65, 4.03, 2.05], ir: { co: 1742, co1: 1240 } },
   { id: 'methylbutanoate', name: 'Methyl butanoate', smiles: 'CCCC(=O)OC', d: [0.95, 1.66, 2.30, 3.67], ir: { co: 1740, co1: 1175 } },
   { id: 'ethylpropanoate', name: 'Ethyl propanoate', smiles: 'CCC(=O)OCC', d: [1.14, 2.32, 4.13, 1.26], ir: { co: 1738, co1: 1190 } },
@@ -69,8 +72,8 @@ var COMPOUNDS = [
   { id: 'dimethylethylamine', name: 'N,N-Dimethylethanamine', smiles: 'CCN(C)C', d: [1.03, 2.34, 2.20] },
 
   /* C₃H₉N */
-  { id: 'propylamine', name: '1-Propanamine', smiles: 'CCCN', d: [0.92, 1.46, 2.66, 1.10], ir: { nh: 3370 } },
-  { id: 'isopropylamine', name: '2-Propanamine', smiles: 'CC(C)N', d: [1.06, 3.09, 1.30], ir: { nh: 3360 } },
+  { id: 'propylamine', name: '1-Propanamine', smiles: 'CCCN', d: [0.92, 1.46, 2.66, 1.24], ir: { nh: 3370 } },
+  { id: 'isopropylamine', name: '2-Propanamine', smiles: 'CC(C)N', d: [1.06, 3.09, 1.22], ir: { nh: 3360 } },
   { id: 'ethylmethylamine', name: 'N-Methylethanamine', smiles: 'CCNC', d: [1.10, 2.60, 0.80, 2.42], ir: { nh: 3290 } },
   { id: 'trimethylamine', name: 'Trimethylamine', smiles: 'CN(C)C', d: [2.12] },
 
@@ -99,19 +102,19 @@ var COMPOUNDS = [
   { id: 'dmbutanal22', name: '2,2-Dimethylbutanal', smiles: 'CCC(C)(C)C=O', d: [0.83, 1.55, 1.04, 9.44], ir: { co: 1727, cho: 2805 } },
 
   /* C₅H₁₂O: two alcohols and two ethers */
-  { id: 'mtbe', name: 'tert-Butyl methyl ether', smiles: 'COC(C)(C)C', d: [3.21, 1.19], ir: { co1: 1205 } },
+  { id: 'mtbe', name: 'tert-Butyl methyl ether', smiles: 'COC(C)(C)C', d: [3.21, 1.19], ir: { co1: 1095, extra: [[1210, 0.8]] } },
   { id: 'tamylalcohol', name: '2-Methyl-2-butanol', smiles: 'CCC(C)(C)O', d: [0.92, 1.50, 1.21, 2.00], ir: { oh: 3380, co1: 1150 } },
   { id: 'neopentylalcohol', name: '2,2-Dimethyl-1-propanol', smiles: 'CC(C)(C)CO', d: [0.92, 3.31, 2.10], ir: { oh: 3330, co1: 1040 } },
   { id: 'isobutylmethylether', name: '1-Methoxy-2-methylpropane', smiles: 'COCC(C)C', d: [3.33, 3.13, 1.84, 0.90], ir: { co1: 1115 } },
 
   /* benzene rings whose ring protons are all equivalent (singlets) */
-  { id: 'pxylene', name: '1,4-Dimethylbenzene (p-xylene)', smiles: 'CC1=CC=C(C)C=C1', d: [2.30, 7.05], ir: { ring: 1615, oop: 795 } },
-  { id: 'mesitylene', name: '1,3,5-Trimethylbenzene', smiles: 'CC1=CC(C)=CC(C)=C1', d: [2.28, 6.80], ir: { ring: 1610, oop: 835 } },
-  { id: 'durene', name: '1,2,4,5-Tetramethylbenzene', smiles: 'CC1=CC(C)=C(C)C=C1C', d: [2.22, 6.91], ir: { ring: 1620, oop: 870 } },
-  { id: 'dimethoxybenzene', name: '1,4-Dimethoxybenzene', smiles: 'COC1=CC=C(OC)C=C1', d: [3.77, 6.84], ir: { ring: 1610, co1: 1230, oop: 825 } },
-  { id: 'ditbutylbenzene', name: '1,4-Di-tert-butylbenzene', smiles: 'CC(C)(C)C1=CC=C(C=C1)C(C)(C)C', d: [1.31, 7.30], ir: { ring: 1610, oop: 830 } },
-  { id: 'dmterephthalate', name: 'Dimethyl terephthalate', smiles: 'COC(=O)C1=CC=C(C=C1)C(=O)OC', d: [3.94, 8.10], ir: { co: 1720, co1: 1280, ring: 1610, oop: 730 } },
-  { id: 'terephthalaldehyde', name: 'Terephthalaldehyde', smiles: 'O=CC1=CC=C(C=O)C=C1', d: [10.13, 8.05], ir: { co: 1695, cho: 2825, ring: 1610, oop: 810 } },
+  { id: 'pxylene', name: '1,4-Dimethylbenzene (p-xylene)', smiles: 'CC1=CC=C(C)C=C1', d: [2.30, 7.05], ir: { ring: 1517, ring2: 1620, oop: 795 } },
+  { id: 'mesitylene', name: '1,3,5-Trimethylbenzene', smiles: 'CC1=CC(C)=CC(C)=C1', d: [2.28, 6.80], ir: { ring: 1606, ring2: 1510, oop: 835 } },
+  { id: 'durene', name: '1,2,4,5-Tetramethylbenzene', smiles: 'CC1=CC(C)=C(C)C=C1C', d: [2.22, 6.91], ir: { ring: 1506, ring2: 1614, oop: 870 } },
+  { id: 'dimethoxybenzene', name: '1,4-Dimethoxybenzene', smiles: 'COC1=CC=C(OC)C=C1', d: [3.77, 6.84], ir: { ring: 1510, ring2: 1595, co1: 1230, oop: 825 } },
+  { id: 'ditbutylbenzene', name: '1,4-Di-tert-butylbenzene', smiles: 'CC(C)(C)C1=CC=C(C=C1)C(C)(C)C', d: [1.31, 7.30], ir: { ring: 1509, ring2: 1600, oop: 830 } },
+  { id: 'dmterephthalate', name: 'Dimethyl terephthalate', smiles: 'COC(=O)C1=CC=C(C=C1)C(=O)OC', d: [3.94, 8.10], ir: { co: 1720, co1: 1280, ring: 1505, ring2: 1580, oop: 730 } },
+  { id: 'terephthalaldehyde', name: 'Terephthalaldehyde', smiles: 'O=CC1=CC=C(C=O)C=C1', d: [10.13, 8.05], ir: { co: 1695, cho: 2825, ring: 1580, ring2: 1500, oop: 810 } },
 
   /* small compounds for Level 1, Level 4 and the Which spectrum? cards */
   { id: 'acetone', name: 'Acetone', smiles: 'CC(C)=O', d: [2.17], ir: { co: 1715 } },

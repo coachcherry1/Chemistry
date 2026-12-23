@@ -201,7 +201,7 @@ IR (scored): N–H (1° amine) 3370 cm⁻¹; C–H (sp³) 2962 cm⁻¹.
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 2.66 | 2H | triplet | c: the CH₂ on the N atom | Next to the N of an amine * | 2.6 |
 | 2 | 1.46 | 2H | sextet | b: the CH₂ next to the CH₃ and the CH₂ | Alkyl (methyl, methylene, methine) | 1.5 |
-| 3 | 1.10 | 2H | singlet | d: the two H of the NH₂ | Amine N–H * | table |
+| 3 | 1.24 | 2H | singlet | d: the two H of the NH₂ | Amine N–H * | table |
 | 4 | 0.92 | 3H | triplet | a: the CH₃ next to the CH₂ | Alkyl (methyl, methylene, methine) | 0.9 |
 
 Pieces (Level 4): CH₃– –CH₂– –CH₂– –NH₂
@@ -215,7 +215,7 @@ IR (scored): N–H (1° amine) 3360 cm⁻¹; C–H (sp³) 2962 cm⁻¹.
 | Signal | δ (ppm) | I | m | Group | Region | Estimate |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 3.09 | 1H | septet | b: the CH on the N atom | Next to the N of an amine * | 3.1 |
-| 2 | 1.30 | 2H | singlet | c: the two H of the NH₂ | Amine N–H * | table |
+| 2 | 1.22 | 2H | singlet | c: the two H of the NH₂ | Amine N–H * | table |
 | 3 | 1.06 | 6H | doublet | a: the two CH₃ groups next to the CH | Alkyl (methyl, methylene, methine) | 1.2 |
 
 Patterns: isopropyl group: 6H doublet + 1H septet.
@@ -925,7 +925,7 @@ Pieces (Level 4): (CH₃)₂CH– –C≡N
 
 `COC(=O)C1=CC=C(C=C1)C(=O)OC` · C₁₀H₁₀O₄ · 10 H · HDI 6 · an ester · Level 1, Level 4
 
-IR (scored): C–H (sp³) 2962 cm⁻¹; C–H (sp² ring) 3035 cm⁻¹; C=O (carbonyl) 1720 cm⁻¹; C=C (aromatic ring) 1610 cm⁻¹.
+IR (scored): C–H (sp³) 2962 cm⁻¹; C–H (sp² ring) 3035 cm⁻¹; C=O (carbonyl) 1720 cm⁻¹; C=C (aromatic ring) 1505 cm⁻¹.
 
 | Signal | δ (ppm) | I | m | Group | Region | Estimate |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -940,7 +940,7 @@ Pieces (Level 4): CH₃– –O– –C(=O)– –C₆H₄– –C(=O)– –O�
 
 `CC1=CC(C)=C(C)C=C1C` · C₁₀H₁₄ · 14 H · HDI 4 · an aromatic hydrocarbon · Level 1
 
-IR (scored): C–H (sp³) 2962 cm⁻¹; C–H (sp² ring) 3035 cm⁻¹; C=C (aromatic ring) 1620 cm⁻¹.
+IR (scored): C–H (sp³) 2962 cm⁻¹; C–H (sp² ring) 3035 cm⁻¹; C=C (aromatic ring) 1506 cm⁻¹.
 
 | Signal | δ (ppm) | I | m | Group | Region | Estimate |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -954,7 +954,7 @@ IR (scored): C–H (sp³) 2962 cm⁻¹; C–H (sp² ring) 3035 cm⁻¹; C=C (aro
 
 `CC(C)(C)C1=CC=C(C=C1)C(C)(C)C` · C₁₄H₂₂ · 22 H · HDI 4 · an aromatic hydrocarbon · Level 1, Level 4
 
-IR (scored): C–H (sp³) 2962 cm⁻¹; C–H (sp² ring) 3035 cm⁻¹; C=C (aromatic ring) 1610 cm⁻¹.
+IR (scored): C–H (sp³) 2962 cm⁻¹; C–H (sp² ring) 3035 cm⁻¹; C=C (aromatic ring) 1509 cm⁻¹.
 
 | Signal | δ (ppm) | I | m | Group | Region | Estimate |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1050,7 +1050,7 @@ Pieces (Level 4): (CH₃)₂CH– –C(=O)– (CH₃)₂CH–
 
 `CC1=CC=C(C)C=C1` · C₈H₁₀ · 10 H · HDI 4 · an aromatic hydrocarbon · Level 1, Level 4
 
-IR (scored): C–H (sp³) 2962 cm⁻¹; C–H (sp² ring) 3035 cm⁻¹; C=C (aromatic ring) 1615 cm⁻¹.
+IR (scored): C–H (sp³) 2962 cm⁻¹; C–H (sp² ring) 3035 cm⁻¹; C=C (aromatic ring) 1517 cm⁻¹.
 
 | Signal | δ (ppm) | I | m | Group | Region | Estimate |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1065,7 +1065,7 @@ Pieces (Level 4): CH₃– –C₆H₄– CH₃–
 
 `COC1=CC=C(OC)C=C1` · C₈H₁₀O₂ · 10 H · HDI 4 · an ether · Level 1, Level 4
 
-IR (scored): C–H (sp³) 2962 cm⁻¹; C–H (sp² ring) 3035 cm⁻¹; C=C (aromatic ring) 1610 cm⁻¹.
+IR (scored): C–H (sp³) 2962 cm⁻¹; C–H (sp² ring) 3035 cm⁻¹; C=C (aromatic ring) 1510 cm⁻¹.
 
 | Signal | δ (ppm) | I | m | Group | Region | Estimate |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1080,7 +1080,7 @@ Pieces (Level 4): CH₃– –O– –C₆H₄– –O– CH₃–
 
 `O=CC1=CC=C(C=O)C=C1` · C₈H₆O₂ · 6 H · HDI 6 · an aldehyde · Level 1, Level 4
 
-IR (scored): C–H (sp² ring) 3035 cm⁻¹; C–H (aldehyde) 2825 cm⁻¹; C=O (carbonyl) 1695 cm⁻¹; C=C (aromatic ring) 1610 cm⁻¹.
+IR (scored): C–H (sp² ring) 3035 cm⁻¹; C–H (aldehyde) 2825 cm⁻¹; C=O (carbonyl) 1695 cm⁻¹; C=C (aromatic ring) 1580 cm⁻¹.
 
 | Signal | δ (ppm) | I | m | Group | Region | Estimate |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1095,7 +1095,7 @@ Pieces (Level 4): –CHO –C₆H₄– –CHO
 
 `CC1=CC(C)=CC(C)=C1` · C₉H₁₂ · 12 H · HDI 4 · an aromatic hydrocarbon · Level 1
 
-IR (scored): C–H (sp³) 2962 cm⁻¹; C–H (sp² ring) 3035 cm⁻¹; C=C (aromatic ring) 1610 cm⁻¹.
+IR (scored): C–H (sp³) 2962 cm⁻¹; C–H (sp² ring) 3035 cm⁻¹; C=C (aromatic ring) 1606 cm⁻¹.
 
 | Signal | δ (ppm) | I | m | Group | Region | Estimate |
 | --- | --- | --- | --- | --- | --- | --- |

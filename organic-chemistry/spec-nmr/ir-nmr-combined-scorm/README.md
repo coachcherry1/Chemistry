@@ -58,10 +58,13 @@ groups, with its own literature values on top (`ir` in `compounds.js`); only the
 **Values not in Klein's tables** (amines and nitriles) are starred wherever they appear: N–H 0.5 to 3 ppm, a C–H
 next to an amine N +1.4, next to a C≡N +1.1 (a fifth as much one carbon farther away).
 
-**Checking the values.** Shifts are literature values in CDCl₃ and IR positions are literature or group-frequency
-values, written without a database. The NIST WebBook (IR) and PubChem (¹H NMR peak lists) could not be reached from
-the build session; `ANSWER_KEY.md` lists every value so it can be spot-checked, and the README will record the check
-when it is done.
+**Checked against NIST and PubChem (2026-12-23; `NIST_CHECK.md`).** Every compound's IR bands were compared with the
+NIST WebBook (64 of 72 have a NIST spectrum; liquid or solution spectra preferred): where NIST has a liquid spectrum
+the C=O, O–H and C–O agree within about 15 cm⁻¹. The check moved the scored ring C=C of the para-disubstituted rings
+to their strong band near 1510 and added a second strong C–O band to tert-butyl methyl ether and methyl
+2-methylpropanoate. Gas-phase-only values were kept at their liquid literature values (gas C=O sits 15 to 30 cm⁻¹
+higher). The ¹H shifts were compared with PubChem's peak lists (30 compounds): every signal measured in CDCl₃ agrees
+within 0.07 ppm, most within 0.02; the two primary amines' NH₂ singlets now use the measured values.
 
 ## The bank
 

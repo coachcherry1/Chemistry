@@ -59,4 +59,5 @@ hover and focus.
 `node tools/validate.js` (the bank, both spectra, 2,400 questions and 300 draws), `node tools/walkthrough.js`
 (three runs against a fake LMS: wrong first answers, a reload in the middle of a Level 3 problem, a retake that
 keeps the best score, the web version with no LMS), `node tools/layout.js` (every view at 1366x520 and 1366x650).
-The literature values have not yet been compared with NIST and PubChem (see the README).
+The values were compared with NIST (IR) and PubChem (¹H NMR) on 2026-12-23 (`NIST_CHECK.md`); the ring C=C of the
+para rings, two C–O bands and two NH₂ shifts were corrected.

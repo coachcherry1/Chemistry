@@ -211,8 +211,10 @@ var Model = (function () {
     var cls = c.cls;
     if (c.irGroups.indexOf('ch_sp2') >= 0) {
       band('ch_sp2', 3035, 24, 0.3);
-      band('cc_arene', ov.ring || 1605, 16, 0.32);
-      band(null, 1510, 16, 0.55);
+      /* the stronger ring band is scored (near 1510 in a para ring, near
+         1605 in mesitylene: NIST); its partner is drawn weaker */
+      band('cc_arene', ov.ring || 1605, 16, 0.5);
+      band(null, ov.ring2 || 1510, 16, 0.2);
       band(null, ov.oop || 820, 24, 0.78);
     }
     if (c.irGroups.indexOf('ch_aldehyde') >= 0) {
@@ -248,6 +250,7 @@ var Model = (function () {
     if (cls === 'amine3') band(null, 1040, 34, 0.4);
     if (c.irGroups.indexOf('cn_nitrile') >= 0) band('cn_nitrile', ov.cn || 2250, 14, 0.55);
     if (cls === 'halide') { band(null, 1250, 22, 0.5); band(null, 640, 26, 0.55); band(null, 560, 26, 0.5); }
+    (ov.extra || []).forEach(function (e) { band(null, e[0], 36, e[1]); });
     return bands;
   }
 
