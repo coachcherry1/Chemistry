@@ -157,10 +157,10 @@ lists.
 ## Building and uploading
 
 ```bash
-./build.sh                    # → dist/ionic-covalent-v1.zip
+./build.sh                    # → dist/ionic-covalent-v2.zip
 ```
 
-Upload `dist/ionic-covalent-v1.zip` in Schoology with **Add Materials → Add File** (or
+Upload `dist/ionic-covalent-v2.zip` in Schoology with **Add Materials → Add File** (or
 **Package**). Then open it once with **Preview as Student**: the top-right badge should read
 **Connected to the LMS**. If it sits on "Importing SCORM Package…", refresh after a minute.
 

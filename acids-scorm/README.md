@@ -122,10 +122,10 @@ All the ionic and covalent feedback from the earlier activities is still here.
 after every answer; the saved data stays under 1,200 of the 4,096 characters SCORM 1.2 allows.
 
 ```bash
-./build.sh                    # → dist/acids-v1.zip
+./build.sh                    # → dist/acids-v2.zip
 ```
 
-Upload `dist/acids-v1.zip` in Schoology with **Add Materials → Add File** (or **Package**). Then
+Upload `dist/acids-v2.zip` in Schoology with **Add Materials → Add File** (or **Package**). Then
 open it once with **Preview as Student**. If it sits on "Importing SCORM Package…", refresh
 after a minute.
 
