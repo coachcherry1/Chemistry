@@ -60,7 +60,7 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `organic-chemistry/spec-nmr/ms-spectrometry-scorm/` | Mass spectrometry: reading the fragments |
 | `organic-chemistry/spec-nmr/ir-ms-combined-scorm/` | IR and mass spec together: two spectra, one compound |
 | `organic-chemistry/spec-nmr/nmr-intro-scorm/` | Intro 1H NMR: chemically equivalent protons, chemical shift (benchmark values and estimates), integration, multiplicity; key terms, glossary and a term check after each level |
-| `organic-chemistry/spec-nmr/ir-nmr-combined-scorm/` | IR and 1H NMR together: a formula (HDI shown), both spectra, identify the compound; the IR read by bond (every C=O is a carbonyl), the NMR as one trace read by H, peaks and shift zone; worked example, then read both spectra, which isomer, build the case, deduce the structure from pieces; 10 problems from a bank of 72 in isomer sets, scored (about 35 min) |
+| `organic-chemistry/spec-nmr/ir-nmr-combined-scorm/` | IR and 1H NMR together: a formula (HDI shown), both spectra, identify the compound; the IR read by bond (every C=O is a carbonyl), the NMR as one trace read by integration, splitting and chemical shift; worked example, then read both spectra, which isomer, build the case, deduce the structure from pieces; 10 problems from a bank of 72 in isomer sets, scored (about 35 min) |
 | `organic-chemistry/configurations-stereoisomerism/newman-projections-scorm/` | Newman projections, with calculations |
 | `organic-chemistry/configurations-stereoisomerism/newman-projections-qualitative-scorm/` | Same, qualitative (no calculations) |
 | `organic-chemistry/configurations-stereoisomerism/cyclohexane-chairs-scorm/` | Chairs, ring flips, 1,3-diaxial crowding (qualitative) |
@@ -305,7 +305,7 @@ Playwright lives at `/opt/node22/lib/node_modules/playwright` with Chromium prei
 step, open `src/index.html?step=<id or number>`. To keep context small, screenshot the panel you need,
 not the full page.
 
-## ir-nmr-combined-scorm (zip v2, SCHEMA 2; the plan, the teacher's answers and the review of v1 are its `PLAN.md`)
+## ir-nmr-combined-scorm (zip v3, SCHEMA 3; the plan, the teacher's answers and the reviews of v1 and v2 are its `PLAN.md`)
 
 - **Key objective:** from a molecular formula, an IR spectrum and an ¹H NMR spectrum, identify the compound. A six-step routine (formula,
   read the IR, count the signals, read each signal, put the pieces together, check) is on screen in every problem.
@@ -321,17 +321,25 @@ not the full page.
     and an O–H, none of these). **Every C=O is "a carbonyl"**; never ester or ketone by wavenumber. Lines every 100 cm⁻¹, no captions on the trace.
   - **NMR is one continuous trace,** 12 to 0 ppm, a tick every 0.1, areas under the axis, drawn as at 100 MHz (J = 7 Hz, first order) so
     splitting is read off the trace. An enlarged copy appears only above a signal with five or more peaks. The student clicks the peak itself.
-  - **Shifts by zone** (`ZONES` in `data.js`): no shift is printed or asked; a signal is "near 2.5". Values in `compounds.js` are typical,
+  - **Shifts by range** (`ZONES` in `data.js`; on screen "between 3 and 5", never "zone", see v3): no shift is printed or asked; a signal is "near 2.5". Values in `compounds.js` are typical,
     rounded to 0.05, not measured, and are not checked against a database (the NIST check of v1 was deleted at the teacher's request).
   - The spectrum being read is large (Enlarge swaps); each case-file line lights its band or peak; each piece choice is drawn.
 - **One model:** each compound is one SMILES line with its shifts in `compounds.js`; `mol.js` reads it (symmetry classes checked by
-  automorphism search, condensed drawing, formula, HDI, Level 4 tiles); `model.js` gives the signals, the zones, the bonds in the IR, every
+  automorphism search, condensed drawing, formula, HDI, Level 4 tiles); `model.js` gives the signals, the shift ranges, the integration values, the bonds in the IR, every
   question with one named slip per wrong choice, the reasons, and the draw (`Model.plan`). Seven compounds whose signals overlap are never
   drawn, only wrong options (`c.clear`). The validator refuses chirality centres and diastereotopic protons (3-pentanol), a right answer
   that is the longest choice, a wavenumber or shift in student text, and isomers neither spectrum can tell apart; every Level 2 and 3
   problem has a wrong option only the NMR can reject. Labile O–H and N–H neither split nor are split; an aldehyde H is a singlet.
+- **The teacher's review of v2, built into v3:** integration was only read off the graph, the wrong choices did not distract, "shift zone" is
+  not a phrase of NMR and "verify" is no jargon. So:
+  - **Integration values are measured areas** in arbitrary units (`areasOf` in `model.js`: a scale per compound, up to 3% error, an O–H or
+    N–H 3 to 7% low), as in `nmr-intro-scorm/`: divide by the smallest, round to halves, scale to the formula. Never print a finished ratio.
+  - **Wrong choices:** H counts add up to the formula (or are the unscaled ratio); pieces are four, two by two (neighbours × place);
+    isomers are the most similar ones, one only the NMR can reject and one the IR can; the term check offers `rivals` (words that could be
+    mixed up, `TERMS` and `RIVALS` in `data.js`), with the meanings hidden until it is done.
+  - **Key terms are words of spectroscopy** (not verify, assemble, piece). The validator holds all of this.
 - `ir-spectroscopy-scorm/` and `ir-ms-combined-scorm/` have the same gridlines (their `spectrum.js` is one file in two folders).
-- Teacher links `?compound=<id>&level=<1-4>`, `?seed=<n>`. SCORM ids `IRNMR_*`, save key `irnmr-state`, zip `dist/ir-nmr-v2.zip`.
+- Teacher links `?compound=<id>&level=<1-4>`, `?seed=<n>`. SCORM ids `IRNMR_*`, save key `irnmr-state`, zip `dist/ir-nmr-v3.zip`.
 
 ## electron-configurations-scorm (AP; zip v3, SCHEMA 3; the plan and the teacher's answers are its `PLAN.md`)
 

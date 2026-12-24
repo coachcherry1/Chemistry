@@ -1,5 +1,39 @@
 # Learning review: IR and ¹H NMR, identify the compound
 
+## 2026-12-24, after the teacher's review (zip v3)
+
+The teacher's points: the integration was only read off the graph; the wrong choices did not distract; "shift zone" is not a
+phrase of NMR; "verify" is not a term to learn.
+
+### Check 1: write for a novice chemist
+
+**Strong.** Reading measured areas is the method of the NMR intro, now worked once more before it is asked (its own step in the
+worked example, predicted first) and kept in the reference and the hint. Every word on screen is one a chemist uses or a plain
+one. Feedback on a wrong H count names the signal, its area and what one H is worth in that spectrum.
+
+**Missing.** An integration of an O–H or N–H reads a few per cent low, as on an instrument; nothing on screen says why.
+
+### Check 2: use the best cognitive science
+
+**Strong.** Wrong H counts add up to the formula, so counting the total is no longer enough. The pieces are two by two, so
+neither reading alone gives the answer and no choice stands out. The wrong isomers are the most similar ones, one for each
+spectrum to reject. The term check is retrieval now: the meanings used to stand beside it.
+
+**Missing.** As before, the Level 2 case file is practice only, and nothing yet brings these problems back later.
+
+### Check 3: dual-code everything
+
+**Strong.** Each integration value sits under its own bracket, joined to it by a line where signals are close; each piece is
+drawn above its words.
+
+**Missing.** The Hint and the term check are words only.
+
+### Checked
+
+`node tools/validate.js` (now also: the divide, round and scale method gives the right H for all 72 compounds; the wrong H counts add
+up; the pieces are two by two; every term has three rivals; no "zone" or "verify"), `node tools/walkthrough.js`,
+`node tools/layout.js` (every view at 1366x520 and 1366x650, and every spectrum's integration values at five widths).
+
 ## 2026-12-23, after the teacher's review (zip v2)
 
 The teacher's points: the IR asked for too much precision and had no minor gridlines; students were expected to tell

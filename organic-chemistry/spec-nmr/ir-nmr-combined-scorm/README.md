@@ -15,7 +15,7 @@ On screen in every problem, the current step lit:
 1. **Formula:** count the H (the HDI is shown beside the formula, never asked).
 2. **Read the IR:** which bonds does it show?
 3. **Count the signals** and the H in each.
-4. **Read each signal:** how many H, how many peaks, which zone. That is one piece.
+4. **Read each signal:** how many H, how many peaks, what chemical shift. That is one piece of the structure.
 5. **Put the pieces together.**
 6. **Check:** does the structure explain both spectra?
 
@@ -47,19 +47,37 @@ tell an ester from a ketone by wavenumber: the formula (a second O) and the NMR 
 
 ## Reading the NMR
 
-One continuous trace on a 12 to 0 ppm axis with a tick every 0.1, TMS at 0, and the relative area of each signal under
-the axis in orange (the smallest is 1.0). Splitting is drawn as at 100 MHz (J = 7 Hz, first order), so a singlet, doublet,
+One continuous trace on a 12 to 0 ppm axis with a tick every 0.1, TMS at 0, and the integration value of each signal
+under the axis in orange. Splitting is drawn as at 100 MHz (J = 7 Hz, first order), so a singlet, doublet,
 triplet or quartet is read straight off the trace. Only a signal with **five or more** peaks gets an enlarged copy, above it:
 none in 39 of the drawable spectra, one in 25, two in one.
 
-Shifts are read by **zone**, and no shift is printed on a spectrum: below 2 (plain C–H), 2 to 3 (on a C=O, C≡N, N or
-benzene ring), 3 to 5 (on an O or Br), 7 to 8 (ring H), 9 to 10 (aldehyde H), 11 to 12 (acid O–H). A signal is named by
-where it sits ("the signal near 2.5"). The shifts and IR positions in `compounds.js` are typical ones, rounded, chosen to
-sit clearly in their zone; they are not measured values and are not offered as such.
+**Integration values are measured areas, not numbers of H**, as a spectrometer prints them and as in the NMR intro: arbitrary
+units, a scale of its own for each spectrum, up to 3% of error on a signal and an O–H or N–H 3 to 7% low because it exchanges
+(14.47, 9.47 and 14.85 for a 3H, 2H, 3H compound). Students divide by the smallest, round to the nearest half and scale to the H
+of the formula. `areasOf` in `model.js` makes them; the validator checks that this method gives the right H for every
+compound, and that no spectrum's values are the H themselves.
+
+Shifts are read by **range**, and no shift is printed on a spectrum: below 2 (plain C–H), 2 to 3 (on a C=O, C≡N, N or
+benzene ring), 3 to 5 (on an O or Br), 7 to 8 (ring H), 9 to 10 (aldehyde H), 11 to 12 (acid O–H). On screen: "between 3 and 5",
+never "zone" (the teacher: not a term of NMR). A signal is named by where it sits ("the signal near 2.5"). The shifts and IR
+positions in `compounds.js` are typical ones, rounded, chosen to sit clearly inside their range; they are not measured values
+and are not offered as such.
 
 Splitting: n neighbouring H give n + 1 peaks; equivalent H do not split each other; an O–H or N–H is labile (a broad
 singlet that neither splits nor is split); an aldehyde H is a singlet and does not split its neighbours. Rings are only
 those whose ring protons are singlets (the teacher's choice).
+
+## Wrong choices that have to be worked at
+
+- **H in each signal:** the wrong choices add up to the H of the formula (two signals exchanged, or one H given to the wrong
+  signal), so only the areas reject them; the unscaled ratio is offered where there is one (2H, 3H for diethyl ether).
+- **Which piece:** four choices, two by two: the right number of neighbours or the number of peaks read as neighbours, in the
+  right place or another place of the same compound. Both the splitting and the shift are needed.
+- **Which isomer:** the isomers whose NMR looks most like the answer's: the closest one the IR cannot reject, the closest one it
+  can, then the closest of the rest.
+- **Term check:** each word stands beside words it could be mixed up with (`TERMS` and `RIVALS` in `data.js`), from memory; the
+  level's meanings appear when it is done. Key terms are words of spectroscopy only.
 
 ## On the screen
 
@@ -71,7 +89,7 @@ door, the group, and what the group is bonded to.
 
 72 compounds, each written once as SMILES with typical ¹H shifts (`src/js/compounds.js`). Everything else is computed
 (`mol.js`, `model.js`): the condensed drawing, which H are equivalent (graph symmetry, checked against a full
-symmetry search), the H in each signal, the splitting, the shift zone, the formula and HDI, the
+symmetry search), the H in each signal, the splitting, the shift range, the integration values, the formula and HDI, the
 bonds its IR shows, the pieces of Level 4, and the reason each wrong isomer is wrong.
 
 Isomer sets (any compounds sharing a formula form one): C₃H₈O, C₄H₁₀O, C₄H₈O, C₄H₈O₂, C₅H₁₀O, C₅H₁₀O₂, C₆H₁₂O,
@@ -91,7 +109,7 @@ can still be a wrong option.
 The score is first-try right / graded, 0 to 100, to `cmi.core.score.raw`; a retake never lowers it (the best is
 kept). `cmi.core.lesson_status` becomes `completed` on the results page. No mastery score. Progress is saved after
 every answer in `cmi.suspend_data` only (under 1 KB); with no LMS (the web version) it is kept in this browser's
-localStorage instead. Save key `irnmr-state`, SCORM identifiers `IRNMR_*`, `SCHEMA = 2` in `game.js` (bump it when
+localStorage instead. Save key `irnmr-state`, SCORM identifiers `IRNMR_*`, `SCHEMA = 3` in `game.js` (bump it when
 the levels, the draw or the bank change).
 
 ## Teacher links
@@ -104,20 +122,20 @@ the levels, the draw or the bank change).
 ```bash
 node tools/validate.js                     # must pass
 node tools/answer-key.js > ANSWER_KEY.md
-./build.sh                                 # dist/ir-nmr-v2.zip
+./build.sh                                 # dist/ir-nmr-v3.zip
 node tools/walkthrough.js                  # Playwright, fake LMS; SHOTS=dir DARK=1 optional
 node tools/layout.js                       # fits 1366x520 and 1366x650
 ```
 
 To add a compound, add one line to `compounds.js` (its SMILES, its shifts in the order their first atom appears,
 and any IR values of its own), then run the validator: it refuses a compound whose protons are not equivalent,
-whose shift is outside its zone or not rounded to 0.05, whose drawing is crowded, or whose isomers neither
+whose shift is outside its range or not rounded to 0.05, whose drawing is crowded, or whose isomers neither
 spectrum can tell apart.
 
 ## Files
 
-`data.js` (shift zones, IR labels, the bonds an IR shows, key terms), `mol.js` (SMILES, symmetry, drawing,
-formula, pieces), `compounds.js` (the bank), `model.js` (signals, zones, IR bands, questions, reasons, the
+`data.js` (shift ranges, IR labels, the bonds an IR shows, key terms and their rivals), `mol.js` (SMILES, symmetry, drawing,
+formula, pieces), `compounds.js` (the bank), `model.js` (signals, shift ranges, integration values, IR bands, questions, reasons, the
 draw), `nmrplot.js`, `irplot.js`, `structures.js` (from the NMR intro), `scorm.js`, `game.js`. Tools: `load.js`,
 `validate.js`, `answer-key.js`, `drive.js` (plays the activity for the two browser tests), `walkthrough.js`,
-`layout.js`. Upload `dist/ir-nmr-v2.zip` to Schoology as a SCORM package.
+`layout.js`. Upload `dist/ir-nmr-v3.zip` to Schoology as a SCORM package.

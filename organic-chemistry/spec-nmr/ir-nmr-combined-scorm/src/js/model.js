@@ -1,6 +1,6 @@
 /* model.js: everything about a compound that the activity shows or asks,
  * worked out from its SMILES (mol.js) and its typical shifts (compounds.js):
- * the kinds of protons and their splitting, the shift zone of each, the IR
+ * the kinds of protons and their splitting, the shift range and area of each, the IR
  * band table, the bonds the IR shows, the pieces each signal gives, the
  * case-file questions with their wrong answers, and the reasons a wrong
  * compound is wrong. No DOM: the tools load it under Node.
@@ -12,7 +12,9 @@
  *
  * Two rules from the teacher shape the questions. The IR is read by bond:
  * every C=O is "a carbonyl", and the formula and the NMR settle which kind.
- * Shifts are read by zone (ZONES in data.js), never as exact numbers.
+ * Shifts are read by range (ZONES in data.js), never as exact numbers.
+ * The areas are measured ones: arbitrary units with a little error, to be
+ * divided, rounded and scaled to the formula (areasOf below).
  */
 
 var Model = (function () {
@@ -301,6 +303,39 @@ var Model = (function () {
     return out;
   }
 
+  /* ------------------------------------------------- integration values
+
+     What a spectrometer prints under each signal: its measured area, in
+     arbitrary units, as in the NMR intro. One scale for the whole spectrum
+     and a little error on every signal, up to 3%; an O–H or N–H, which
+     exchanges, reads 3 to 7% low. So nobody can read the H straight off:
+     divide by the smallest, round, scale to the formula. The values are drawn
+     again until that works for certain (each ratio within 0.2 of its whole or
+     half, each area within a quarter of an H of its count) and until they are
+     neither exact nor, by chance, the H themselves. */
+  function areasOf(c) {
+    var seed = 2166136261;
+    for (var i = 0; i < c.id.length; i++) { seed ^= c.id.charCodeAt(i); seed = Math.imul(seed, 16777619); }
+    var r = rng(seed >>> 0), h = c.signals.map(function (s) { return s.nH; }), min = Math.min.apply(null, h);
+    for (var t = 0; t < 4000; t++) {
+      var unit = (2.4 + r() * 7.4) / min;
+      var a = c.signals.map(function (s) {
+        var e = s.labile ? -0.03 - 0.04 * r() : (r() < 0.5 ? -1 : 1) * (0.004 + 0.026 * r());
+        return Math.round(s.nH * unit * (1 + e) * 100) / 100;
+      });
+      if (areasWork(h, a)) return a;
+    }
+    throw new Error('Model: no integration values for ' + c.id);
+  }
+  function areasWork(h, a) {
+    var sum = 0, H = 0, min = Math.min.apply(null, h), low = Math.min.apply(null, a);
+    a.forEach(function (x, k) { sum += x; H += h[k]; });
+    var each = sum / H;
+    if (each > 0.8 && each < 1.25) return false;
+    if (h.some(function (x, k) { return Math.abs(a[k] / each - x) > 0.25 || Math.abs(a[k] / low - x / min) > 0.2; })) return false;
+    return h.length === 1 || h.some(function (x, k) { return Math.abs(a[k] / low - x / min) >= 0.02; });
+  }
+
   /* -------------------------------------------------------------- build */
 
   function build(def) {
@@ -347,6 +382,8 @@ var Model = (function () {
     /* signal order: downfield first, numbered 1, 2, 3 ... */
     c.signals = c.sets.slice().sort(function (x, y) { return y.d - x.d; });
     c.signals.forEach(function (s, n) { s.num = n + 1; });
+    areasOf(c).forEach(function (a, n) { c.signals[n].area = a; });
+    c.areaPerH = c.signals.reduce(function (t, s) { return t + s.area; }, 0) / c.H;
 
     c.cls = classOf(g);
     c.hasEsterO = g.atoms.some(function (a, k) { return oxygenKind(g, k) === 'ester'; });
@@ -392,16 +429,28 @@ var Model = (function () {
   function irDiffers(a, b) { return a.read !== b.read; }
   function nmrDiffers(a, b) { return signature(a) !== signature(b); }
 
+  /* how alike two NMR spectra look: the number of signals, the H in each, the
+     splitting and where they sit */
+  function similarity(a, b) {
+    function shared(f) {
+      var pool = b.sets.map(f), n = 0;
+      a.sets.forEach(function (s) { var k = pool.indexOf(f(s)); if (k >= 0) { n++; pool.splice(k, 1); } });
+      return n;
+    }
+    return (a.sets.length === b.sets.length ? 3 : 0) + 2 * shared(function (s) { return s.nH + '|' + s.n; }) +
+           shared(function (s) { return s.nH; }) + shared(function (s) { return s.zone || s.r; });
+  }
+
   /* a signal is named by where it sits, to the nearest 0.1 on the axis */
   function near(s) { return 'near ' + (Math.round(s.d * 10 + 1e-6) / 10).toFixed(1); }
 
-  /* the zone a kind of proton sits in, in words */
+  /* where a kind of proton sits, in words: "between 3 and 5: C–H on ..." */
   function zoneText(s) {
     var z = s.zone && ZONES[s.zone];
     if (!z) return s.kind === 'amine' ? 'an N–H can sit almost anywhere from 1 to 5' : 'an O–H can sit almost anywhere from 1 to 5';
     return zoneName(s.zone) + ': ' + z.what;
   }
-  function zoneName(id) { return ZONES[id].show.indexOf('below') === 0 ? 'the zone ' + ZONES[id].show : 'the ' + ZONES[id].show + ' zone'; }
+  function zoneName(id) { var t = ZONES[id].show; return t.indexOf('below') === 0 ? t : 'between ' + t.replace(' to ', ' and '); }
 
   /* The first NMR evidence against `dec` in the spectrum of `ans`, in the
      order a student checks: number of signals, H in each, multiplicity,
@@ -442,8 +491,8 @@ var Model = (function () {
       if (hit) { left.splice(left.indexOf(hit), 1); continue; }
       var twin = same[0];
       if (!twin || !s.zone || !twin.zone) continue;
-      return 'Chemical shift: the ' + s.nH + 'H ' + s.mult + ' ' + near(s) + ' is in ' + zoneText(s) + '. In ' + name +
-             ' it would come from ' + twin.env + ', in ' + zoneName(twin.zone) + '.';
+      return 'Chemical shift: the ' + s.nH + 'H ' + s.mult + ' ' + near(s) + ' is ' + zoneText(s) + '. In ' + name +
+             ' it would come from ' + twin.env + ', ' + zoneName(twin.zone) + '.';
     }
     return null;
   }
@@ -537,39 +586,69 @@ var Model = (function () {
     };
   }
 
-  /* Q: how many H does each signal stand for? (signals in number order) */
+  /* Q: how many H does each signal stand for? (signals in number order)
+     Every wrong choice but one adds up to the H of the formula, so only the
+     areas can reject it: two signals exchanged, or one H given to the wrong
+     signal. The other is the simplest ratio, left unscaled, where the formula
+     holds a multiple of it. */
+  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+  function ratioText(list) { return list.map(function (x) { return String(+x.toFixed(1)); }).join(' : '); }
+  function likelyH(h) { return h <= 4 || h === 6 || h === 9; }
+  function hSlips(right, rand) {
+    var seen = {}, out = [];
+    seen[right.join()] = true;
+    function add(list) {
+      if (seen[list.join()] || list.some(function (h) { return h < 1; })) return;
+      seen[list.join()] = true;
+      var off = list.filter(function (h, k) { return h !== right[k]; }).length;
+      var moved = list.reduce(function (t, h, k) { return t + Math.abs(h - right[k]); }, 0);
+      /* closest first; a count no group could give (7H, 11H) last */
+      out.push({ list: list, score: moved + off * 0.5 + list.filter(function (h, k) { return h !== right[k] && !likelyH(h); }).length * 3 + rand() });
+    }
+    for (var i = 0; i < right.length; i++) {
+      for (var j = 0; j < right.length; j++) {
+        if (i === j) continue;
+        var x = right.slice(), t = x[i]; x[i] = x[j]; x[j] = t; add(x);
+        [1, 2].forEach(function (d) { var y = right.slice(); y[i] -= d; y[j] += d; add(y); });
+      }
+    }
+    return out.sort(function (a, b) { return a.score - b.score; }).map(function (o) { return o.list; });
+  }
   function hQuestion(ans, rand) {
-    var right = ans.signals.map(function (s) { return s.nH; });
-    var min = Math.min.apply(null, right);
+    var sig = ans.signals, right = sig.map(function (s) { return s.nH; }), one = right.length === 1;
+    var min = Math.min.apply(null, right), low = Math.min.apply(null, sig.map(function (s) { return s.area; }));
     var ratio = right.map(function (h) { return h / min; });
     var opts = [{ list: right, slip: null }];
-    function add(list, slip) {
-      if (opts.some(function (o) { return o.list.join() === list.join(); })) return;
-      opts.push({ list: list, slip: slip });
+    if (one) {
+      [sig[0].h, 1, 2 * sig[0].h, sig[0].atoms.length, right[0] / 2, right[0] - 1].forEach(function (h) {
+        if (opts.length < 4 && h % 1 === 0 && !opts.some(function (o) { return o.list[0] === h; })) opts.push({ list: [h], slip: 'one' });
+      });
+    } else {
+      var g = right.reduce(gcd);
+      if (g > 1) opts.push({ list: right.map(function (h) { return h / g; }), slip: 'unscaled', times: g });
+      hSlips(right, rand).slice(0, 4 - opts.length).forEach(function (l) { opts.push({ list: l, slip: 'match' }); });
     }
-    if (ratio.some(function (x) { return x % 1; })) add(ratio.map(function (x) { return Math.round(x + 0.01); }), 'rounded');
-    else if (min > 1) add(ratio, 'unscaled');
-    if (right.length > 1) add(right.slice().reverse(), 'reversed');
-    var bump = right.slice();
-    var big = bump.indexOf(Math.max.apply(null, bump));
-    bump[big] += bump[big] > 2 ? -1 : 1;
-    add(bump, 'sum');
-    var swap = right.slice();
-    if (swap.length > 2) { var t = swap[0]; swap[0] = swap[1]; swap[1] = t; add(swap, 'reversed'); }
-    var ratioText = ratio.map(function (x) { return +x.toFixed(2); }).join(' : ');
-    var one = right.length === 1;
+    function sum(l) { return l.reduce(function (a, b) { return a + b; }, 0); }
+    /* the first signal whose area does not fit the choice, and what it does fit */
+    function misfit(list) {
+      var k = 0;
+      list.forEach(function (h, i) { if (Math.abs(h - right[i]) / right[i] > Math.abs(list[k] - right[k]) / right[k]) k = i; });
+      var s = sig[k], each = ans.areaPerH.toFixed(1);
+      return 'Those add up to ' + ans.H + ', but check them against the areas. ' + ans.H + ' H share the total, so one H is worth about ' + each +
+             ': the signal ' + near(s) + ', area ' + s.area.toFixed(2) + ', is ' + s.nH + 'H, not ' + list[k] + 'H.';
+    }
+    var steps = 'Divide each area by the smallest, ' + low.toFixed(2) + ': about ' + ratioText(ratio) + '. ' +
+      (ratio.join() === right.join() ? 'That already adds up to the ' + ans.H + ' H of ' + ans.formula + '.'
+        : 'That adds up to ' + +sum(ratio).toFixed(1) + ' and ' + ans.formula + ' has ' + ans.H + ' H, so multiply by ' + min + ': ' + right.join(' : ') + '.');
     return {
       kind: 'hcount', prompt: one ? 'There is one signal. How many H does it stand for?' : 'How many H does each signal stand for, left to right?',
-      options: shuffle(opts.slice(0, 4), rand).map(function (o) {
-        var text = o.list.map(function (h) { return h + 'H'; }).join(', ');
+      options: shuffle(opts, rand).map(function (o) {
         var why;
-        if (one) why = o.slip ? 'One signal has to stand for every H in the formula: ' + ans.formula + ' has ' + ans.H + '.' : 'Yes: one signal, so all ' + ans.H + ' H of ' + ans.formula + ' are equivalent.';
-        else if (!o.slip) why = 'Yes: the areas are ' + ratioText + (ratio.join() === right.join() ? ', and they add up to the ' + ans.H + ' H of ' + ans.formula + '.' : '; scaled so they add up to the ' + ans.H + ' H of ' + ans.formula + ', that is ' + right.join(' : ') + '.');
-        else if (o.slip === 'rounded') why = 'The areas are ' + ratioText + '. Do not round a half: multiply every number until all are whole, and check they add up to the ' + ans.H + ' H of the formula.';
-        else if (o.slip === 'unscaled') why = 'Those are the areas as printed, ' + ratioText + ', but they add up to ' + ratio.reduce(function (a, b) { return a + b; }, 0) + ' H. Scale them so they add up to the ' + ans.H + ' H of ' + ans.formula + '.';
-        else if (o.slip === 'reversed') why = 'Those are the right numbers in the wrong order. Read the orange numbers under the axis from left to right.';
-        else why = 'Those add up to ' + o.list.reduce(function (a, b) { return a + b; }, 0) + ' H, but ' + ans.formula + ' has ' + ans.H + '.';
-        return { id: o.list.join('-'), text: text, right: !o.slip, why: why };
+        if (one) why = o.slip ? 'One signal has to stand for every H in the formula, and ' + ans.formula + ' has ' + ans.H + '.' : 'Yes: one signal, so all ' + ans.H + ' H of ' + ans.formula + ' are equivalent.';
+        else if (!o.slip) why = 'Yes. ' + steps;
+        else if (o.slip === 'unscaled') why = 'That is the ratio, but it adds up to ' + sum(o.list) + ' H and ' + ans.formula + ' has ' + ans.H + '. Scale it up to the formula.';
+        else why = misfit(o.list);
+        return { id: o.list.join('-'), text: o.list.map(function (h) { return h + 'H'; }).join(', '), right: !o.slip, slip: o.slip, why: why };
       })
     };
   }
@@ -597,9 +676,27 @@ var Model = (function () {
     };
   }
 
+  /* ------------------------------------------------------- the term check */
+
+  /* the meaning of a word, a key term or a rival */
+  function meaning(name) {
+    for (var lv = 1; lv <= 4; lv++) for (var k = 0; k < TERMS[lv].length; k++) if (TERMS[lv][k][0] === name) return TERMS[lv][k][1];
+    if (!RIVALS[name]) throw new Error('Model: no meaning for ' + name);
+    return RIVALS[name];
+  }
+  /* two of the level's terms and one from an earlier level (at Level 1, a
+     third of its own), each beside three words it could be mixed up with */
+  function termRounds(lv, rand) {
+    var own = shuffle(TERMS[lv], rand), earlier = [];
+    for (var k = 1; k < lv; k++) earlier = earlier.concat(TERMS[k]);
+    return own.slice(0, 2).concat([lv === 1 ? own[2] : pick(earlier, rand)]).map(function (t) {
+      return { name: t[0], means: t[1], opts: shuffle([t[0]].concat(shuffle(t[2], rand).slice(0, 3)), rand) };
+    });
+  }
+
   /* --------------------------------------------------- pieces, per signal */
 
-  /* a wrong place for a group, always in a different zone: first where another
+  /* a wrong place for a group, always in a different shift range: first where another
      signal of the same compound sits, then what the formula has, then a plain
      carbon */
   function placeSlip(c, s) {
@@ -622,36 +719,28 @@ var Model = (function () {
     return groupText(p.label, p.count) + ', ' + nbText(p.n) + ', ' + placeText(p.r);
   }
 
-  /* three choices for the piece a signal gives: the right one and two slips */
+  /* Four choices for the piece a signal gives, two by two: the right number
+     of neighbours or the number of peaks read as neighbours, in the right
+     place or another. Each value is written twice, so no choice stands out:
+     both readings, the splitting and the chemical shift, are needed. */
   function pieceQuestion(c, s, rand) {
     var right = { kind: s.kind, label: s.label, count: s.atoms.length, n: s.n, r: s.r };
-    var slips = [];
-    var nSlip = { p: Object.assign({}, right, { n: s.n + 1 }), slip: 'n' };
-    if (s.kind === 'sp3') slips.push({ p: Object.assign({}, right, { r: placeSlip(c, s) }), slip: 'place' });
-    if (s.kind === 'sp3') {
-      var alt = s.label === 'CH₃' && s.atoms.length === 1 ? { label: 'CH₂', count: 1 }
-              : s.label === 'CH₂' ? { label: 'CH₃', count: 1 }
-              : s.label === 'CH₃' ? { label: 'CH₃', count: s.atoms.length - 1 || 2 }
-              : { label: 'CH₂', count: 1 };
-      slips.push({ p: Object.assign({}, right, alt), slip: 'group' });
-    }
-    if (s.kind === 'ald' || s.kind === 'ring') slips.push({ p: Object.assign({}, right, { kind: s.kind === 'ald' ? 'ring' : 'ald', r: s.kind === 'ald' ? 'aromatic' : 'aldehyde' }), slip: 'place' });
-    slips = slips.filter(function (x, i) { return slips.findIndex(function (y) { return pieceText(y.p) === pieceText(x.p); }) === i && pieceText(x.p) !== pieceText(right); });
-    /* two slips: always the n slip (n + 1 read as n), written with the same
-       digits, so the right answer is never the longest choice; then one more */
-    slips = [nSlip].concat(shuffle(slips, rand).slice(0, 1));
-    var why = {
-      n: 'A ' + s.mult + ' has ' + (s.n + 1) + (s.n ? ' peaks' : ' peak') + ', so the group has ' + neighbourPhrase(s.n) + ' (n + 1 = ' + (s.n + 1) + ').',
-      place: near(s).charAt(0).toUpperCase() + near(s).slice(1) + ' is in ' + zoneText(s) + '.' + (s.zone === 'next' ? ' Here that is ' + placeText(s.r).replace('on ', '') + '.' : ''),
-      group: 'The signal stands for ' + s.nH + ' H: ' + groupText(s.label, s.atoms.length) + '.'
-    };
-    var opts = [{ p: right, slip: null }].concat(slips);
+    var where = s.kind === 'sp3' ? { r: placeSlip(c, s) }
+              : { kind: s.kind === 'ald' ? 'ring' : 'ald', r: s.kind === 'ald' ? 'aromatic' : 'aldehyde' };
+    var peaks = 'a ' + s.mult + ' has ' + (s.n + 1) + (s.n ? ' peaks' : ' peak') + ', so ' + neighbourPhrase(s.n);
+    function group(p) { return p.kind === 'ald' ? 'an aldehyde H' : p.kind === 'ring' ? 'H on a benzene ring' : 'a group ' + placeText(p.r); }
+    var sits = near(s) + ' is ' + zoneName(s.zone) + ', which fits ' + group(right) + ', not ' + group(Object.assign({}, right, where));
+    var opts = [
+      { p: right, slip: null, why: 'Yes: ' + s.nH + 'H, ' + peaks + '. It sits ' + near(s) + ', ' + zoneText(s) + '.' + (s.zone === 'next' ? ' Here that is ' + placeText(s.r).replace('on ', '') + '.' : '') },
+      { p: Object.assign({}, right, { n: s.n + 1 }), slip: 'n', why: 'Count the peaks again: ' + peaks + '.' },
+      { p: Object.assign({}, right, where), slip: 'place', why: 'Read the chemical shift again: ' + sits + '.' },
+      { p: Object.assign({}, right, where, { n: s.n + 1 }), slip: 'both', why: 'Both readings are off: ' + peaks + '; ' + sits + '.' }
+    ];
     return {
       kind: 'piece', signal: s.num, set: s.letter,
       prompt: 'The signal ' + near(s) + ': which piece is it?',
       options: shuffle(opts, rand).map(function (o) {
-        return { id: pieceText(o.p), text: pieceText(o.p), piece: o.p, right: !o.slip,
-                 why: o.slip ? why[o.slip] : 'Yes: ' + s.nH + 'H, a ' + s.mult + '. ' + why.place };
+        return { id: pieceText(o.p), text: pieceText(o.p), piece: o.p, right: !o.slip, slip: o.slip, why: o.why };
       })
     };
   }
@@ -744,10 +833,15 @@ var Model = (function () {
       if (out.length < n && avoidFam) return out.concat(choose(pool, n - out.length, false));
       return out;
     }
+    /* wrong options that look most like the answer: the closest one the IR
+       cannot reject (so the NMR must), the closest one it can (so the IR
+       matters), then the closest of the rest */
     function wrongsFor(c, n) {
-      var tw = shuffle(twins(c), r), rest = shuffle(isomers(c).slice(1).filter(function (x) { return tw.indexOf(x) < 0; }), r);
-      var w = [tw[0]].concat(rest).concat(tw.slice(1)).slice(0, n);
-      return w.map(function (x) { return x.id; });
+      var list = shuffle(isomers(c).slice(1), r).sort(function (x, y) { return similarity(c, y) - similarity(c, x); });
+      var w = [twins(c).sort(function (x, y) { return list.indexOf(x) - list.indexOf(y); })[0]];
+      var other = list.filter(function (x) { return irDiffers(c, x); })[0];
+      if (other) w.push(other);
+      return w.concat(list.filter(function (x) { return w.indexOf(x) < 0; })).slice(0, n).map(function (x) { return x.id; });
     }
     var showcase = bank.filter(function (c) { return c.g.rings.length || c.cls === 'nitrile' || /^amine/.test(c.cls) || c.cls === 'halide'; });
     var plain = bank.filter(function (c) { return showcase.indexOf(c) < 0 && c.signals.length >= 2; });
@@ -779,7 +873,7 @@ var Model = (function () {
     signature: signature, irDiffers: irDiffers, nmrDiffers: nmrDiffers,
     verdict: verdict, nmrReason: nmrReason, irReason: irReason,
     near: near, zoneText: zoneText, zoneName: zoneName, placeText: placeText, patternText: patternText, neighbourPhrase: neighbourPhrase,
-    readQuestion: readQuestion, readLine: readLine, bondsOf: bondsOf, hQuestion: hQuestion, patternQuestion: patternQuestion, pieceQuestion: pieceQuestion,
+    readQuestion: readQuestion, readLine: readLine, bondsOf: bondsOf, hQuestion: hQuestion, areasWork: areasWork, ratioText: ratioText, similarity: similarity, termRounds: termRounds, meaning: meaning, patternQuestion: patternQuestion, pieceQuestion: pieceQuestion,
     pieceText: pieceText, assemblyReason: assemblyReason, guessCompound: guessCompound, shuffle: shuffle, kindOf: kindOf, lower: lower,
     pascal: pascal, halfWidth: halfWidth, overlaps: overlaps, GAP: GAP
   };

@@ -6,8 +6,11 @@
  * the spectrum being read is the large one, and both are tall enough to
  * read; every place a letter is dropped sits inside the NMR plot; the Level 4 row of pieces is on screen; a full-page screen (the
  * warm-up, a Which spectrum? card, a level's end) fits without scrolling.
- * A wrong answer is given on every pick and build, so the longest feedback
- * is checked too.
+ * A wrong answer is given on every pick, build and piece, so the longest feedback
+ * is checked too. Then every drawable compound is opened at Levels 3 and 4 and
+ * every wrong answer given in turn, so no feedback is missed by the draw.
+ * Last, every spectrum is drawn at five widths, a phone's
+ * included: no two integration values touch and none is cut off.
  *
  *   node tools/layout.js       SIZES=1366x520,1280x720 to choose sizes
  */
@@ -28,7 +31,7 @@ var problems = [];
     await page.goto(srv.base + '/src/index.html');
     await page.waitForTimeout(250);
     var drv = new D.Driver(page, function () { return page.mainFrame(); }, {
-      wrongFirst: function (c) { return c.kind === 'pick' || c.kind === 'build'; },
+      wrongFirst: function (c) { return c.kind === 'pick' || c.kind === 'build' || c.kind === 'piece' || c.kind === 'hcount'; },
       onView: async function (tag) {
         await page.waitForTimeout(30);
         var r = await page.evaluate(function () {
@@ -72,9 +75,54 @@ var problems = [];
       }
     });
     await drv.screens();
+    var ids = await page.evaluate(function () { return Model.all().filter(function (c) { return c.clear && !c.worked; }).map(function (c) { return c.id; }); });
+    var tried = 0;
+    for (var n = 0; n < ids.length; n++) {
+      for (var lv = 3; lv <= 4; lv++) {
+        await page.goto(srv.base + '/src/index.html?compound=' + ids[n] + '&level=' + lv);
+        var over = await page.evaluate(function () {
+          var out = [], seen = 0, side = document.getElementById('side');
+          function measure(what) { seen++; if (side.scrollHeight > side.clientHeight + 2) out.push(what + ' (' + side.scrollHeight + ' > ' + side.clientHeight + ')'); }
+          function press(id) {
+            Array.prototype.forEach.call(document.querySelectorAll('.work .opt'), function (b) { if (b.getAttribute('data-opt') === String(id)) b.click(); });
+            document.querySelector('.submit-answer').click();
+          }
+          for (var q; (q = Game.cur().qs[Game.state().it.q]) && q.options;) {
+            q.options.filter(function (o) { return !o.right; }).forEach(function (o) { press(o.id); measure(q.kind + ' ' + o.id); });
+            press(q.options.filter(function (o) { return o.right; })[0].id);
+            measure(q.kind + ' right');
+            document.querySelector('.work .primary').click();
+          }
+          return { seen: seen, out: out };
+        });
+        tried += over.seen;
+        over.out.forEach(function (o) { problems.push(W + 'x' + H + ' ' + ids[n] + ' Level ' + lv + ': side column needs scrolling after ' + o); });
+      }
+    }
+    console.log(W + 'x' + H + ': ' + tried + ' answers to ' + ids.length + ' compounds checked');
     console.log(W + 'x' + H + ': ' + seen + ' views checked, ' + bad + ' with a problem');
     await page.close();
   }
+  var small = await browser.newPage({ viewport: { width: 1200, height: 700 } });
+  await small.goto(srv.base + '/src/index.html');
+  var tags = await small.evaluate(function () {
+    var out = [], n = 0, cv = document.createElement('canvas');
+    document.body.appendChild(cv);
+    [330, 370, 420, 700, 860].forEach(function (w) {
+      cv.style.cssText = 'display:block;width:' + w + 'px;height:290px';
+      Model.all().filter(function (c) { return c.clear; }).forEach(function (c) {
+        var t = NMRPlot.draw(cv, NMRPlot.build(c, 5), {}).tags;
+        n++;
+        t.forEach(function (x, k) {
+          if (x.x - x.w / 2 < 0 || x.x + x.w / 2 > w) out.push(c.id + ' at ' + w + ': an integration value is cut off');
+          if (k && x.x - x.w / 2 - (t[k - 1].x + t[k - 1].w / 2) < 4) out.push(c.id + ' at ' + w + ': two integration values touch');
+        });
+      });
+    });
+    return { n: n, out: out };
+  });
+  console.log('Integration values: ' + tags.n + ' spectra drawn, ' + tags.out.length + ' with a problem');
+  problems = problems.concat(tags.out);
   await browser.close();
   srv.server.close();
   if (problems.length) { console.log(problems.slice(0, 40).join('\n')); console.log(problems.length + ' problem(s)'); process.exit(1); }

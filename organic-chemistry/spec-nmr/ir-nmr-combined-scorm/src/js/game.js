@@ -19,7 +19,7 @@
 var Game = (function () {
   'use strict';
 
-  var SCHEMA = 2;
+  var SCHEMA = 3;
   var PER = { 1: 2, 2: 3, 3: 3, 4: 2 };
   var NAMES = { 1: 'Read both spectra', 2: 'Which isomer?', 3: 'Build the case', 4: 'Deduce the structure' };
   var STEP = { 'label-ir': 2, 'label-nmr': 4, read: 2, hcount: 3, pattern: 3, piece: 4, build: 5, pick: 6 };
@@ -305,7 +305,7 @@ var Game = (function () {
     head.appendChild(make('small', null, ''));
     head.lastChild.appendChild(gradedTag(q));
     el.work.appendChild(head);
-    var box = make('div', 'opts'), chosen = null, submit = null;
+    var box = make('div', q.kind === 'piece' ? 'opts pieces' : 'opts'), chosen = null, submit = null;
     q.options.forEach(function (o) {
       var b = make('button', 'opt', o.piece ? null : o.text);
       b.type = 'button';
@@ -571,10 +571,10 @@ var Game = (function () {
         it.placed.push(placedKey('n', s.letter));
         say('Yes: the signal ' + Model.near(s) + ' is ' + s.letter + ', ' + s.env + '. ' + s.nH + 'H; a ' + s.mult +
             (s.labile ? ' (labile, so not split)' : s.kind === 'ald' ? ' (an aldehyde H)' : ': ' + Model.neighbourPhrase(s.n) + ', n + 1 = ' + (s.n + 1)) +
-            '. ' + sentenceCase(Model.near(s)) + (s.zone ? ' is in ' : ': ') + Model.zoneText(s) + '.', 'good');
+            '. ' + (s.zone ? 'It is ' + Model.zoneText(s) : sentenceCase(Model.zoneText(s))) + '.', 'good');
       } else {
         var t = c.sets.filter(function (x) { return x.letter === tile; })[0];
-        say('Not ' + tile + ' (' + t.env + '): it holds ' + t.nH + ' H and would be a ' + t.mult + (t.zone ? ', in ' + Model.zoneName(t.zone) : '') +
+        say('Not ' + tile + ' (' + t.env + '): it holds ' + t.nH + ' H and would be a ' + t.mult + (t.zone ? ', ' + Model.zoneName(t.zone) : '') +
             '. The signal ' + Model.near(s) + ' stands for ' + s.nH + ' H and is a ' + s.mult + '.', 'bad');
         shakeTarget(target);
       }
@@ -894,7 +894,7 @@ var Game = (function () {
       { nmr: ethyl, focusN: q.num, q: 'The shaded signal is a quartet. How many neighbouring H does its group have?', opts: [['3', 1], ['4', 0], ['2', 0], ['1', 0]],
         why: 'n + 1 = 4 peaks, so n = 3: the CH₂ sits next to a CH₃.' },
       { nmr: ethyl, focusN: q.num, q: 'The shaded signal is a CH₂ near ' + q.d.toFixed(1) + '. What is its carbon bonded to?', opts: [['an O', 1], ['a C=O', 0], ['only plain carbons', 0]],
-        why: 'It is in ' + Model.zoneName('on') + ': C–H on a carbon bonded to an O (or a Br). On a C=O it would be between 2 and 3, and on a plain carbon below 2.' },
+        why: 'It is ' + Model.zoneName('on') + ': C–H on a carbon bonded to an O (or a Br). On a C=O it would be between 2 and 3, and on a plain carbon below 2.' },
       { nmr: tbu, focusN: tb.num, q: 'This spectrum is one 9H singlet. Which group is it?', opts: [['a tert-butyl group', 1], ['an isopropyl group', 0], ['an isolated ethyl group', 0], ['three separate CH₃ on different carbons', 0]],
         why: 'Nine equivalent H with no neighbouring H: three CH₃ on one carbon that has no H, a tert-butyl group.' }
     ];
@@ -959,8 +959,13 @@ var Game = (function () {
         opts: [['An O–H', 0, 'An O–H is ' + BONDS.oh.look + ', and there is none.'], ['A carbonyl (C=O)', 1], ['A carbonyl and an O–H', 0, 'There is a carbonyl, but an acid O–H is ' + BONDS.acid.look + ', and there is none.'], ['None of these: only C–H', 0, 'Look near 1700.']],
         show: 'The strong, sharp band near 1700 is a carbonyl, and nothing broad sits near 3300. The formula has a second O; it is not an O–H, so it sits between two carbons. That is all you need from the IR.', brief: Model.readLine(c) },
       { step: 3, big: 'nmr', q: 'How many signals are there (not counting TMS at 0)?', opts: [['3', 1], ['4', 0, 'TMS, at 0, is not from the compound.'], ['2', 0, 'Count each group of peaks once, along the whole axis.'], ['8', 0, 'That counts every peak. The peaks of a quartet or triplet are one signal.']],
-        show: 'Three signals. The orange numbers under the axis are the relative areas, ' + c.signals.map(function (x) { return (x.nH / 2).toFixed(1); }).join(' : ') + '. Scaled so they add up to the 8 H of the formula: ' + s.map(function (x) { return x.nH + 'H'; }).join(', ') + '.',
-        brief: '3 signals: ' + s.map(function (x) { return x.nH + 'H'; }).join(', ') },
+        show: 'Three signals: one ' + near(s[0]) + ', one ' + near(s[1]) + ' and one ' + near(s[2]) + '.', brief: '3 signals' },
+      { step: 3, big: 'nmr', q: 'The orange numbers are integration values: measured areas, not numbers of H. Which numbers of H fit ' + s.map(function (x) { return x.area.toFixed(2); }).join(', ') + '?',
+        opts: [['3H, 2H, 3H', 1], ['3H, 3H, 2H', 0, 'Those add up to 8, but the smallest area belongs to the signal in the middle.'],
+               ['2H, 1H, 2H', 0, 'The smallest area is about two thirds of the others, not half, and these add up to 5.'],
+               ['3H, 1H, 4H', 0, 'Those add up to 8, but the first and last areas are almost the same.']],
+        show: 'Divide each by the smallest, ' + s[1].area.toFixed(2) + ': ' + s.map(function (x) { return (x.area / s[1].area).toFixed(2); }).join(', ') + '. Measured areas are never exact, so round: 1.5 : 1 : 1.5. That adds up to 4 and the formula has 8 H, so multiply by 2: 3H, 2H, 3H.',
+        brief: s.map(function (x) { return x.nH + 'H'; }).join(', ') },
       { step: 4, big: 'nmr', nmr: 1, q: 'The signal ' + near(s[0]) + ' is a 3H singlet. What is that CH₃ on?',
         opts: [['an O', 1], ['the C=O', 0, 'On the C=O it would be between 2 and 3.'], ['a plain carbon', 0, 'On a plain carbon it would be below 2.']],
         show: sentenceCase(near(s[0])) + ', ' + zone('on') + ': a CH₃ on the O; a singlet, so no neighbouring H. ' + sentenceCase(near(s[1])) + ', ' + zone('next') + ': a CH₂ on the C=O; a quartet, so 3 neighbouring H. ' + sentenceCase(near(s[2])) + ', ' + zone('plain') + ': a CH₃ on a plain carbon; a triplet, so 2 neighbouring H. The last two together are an isolated ethyl group.',
@@ -988,7 +993,7 @@ var Game = (function () {
     paintTabs();
     setWhere('Worked example · step ' + (k + 1) + ' of ' + steps.length);
     paintRoutine(st.step);
-    paintCard(c, k >= 5);
+    paintCard(c, k === steps.length - 1);
     caseLines(steps.slice(0, k).map(function (x, i) { return ['Step ' + (i + 1), x.brief]; }));
     el.work.innerHTML = '';
     say('');
@@ -1080,25 +1085,11 @@ var Game = (function () {
   }
 
   /* ------------------------------------------- level done and term check */
-  function termRounds(lv) {
-    var r = rngFor('terms' + lv), now = shuffle(TERMS[lv], r).slice(0, 2);
-    var earlier = [];
-    for (var k = 1; k < lv; k++) earlier = earlier.concat(TERMS[k]);
-    if (!earlier.length) earlier = TERMS[2];
-    var back = pick(earlier.filter(function (t) { return now.indexOf(t) < 0; }), r);
-    var pool = [];
-    for (var j = 1; j <= Math.min(4, lv + 1); j++) pool = pool.concat(TERMS[j]);
-    return now.concat([back]).map(function (t) {
-      var others = shuffle(pool.filter(function (x) { return x[0] !== t[0]; }), r).slice(0, 3);
-      return { term: t, opts: shuffle([t].concat(others), r) };
-    });
-  }
-
   function showLevelDone() {
     var lv = state.level;
     setWhere('Level ' + lv + ' complete');
     paintRoutine(0);
-    var rounds = termRounds(lv), k = 0;
+    var rounds = Model.termRounds(lv, rngFor('terms' + lv)), k = 0;
     screen(function (s) {
       s.appendChild(make('h2', null, 'Level ' + lv + ' complete: ' + NAMES[lv]));
       var t = totals();
@@ -1112,22 +1103,25 @@ var Game = (function () {
       left.appendChild(host);
       var act = make('div', 'actions');
       left.appendChild(act);
+      /* from memory: the meanings appear once the check is done */
       right.appendChild(dl);
+      dl.hidden = true;
+      left.insertBefore(make('p', 'small', 'From memory. The level’s key terms and their meanings appear when you finish.'), host);
       row.appendChild(left); row.appendChild(right);
       s.appendChild(row);
       function round() {
         host.innerHTML = '';
         var rd = rounds[k];
-        host.appendChild(make('p', 'prompt', (k + 1) + ' of ' + rounds.length + '. Which term means: ' + rd.term[1]));
+        host.appendChild(make('p', 'prompt', (k + 1) + ' of ' + rounds.length + '. Which term means: ' + rd.means));
         var box = make('div', 'opts');
         rd.opts.forEach(function (o) {
-          var b = make('button', 'opt', o[0]);
+          var b = make('button', 'opt', o);
           b.type = 'button';
           b.addEventListener('click', function () {
-            if (o !== rd.term) { b.classList.add('struck'); b.disabled = true; fb.className = 'feedback bad'; fb.textContent = '“' + o[0] + '” means: ' + o[1]; return; }
+            if (o !== rd.name) { b.classList.add('struck'); b.disabled = true; fb.className = 'feedback bad'; fb.textContent = '“' + o + '” means: ' + Model.meaning(o) + ' Choose again.'; return; }
             b.classList.add('right');
             Array.prototype.forEach.call(box.children, function (n) { n.disabled = true; });
-            fb.className = 'feedback good'; fb.textContent = 'Yes: ' + o[0] + '.';
+            fb.className = 'feedback good'; fb.textContent = 'Yes: ' + o + '.';
             k++;
             if (k < rounds.length) host.appendChild(button('Next term', round));
             else finish();
@@ -1139,6 +1133,7 @@ var Game = (function () {
         host.appendChild(fb);
       }
       function finish() {
+        dl.hidden = false;
         act.innerHTML = '';
         if (lv < 4) act.appendChild(button('On to Level ' + (lv + 1) + ': ' + NAMES[lv + 1], function () {
           state.level = lv + 1; state.index = 0; state.it = null; state.stage = 'card'; persist(); showCard();
@@ -1259,9 +1254,11 @@ var Game = (function () {
         return [IR_GROUPS[g].label, IR_GROUPS[g].at, IR_GROUPS[g].hint];
       })));
       body.appendChild(make('p', null, 'Every C=O is a carbonyl: the IR does not have to tell you which kind. The formula and the NMR do that.'));
-      body.appendChild(make('h3', null, 'Chemical shift by zone'));
+      body.appendChild(make('h3', null, 'Typical chemical shifts'));
       body.appendChild(shiftChart());
       body.appendChild(table(['δ (ppm)', 'Which H'], Object.keys(ZONES).map(function (k) { return [ZONES[k].show, sentenceCase(ZONES[k].what)]; }).concat([['1 to 5', 'The O–H of an alcohol or an N–H: it wanders, so find it last']])));
+      body.appendChild(make('h3', null, 'Integration values'));
+      body.appendChild(make('p', null, 'The orange number under a signal is its measured area, not a number of H. Divide every value by the smallest one and round to the nearest half. Add the ratio up, then multiply it so the total is the H of the formula. Example: 7.46, 5.02 and 7.53 give about 1.5 : 1 : 1.5, which adds up to 4; for C₄H₈O₂, with 8 H, multiply by 2: 3H, 2H and 3H.'));
       body.appendChild(make('h3', null, 'Multiplicity: the n + 1 rule'));
       body.appendChild(table(['Neighbouring H (n)', 'Peaks (n + 1)', 'Name'], MULTIPLICITY.slice(0, 9).map(function (m, i) { return [String(i), String(i + 1), m]; })));
       body.appendChild(make('p', null, 'An O–H or N–H is labile: a broad singlet that neither splits nor is split. An aldehyde H is a singlet and does not split its neighbours. Equivalent H do not split each other.'));
@@ -1295,10 +1292,10 @@ var Game = (function () {
     state.hints++;
     var text = {
       read: 'Go left to right. Near 3300: something broad, or one or two small spikes? Near 2250: a sharp band? Near 1700: a strong, sharp band? If none of these, the IR shows only C–H.',
-      hcount: 'Scale the orange numbers under the axis until they are all whole and add up to the ' + c.H + ' H of ' + c.formula + '.',
-      piece: 'Three readings: the area gives the H in the group; the number of peaks is n + 1, so take away one for the neighbouring H (a signal with five or more peaks is enlarged); the zone says what the group is on: below 2, 2 to 3, or 3 to 5.',
-      pick: 'Work down the case file. Which candidates show what the IR shows? Of those, which gives this many signals with these H in each? Then check the zones.',
-      build: 'Start with what the IR shows. A piece with one open bond goes at an end. Then check each zone: a group on an O is between 3 and 5, on a C=O between 2 and 3, on a plain carbon below 2.'
+      hcount: 'Divide each orange number by the smallest one and round to the nearest half. Then multiply them all by the same number, so that they add up to the ' + c.H + ' H of ' + c.formula + '.',
+      piece: 'Three readings: the area gives the H in the group; the number of peaks is n + 1, so take away one for the neighbouring H (a signal with five or more peaks is enlarged); the chemical shift says what the group is on: below 2, 2 to 3, or 3 to 5.',
+      pick: 'Work down the case file. Which candidates show what the IR shows? Of those, which gives this many signals with these H in each? Then check the chemical shifts.',
+      build: 'Start with what the IR shows. A piece with one open bond goes at an end. Then check the chemical shifts: a group on an O is between 3 and 5, on a C=O between 2 and 3, on a plain carbon below 2.'
     }[q.kind];
     say('Hint: ' + text, null);
     persist();

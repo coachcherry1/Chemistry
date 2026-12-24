@@ -192,11 +192,14 @@ Driver.prototype.screens = async function () {
     if (st === 'worked') { await this.untilRight('.work'); await this.click('.work .primary'); continue; }
     if (st === 'card') { await this.untilRight('.screen'); await this.click('.screen .actions .primary'); continue; }
     if (st === 'level') {
+      if (await f.locator('.screen .keyterms').isVisible()) throw new Error('the meanings are on screen during the term check');
       for (var k = 0; k < 3; k++) {
         await this.untilRight('.screen');
         var next = f.locator('.screen button', { hasText: 'Next term' });
         if (await next.count()) await next.last().click();
       }
+      if (!(await f.locator('.screen .keyterms').isVisible())) throw new Error('the key terms do not appear after the term check');
+      await this.onView('screen-level-terms-' + guard);
       await this.click('.screen .actions .primary');
       continue;
     }

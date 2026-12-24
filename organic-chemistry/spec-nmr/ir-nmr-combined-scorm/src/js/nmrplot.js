@@ -1,11 +1,12 @@
 /* nmrplot.js: a compound's ¹H NMR spectrum, drawn the way an instrument
  * prints it: one continuous trace over a ppm axis that is always 12 to 0,
- * with a tick every 0.1 ppm, TMS at 0 and the relative area of each signal
- * under the axis (the smallest is 1.0).
+ * with a tick every 0.1 ppm, TMS at 0 and the integration value of each
+ * signal under the axis: its measured area in arbitrary units (model.js), not
+ * a number of H.
  *
  * Each kind of proton is one signal: n neighbouring H split it into n + 1
  * lines with Pascal's-triangle heights (J = 7 Hz at 100 MHz, model.js), and
- * its area is proportional to its H. Lines are Lorentzians, so heights follow
+ * its area is the one printed under it. Lines are Lorentzians, so heights follow
  * from areas. At this splitting a singlet, doublet, triplet or quartet is
  * read straight off the trace. Only a signal with five or more lines gets an
  * enlarged copy, drawn above it (or in the nearest empty part of the spectrum)
@@ -37,13 +38,12 @@ var NMRPlot = (function () {
 
   /* The drawable spectrum of compound c (model.js). */
   function build(c, seed) {
-    var minH = Math.min.apply(null, c.signals.map(function (s) { return s.nH; }));
     var signals = c.signals.map(function (s) {
       var row = Model.pascal(s.n), total = Math.pow(2, s.n);
       return {
         set: s, num: s.num, d: s.d, n: s.n, nH: s.nH, half: Model.halfWidth(s),
-        w: s.labile ? BROAD[s.kind] : 0, rel: s.nH / minH, zoom: s.n >= ZOOM_FROM,
-        lines: row.map(function (cc, k) { return { d: s.d + (s.n / 2 - k) * SPACING, a: s.nH * cc / total }; })
+        w: s.labile ? BROAD[s.kind] : 0, area: s.area, zoom: s.n >= ZOOM_FROM,
+        lines: row.map(function (cc, k) { return { d: s.d + (s.n / 2 - k) * SPACING, a: s.area / c.areaPerH * cc / total }; })
       };
     });
     return { c: c, signals: signals, hi: HI, lo: LO, seed: seed };
@@ -72,7 +72,30 @@ var NMRPlot = (function () {
     var low = !!opts.strip;                            /* the smaller of the two plots: no enlarged copies */
     var lit = [].concat(opts.focus || []);
     var integ = opts.integ !== false;
-    var foot = integ ? 40 : 24;
+    /* the integration values, each centred under its signal unless two would
+       touch: then they are pushed apart and each keeps a line to its bracket */
+    var tags = [], moved = false;
+    if (integ) {
+      ctx.font = '600 12px system-ui, sans-serif';
+      var ppm = Math.max(40, cssW - 24) / (spec.hi - spec.lo);
+      tags = spec.signals.map(function (sig, n) {
+        var before = spec.signals[n - 1], after = spec.signals[n + 1], l = 12 + (spec.hi - sig.d - sig.half) * ppm - 3, rr = 12 + (spec.hi - sig.d + sig.half) * ppm + 3;
+        /* brackets of close neighbours stop short of each other */
+        if (before) l = Math.max(l, (12 + (spec.hi - before.d + before.half) * ppm + l + 3) / 2 + 2);
+        if (after) rr = Math.min(rr, (12 + (spec.hi - after.d - after.half) * ppm + rr - 3) / 2 - 2);
+        return { l: l, r: rr, at: (l + rr) / 2, x: (l + rr) / 2, w: ctx.measureText(sig.area.toFixed(2)).width };
+      });
+      for (var turn = 0; turn < 200; turn++) {
+        tags.forEach(function (t, n) {
+          t.x = Math.max(t.w / 2 + 2, Math.min(cssW - 2 - t.w / 2, t.x));
+          var next = tags[n + 1], need = next ? (t.w + next.w) / 2 + 9 - (next.x - t.x) : 0;
+          if (need > 0) { t.x -= need / 2; next.x += need / 2; }
+        });
+      }
+      /* the lower row, clear of "ppm" */
+      moved = tags.some(function (t) { return Math.abs(t.x - t.at) > 4 || t.x + t.w / 2 > cssW - 38; });
+    }
+    var foot = integ ? (moved ? 50 : 40) : 24;
     var rect = { x: 12, y: 6, w: Math.max(40, cssW - 24), h: Math.max(40, cssH - 6 - foot) };
     var span = spec.hi - spec.lo, ppx = rect.w / span, axis = rect.y + rect.h, base = axis - 3;
     function xOf(d) { return rect.x + (spec.hi - d) * ppx; }
@@ -171,24 +194,25 @@ var NMRPlot = (function () {
       if (whole) ctx.fillText(String(t / 10), gx, axis + 10);
     }
     ctx.textBaseline = 'alphabetic';
-    ctx.textAlign = 'right';
-    ctx.fillText('ppm', rect.x + rect.w, axis + 34);
+    /* "ppm" at the right end, or at the left where a value needs the room */
+    var last = tags[tags.length - 1], left = last && last.x + last.w / 2 > cssW - 38 && tags[0].x - tags[0].w / 2 > 40;
+    ctx.textAlign = left ? 'left' : 'right';
+    ctx.fillText('ppm', left ? rect.x - 4 : rect.x + rect.w, axis + 34);
     ctx.textAlign = 'center';
     ctx.fillStyle = muted;
     ctx.font = '11px system-ui, sans-serif';
     ctx.fillText('TMS', xOf(0), topOf(xOf(0.1), xOf(-0.1)) - 4);
 
-    /* the relative areas, each under its signal */
+    /* the integration values, each under its signal */
     if (integ) {
       ctx.font = '600 12px system-ui, sans-serif';
+      ctx.textAlign = 'center';
       spec.signals.forEach(function (sig, n) {
-        var a = xOf(sig.d + sig.half) - 3, b = xOf(sig.d - sig.half) + 3, yy = axis + 23;
-        var before = spec.signals[n - 1], after = spec.signals[n + 1];
-        if (before) a = Math.max(a, (xOf(before.d - before.half) + a + 3) / 2 + 2);
-        if (after) b = Math.min(b, (xOf(after.d + after.half) + b - 3) / 2 - 2);
+        var tag = tags[n], a = tag.l, b = tag.r, yy = axis + 23;
         ctx.strokeStyle = orange; ctx.fillStyle = orange; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(a, yy); ctx.lineTo(a, yy + 4); ctx.lineTo(b, yy + 4); ctx.lineTo(b, yy); ctx.stroke();
-        ctx.fillText(sig.rel.toFixed(1), (a + b) / 2, yy + 15.5);
+        if (moved) { ctx.beginPath(); ctx.moveTo(tag.at, yy + 4); ctx.lineTo(tag.x, yy + 14); ctx.stroke(); }
+        ctx.fillText(sig.area.toFixed(2), tag.x, yy + (moved ? 25 : 15.5));
       });
     }
 
@@ -234,7 +258,7 @@ var NMRPlot = (function () {
         cols[i].x1 = cols[i + 1].x0 = (edgeL + edgeR) / 2;
       }
     }
-    return { rect: rect, base: base, axis: axis, xOf: xOf, columns: cols, insets: insets };
+    return { rect: rect, base: base, axis: axis, xOf: xOf, columns: cols, insets: insets, tags: tags };
   }
 
   return { HI: HI, LO: LO, SPACING: SPACING, ZOOM_FROM: ZOOM_FROM, build: build, draw: draw, rng: rng };

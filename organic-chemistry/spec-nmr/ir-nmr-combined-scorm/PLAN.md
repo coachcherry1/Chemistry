@@ -1,5 +1,18 @@
 # Plan: IR and ¹H NMR together, identify the compound
 
+## The teacher's review of zip v2 (2026-12-24): what v3 changes
+
+These win over everything below.
+
+- **Integration has to be interpreted.** Measured areas in arbitrary units (14.47, 9.47, 14.85), as in the NMR intro, not the
+  finished ratio (1.5, 1.0, 1.5). Its own step in the worked example and a section in the reference.
+- **Wrong choices that distract:** H counts that add up to the formula, pieces two by two, the most similar isomers, and term
+  checks between words that could be mixed up.
+- **"Shift zone" is gone:** it is not a term of NMR. Students read "between 3 and 5".
+- **Key terms are words of spectroscopy:** verify, assemble and piece are no longer among them; shielded, inductive effect, TMS and
+  spin-spin splitting are. "Piece" stays as a plain word in the routine.
+- The meanings are hidden during the term check, and integration values never touch each other, on a phone either.
+
 ## The teacher's review of zip v1 (2026-12-23): what v2 changes
 
 These win over everything below.
