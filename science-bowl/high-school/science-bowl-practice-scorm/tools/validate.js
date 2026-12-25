@@ -167,6 +167,18 @@ if (pairsBroken) fail(pairsBroken + ' new toss-ups without their bonus next');
 /* the worst save: every question seen and waiting, a long voice name, a set in progress */
 const W = Sched.blank(); DATA.items.forEach((i) => { W.seen[i.n] = 1; W.rev[i.n] = [1, 99]; }); W.sets = 98; W.opt.voice = 'x'.repeat(60); W.opt.cats = Sched.CATS.slice(); W.cur = Sched.build(W, Object.assign({}, W.opt, { len: 20 }), UI.rng(1)); W.cur.seq.forEach((q, i) => { W.cur.res[i] = { v: 'wrong', own: 1, b: 19.9 }; }); W.cur.seq = W.cur.seq.concat(W.cur.seq); W.cur.res = W.cur.res.concat(W.cur.res); W.hist = Array(8).fill([63, 2, 20, 20]); Sched.CATS.forEach((c) => { W.tot[c] = [999, 999, 999, 999, 99, 999, 9999.9]; });
 const worst = JSON.stringify(Sched.pack(W)).length; if (worst > 4000) fail('the longest possible save is ' + worst + ' characters');
+{ /* saves: the whole bank waiting comes back as it was; one question or many; and a save of zips v1 and v2 still opens */
+  const same = (a, b, what) => { if (JSON.stringify(a) !== JSON.stringify(b)) fail('save: ' + what); }, ns = DATA.items.map((i) => i.n).sort((a, b) => a - b);
+  same(Sched.unpack(JSON.parse(JSON.stringify(Sched.pack(W)))).rev, W.rev, 'the full bank of reviews changes');
+  for (const take of [1, 2, 150, 199, 200, 201, 400]) {
+    const A = Sched.blank(); A.sets = 7; ns.filter((n, i) => i % Math.ceil(ns.length / take) === 0).forEach((n, i) => { A.rev[n] = [i % 2, 7 + [1, 2, 4, 0, -3][i % 5]]; });
+    same(Sched.unpack(JSON.parse(JSON.stringify(Sched.pack(A)))).rev, A.rev, take + ' reviews change');
+  }
+  const old = { v: 1, n: 3, s: '_-A', b: 70, d: 1, m: 0, r: ns.slice(0, 3).map((n, i) => n.toString(36) + '.' + (i % 2) + '.' + (4 + i).toString(36)).join(','), t: Sched.CATS.map(() => '10.7.2.1.0.5.123'), h: [[1, 0, 7, 10]], o: [3, 1, 0, 20, 1, 'x'] };
+  const O = Sched.unpack(old); same(O.rev, { [ns[0]]: [0, 4], [ns[1]]: [1, 5], [ns[2]]: [0, 6] }, 'an old save loses its reviews');
+  if (O.best !== 70 || O.done !== 1 || O.sets !== 3 || O.opt.len !== 20 || O.tot[Sched.CATS[0]][6] !== 12.3 || !Object.keys(O.seen).length) fail('save: an old save is not read right');
+  same(Sched.unpack(JSON.parse(JSON.stringify(Sched.pack(O)))), O, 'an old save changes when it is saved again');
+}
 
 console.log(DATA.items.length + ' questions, ' + figs + ' with a picture, ' + checks + ' judged answers, typing errors ' + JSON.stringify(sum) + ', ' + sets + ' sets, longest save ' + longest + ' (at worst ' + worst + ') characters');
 if (errors.length) { console.log(errors.slice(0, 60).join('\n')); console.log('VALIDATE: ' + errors.length + ' PROBLEMS'); process.exit(1); }

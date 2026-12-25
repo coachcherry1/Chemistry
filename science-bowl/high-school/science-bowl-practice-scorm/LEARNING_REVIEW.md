@@ -1,5 +1,15 @@
 # Learning review: Science Bowl Practice
 
+## 2026-12-25, v3 (300 more questions, 600 in all; the player is unchanged)
+
+- **Written for a novice:** 2,157 lines answer a particular wrong answer or numbered item, so more first misses get a reply of their own. Clues and explanations of the
+  new questions keep to two or three sentences and define their terms. The level is still the DOE's: there is no easier set.
+- **Cognitive science:** with 100 questions in a category a student meets new ones for ten sets of 10 before any comes again, so reviews are spread over
+  more sets. The new pairs were chosen on topics the first 300 left out, so that a set mixes more topics.
+- **Dual code:** 371 of the 600 questions have a picture (206 of the new 300), all checked in light and in dark. 229 have none, mostly facts and arithmetic.
+- **To watch:** the same three things as before (the voice in Schoology, own calls, 15 seconds on a tablet). No student has used it yet, so the wrong answers
+  in the feedback are still the writer's guess at what students will say.
+
 ## 2026-12-25, v2 (the teacher tried it on a phone: the choices came all at once)
 
 - **Dual code:** words and voice now arrive together everywhere. In v1 the four choices came up together when the reading ended, and in Learn the

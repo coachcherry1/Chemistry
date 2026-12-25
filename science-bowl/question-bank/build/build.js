@@ -284,7 +284,7 @@ function compile(e) {
 }
 
 /* how a voice says a unit; the ones that are not here are said by their longest name of one word */
-const UNIT = { 'm/s': 'meters per second', 'm/s^2': 'meters per second squared', 'W/m^2': 'watts per square meter', 'kg m/s': 'kilogram meters per second',
+const UNIT = { 'm/s': 'meters per second', 'm/s^2': 'meters per second squared', 'W/m^2': 'watts per square meter', 'kg m/s': 'kilogram meters per second', 'kg m^2': 'kilogram meters squared',
   mpg: 'miles per gallon', AU: 'astronomical units', microfarads: 'microfarads', ohm: 'ohms', percent: 'percent' };
 function unitSay(u, v) {
   if (u[0] === 'ohm' && v <= 1) return 'ohm';

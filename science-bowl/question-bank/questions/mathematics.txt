@@ -927,7 +927,7 @@ N 49/12 {((2*14-3)**1.5-(2*6-3)**1.5)/3/(14-6)} also: 4 1/12
 - 4 {(Math.sqrt(9)+Math.sqrt(25))/2} :: That is the average of the two ends. The curve bows up between them, so the true average is a little more.
 - 49/6 {((2*14-3)**1.5-(2*6-3)**1.5)/3/(14-6)*2} :: Check the chain rule: the 2 inside the root adds a factor of one half.
 C The average value is the integral divided by the width, 14 - 6. At the two ends 2x - 3 is 9 and 25.
-Y The integral of √(2x - 3) is one third of (2x - 3)^{3/2}. The ends were chosen so that the roots come out even: 27 and 125.
+Y The integral of √(2x - 3) is one third of 2x - 3 to the power three halves. The ends were chosen so that the roots come out even: 27 and 125.
 S $\int_6^{14}\sqrt{2x-3}\,dx = \frac{(2x-3)^{3/2}}{3} = \frac{125 - 27}{3} = \frac{98}{3}$
 S $\frac{98}{3}\div 8 = \frac{49}{12}$
 Z average value

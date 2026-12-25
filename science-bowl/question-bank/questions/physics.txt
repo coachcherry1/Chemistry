@@ -832,7 +832,7 @@ S $R = \frac{1}{\frac{1}{1}+\frac{1}{2}} + 2 = \frac{8}{3}\ \Omega$
 S $I = \frac{8}{8/3} = 3\ \text{A}$
 S $I_1 = \frac{2}{3}\times 3 = 2\ \text{A}$
 Z internal resistance of 2 ohms
-F internal :: Three amperes leave the battery: 2 through 1 Ω and 1 through 2 Ω.
+F internal :: Three amperes leave the battery: 2 go through the smaller resistor and 1 through the larger one.
 
 @ 15.15.4T Photons and matter
 A pair production = pair formation = electron-positron pair production = pair creation = electron positron pair production = electron-positron pair creation
@@ -964,7 +964,7 @@ F slit :: The narrower the slit, the wider the pattern.
 C Mercury has a density of 13.6 grams per cubic centimeter. Which of these is less dense than that?
 Y A thing floats in a liquid that is denser than it is. Of the common metals only a few beat mercury: gold, tungsten, platinum and uranium sink in it. Iron and lead float.
 Z float in mercury
-F mercury :: Whatever is less dense than 13.6 g/cm³ floats.
+F mercury :: Whatever is less dense than mercury floats on it.
 
 @ 17.14.13B Magnetic force
 1 The magnetic force is charge times speed times field. With no speed there is no force.

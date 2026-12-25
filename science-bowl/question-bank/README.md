@@ -1,6 +1,6 @@
 # Science Bowl question bank
 
-300 high school questions (25 toss-up and bonus pairs in each of the six categories) from the U.S. Department of Energy's National Science Bowl
+600 high school questions (50 toss-up and bonus pairs in each of the six categories) from the U.S. Department of Energy's National Science Bowl
 sample questions, 2018 to 2022, with feedback written for the practice activity. The Office of Science says that its site's materials are in the public domain and
 asks to be acknowledged; its logo is not used.
 
@@ -50,13 +50,20 @@ Markup: `CO_2`, `10^{-3}`. No em dashes.
 
 Pick pairs from `raw/`, work each answer yourself before writing its feedback, and add the pair to the category's file. New questions get the next numbers in
 `serials.json`, so students' saves keep working. The validator checks the wording against `raw/`, that every accepted answer is accepted and every expected
-wrong one refused, and that both questions of a pair are there. It also expects 25 pairs in each category: change that number when a batch is added.
+wrong one refused, and that both questions of a pair are there. It also expects 50 pairs in each category: change that number when a batch is added.
+Then run `node build/lookalikes.js`, which finds real words that look like the new answers, and add typed answers with their verdicts to the package's `tools/judge-cases.js`.
 
 **Left out because the official answer is wrong or can be argued** (worked again in December 2026): 12.14.4B, 12.14.10B, 13.4.10B, 13.16.13B, 14.9.12T, 14.11.2B, 14.11.9B, 14.12.6B,
-15.7.5B, 15.7.18T, 15.8.7B, 15.11.7B, 15.13.9B, 16.6.9T, 16.7.12B, 16.8.1B, 17.5.16B, 17.6.1T, 17.6.2B, 17.7.11B, 17.8.12B, 17.12.2B, 17.15.7T. In 17.6.12T the script lost a square root (the
+15.7.5B, 15.7.18T, 15.8.7B, 15.11.7B, 15.13.9B, 16.6.9T, 16.7.12B, 16.8.1B, 17.5.16B, 17.6.1T, 17.6.2B, 17.7.11B, 17.8.12B, 17.12.2B, 17.15.7T.
+
+The second batch added: 12.4.10B (fluorine-18 has spin too), 12.5.18T (gaseous diffusion is no longer used in the US), 15.11.14B (a quadrupole's potential), 16.7.10B (a finite hot gas gives less
+than the Carnot value), 14.13.6B (Lagrange points solve the restricted problem), 16.5.3T (carbon and oxygen), 16.10.4B (not sustained in a brown dwarf), 15.15.1B (the E class is brighter), 15.10.3T (dated by newer
+antibody drugs), 15.17.15B, 14.10.2T and B (a fifth opsin), 12.14.13T and B (potassium channels are open at +40 mV).
+
+In 17.6.12T the script lost a square root (the
 answer is 21√3), so its page has to be read by eye. The other questions of these sets have not been checked.
 
 ## Repairs to the wording
 
-13 small slips, made by the files or by reading them with a script, are repaired in `build/fixes.js`: stray spaces inside a word or a formula (17.3.5T, 12.8.4T, 14.12.19B, 16.4.18T, 15.13.11T),
+16 small slips, made by the files or by reading them with a script, are repaired in `build/fixes.js`: stray spaces inside a word or a formula (17.3.5T, 12.8.4T, 12.8.16B, 14.12.19B, 15.10.21T, 15.13.11T, 15.14.6T, 16.4.18T),
 a stray bracket (16.7.9B, 12.10.8T), lost subscripts (15.10.15B), a full stop or semicolon (12.16.2B, 16.3.10B), "Phosphorous" (12.7.4T), "Procession of the equinox" (12.1.8T) and "occurring in inside" (14.7.3T).

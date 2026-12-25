@@ -45,9 +45,28 @@ var Sched = (function () {
   function mask(cats) { var m = 0; cats.forEach(function (c) { m |= 1 << CATS.indexOf(c); }); return m; }
   function unmask(m) { return CATS.filter(function (c, i) { return m >> i & 1; }); }
 
+  /* The questions waiting for review, one character each: how many sets from now each is due (26 late to 4 ahead) and how
+     often it has been right since. A few of them: 's', then a number of two characters and that one, for each. Many: 'd', then
+     one character for every question of the bank, A for none. So the whole bank can wait and the save still fits. */
+  var LATE = 26, AHEAD = 4, SPAN = LATE + AHEAD + 1;
+  function packRev(S) {
+    var L = Object.keys(S.rev).map(Number), few = 's', all = '', n;
+    function one(q) { return B64[1 + q[0] * SPAN + Math.max(0, Math.min(SPAN - 1, q[1] - S.sets + LATE))]; }
+    if (!L.length) return '';
+    if (3 * L.length <= TOP) { L.forEach(function (n) { few += B64[n >> 6] + B64[n & 63] + one(S.rev[n]); }); return few; }
+    for (n = 0; n <= TOP; n++) all += S.rev[n] ? one(S.rev[n]) : 'A';
+    return 'd' + all.replace(/A+$/, '');
+  }
+  function unpackRev(s, sets) {
+    var o = {}, i;
+    function put(n, ch) { var v = B64.indexOf(ch) - 1; if (v >= 0 && BY[n]) o[n] = [Math.floor(v / SPAN), v % SPAN - LATE + sets]; }
+    if (s[0] === 's') for (i = 1; i + 2 < s.length; i += 3) put(B64.indexOf(s[i]) * 64 + B64.indexOf(s[i + 1]), s[i + 2]);
+    if (s[0] === 'd') for (i = 1; i < s.length; i++) put(i - 1, s[i]);
+    return o;
+  }
+
   function pack(S) {
-    var o = { v: CONFIG.SCHEMA, n: S.sets, s: bits(S.seen), b: S.best, d: S.done, m: S.demo,
-      r: Object.keys(S.rev).map(function (n) { return (+n).toString(36) + '.' + S.rev[n][0] + '.' + S.rev[n][1].toString(36); }).join(','),
+    var o = { v: CONFIG.SCHEMA, n: S.sets, s: bits(S.seen), b: S.best, d: S.done, m: S.demo, q: packRev(S),
       /* the seconds are saved in tenths, so that no number holds a point */
       t: CATS.map(function (c) { return S.tot[c].slice(0, 6).concat(Math.round(S.tot[c][6] * 10)).join('.'); }),
       h: S.hist.slice(-8),
@@ -63,6 +82,8 @@ var Sched = (function () {
     if (!o || o.v !== CONFIG.SCHEMA) return S;
     try {
       S.sets = o.n || 0; S.seen = unbits(o.s || ''); S.best = o.b || 0; S.done = o.d || 0; S.demo = o.m || 0; S.hist = o.h || [];
+      S.rev = unpackRev(o.q || '', S.sets);
+      /* a save of zips v1 and v2 lists the waiting questions in words of its own */
       (o.r ? o.r.split(',') : []).forEach(function (x) { x = x.split('.'); var n = parseInt(x[0], 36); if (BY[n]) S.rev[n] = [+x[1], parseInt(x[2], 36)]; });
       (o.t || []).forEach(function (x, i) { S.tot[CATS[i]] = x.split('.').map(Number); S.tot[CATS[i]][6] /= 10; });
       if (o.o) S.opt = { cats: unmask(o.o[0]), clock: CK[o.o[1]] || 'learn', hear: HK[o.o[2]] || 'both', len: o.o[3] || 10, rate: o.o[4] || 1, voice: o.o[5] || '' };

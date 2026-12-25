@@ -8,7 +8,12 @@ Status: **approved by the teacher on 2026-12-25 with all four suggestions, and v
 4. **Schoology score:** completed after the first full set; the score is the best set's first-try percent.
 
 What came out different: 165 questions have a picture (about 60 were planned), and 81 of the 300 (27%) are multiple choice instead of a third, which
-is the share in the DOE's own files. The rest of this page is the plan as it was approved.
+is the share in the DOE's own files.
+
+**Second batch, 2026-12-25 (the teacher: "start on next question set"):** 300 more, 25 pairs in each category, 600 in all, with 206 more pictures. The player is unchanged;
+the save was packed tighter to hold them.
+
+The rest of this page is the plan as it was approved.
 
 **Folder:** `science-bowl/` at the top of the repository, for Science Bowl only. The package would be
 `science-bowl/high-school/science-bowl-practice-scorm/`, with the question bank beside it in `science-bowl/question-bank/`.

@@ -653,7 +653,7 @@ A histones = histone = histone proteins = histone H3 = H3
 C They are the spools. Eight of them make one bead, and their positive charge holds the DNA.
 Y PRC2 adds methyl groups to a histone. That packs the DNA more tightly, and packed genes are not read. It is one way in which a nerve cell and a skin cell use the same DNA differently.
 Z around which DNA is wound
-F nucleosome :: The DNA is wound around eight histones.
+F histonetail :: The DNA is wound around eight histones.
 
 @ 13.2.9B Periodic table
 1 Cerium, Ce, is a lanthanoid, element 58. It is the most common of the rare earths.

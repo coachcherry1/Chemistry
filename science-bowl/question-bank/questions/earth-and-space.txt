@@ -627,7 +627,7 @@ N 1/2 {0.5} also: 0.5
 C The periods are about 7.2, 3.6 and 1.8 days. What do you multiply by each time?
 Y Each time Ganymede goes around once, Europa goes around twice and Io four times. This is an orbital resonance: the moons keep pulling on each other at the same places. It keeps the orbit of Io stretched, and that heats it.
 Z common ratio of the sequence
-F galilean :: Io, Europa and Ganymede. The nearer the moon, the shorter its period.
+F galilean periods :: Io, Europa and Ganymede. The nearer the moon, the shorter its period.
 
 @ 13.16.4T Asteroids
 A Trojans = Trojan = Trojan asteroids = Trojan asteroid = Trojan objects
@@ -847,7 +847,7 @@ Y The rocks at the surface of southern Florida are only a few million years old.
 C Trilobites died out 252 million years ago. Which of these places has rocks older than that?
 Y Trilobites lived in the seas of the Paleozoic Era. Manitoba was under a shallow sea then, and its limestone holds the largest whole trilobite ever found, 72 centimeters long. The other three places are too young.
 Z trilobites
-F eras :: Trilobites lived in the Paleozoic Era and died out at its end.
+F eras trilobites :: Trilobites lived in the Paleozoic Era and died out at its end.
 
 @ 13.6.8T Orbits
 W A circle is a closed orbit. The comet would stay forever.

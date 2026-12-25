@@ -608,7 +608,7 @@ W Nitrogen, N_2, is 28 g/mol. Neon is lighter.
 Y Oxygen, O_2, is 32 g/mol, so its molecules are slower than those of nitrogen.
 Z Chlorine, Cl_2, is 71 g/mol. It is the slowest of the four.
 C At the same temperature the average kinetic energy is the same. Which particle has the least mass? Remember that three of these come in pairs.
-Y At one temperature all gases have the same average kinetic energy, $\frac{1}{2}mv^2$, so the lightest particles move the fastest. Neon travels as single atoms of 20 g/mol, and the others as pairs.
+Y At one temperature all gases have the same average kinetic energy, one half m v squared, so the lightest particles move the fastest. Neon travels as single atoms of 20 g/mol, and the others as pairs.
 Z highest root-mean-square velocity
 F rms :: The lighter the particle, the faster it moves at the same temperature.
 
@@ -816,8 +816,8 @@ F nmrc :: Six carbons, but the two on the branch are alike.
 W Q depends on how much of each substance there happens to be. A standard change says nothing about it.
 Y Q can have any value at the start. The standard free energy is tied to K.
 Z K below 1 goes with a positive standard change: the reactants are favored.
-C The equation is $\Delta G^\circ = -RT\ln K$. If the left side is negative, what sign does ln K have?
-Y A negative standard change means that products are favored at equilibrium, so K is greater than 1. In the equation, ln K has to be positive.
+C The standard change is minus R times T times the natural log of K. If the change is negative, what sign does the log have?
+Y A negative standard change means that products are favored at equilibrium, so K is greater than 1. In the equation, the natural log of K has to be positive.
 S $\Delta G^\circ = -RT\ln K < 0 \to \ln K > 0 \to K > 1$
 Z standard change in Gibbs free energy
 F dgk :: K above 1 when the standard change is negative.
