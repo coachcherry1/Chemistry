@@ -352,10 +352,16 @@ function files() {
     format: it.k === 'mc' ? 'Multiple choice' : 'Short answer', year: it.yr, set: it.set, round: it.rd, number: +it.id.split('.')[2].slice(0, -1), kind: it.k,
     stem: it.w.map((t) => t[0]).join(' '), options: it.o ? it.o.map((o) => o.map((t) => t[0]).join(' ')) : undefined,
     key: it.k === 'mc' ? 'WXYZ'[it.a] : it.a, answer: it.ans, official: it.src.a.replace(/ Before we leave,.*$/, ''),
-    accepted: it.j && it.j.ok ? it.j.ok.slice(1) : it.j && it.j.also ? it.j.also : undefined,
+    accepted: it.j && it.j.ok ? shown(it.j.ok.slice(1)) : it.j && it.j.also ? it.j.also : undefined,
     wrong: it.k === 'mc' ? it.no : pairs(it, 'no'),
     near: pairs(it, 'near'), ask: pairs(it, 'ask'), reasons: it.why, clue: it.c, why: it.y, steps: it.s, buzz: T.html(it.zSrc), figure: it.f ? it.f.join('-') : undefined, caption: it.fc }));
   return { items, js, bank: '[\n' + bank.map((b) => JSON.stringify(b)).join(',\n') + '\n]\n', serials: '[\n' + serials.map((s) => JSON.stringify(s)).join(',\n') + '\n]\n' };
+}
+
+/* the accepted forms as a person reads them: H2O with its subscript, and not a second time without it */
+function shown(ok) {
+  const bare = (s) => s.replace(/[_^]\{([^}]*)\}/g, '$1'), marked = ok.filter((s) => bare(s) !== s);
+  return ok.filter((s) => !marked.some((m) => m !== s && bare(m) === s)).map((s) => (marked.includes(s) ? T.html(s) : s));
 }
 
 module.exports = { all, demo, files, CATS, BANK, PKG, RAW, FIXES, slim, number, forms, unplain, T, withEdits: (x) => { EDITS = x; } };

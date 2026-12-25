@@ -460,7 +460,7 @@
   F.telescopes = function () {
     var s = '', x = function (e) { return 26 + (e + 12) * 27; }, B = [['gamma', -13, -11.2, 'l3'], ['X-ray', -11.2, -8, 'l1'], ['UV', -8, -6.4, 'l4'], ['', -6.4, -6.15, 'c5'], ['infrared', -6.15, -3, 'l2'], ['radio', -3, 1.6, 'l5']];
     B.forEach(function (q) { var a = Math.max(x(q[1]), 6); s += bx(a, 74, x(q[2]) - a, 30, q[3], S, 1.2) + tx((a + x(q[2])) / 2, 93, q[0], { a: 'm', z: 11.5 }); });
-    [['Fermi', -12.4, 'c3', 58, 'gamma rays'], ['Chandra', -9.4, 'c1', 58, 'X-rays'], ['Hubble', -6.8, 'c4', 32, 'mostly visible'], ['Webb', -5.0, 'c2', 58, 'infrared']].forEach(function (q) { s += ar(Math.max(x(q[1]), 16), q[3] + 4, Math.max(x(q[1]), 16), 72, q[2], 2) + tx(q[0] === 'Fermi' ? 6 : x(q[1]), q[3] - 2, q[0], { a: q[0] === 'Fermi' ? 's' : 'm', b: 1, c: q[2] }); });
+    [['Fermi', -12.4, 'c3', 58, 'gamma rays'], ['Chandra', -9.4, 'c1', 58, 'X-rays'], ['Hubble', -6.8, 'c4', 32, 'mostly visible'], ['Spitzer', -4.7, 'c2', 58, 'infrared']].forEach(function (q) { s += ar(Math.max(x(q[1]), 16), q[3] + 4, Math.max(x(q[1]), 16), 72, q[2], 2) + tx(q[0] === 'Fermi' ? 6 : x(q[1]), q[3] - 2, q[0], { a: q[0] === 'Fermi' ? 's' : 'm', b: 1, c: q[2] }); });
     s += pa('M296 60Q312 34 336 40L316 64ZM312 60l-6 12h20l-8 -10', 'ink', 2, 'fill') + pa('M346 60Q362 34 386 40L366 64ZM362 60l-6 12h20l-8 -10', 'ink', 2, 'fill') + tx(342, 24, 'Very Large Array', { a: 'm', b: 1 }) + tx(6, 124, 'short waves', { c: S }) + tx(390, 124, 'long waves', { a: 'e', c: S }) + tx(200, 146, '27 dishes work together, because radio waves are long', { a: 'm' });
     return [420, 154, s];
   };
