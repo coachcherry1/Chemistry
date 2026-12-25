@@ -996,3 +996,520 @@ C Chlorite has two oxygens. Which prefix means one below that?
 Y Going down in oxygen the names are perchlorate (4), chlorate (3), chlorite (2) and hypochlorite (1). Hypo- means under. This salt is what makes laundry bleach work.
 Z compound NaOCl
 F oxyions :: Four oxygens, three, two, one: the name tells you how many.
+
+@ 16.9.10T Metal complexes
+A hexadentate = 6 = six = sexidentate = six-dentate
+- 4 = four = tetradentate :: EDTA has four acid groups, but its two nitrogens hold on as well.
+- 2 = two = bidentate :: Those are the two nitrogens. The four acid groups hold on as well.
+- polydentate = multidentate :: True, but how many teeth? Give the number.
+- monodentate = 1 = one :: Ammonia and water hold on with one atom. EDTA wraps right around the metal.
+C Dent means tooth. Count the atoms that bite the metal: two nitrogens, and one oxygen from each of the four acid groups.
+Y One EDTA fills all six places around a metal ion. Six bonds from a single molecule are very hard to undo, so EDTA is used to take lead out of the blood and calcium out of hard water.
+Z denticity of EDTA
+F hexadentate :: Two nitrogens and four oxygens, all from one molecule.
+
+@ 16.9.10B Organic reactions
+A nitrobenzene = nitro-benzene = nitro benzene
+- benzenesulfonic acid = benzene sulfonic acid = sulfobenzene :: That is made with sulfuric acid alone. With nitric acid present, a nitro group goes on.
+- dinitrobenzene = 1,3-dinitrobenzene = m-dinitrobenzene = trinitrobenzene :: The first nitro group makes the ring slow to react again. The main product has one.
+- aniline = phenylamine = aminobenzene :: Aniline is made in the next step, when the nitro group is reduced.
+- nitrocyclohexane = cyclohexane :: The ring keeps its special stability. One hydrogen is replaced and nothing is added.
+C Sulfuric acid helps nitric acid to make NO_2^+. That takes the place of one hydrogen on the ring.
+Y Sulfuric acid is the catalyst. It takes water off nitric acid and leaves NO_2^+, which is so hungry for electrons that it attacks even benzene. The ring then loses a hydrogen and is aromatic again.
+Z concentrated mixture of nitric and sulfuric acid
+F nitration :: NO_2^+ takes the place of one hydrogen.
+
+@ 13.3.4T Hydrocarbons
+A saturated = saturated hydrocarbon = alkane = alkanes = saturated hydrocarbons = paraffin
+- unsaturated = alkene = alkyne :: Unsaturated means that there is a double or a triple bond, so more hydrogen could be added.
+- aromatic = arene :: Aromatic rings share electrons between single and double bonds.
+- aliphatic :: Aliphatic means not aromatic. It may still have double bonds.
+- cyclic = straight-chain = linear = branched :: That is the shape of the chain. The question is about its bonds.
+C A sponge that can take up no more water is called this too. Here it is full of hydrogen.
+Y With only single bonds, every carbon holds as many hydrogens as it can. Fats use the same word: butter has mostly chains of this kind, and olive oil does not.
+Z only possesses carbon-carbon single bonds
+F saturated :: Only single bonds: no room for more hydrogen.
+
+@ 13.3.4B Formulas
+A P_4O_6 = tetraphosphorus hexoxide = tetraphosphorus hexaoxide
+- P_2O_3 = diphosphorus trioxide :: That is the empirical formula, with a mass of 110. The molar mass is 220, so there are two of them.
+- P_4O_10 = P_2O_5 :: That is the other oxide of phosphorus. It is only 44% phosphorus, and its molar mass is 284.
+- PO_3 :: The name says so, but the name is wrong. Work out the moles from the percent.
+C 56% of 220 grams is about 124 grams. How many moles of phosphorus is that? The rest is oxygen.
+Y Four phosphorus atoms weigh 124 grams and six oxygens weigh 96. The old name gives only the simplest ratio, 2 to 3. The molecule is a cage with four phosphorus atoms at the corners and an oxygen between each two.
+S $\text{P}: \frac{0.56\times 220}{31.0} \approx 4 \qquad \text{O}: \frac{0.44\times 220}{16.0} \approx 6$
+Z molecular formula
+F p4o6 :: Four corners of phosphorus and an oxygen on each of the six edges.
+
+@ 16.8.5T Kinetics
+A activation energy = Ea = energy of activation = delta G double dagger = activation barrier = activation free energy = free energy of activation = energy barrier
+- rate = reaction rate = rate constant = speed :: A catalyst raises the rate. The question asks for what is lowered.
+- enthalpy = delta H = heat of reaction = delta G = free energy = Gibbs free energy :: A catalyst does not change where the reaction starts and ends. It lowers the hill between them.
+- transition state = activated complex :: The transition state is the top of the hill. The question asks for the height of the climb.
+- temperature = time = half-life :: The question asks for a value on the energy diagram.
+C On the energy diagram it is the height of the hill, from the reactants to the top.
+Y A catalyst offers another path with a lower hill, so more collisions have enough energy to get over it. The start and the end stay the same, and so does the equilibrium.
+Z reduced by the addition of a catalyst
+F catalysthill :: The same start and end, and a lower hill.
+
+@ 16.8.5B Isomers
+N 3 {[1,2,3,4,5].map(i => Math.min(i, 6 - i)).filter((v, i, a) => a.indexOf(v) === i).length} u: isomers = isomer
+- 5 {5} :: A chain of six has five bonds, but the double bond counted from the left or from the right gives the same molecule.
+- 1 {1} :: The double bond can sit in more than one place.
+- 2 {2} :: Count again: first to second carbon, second to third, and one more place in the middle.
+- 6 {6} :: The double bond sits between carbons. Count the bonds, and then drop the mirror images.
+C C_6H_{12} is two hydrogens short, so a straight chain has one double bond. Where can it go?
+Y They are 1-hexene, 2-hexene and 3-hexene. A double bond after carbon 4 is the same as one after carbon 2, read from the other end. The cis and trans forms are stereoisomers and are not counted here.
+Z straight-chain structural isomers
+F hexenes :: Three places for the double bond in a straight chain.
+
+@ 15.15.3T Kinetics
+A collision theory = collision = the collision theory = collision model
+- transition state theory = activated complex theory :: That theory is about the top of the energy hill. The question asks for the one about molecules that meet.
+- kinetic molecular theory = kinetic theory = KMT :: That theory describes how the particles of a gas move. The question is about how they react.
+- rate law = law of mass action = Arrhenius equation = Arrhenius :: That is an equation. Name the idea that molecules must hit each other.
+C What do two cars do when they come into contact?
+Y It has two more rules: the particles must hit hard enough, and the right way round. So warming, crowding or grinding the reactants up speeds the reaction.
+Z molecules must come into contact with each other to react
+F collision :: They must meet, hard enough and the right way round.
+
+@ 15.15.3B Solids
+1 Network solids, such as diamond and quartz, are among the hardest. A bond must break before anything moves.
+2 Their electrons are held in bonds between atoms, so most of them do not conduct. Graphite is the exception.
+3 To melt one, covalent bonds have to break. Diamond and quartz need well over 1,500 degrees Celsius.
+C Compare diamond with solid argon. Which of the three goes with bonds in every direction?
+Y In a network solid every atom is bonded to its neighbours by covalent bonds, through the whole crystal. In an atomic solid, such as frozen argon, only weak dispersion forces hold the atoms.
+Z network solids, but not atomic solids
+F networksolid :: Bonds everywhere, or only weak forces.
+
+@ 13.3.22T Organic reactions
+A electrophile = electrophiles = electrophilic = Lewis acid
+- nucleophile = nucleophiles = Lewis base = base :: A nucleophile has electrons to give. This one has empty orbitals to fill.
+- oxidizing agent = oxidant = oxidizer :: An oxidizing agent takes electrons away for good. Here they are shared in a new bond.
+- cation = carbocation = proton :: Those are examples. Name the whole class.
+- acid = Bronsted acid :: A Bronsted acid gives away a proton. The question asks for the one that accepts electrons.
+- free radical = radical :: A radical has one electron on its own.
+C It loves electrons, and phil is Greek for loving.
+Y An electrophile is short of electrons, so it draws a pair from a nucleophile, and the two share it in a new bond. Curved arrows always point from the nucleophile to the electrophile.
+Z tends to accept electrons
+F electrophile :: The pair goes from the nucleophile to the empty orbital.
+
+@ 13.3.22B Atomic structure
+1 Cobalt is element 27. 57 minus 27 is 30 neutrons, the fewest.
+2 Iron is element 26. 57 minus 26 is 31 neutrons.
+3 Manganese is element 25. 57 minus 25 is 32 neutrons, the most.
+C All three have a mass number of 57. Which has the most protons?
+Y The mass number counts protons and neutrons together. When it is the same for all, the element with the most protons has the fewest neutrons.
+S $N = A - Z: \quad 57-27 = 30, \quad 57-26 = 31, \quad 57-25 = 32$
+Z increasing number of neutrons
+F isobars :: The same total of 57. One proton less, one neutron more.
+
+@ 15.4.9T Quantum numbers
+A principal = n = principal quantum number = the principal quantum number = principle = principle quantum number
+- angular momentum = l = azimuthal = angular = orbital angular momentum :: That one gives the shape: s, p, d or f.
+- magnetic = ml = m = magnetic quantum number :: That one gives the direction of the orbital in space.
+- spin = ms = s = spin quantum number :: That one tells whether the electron is spin up or spin down.
+C It counts the shells: 1, 2, 3. Its name also means the most important.
+Y In a hydrogen atom this number alone sets the energy. In larger atoms the shape has a smaller say as well, so 4s fills before 3d.
+Z the energy of the atomic orbital
+F nladder :: The shells of hydrogen: n sets the energy.
+
+@ 15.4.9B Stoichiometry
+N 6 {2+1+1+2}
+- 4 {1+1+1+1} :: That is before balancing. Calcium needs two hydroxides, so sodium hydroxide gets a 2.
+- 5 {2+1+1+1} :: Two sodium hydroxides bring two sodiums. How many sodium bromides is that?
+- 3 {2+1} :: That is one side only. Add the products as well.
+- 12 {2*(2+1+1+2)} :: Each coefficient can be halved. Use the smallest whole numbers.
+C Calcium is 2+, so it takes two hydroxides. Balance the sodium and the bromide after that.
+Y The metals change partners. Each calcium needs two hydroxides, and it lets two bromides go.
+S $2\ \text{NaOH} + \text{CaBr}_2 \to \text{Ca(OH)}_2 + 2\ \text{NaBr}$
+Z sum of the coefficients
+
+@ 16.4.10T Gas laws
+N -273 {-273.15} round u: degrees Celsius = degree Celsius = C = degrees C = Celsius = degrees = °C
+- 273 {273.15} round :: Check the sign. Water freezes at 0 degrees Celsius, and the pressure is not zero there.
+- 0 {0} :: At 0 degrees Celsius the gas still pushes. The line meets the axis where the pressure is zero.
+- -459.67 {-273.15*9/5+32} round :: That is in degrees Fahrenheit. The axis is in degrees Celsius.
+- 32 {32} :: That is where water freezes in degrees Fahrenheit.
+C The x-intercept is where the pressure is zero. At what temperature do the particles stop pushing?
+Y In a closed box the pressure of an ideal gas falls in a straight line as it cools. Every such line, for any gas, points to the same temperature: absolute zero.
+Z x-intercept of this graph
+F pvst :: Every line for an ideal gas points to -273 degrees Celsius.
+
+@ 16.4.10B Solubility equilibrium
+W Sulfate hardly takes up H^+, because hydrogen sulfate is a fairly strong acid. Acid barely helps here.
+X Bromide is the ion of a strong acid. H^+ leaves it alone.
+Z Chloride is the ion of a strong acid, and the HCl brings more chloride. That would make it less soluble.
+C Acid dissolves a salt when H^+ can take away one of its ions. Which one has the ion of a weak acid?
+Y H^+ joins hydrogen phosphate and makes dihydrogen phosphate, so that ion is used up and more of the solid dissolves to replace it. The same thing happens to tooth enamel, which is a calcium phosphate, when acid touches it.
+S $\text{CaHPO}_4(s) + \text{H}^+ \to \text{Ca}^{2+} + \text{H}_2\text{PO}_4^-$
+Z more soluble in one-molar hydrochloric acid
+F acidsalt :: H^+ takes the ion away, and more solid dissolves.
+
+@ 15.16.13T Electrochemistry
+W Both do that. It is what every cell is for.
+X Both have such losses. Slow reactions at the electrodes cost voltage in any cell.
+Y That is what a secondary battery does. A fuel cell does not need to be charged.
+C One has everything sealed inside. The other has a pipe going in.
+Y A battery holds all of its chemicals from the start, and when they are used up it must be charged. A fuel cell goes on as long as hydrogen and oxygen flow in.
+Z true of a fuel cell but not a secondary battery
+F battvscell :: A battery is sealed. A fuel cell is fed while it runs.
+
+@ 15.16.13B Organic reactions
+A 2-methyl-2-butene = 2-methylbut-2-ene = 2-methyl but-2-ene
+- 2-methyl-1-butene = 2-methylbut-1-ene :: That alkene forms too, but its double bond has fewer carbons on it. A small base makes mostly the other one.
+- 2-methyl-2-butanol = 2-methylbutan-2-ol :: The carbon with the iodine has three carbons on it, so there is no way in for the hydroxide. It pulls off a hydrogen.
+- 3-methyl-2-butene = 3-methylbut-2-ene :: The right molecule, but number from the other end: the methyl group gets the lower number.
+- 2-butene = but-2-ene = pentene = 2-pentene :: Do not lose a carbon. There are five, with one as a branch.
+- isoprene :: Isoprene has two double bonds. Only one HI is lost here.
+C A tertiary iodide, a strong base and heat: HI is lost. The double bond goes where it has the most carbons around it.
+Y Hydroxide cannot reach a crowded carbon, so it takes a hydrogen from the next one and iodide leaves. The hydrogen from the CH_2 gives the alkene with three carbons on the double bond, which is the more stable.
+Z sodium hydroxide with 2-iodo-2-methylbutane
+F zaitsev :: The hydrogen comes from the CH_2, and the double bond has three carbons on it.
+
+@ 13.15.7T Bond strength
+1 N_2 has a triple bond, the shortest of all: 110 picometers.
+2 Cl_2 has a single bond between large atoms, with electrons in the third shell: 199 picometers.
+3 F_2 has a single bond between small atoms: 142 picometers.
+4 O_2 has a double bond: 121 picometers.
+C First count the bonds: triple, double, single. For the two single bonds, which atom is larger?
+Y More shared pairs pull the nuclei closer. Between the two single bonds the size of the atoms decides, and chlorine has one more shell than fluorine.
+Z increasing bond length
+F bondlengths :: Three bonds, two bonds, one bond, and one bond between large atoms.
+
+@ 13.15.7B Molecular orbitals
+1 One electron, in the bonding orbital. The bond order is one half.
+2 Three electrons: two bonding and one antibonding. The bond order is one half.
+3 Four electrons: two bonding and two antibonding. They cancel, so there is no bond.
+C Count the electrons: 1, 3 and 4. The first two go in the bonding orbital, and the next two in the antibonding one.
+Y Bond order is half of the bonding electrons minus the antibonding ones. The ion with four electrons is like He_2, and it falls apart.
+S $\text{H}_2^+: \frac{1-0}{2} = \frac{1}{2} \qquad \text{H}_2^-: \frac{2-1}{2} = \frac{1}{2} \qquad \text{H}_2^{2-}: \frac{2-2}{2} = 0$
+Z non-zero bond order
+F h2ions :: One, three and four electrons in the two orbitals.
+
+@ 14.11.8T Hydrogenation
+A C_6H_12
+- C_6H_10 = cyclohexene :: That is cyclohexene, before the hydrogen goes on. Add two hydrogens.
+- C_6H_14 = hexane :: That is hexane, an open chain. Hydrogen adds to the double bond and does not open the ring.
+- C_6H_6 = benzene :: That is benzene, with fewer hydrogens. Hydrogenation adds them.
+? cyclohexane :: That is the name. What is its formula?
+- C_6H_11 :: One H_2 adds two hydrogens, not one.
+C Cyclohexene is C_6H_{10}. What does one H_2 do to a double bond?
+Y The two hydrogens go onto the two carbons of the double bond, one on each. The ring stays closed, so cyclohexane still has two hydrogens fewer than hexane.
+S $\text{C}_6\text{H}_{10} + \text{H}_2 \to \text{C}_6\text{H}_{12}$
+Z undergoes hydrogenation
+F cyclohex :: One hydrogen on each carbon of the double bond. The ring stays.
+
+@ 14.11.8B Electron configurations
+1 From 1s to 2p is the first step of the ladder, and by far the highest: 10.2 electron-volts.
+2 An electron in 3s is close to the top. It needs only 1.5 electron-volts to leave.
+3 From 2s to 4p is 2.6 electron-volts. That is blue-green light.
+C The levels of hydrogen crowd together toward the top. The energy of level n is -13.6 over n squared.
+Y Most of the climb is in the first step. Everything above level 2 is squeezed into the last quarter of the 13.6 electron-volts.
+S $1\to 2: 13.6\left(1-\frac{1}{4}\right) = 10.2$
+S $2\to 4: 13.6\left(\frac{1}{4}-\frac{1}{16}\right) = 2.55 \qquad 3\to\infty: \frac{13.6}{9} = 1.51$
+Z increasing change in energy
+F hjumps :: The first step is the big one.
+
+@ 14.12.21T Bonding
+1 Sodium and nitrate are held together by their charges. Inside the nitrate, nitrogen and oxygen share electrons.
+2 Hydrogen peroxide is all nonmetals. It has covalent bonds only.
+3 Lithium chloride is a metal ion and a chloride ion. It has ionic bonds only.
+C Look for a metal with a polyatomic ion.
+Y A polyatomic ion is a group of atoms joined by covalent bonds, with a charge on the whole. So any salt of nitrate, sulfate or ammonium has both kinds of bond.
+Z both covalent and ionic bonds
+F nano3 :: Shared electrons inside the nitrate, and charges between the ions.
+
+@ 14.12.21B Gases
+N 3.7 {1.5*8.314*300/1000} round u: kJ/mol = kilojoules per mole = kilojoule per mole = kJ
+- 2.5 {8.314*300/1000} round :: That is RT. The average kinetic energy is three halves of that.
+- 3741.3 {1.5*8.314*300} round :: That is in joules per mole. Divide by 1,000.
+- 6.2 {2.5*8.314*300/1000} round :: Five halves RT is the enthalpy, or the energy of a gas of two atoms. Argon is single atoms.
+C It depends only on the temperature: three halves of RT. Use 8.314 for R.
+Y Argon atoms can only move from place to place, in three directions, and each direction takes half of RT. Any gas of single atoms would have the same value at 300 kelvins.
+S $KE = \frac{3}{2}RT = \frac{3}{2}(8.314)(300) = 3741\ \text{J/mol} \approx 3.7\ \text{kJ/mol}$
+Z average kinetic energy
+
+@ 16.10.15T Hydrogenation
+W Iron is the catalyst for making ammonia, in the Haber process.
+X Vanadium oxide is the catalyst for making sulfuric acid, in the contact process.
+Y Copper is used to make methanol from carbon monoxide.
+C It sits right above palladium and platinum in the periodic table, which do the same job at a higher price.
+Y Hydrogen splits into atoms on the metal, and these add to the double bonds of the oil. The chains become straight and pack together, so a liquid oil turns into a solid such as margarine. Some double bonds only flip from cis to trans, which is where trans fats came from.
+Z hydrogenating unsaturated oils
+F nickel :: Hydrogen splits on the metal and adds to the double bond.
+
+@ 16.10.15B Conformations
+1 In the cis isomer both groups are axial or both are equatorial. The best chair has both equatorial, so chlorine is not axial.
+2 Tert-butyl is so large that it always takes the equatorial place.
+3 A chair is puckered. In a flat ring the angles would be 120 degrees, too wide for these carbons.
+C Tert-butyl is huge. Where does it have to sit? In a cis-1,3 ring, where does that leave the chlorine?
+Y On carbons 1 and 3, cis means that both groups are axial or both are equatorial. The bulky tert-butyl group picks equatorial, and chlorine comes along. Axial groups on carbons 1 and 3 would bump into each other.
+Z most stable chair conformation
+F chair13 :: Both groups point outward, away from the ring.
+
+@ 17.9.11T Carbohydrates
+W Cellulose is made of glucose too, but of the beta form. Its chains are straight, and we cannot digest them.
+Y Cellobiose is only two glucoses, joined in the beta way. It is a piece of cellulose.
+Z Chitin is made of a glucose that carries nitrogen, in the beta form. It is the shell of insects.
+C Two kinds of glucose links: alpha in our food, beta in wood. Which one is a part of starch?
+Y Starch has two parts. Amylose is the straight chain, which winds into a spiral, and amylopectin is the branched one. Our enzymes cut the alpha links. The beta links of cellulose pass through as fiber.
+Z made of alpha-D-glucose monomers
+F amylose :: Alpha links make a coil. Beta links make a straight fiber.
+
+@ 17.9.11B Functional groups
+1 A carboxylic acid has a carbon with a double bond to one oxygen and an OH.
+2 An ether has an oxygen between two carbons, with single bonds only.
+3 An aldehyde has the double bond at the end of the chain, with a hydrogen.
+4 An amide has the double bond beside a nitrogen.
+C A carbon with a double bond to oxygen is called a carbonyl. Which one has only single bonds?
+Y The carbonyl is the most common group in organic chemistry. What stands next to it gives the family its name: H for an aldehyde, OH for an acid, N for an amide.
+Z contain a carbon double-bonded to an oxygen
+F carbonyls :: Three have the C=O. The ether has only single bonds.
+
+@ 12.8.21T Acids and bases
+W Aluminum in aluminum chloride has only six electrons. It wants a pair, so it is a Lewis acid.
+Y Carbon dioxide takes a pair from water or hydroxide at its carbon.
+Z A magnesium ion has empty orbitals and a charge of 2+. It pulls in lone pairs.
+C A Lewis acid accepts a pair of electrons. Which of these has a lone pair to give?
+Y The nitrogen in ammonia has a lone pair, so it gives. That makes it a Lewis base. The other three take a pair.
+Z not a Lewis acid
+F lewisab :: Ammonia gives the pair. The others take one.
+
+@ 12.8.21B Acids and bases
+1 Ethanol holds its hydrogen tightly. Its pK_a is about 16, weaker than water.
+2 Ethyl mercaptan has sulfur in place of the oxygen. The bond is weaker and the ion is larger, so its pK_a is about 10.6.
+3 Acetic acid shares the charge of its ion between two oxygens. Its pK_a is 4.8.
+C Mercaptan means an SH group. Look at the ion that is left: where is the negative charge most at ease?
+Y A strong acid leaves a calm ion. On one small oxygen the charge is crowded. On a large sulfur it spreads out, and in acetate it is shared by two oxygens.
+Z increasing order of their acidity
+F pkaline :: A lower pK_a means a stronger acid.
+
+@ 12.12.21T Polymers
+A block copolymer = block polymer = block = block copolymers = block polymers
+- random copolymer = random = statistical copolymer :: Random is the one that the question rules out.
+- alternating copolymer = alternating :: In an alternating copolymer the two take turns, one after the other. Here each comes in long runs.
+- graft copolymer = graft = branched :: In a graft copolymer, chains of one kind hang from the side of another.
+- homopolymer :: A homopolymer has only one kind of unit. This one has two, in long runs.
+C Think of building with toy bricks: ten red ones in a row, and then ten blue ones.
+Y Each long run behaves like its own plastic. In the soles of many shoes, hard runs hold soft rubbery runs together, so the material stretches and still melts for molding.
+Z continuous segments of single monomers
+F copolymers :: Random, alternating, and in long runs.
+
+@ 12.12.21B Colligative properties
+N 48 {12*2/0.5} u: atm = atmospheres = atmosphere
+- 24 {12*2} :: You doubled it. From 0.5 molar to 2 molar is a factor of 4.
+- 3 {12*0.5/2} :: More solute gives more pressure, not less.
+- 6 {12*0.5} :: You multiplied by the first concentration. Find how many times larger the new one is.
+C Osmotic pressure goes up in step with the concentration. How many times 0.5 is 2?
+Y The osmotic pressure is MRT, much like the pressure of a gas. At the same temperature, four times the concentration gives four times the pressure.
+S $\Pi = MRT \to \Pi_2 = 12\ \text{atm} \times \frac{2\ \text{M}}{0.5\ \text{M}} = 48\ \text{atm}$
+Z osmotic pressure
+F osmosis :: Water moves to the side with more solute until the column pushes back.
+
+@ 15.10.11T Gases
+A effusion = effuse = effusing
+- diffusion = diffuse = diffusing :: Diffusion is spreading through another gas. Leaking through a small hole has a different word.
+- osmosis :: Osmosis is water that moves through a membrane.
+- convection = evaporation = expansion = leak = leaking = leakage :: Particles slip through the hole one at a time. The word begins like the Latin for out.
+C It sounds like diffusion, but with the Latin prefix for out.
+Y Each particle that happens to hit the hole goes through. Light particles are faster and hit it more often, so a helium balloon shrinks sooner than one filled with air.
+Z escapes through a small opening
+F effuse :: Effusion: out through a hole. Diffusion: spreading in another gas.
+
+@ 15.10.11B Gases
+N 2√2 {Math.sqrt(32/4)}
+- 8 {32/4} :: That is the ratio of the masses. The speed goes with the square root.
+- 4 {16/4} :: Oxygen gas is O_2, with a mass of 32, and the speed goes with the square root.
+- 2 {Math.sqrt(16/4)} :: That is for single oxygen atoms. Oxygen gas is O_2, with a mass of 32.
+- 1/8 {4/32} :: Helium is lighter, so it is the faster one. Take the square root as well.
+- √2/4 {Math.sqrt(4/32)} :: That is upside down. Helium is lighter, so it is faster.
+- 1 {1} :: The kinetic energies are equal. The masses are not, so the speeds are not.
+C At the same temperature the kinetic energies are equal. How does the speed depend on the mass?
+Y The same energy in a lighter particle means more speed. Oxygen gas is 8 times as heavy as helium, so helium is faster by the square root of 8.
+S $\frac{v_{He}}{v_{O_2}} = \sqrt{\frac{32}{4}} = \sqrt{8} = 2\sqrt{2}$
+Z root-mean-square-speed
+
+@ 12.4.16T Gas laws
+W When the pressure goes up, the volume goes down. That graph is a curve, not a straight line.
+X Volume does not go with the square of the pressure. Double the pressure and the volume is halved.
+Z With the square, doubling the pressure would leave a quarter of the volume. It leaves half.
+C At a constant temperature, P times V stays the same. Solve that for V.
+Y V equals a constant times 1/P. Plot V against P and you get a curve. Plot it against 1/P and you get a straight line through zero.
+Z linearly related
+F boyle :: Against P it is a curve. Against 1/P it is a straight line.
+
+@ 12.4.16B Periodic trends
+W That does rise across a period, but for the same reason. It is another result, not the cause.
+Y Small, tightly held atoms are less polarizable. That falls across a period.
+Z That does tend to rise, but it is another result, not the cause.
+C Each step to the right adds a proton. The electrons that it adds go into the same shell. What do they feel?
+Y Electrons in the same shell hardly shield each other. So the outer electrons feel more of the nucleus with each step, and they are pulled in.
+Z atomic radius decreases across a period
+F zeffperiod :: One more proton each time, and the same shell drawn in.
+
+@ 14.10.1T Mass spectrometry
+W With equal chances, the mixtures come up more often than the pure ones.
+X The two in the middle are right to be larger, but count again: three places for the odd one out.
+Y The pattern must be the same from both ends, because the two isotopes are equally common.
+C One to two to one is two coins: two heads, one of each, two tails. Now toss three coins.
+Y The element has two isotopes, each half of the atoms, as bromine has. With three atoms there is one way to have all light, three ways for one heavy, three for two heavy and one for all heavy.
+S $(a+b)^2 = a^2+2ab+b^2 \qquad (a+b)^3 = a^3+3a^2b+3ab^2+b^3$
+Z triatomic instead of diatomic
+F isopattern :: Two atoms give 1 to 2 to 1. Three atoms give 1 to 3 to 3 to 1.
+
+@ 14.10.1B Organic reactions
+W Methanol has only single bonds. It would take a stronger reducing agent.
+X Ozone cuts the double bond, so no piece can have two carbons.
+Z Acetone has three carbons. Each piece of ethylene has one.
+C Ozone cuts the double bond in two and puts an oxygen on each end. How many carbons does each piece have?
+Y Ethylene is H_2C=CH_2. Cut it in the middle, put an oxygen on each half, and both halves are H_2C=O, formaldehyde. The mild reductive step stops the oxygen from going any further.
+Z ozonolysis of ethylene
+F ozone :: Cut the double bond and give each end an oxygen.
+
+@ 15.17.16T Vapor pressure
+X Fractional is a way to distill. It is not the name of a mixture.
+Y A peritectic is about solids and a melt: a solid and a liquid turn into another solid.
+Z A eutectic is the mixture with the lowest melting point. That is about freezing, not about vapor.
+C In Greek it means to boil without changing. Ethanol with 5% water is one.
+Y At this mixture the vapor has the same makeup as the liquid, so boiling cannot separate it any further. That is why distilling gives ethanol of 95% and no purer.
+Z deviates from Raoult's and Dalton's laws
+F azeotrope :: Where the two curves touch, the vapor is the same as the liquid.
+
+@ 15.17.16B Aromaticity
+1 4 is 4 times 1. That makes the ring anti-aromatic, like cyclobutadiene.
+2 10 is 4 times 2 plus 2. That is Hückel's number for an aromatic ring.
+3 16 is 4 times 4. That makes the ring anti-aromatic.
+C Aromatic rings have 4n + 2: 2, 6, 10, 14. Which numbers are 4n instead?
+Y With 4n + 2 electrons the lowest orbitals are just full, and the ring is extra stable. With 4n, two electrons are left alone in separate orbitals, and the ring is extra unstable.
+Z anti-aromatic
+F huckel :: Six electrons fill the low orbitals. Four leave two alone.
+
+@ 12.11.22T Naming ions
+A potassium tetracyanocuprate(II) = potassium tetracyanocuprate (II) = potassium tetracyanocuprate two = potassium tetracyanocuprate 2 = potassium tetracyanidocuprate(II) = potassium tetracyanidocuprate two
+? potassium tetracyanocuprate = potassium tetracyanidocuprate :: Give the charge of the copper as well.
+- potassium tetracyanocopper(II) = potassium tetracyanocopper two = potassium copper cyanide = potassium tetracyanocopper :: The complex is a negative ion, so the name of the metal ends in -ate, from the Latin cuprum.
+- potassium tetracyanocuprate(I) = potassium tetracyanocuprate one = potassium tetracyanocuprate (I) :: Two potassiums give 2+ and four cyanides take 4-. What must copper be?
+- dipotassium tetracyanocuprate(II) = dipotassium tetracyanocuprate two = dipotassium tetracyanocuprate :: The number of potassium ions is not said. It follows from the charges.
+C Name the potassium, then four cyano groups, then copper as an -ate, in Latin, with its charge.
+Y Two K^+ balance an ion with a charge of 2-. Four cyanides bring 4-, so copper is 2+. In a negative complex the metal ends in -ate: cuprate, ferrate, argentate.
+S $2(+1) + x + 4(-1) = 0 \to x = +2$
+Z K_{2}[Cu(CN)_{4}]
+F cuprate :: Four cyanides around the copper, and two potassium ions outside.
+
+@ 12.11.22B Molecular orbitals
+N 2.5 {(10-5)/2} also: 5/2 = 2 1/2
+- 5 {10-5} :: That is the difference. Two electrons make one bond, so divide by 2.
+- 7.5 {(10+5)/2} :: Antibonding electrons weaken the bond. Take them away.
+- 2 {10/5} :: Do not divide the two. Subtract, and then halve.
+- 3 {3} :: That would be N_2, with one antibonding electron fewer.
+C Take the antibonding electrons from the bonding ones, and remember that a bond is a pair.
+Y It is a bond between a double and a triple. Without the odd electron, NO^+ has a bond order of 3, the same as N_2 and CO.
+S $\frac{10-5}{2} = 2.5$
+Z bond order
+
+@ 17.14.9T Acids and bases
+X Potassium is the ion of a strong base and nitrate that of a strong acid. The solution is neutral.
+Y Cyanide is the ion of a weak acid. It takes H^+ from water, so the solution is basic.
+Z Fluoride is the ion of a weak acid, HF. The solution is slightly basic.
+C Which metal ion is small and has a large charge? It pulls on the water around it.
+Y Al^{3+} is small with a charge of 3+. It pulls the electrons of the water molecules around it so hard that one of them lets go of an H^+. Such a solution is about as sour as vinegar.
+S $\text{Al(H}_2\text{O)}_6^{3+} \to \text{Al(H}_2\text{O)}_5\text{OH}^{2+} + \text{H}^+$
+Z produce an acidic solution
+F alwater :: The small 3+ ion pulls on its water until an H^+ comes off.
+
+@ 17.14.9B Boiling points
+W Pentane has only dispersion forces. It boils at 36 degrees Celsius and comes over first.
+Y An ether has no OH, so its molecules cannot hydrogen bond to each other. It boils at 90 degrees Celsius.
+Z Pentanol has one OH for hydrogen bonds. It boils at 138 degrees Celsius.
+C Last over means the highest boiling point. Which molecule can make the most hydrogen bonds?
+Y Two acid molecules hold each other with two hydrogen bonds at once, and move as a pair. Pentanoic acid boils at 186 degrees Celsius.
+Z collected last based on boiling point
+F bp4acid :: The more hydrogen bonds, the higher the boiling point.
+
+@ 16.2.2T Vapor pressure
+A Clausius-Clapeyron = Clausius-Clapeyron equation = Clausius-Clapeyron relation = Clausius Clapeyron = Clapeyron
+- Raoult's law = Raoult = Raoult's :: Raoult's law is about the vapor pressure of a mixture. This is about temperature.
+- Arrhenius = Arrhenius equation :: That has the same shape, but it is about the rate of a reaction.
+- Henry's law = Henry = Dalton's law = Dalton :: That is about how much gas dissolves, or about adding pressures.
+- van't Hoff = van't Hoff equation = van 't Hoff equation :: That has the same shape, but it is about equilibrium constants.
+- ideal gas law = Boltzmann = Boltzmann distribution = Maxwell-Boltzmann :: The question asks for the equation for the vapor pressure of a liquid. It is named after two people.
+C It is named after two scientists, a German and a Frenchman, and both names begin with C.
+Y Plot the natural log of the vapor pressure against 1 over the temperature and you get a straight line. Its slope gives the heat of vaporization. A pressure cooker works by this curve: more pressure, and water boils hotter.
+S $\ln P = -\frac{\Delta H_{vap}}{R}\cdot\frac{1}{T} + C$
+Z varies exponentially with the reciprocal of temperature
+F clapeyron :: A curve against T, and a straight line against 1/T.
+
+@ 16.2.2B Oxidation states
+N 6 {4*2-2} also: +6
+- -2 {-2} :: That is the charge of the whole ion, or the state of sulfur in a sulfide.
+- 4 {3*2-2} :: That is sulfur in sulfite, with three oxygens. Sulfate has four.
+- 8 {4*2} :: The ion has a charge of 2-. Take that into account.
+- 2 {2} :: Four oxygens bring -8. What must sulfur be for a total of -2?
+C Sulfate is SO_4^{2-}, and each oxygen counts as -2.
+Y Four oxygens make -8. The ion as a whole is 2-, so sulfur is +6. It has given all six of its outer electrons, and it cannot be oxidized any further.
+S $x + 4(-2) = -2 \to x = +6$
+Z sulfate ion
+
+@ 12.15.20T Organic oxidations
+A aldehyde = aldehydes = an aldehyde = CHO
+- ketone = ketones :: A secondary alcohol gives a ketone. A primary alcohol has its OH at the end of the chain.
+- carbonyl = carbonyl group :: Which carbonyl? It is at the end of the chain.
+- ester = ether = alkene = acetal = acid = carboxylic acid :: The acid is the last stop. What lies halfway between the alcohol and the acid?
+- acetaldehyde = ethanal = formaldehyde :: That is the one from ethanol or methanol. Name the functional group.
+C Ethanol turns into it first, and it is the cause of a hangover. It has a carbonyl at the end of the chain.
+Y Each step takes two hydrogens away or puts an oxygen in: CH_2OH, then CHO, then COOH. From ethanol it is acetaldehyde, and from methanol it is formaldehyde, which is why methanol can blind.
+Z before oxidizing them to carboxylic acids
+F oxladder :: Alcohol, then aldehyde, then acid.
+
+@ 12.15.20B Metal complexes
+A cyanide = CN- = CN = cyano = cyanide ion
+- chlorine = chloride = Cl = Cl- :: Chloride makes the smallest gap, so its complex absorbs the longest wavelength.
+- fluorine = fluoride = F = F- :: Fluoride is a weak ligand, with a small gap and a long wavelength.
+- water = H2O = aqua :: Water is in the middle. One of the four splits the d orbitals far more.
+C Short wavelength means high energy, so the d orbitals must be split far apart. Which ligand is the strongest?
+Y Ligands can be put in order by how far they push the d orbitals apart: chloride, fluoride, water, and then cyanide far above. The larger the gap, the more energy the light must have, and the shorter its wavelength.
+Z absorbing the shortest wavelength light
+F spectrochem :: A larger gap takes light of a shorter wavelength.
+
+@ 15.1.12T Gas laws
+A Avogadro's law = Avogadro's principle = Avogadro = Avogadro's = Avogadro's hypothesis = Avogadro principle = Avogadro's Law
+- Avogadro's number = Avogadro number = Avogadro's constant = Avogadro constant :: That tells how many particles are in a mole. The question asks for the law about gases.
+- Boyle's law = Boyle's = Boyle :: Boyle's law is about pressure and volume. This one is about counting.
+- Charles's law = Charles' law = Charles = Gay-Lussac's law = Gay-Lussac :: That is about temperature. This one is about counting.
+- Dalton's law = Dalton = Dalton's law of partial pressures = Graham's law = Graham :: That is about mixtures or about speed. This one is about counting.
+- ideal gas law = ideal gas equation :: It follows from this law, but the statement itself has the name of an Italian.
+C A mole is counted with this person's number.
+Y It does not matter which gas it is. At the same temperature and pressure, a liter of hydrogen holds as many molecules as a liter of carbon dioxide. That is why the gases in a reaction combine in simple ratios of volume.
+Z equal volumes of gasses
+F avogadrolaw :: Different gases, the same number of particles.
+
+@ 15.1.12B Electron configurations
+M 2s ; 2p
+- 3s :: That is where sodium keeps its last electron, and that is the one it lost.
+- 1s :: That is the lowest level. Which level is the highest that still has electrons?
+C Sodium has 11 electrons and Na^+ has 10. Which noble gas does it look like?
+Y Na^+ has the configuration of neon: 1s^2 2s^2 2p^6. The highest level that is filled is n = 2, and it holds eight electrons in two kinds of orbital.
+Z highest energy level electrons
+F naion :: Sodium loses its 3s electron. Level 2 is then the highest.
+
+@ 15.14.10T Isomers
+A geometric isomers = geometric = cis/trans isomers = cis-trans isomers = cis trans isomers = geometrical isomers = cis and trans isomers = cis-trans = E/Z isomers = EZ isomers = geometric isomerism = cis and trans = cis/trans
+~ stereoisomers = stereoisomer = diastereomers :: These are stereoisomers, but so are mirror images. Which kind is about a double bond?
+- enantiomers = optical isomers = enantiomer = mirror images :: Enantiomers are mirror images. These two are not.
+- structural isomers = constitutional isomers = positional isomers :: In structural isomers the atoms are joined in a different order. Here the order is the same.
+- conformers = conformational isomers = conformations = rotamers :: Conformers change by turning a single bond. A double bond does not turn.
+C One has both groups on the same side, and the other has them across. What is the word for the pair?
+Y A double bond cannot turn, because its pi bond would have to break. So the groups stay on the same side, cis, or on opposite sides, trans, and the two are different compounds with different boiling points.
+Z orientations of substituents about a double bond
+F cistrans :: The same side or opposite sides. The double bond does not turn.
+
+@ 15.14.10B Diffusion
+W That is for something that speeds up steadily, like a falling ball.
+X That is for something with a constant velocity. These molecules turn at every collision, and the average displacement is zero.
+Y The square of the distance grows with time itself, not with its square root.
+C A random walk: the steps to the left cancel the steps to the right. So square the distances before you average them.
+Y After random steps the average displacement is zero, but the average of its square grows in step with time. So to go twice as far takes four times as long. That is why diffusion is quick across a cell and slow across a room.
+S $\langle x^2 \rangle = 2Dt$
+Z result in a straight line
+F randomwalk :: Each path wanders. The average of the square rises in a straight line.

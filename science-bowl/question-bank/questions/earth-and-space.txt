@@ -1006,3 +1006,488 @@ C Pangaea was there when the first dinosaurs appeared. When was that?
 Y Pangaea came together about 335 million years ago and began to break up about 200 million years ago, in the time of the early dinosaurs. The opening Atlantic split it.
 Z Pangaea intact
 F pangaea :: Pangaea lasted from about 335 to 200 million years ago.
+
+@ 14.9.4T Ocean chemistry
+A carbonic acid = H_2CO_3 = dihydrogen carbonate
+- bicarbonate = bicarbonate ion = hydrogen carbonate = HCO_3^- = hydrogencarbonate :: That comes next, when the acid gives up a hydrogen ion. It has a charge, and the question asks for something neutral.
+- carbonate = carbonate ion = CO_3^2- :: That has a charge of 2-. The question asks for something neutral.
+- hydronium = hydrogen ion = H^+ = H_3O^+ = proton :: Those come from the acid, and they have a charge. What is the acid itself?
+- carbon monoxide = carbon dioxide :: That is a gas. What do carbon dioxide and water make together?
+C Add the atoms of water to CO_2. The same acid is in soda.
+Y Most of it soon splits into bicarbonate and a hydrogen ion. That is why the ocean gets more acidic as carbon dioxide in the air rises.
+S $\text{CO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{CO}_3 \rightleftharpoons \text{H}^+ + \text{HCO}_3^-$
+Z neutral acidic species
+F oceanacid :: From the air to the acid, and then to ions.
+
+@ 14.9.4B Atmosphere
+1 At the ITCZ the Sun heats the ground most. Warm air rises and leaves low pressure behind.
+2 At about 30 degrees the air sinks again. That makes high pressure, light winds and many deserts.
+3 At the polar front warm air is pushed up over cold air. Rising air means low pressure.
+C Rising air leaves low pressure at the ground, and sinking air makes high pressure. Where does the air rise?
+Y The air rises at the equator and near 60 degrees, where it is cloudy and wet. It sinks near 30 degrees and at the poles, where it is dry.
+Z typically at low atmospheric pressures
+F pressurebelts :: Rising air at 0 and 60 degrees, sinking air at 30 and at the pole.
+
+@ 16.3.16T Telescopes
+W The focal lengths set the magnification. A larger blur is still a blur.
+X The eyepiece only enlarges the image. It cannot add detail that the objective did not catch.
+Y The index decides how strongly the lens bends light, and so its focal length.
+C Light waves spread out when they pass through an opening. What makes them spread less?
+Y Light spreads out at the edge of the lens or mirror, and a wider opening makes a smaller spot. That is why the largest telescopes are more than 8 meters across. A wide one also gathers more light, so that faint stars can be seen.
+S $\theta = 1.22\,\frac{\lambda}{D}$
+Z resolving power
+F twostars :: The same two stars, seen through a small telescope and a large one.
+
+@ 16.3.16B Mars
+A hematite = haematite = Fe_2O_3 = iron(III) oxide = iron oxide hematite
+? iron oxide = rust = iron :: That is right, but the question asks for the mineral. What is it called?
+- magnetite = goethite = limonite = pyrite :: That is another iron mineral. This one is the main ore of iron, and red as a powder.
+- olivine = quartz = silica = gypsum = calcite = jarosite = basalt :: The mineral is an oxide of iron. Think of the colour of Mars.
+C It is an oxide of iron, and as a powder it is red. The name comes from the Greek word for blood.
+Y The rover Opportunity found them in 2004. On Earth such little balls grow in rock that is soaked with water, so they are a sign that water once ran there. The dust of the same mineral makes Mars red.
+Z sometimes called blueberries
+
+@ 14.8.8T Saturn
+W There is a little dust in them, but the rings are very bright. Dust would make them dark.
+Y Metal would be heavy and dull. The density of the ring pieces is close to that of water.
+Z Hydrogen gas would spread out and drift away. The rings are made of solid pieces.
+C The rings are far from the Sun, and they shine very brightly.
+Y More than nine tenths of the material is frozen water, in pieces from the size of a grain to that of a house. It is clean, so it throws back most of the sunlight. The rings are hundreds of thousands of kilometers across and only tens of meters thick.
+Z Saturn's rings are primarily composed
+
+@ 14.8.8B Telescopes
+N 270 {90/(1/3)} u: times = x = power
+- 30 {90/3} :: That is for an eyepiece of 3 centimeters. Dividing by one third is the same as multiplying by 3.
+- 89.67 {90-1/3} round :: Divide the two focal lengths. Do not subtract them.
+- 90 {90} :: That is the focal length of the objective. Divide it by that of the eyepiece.
+C Divide the focal length of the objective by that of the eyepiece.
+Y A long objective makes a large image, and a short eyepiece lets you look at it from very close.
+S $M = \frac{f_o}{f_e} = \frac{90\ \text{cm}}{\frac{1}{3}\ \text{cm}} = 270$
+Z magnifying power
+F teleray :: The long focal length divided by the short one.
+
+@ 17.10.14T Minerals
+A gypsum = hydrated calcium sulfate = calcium sulfate dihydrate = selenite
+~ anhydrite :: That is calcium sulfate too, but without water in it. From a brine pool at the surface the kind with water usually comes first.
+- halite = salt = rock salt = sodium chloride = sylvite :: That is sodium chloride. The pool in the question holds calcium and sulfate.
+- calcite = limestone = aragonite = dolomite :: That is a carbonate. The pool in the question holds sulfate.
+- barite :: That is barium sulfate. Here the metal is calcium.
+C It is calcium sulfate with water in its crystals. Drywall is made of it.
+Y Its crystals hold two water molecules for each calcium. When sea water dries up, calcite comes out first, then this mineral, and then halite. White Sands in New Mexico is a desert of it.
+S $\text{Ca}^{2+} + \text{SO}_4^{2-} + 2\,\text{H}_2\text{O} \to \text{CaSO}_4\cdot 2\text{H}_2\text{O}$
+Z sulfate and calcium
+F brinepool :: As a pool dries up, one mineral after another comes out.
+
+@ 17.10.14B Greenhouse gases
+A nitrous oxide = N_2O = dinitrogen monoxide = laughing gas = dinitrogen oxide = nitrogen(I) oxide
+- nitric oxide = NO = nitrogen monoxide :: That one is made on the way too, but it does not hold back heat in the same way and soon reacts. This gas has two nitrogen atoms.
+- nitrogen dioxide = NO_2 = nitrogen oxide = nitrate = nitrite :: That is a brown gas in smog, or an ion. The greenhouse gas has two nitrogen atoms and one oxygen.
+- nitrogen = N_2 = nitrogen gas :: That is the usual end product. It is not a greenhouse gas.
+- methane = carbon dioxide = CO_2 = CH_4 = ammonia :: Denitrification starts with nitrate, so the gas holds nitrogen and oxygen.
+C Dentists use it to calm people. It has two nitrogen atoms.
+Y Without oxygen, bacteria breathe nitrate. If the work is not finished, this gas gets out instead of plain nitrogen. A kilogram of it warms the Earth about 270 times as much as a kilogram of carbon dioxide does. Much of it comes from fields with fertilizer.
+S $\text{NO}_3^- \to \text{NO}_2^- \to \text{NO} \to \text{N}_2\text{O} \to \text{N}_2$
+Z potent greenhouse gas
+F denitrif :: Bacteria take the oxygen from nitrate, one step after another.
+
+@ 15.11.21T Sedimentary rocks
+A diagenesis = diagenetic changes = diagenetic processes = diagenetic alteration
+~ lithification :: That is the part that turns loose sediment into rock. The question asks for all of the changes together.
+- cementation = compaction :: That is one of the changes. The question asks for all of them together.
+- metamorphism = metamorphosis = metamorphic :: That takes more heat and pressure than sediment gets near the surface.
+- weathering = erosion = deposition = sedimentation :: That happens before the sediment is laid down or while it is.
+C It ends in -genesis, a word for how something comes to be.
+Y It includes the squeezing, the cement that grows between the grains, and new minerals. It goes on at low temperatures, below about 200 degrees Celsius. With more heat and pressure it becomes metamorphism.
+Z after it has been deposited
+F diagen :: Loose grains are squeezed together, and then cement grows between them.
+
+@ 15.11.21B Minerals
+1 Gold, copper, sulfur and diamond are minerals, and each is only one element.
+2 A mineral forms in nature. A crystal grown in a factory does not count.
+3 Diamond and graphite are pure carbon, and calcite is calcium carbonate. All are minerals.
+C Think of gold and of diamond. Which statements do they break?
+Y A mineral is a natural solid with a crystal structure and a definite composition, usually made without living things. One element is enough, and carbon is allowed.
+Z must be true for a substance to be considered
+
+@ 15.6.13T Volcanoes
+A shield = shield volcanoes = shield volcano = shields
+- cinder cone = cinder = cinder cones = scoria cone :: Those are small and steep, from lava that is thrown out in bits. On Venus the thick air holds that back.
+- composite = stratovolcano = strato = composite volcano = stratovolcanoes :: Those need sticky lava with a lot of gas, mostly from plates that dive under one another. Venus has no plates like that.
+- caldera = lava dome = dome = pancake dome = fissure :: Venus has some of those, but most of its volcanoes are broad and gently sloping.
+C They are broad with gentle slopes, like the volcanoes of Hawaii.
+Y Runny basalt flows far before it hardens, so the mountain is wide and low. Venus has no moving plates, so the volcanoes stay above their source for a long time. More than a thousand large ones are known.
+Z Venus are predominantly
+F shieldvol :: Runny lava makes a wide, low mountain. Sticky lava makes a steep one.
+
+@ 15.6.13B Nebulae
+A H II region = H-two region = H2 region = HII region = H two region = H II = HII = H-two = H II regions = emission nebula
+? nebula = ionized region :: Which kind of nebula? The name begins with H, for hydrogen.
+- H I region = HI region = H one region = H1 region :: In that one the hydrogen is not ionized. The Roman numeral goes up by one when the electron is gone.
+- planetary nebula = supernova remnant :: That is gas thrown out by an old star. This gas is lit up by hot young stars.
+- molecular cloud = dark nebula = reflection nebula = Stromgren sphere = plasma :: That is something else. The name here begins with H for hydrogen, and has a Roman numeral.
+C The name is a letter for hydrogen and a Roman numeral. The numeral II means that one electron is gone.
+Y A star that is hot enough gives off ultraviolet light that tears the electrons from hydrogen. When they come back, the gas glows red. The Orion Nebula is one, and new stars are born in it.
+Z ionized due to energy
+F hiiregion :: A hot star ionizes the hydrogen around it.
+
+@ 15.15.7T Early atmosphere
+A oxygen = O_2 = dioxygen = oxygen gas = molecular oxygen = free oxygen
+- nitrogen = N_2 :: Nitrogen has been there from very early on.
+- carbon dioxide = CO_2 = methane = CH_4 :: The early air had much more of that than today.
+- ozone = O_3 :: Ozone is made from this gas, so it came at the same time. Which gas had to be there first?
+- argon = hydrogen = helium = water vapor :: The question is about a gas that living things began to make.
+C Living things made it. Cyanobacteria were the first.
+Y Cyanobacteria gave it off for a long time, but iron in the sea and gases from volcanoes used it up. When those ran short it built up in the air. The bands of rust in old rocks tell the story.
+Z until about 2.4 billion years ago
+F goe :: Oxygen in the air through time.
+
+@ 15.15.7B Mass extinctions
+A Permian = end-Permian = Permian-Triassic = Permo-Triassic = P-T = the Great Dying = Permian extinction = end Permian = Permian-Triassic extinction = Late Permian = P-Tr
+- Cretaceous = end-Cretaceous = K-T = K-Pg = Cretaceous-Tertiary = Cretaceous-Paleogene = KT :: That one ended the dinosaurs, but about three quarters of species died. An earlier one was worse.
+- Triassic = Triassic-Jurassic = end-Triassic :: That one came 50 million years later, and it was smaller.
+- Ordovician = Devonian = Late Devonian = Ordovician-Silurian :: That was one of the five large ones, but not the worst.
+- Holocene = Anthropocene = sixth extinction :: That one is going on now. It has not come close to the worst in the past.
+C It came 252 million years ago, before the first dinosaurs. It ended a period and an era.
+Y About nine out of ten species in the sea died out. The cause was most likely huge lava flows in Siberia, which heated the climate and took oxygen from the sea. It is called the Great Dying. The trilobites came to their end then.
+Z percentage decrease in global diversity
+F bigfive :: The share of species lost in the five great extinctions.
+
+@ 14.14.17T Rivers
+W Radial streams run away from a high point, such as a volcano, in all directions.
+X That pattern looks like the branches of a tree. It forms where the rock is the same everywhere and has no cracks to follow.
+Z That is not a drainage pattern on bedrock. A delta forms where a river meets still water.
+C Joints are cracks in the rock. They often cross at right angles. What does water do with a crack?
+Y Water follows the weak lines. Two sets of cracks that cross make streams with right-angled bends, like streets in a city.
+Z bedrock that is highly jointed
+F drainage :: Three patterns of streams, seen from above.
+
+@ 14.14.17B Soils
+W Hardly any plants grow in a desert, so there is little to build such a soil from. Desert soils are aridisols.
+Y Under needle trees the soil is mostly a spodosol, bleached by acid. Bogs lie in that forest, but the soil belongs to the bog.
+Z Where it is only fairly moist, dead plants rot. Grasslands there have mollisols.
+C Histos is the Greek word for tissue. This soil is made mostly of dead plants. Where do they not rot?
+Y In water that stands still there is no oxygen, so dead plants pile up faster than they rot. The soil is mostly organic matter. When it is dried it can burn, and with time and pressure it turns into coal.
+Z histosols
+F peatbog :: Dead moss piles up under water that holds no oxygen.
+
+@ 16.5.9T Relative dating
+W That is not about age. The size of a mineral does not say which rock came first. And with a higher grade, minerals usually grow.
+X That is true, but it is the principle of cross-cutting relationships.
+Y A porphyroblast grows in the solid rock while it is changed. So it is younger than the material around it.
+C An inclusion is a piece of one rock inside another. Which one had to be there first?
+Y A piece of rock that floats in magma had to be solid already. The raisin is older than the cake. Xenolith means foreign stone.
+Z principle of inclusions
+F xenolith :: The pieces were solid before the magma closed around them.
+
+@ 16.5.9B Deserts
+W Wind takes sediment away from them. It does not put it on top.
+Y There is plenty of wind higher up. What it does not carry there is sand.
+Z Yardangs are carved by wind in dry places, not by water.
+C What does the tool of the wind weigh? How high can it be lifted?
+Y Sand grains are too heavy to fly. They hop along, mostly in the lowest meter. So the wind grinds away the foot of the rock and leaves the top wider.
+Z narrower at their base
+F yardang :: The grains hop low, so the foot is worn away first.
+
+@ 12.12.7T Carbon cycle
+W The ocean gets more acidic when there is more carbon dioxide. Burial takes carbon out of the air and the sea.
+Y Less carbon dioxide holds back less heat, so the surface would cool.
+Z Upwelling is driven by winds. It can lead to burial, but burial does not drive it.
+C Photosynthesis makes sugar and a gas. When the sugar is buried, nothing uses up the gas. Which gas?
+Y A plant that rots or is eaten uses up as much oxygen as it made. A plant that is buried leaves its oxygen in the air. In the coal swamps 300 million years ago, oxygen may have reached 30% of the air, and dragonflies were as large as gulls.
+S $\text{CO}_2 + \text{H}_2\text{O} \to \text{CH}_2\text{O} + \text{O}_2$
+Z organic carbon burial
+F burial :: The carbon is buried, and its oxygen stays in the air.
+
+@ 12.12.7B Valleys
+1 A glacier fills its whole valley and grinds the sides as well. That makes a U.
+2 A young river cuts straight down, and the sides slide in. That makes a V.
+3 A small side glacier cuts less deeply than the main one, so its valley is left hanging high on the wall.
+C One letter is for ice and the other one is for water. Which is which?
+Y When the ice melts, a stream from the hanging valley falls down the wall of the main one. Yosemite is famous for such waterfalls. The first two statements have the letters the wrong way around.
+Z valley formation
+F valleys :: A river cuts a V. Ice carves a U and leaves side valleys hanging.
+
+@ 12.9.15T Minerals
+W Quartz is 7 on the Mohs scale. It scratches glass, but one of the others is harder.
+X Calcite is only 3. A copper coin scratches it.
+Y Halite is table salt. It is about 2.5, as soft as a fingernail.
+C Put them on the Mohs scale. Which one is a gemstone just below ruby?
+Y On the Mohs scale halite is 2.5, calcite 3, quartz 7 and topaz 8. Only corundum, which is ruby and sapphire, and diamond are harder among the ten. A mineral scratches everything below it.
+Z scratch all of the others
+F mohs :: The ten minerals of the Mohs scale.
+
+@ 12.9.15B Igneous rocks
+X Diabase is a basalt that cooled a little more slowly, in cracks near the surface.
+Y Anorthosite is almost all feldspar. The bright parts of the Moon are made of it.
+Z Amphibolite is a metamorphic rock. It forms in the crust.
+C It is named after a town in South Africa with a famous diamond mine.
+Y It shoots up from more than 150 kilometers down, fast enough that the diamonds do not turn into graphite on the way. It leaves a pipe shaped like a carrot.
+Z economically important source of diamonds
+F kimpipe :: The pipe brings diamonds up from deep in the mantle.
+
+@ 12.2.11T Earthquakes
+A focus = hypocenter = hypocentre = the focus = foci = earthquake focus
+- epicenter = epicentre :: The epicenter is the point on the surface straight above it. The question asks for the place inside the Earth.
+- fault = fault plane = fault line = rupture :: The fault is the whole crack. The question asks for the point where the slip begins.
+- seismic center = origin = source = magma chamber :: There is a special term. It is also used for the point where a lens brings light together.
+C It is straight below the epicenter. A camera has to find one too.
+Y The rock begins to slip there, and the waves spread out from it. The other name, hypocenter, means the centre below. Most lie in the upper 70 kilometers, but some are as deep as 700.
+Z point of origin within the Earth
+F focusepi :: The focus is in the rock. The epicenter is straight above it.
+
+@ 12.2.11B Earth's layers
+A Moho = Mohorovicic discontinuity = Mohorovicic = Moho discontinuity = Mohorovičić = Mohorovicic boundary = the Moho
+- Gutenberg discontinuity = Gutenberg :: That one lies between the mantle and the core, 2,900 kilometers down.
+- Lehmann discontinuity = Lehmann :: That one lies between the outer core and the inner core.
+- Conrad discontinuity = Conrad :: That one lies inside the crust of the continents.
+- lithosphere = asthenosphere = low velocity zone = lithosphere-asthenosphere boundary = LAB :: That divides stiff rock from soft rock. The crust and the mantle are divided by the kind of rock.
+C It is named after a scientist from Croatia. The short form has four letters.
+Y Andrija Mohorovicic saw in 1909 that some waves from an earthquake arrived too early. They had taken a longer way through faster rock below. The boundary is about 7 kilometers under the sea floor and about 35 under the continents.
+Z P-wave velocity jumps
+F moho :: The speed of P waves jumps at the bottom of the crust.
+
+@ 13.3.23T Venus
+A Venus
+- Mars :: Mars has names such as Hellas and Tharsis. Ishtar is a goddess of love.
+- Moon = the Moon = Mercury = Titan = Europa = Io :: Terra means land. Ishtar is a goddess of love, and that points to a planet.
+- Earth :: The name means the land of Ishtar, a goddess of love. Which planet is named after another one?
+C Ishtar was the goddess of love in Babylon. Who was she in Rome?
+Y Almost everything on this planet is named after women and goddesses. Ishtar Terra is a high land about as large as Australia, with Maxwell Montes, the highest mountains there. Radar has to look through the clouds to see it.
+Z Ishtar Terra
+
+@ 13.3.23B Stars
+A Polaris = North Star = Alpha Ursae Minoris = the North Star = Pole Star = alpha UMi = northern star
+- Sirius :: Sirius is the brightest star in the sky, but its declination is -17 degrees.
+- Vega = Thuban :: That one was or will be the pole star at another time, because the Earth's axis wobbles.
+- Ursa Minor = Little Dipper = Big Dipper = Ursa Major :: That is a constellation. The question asks for one star.
+- Betelgeuse = Rigel = Arcturus = Capella = Deneb = Altair :: The declination is 89 degrees. Which star is right next to the pole?
+C A declination of 90 degrees is straight above the North Pole.
+Y It stands less than one degree from the pole of the sky, so it hardly moves while all the other stars circle around it. Its height above the horizon is your latitude.
+Z celestial sphere coordinates
+F polarstar :: All the stars circle around the pole, and this one stands almost on it.
+
+@ 16.2.9T Stars
+W Giants have left the stage of burning hydrogen in the core. A small star can become a very bright giant.
+X Supergiants are bright for their mass, and the rule does not fit them.
+Y White dwarfs burn nothing. They only cool down, so their light depends on their age.
+C The rule holds for stars that burn hydrogen in the core, like the Sun. What are they called?
+Y A heavier star has a hotter core and burns much faster. Twice the mass gives about 11 times the light. So heavy stars live short lives.
+S $\frac{L}{L_{\text{Sun}}} = \left(\frac{M}{M_{\text{Sun}}}\right)^{3.5} \qquad 2^{3.5} = 11$
+Z proportional to mass to the 3.5 power
+F masslum :: On log axes the main sequence is a straight line.
+
+@ 16.2.9B Earth's motion
+A nutation = nutations = nutate
+- precession = axial precession :: Precession is the slow, large circle of the axis, once in 26,000 years. The question asks for the small nodding on top of it.
+- libration :: Libration is the rocking that lets us see a little more than half of the Moon.
+- obliquity = eccentricity = Milankovitch cycles = wobble = Chandler wobble = perturbation = axial tilt :: That is another change. This one is a small nodding on top of precession.
+C It comes from the Latin word for nodding.
+Y The Earth's axis draws a circle in 26,000 years, and on the way it nods a little, once every 18.6 years. The Moon does it, because its orbit is tilted and slowly turns. James Bradley announced it in 1748.
+Z rate of precession
+F nutation :: Small nods on top of the large circle.
+
+@ 17.15.9T Star clusters
+X An open cluster is young and loose. Its stars drift apart after some hundred million years.
+Y In the spiral arms new stars are born. That is why they look blue and bright.
+Z A dark nebula is a cloud of cold gas and dust. Stars may be born in it.
+C One of these is a ball of several hundred thousand stars, far from the disk of the galaxy.
+Y These balls of stars formed 11 to 13 billion years ago, when the galaxy was young. All of their heavy, blue stars have died, so they look yellow and red. They hold hardly any gas to make new stars.
+Z oldest stars
+F milkyway :: The globular clusters stand in the halo around the disk.
+
+@ 17.15.9B Giant planets
+W They are 15 times as heavy as the Earth and very cold. They hold on even to hydrogen, which is much lighter.
+Y They are colder and get less sunlight than Jupiter, so less ammonia is broken up there.
+Z Far from the Sun there was plenty of ammonia ice. Jupiter could not take it from planets so far away.
+C Uranus and Neptune are much farther from the Sun. What happens to ammonia when it gets cold?
+Y At the cloud tops it is about -200 degrees Celsius. In such cold ammonia is ice, and it sinks out of sight. The gas that is left at the top is methane, which stays a gas in more cold. It takes away red light, so the two planets look blue.
+Z little gaseous ammonia
+F icegiants :: The farther from the Sun, the colder: at Uranus ammonia is frozen.
+
+@ 12.6.14T Earth's core
+X Chondrites are the building material of the whole Earth. They are mostly silicates.
+Y Stony meteorites are like the mantle and the crust, mostly silicates.
+Z Achondrites are stony too. They are like basalt from the crust of a small world.
+C The core is metal. Which of these is metal?
+Y Both are iron with some nickel. Iron meteorites are pieces from the cores of small worlds that broke apart, so they show us what our own core is like. We cannot reach it.
+Z similar in composition
+F meteorcore :: A small world that broke up: its core gave the iron meteorites.
+
+@ 12.6.14B Star distances
+N 10 {3.26/0.333} round u: light years = light-years = ly = light year
+- 3 {1/0.333} round :: That is in parsecs. One parsec is 3.26 light years.
+- 1 {0.333*3.26} round :: The distance is 1 divided by the parallax. A small angle means a far star.
+C One divided by the parallax gives the distance in parsecs. How many light years are in a parsec?
+Y A parsec is the distance at which a star has a parallax of one arcsecond. This star was the first to have its distance measured, by Friedrich Bessel in 1838. Better measurements give a parallax of 0.286 and a distance of 11.4 light years.
+S $d = \frac{1}{0.333} = 3.0\ \text{pc} \times \frac{3.26\ \text{ly}}{1\ \text{pc}} = 9.8 \approx 10\ \text{ly}$
+Z parallax angle of 0.333 arcseconds
+F parallax61 :: Half a year apart, the star seems to stand in two places.
+
+@ 12.16.13T Meteorites
+W Achondrites come from a world that melted, so they have no little balls any more.
+Y Iron meteorites come from the core of a world that melted and sorted itself.
+Z Pallasites are green crystals in metal, from a world that melted and sorted itself.
+C The particles are called chondrules. Which name holds that word?
+Y They were never melted as a whole, so they still have the mix of the cloud from which the planets formed. The little balls were drops of molten rock that froze in space 4.6 billion years ago.
+Z undifferentiated, spherical particles
+F chondrule :: Little balls of once molten rock, packed in dust.
+
+@ 12.16.13B Mercury
+N 3/2 {3/2} also: 3:2 = 3 to 2 = three to two = 1 1/2 = 1.5 = 3-2
+- 2/3 {2/3} :: That is upside down. Spin comes first: three turns for two trips around the Sun.
+- 1 {1} also: 1:1 :: That is the Moon, which always shows us the same face. People thought so about this planet until 1965.
+C It turns three times. How many times does it go around the Sun in that time?
+Y Its day of 59 Earth days is exactly two thirds of its year of 88. From one noon to the next takes two of its years. Radar showed this in 1965.
+S $\frac{88\ \text{days}}{58.6\ \text{days}} = 1.50 = \frac{3}{2}$
+Z spin-to-orbit resonance
+F mercspin :: Two trips around the Sun, and three turns.
+
+@ 15.1.11T The Moon
+W The Moon's rock is too much like the Earth's for that. A captured body would be different.
+Y The Moon formed some 50 million years or more after the Earth, from the pieces of a great collision.
+Z The Moon is small and has cooled down. Its crust is one piece and does not move.
+C Ganymede is larger than our Moon, but how large is it next to Jupiter?
+Y The Moon is about a quarter as wide as the Earth. Ganymede, the largest moon of all, is only 4% as wide as Jupiter. Charon is half as wide as Pluto, but Pluto is a dwarf planet.
+S $\frac{3475}{12{,}742} = 0.27 \qquad \frac{5268}{139{,}820} = 0.04$
+Z about Earth's Moon is true
+F moonsize :: Each planet with its largest moon, at one scale for each pair.
+
+@ 15.1.11B Giant planets
+1 Saturn is the lightest for its size, about 0.7 grams per cubic centimeter. It would float in water.
+2 Jupiter is made of the same gases, but its gravity squeezes them more: 1.3 grams per cubic centimeter.
+3 Neptune has much more water, ammonia and rock in it: 1.6 grams per cubic centimeter.
+C One would float in water. And one is an ice giant, with less light gas.
+Y Saturn and Jupiter are mostly hydrogen and helium, and Jupiter has three times the mass to press them together. Neptune is mostly made of heavier stuff.
+Z increasing average density
+F planetdens :: Average density of the planets, with water for comparison.
+
+@ 17.2.17T Tides
+A neap = neap tide = neaps = neap tides
+- spring = spring tide = spring tides = king tide :: Spring tides come when the Sun and the Moon pull along one line, at new and full moon.
+- low = low tide = ebb = ebb tide :: That happens twice each day. The question asks for the name of the tide at the quarter moon.
+- high = high tide = flood tide = flood :: That happens twice each day. The question asks for the name of the tide at the quarter moon.
+- diurnal = semidiurnal = mixed = slack = slack tide :: That tells how many tides there are in a day. The question is about the Sun and the Moon.
+C The pulls work against each other, so the difference between high and low is small.
+Y At the first and last quarter moon the Sun pulls water to the places where the Moon makes low tide. High tide is not so high and low tide is not so low. It comes twice a month.
+Z at right angles to each other
+F neaptide :: At a quarter moon the two pulls work against each other.
+
+@ 17.2.17B Winds
+W The westerlies blow between 30 and 60 degrees.
+X The Coriolis effect turns all of the winds. It is not a wind belt.
+Z Those are on the other side of the equator, in the south. Winds are named for where they come from.
+C Air flows to the equator and is turned to the right. Where does it seem to come from?
+Y Air sinks at 30 degrees and flows back to the equator along the ground. In the north the turning Earth bends it to the right, so it comes from the northeast. Sailing ships used these winds to cross to America.
+Z between 0 degrees and 30 degrees North latitude
+F windbelts :: Winds near the ground, north and south of the equator.
+
+@ 14.8.5T Earth's core
+W That is true. S waves do not pass through the outer core, so it is liquid.
+X That is true. It gets hotter all the way to the centre, to about 5,500 degrees Celsius.
+Z That is true. The inner core is solid and has fewer light elements in it.
+C You are looking for the false one. A magnetic field needs metal that flows.
+Y The field comes from the liquid iron of the outer core, which flows in great rolls and carries electric currents. The inner core is solid. It helps only by giving off heat as it grows.
+Z statements regarding Earth's core
+F geodynamo :: The liquid iron of the outer core flows, and that makes the field.
+
+@ 14.8.5B Mass wasting
+1 Creep is so slow that you cannot see it, about a centimeter a year. It makes fences and trees lean.
+2 A slump slides down along a curved surface in hours or days.
+3 A falling rock is there in seconds.
+C Which one takes years, which one takes hours, and which one takes seconds?
+Y What matters is the water, the slope and how loose the ground is. Creep is slow, but it moves the most ground of all, because it goes on everywhere.
+Z increasing rate of movement
+F masswaste :: Creep, slump and rock fall.
+
+@ 17.7.7T Light in the sea
+X Yellow goes deeper than red, to about 50 meters.
+Y Blue goes deepest of all, more than 200 meters. That is why the deep sea looks blue.
+Z Violet is scattered more than blue, but it still goes much deeper than red.
+C What colour is missing in pictures from under water?
+Y Water takes up long waves first. Below about 10 meters a red fish looks black, because no red light is left to bounce off it. Many animals in the deep sea are red for that reason.
+Z shallowest penetration
+F lightdepth :: How deep each colour goes in clear sea water.
+
+@ 17.7.7B Plate margins
+W At a convergent boundary there are earthquakes and volcanoes. That is an active margin, like the west coast of South America.
+X The margin began at a divergent boundary, but the ridge is far away now, in the middle of the ocean.
+Y At a transform boundary the plates slide past each other with earthquakes, as in California.
+C Think of the east coast of the United States. Is there a plate boundary?
+Y The continent and the sea floor beside it belong to the same plate, so nothing slides. There are few earthquakes and no volcanoes, and thick sediment builds a wide shelf. The edge of the North American plate is in the middle of the Atlantic.
+Z passive continental margin
+F passive :: The edge of the continent is not the edge of the plate.
+
+@ 13.3.2T The Sun
+A comets = comet = sungrazing comets = Kreutz comets
+- asteroids = asteroid = meteors = meteoroids = meteor = meteorites :: These have long tails and come from the far edge of the solar system.
+- planets = moons = solar flares = sunspots = prominences = stars = satellites :: These come from far away, fly close by the Sun, and often do not live through it.
+C They have tails.
+Y They dive to within a million kilometers or so of the Sun, and many of them boil away. The SOHO observatory has found thousands. Most are pieces of one huge comet that broke up long ago.
+Z spot sungrazers
+F sungrazer :: A long, thin orbit that almost touches the Sun.
+
+@ 13.3.2B Constellations
+N 13 {12+1} u: constellations = constellation
+- 12 {12} :: Those are the signs of the zodiac. The Sun also passes through Ophiuchus, for 18 days in December.
+- 88 {88} :: That is the number of all constellations in the sky.
+- 14 {14} :: You have one too many. There are the twelve of the zodiac and Ophiuchus.
+- 24 {24} :: That is the number of hours of right ascension.
+C There are 12 signs of the zodiac, but the Sun passes through one more.
+Y The borders of the constellations were fixed in 1930, and one leg of Ophiuchus, the man with the snake, stands on the path of the Sun, between Scorpius and Sagittarius. Astrology leaves it out.
+Z ecliptic
+F ecliptic13 :: The path of the Sun and the 13 constellations on it.
+
+@ 17.4.6T Ocean currents
+W Deep currents are slow and driven by cold, salty water. The Gulf Stream is at the surface and fast.
+X On the eastern side of an ocean the currents are wide, slow and cold, like the California Current.
+Y A transverse current runs east and west, across the ocean.
+C On which side of the Atlantic is Florida?
+Y The turning of the Earth crowds the water against the western side of each ocean, so the current there is narrow, deep and fast. The Gulf Stream carries warm water from Florida to the north, more than all the rivers of the world together.
+Z Gulf Stream
+F westcurrent :: Fast and narrow in the west, slow and wide in the east.
+
+@ 17.4.6B Minerals
+1 Gold leaves a yellow streak. Pyrite leaves a dark, greenish black one.
+2 Gold is about four times as dense, 19 grams per cubic centimeter against 5.
+3 Gold is soft, about 2.5 to 3. Pyrite is 6 to 6.5 and scratches glass.
+C Scratch them, weigh them and rub them on a tile. Would they do the same in any of the tests?
+Y Pyrite is called fool's gold because of its colour, but the colour is the only thing they share. Gold is a metal and can be beaten flat, while pyrite is iron and sulfur and breaks.
+Z distinguish gold from pyrite
+F foolsgold :: The same colour, but everything else is different.
+
+@ 13.3.10T Geologic time
+W The Devonian is a period, the age of fishes, in the Paleozoic.
+X The Jurassic is a period, in the middle of the time of the dinosaurs.
+Y The Paleogene is a period, the first one after the dinosaurs.
+C Three of these are periods. One is longer and holds several periods.
+Y The Cenozoic is an era, the last 66 million years. It holds three periods: the Paleogene, the Neogene and the Quaternary. The endings help: Paleozoic, Mesozoic and Cenozoic are the eras.
+Z NOT a geologic period
+F erasperiods :: Eras are made of periods.
+
+@ 13.3.10B Soils
+W The A horizon is the topsoil. Water washes clay out of it.
+X The E horizon is where clay and iron have been washed out. E is for eluviation.
+Z The C horizon is broken rock below the soil. Little gets that far.
+C Water carries clay down from above. In which layer does it stop?
+Y Rain washes fine clay and iron out of the A and E horizons, and they collect in B, the subsoil. That is why it is often red and sticky.
+Z clay transported from overlying horizons
+F soilprofile :: Clay is washed out above and collects in B.
+
+@ 12.9.7T Star light
+X Twice the temperature gives 16 times the flux.
+Y Four times the temperature gives 256 times the flux.
+Z That would be 16 to the fourth power, more than 65,000 times the flux.
+C The flux goes with the fourth power of the temperature. What number to the fourth power is 4?
+Y The square root of 2, to the fourth power, is 2 times 2. So a star that is only 41% hotter sends out four times the light from each square meter.
+S $4^{1/4} = \sqrt{2} = 1.41$
+Z flux from a star quadruples
+F flux4 :: The flux rises with the fourth power of the temperature.
+
+@ 12.9.7B Exoplanets
+W Then the planet covers part of the star, and the system is at its darkest.
+X Then the star hides the planet, so only the light of the star is left.
+Y Then the planet is on our side of the star, and we see its night side.
+C The planet shines like our Moon, with the star's light. When is it full?
+Y Just before it goes behind the star, almost the whole day side of the planet faces us, like a full moon. It adds its light to that of the star. When it passes behind, the brightness drops a little, and from that drop astronomers find out how bright and hot the planet is.
+Z will the star-planet system appear brightest
+F exophase :: The planet has phases. It is almost full just before it goes behind the star.

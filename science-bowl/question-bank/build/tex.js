@@ -5,7 +5,7 @@
  *
  * A copy of the AP midterm review's tex.js, extended with what the Science Bowl steps need:
  *   {} as an empty base (nuclear prescripts), \sqrt[3]{}, \hat{}, \bar{}, \int, \ell, | |, \sin \cos \tan \arctan,
- *   \pi \Omega \lambda \theta \mu \nu \varepsilon \Phi \Lambda \tau \omega \eta \rho \sigma, \binom{}{}, \overline{}, \cosh, \ldots
+ *   \pi \Omega \lambda \theta \mu \nu \varepsilon \Phi \Lambda \tau \omega \eta \rho \sigma, \binom{}{}, \overline{}, \cosh, \ldots, \infty, \langle, \rangle
  * Anything unknown throws, so the build stops on a typo.
  */
 'use strict';
@@ -15,8 +15,8 @@ function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const OPS = { '=': '=', '+': '+', '-': '−', '(': '(', ')': ')', '[': '[', ']': ']', ':': ':', ',': ',', '/': '/', ';': ';',
   '<': '<', '>': '>', '?': '?', '|': '|', "'": '′', '!': '!' };
 const CMDS = { times: '×', approx: '≈', rightarrow: '→', to: '→', leftarrow: '←', div: '÷', cdot: '·',
-  rightleftharpoons: '⇌', propto: '∝', neq: '≠', le: '≤', ge: '≥', lt: '<', gt: '>', uparrow: '↑', downarrow: '↓', pm: '±', int: '∫', ldots: '…' };
-const GREEK = { alpha: 'α', beta: 'β', chi: 'χ', Delta: 'Δ', Sigma: 'Σ', pi: 'π', Omega: 'Ω', lambda: 'λ', theta: 'θ', mu: 'μ',
+  rightleftharpoons: '⇌', propto: '∝', neq: '≠', le: '≤', ge: '≥', lt: '<', gt: '>', uparrow: '↑', downarrow: '↓', pm: '±', int: '∫', ldots: '…', infty: '∞', langle: '⟨', rangle: '⟩', perp: '⊥', cap: '∩', angle: '∠' };
+const GREEK = { alpha: 'α', beta: 'β', chi: 'χ', Pi: 'Π', phi: 'φ', Delta: 'Δ', Sigma: 'Σ', pi: 'π', Omega: 'Ω', lambda: 'λ', theta: 'θ', mu: 'μ',
   nu: 'ν', varepsilon: 'ε', Phi: 'Φ', gamma: 'γ', ell: 'ℓ', Lambda: 'Λ',
   tau: 'τ', omega: 'ω', eta: 'η', rho: 'ρ', sigma: 'σ' };
 const FUNCS = { log: 'log', ln: 'ln', sin: 'sin', cos: 'cos', tan: 'tan', arctan: 'arctan', cosh: 'cosh' };

@@ -1,6 +1,6 @@
 # Science Bowl question bank
 
-600 high school questions (50 toss-up and bonus pairs in each of the six categories) from the U.S. Department of Energy's National Science Bowl
+900 high school questions (75 toss-up and bonus pairs in each of the six categories) from the U.S. Department of Energy's National Science Bowl
 sample questions, 2018 to 2022, with feedback written for the practice activity. The Office of Science says that its site's materials are in the public domain and
 asks to be acknowledged; its logo is not used.
 
@@ -43,14 +43,15 @@ F codon :: caption                                        the picture (src/js/fi
 
 A number is computed, never typed: `N 1440 {0.8*30*60} u: m = meters`, and so is a wrong one: `- 24 {0.8*30} :: You multiplied by 30 ...`. Options: `round`, `sci`,
 `tol 0.02`, `also:` and `alt:`. A multiple choice question has a line for each wrong letter (`W`, `X`, `Y`, `Z`), written before the clue. A
-numbered list has a reason for each item (`1`, `2`, ...). `M` is an answer in several parts (`MO` when the order counts) and `E` an expression.
+numbered list has a reason for each item (`1`, `2`, ...). `M` is an answer in several parts (`MO` when the order counts; a part may be an equation, `x=4/3`) and `E` an
+expression: in x and y, with π, √ or e, a + bi, or a vector in i, j and k. In an answer line, braces are a calculation.
 Markup: `CO_2`, `10^{-3}`. No em dashes.
 
 ## Adding questions
 
 Pick pairs from `raw/`, work each answer yourself before writing its feedback, and add the pair to the category's file. New questions get the next numbers in
 `serials.json`, so students' saves keep working. The validator checks the wording against `raw/`, that every accepted answer is accepted and every expected
-wrong one refused, and that both questions of a pair are there. It also expects 50 pairs in each category: change that number when a batch is added.
+wrong one refused, and that both questions of a pair are there. It also expects 75 pairs in each category: change that number when a batch is added.
 Then run `node build/lookalikes.js`, which finds real words that look like the new answers, and add typed answers with their verdicts to the package's `tools/judge-cases.js`.
 
 **Left out because the official answer is wrong or can be argued** (worked again in December 2026): 12.14.4B, 12.14.10B, 13.4.10B, 13.16.13B, 14.9.12T, 14.11.2B, 14.11.9B, 14.12.6B,
@@ -60,10 +61,19 @@ The second batch added: 12.4.10B (fluorine-18 has spin too), 12.5.18T (gaseous d
 than the Carnot value), 14.13.6B (Lagrange points solve the restricted problem), 16.5.3T (carbon and oxygen), 16.10.4B (not sustained in a brown dwarf), 15.15.1B (the E class is brighter), 15.10.3T (dated by newer
 antibody drugs), 15.17.15B, 14.10.2T and B (a fifth opsin), 12.14.13T and B (potassium channels are open at +40 mV).
 
+The third batch added: 15.5.23B (it calls humans and chimpanzees polyphyletic; they are monophyletic), 13.16.12T (vasopressin is made in the hypothalamus), 14.13.19B (Gurdon did get frogs), 17.2.6B (ten
+layers of iron are about 2 nm, not 20), 17.5.15T (maternal effect genes fit too), 17.8.7B (the season of root pressure), 13.15.23B (whether hagfish have vertebrae is debated), 16.4.3B (the limiting factor varies), 15.12.17B (not
+all of the upper mantle is brittle), 12.8.17T (16 is the official answer, and 8 is refused), 17.8.6T (the full Lorentz force), 12.14.8B (the sign of the potential change), 16.3.3B (H₂S is held mostly by dispersion), 12.4.15B (barium fits too),
+12.16.16T (polymer cells are organic cells), 12.11.13T and 12.13.11T (a head-on collision and no friction are not stated),
+12.1.11B (a concentration cell that has evened out no longer runs), 12.1.23B (charcoal is nearly all carbon), 12.6.7B (that experiment has searched for axions as well), 14.10.19T (a magnetic field hardly moves the electrons
+either) and B (a secondary chloride with hydroxide mostly eliminates), 14.12.11B (whether the bonds in a cobalt complex count as covalent), 15.11.12T (functional groups are not measured directly either), 17.5.18T (the most common
+lipids of plants are the galactolipids of their leaves) and 17.8.4B (large areas are easier with perovskites too).
+
 In 17.6.12T the script lost a square root (the
 answer is 21√3), so its page has to be read by eye. The other questions of these sets have not been checked.
 
 ## Repairs to the wording
 
-16 small slips, made by the files or by reading them with a script, are repaired in `build/fixes.js`: stray spaces inside a word or a formula (17.3.5T, 12.8.4T, 12.8.16B, 14.12.19B, 15.10.21T, 15.13.11T, 15.14.6T, 16.4.18T),
-a stray bracket (16.7.9B, 12.10.8T), lost subscripts (15.10.15B), a full stop or semicolon (12.16.2B, 16.3.10B), "Phosphorous" (12.7.4T), "Procession of the equinox" (12.1.8T) and "occurring in inside" (14.7.3T).
+20 small slips, made by the files or by reading them with a script, are repaired in `build/fixes.js`: stray spaces inside a word or a formula (17.3.5T, 12.8.4T, 12.8.16B, 14.12.19B, 15.10.21T, 15.13.11T, 15.14.6T, 16.4.18T,
+17.12.6B, 15.17.16B, 15.4.7T),
+a stray bracket (16.7.9B, 12.10.8T), lost subscripts (15.10.15B), a full stop or semicolon (12.16.2B, 16.3.10B), "Phosphorous" (12.7.4T), "Procession of the equinox" (12.1.8T) and "occurring in inside" (14.7.3T). In 15.5.12B "more than two pairs of each chromosome" is asked as "more than two copies": polyploid cells have more than two sets.

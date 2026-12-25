@@ -735,4 +735,476 @@ module.exports = `
 15.15.6B|god particle|close
 17.2.18B|H2|right
 17.2.18B|oxygen|wrong
+12.9.22T|the dive reflex|right
+12.9.22T|diving response|right
+12.17.5B|suprachiasmatic nucleus|right
+12.17.5B|superchiasmatic nucleus|right
+12.17.5B|pineal gland|wrong
+14.7.23T|xray crystallography|right
+14.7.23T|x ray diffraction|right
+14.7.23T|electron microscopy|wrong
+14.7.23B|comensalism|right
+14.7.23B|mutualism|wrong
+14.7.23B|parasitism|wrong
+12.5.16T|glial cells|right
+12.5.16T|neuroglia|right
+12.5.16T|neurons|wrong
+12.5.16B|antheridium|right
+12.5.16B|archegonia|wrong
+12.5.16B|anther|wrong
+15.17.19T|eusociality|right
+15.17.19T|eu-social|right
+15.9.5T|joint|right
+15.9.5T|synovial joints|right
+15.9.5T|muscles|wrong
+17.8.13T|Ca2+|right
+17.8.13T|calcium ions|right
+17.8.13T|potassium|wrong
+16.7.5T|fungus|right
+16.7.5T|Protista|wrong
+17.6.8T|murein|right
+17.6.8T|peptidoglycans|right
+17.6.8T|cellulose|wrong
+17.13.3T|sclerenchima|right
+17.13.3T|collenchyma|wrong
+17.13.3T|parenchyma|wrong
+12.4.6B|11-cis-retinal|right
+12.4.6B|rhodopsin|wrong
+12.4.6B|retinol|close
+17.15.13T|aldosteron|right
+17.15.13T|ADH|wrong
+15.2.8B|met|right
+15.2.8B|formylmethionine|wrong
+15.2.8B|AUG|wrong
+17.12.6T|ribozymes|right
+17.12.6T|ribosome|wrong
+15.1.22T|adaptive radiation|right
+15.1.22T|allopatric speciation|wrong
+15.1.22B|aposematism|right
+15.1.22B|camouflage|wrong
+15.12.13T|oxaloacetic acid|right
+15.12.13T|citrate|wrong
+15.16.20T|aestivation|right
+15.16.20T|hibernation|wrong
+15.16.20B|north america|right
+15.16.20B|south america|wrong
+14.10.22T|1/16|form
+14.10.22T|6.25%|right
+14.10.22T|25|wrong
+14.10.22B|sugar|form
+14.10.22B|fructose|wrong
+16.10.8T|kinetochore|right
+16.10.8T|centrioles|wrong
+14.9.22T|ethanal|right
+14.9.22T|ethanol|wrong
+14.9.22T|acetyl coa|wrong
+14.9.22B|cis|right
+14.9.22B|Z|right
+14.9.22B|trans|wrong
+13.2.22T|totipotency|right
+13.2.22T|pluripotent|wrong
+13.2.22B|oviparity|right
+13.2.22B|viviparous|wrong
+15.6.6T|the cell wall|right
+15.6.6T|cell membrane|wrong
+12.13.19T|multiple fruit|right
+12.13.19T|aggregate|wrong
+16.9.10T|6|right
+16.9.10T|hexadentate|right
+16.9.10T|4|wrong
+16.9.10B|nitro benzene|right
+16.9.10B|TNT|wrong
+13.3.4T|saturated hydrocarbon|right
+13.3.4T|alkane|right
+13.3.4T|unsaturated|wrong
+13.3.4B|P4O6|right
+13.3.4B|p4o6|right
+13.3.4B|P2O3|wrong
+13.3.4B|tetraphosphorus hexoxide|right
+13.3.4B|P4O10|wrong
+16.8.5T|activation energy|right
+16.8.5T|Ea|right
+16.8.5T|energy|close
+16.8.5B|three|right
+16.8.5B|5|wrong
+15.15.3T|collision|right
+15.15.3T|kinetic molecular theory|wrong
+13.3.22T|electrophiles|right
+13.3.22T|nucleophile|wrong
+13.3.22T|Lewis acid|right
+15.4.9T|n|right
+15.4.9T|principal quantum number|right
+15.4.9T|principle|right
+15.4.9T|angular momentum|wrong
+15.4.9B|6|right
+16.4.10T|-273|right
+16.4.10T|-273 C|right
+16.4.10T|273|wrong
+16.4.10T|0 K|wrong
+16.4.10T|-273.15|form
+15.16.13B|2-methylbut-2-ene|right
+15.16.13B|2 methyl 2 butene|right
+15.16.13B|2-methyl-1-butene|wrong
+14.11.8T|C6H12|right
+14.11.8T|c6h12|right
+14.11.8T|cyclohexane|form
+14.11.8T|C6H14|wrong
+14.12.21B|3.7|right
+14.12.21B|3.7 kj/mol|right
+14.12.21B|3741|wrong
+14.12.21B|3.74|form
+12.12.21T|block copolymer|right
+12.12.21T|block|right
+12.12.21T|random|wrong
+12.12.21T|alternating|wrong
+12.12.21B|48 atm|right
+12.12.21B|3|wrong
+15.10.11T|effusion|right
+15.10.11T|diffusion|wrong
+15.10.11B|2 root 2|right
+15.10.11B|sqrt 8|form
+15.10.11B|2.83|form
+15.10.11B|8|wrong
+12.11.22T|potassium tetracyanocuprate(II)|right
+12.11.22T|potassium tetracyanocuprate 2|right
+12.11.22T|potassium tetracyanocuprate two|right
+12.11.22T|potassium tetracyanocuprate|form
+12.11.22T|potassium tetracyanocuprate (I)|wrong
+12.11.22T|potassium copper cyanide|wrong
+12.11.22B|2.5|right
+12.11.22B|5/2|right
+12.11.22B|2|wrong
+16.2.2T|clausius clapeyron equation|right
+16.2.2T|Clausius Claperon|right
+16.2.2T|Arrhenius|wrong
+16.2.2B|+6|right
+16.2.2B|6+|right
+16.2.2B|six|right
+16.2.2B|-2|wrong
+12.15.20T|aldehydes|right
+12.15.20T|ketone|wrong
+12.15.20B|CN-|right
+12.15.20B|cyanide ion|right
+12.15.20B|chloride|wrong
+15.1.12T|avogadros law|right
+15.1.12T|Avogadro's hypothesis|right
+15.1.12T|Avogadro's number|wrong
+15.1.12T|Boyle's law|wrong
+15.1.12B|2s 2p|right
+15.1.12B|2p and 2s|right
+15.1.12B|3s|wrong
+15.1.12B|2p|wrong
+15.14.10T|cis-trans|right
+15.14.10T|geometric|right
+15.14.10T|E/Z isomers|right
+15.14.10T|enantiomers|wrong
+14.10.22T|.0625|form
+17.3.4B|360|right
+17.3.4B|360 coulombs|right
+17.3.4B|0.1|wrong
+16.9.8T|photons|right
+16.9.8T|x-ray|right
+16.9.8T|electron|wrong
+16.9.8B|16/9|right
+16.9.8B|1.78|form
+16.9.8B|1 7/9|right
+16.9.8B|9/16|wrong
+15.16.16B|.27|right
+15.16.16B|270 microcoulombs|wrong
+15.16.16B|2.7|wrong
+17.12.11B|4 amps|right
+17.12.11B|80|wrong
+15.8.14T|pi/2|right
+15.8.14T|pi over 2 seconds|right
+15.8.14T|1.57|form
+15.8.14T|half pi|right
+15.8.14B|2|right
+15.8.14B|it doubles|form
+12.17.19T|bulk modulus|right
+12.17.19T|youngs modulus|wrong
+15.1.3T|moment of inertia|right
+15.1.3T|rotational inertia|right
+15.1.3T|inertia|wrong
+12.2.2T|weak nuclear force|right
+12.2.2T|the weak interaction|right
+12.2.2T|strong|wrong
+12.2.2B|sqrt 3|right
+12.2.2B|root 3 to 1|right
+12.2.2B|1.73|form
+17.2.8B|0|right
+17.2.8B|zero degrees|right
+17.2.8B|8|wrong
+16.1.15B|4 m/s|right
+16.1.15B|16|wrong
+15.9.10B|8|right
+15.9.10B|8.6|wrong
+15.9.10B|54|wrong
+13.2.20B|72 N/m|right
+15.8.8T|torque|right
+15.8.8T|force|wrong
+15.8.8B|10,000 newtons|right
+15.8.8B|10^4|right
+15.8.8B|ten thousand|right
+12.9.6T|inductance|right
+12.9.6T|induction|wrong
+12.9.6T|capacitance|wrong
+12.9.6B|square root of 2|right
+12.9.6B|1.41|form
+12.9.6B|2|wrong
+12.12.22T|W+|right
+12.12.22T|w plus boson|right
+12.12.22T|W boson|form
+12.12.22T|W-|wrong
+12.12.22T|w minus|wrong
+12.12.22T|Z boson|wrong
+12.12.22T|positive W boson|right
+12.12.22B|20,000|right
+12.12.22B|20 km|form
+12.12.22B|2 x 10^4 m|form
+13.1.17B|16%|right
+13.1.17B|0.16|wrong
+13.1.17B|16 percent|right
+16.2.6T|eddy currents|right
+16.2.6T|eddies|right
+16.2.6T|induced current|form
+16.2.6B|root 2|right
+16.2.6B|1.41|form
+12.7.16T|1080 newtons|right
+12.7.16B|108 J|right
+12.5.7T|difraction|right
+12.5.7T|refraction|wrong
+12.5.7B|the top quark|right
+12.5.7B|bottom|wrong
+15.6.15T|magnetic field|right
+15.6.15T|electric|wrong
+12.8.7T|zero|right
+12.8.7T|0 V/m|right
+12.8.7B|12/13|right
+12.8.7B|.923|form
+12.8.7B|9|wrong
+16.8.9B|10|right
+16.8.9B|10.2|form
+16.8.9B|10.2 eV|form
+17.2.2T|1|right
+17.2.2T|1 to 1|right
+17.2.2T|1/3|wrong
+17.2.2B|120,000 W|right
+17.2.2B|120 kW|right
+17.2.2B|1.2 x 10^5|form
+16.10.6T|5 root 2|right
+16.10.6T|sqrt(50)|form
+16.10.6T|7.07|form
+16.10.6B|(11, 4)|right
+16.10.6B|x=11, y=4|right
+16.10.6B|(4, 11)|wrong
+16.10.6B|11,4|right
+16.10.6B|(-9, -12)|wrong
+13.15.4B|22|right
+16.9.13T|81|right
+16.9.13T|-81|wrong
+16.9.13B|1/3|right
+16.9.13B|one third|right
+16.9.13B|33%|form
+17.15.17B|.49|right
+17.15.17B|0.4894|form
+14.12.16T|(0, -13)|right
+14.12.16T|-13|right
+14.12.16B|37/55|right
+14.12.16B|18/55|wrong
+15.11.22T|102 degrees|right
+15.11.22B|3/7|right
+15.11.22B|0.43|form
+14.14.19T|ten|right
+14.14.19B|8,970|right
+13.4.23T|sqrt46|right
+13.4.23T|6.78|form
+13.4.23B|-2, -5|right
+13.4.23B|-5 and -2|right
+13.4.23B|-2, -5, 5|wrong
+13.4.23B|-2|wrong
+13.4.23B|x=-2 or x=-5|right
+13.16.19T|33|right
+13.16.19T|three three|right
+13.16.19T|three-three|right
+13.16.19T|33 base 7|right
+13.16.19T|24|wrong
+13.16.19B|-i+3k|right
+13.16.19B|3k - i|right
+13.16.19B|(-1, 0, 3)|right
+13.16.19B|i - 3k|wrong
+13.16.19B|negative i plus 3 k|right
+13.16.19B|2|wrong
+15.4.11T|3/13|right
+15.4.11T|12/52|form
+15.4.11B|x=4/3, x=-4/3, y=4/3|right
+15.4.11B|x = ±4/3 and y = 4/3|right
+15.4.11B|y = 4/3|wrong
+15.4.11B|x=±4/3, y=0|wrong
+13.2.5B|12.9|right
+13.2.5B|129/10|right
+13.6.3T|root 85|right
+13.6.3T|85|wrong
+13.6.3B|75|right
+12.13.22T|-11|right
+12.13.22T|11|wrong
+12.13.22B|6pi - 9sqrt3|right
+12.13.22B|6 pi minus 9 root 3|right
+12.13.22B|3.26|form
+12.13.22B|6pi|wrong
+12.13.22B|3(2pi - 3 sqrt 3)|form
+12.1.20T|x^2|right
+12.1.20T|x squared|right
+12.1.20T|x²|right
+12.1.20T|x^0.96|wrong
+12.1.20T|2x|wrong
+12.1.20B|360|right
+17.15.5T|90|right
+17.15.5B|455|right
+17.12.16T|9|right
+17.12.16B|5|right
+13.4.8B|1/3|right
+12.17.10T|105|right
+12.17.10B|14/15|right
+12.17.10B|0.933|form
+17.11.15T|ENE|right
+17.11.15T|east north east|right
+17.11.15T|east-northeast|right
+17.11.15T|NNE|wrong
+17.11.15T|north-northeast|wrong
+17.11.15T|northeast|wrong
+17.11.15T|east-southeast|wrong
+17.11.15B|6e-4|right
+17.11.15B|6e - 4|right
+17.11.15B|12.3|form
+17.11.15B|6e|wrong
+15.2.3T|$729|right
+15.2.3T|700|wrong
+12.11.19T|7i|right
+12.11.19T|0+7i|right
+12.11.19T|-7i|wrong
+12.11.19B|1/36|right
+12.11.19B|1/36 cm/s|right
+12.11.19B|0.028|form
+13.15.9T|14|right
+13.15.9B|thursday|right
+13.15.9B|Wednesday|wrong
+17.9.8B|22|right
+13.17.2T|52|right
+13.17.2B|2470|right
+13.17.20T|5|right
+13.17.20T|77|wrong
+13.17.20B|-6|right
+14.9.4T|H2CO3|right
+14.9.4T|bicarbonate|wrong
+14.9.4T|carbonic|close
+16.3.16B|hematite|right
+16.3.16B|iron oxide|form
+14.8.8B|270x|right
+14.8.8B|270 times|right
+17.10.14T|gypsum|right
+17.10.14T|calcite|wrong
+17.10.14T|calcium sulfate|form
+17.10.14B|N2O|right
+17.10.14B|nitric oxide|wrong
+17.10.14B|NO2|wrong
+15.11.21T|diagensis|right
+15.11.21T|lithification|close
+15.6.13T|shield volcano|right
+15.6.13B|HII region|right
+15.6.13B|H 2 region|right
+15.6.13B|H two|right
+15.6.13B|HI region|wrong
+15.6.13B|nebula|form
+15.15.7T|O2|right
+15.15.7T|carbon dioxide|wrong
+15.15.7B|permian triassic|right
+15.15.7B|the great dying|right
+15.15.7B|cretaceous|wrong
+12.2.11T|hypocenter|right
+12.2.11T|epicenter|wrong
+12.2.11B|mohorovicic|right
+12.2.11B|the moho|right
+12.2.11B|Gutenberg|wrong
+13.3.23T|venus|right
+13.3.23B|the north star|right
+13.3.23B|Vega|wrong
+16.2.9B|nutation|right
+16.2.9B|precession|wrong
+12.6.14B|10|right
+12.6.14B|3|wrong
+12.16.13B|3:2|right
+12.16.13B|3 to 2|right
+12.16.13B|2 to 3|wrong
+12.16.13B|3/2|right
+17.2.17T|neap|right
+17.2.17T|spring|wrong
+13.3.2T|a comet|right
+13.3.2T|asteroids|wrong
+13.3.2B|13|right
+13.3.2B|12|wrong
+14.9.16B|proton proton chain|right
+14.9.16B|p-p chain|right
+14.9.16B|CNO cycle|wrong
+16.7.14T|rayleigh|right
+16.7.14T|raleigh|right
+16.7.14T|Mie|wrong
+16.7.14B|bacillus|right
+16.7.14B|Bacillus anthracis|wrong
+16.7.14B|clostridium|wrong
+12.8.3B|an electron|right
+12.8.3B|neutrino|wrong
+12.8.18B|tumor suppressor genes|right
+12.8.18B|oncogenes|wrong
+16.7.8T|Cd|right
+16.7.8T|mercury|wrong
+16.7.8B|diamond|right
+14.8.18T|nitrogen|right
+14.8.18T|boron|wrong
+12.10.4T|electron, muon, tau|right
+12.10.4T|tau, electron and muon|right
+12.10.4T|electron, muon, tauon|right
+12.10.4T|electron and muon|wrong
+12.10.4B|ferroelectric|right
+12.10.4B|ferromagnetism|wrong
+12.10.4B|piezoelectricity|wrong
+12.2.9T|oscillations|right
+12.2.9T|neutrino oscillation|right
+12.2.9T|decay|wrong
+15.6.3T|radiative|right
+15.6.3T|convection|wrong
+15.6.3B|TATA|right
+15.6.3B|tata box|right
+15.6.3B|promoter|wrong
+12.15.18T|bismuth|right
+12.15.18T|tin|wrong
+15.8.15T|resistance|right
+15.8.15T|reactance|wrong
+15.8.15B|the kidneys|right
+15.8.15B|liver|wrong
+17.15.10B|hidden layers|right
+17.15.10B|deep|wrong
+17.7.14T|two|right
+17.7.14T|3|wrong
+17.7.14B|dynamo|right
+17.7.14B|geodynamo|right
+17.8.10T|smetic|right
+17.8.10T|nematic|wrong
+15.7.9T|electrons|right
+15.7.9B|T-Tauri stars|right
+15.7.9B|protostars|wrong
+13.6.7B|dark matter|right
+13.6.7B|dark energy|wrong
+15.5.12B|tetraploid|right
+15.5.12B|aneuploidy|wrong
+12.14.15T|MOFs|right
+12.14.15T|metal organic framework|right
+12.14.15T|zeolites|wrong
+12.14.15B|H. pylori|right
+12.14.15B|helicobacter pilori|right
+12.14.15B|E. coli|wrong
+17.14.11T|glycolysis|right
+17.14.11T|krebs cycle|wrong
+17.14.11B|FDG|right
+17.14.11B|sugar|form
+17.14.11B|glucose|right
 `.trim().split('\n').map((l) => l.split('|'));

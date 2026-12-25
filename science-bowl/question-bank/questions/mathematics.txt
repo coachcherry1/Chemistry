@@ -1115,3 +1115,562 @@ S $\sqrt{15^2 + 7^2} = \sqrt{274} = 16.6 \approx 17$
 S $\sqrt{15^2 - 7^2} = \sqrt{176} = 13.3 \approx 13$
 Z possible lengths of the third side
 F twotri :: Fifteen can be the hypotenuse, or it can be a leg.
+
+@ 16.10.6T Complex numbers
+N 5√2 {5*Math.sqrt(2)}
+- 50 {50} :: That is the square of the absolute value. Take the root.
+- √10 {Math.sqrt(10)} :: That is only the first number. Multiply it by the absolute value of the second one.
+- √5 {Math.sqrt(5)} :: That is only the second number. Multiply it by the absolute value of the first one.
+- 10 {10} :: The product is 5 + 5i. Its distance from zero is not the sum of the two parts.
+C The absolute value of a product is the product of the absolute values. What are they?
+Y You do not need to multiply the numbers out. The absolute value is the distance from zero: the root of 10 for the first number and the root of 5 for the second. Together that is the root of 50.
+S $|1+3i|\,|2-i| = \sqrt{10}\,\sqrt{5} = \sqrt{50} = 5\sqrt{2}$
+Z absolute value of the product
+F cxabs :: The absolute value is the distance from zero.
+
+@ 16.10.6B Geometry
+MO 11 {1+(6+4)} ; 4 {-4-(-7-1)} vars: x y
+- (-9, -12) = -9 and -12 :: That is a counterclockwise turn. Turn the other way.
+- (6, 7) = 6 and 7 :: That is a turn about the origin. The centre is at (1, -4).
+- (10, 8) = 10 and 8 :: That is measured from the centre. Add the centre back: 1 to x and -4 to y.
+- (9, -14) = 9 and -14 :: That is half a turn. The question asks for a quarter turn.
+C Measure from the centre: the point is 8 to the left and 10 up. After a quarter turn clockwise, up becomes right. What does left become?
+Y Take the centre away, turn, and put the centre back. A quarter turn clockwise sends (a, b) to (b, -a): here (-8, 10) goes to (10, 8), and then the centre is added.
+S $(-7-1,\ 6+4) = (-8, 10) \to (10, 8) \to (10+1,\ 8-4) = (11, 4)$
+Z rotated about the point
+F rotpoint :: A quarter turn clockwise about (1, -4).
+
+@ 13.15.4T Logic
+X An implication is false in only one case: when A is true and B is false. Here B is true.
+Y If A is false, the statement promises nothing, so it is not broken. It counts as true.
+Z If A is true and B is true, the promise is kept. It is true then as well.
+C "If A, then B" is a promise. When is it broken? Can that happen when B is true?
+Y The promise is broken only when A is true and B is false. With B true that cannot happen, so A does not matter.
+Z regarding the statement
+F implies :: The only false line is the one with A true and B false.
+
+@ 13.15.4B Geometry
+N 22 {Math.floor(179/8)}
+- 23 {23} :: With B at 22.5 degrees, C would be zero. And 22.5 is not a whole number.
+- 25 {25} :: A and B together are 8 times B, not 7 times B.
+- 179 {179} :: A has to be 7 times B, so that C is 180 minus 8 times B.
+- 21 {21} :: Check the largest one. With B at 22 degrees, A is 154 and C is 4.
+C Together A and B are 8 times B. How large can B be before nothing is left for C?
+Y C is 180 minus 8 times B, and it has to be more than zero. So B can be any whole number from 1 to 22, and each one gives another C.
+S $C = 180 - 8B > 0 \to B < 22.5$
+Z How many possible degree measures
+
+@ 16.9.13T Powers and roots
+N 81 {3**4}
+- -81 {-81} :: The fourth power of a negative number is positive.
+- -36 {-27*4/3} :: That is 4/3 times the number. The question asks for a power.
+- 9 {9} :: That is the 2/3 power. Take the cube root, and then the fourth power.
+- 27 {27} :: Take the cube root first. It is a smaller number.
+- 12 {12} :: The fourth power is 3 times 3 times 3 times 3.
+C The 3 below the line is a root and the 4 above it is a power. Take the root first.
+Y Take the root first, while the numbers are small. The cube root of -27 is -3, and an even power takes the minus sign away.
+S $(-27)^{4/3} = \left(\sqrt[3]{-27}\right)^4 = (-3)^4 = 81$
+Z power of –27
+
+@ 16.9.13B Probability
+N 1/3 {(1/4)/(1-1/4)}
+- 1/4 {1/4} :: That is only for one flip each. They could both need two, or three, and so on.
+- 1/2 {1/2} :: One of them can need more flips than the other in many ways. The three cases, fewer, the same, more, are not half and half.
+- 4/3 {4/3} :: A probability cannot be more than 1. The first term of the sum is 1/4, not 1.
+- 5/16 {1/4+1/16} :: That is for one or two flips. Go on forever.
+C After one flip each, there are four cases. If both have tails, they start again. What about the other three?
+Y Look at the first flip of both. In one case they stop together, in two cases only one of them stops, and with two tails everything starts again. So one of the three cases that decide is a tie.
+S $\frac{1}{4} + \frac{1}{16} + \frac{1}{64} + \ldots = \frac{1/4}{1 - 1/4} = \frac{1}{3}$
+Z the same number of times
+F bothheads :: Three of the four cases decide, and one of them is a tie.
+
+@ 17.15.17T Prime numbers
+N 186 {89+97}
+- 180 {89+91} :: 91 is 7 times 13, so it is not prime.
+- 182 {89+93} :: 93 is 3 times 31, so it is not prime.
+- 184 {87+97} :: 87 is 3 times 29, and 89 is closer to 90.
+- 190 {89+101} :: There is a smaller prime above 90, just below 100.
+C Test the odd numbers just above 90 with 3, 5 and 7. One of them looks prime and is not.
+Y Below 90, 89 is prime. Above it, 91 is 7 times 13, 93 is 3 times 31 and 95 ends in 5. 97 is the first prime.
+S $89 + 97 = 186$
+Z smallest prime number greater than 90
+
+@ 17.15.17B Integrals
+N 0.49 {(1+0.9577)/4} round
+- 1.96 {1+0.9577} :: There is a factor of 1/4, because the derivative of x^4 is 4x^3.
+- 0.01 {(1-0.9577)/4} :: Watch the signs. The integral of sine is minus cosine, and cosine of 16 is already negative.
+- 0.24 {0.9577/4} :: Do not forget the lower end. Cosine of zero is 1.
+- 7.83 {(1+0.9577)*4} :: Divide by 4. Do not multiply.
+C Put u for x^4. What is du, and what are the new ends?
+Y The x^3 in front is almost the derivative of x^4, which is what makes this work. The new integral runs from 0 to 16.
+S $u = x^4,\quad \frac{1}{4}\int_0^{16} \sin u\,du = \frac{1}{4}(\cos 0 - \cos 16) = \frac{1.9577}{4} = 0.49$
+Z integral from 0 to 2
+
+@ 14.12.16T Lines
+N -13 {-1-4*3} also: (0, -13) = (0,-13) = y = -13
+- 11 {-1+4*3} :: Going back from 3 to 0, the line goes down, not up.
+- 7 {3+4} :: Put the point in for x and y: -1 equals 4 times 3 plus b.
+- 13/4 {13/4} :: That is where the line crosses the x-axis.
+- -5 {-1-4} :: That is one step back. The point is three steps from the y-axis.
+C Walk back from x = 3 to x = 0. The line drops 4 for each step.
+Y The y-intercept is the height at x = 0. From the point it is three steps back, and each step goes down by 4.
+S $y = 4x + b: \quad -1 = 4(3) + b \to b = -13$
+Z slope 4 that contains the point
+F yintercept :: Three steps back, and 4 down for each.
+
+@ 14.12.16B Series
+N 37/55 {1-(6/5)/(11/3)}
+- 18/55 {(6/5)/(11/3)} :: That is 1 minus the ratio. Take it from 1.
+- 55/18 {(11/3)/(6/5)} :: Solve the formula for r: the sum is the first term divided by 1 minus r.
+- 73/55 {1+(6/5)/(11/3)} :: The ratio must be less than 1, or the series would have no sum.
+C The sum is the first term divided by 1 minus r. Find 1 minus r first.
+Y One minus r is the first term divided by the sum. It is about one third, so the ratio is about two thirds, and the terms shrink slowly.
+S $1 - r = \frac{6/5}{11/3} = \frac{18}{55} \to r = \frac{37}{55}$
+Z common ratio r
+
+@ 15.11.22T Circles
+N 102 {2*(87-36)} u: degrees = degree = °
+- 51 {87-36} :: That is the angle CAD on the circle. The arc is twice as large.
+- 174 {2*87} :: That is the arc from B to D. Take away the arc from B to C.
+- 123 {87+36} :: AC lies inside the angle BAD, so subtract.
+- 72 {2*36} :: That is the arc from B to C.
+- 25.5 {(87-36)/2} :: The arc is twice the angle, not half of it.
+C Find the angle CAD first. An angle on the circle is half of its arc.
+Y The line AC cuts the angle BAD in two, so 51 degrees are left for CAD. The arc that an angle on the circle sees is twice the angle.
+S $\angle CAD = 87^\circ - 36^\circ = 51^\circ \to 2(51^\circ) = 102^\circ$
+Z minor arc CD
+F arcCD :: The angle at A sees an arc twice its size.
+
+@ 15.11.22B Probability
+N 3/7 {0.3/0.7}
+- 3/4 {0.3/0.4} :: That is the other way around: B given A. Here B has already happened, so divide by B.
+- 0.28 {0.4*0.7} :: That would be both, if A and B had nothing to do with each other. They do.
+- 4/7 {0.4/0.7} :: Use only the part of A that lies in B.
+- 0.8 {0.4+0.7-0.3} :: That is the probability of A or B.
+- 0.21 {0.3*0.7} :: Divide by the probability of B. Do not multiply.
+C B has happened, so B is now the whole world. What part of it is also in A?
+Y Knowing that B happened leaves only the 0.7 inside B. A covers 0.3 of that.
+S $P(A|B) = \frac{P(A \cap B)}{P(B)} = \frac{0.3}{0.7} = \frac{3}{7}$
+Z given that B has already occurred
+F givenB :: Look only inside B: 0.3 out of 0.7.
+
+@ 14.14.19T Solids
+N 10 {24/3+2} u: faces = face
+- 8 {24/3} :: Those are the sides. A prism also has a top and a bottom.
+- 16 {2*24/3} :: That is the number of corners.
+- 14 {24/2+2} :: A prism has three edges for each side of its base: one below, one above and one upright.
+- 26 {24+2} :: Divide by 3 first to find how many sides the base has.
+- 6 {24/4} :: A prism has three edges for each side of its base, not four.
+C Each side of the base has three edges: one at the bottom, one at the top and one upright. What shape is the base?
+Y The base has 24 divided by 3, or 8 sides. So there are 8 walls, a top and a bottom.
+S $\frac{24}{3} + 2 = 10$
+Z prism with 24 edges
+F octprism :: 8 edges below, 8 above and 8 upright.
+
+@ 14.14.19B Sequences
+N 8970 {60/2*(2*2+59*5)}
+- 9120 {60/2*(2*2+60*5)} :: The 60th term is 59 steps from the first, not 60.
+- 297 {2+59*5} :: That is the 60th term. The question asks for the sum.
+- 17940 {60*(2*2+59*5)} :: Take half of it. Each pair of terms was counted twice.
+C Four steps lead from 2 to 22. Then find the last term, and take the average of the first and the last.
+Y The step is 20 divided by 4, or 5, so the 60th term is 2 plus 59 fives, 297. The sum is 60 times the average of the first and the last term.
+S $d = \frac{22-2}{4} = 5,\quad a_{60} = 297,\quad S = 60\cdot\frac{2+297}{2} = 8970$
+Z first 60 terms
+
+@ 13.4.23T Geometry
+N √46 {Math.sqrt(1+9+36)}
+- 46 {46} :: That is the square of the distance. Take the root.
+- 10 {10} :: Square the numbers before you add them.
+- √10 {Math.sqrt(10)} :: Square the numbers before you add them.
+- √37 {Math.sqrt(37)} :: Do not leave out the middle number.
+C Use the theorem of Pythagoras with three numbers.
+Y The distance is the diagonal of a box that is 1 by 3 by 6. Pythagoras works in three dimensions too: square, add and take the root.
+S $\sqrt{1^2+3^2+6^2} = \sqrt{46}$
+Z In three-space
+F boxdiag :: The distance is the long diagonal of the box.
+
+@ 13.4.23B Polynomials
+M -2 {-2} ; -5 {-5}
+- 5 {5} :: That is a root, but it is not negative.
+- 2 {2} :: Watch the sign: x plus 2 is zero at -2.
+C Take x^2 out of the first two terms and 25 out of the last two. What do they share?
+Y Group the terms: both pairs hold x plus 2. What is left is x^2 minus 25, a difference of squares. The roots are -2, -5 and 5, and only two of them are negative.
+S $x^2(x+2) - 25(x+2) = (x+2)(x+5)(x-5) = 0$
+Z over the negative integers
+F cubicroots :: Three roots, two of them below zero.
+
+@ 13.16.19T Number bases
+N 33 {parseInt((4*6).toString(7),10)} u: base 7 = base seven also: three-three = three three
+- 24 {24} :: That is in base 10. In base 7 the places are ones and sevens.
+- 36 {36} :: Take as many sevens as you can. 24 has three of them.
+- 30 {30} :: Three sevens make 21. There is something left over.
+C 4 times 6 is 24 in base 10. How many sevens are in it, and what is left?
+Y 24 is 3 sevens and 3 ones. It is read "three-three", because "thirty-three" would mean 3 tens.
+S $24 = 3(7) + 3 \to 33_7$
+Z 4 times 6
+F base7 :: 24 dots: three rows of seven, and three more.
+
+@ 13.16.19B Vectors
+E -i + 3k
+- i - 3k :: That is the other order, j cross the vector. Changing the order changes the sign.
+- i + 3k :: Check the sign of the first part: k cross j is -i.
+- 2 = 2j :: That is the dot product with j. A cross product is a vector.
+- -i + 2j + 3k = 3i + 3k :: A cross product with j has no part along j.
+C Go term by term: what is i cross j? And k cross j? A vector crossed with itself is zero.
+Y Go around the circle i, j, k: i cross j is k, but k cross j goes backwards, so it is -i. The middle term gives zero. The answer is at right angles to both vectors.
+S $(3i + 2j + k) \times j = 3k + 0 - i = -i + 3k$
+Z cross product of vectors
+F ijkring :: With the arrows the sign is plus. Against them it is minus.
+
+@ 15.4.11T Probability
+N 3/13 {12/52}
+- 12/40 {12/40} :: Divide by all the students, juniors too.
+- 1/3 {1/3} :: The three groups do not have the same size.
+- 15/52 {15/52} :: That is for a freshman.
+- 25/52 {25/52} :: That is for a sophomore.
+C How many students are there in all? How many of them are juniors?
+Y There are 52 students, as many as cards in a deck, and 12 of them are juniors. Both numbers can be divided by 4.
+S $\frac{12}{15+25+12} = \frac{12}{52} = \frac{3}{13}$
+Z belongs to a junior
+
+@ 15.4.11B Asymptotes
+M x=4/3 ; x=-4/3 ; y=4/3
+- y=0 :: That would be right if the bottom had the higher power. Here the powers are the same, so look at the numbers in front.
+- x=16/9 = x=-16/9 :: Take the square root to solve for x. There are two answers.
+C Vertical: where is the bottom zero? Horizontal: what is left when x is huge?
+Y The bottom is zero at 4/3 and at -4/3, and the top is not zero there. For a huge x only the highest powers count, and 12 over 9 is 4/3.
+S $9x^2 - 16 = 0 \to x = \pm\frac{4}{3} \qquad y = \frac{12}{9} = \frac{4}{3}$
+Z vertical and all horizontal asymptotes
+F asymptotes :: Two lines up and down, and one across.
+
+@ 13.2.5T Number theory
+W 18 times 18 is 324.
+Y 16 times 16 is 256.
+Z 17 times 17 is 289.
+C What can the last digit of a square be? Square 0, 1, 2 and so on up to 9.
+Y The last digit of a square comes from the last digit of the number: 0, 1, 4, 9, 6, 5, 6, 9, 4, 1. So a square never ends in 2, 3, 7 or 8.
+Z square of an integer
+F lastdigits :: The last digits of the squares: no 2, 3, 7 or 8.
+
+@ 13.2.5B Prime numbers
+N 12.9 {(2+3+5+7+11+13+17+19+23+29)/10} also: 129/10 = 12 9/10
+- 129 {129} :: That is the sum. Divide it by 10.
+- 10.1 {(1+2+3+5+7+11+13+17+19+23)/10} :: 1 is not a prime number. Go on to 29.
+- 15.8 {(3+5+7+11+13+17+19+23+29+31)/10} :: 2 is a prime number, the only even one.
+- 10 {100/10} :: The tenth prime is 29. Did you stop at 23?
+C Write them down, from 2 to 29, and pair them up to add fast.
+Y The first ten are 2, 3, 5, 7, 11, 13, 17, 19, 23 and 29. They add up to 129.
+S $\frac{2+3+5+7+11+13+17+19+23+29}{10} = \frac{129}{10} = 12.9$
+Z first 10 prime numbers
+
+@ 13.6.3T Geometry
+N √85 {Math.sqrt(9**2+2**2)}
+- 85 {85} :: That is the square of the distance. Take the root.
+- 11 {11} :: That is the way around the corner. The distance is the straight line.
+- √77 {Math.sqrt(77)} :: Add the squares. Do not subtract them.
+- √125 {Math.sqrt(11**2+2**2)} :: From -1 to -10 is 9 steps. Two negative numbers are on the same side of zero.
+- √181 {Math.sqrt(9**2+10**2)} :: From 4 to 6 is 2 steps, not 10.
+C How far is it across, and how far up? Then use Pythagoras.
+Y The points are 9 apart across and 2 apart up. The distance is the hypotenuse.
+S $\sqrt{(-10+1)^2 + (6-4)^2} = \sqrt{81+4} = \sqrt{85}$
+Z distance between the points
+
+@ 13.6.3B Triangles
+N 75 {9+36+30}
+- 80 {80} :: With 10, 40 and 30 the triangle is flat: 10 plus 30 is exactly 40.
+- 70 {70} :: With 8, 32 and 30 it works, but there is one that is a little larger.
+- 45 {45} :: That is without the side of 30.
+C Two sides together must be longer than the third. Call the short side x: what does that say about 4x?
+Y The longest side, 4x, must be shorter than x plus 30, so x is less than 10. The largest whole number is 9, and the sides are 9, 36 and 30.
+S $4x < x + 30 \to x < 10 \to 9 + 36 + 30 = 75$
+Z greatest possible perimeter
+F trineq :: At x = 10 the triangle closes to a line, so 9 is the most.
+
+@ 12.13.22T Quadratics
+N -11 {25-36}
+- 61 {25+36} :: Subtract 4ac: a and c are both positive.
+- -61 {-25-36} :: The square of -5 is 25, not -25.
+- 11 {11} :: The sign matters. 25 minus 36 is below zero.
+- 16 {25-9} :: Do not forget the 4 in 4ac.
+C It is the part under the root in the quadratic formula.
+Y The discriminant is b squared minus 4ac. It is negative here, so the graph never crosses the x-axis and there are no real roots.
+S $b^2 - 4ac = (-5)^2 - 4(1)(9) = 25 - 36 = -11$
+Z discriminant
+F discrim :: The graph stays above the x-axis.
+
+@ 12.13.22B Circles
+E 6π - 9√3
+- 6π :: That is the whole slice, like a slice of pizza. Take the triangle away.
+- 9√3 :: That is the triangle. Take it away from the slice.
+- 6π - 18 :: The triangle has three equal sides of 6. Its height is 3 times the root of 3, not 6.
+- 6π - 18√3 :: Take half: a triangle is half of its base times its height.
+- 6π + 9√3 :: The segment is what is left when the triangle is taken away.
+C The segment is a slice of the circle without its triangle. The angle is 60 degrees, so what kind of triangle is it?
+Y The slice is a sixth of the circle, 6 pi. The triangle has three sides of 6, with an area of 9 times the root of 3. The segment is what is left between the chord and the arc, about 3.3.
+S $\frac{60}{360}\pi(6)^2 - \frac{\sqrt{3}}{4}(6)^2 = 6\pi - 9\sqrt{3}$
+Z circular segment
+F segment60 :: The slice without its triangle.
+
+@ 12.1.20T Powers and roots
+E x^2
+- x^0.96 :: You multiplied the powers. When you multiply, the powers are added.
+- 2x :: The powers add up to 2. That is a power, not a factor.
+- x :: Add the powers: 0.8 and 1.2.
+C When the base is the same, multiplying adds the powers.
+Y It works for any powers, not only whole numbers.
+S $x^{0.8}\cdot x^{1.2} = x^{0.8+1.2} = x^2$
+Z 1.2 power
+
+@ 12.1.20B Number theory
+N 360 {8*9*5}
+- 180 {180} :: 8 does not divide 180. Three twos are needed.
+- 120 {120} :: 9 does not divide 120. The fifth composite number is 10, but 9 is the fourth.
+- 72 {72} :: 10 does not divide 72. A factor of 5 is needed.
+- 17280 {4*6*8*9*10} :: That is the product of all five. Many factors are there more often than needed.
+- 24 {24} :: That is for 4, 6 and 8 only.
+C Composite means that it can be split: 4, 6, 8 and two more. Which prime factors do they need?
+Y They are 4, 6, 8, 9 and 10. The 8 needs three twos, the 9 needs two threes and the 10 needs a five. That is enough for the others too.
+S $2^3 \cdot 3^2 \cdot 5 = 360$
+Z positive composite numbers
+
+@ 17.15.5T Polygons
+N 90 {15*12/2}
+- 180 {15*12} :: Each diagonal was counted from both ends. Take half.
+- 105 {15*14/2} :: That includes the 15 sides. Take them away.
+- 97.5 {15*13/2} :: From each corner, 12 can be drawn: not to itself and not to its two neighbours.
+C From one corner, to how many others can you draw a diagonal? Not to itself and not to its neighbours.
+Y Each of the 15 corners has 12 diagonals. That counts every one twice, once from each end.
+S $\frac{n(n-3)}{2} = \frac{15\cdot 12}{2} = 90$
+Z diagonals
+F diag15 :: Twelve diagonals leave each corner.
+
+@ 17.15.5B Counting
+N 455 {15*14*13/6}
+- 286 {13*12*11/6} :: That is without duplicates. The same item may be taken twice or three times.
+- 2197 {13**3} :: That counts the same group in a different order again and again.
+- 1716 {13*12*11} :: That is without duplicates, and it counts different orders.
+- 442 {286+156} :: Add the 13 groups in which all three are the same.
+C Count three kinds of groups: all different, two the same, and all the same.
+Y All different gives 286 groups, two the same gives 13 times 12 or 156, and all the same gives 13. It can be done in one step, as if there were two more items to choose from.
+S $\binom{13+3-1}{3} = \binom{15}{3} = \frac{15\cdot 14\cdot 13}{6} = 455$
+Z allows duplicates
+
+@ 17.12.16T Number theory
+N 9 {Math.floor(221/24)}
+- 4 {Math.floor(221/48)} :: 6 and 8 share a factor of 2, so 24 is enough. You do not need 48.
+- 10 {10} :: The tenth one would be 240, which is too large.
+C What is the smallest number that both 6 and 8 divide?
+Y A number that both divide is a multiple of 24. The multiples below 222 go from 24 to 216.
+S $\frac{221}{24} = 9.2\ldots$
+Z divisible by 6 and by 8
+
+@ 17.12.16B Circles
+N 5 {(12+35-37)/2}
+- 10 {12+35-37} :: That is the diameter. Take half.
+- 18.5 {37/2} :: That is the radius of the circle around the triangle, through its corners.
+- 210 {12*35/2} :: That is the area. Divide it by half of the perimeter.
+- 2.5 {210/84} :: Divide the area by half of the perimeter, 42.
+C The area is the radius times half of the perimeter.
+Y Join the centre to the three corners. That makes three triangles, all with the radius as their height, so the area is the radius times half of the perimeter. For a right triangle there is a shortcut: the two legs minus the hypotenuse, halved.
+S $r = \frac{\text{area}}{\text{half of the perimeter}} = \frac{210}{42} = 5 \qquad \frac{12+35-37}{2} = 5$
+Z circle inscribed in a right triangle
+F incircle :: The radius reaches all three sides at right angles.
+
+@ 13.4.8T Functions
+W You halved it. Put in 3: half of 3 is 1.5, and we only know the zero at 6.
+X Put in 6: half of 6 is 3, and we only know the zero at 6.
+Y Put in 8: half of 8 is 4, and we only know the zero at 6.
+C The number inside the brackets has to be 6. What must x be?
+Y The function is zero when what goes into it is 6. Half of x is 6 when x is 12. So the graph is stretched to twice its width.
+S $\frac{x}{2} = 6 \to x = 12$
+Z have a zero
+F stretchzero :: Half of x goes in, so the graph is twice as wide.
+
+@ 13.4.8B Integrals
+N 1/3 {(0-(-1))/3}
+- 1 {1} :: That is the integral of sine x. The 3 inside gives a factor of 1/3.
+- 3 {3} :: Divide by 3. Do not multiply. That would be the derivative.
+- -1/3 {-1/3} :: Check the signs: the integral of sine is minus cosine.
+- 0 {0} :: Only the upper end gives zero. Put in the lower end too.
+- 2/3 {2/3} :: That is for one whole hump, up to pi over 3. Here half a hump below the axis is taken away.
+C What has the derivative sine 3x? Then put in both ends.
+Y The curve makes one hump above the axis, worth 2/3, and half a hump below it, worth 1/3.
+S $\left[-\frac{\cos 3x}{3}\right]_0^{\pi/2} = 0 - \left(-\frac{1}{3}\right) = \frac{1}{3}$
+Z sine 3x dx
+F sin3x :: One hump above the axis and half a hump below it.
+
+@ 12.17.10T Prime numbers
+N 105 {3*5*7}
+- 315 {315} :: That is the number itself. The 3 is in it twice, and the question asks for different factors.
+- 15 {15} :: That is the sum, or only two of the factors. Multiply 3, 5 and 7.
+- 35 {35} :: Do not forget the 3.
+- 45 {45} :: 9 is not prime.
+C It ends in 5, and its digits add up to 9. What are its prime factors?
+Y 315 is 3 times 3 times 5 times 7. Each prime counts once here.
+S $315 = 3^2\cdot 5\cdot 7 \to 3\cdot 5\cdot 7 = 105$
+Z three different prime factors
+
+@ 12.17.10B Series
+N 14/15 {2-8/6+32/120}
+- 2/3 {2-8/6} :: That is with two terms. Add x^5 over 120.
+- 54/15 {2+8/6+32/120} :: The signs go plus, minus, plus.
+C The terms are x, x^3 over 6 and x^5 over 120, and the signs change.
+Y Three terms already come close: 14/15 is 0.933, and the true value is 0.909.
+S $x - \frac{x^3}{3!} + \frac{x^5}{5!} = 2 - \frac{8}{6} + \frac{32}{120} = 2 - \frac{4}{3} + \frac{4}{15} = \frac{14}{15}$
+Z first three nonzero terms
+F taylorsin :: Three terms follow the sine closely up to about 2.
+
+@ 17.11.15T Angles
+A east-northeast = E-N-E = ENE = east northeast
+- west-southwest = WSW = W-S-W = west southwest :: That is a turn to the left. Clockwise is to the right.
+- north-northeast = NNE = N-N-E = north northeast :: That is only 45 degrees. Turn twice as far.
+- northeast = NE :: That is 90 degrees from northwest. North-northwest is closer to north.
+- east-southeast = ESE = E-S-E = southeast = SE = east = E :: That is too far. North-northwest is 22.5 degrees to the left of north.
+C Turn each part of the name by itself: north becomes east. What does northwest become?
+Y The name says north, a little toward northwest. After a quarter turn to the right, north is east and northwest is northeast.
+S $337.5^\circ + 90^\circ - 360^\circ = 67.5^\circ$
+Z compass direction
+F compassrose :: A quarter turn to the right on the compass.
+
+@ 17.11.15B Integrals
+E 6e - 4
+- 6e :: That is only the upper end. At zero e to the zero is 1, and 4 is left.
+- 6e + 4 :: Take away the value at zero. Do not add it.
+- 9e - 5 :: You put the ends into the function itself. Find what it is the derivative of first.
+C Look for e to the x times a polynomial. The polynomial plus its derivative has to be x^2 + 3x + 5.
+Y If the answer is e to the x times P, then P plus its derivative is the polynomial in the question. P = x^2 + x + 4 does it, because its derivative is 2x + 1. Integration by parts, done twice, gives the same.
+S $\left[e^x(x^2 + x + 4)\right]_0^1 = 6e - 4$
+Z x^2 + 3x + 5
+
+@ 15.2.3T Percents
+N 729 {1000*0.9**3} u: dollars = dollar = $
+- 700 {700} :: That takes 10% of the first price each month. Each month it is 10% of what is left.
+- 1 {1000*0.1**3} :: The phone keeps 90% each month. It does not keep 10%.
+- 810 {1000*0.9**2} :: That is after two months.
+- 271 {1000-729} :: That is what was lost.
+- 656.1 {1000*0.9**4} :: That is after four months.
+C Each month 90% is left. Multiply by 0.9, three times.
+Y The loss gets smaller each month: 100, 90 and then 81 dollars.
+S $1000(0.9)^3 = 729$
+Z after three months
+
+@ 15.2.3B Curves
+W There the curve changes at zero, from bending up to bending down.
+X That is the first hump. It bends down, like a hill.
+Y There the curve changes at pi, from bending down to bending up.
+C Concave up is shaped like a cup. Where is the curve a valley?
+Y The second derivative of sine x is minus sine x, so the curve bends up wherever the sine is below zero. That is from pi to 2 pi.
+S $\frac{d^2}{dx^2}\sin x = -\sin x > 0$
+Z strictly concave upward
+F sinconcave :: The hill bends down and the valley bends up.
+
+@ 12.11.19T Complex numbers
+E 7i
+- -7i :: That is the number itself. The conjugate changes the sign of the part with i.
+- 7 :: That is the absolute value. The conjugate keeps the i.
+- -7 = 49 :: Only the sign of the part with i changes.
+C The conjugate keeps the real part and changes the sign of the part with i.
+Y The number is 0 minus 7i, so its conjugate is 0 plus 7i. The two are mirror images across the real axis.
+S $\overline{0 - 7i} = 0 + 7i$
+Z complex conjugate
+F conjugate :: The conjugate is the mirror image across the real axis.
+
+@ 12.11.19B Rates of change
+N 1/36 {1/(4*9)} u: cm/s = centimeters per second = cm per second
+- 1/36π {1/(36*Math.PI)} :: The rate itself is pi, so the pi cancels.
+- 1/27 {1/27} :: Use the surface, 4 pi r squared, not the volume.
+- 1/9 {1/9} :: The surface is 4 times pi r squared. Do not forget the 4.
+- 36 {36} :: That is upside down. Divide the rate by the surface.
+- 3/4 {3/4} :: Take the derivative of the volume: 4 pi r squared.
+C The derivative of the volume of a sphere is its surface. Divide the rate by that.
+Y The new air makes a thin layer on the surface. The surface is 4 pi times 9, or 36 pi, so pi cubic centimeters make a layer of 1/36 of a centimeter.
+S $\frac{dV}{dt} = 4\pi r^2\frac{dr}{dt} \to \frac{dr}{dt} = \frac{\pi}{4\pi(3)^2} = \frac{1}{36}$
+Z when the radius is 3 centimeters
+
+@ 13.15.9T Vectors
+N 14 {3*4+2*1+0}
+- 10 {12-2} :: Two negative numbers multiply to a positive one: -2 times -1 is 2.
+- 15 {15} :: The second vector has no k, so that term is zero.
+- 12 {12} :: Add the j part too: -2 times -1.
+C Multiply i with i, j with j and k with k, and add. What is the k of the second vector?
+Y Only matching directions count. The second vector has no k part, so that term is zero. The answer is a plain number, not a vector.
+S $(3)(4) + (-2)(-1) + (1)(0) = 14$
+Z dot product
+
+@ 13.15.9B Calendars
+A Thursday = Thu = Thurs
+- Tuesday = Tue = Tues :: That would need a whole number of weeks. There are 184 days, and 182 is 26 weeks.
+- Wednesday = Wed :: You are one day short. June, September and November have 30 days, but July, August and October have 31.
+- Friday = Fri :: You are one day over. September and November have 30 days.
+- Monday = Mon = Saturday = Sat = Sunday = Sun :: Count the days that are left over after the full weeks in each month.
+C Each month of 30 days moves the weekday by 2, and each month of 31 days by 3. Then one more day.
+Y From June 6 to December 6 the months move the weekday by 2, 3, 3, 2, 3 and 2, which is 15. One more day makes 16, or two weeks and 2 days. Two days after Tuesday is Thursday.
+S $184 = 26(7) + 2$
+Z December 7
+
+@ 17.9.8T Derivatives
+W 3 is not in the interval. The point has to be between 4 and 7.
+Y 7 is an end of the interval. The theorem promises a point inside it.
+Z 9 is not in the interval. The point has to be between 4 and 7.
+C The theorem promises a point inside the interval. Which choice is inside?
+Y Somewhere between the two ends the slope of the curve is the same as the slope of the line that joins them. The theorem promises a point strictly inside, so an end does not count.
+Z mean value theorem
+F meanvalue :: Somewhere inside, the curve runs parallel to the line between its ends.
+
+@ 17.9.8B Integrals
+N 22 {((64/3+48)-(1/3+3))/3}
+- 66 {(64/3+48)-(1/3+3)} :: That is the integral. Divide it by the width, 3.
+- 23.5 {(7+40)/2} :: That is the average of the two ends. The function is curved, so integrate.
+- 16.5 {66/4} :: The interval from 1 to 4 is 3 wide, not 4.
+- 21.25 {2.5**2+6*2.5} :: That is the value in the middle. The function is curved, so integrate.
+C Integrate from 1 to 4, and then divide by the width.
+Y The average height is the area under the curve divided by its width. The area is 66 and the width is 3.
+S $\frac{1}{3}\int_1^4 (x^2 + 6x)\,dx = \frac{1}{3}\left[\frac{x^3}{3} + 3x^2\right]_1^4 = \frac{66}{3} = 22$
+Z average value of the function
+
+@ 13.17.2T Statistics
+N 52 {62-1.25*8}
+- 72 {62+1.25*8} :: The Z-score is negative, so the score is below the mean.
+- 60.75 {62-1.25} :: One step is a whole standard deviation, 8 points.
+- 54 {62-8} :: That is a Z-score of -1.
+- 10 {1.25*8} :: That is how far it is from the mean. Take it from 62.
+C A Z-score counts standard deviations from the mean. How many points are 1.25 of them?
+Y One and a quarter standard deviations are 10 points, and the minus sign means below the mean.
+S $x = \mu + z\sigma = 62 - 1.25(8) = 52$
+Z Z-score of –1.25
+F zscore :: One and a quarter steps of 8 below the mean.
+
+@ 13.17.2B Series
+N 2470 {19*20*39/6}
+- 36100 {(19*20/2)**2} :: That is the sum of the cubes.
+- 190 {19*20/2} :: That is the sum of the numbers, not of their squares.
+- 2870 {20*21*41/6} :: That goes up to 20. Stop at 19.
+- 14820 {19*20*39} :: Divide by 6.
+- 2109 {18*19*37/6} :: That goes up to 18. Go on to 19.
+C There is a formula with n, n + 1 and 2n + 1, divided by 6.
+Y The formula saves adding 19 squares. Cancel before you multiply: 20 times 39 divided by 6 is 130.
+S $\frac{n(n+1)(2n+1)}{6} = \frac{19\cdot 20\cdot 39}{6} = 2470$
+Z sum of the squares
+
+@ 13.17.20T Number theory
+N 5 {77%12} u: mod 12
+- 77 {77} :: Take away as many twelves as you can.
+- 6 {(7+11)%12} :: That is 7 plus 11. Multiply them.
+- -7 {-7} :: That is right as far as it goes, but the integers mod 12 run from 0 to 11. Add 12.
+- 6.4 {77/12} round :: Find what is left over, not the quotient.
+C Work out 7 times 11. How much is left after you take away twelves, as on a clock?
+Y 77 is 6 twelves and 5 more. A shortcut: 11 is one less than 12, so 7 times 11 is the same as -7, and that is 5.
+S $77 = 6(12) + 5$
+Z 7 times 11
+F clock12 :: 77 steps on a clock with 12 hours end at 5.
+
+@ 13.17.20B Polynomials
+N -6 {1-9+26-24}
+- 6 {6} :: Check the sign: 1 minus 2, 1 minus 3 and 1 minus 4 are three negative numbers.
+- 24 {24} :: That is the product of a, b and c.
+- -60 {-1-9-26-24} :: Put in 1, not -1.
+- 0 {0} :: That would mean that 1 is a zero of the polynomial. Put 1 in and see.
+C The polynomial is (x - a)(x - b)(x - c). What do you get when you put in x = 1?
+Y You do not need the zeroes. The polynomial is the product of x - a, x - b and x - c, so put in 1 and read off the answer. The zeroes are 2, 3 and 4, which gives the same.
+S $p(1) = 1 - 9 + 26 - 24 = -6$
+Z three zeroes of the polynomial

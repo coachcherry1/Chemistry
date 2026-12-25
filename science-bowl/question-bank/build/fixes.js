@@ -8,5 +8,6 @@ module.exports = {
   '14.7.3T': [['occurring in inside', 'occurring inside']],
   '15.10.15B': [['Zn2 Sb N3', 'Zn_{2}SbN_{3}']],
   '16.3.10B': [['Uranus: 3)', 'Uranus; 3)']],
+  '15.5.12B': [['more than two pairs of each chromosome', 'more than two copies of each chromosome']],
   '12.16.2B': [['x + z = 13?', 'x + z = 13.']],
 };

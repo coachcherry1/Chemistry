@@ -683,4 +683,469 @@
     s += bx(344, 113, 18, 34, 'c2', null, 0, 2) + tx(353, 162, 'the regulator, at its own site', { a: 'm', c: 'c2', b: 1, z: 12 });
     return [440, 170, s];
   };
+
+  /* ---------------------------------------------------------------- the third 50 questions */
+
+  /* words centred on x: plain, and bold */
+  function mt(x, y, s, c, z) { return tx(x, y, s, { a: 'm', c: c, z: z }); }
+  function mb(x, y, s, c, z) { return tx(x, y, s, { a: 'm', b: 1, c: c, z: z }); }
+  function dots(list, rad, c, l) { return list.map(function (p) { return ci(p[0], p[1], rad, c, l, 1.2); }).join(''); }
+
+  F.divereflex = function () {
+    var beat = function (x0, x1, gap, y, c) { var d = 'M' + x0 + ' ' + y, x; for (x = x0 + 8; x + 14 < x1; x += gap) d += 'H' + x + 'l3 -4l3 4h2l3 6l4 -28l4 26l2 -4'; return pa(d + 'H' + x1, c, 2); };
+    var s = mb(80, 16, 'in air') + mb(80, 104, 'face in cold water', 'c1') + beat(160, 410, 36, 44, 'c2') + beat(160, 410, 82, 132, 'c1');
+    s += pa('M36 60c0 -22 14 -34 34 -34c22 0 40 12 48 20c4 5 2 11 -4 12c-14 3 -20 8 -28 16', S, 2, 'fill') + ci(98, 40, 2.6, 'ink');
+    s += bx(8, 128, 136, 40, 'l1') + pa('M36 160c0 -22 14 -34 34 -34c22 0 40 12 48 20c4 5 2 11 -4 12c-14 3 -20 8 -28 10', S, 2, 'fill') + ci(98, 140, 2.6, 'ink') + pa('M8 128q8 -4 17 0t17 0t17 0t17 0t17 0t17 0t17 0t17 0', 'c1', 2);
+    s += mt(285, 74, 'many beats') + mt(285, 164, 'few beats: the oxygen lasts longer');
+    return [420, 176, s];
+  };
+
+  F.amides = function () {
+    var s = mb(62, 16, 'asparagine', 'c1') + mb(190, 16, 'glutamine', 'c1') + mb(340, 16, 'tryptophan', 'c2');
+    s += K.mol({ a: [30, 116], b: [56, 101], c: [56, 71], o: [32, 55, 'O', 'c1'], n: [88, 55, 'NH_2', 'c1'], r: [18, 122, ''] }, 'a-b b-c c=o c-n', {});
+    s += K.mol({ a: [140, 131], b: [166, 116], c: [166, 86], d: [192, 71], o: [192, 43, 'O', 'c1'], n: [226, 86, 'NH_2', 'c1'] }, 'a-b b-c c-d d=o d-n', {});
+    s += K.ring(368, 78, 24) + K.mol({ a: [347.2, 66], b: [347.2, 90], c: [324, 98], d: [310, 78], n: [324, 56, 'NH', 'c4'], e: [314, 124], f: [288, 134] }, 'a-n n-d d=c c-b c-e e-f', {});
+    s += mt(110, 160, 'O and NH_2 make hydrogen bonds:') + mt(110, 176, 'they mix with water', 'c1') + mt(340, 160, 'large rings:') + mt(340, 176, 'they avoid water', 'c2');
+    return [420, 184, s];
+  };
+
+  F.symmetry = function () {
+    var s = mb(100, 16, 'radial') + mb(310, 16, 'bilateral'), k, p = [];
+    for (k = 0; k < 10; k++) { var a = (k * 36 - 90) * Math.PI / 180, d = k % 2 ? 22 : 56; p.push([100 + d * Math.cos(a), 90 + d * Math.sin(a)]); }
+    s += pa(poly(p) + 'Z', 'c2', 2, 'l2');
+    for (k = 0; k < 5; k++) { var t = (k * 36 - 90) * Math.PI / 180; s += ln(100 - 66 * Math.cos(t), 90 - 66 * Math.sin(t), 100 + 66 * Math.cos(t), 90 + 66 * Math.sin(t), 'c1', 1.6, '6 4'); }
+    s += pa('M306 64C280 26 244 38 254 70C258 86 284 88 306 82', 'c4', 2, 'l4') + pa('M314 64C340 26 376 38 366 70C362 86 336 88 314 82', 'c4', 2, 'l4') + pa('M306 84C284 90 266 112 280 124C292 130 304 108 307 96', 'c4', 2, 'l4') + pa('M314 84C336 90 354 112 340 124C328 130 316 108 313 96', 'c4', 2, 'l4');
+    s += ov(310, 84, 5, 30, 'ink') + pa('M307 56q-4 -14 -12 -18M313 56q4 -14 12 -18', 'ink', 1.6) + ln(310, 26, 310, 150, 'c1', 1.6, '6 4');
+    s += mt(100, 172, 'sea star: five cuts', 'c1') + mt(310, 172, 'butterfly: one cut', 'c1');
+    return [420, 180, s];
+  };
+
+  F.scn = function () {
+    var s = pa('M96 40C130 6 260 0 320 34C362 58 356 108 318 118C300 138 268 134 256 122C236 120 226 134 222 160H196C200 128 186 112 160 112C110 116 72 74 96 40Z', S, 2, 'fill');
+    s += ci(70, 98, 21, 'paper', 'ink', 2) + ci(54, 98, 7, 'c1') + ar(4, 98, 44, 98, 'c5', 3) + tx(4, 84, 'light', { c: 'c5', b: 1 });
+    s += qa(92, 98, 130, 104, 166, 94, 'c5', 2.4) + ci(176, 90, 9, 'l2', 'c2', 2.2) + tx(168, 70, 'SCN', { b: 1, c: 'c2', a: 'm' }) + ar(188, 87, 240, 82, 'c4', 2.4) + ov(252, 80, 10, 7, 'l4', 'c4', 2.2) + tx(262, 66, 'pineal gland', { c: 'c4', b: 1 });
+    s += tx(4, 146, 'the clock sits just above', { z: 12 }) + tx(4, 161, 'the crossing of the optic nerves', { z: 12 }) + tx(262, 152, 'melatonin at night', { c: 'c4', z: 12 }) + ln(254, 90, 280, 140, 'c4', 1.2, '3 3');
+    return [420, 170, s];
+  };
+
+  F.photo51 = function () {
+    var s = bx(4, 78, 56, 26, 'l1', 'c1', 1.8, 4) + mt(32, 95, 'X-rays', 'c1', 11.5) + ar(62, 91, 128, 91, 'c1', 2.4), k;
+    s += pa(K.wave(0, 60, 0, 6, 20), 'c2', 2.4).replace('<path', '<path transform="translate(140 60) rotate(90)"') + pa(K.wave(0, 60, 0, 6, 20, Math.PI), 'c3', 2.4).replace('<path', '<path transform="translate(140 60) rotate(90)"') + mt(140, 140, 'DNA fiber');
+    [-34, -17, 0, 17, 34].forEach(function (d) { s += ln(150, 91, 232, 91 + d, 'c1', 1.3, '4 3'); });
+    s += ci(318, 92, 80, 'fill', S, 2);
+    for (k = 1; k <= 3; k++) [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(function (q) { s += ov(318 + q[0] * k * 13, 92 + q[1] * k * 15, 8, 4, 'ink', null, 0); });
+    s += arc(318, 92, 68, 68, 112, 'ink', 6) + arc(318, 92, 68, 248, 292, 'ink', 6) + ci(318, 92, 5, 'ink') + tx(410, 20, 'film', { a: 'e', b: 1 });
+    return [420, 178, s];
+  };
+
+  F.symbiosis = function () {
+    var rows = [['mutualism', '+', '+', 'bee and flower'], ['commensalism', '+', '0', 'barnacle and whale'], ['parasitism', '+', '−', 'tick and dog']];
+    var s = mt(176, 18, 'one', S) + mt(226, 18, 'other', S);
+    rows.forEach(function (q, k) { var y = 30 + k * 44, on = k === 1; s += bx(4, y, 412, 36, on ? 'l1' : 'fill', on ? 'c1' : null, 2, 6) + tx(16, y + 23, q[0], { b: on, z: 14 }) + mb(176, y + 25, q[1], 'c3', 20) + mb(226, y + 25, q[2], q[2] === '+' ? 'c3' : q[2] === '0' ? 'soft' : 'c2', 20) + tx(264, y + 23, q[3]); });
+    return [420, 166, s];
+  };
+
+  F.glia = function () {
+    var star = function (x, y, n, r1, r2, l, c) { var p = [], k; for (k = 0; k < n * 2; k++) { var a = k * Math.PI / n, d = k % 2 ? r1 : r2; p.push([x + d * Math.cos(a), y + d * Math.sin(a)]); } return pa(poly(p) + 'Z', c, 1.6, l); };
+    var s = pa('M40 96H336', 'c1', 5) + star(44, 96, 6, 15, 32, 'l1', 'c1') + ci(44, 96, 6, 'c1') + mb(44, 146, 'neuron', 'c1');
+    [112, 186, 260].forEach(function (x) { s += bx(x, 84, 58, 24, 'l5', 'c5', 1.8, 11); });
+    s += ci(214, 34, 13, 'l5', 'c5', 1.8) + ln(206, 45, 146, 83, 'c5', 2) + ln(214, 47, 214, 83, 'c5', 2) + ln(222, 45, 286, 83, 'c5', 2) + tx(234, 24, 'oligodendrocyte:', { b: 1, c: 'c5' }) + tx(234, 40, 'insulates', {});
+    s += star(178, 152, 7, 9, 26, 'l3', 'c3') + tx(212, 148, 'astrocyte:', { b: 1, c: 'c3' }) + tx(212, 164, 'feeds, from the blood', {});
+    s += star(382, 84, 5, 7, 20, 'l4', 'c4') + mb(382, 122, 'microglia:', 'c4') + mt(382, 138, 'clean up');
+    return [430, 180, s];
+  };
+
+  F.gametangia = function () {
+    var s = pa('M44 150C30 120 34 60 64 34C94 60 98 120 84 150Z', 'c1', 2, 'l1') + ln(64, 150, 64, 168, 'c1', 6) + mb(64, 18, 'antheridium: male', 'c1');
+    for (var k = 0; k < 14; k++) { var x = 48 + (k % 3) * 15 + (k % 2) * 3, y = 66 + Math.floor(k / 3) * 17; s += ov(x, y, 4.5, 3, 'c1') + pa('M' + (x + 4) + ' ' + y + 'q4 -4 7 0', 'c1', 1.2); }
+    s += pa('M310 162C284 156 282 112 302 100V34H318V100C338 112 336 156 310 162Z', 'c2', 2, 'l2') + ci(310, 130, 14, 'c2') + mt(352, 134, 'egg', 'c2') + mb(310, 18, 'archegonium: female', 'c2');
+    [[138, 60, -10], [178, 48, -14], [224, 40, -6], [268, 34, 0]].forEach(function (p) { s += ov(p[0], p[1], 7, 4, 'c1', null, 0, p[2]) + pa('M' + (p[0] - 7) + ' ' + (p[1] + 1) + 'q-6 -6 -11 0t-11 2', 'c1', 1.6); });
+    s += qa(112, 88, 200, 72, 286, 46, S, 1.4, { dash: '4 4' }) + mt(196, 100, 'sperm swim through water') + mt(196, 116, '(moss, fern)', S);
+    return [420, 172, s];
+  };
+
+  F.eusocial = function () {
+    var rat = function (x, y, k, l, c) { return ov(x, y, 24 * k, 12 * k, l, c, 1.8) + ci(x + 23 * k, y - 3 * k, 8 * k, l, c, 1.8) + ci(x + 26 * k, y - 5 * k, 1.4, 'ink') + pa('M' + (x - 23 * k) + ' ' + y + 'q-10 -2 -14 6', c, 1.8) + ln(x - 10 * k, y + 11 * k, x - 12 * k, y + 17 * k, c, 2) + ln(x + 10 * k, y + 11 * k, x + 12 * k, y + 17 * k, c, 2); };
+    var s = rat(204, 40, 1.7, 'l2', 'c2') + mb(100, 38, 'queen', 'c2', 14) + mt(100, 54, 'has all the young') + mt(338, 38, 'a few males') + mt(338, 54, 'mate with her');
+    for (var k = 0; k < 8; k++) s += rat(38 + (k % 4) * 60, 104 + Math.floor(k / 4) * 40, 0.8, 'l1', 'c1');
+    s += tx(290, 106, 'workers', { b: 1, c: 'c1', z: 14 }) + tx(290, 123, 'dig, bring food, guard', { z: 12 }) + tx(290, 139, 'and raise the young,') + tx(290, 155, 'but do not breed');
+    return [430, 168, s];
+  };
+
+  F.survivorship = function () {
+    var g = plot({ at: [70, 10, 220, 136], x: [0, 100], y: [1, 1000], logy: 1, xt: [0, 50, 100], yt: [1, 10, 100, 1000], xl: 'age, percent of the longest life', yl: 'still alive', yw: 40 });
+    var s = g.s + g.f(function (x) { return Math.max(1, 1000 * (1 - 0.1 * x / 85) / (1 + Math.exp((x - 90) / 1.6))); }, 0, 100, 'c1', 2.8) + g.f(function (x) { return Math.pow(10, 3 - 3 * x / 100); }, 0, 100, 'c3', 2.4) + g.f(function (x) { return Math.max(1, Math.pow(10, 1.1 * Math.exp(-x / 60) + 1.9 * Math.exp(-x / 3) + 0) * (1 - 0) - 0.55 * x / 100); }, 0, 100, 'c2', 2.8);
+    s += tx(300, 32, 'people: few young, K', { c: 'c1', b: 1, z: 12 }) + tx(300, 78, 'songbirds: steady loss', { c: 'c3', b: 1, z: 11.5 }) + tx(300, 124, 'oysters: millions', { c: 'c2', b: 1, z: 12 }) + tx(300, 140, 'of eggs, r', { c: 'c2', b: 1, z: 12 });
+    return [436, 180, s];
+  };
+
+  F.joints = function () {
+    var s = mb(70, 16, 'hinge') + mb(210, 16, 'saddle') + mb(350, 16, 'ball and socket'), bone = 'fill';
+    s += pa('M58 30V78Q58 88 70 88T82 78V30Z', S, 2, bone) + pa('M62 100Q70 92 78 100L118 134L106 148L62 114Z', S, 2, bone) + arc(70, 96, 48, 300, 340, 'c2', 2.2, { head: 1 }) + arc(70, 96, 48, 320, 285, 'c2', 2.2, { head: 1 });
+    s += pa('M196 30V76Q210 92 224 76V30Z', S, 2, bone) + pa('M186 84Q210 108 234 84V108Q222 114 220 146H200Q198 114 186 108Z', S, 2, bone) + ar(166, 60, 166, 96, 'c2', 2.2, { both: 1 }) + ar(244, 118, 270, 104, 'c2', 2.2, { both: 1 });
+    s += pa('M322 28H378V58A30 30 0 0 0 322 58Z', S, 2, bone) + ci(350, 70, 22, bone, S, 2) + pa('M343 91V148H357V91', S, 2, bone) + arc(350, 92, 46, 205, 250, 'c2', 2.2, { head: 1 }) + arc(350, 92, 46, 335, 290, 'c2', 2.2, { head: 1 });
+    s += mt(70, 172, 'elbow: one way') + mt(210, 172, 'thumb: two ways') + mt(350, 172, 'hip, shoulder: all ways');
+    return [430, 180, s];
+  };
+
+  F.lifetimeline = function () {
+    var X = function (v) { return 30 + 370 * (450 - v) / 450; }, s = ln(X(450), 128, X(0), 128, 'ink', 2.4);
+    [400, 300, 200, 100, 0].forEach(function (v) { s += ln(X(v), 123, X(v), 133, 'ink', 1.6) + mt(X(v), 148, v || 'now', null, 11.5); });
+    s += mt(215, 165, 'millions of years ago');
+    [['insects', 400, 28, 'c1'], ['mammals', 225, 62, 'c2'], ['flowering plants', 135, 96, 'c3']].forEach(function (q, k) { s += bx(X(q[1]), q[2] - 13, X(0) - X(q[1]), 20, 'l' + q[3][1], q[3], 1.6, 3) + tx(X(q[1]) + (k ? -6 : 8), q[2] + 2, q[0], { a: k ? 'e' : 's', b: 1, c: q[3] }) + ln(X(q[1]), q[2] + 7, X(q[1]), 123, q[3], 1.2, '3 3'); });
+    return [420, 172, s];
+  };
+
+  F.pth = function () {
+    var s = bx(120, 8, 180, 38, 'l2', 'c2', 1.8, 8) + mb(210, 24, 'parathyroid glands') + mt(210, 39, 'feel the low calcium', null, 11.5);
+    s += ar(210, 48, 210, 74, 'c2', 2.4) + tx(218, 66, 'parathyroid hormone', { c: 'c2', b: 1 });
+    [['bone', 'gives up calcium', 70], ['kidney', 'keeps calcium', 210], ['gut', 'takes in more', 350]].forEach(function (q) { s += bx(q[2] - 62, 78, 124, 38, 'fill', S, 1.5, 7) + mb(q[2], 94, q[0]) + mt(q[2], 109, q[1], null, 11.5) + ar(q[2], 118, q[2], 142, 'c1', 2.2); });
+    s += bx(8, 144, 404, 28, 'l1', 'c1', 1.6, 6) + mb(210, 163, 'blood: the calcium rises again', 'c1');
+    return [420, 178, s];
+  };
+
+  F.sulfhydryl = function () {
+    var s = pa('M10 40C60 10 90 70 150 40', 'c1', 7) + pa('M10 130C60 160 90 100 150 130', 'c1', 7) + ln(90, 44, 90, 60, 'c5', 3) + mb(100, 73, 'SH', 'c5', 15) + ln(90, 126, 90, 112, 'c5', 3) + mb(100, 108, 'SH', 'c5', 15);
+    s += ar(172, 86, 226, 86, 'ink', 2.4) + mt(199, 76, '− 2 H');
+    s += pa('M250 40C300 10 330 70 410 40', 'c1', 7) + pa('M250 130C300 160 330 100 410 130', 'c1', 7) + ln(332, 47, 332, 64, 'c5', 3) + mb(332, 77, 'S', 'c5', 16) + ln(332, 81, 332, 92, 'c5', 3) + mb(332, 107, 'S', 'c5', 16) + ln(332, 111, 332, 124, 'c5', 3) + tx(346, 90, 'disulfide', { c: 'c5', b: 1 });
+    s += mt(80, 172, 'two cysteines, apart') + mt(330, 172, 'held together');
+    return [420, 180, s];
+  };
+
+  F.dikaryon = function () {
+    var cellbox = function (x, w, l) { return bx(x, 44, w, 48, l, 'c3', 2, 10); }, s = '';
+    s += cellbox(6, 40, 'l3') + ci(26, 68, 8, 'c1') + cellbox(54, 40, 'l3') + ci(74, 68, 8, 'c2') + mt(50, 116, 'two cells') + mb(50, 30, 'n and n');
+    s += ar(102, 68, 134, 68, 'ink', 2.2) + cellbox(142, 86, 'l3') + ci(170, 68, 8, 'c1') + ci(200, 68, 8, 'c2') + mt(185, 116, 'one cell,') + mt(185, 132, 'two nuclei') + mb(185, 30, 'n + n', 'c3');
+    s += ar(236, 68, 268, 68, 'ink', 2.2) + cellbox(276, 56, 'l3') + ci(304, 68, 12, 'c4') + mt(304, 116, 'nuclei join') + mb(304, 30, '2n', 'c4');
+    s += ar(340, 68, 364, 68, 'ink', 2.2) + dots([[378, 56], [398, 56], [378, 78], [398, 78]], 8, 'l5', 'c5') + mt(390, 116, 'spores') + mb(390, 30, 'n', 'c5');
+    s += mt(185, 162, 'only fungi stay long at this stage: the dikaryon', 'c3');
+    return [424, 170, s];
+  };
+
+  F.retro = function () {
+    var box = function (x, y, w, t, c) { return bx(x, y, w, 28, 'l' + c, 'c' + c, 1.8, 6) + mb(x + w / 2, y + 19, t); };
+    var s = tx(6, 20, 'most RNA viruses, such as measles', { b: 1 }) + box(6, 30, 86, 'RNA', 2) + ar(96, 44, 180, 44, 'ink', 2.2) + mt(138, 38, 'copied') + box(184, 30, 86, 'RNA', 2) + ar(274, 44, 326, 44, 'ink', 2.2) + box(330, 30, 86, 'protein', 1);
+    s += tx(6, 100, 'HIV, a retrovirus', { b: 1, c: 'c4' }) + box(6, 110, 86, 'RNA', 2) + ar(96, 124, 180, 124, 'c4', 2.6) + mt(138, 116, 'reverse', 'c4') + mt(138, 142, 'transcriptase', 'c4') + box(184, 110, 86, 'DNA', 4) + ar(274, 124, 326, 124, 'ink', 2.2) + box(330, 110, 86, 'RNA', 2) + mt(227, 156, 'built into the') + mt(227, 171, 'DNA of the cell');
+    return [422, 178, s];
+  };
+
+  F.graves = function () {
+    var side = function (x, t, ab) {
+      var s = mb(x + 95, 16, t) + bx(x, 96, 190, 62, 'l5', 'c5', 2, 8) + mt(x + 95, 131, 'thyroid cell') + pa('M' + (x + 80) + ' 102V80H' + (x + 70) + 'V66H' + (x + 82) + 'V74H' + (x + 108) + 'V66H' + (x + 120) + 'V80H' + (x + 110) + 'V102Z', 'c5', 1.8, 'paper');
+      if (ab) s += ln(x + 95, 70, x + 95, 52, 'c4', 6) + ln(x + 95, 54, x + 78, 34, 'c4', 6) + ln(x + 95, 54, x + 112, 34, 'c4', 6) + tx(x + 124, 48, 'antibody', { b: 1, c: 'c4' });
+      else s += bx(x + 85, 54, 20, 18, 'c1', null, 0, 4) + tx(x + 112, 58, 'TSH', { b: 1, c: 'c1' });
+      return s;
+    };
+    var s = side(4, 'healthy', 0) + side(224, 'Graves’ disease', 1);
+    s += mt(99, 176, 'hormone when it is needed') + mt(319, 176, 'too much hormone, all the time', 'c2');
+    return [420, 184, s];
+  };
+
+  F.lancelet = function () {
+    var s = pa('M14 92C60 52 280 40 410 84C300 132 80 138 14 92Z', S, 2, 'fill') + pa('M34 88C100 66 280 58 392 84', 'c5', 8) + pa('M40 78C110 54 280 48 388 78', 'c1', 3.4), k;
+    for (k = 0; k < 8; k++) s += ln(66 + k * 15, 98, 60 + k * 15, 116, 'c3', 3);
+    s += pa('M176 106C230 112 280 108 318 100', 'c2', 5) + pa('M390 74l24 -16v44l-24 -10z', S, 1.6, 'l1');
+    s += tx(110, 16, 'nerve cord', { b: 1, c: 'c1' }) + ln(140, 20, 150, 60, 'c1', 1.2) + tx(226, 16, 'notochord', { b: 1, c: 'c5' }) + ln(254, 20, 258, 62, 'c5', 1.2) + tx(400, 50, 'tail', { b: 1, a: 'm' });
+    s += tx(60, 158, 'gill slits', { b: 1, c: 'c3' }) + ln(94, 146, 98, 118, 'c3', 1.2) + tx(218, 158, 'gut', { b: 1, c: 'c2' }) + ln(230, 146, 234, 114, 'c2', 1.2) + tx(414, 158, 'about 5 cm, no backbone', { a: 'e' });
+    return [424, 166, s];
+  };
+
+  F.peptidoglycan = function () {
+    var s = '', r, k, y;
+    for (r = 0; r < 3; r++) { y = 32 + r * 54; for (k = 0; k < 9; k++) s += bx(12 + k * 31, y - 10, 27, 20, k % 2 ? 'l1' : 'l3', k % 2 ? 'c1' : 'c3', 1.8, 9) + (k < 8 ? ln(39 + k * 31, y, 43 + k * 31, y, 'ink', 2) : ''); }
+    for (r = 0; r < 2; r++) for (k = 1 + r; k < 9; k += 2) for (y = 0; y < 5; y++) s += ci(12 + k * 31 + 13, 46 + r * 54 + y * 6.6 + 0.5, 3.3, 'c2');
+    s += tx(304, 30, 'chains of two', { b: 1 }) + tx(304, 46, 'sugars, in turn') + tx(304, 86, 'short chains of', { b: 1, c: 'c2' }) + tx(304, 102, 'amino acids', { b: 1, c: 'c2' }) + tx(304, 118, 'tie them') + tx(304, 146, 'penicillin stops', { c: S }) + tx(304, 161, 'the tying', { c: S });
+    return [420, 170, s];
+  };
+
+  F.bloom = function () {
+    var g = function (y0, c, l) { return y0; }, s = '';
+    [['nothing added', 20, 0], ['+ magnesium', 122, 0], ['+ nitrate', 224, 1], ['+ iron', 326, 1]].forEach(function (q) {
+      s += pa('M' + q[1] + ' 34V136Q' + q[1] + ' 146 ' + (q[1] + 10) + ' 146H' + (q[1] + 62) + 'Q' + (q[1] + 72) + ' 146 ' + (q[1] + 72) + ' 136V34', S, 2) + bx(q[1] + 2, 48, 68, 96, q[2] ? 'l3' : 'l1', null, 0, 7) + mb(q[1] + 36, 22, q[0], q[2] ? 'c3' : 'ink', 12);
+      for (var k = 0; k < (q[2] ? 46 : 5); k++) { var h = Math.abs(Math.sin(k * 12.99 + 4) * 43758.5), v = Math.abs(Math.sin(k * 78.23 + 1) * 24634.6); s += ci(q[1] + 8 + (h % 1) * 56, 56 + (v % 1) * 82, 3.2, 'c3'); }
+      s += mt(q[1] + 36, 164, q[2] ? 'bloom' : 'no change', q[2] ? 'c3' : S);
+    });
+    return [420, 172, s];
+  };
+
+  F.groundtissue = function () {
+    var hexes = function (x, t, f) { var s = '', k, p; [[0, 0], [38, 0], [76, 0], [19, 33], [57, 33], [0, 66], [38, 66], [76, 66]].forEach(function (q) { p = []; for (k = 0; k < 6; k++) { var a = (60 * k + 30) * Math.PI / 180; p.push([x + 24 + q[0] + 20.6 * Math.cos(a), 50 + q[1] + 20.6 * Math.sin(a)]); } s += f(p); }); return s + mb(x + 62, 18, t); };
+    var s = hexes(4, 'parenchyma', function (p) { return pa(poly(p) + 'Z', 'c3', 1.6, 'l3'); });
+    s += hexes(148, 'collenchyma', function (p) { return pa(poly(p) + 'Z', 'c3', 2, 'l3') + dots(p, 5.5, 'c3'); });
+    s += hexes(292, 'sclerenchyma', function (p) { return pa(poly(p) + 'Z', 'c5', 9, 'paper'); });
+    s += mt(66, 158, 'thin walls:', 'c3') + mt(66, 173, 'stores, makes sugar') + mt(210, 158, 'thick corners:', 'c3') + mt(210, 173, 'bends, celery strings') + mt(354, 158, 'thick, with lignin:', 'c5') + mt(354, 173, 'dead and hard');
+    return [424, 180, s];
+  };
+
+  F.systole = function () {
+    var heart = function (x, t, sys) {
+      var s = mb(x + 90, 16, t), v = sys ? 'l2' : 'l1', w = sys ? 0 : 10;
+      s += bx(x + 12, 30, 62, 42, 'l4', 'c4', 2, 10) + mt(x + 43, 55, 'atrium') + pa('M' + (x + 14 - w) + ' 84H' + (x + 106 + w) + 'V122Q' + (x + 98 + w) + ' 152 ' + (x + 50) + ' 156Q' + (x + 18 - w) + ' 150 ' + (x + 14 - w) + ' 122Z', 'c2', sys ? 4.5 : 2, v) + mt(x + 60, 124, 'ventricle');
+      s += pa('M' + (x + 83) + ' 84V30H' + (x + 105) + 'V84', 'c2', 2, sys ? 'l2' : 'fill') + tx(x + 111, 50, 'artery');
+      if (sys) s += ln(x + 20, 78, x + 68, 78, 'ink', 4) + ar(x + 94, 100, x + 94, 38, 'c2', 3) + tx(x + 111, 70, 'out', { b: 1, c: 'c2' });
+      else s += ln(x + 20, 78, x + 28, 94, 'ink', 4) + ln(x + 68, 78, x + 60, 94, 'ink', 4) + ar(x + 44, 66, x + 44, 108, 'c4', 3) + ln(x + 82, 80, x + 107, 80, 'ink', 4);
+      return s;
+    };
+    var s = heart(8, 'systole: it squeezes', 1) + heart(222, 'diastole: it fills', 0);
+    s += mt(98, 176, 'valve to the artery open', 'c2') + mt(312, 176, 'valve from the atrium open', 'c4');
+    return [420, 184, s];
+  };
+
+  F.trophs = function () {
+    var x = [118, 270], y = [38, 100], s = mb(x[0] + 74, 14, 'carbon from CO_2') + mb(x[1] + 74, 14, 'carbon from food') + mb(x[0] + 74, 29, 'auto', 'c3') + mb(x[1] + 74, 29, 'hetero', 'c2');
+    s += tx(108, 60, 'energy from', { a: 'e' }) + tx(108, 76, 'light: photo', { a: 'e', b: 1, c: 'c5' }) + tx(108, 122, 'from chemicals:', { a: 'e' }) + tx(108, 138, 'chemo', { a: 'e', b: 1, c: 'c4' });
+    [[0, 0, 'photoautotroph', 'plants, algae', 'l3'], [1, 0, 'photoheterotroph', 'some bacteria', 'fill'], [0, 1, 'chemoautotroph', 'bacteria at deep vents', 'fill'], [1, 1, 'chemoheterotroph', 'animals, fungi', 'l2']].forEach(function (q) { s += bx(x[q[0]], y[q[1]], 148, 56, q[4], S, 1.4, 7) + mb(x[q[0]] + 74, y[q[1]] + 25, q[2]) + mt(x[q[0]] + 74, y[q[1]] + 43, q[3]); });
+    return [424, 164, s];
+  };
+
+  /* a zigzag of bonds from a point, each at an angle in degrees: the corners */
+  function chain(x, y, L, dirs) { var p = [[x, y]]; dirs.forEach(function (d) { x += L * Math.cos(d * Math.PI / 180); y -= L * Math.sin(d * Math.PI / 180); p.push([x, y]); }); return p; }
+
+  F.retinal = function () {
+    var draw = function (x, y, dirs) {
+      var L = 19, p = chain(x, y, L, dirs), at = {}, b = [], k, R = 19, rx = x - R * Math.cos(Math.PI / 6), ry = y + R * 0.5, v;
+      p.forEach(function (q, i) { at['c' + i] = [q[0], q[1], i === p.length - 1 ? 'O' : '', i === p.length - 1 ? 'c2' : 'ink']; });
+      for (k = 0; k < p.length - 1; k++) b.push('c' + k + (k % 2 ? '=' : '-') + 'c' + (k + 1));
+      for (k = 1; k < 6; k++) { v = (30 + 60 * k) * Math.PI / 180; at['r' + k] = [rx + R * Math.cos(v), ry - R * Math.sin(v)]; }
+      b.push('c0=r1', 'r1-r2', 'r2-r3', 'r3-r4', 'r4-r5', 'r5-c0');
+      var me = function (n, i) { var a = dirs[i - 1] * Math.PI / 180, c = dirs[i] * Math.PI / 180, ux = Math.cos(a) - Math.cos(c), uy = Math.sin(a) - Math.sin(c), h = Math.hypot(ux, uy); at[n] = [p[i][0] + 16 * ux / h, p[i][1] - 16 * uy / h]; b.push('c' + i + '-' + n); };
+      me('m1', 3); me('m2', 7);
+      at.m3 = [at.r1[0], at.r1[1] - 16]; b.push('r1-m3'); at.m4 = [at.r5[0] - 9, at.r5[1] + 14]; at.m5 = [at.r5[0] + 9, at.r5[1] + 14]; b.push('r5-m4', 'r5-m5');
+      return K.mol(at, b.join(' '), { z: 13 }) + ln(p[5][0], p[5][1], p[6][0], p[6][1], 'c2', 4.5);
+    };
+    var s = mb(100, 16, '11-cis: bent') + draw(44, 66, [30, -30, 30, -30, 30, -30, -90, -30, -90, -30]) + mb(326, 16, 'all-trans: straight') + draw(244, 86, [30, -30, 30, -30, 30, -30, 30, -30, 30, -30]);
+    s += ar(166, 60, 214, 60, 'c5', 3) + mb(190, 50, 'light', 'c5') + mt(326, 146, 'the new shape starts the signal,') + mt(326, 162, 'and you see');
+    return [440, 172, s];
+  };
+
+  F.aldosterone = function () {
+    var s = bx(4, 30, 100, 128, 'l5', 'c5', 1.6, 6) + bx(124, 30, 168, 128, 'fill', S, 1.8, 10) + bx(312, 30, 104, 128, 'l2', 'c2', 1.6, 6);
+    s += mb(54, 20, 'urine', 'c5') + mb(208, 20, 'cell of the kidney tube') + mb(364, 20, 'blood', 'c2');
+    var on = function (x, y, t, c) { return ci(x, y, 13, 'paper', c, 2) + mb(x, y + 4.5, t, c, 12); };
+    s += on(54, 62, 'Na^+', 'c1') + ar(72, 62, 336, 62, 'c1', 3) + on(354, 62, 'Na^+', 'c1') + mt(208, 54, 'sodium goes back', 'c1');
+    s += on(354, 104, 'K^+', 'c4') + ar(336, 104, 72, 104, 'c4', 3) + on(54, 104, 'K^+', 'c4') + mt(208, 96, 'potassium goes out', 'c4');
+    s += ar(72, 140, 336, 140, 'c3', 2.4, { dash: '6 4' }) + mt(208, 132, 'water follows the sodium', 'c3') + mt(210, 175, 'so the blood pressure rises');
+    return [420, 182, s];
+  };
+
+  F.flagella = function () {
+    var s = mb(100, 16, 'bacterium') + mb(320, 16, 'eukaryote'), k;
+    s += pa('M10 76H58M10 86H58', 'c3', 3) + bx(26, 66, 20, 30, 'l2', 'c2', 2, 4) + pa('M46 81q8 -14 18 -4', 'ink', 3) + pa(wave(64, 190, 78, 11, 30), 'c1', 3.4) + arc(36, 81, 27, 60, -60, 'c2', 2, { head: 1 });
+    s += mt(36, 116, 'motor', 'c2') + mt(100, 138, 'one stiff screw of flagellin', 'c1') + mb(100, 156, 'turns');
+    var X = 270, Y = 82; s += ci(X, Y, 42, 'fill', S, 2) + ci(X - 7, Y, 5.5, 'l1', 'c1', 1.8) + ci(X + 7, Y, 5.5, 'l1', 'c1', 1.8);
+    for (k = 0; k < 9; k++) { var a = k * 40 * Math.PI / 180, x = X + 29 * Math.cos(a), y = Y + 29 * Math.sin(a), t = a + Math.PI / 2 + 0.3; s += ci(x - 4 * Math.cos(t), y - 4 * Math.sin(t), 5, 'l3', 'c3', 1.6) + ci(x + 4 * Math.cos(t), y + 4 * Math.sin(t), 5, 'l3', 'c3', 1.6); }
+    s += pa('M334 106C346 70 366 128 380 92S402 74 410 60', 'c3', 5) + mt(270, 140, 'cut across:', 'c3') + mt(270, 156, 'microtubules', 'c3') + mb(374, 156, 'bends') + ln(216, 8, 216, 164, 'grid', 1.4);
+    return [424, 168, s];
+  };
+
+  F.tubefeet = function () {
+    var s = '', k, a, p = [], X = 100, Y = 92;
+    for (k = 0; k < 10; k++) { a = (k * 36 - 90) * Math.PI / 180; var d = k % 2 ? 30 : 78; p.push([X + d * Math.cos(a), Y + d * Math.sin(a)]); }
+    s += pa(poly(p) + 'Z', 'c2', 2, 'l2') + ci(X, Y, 15, 'none', 'c1', 4);
+    for (k = 0; k < 5; k++) { a = (k * 72 - 90) * Math.PI / 180; s += ln(X + 15 * Math.cos(a), Y + 15 * Math.sin(a), X + 66 * Math.cos(a), Y + 66 * Math.sin(a), 'c1', 3.4); for (var j = 24; j < 62; j += 11) { var q = 9 - j / 9; s += ln(X + j * Math.cos(a) - q * Math.sin(a), Y + j * Math.sin(a) + q * Math.cos(a), X + j * Math.cos(a) + q * Math.sin(a), Y + j * Math.sin(a) - q * Math.cos(a), 'c1', 1.8); } }
+    s += tx(4, 16, 'ring and canals', { b: 1, c: 'c1' }) + mb(320, 16, 'a row of tube feet');
+    s += ln(220, 58, 416, 58, 'c1', 6) + tx(300, 46, 'seawater', { c: 'c1' }) + ar(364, 42, 404, 42, 'c1', 2);
+    [250, 300, 350, 396].forEach(function (x, i) { var out = i % 2, r = out ? 7 : 12, len = out ? 56 : 22; s += ci(x, 80, r, 'l1', 'c1', 2) + ln(x, 61, x, 68, 'c1', 3) + pa('M' + (x - 5) + ' ' + (80 + r) + 'V' + (90 + len) + 'H' + (x - 9) + 'V' + (95 + len) + 'H' + (x + 9) + 'V' + (90 + len) + 'H' + (x + 5) + 'V' + (80 + r), 'c2', 2, 'l1'); });
+    s += ln(220, 152, 416, 152, S, 3) + mt(318, 170, 'bulb squeezed: the foot goes out');
+    return [424, 176, s];
+  };
+
+  F.startcodon = function () {
+    var m = 'GCCAUGGAAUUC'.split(''), x0 = 78, w = 24, y = 112;
+    var s = ov(x0 + 4.5 * w + 14, 62, 86, 48, 'l5', 'c5', 2) + ov(x0 + 4.5 * w + 14, 130, 96, 24, 'l5', 'c5', 2) + mt(244, 62, 'ribosome', 'c5');
+    m.forEach(function (b, k) { var on = k > 2 && k < 6; s += bx(x0 + k * w, y, w, 24, on ? 'l3' : 'paper', on ? 'c3' : S, on ? 2.4 : 1.4) + mb(x0 + (k + 0.5) * w, y + 17, b, on ? 'c3' : 'ink', 14); });
+    s += tx(x0 - 8, y + 17, 'mRNA 5′', { a: 'e' }) + tx(x0 + 12 * w + 6, y + 17, '3′') + mb(x0 + 4.5 * w, y + 60, 'AUG: start', 'c3');
+    var X = x0 + 4.5 * w; s += pa('M' + (X - 30) + ' 104H' + (X + 30) + 'V90H' + (X + 9) + 'V48H' + (X - 9) + 'V90H' + (X - 30) + 'Z', 'c1', 2, 'l1') + 'UAC'.split('').map(function (b, k) { return mb(X + (k - 1) * 19, 102, b, 'c1', 12); }).join('') + ci(X, 34, 16, 'l2', 'c2', 2) + mb(X, 39, 'Met', 'c2') + tx(126, 24, 'methionine', { a: 'e', c: 'c2', b: 1 });
+    return [420, 178, s];
+  };
+
+  F.ribozyme = function () {
+    var rung = function (x1, y1, x2, y2) { return ln(x1, y1, x2, y2, 'c1', 2); }, s = '', k;
+    s += pa('M70 140C64 120 74 110 74 96V52C74 28 108 28 108 52V92C120 98 136 98 148 92V46C148 22 182 22 182 46V96C182 110 192 120 188 140', 'c1', 5);
+    for (k = 0; k < 4; k++) s += rung(77, 58 + k * 11, 105, 58 + k * 11) + rung(151, 52 + k * 11, 179, 52 + k * 11);
+    s += pa('M40 158H120', 'c2', 5) + pa('M138 158H222', 'c2', 5) + ln(70, 142, 70, 156, 'c1', 2) + ln(82, 144, 82, 156, 'c1', 0.01) + ln(188, 142, 188, 156, 'c1', 2);
+    s += pa('M129 128V150', 'c4', 3) + K.head(129, 156, Math.PI / 2, 'c4', 8) + mb(129, 122, 'cut', 'c4');
+    s += tx(214, 60, 'the ribozyme: one strand', { b: 1, c: 'c1' }) + tx(214, 76, 'of RNA, folded on itself') + tx(234, 162, 'another strand of RNA', { b: 1, c: 'c2' }) + tx(214, 112, 'The ribosome joins amino') + tx(214, 128, 'acids with RNA as well.');
+    return [420, 174, s];
+  };
+
+  F.transmembrane = function () {
+    var s = '', k, y1 = 58, y2 = 116, skip = function (x) { return (x > 72 && x < 130) || (x > 192 && x < 250); };
+    for (k = 0; k < 35; k++) { var x = 10 + k * 11.8; if (skip(x)) continue; s += ci(x, y1, 4.6, 'c5') + ln(x - 2, y1 + 4, x - 2, y1 + 25, 'c5', 1.3) + ln(x + 2, y1 + 4, x + 2, y1 + 25, 'c5', 1.3) + ci(x, y2, 4.6, 'c5') + ln(x - 2, y2 - 4, x - 2, y2 - 25, 'c5', 1.3) + ln(x + 2, y2 - 4, x + 2, y2 - 25, 'c5', 1.3); }
+    [[101, 'c1', 'l1', 'H_2O', 'aquaporin'], [221, 'c4', 'l4', 'Na^+', 'sodium channel']].forEach(function (q) { s += bx(q[0] - 25, 46, 17, 82, q[2], q[1], 2, 8) + bx(q[0] + 8, 46, 17, 82, q[2], q[1], 2, 8) + ar(q[0], 36, q[0], 142, q[1], 2.4) + mb(q[0], 28, q[3], q[1]) + mb(q[0], 160, q[4], q[1]); });
+    s += ov(344, 150, 26, 15, 'l3', 'c3', 2) + mb(344, 155, 'Ras', 'c3') + pa('M344 135C338 126 350 122 344 112V96', 'c3', 2.4) + tx(414, 40, 'outside', { a: 'e', c: S }) + tx(414, 172, 'inside', { a: 'e', c: S });
+    return [420, 178, s];
+  };
+
+  F.adaptiverad = function () {
+    var tips = [[40, 'leaves', 'c1'], [125, 'bark', 'c2'], [210, 'flowers', 'c6'], [295, 'fungi', 'c4'], [380, 'sap', 'c5']];
+    var fly = function (x, y, c, k) { return ov(x - 7 * k, y - 5 * k, 9 * k, 4 * k, 'paper', S, 1.2, 35) + ov(x + 7 * k, y - 5 * k, 9 * k, 4 * k, 'paper', S, 1.2, -35) + ov(x, y + 2 * k, 4.5 * k, 9 * k, c) + ci(x, y - 9 * k, 4 * k, c); };
+    var s = mt(210, 14, 'many species, each with its own plant');
+    tips.forEach(function (q) { s += pa('M210 138C210 112 ' + q[0] + ' 124 ' + q[0] + ' 82', q[2], 2.4) + fly(q[0], 50, q[2], 1.25) + mt(q[0], 76, q[1], q[2]); });
+    s += ln(210, 138, 210, 150, 'ink', 3) + fly(170, 154, 'ink', 1.1) + tx(222, 162, 'one kind of fly comes to Hawaii', { b: 1 });
+    return [420, 172, s];
+  };
+
+  F.warningcolor = function () {
+    var frog = function (x, y, l, c, spots) { var s = ov(x, y, 25, 15, l, c, 2) + ci(x + 23, y - 6, 9, l, c, 2) + ci(x + 27, y - 9, 1.8, 'ink') + pa('M' + (x - 14) + ' ' + (y + 11) + 'q-16 4 -8 12h14M' + (x + 14) + ' ' + (y + 12) + 'q4 8 12 11', c, 2.4); return s + (spots ? ci(x - 8, y - 3, 4.4, 'ink') + ci(x + 5, y + 4, 4.4, 'ink') + ci(x - 16, y + 4, 3, 'ink') : ''); };
+    var bird = function (x, y) { return ov(x, y, 20, 12, 'l1', 'c1', 2, -14) + ci(x - 18, y - 12, 8, 'l1', 'c1', 2) + pa('M' + (x - 25) + ' ' + (y - 13) + 'l-10 4l10 3z', 'c1', 1.4, 'c5') + ci(x - 20, y - 14, 1.6, 'ink') + pa('M' + (x + 17) + ' ' + (y - 5) + 'l18 -8l-4 14z', 'c1', 2, 'l1'); };
+    var s = mb(100, 18, 'the first time') + mb(316, 18, 'after that');
+    s += frog(44, 92, 'l2', 'c2', 1) + bird(136, 66) + mt(100, 142, 'one bite: bitter, and sick') + ln(210, 8, 210, 164, 'grid', 1.4);
+    s += frog(258, 92, 'l2', 'c2', 1) + bird(372, 58).replace(/^/, '') + ar(352, 34, 398, 24, 'c1', 2, { dash: '4 3' }) + mt(316, 142, 'the bird sees the colours') + mt(316, 158, 'and stays away');
+    return [420, 168, s];
+  };
+
+  F.krebsstart = function () {
+    var c = function (x, y, n, k, w) { return many(n, function (i) { return ci(x + (i - (n - 1) / 2) * 17, y, 8, 'l' + k, 'c' + k, 1.8) + mb(x + (i - (n - 1) / 2) * 17, y + 4, 'C', 'c' + k, 10.5); }); };
+    var s = c(62, 40, 2, 2) + mb(62, 22, 'acetyl-CoA', 'c2') + c(62, 116, 4, 1) + mb(62, 142, 'oxaloacetate', 'c1') + ar(84, 48, 146, 72, 'c2', 2.4) + ar(104, 108, 146, 86, 'c1', 2.4);
+    s += c(206, 78, 6, 3) + mb(206, 60, 'citrate', 'c3') + mt(206, 104, '2 + 4 = 6') + ar(262, 78, 300, 78, 'ink', 2.4);
+    s += c(350, 100, 4, 1) + mb(350, 126, 'oxaloacetate', 'c1') + ar(330, 72, 330, 46, S, 2) + mb(330, 36, 'CO_2', S) + ar(372, 72, 372, 46, S, 2) + mb(372, 36, 'CO_2', S) + mt(350, 88, '6 − 2 = 4');
+    s += pa('M350 134V160H62V152', 'c1', 1.8, 'none', '5 4') + K.head(62, 146, -Math.PI / 2, 'c1', 7) + mt(206, 174, 'ready for the next turn', 'c1');
+    return [420, 180, s];
+  };
+
+  F.deuterostome = function () {
+    var emb = function (x) { return pa('M' + (x - 10) + ' 118A46 46 0 1 1 ' + (x + 10) + ' 118C' + (x + 10) + ' 96 ' + (x + 16) + ' 84 ' + (x + 12) + ' 68Q' + x + ' 56 ' + (x - 12) + ' 68C' + (x - 16) + ' 84 ' + (x - 10) + ' 96 ' + (x - 10) + ' 118Z', 'c1', 3, 'l1'); };
+    var s = emb(70) + emb(290) + mb(70, 16, 'protostome') + mb(290, 16, 'deuterostome') + mb(70, 138, 'first opening', 'c2') + mb(290, 138, 'first opening', 'c2');
+    s += ar(70, 144, 70, 154, 'c2', 2) + ar(290, 144, 290, 154, 'c2', 2) + mb(70, 170, 'mouth', 'c2') + mb(290, 170, 'anus', 'c2');
+    s += tx(130, 66, 'insects') + tx(130, 83, 'worms') + tx(130, 100, 'snails') + tx(350, 66, 'sea stars') + tx(350, 83, 'fish') + tx(350, 100, 'people');
+    return [420, 178, s];
+  };
+
+  F.estivation = function () {
+    var fishy = function (x, y) { return pa('M' + x + ' ' + y + 'q24 -13 60 -4l16 -7v18l-16 -6q-36 9 -60 -1z', 'c4', 1.8, 'l4') + ci(x + 12, y - 2, 1.7, 'ink'); };
+    var s = mb(70, 16, 'rain') + mb(210, 16, 'dry season') + mb(350, 16, 'rain again');
+    [6, 146, 286].forEach(function (x, k) {
+      s += bx(x, 92, 128, 60, '#a9825c', null, 0, 0);
+      if (k !== 1) s += bx(x, 44, 128, 48, 'l1') + ln(x, 44, x + 128, 44, 'c1', 2) + fishy(x + 26, 70);
+      else s += pa('M' + x + ' 92l14 10l12 -10l18 14l10 -14l20 12l14 -12l18 10l22 -10', '#5d4327', 1.6) + ov(x + 64, 126, 32, 17, '#dfc7a3', '#5d4327', 1.6) + pa('M' + (x + 44) + ' 126C' + (x + 48) + ' 112 ' + (x + 82) + ' 114 ' + (x + 80) + ' 128C' + (x + 76) + ' 140 ' + (x + 54) + ' 138 ' + (x + 60) + ' 130', '#8a3fa0', 7) + ci(x + 210 - x, 46, 15, 'l5', 'c5', 2) + ln(x + 64, 92, x + 64, 109, '#5d4327', 2);
+    });
+    s += mt(70, 172, 'swims') + mt(210, 172, 'sleeps, breathes a little') + mt(350, 172, 'wakes');
+    return [420, 180, s];
+  };
+
+  F.horses = function () {
+    var horse = function (x, y, k, l) { return pa('M' + x + ' ' + y + 'm' + (-22 * k) + ' ' + (-34 * k) + 'q' + 14 * k + ' ' + (-5 * k) + ' ' + 30 * k + ' ' + (-1 * k) + 'l' + 11 * k + ' ' + (-17 * k) + 'l' + 6 * k + ' ' + (-1 * k) + 'l' + 11 * k + ' ' + 11 * k + 'l' + (-4 * k) + ' ' + 4 * k + 'l' + (-9 * k) + ' ' + (-3 * k) + 'l' + (-5 * k) + ' ' + 17 * k + 'l' + (-2 * k) + ' ' + 24 * k + 'h' + (-4 * k) + 'l' + (-2 * k) + ' ' + (-20 * k) + 'q' + (-10 * k) + ' ' + 2 * k + ' ' + (-22 * k) + ' ' + (-1 * k) + 'l' + (-1 * k) + ' ' + 21 * k + 'h' + (-4 * k) + 'l' + (-1 * k) + ' ' + (-20 * k) + 'q' + (-8 * k) + ' ' + (-8 * k) + ' ' + (-4 * k) + ' ' + (-15 * k) + 'z', 'c5', 1.6, l || 'l5'); };
+    var s = ln(8, 112, 412, 112, S, 1.6), foot = function (x, n) { var o = '', k; for (k = 0; k < n; k++) { var main = n === 1 || (n === 3 && k === 1) || n === 4; o += bx(x + (k - (n - 1) / 2) * 12 - (n === 1 ? 9 : main ? 4.5 : 3), 126 + (main ? 0 : 3), n === 1 ? 18 : main ? 9 : 6, main ? 20 : 11, 'l2', 'c2', 1.6, 3); } return o; };
+    s += horse(62, 112, 0.62) + horse(204, 112, 1.1) + horse(342, 112, 1.75);
+    s += foot(62, 4) + foot(204, 3) + foot(342, 1) + mt(62, 162, '4 toes in front') + mt(204, 162, '3 toes') + mt(342, 162, '1 toe: the hoof');
+    s += mt(62, 20, '55 million') + mt(62, 35, 'years ago') + mt(190, 20, '35 million') + mt(190, 35, 'years ago') + mt(318, 28, 'now');
+    return [420, 170, s];
+  };
+
+  F.punnett16 = function () {
+    var g = ['YR', 'Yr', 'yR', 'yr'], x0 = 60, y0 = 30, w = 48, h = 34, s = '', r, k;
+    for (k = 0; k < 4; k++) s += mb(x0 + (k + 0.5) * w, y0 - 8, g[k]) + tx(x0 - 10, y0 + (k + 0.5) * h + 5, g[k], { a: 'e', b: 1 });
+    for (r = 0; r < 4; r++) for (k = 0; k < 4; k++) {
+      var a = g[r], b = g[k], j = function (p, q) { return p <= q ? p + q : q + p; }, t = j(a[0], b[0]) + j(a[1], b[1]), yel = /Y/.test(t), wr = /rr/.test(t), hit = yel && wr, pure = t === 'YYrr';
+      s += bx(x0 + k * w, y0 + r * h, w, h, pure ? 'l3' : hit ? 'l5' : 'paper', S, 1.2) + (pure ? bx(x0 + k * w + 1.5, y0 + r * h + 1.5, w - 3, h - 3, 'none', 'c3', 3) : '') + tx(x0 + (k + 0.5) * w, y0 + (r + 0.5) * h + 5, t, { a: 'm', b: hit, c: hit ? 'ink' : S });
+    }
+    s += bx(274, 40, 18, 14, 'l5', S, 1) + tx(300, 52, 'yellow, wrinkled') + tx(300, 68, '3 of 16') + bx(274, 90, 18, 14, 'l3', 'c3', 2.4) + tx(300, 102, 'and breeds true: YYrr', { b: 1 }) + tx(300, 118, '1 of 16 = 6.25%', { b: 1, c: 'c3' });
+    return [440, 172, s];
+  };
+
+  F.hexokinase = function () {
+    var hex = function (x, y) { var p = [], k; for (k = 0; k < 6; k++) p.push([x + 18 * Math.cos(k * Math.PI / 3), y + 18 * Math.sin(k * Math.PI / 3)]); return pa(poly(p) + 'Z', 'c1', 2.2, 'l1'); };
+    var s = bx(110, 28, 304, 134, 'fill', S, 0, 12) + ln(110, 24, 110, 166, 'c5', 7) + tx(118, 20, 'inside the cell', { c: S }) + mt(50, 20, 'blood', S);
+    s += hex(46, 92) + mt(46, 126, 'glucose') + ar(70, 92, 140, 92, 'c1', 2.4) + hex(166, 92) + mt(166, 126, 'glucose') + ar(192, 92, 300, 92, 'ink', 2.6) + mb(244, 112, 'hexokinase', 'c3');
+    s += mb(208, 52, 'ATP', 'c2') + mb(284, 52, 'ADP', 'c2') + pa('M214 58C224 84 262 84 274 62', 'c2', 2) + K.head(277, 57, -1.1, 'c2', 7);
+    s += hex(332, 92) + ln(347, 82, 360, 72, 'ink', 2) + ci(368, 66, 11, 'l2', 'c2', 2) + mb(368, 71, 'P', 'c2') + mt(346, 126, 'glucose-6-') + mt(346, 141, 'phosphate') + mt(200, 154, 'charged: it cannot get out', 'c2');
+    return [420, 170, s];
+  };
+
+  F.monotreme = function () {
+    var s = ln(210, 164, 210, 146, 'ink', 2.6) + pa('M210 146H70V112M210 146H262', 'ink', 2.6) + pa('M262 146V128H210V112M262 128H350V112', 'ink', 2.6);
+    [['monotremes', 'lay eggs', 'platypus, echidna', 70, 'c2'], ['marsupials', 'a pouch', 'kangaroo, opossum', 210, 'c4'], ['placentals', 'a placenta', 'whale, bat, human', 350, 'c1']].forEach(function (q, i) {
+      s += bx(q[3] - 66, 52, 132, 58, 'l' + q[4][1], q[4], 1.8, 8) + mb(q[3], 71, q[0], q[4]) + mt(q[3], 87, q[1]) + mt(q[3], 102, q[2], null, 11.5);
+      s += i === 0 ? ov(q[3] - 12, 32, 9, 12, 'l2', 'c2', 2) + ov(q[3] + 12, 32, 9, 12, 'l2', 'c2', 2) : i === 1 ? pa('M190 20Q210 8 230 20V30Q228 46 210 46T190 30Z', 'c4', 2, 'l4') + ci(210, 20, 6, 'paper', 'c4', 2) : ci(350, 30, 17, 'l1', 'c1', 2) + pa('M344 34q-4 -12 6 -12q10 2 6 12q-6 6 -10 0', 'c1', 2, 'paper') + pa('M356 32q8 0 9 -8', 'c2', 2.4);
+    });
+    s += tx(220, 166, 'mammals: hair and milk', { b: 1 });
+    return [420, 172, s];
+  };
+
+  F.spiracles = function () {
+    var s = pa('M40 76C80 42 300 38 392 80C300 122 80 116 40 76Z', 'c3', 2, 'l3') + ci(34, 74, 17, 'l3', 'c3', 2) + ci(26, 70, 3.4, 'ink') + pa('M28 58q-8 -26 -24 -32M36 57q0 -28 -8 -40', 'c3', 1.8), k;
+    s += pa('M70 90H352', 'c1', 3);
+    for (k = 0; k < 8; k++) { var x = 92 + k * 34, y = 106 - Math.max(0, k - 5) * 4; s += ln(x, y, x, 90, 'c1', 2.6) + ln(x, 90, x - 8, 68, 'c1', 1.6) + ln(x, 90, x + 8, 66, 'c1', 1.6) + ln(x - 4, 79, x - 14, 74, 'c1', 1.2) + ln(x + 4, 78, x + 14, 76, 'c1', 1.2) + ci(x, y, 4, 'paper', 'ink', 1.8); if (k % 2) s += ar(x, y + 32, x, y + 8, 'c1', 2); }
+    s += pa('M120 114l-14 30M190 116l-10 32M250 116l12 32', 'c3', 2.4) + tx(6, 142, 'spiracles', { b: 1 }) + ln(62, 134, 90, 110, 'ink', 1.2) + mt(230, 28, 'tracheae: tubes of air', 'c1') + ln(230, 33, 226, 66, 'c1', 1.2) + mb(330, 142, 'air', 'c1');
+    return [420, 156, s];
+  };
+
+  F.kinetochore = function () {
+    var s = '', half = function (d) { var X = 210, o = '', t; o += pa('M' + (X + d * 4) + ' 90C' + (X + d * 8) + ' 60 ' + (X + d * 26) + ' 48 ' + (X + d * 22) + ' 22', 'c1', 14) + pa('M' + (X + d * 4) + ' 90C' + (X + d * 8) + ' 120 ' + (X + d * 26) + ' 132 ' + (X + d * 22) + ' 158', 'c1', 14); for (t = -2; t < 3; t++) o += ln(X + d * 22, 90 + t * 6, X + d * 160, 90 + t * 2, 'c3', 2); o += bx(X + d * 18 - 5, 73, 10, 34, 'c2', null, 0, 4) + bx(X + d * 164 - 6, 82, 12, 16, 'c5', null, 0, 3); return o; };
+    s += half(-1) + half(1) + ar(140, 62, 96, 62, 'c3', 2) + ar(280, 62, 324, 62, 'c3', 2);
+    s += tx(258, 26, 'sister chromatids', { b: 1, c: 'c1' }) + tx(258, 128, 'kinetochore', { b: 1, c: 'c2' }) + ln(262, 116, 236, 100, 'c2', 1.4) + tx(6, 128, 'spindle fibers', { b: 1, c: 'c3' }) + tx(414, 74, 'pole', { a: 'e', b: 1, c: 'c5' }) + tx(6, 74, 'pole', { b: 1, c: 'c5' });
+    return [420, 172, s];
+  };
+
+  F.nestedvert = function () {
+    var s = '';
+    [['chordates', 4, 6, 412, 170, 'fill', S], ['vertebrates', 74, 24, 336, 146, 'l1', 'c1'], ['jawed: gnathostomes', 150, 42, 254, 122, 'l3', 'c3'], ['tetrapods', 220, 62, 178, 96, 'l5', 'c5'], ['amniotes', 288, 82, 104, 70, 'l2', 'c2']].forEach(function (q) { s += bx(q[1], q[2], q[3], q[4], q[5], q[6], 1.8, 12) + tx(q[1] + 10, q[2] + 14, q[0], { b: 1, z: 12 }); });
+    s += tx(16, 100, 'lancelet') + tx(84, 100, 'lamprey') + tx(160, 100, 'shark') + tx(160, 116, 'salmon') + tx(230, 118, 'frog', { b: 1 }) + tx(298, 114, 'lizard') + tx(298, 129, 'bird') + tx(298, 144, 'mammal');
+    return [420, 182, s];
+  };
+
+  F.alcferment = function () {
+    var c = function (x, y, n, k) { return many(n, function (i) { return ci(x + (i - (n - 1) / 2) * 18, y, 9, 'l' + k, 'c' + k, 1.8) + mb(x + (i - (n - 1) / 2) * 18, y + 4, 'C', 'c' + k, 11); }); };
+    var s = c(56, 78, 3, 1) + mb(56, 56, 'pyruvate', 'c1') + ar(94, 78, 158, 78, 'ink', 2.6) + c(204, 78, 2, 2) + mb(204, 56, 'acetaldehyde', 'c2') + ar(240, 78, 326, 78, 'ink', 2.6) + c(368, 78, 2, 3) + mb(368, 56, 'ethanol', 'c3');
+    s += pa('M126 74V36', S, 2) + K.head(126, 28, -Math.PI / 2, S, 8) + mb(126, 20, 'CO_2, the bubble', S) + pa('M256 110C262 84 302 84 310 104', 'c4', 2) + K.head(312, 111, 1.4, 'c4', 7) + mt(250, 126, 'NADH', 'c4') + mt(318, 126, 'NAD^+', 'c4');
+    s += mt(204, 104, '2 carbons') + mt(56, 104, '3 carbons') + mt(368, 104, '2 carbons') + mt(210, 156, 'The NAD^+ goes back, so glycolysis can go on without oxygen.');
+    return [420, 164, s];
+  };
+
+  F.cisfat = function () {
+    var tail = function (x, y, bent, c) { var d = [], k; for (k = 0; k < 16; k++) { var a = -90 + (k % 2 ? 22 : -22); if (bent && k >= 7) a += k === 7 ? 22 : 36; d.push(a); } var p = chain(x, y, 7.4, d); return ci(x, y - 6, 7, 'c5') + pa(poly(p), c, 2.6) + (bent ? ln(p[7][0] + 3, p[7][1] - 2, p[8][0] + 3, p[8][1] - 2, c, 2) : ''); };
+    var s = mb(76, 16, 'saturated: straight') + mb(320, 16, 'cis double bonds: bent', 'c1'), k;
+    for (k = 0; k < 9; k++) s += tail(16 + k * 15, 42, 0, S);
+    [214, 258, 302, 346, 390].forEach(function (x, i) { s += tail(x - 14, 42, i % 2 === 0, i % 2 === 0 ? 'c1' : S); });
+    s += mt(76, 170, 'packed tight: stiff') + mt(320, 170, 'room between: fluid', 'c1');
+    return [440, 178, s];
+  };
+
+  F.totipotent = function () {
+    var s = pa('M20 40C36 34 50 34 62 40C58 80 48 120 41 146C34 120 24 80 20 40Z', 'c2', 2, 'l2') + pa('M41 38C36 24 28 18 22 14M41 38C41 22 42 16 42 8M41 38C46 24 54 18 60 14', 'c3', 2.4) + mt(41, 166, 'carrot') + ar(70, 88, 100, 88, 'ink', 2.2);
+    s += ci(130, 88, 18, 'l2', 'c2', 2) + ci(130, 88, 6, 'c2') + mt(130, 126, 'one grown cell') + ar(156, 88, 186, 88, 'ink', 2.2);
+    s += dots([[216, 82], [232, 76], [224, 94], [240, 90], [212, 98], [230, 108], [246, 104]], 10, 'l5', 'c5') + mt(230, 136, 'a lump: any') + mt(230, 151, 'cell possible') + ar(264, 88, 294, 88, 'ink', 2.2);
+    s += pa('M350 96C358 96 366 96 372 96C370 116 366 132 361 146C356 132 352 116 350 96Z', 'c2', 2, 'l2') + pa('M361 96C352 70 336 58 324 52M361 96C360 66 360 50 360 34M361 96C370 70 386 58 398 52M340 64l-14 2M382 64l14 2M360 60l-11 -10M360 60l11 -10M361 46l-8 -8M361 46l8 -8', 'c3', 2.4) + mt(361, 166, 'a whole new plant', 'c3');
+    return [420, 174, s];
+  };
+
+  F.oviparous = function () {
+    var s = '', body = function (x, c, l) { return ov(x, 78, 52, 30, l, c, 2) + ci(x + 50, 58, 13, l, c, 2) + ci(x + 54, 55, 2, 'ink') + pa('M' + (x - 50) + ' 84q-14 4 -14 14', c, 2.4) + ln(x - 24, 106, x - 24, 124, c, 3) + ln(x + 24, 106, x + 24, 124, c, 3); };
+    s += body(66, 'c3', 'l3') + body(210, 'c5', 'l5') + body(354, 'c1', 'l1') + ln(4, 124, 424, 124, S, 1.6);
+    [30, 46, 62].forEach(function (x) { s += ov(x + 26, 118, 6, 8, 'paper', 'c3', 1.8); });
+    [190, 208, 226].forEach(function (x) { s += ov(x, 80, 7, 10, 'paper', 'c5', 1.8); });
+    s += ci(350, 80, 17, 'paper', 'c1', 1.8) + pa('M344 84q-4 -12 6 -12q10 2 6 12q-6 6 -10 0', 'c1', 1.8, 'l1') + pa('M357 82q8 2 10 10', 'c2', 2.6);
+    s += mb(66, 20, 'oviparous', 'c3', 14) + mb(210, 20, 'ovoviviparous') + mb(354, 20, 'viviparous') + mt(66, 144, 'eggs hatch outside:', 'c3') + mt(66, 160, 'birds, most fish') + mt(210, 144, 'eggs hatch inside:') + mt(210, 160, 'some snakes, guppies') + mt(354, 144, 'fed by the mother:') + mt(354, 160, 'most mammals');
+    return [430, 168, s];
+  };
+
+  F.turgor = function () {
+    var s = mb(110, 16, 'plant cell') + mb(320, 16, 'animal cell'), k;
+    s += bx(48, 34, 124, 104, 'none', 'c3', 9, 12) + bx(54, 40, 112, 92, 'l3', 'c5', 2.4, 10) + bx(70, 54, 80, 62, 'l1', 'c1', 1.8, 14) + mt(110, 89, 'water', 'c1');
+    [[4, 86, 42, 86], [216, 86, 178, 86]].forEach(function (q) { s += ar(q[0], q[1], q[2], q[3], 'c1', 2.4); });
+    s += ar(110, 56, 110, 42, 'c1', 2) + ar(110, 116, 110, 130, 'c1', 2) + ar(68, 86, 56, 86, 'c1', 2) + ar(152, 86, 164, 86, 'c1', 2);
+    s += pa('M346 48A44 44 0 1 0 354 122', 'c5', 2.6, 'l1') + ar(244, 86, 270, 86, 'c1', 2.4) + ar(350, 70, 396, 52, 'c1', 2.4) + ar(354, 86, 404, 86, 'c1', 2.4) + ar(350, 102, 396, 122, 'c1', 2.4);
+    s += mt(110, 164, 'the cell wall pushes back: firm', 'c3') + mt(320, 164, 'no wall: it bursts', 'c2');
+    return [420, 172, s];
+  };
+
+  F.tundranpp = function () {
+    return [420, 176, bars([['swamp and marsh', 2000, '2,000', 'c3'], ['tropical rainforest', 2200, '2,200', 'c3'], ['estuary', 1500, '1,500', 'c1'], ['boreal forest', 800, '800', 'c5'], ['tundra', 140, '140', 'c2', 1]].sort(function (a, b) { return b[1] - a[1]; }), { left: 134, top: 4, gap: 29, h: 19, right: 60 }) + mt(210, 168, 'grams of dry matter made on each square meter in a year')];
+  };
+
+  F.fruittypes = function () {
+    var s = mb(70, 16, 'simple') + mb(210, 16, 'aggregate') + mb(350, 16, 'multiple', 'c5');
+    s += ci(54, 80, 24, 'l2', 'c2', 2) + ci(92, 90, 24, 'l2', 'c2', 2) + pa('M54 57C58 36 76 30 84 28C88 40 92 54 92 67', 'c3', 2.4);
+    var k, r; for (r = 0; r < 4; r++) for (k = 0; k < 4 - r % 2 - (r === 3 ? 1 : 0); k++) s += ci(210 + (k - (3 - r % 2 - (r === 3 ? 1 : 0)) / 2) * 17, 60 + r * 15, 9.5, 'l6', 'c6', 1.8); s += pa('M210 50V34M210 50l-14 -8M210 50l14 -8', 'c3', 2.4);
+    s += ov(350, 92, 30, 38, 'l5', 'c5', 2); for (r = 0; r < 5; r++) for (k = 0; k < 3 + r % 2; k++) { var x = 350 + (k - (2 + r % 2) / 2) * 15, y = 66 + r * 13; if (Math.pow((x - 350) / 30, 2) + Math.pow((y - 92) / 38, 2) < 0.9) s += pa('M' + x + ' ' + (y - 6) + 'l7 6l-7 6l-7 -6z', 'c5', 1.4, 'paper'); } s += pa('M350 54V26M350 54C340 44 334 38 328 28M350 54C360 44 366 38 372 28', 'c3', 3);
+    s += mt(70, 148, 'one flower,') + mt(70, 164, 'one ovary: cherry') + mt(210, 148, 'one flower, many') + mt(210, 164, 'ovaries: raspberry') + mt(350, 148, 'many flowers:') + mt(350, 164, 'pineapple', 'c5');
+    return [420, 172, s];
+  };
+
+  F.autonomic = function () {
+    var s = bx(136, 4, 138, 24, 'l2', 'c2', 1.6, 6) + mb(205, 21, 'sympathetic', 'c2') + bx(280, 4, 138, 24, 'l1', 'c1', 1.6, 6) + mb(349, 21, 'parasympathetic', 'c1');
+    [['heart', 'faster', 'slower'], ['airways', 'wider', 'narrower'], ['adrenal medulla', 'adrenaline out', 'no nerves to it'], ['digestion', 'slower', 'faster'], ['pupils', 'wider', 'narrower']].forEach(function (q, k) { var y = 50 + k * 25; s += ln(4, y + 8, 418, y + 8, 'grid', 1.2) + tx(6, y, q[0], { b: 1 }) + mt(205, y, q[1]) + mt(349, y, q[2]); });
+    return [422, 162, s];
+  };
 })(Figs.F, Figs.k);

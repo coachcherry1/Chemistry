@@ -1030,3 +1030,488 @@ Y Carbon monoxide takes the oxygen away from water, and hydrogen is left. Most o
 S $\text{CO} + \text{H}_2\text{O} \to \text{CO}_2 + \text{H}_2$
 Z what diatomic molecule
 F watergas :: The oxygen moves from water to carbon monoxide.
+
+@ 17.13.6T Quantum computing
+X Entangled particles are linked at once, but no message can be sent that way. An ordinary signal is still needed.
+Y It is the other way around. Qubits are easily disturbed by heat and stray fields, and they make many more errors.
+Z Qubits need special devices, often colder than outer space. Classical bits cost almost nothing.
+C What can two quantum particles share that two switches never can?
+Y When two qubits are entangled, neither one has a state of its own, only the pair has. Measure one and you know the other, however far away it is. Quantum teleportation uses such a pair to pass on the state of a third qubit.
+Z unique property of qubits
+F entangle :: Each result is random, but the two always agree.
+
+@ 17.13.6B Biology with X-rays
+W Zinc is in many proteins, and in the jaws of some worms. This mineral is magnetic.
+X Calcium is in our own teeth. The teeth of the chiton have to be harder, because it scrapes algae off rocks.
+Y Barium is hardly used by living things.
+C The teeth are so hard because of a magnetic mineral. Which element would make them magnetic?
+Y Chitons scrape algae off rocks with a tongue full of tiny teeth. They are capped with magnetite, one of the hardest materials that any animal makes. Santabarbaraite, a mineral of iron and phosphate, was found in the stalks below, and before that nobody had seen it in a living thing.
+Z found in santabarbaraite
+
+@ 14.9.16T Thermodynamics
+W Freezing gives off heat, so the change in enthalpy of the water is negative.
+X Ice is more ordered than liquid water, so the entropy of the water goes down.
+Y Supercooled water freezes by itself, so its Gibbs free energy goes down.
+C It happens by itself. Which quantity always goes up when something happens by itself?
+Y The water itself loses entropy, but the heat it gives off adds more entropy to the surroundings. So the total goes up. That is the second law.
+S $\Delta S_{universe} = \Delta S_{water} + \Delta S_{surroundings} > 0$
+Z freezing of supercooled liquid water
+F entropysum :: The surroundings gain more entropy than the water loses.
+
+@ 14.9.16B Nuclear fusion
+A proton-proton chain = pp chain = proton-proton = p-p chain = proton-proton chain reaction = proton-proton cycle = proton chain = proton-proton fusion = proton-proton reaction
+- CNO cycle = CNO = carbon-nitrogen-oxygen cycle = carbon cycle :: That one takes over in stars more than about 1.3 times as heavy as the Sun. In the Sun it makes only about 1% of the energy.
+- triple alpha = triple-alpha process = triple alpha process = helium fusion :: That burns helium. The Sun will start it in about 5 billion years.
+- deuterium-tritium = D-T = hydrogen fusion = hydrogen burning = fusion :: The question asks for the name of the chain of steps that starts with two plain hydrogen nuclei.
+C It starts when two hydrogen nuclei meet. What is a hydrogen nucleus?
+Y Two protons join to deuterium, one more makes helium-3, and two of those make helium-4 and give two protons back. The first step is so slow that an average proton waits billions of years. That is why the Sun burns for so long.
+S $4\,{}^{1}\text{H} \to {}^{4}\text{He} + 2e^+ + 2\nu + 26.7\ \text{MeV}$
+Z primary fusion pathway
+F ppchain :: From six protons to one helium nucleus, with two protons left over.
+
+@ 16.7.14T Scattering
+A Rayleigh = Rayleigh scattering
+- Mie = Mie scattering :: Mie scattering is for particles about as large as the wavelength, such as the droplets that make clouds white.
+- Raman = Raman scattering = Compton = Compton scattering = Thomson = inelastic = Brillouin :: In that one the light changes its energy, or it bounces off electrons. This one is named after the man who explained the blue sky.
+- Bragg = Tyndall = diffuse = elastic = backscatter = backscattering :: The kind in the question is named after a British lord, who explained the blue sky with it.
+C The same kind makes the sky blue. It is named after a British lord.
+Y It gets much stronger as the wavelength gets shorter, with the fourth power. So air scatters blue light far more than red. For radar waves of 10 centimeters, a raindrop is as small as an air molecule is for light.
+Z much smaller than the wavelength of light
+F skyblue :: The shorter the wave, the more of it is scattered.
+
+@ 16.7.14B Bacteria
+A Bacillus
+- Clostridium = Clostridioides :: That genus holds the bacteria of tetanus and botulism. Anthrax has another one, also with spores.
+- Bacillus anthracis = B. anthracis = anthracis :: That is the genus and the species. The question asks for the genus only, the first word.
+- Yersinia = Staphylococcus = Streptococcus = Salmonella = Escherichia = Listeria = Francisella :: Anthrax is caused by a rod that makes spores. Its genus means little rod.
+C The name of the genus means a little stick. It is also the word for any rod-shaped bacterium.
+Y Robert Koch showed in 1876 that it causes anthrax. That was the first time a germ was tied to a disease. Its spores can wait in the soil for decades. Most of its relatives are harmless, and one of them makes an insecticide.
+Z anthrax toxin
+
+@ 15.4.7T Logic gates
+W AND gives one only when both are one. Here that is the only case with a zero.
+X OR gives zero only when both are zero. Here two zeros give a one.
+Z XOR gives one when the two are different. Here two zeros give a one as well.
+C Turn every result upside down. Which gate do you have then?
+Y It is NOT and AND together: the opposite of AND. Every other gate can be built from this one alone, and so can a whole computer. Flash memory is named after it.
+Z one and one become zero
+F nandgate :: AND and its opposite, line by line.
+
+@ 15.4.7B Proteins
+W Neuraminidase is an enzyme. It cuts a sugar off, so that the flu virus can leave the cell.
+Y Atropine is a small molecule from deadly nightshade, not a protein.
+Z Substance P is a short peptide that carries pain signals.
+C Lectins are proteins that hold on to sugars. One of the four is a famous poison from castor beans.
+Y One part of ricin holds on to sugars on the outside of a cell, and that gets the other part inside. There it stops the ribosomes. Harmless lectins are used to find out blood types.
+Z example of a lectin
+F ricinbind :: One part holds on to the sugar, the other part is the poison.
+
+@ 12.8.3T Energy sources
+W Nuclear energy is a primary source, but the uranium in the ground is used up.
+X Coal, oil and gas took millions of years to form. They are not renewed in our time.
+Z Electricity is not found in nature in a form we can use. It is made from another source, so it is not primary.
+C Primary means that it is taken straight from nature. Renewable means that it does not run out.
+Y The heat comes from the inside of the Earth, half of it from radioactive atoms. It will last for billions of years. Iceland heats most of its houses that way.
+Z primary energy source
+F primaryen :: Two questions: does it last, and does it come straight from nature?
+
+@ 12.8.3B Particle physics
+A electron = e^- = electrons = an electron = beta particle
+- neutrino = electron neutrino = muon neutrino :: The decay is neutrinoless, so there is none. The charge has to go somewhere.
+- photon = gamma ray :: A photon has no charge. The muon has a negative one that has to be kept.
+- positron = proton = tau = quark = neutron = pion :: That is too heavy or has the wrong charge. The new particle must be lighter than a muon and negative.
+C The muon is a heavy relative of it, with the same charge.
+Y A muon normally turns into this particle and two neutrinos. Mu2e at Fermilab looks for muons in an atom that turn into it without any. That has never been seen, and it would mean that there is something beyond the known particles.
+S $\mu^- \to e^- + \bar{\nu}_e + \nu_\mu \qquad \text{and the search: } \mu^- \to e^-$
+Z neutrinoless decay
+F mu2e :: Every known decay gives neutrinos. The one they look for does not.
+
+@ 17.9.1T Corrosion
+W Magnesium gives up electrons more easily than aluminum, so it can protect it.
+X Magnesium gives up electrons much more easily than iron. It protects steel ships and pipes.
+Y Magnesium gives up electrons much more easily than copper, so it can protect it.
+C The sacrificial metal has to give up its electrons more easily than the other one. Which metal is even more eager than magnesium?
+Y Cesium is in group 1, far down, and gives up its electron more easily than almost any other metal. It would be used up first and protect the magnesium. It even bursts into flames in air.
+S $\text{Cs}^+ + e^- \to \text{Cs}: -3.03\ \text{V} \qquad \text{Mg}^{2+} + 2e^- \to \text{Mg}: -2.37\ \text{V}$
+Z magnesium sacrificial anode
+F sacrifice :: The lower the voltage, the more eagerly the metal gives up electrons.
+
+@ 17.9.1B Particle physics
+W That one is charge symmetry: for every particle there is an antiparticle. It is well known.
+X Joining gravity with the other forces is the aim of a theory of everything.
+Y That is time reversal symmetry.
+C There are two families of particles: those that make matter and those that carry forces. The theory gives each one a partner.
+Y Every fermion would have a boson as a partner, and every boson a fermion. The partner of the electron would be the selectron. None has been found so far, but the lightest one could be the dark matter.
+Z describes supersymmetry
+F susy :: Each particle would have a partner from the other family.
+
+@ 12.8.18T Uranium
+X Salt is laid down by sea water that dries up, and there is little uranium in it.
+Y Some gold mines, as in South Africa, also give uranium, but the amount is small.
+Z Coal holds only one or two parts in a million, and the mines are small compared with the sea.
+C It is very thin there, but there is a huge amount of it.
+Y Each ton of sea water holds only 3 milligrams of uranium, but there is so much water that it adds up to about 4 billion tons. That is hundreds of times more than in all known mines. Getting it out is still too expensive.
+S $(3.3\times 10^{-3}\ \text{g/ton})(1.4\times 10^{18}\ \text{tons}) = 4.6\times 10^{15}\ \text{g}$
+Z proven resources of uranium
+
+@ 12.8.18B Cancer genes
+A tumor suppressor = tumor suppressor genes = tumor suppressors = tumour suppressor = anti-oncogene = antioncogene = tumor suppressor gene
+- oncogene = oncogenes = proto-oncogene = proto-oncogenes :: Those are the gas pedal. They cause cancer when they are too active. The question asks for the brakes.
+- DNA repair = DNA repair genes = caretaker = caretaker genes = repair genes = mismatch repair :: Repair is what XPG does. The question asks for the larger class, which also holds APC and p53.
+- cell cycle = cyclin = checkpoint = apoptosis = transcription factor :: That tells how some of them work. What is the class called?
+C They are the brakes of the cell. The name says what they do to tumors.
+Y They slow down cell division, repair DNA or tell a damaged cell to die. Both copies usually have to be lost before a cancer can start. P53 is broken in about half of all cancers.
+Z class of cancer-preventing genes
+F brakesgas :: One copy is still a brake. When both are lost, the cell keeps dividing.
+
+@ 16.7.8T Quantum dots
+A cadmium = Cd
+- zinc = Zn :: Zinc is in group 12 too, but it is not very toxic. It is often used in the shell around the dot.
+- mercury = Hg :: Mercury is in group 12 and toxic, but most dots are made with the metal just above it.
+- lead = Pb = arsenic = indium = selenium :: That is not in group 12. The group holds zinc and two others.
+C Group 12 is zinc, this one and mercury. It was also in rechargeable batteries with nickel.
+Y The colour of a quantum dot depends on its size: small dots shine blue and large ones red. Dots with this metal are bright and easy to make, but it harms the kidneys and causes cancer.
+Z toxic, group 12 metal
+F qdots :: The same material in four sizes gives four colours.
+
+@ 16.7.8B Crystals
+A diamond cubic = diamond = diamond structure = diamond lattice = cubic diamond = diamonds
+- graphite = graphene = carbon :: Graphite is flat sheets. Adamantane is a cage in which each carbon has four neighbours.
+- quartz = sapphire = zinc blende = zincblende = silicon = perovskite = ruby :: The name adamantane comes from a Greek word for something that cannot be broken. What is the hardest stone?
+C Adamas is Greek for something that cannot be broken. Which stone has that name?
+Y Adamantane is ten carbon atoms in a cage, just as they sit in this crystal, with hydrogen all around. Silicon and germanium have the same crystal structure, which is why it matters for computer chips.
+Z resemble adamantane
+F adacage :: The cage of ten carbons repeats through the whole crystal.
+
+@ 14.8.18T Diamond
+A nitrogen = N = N_2
+- boron = B :: Boron can take the place of carbon too. It makes diamonds blue. The defect used here is the one with a gap beside the foreign atom.
+- silicon = phosphorus = oxygen = hydrogen = sulfur = germanium = nickel :: The atom has to fit in the place of a carbon. It is its next neighbour in the periodic table.
+C It is right next to carbon in the periodic table, and most of the air is made of it.
+Y A nitrogen atom takes the place of one carbon, and the place beside it is empty. The electrons there act like a tiny magnet that can be read with green light, even at room temperature. The same element makes many diamonds yellow.
+Z defects in diamond crystals
+F nvcenter :: A nitrogen atom beside an empty place in the diamond.
+
+@ 14.8.18B Batteries
+1 Milliamps times hours is a current times a time, which is a charge. It is printed on phone batteries.
+2 Coulombs per second are amperes, so this is ampere-hours, a charge.
+3 Coulombs per volt are farads. That is the capacitance of a capacitor.
+4 Watt-hours per liter is energy in each liter. That is the energy density.
+C Capacity here means charge. Cancel the units: which ones come out as a current times a time?
+Y A battery of 3,000 milliamp-hours can give 3,000 milliamps for one hour, or 300 for ten hours. Watt-hours alone would be energy, and per liter it is energy density.
+S $\frac{\text{C}\cdot\text{h}}{\text{s}} = \text{A}\cdot\text{h} = 3600\ \text{C}$
+Z describe battery capacity
+
+@ 17.4.7T Structure of the atom
+W That is the new experiment, not the one from 1909.
+X Nothing in their experiment was hit by electrons.
+Y Electrons would hardly be turned back by a nucleus. They used something heavier and positive.
+C Their teacher was Rutherford. What did they shoot at a thin foil of metal?
+Y Geiger and Marsden shot alpha particles at gold foil in 1909. Most went straight through, but about one in 8,000 bounced back. So the atom has a tiny, heavy, positive core. Rutherford said it was like a shell that bounces off tissue paper.
+Z Geiger-Marsden scattering experiment
+F goldfoil :: Most go straight through. A few bounce off the nucleus.
+
+@ 17.4.7B Particle physics
+1 A neutron alone lasts about 15 minutes. Then it becomes a proton, an electron and an antineutrino.
+2 The electron is the lightest particle with a charge, so there is nothing it could turn into.
+3 A muon lasts 2 millionths of a second. Then it becomes an electron and two neutrinos.
+C A particle can only decay into lighter ones, and the charge has to be kept. For which one is that impossible?
+Y Inside a stable nucleus a neutron does not decay, but alone it does. The electron is safe, because charge cannot vanish and nothing lighter could carry it.
+S $n \to p + e^- + \bar{\nu}_e \qquad \mu^- \to e^- + \bar{\nu}_e + \nu_\mu$
+Z isolated in a vacuum
+F decayside :: A particle can only fall to lighter ones. The electron is at the bottom.
+
+@ 12.10.4T Neutrinos
+M electron = electron neutrino ; muon = muon neutrino = mu ; tau = tauon = tau neutrino
+- up = down = strange = charm = top = bottom :: Those are flavors of quarks. Neutrinos are named after the charged leptons.
+- proton = neutron = positron = pion = photon = kaon :: Neutrinos are named after the three charged leptons: the electron and its two heavy relatives.
+- sterile = sterile neutrino :: A sterile neutrino is only an idea so far. There are three known flavors.
+C Each one is the partner of a charged lepton. The electron has two heavy relatives.
+Y Each kind of neutrino is made together with its charged partner. On the way a neutrino changes from one flavor to another, and back. NOvA sends a beam from near Chicago to northern Minnesota, 810 kilometers through the Earth, to watch it.
+Z three flavor states of neutrinos
+F flavors :: Three charged leptons and their three neutrinos.
+
+@ 12.10.4B Materials
+A ferroelectricity = ferroelectric = ferroelectric effect
+- piezoelectricity = piezoelectric = piezoelectric effect :: That is a voltage that comes from squeezing a crystal. Here it is an electric field that flips the polarization.
+- ferromagnetism = ferromagnetic = magnetism :: That is the same idea for magnets. Here it is the electric polarization that is flipped.
+- pyroelectricity = pyroelectric = dielectric = polarization = photoelectric effect = superconductivity = hysteresis = paraelectricity = multiferroic :: The name is built like the word for the magnetism of iron.
+C It is named after the magnetism of iron, though there is no iron in it. Change the second half of the word.
+Y In these crystals a small ion sits a little off the centre, up or down. An electric field pushes it to the other side, and there it stays. Up and down can be a one and a zero, and states in between would allow more than two values.
+Z change their electrical polarization
+F ferroflip :: The ion in the middle is pushed up or down, and it stays.
+
+@ 12.2.9T Neutrinos
+A oscillation = neutrino oscillation = oscillations = flavor oscillation = oscillate = oscillating = flavor change = changing flavor
+- decay = annihilation = scattering = interaction = fission :: They do not fall apart on the way. They change from one flavor to another.
+- mixing = changing = transformation :: What is it called when something swings back and forth?
+C They change from one flavor to another and back again, like a pendulum.
+Y A neutrino leaves as one flavor and may arrive as another. That works only if neutrinos have mass, which was a surprise. It also explained why only a third of the expected neutrinos came from the Sun. DUNE sends them 1,300 kilometers, from Fermilab to South Dakota.
+Z unique behavior of neutrinos
+F nuosc :: The chance to find each flavor swings back and forth with distance.
+
+@ 12.2.9B Nuclear reactors
+W Their fuel is arranged differently too, but that follows from the main difference.
+Y It is the other way around. Fast neutrons are caught less easily, so a fast reactor needs a higher flux.
+Z Fast reactors usually run hotter, because they are cooled with liquid metal.
+C The word fast is about the neutrons. What slows them down in an ordinary reactor?
+Y In an ordinary reactor water slows the neutrons, because slow ones split uranium-235 much better. A fast reactor leaves that out and uses more enriched fuel. Its fast neutrons can turn uranium-238 into new fuel, or split long-lived waste.
+Z difference between fast nuclear reactors
+F moderator :: With a moderator the neutrons are slowed by many collisions.
+
+@ 15.6.3T The Sun
+A radiation = radiative = radiative transfer = radiative zone = radiative heat transfer = radiant
+- convection = convective :: That is the outer zone, where hot gas rises. The question asks for the zone underneath.
+- conduction = conductive :: Conduction hardly matters inside the Sun. In the zone underneath, light itself carries the energy.
+- fusion = nuclear fusion :: That makes the heat in the core. How does it travel on its way out?
+C There are three ways to move heat. The outer zone uses convection. Here light carries it.
+Y In this zone photons are absorbed and sent out again so often that the energy takes a hundred thousand years or more to get through. The place where the two zones meet, the tachocline, may be where the Sun's magnetic field is made.
+Z dominated by what type of heat transfer
+F sunzones :: The core, the zone where light carries the heat, and the zone where gas rises.
+
+@ 15.6.3B Transcription
+A TATA box = TATA = Goldberg-Hogness box = TATAAA = TATA element = TATA sequence
+- Pribnow box = Pribnow = -10 box = -35 box :: That is the similar sequence in bacteria. The question asks about eukaryotes.
+- CAAT box = CCAAT box = GC box = CpG island = initiator = Inr :: That is another element of many promoters. The complex is built up around a different one, rich in T and A.
+- enhancer = operator = promoter = start codon = AUG = Kozak sequence = Shine-Dalgarno sequence :: That is not a part of the promoter where the complex forms. The name is spelled with the letters of its bases.
+C Its name is its own sequence, with only two letters.
+Y It lies about 25 to 30 bases before the start of the gene. A protein takes hold there and bends the DNA, and the others gather around, RNA polymerase last. T and A are held by only two hydrogen bonds, so the strands come apart easily there.
+Z preinitiation complex
+F tatabox :: The proteins gather at the box, ahead of the start of the gene.
+
+@ 12.15.18T Solar cells
+A bismuth = Bi
+- lead = Pb :: Lead is the metal they want to replace. Its neighbour in the same row is far less toxic.
+- tin = Sn = antimony = Sb = germanium = indium :: That one is not in period 6. The question asks for a metal in the same row as lead.
+- thallium = Tl = mercury = Hg = polonium = Po :: That is in the row of lead, but it is even more toxic.
+- tungsten = gold = platinum = barium = cesium = tantalum :: That is in the row, but it does not act like lead. Look right next to it.
+C It is next to lead in the periodic table. It is in a pink medicine for the stomach.
+Y Its ion has the same number of electrons as the lead ion, so it bonds in a similar way. It is heavy, but it is so harmless that it is in medicine.
+S $\text{Bi}^{3+} \text{ and } \text{Pb}^{2+}: 80 \text{ electrons each}$
+Z same-row, period 6 metal
+F pbbi :: Lead and its neighbours in the periodic table.
+
+@ 12.15.18B Nuclear fuel
+W A reactor is made critical by the arrangement of its fuel and control rods.
+X A reactor is poisoned by atoms that swallow neutrons, such as xenon-135.
+Z Uranium is taken out of the ground, and often washed out of the rock with acid. No plutonium is found there.
+C Extraction means taking something out. Where would you find uranium and plutonium together?
+Y Used fuel is dissolved in nitric acid. An oily solvent pulls out the uranium and the plutonium, and the waste stays in the acid. The two can be made into new fuel. It is also a way to a bomb, so it is watched closely.
+Z Plutonium Uranium Redox Extraction
+F purex :: The solvent takes up uranium and plutonium, and the waste stays in the acid.
+
+@ 15.8.15T Circuits
+A resistance = electrical resistance = resistivity = R = resistance to current
+- reactance = capacitance = inductance :: That is a part of impedance. The question asks for the quantity that does the same job with direct current.
+- conductance = conductivity = admittance :: That is the opposite: how easily current flows.
+- current = voltage = power :: Impedance is the voltage divided by the current. Which quantity is that in a DC circuit?
+C It is measured in ohms, and so is impedance.
+Y Impedance is the voltage divided by the current when the current goes back and forth. It also counts how coils and capacitors hold the current back. As microbes grow they change the salts in the liquid, and so its impedance.
+S $V = IR \to V = IZ, \quad Z = \sqrt{R^2 + X^2}$
+Z Impedance is an AC analog
+F impedance :: Resistance and reactance are two sides of a right triangle.
+
+@ 15.8.15B Human body
+A kidney = kidneys = renal = the kidneys
+- liver :: The liver removes many drugs too, but the glomerulus is not in it.
+- bladder = urinary bladder = ureter :: The bladder only holds the urine. Where is the blood filtered?
+- lungs = lung = spleen = intestine = skin = heart = brain :: The glomerulus is a tiny knot of blood vessels that filters the blood. In which organ is it?
+C The glomerulus is a part of the nephron, where the blood is filtered.
+Y Each of these organs has about a million little filters. Water, salts and anything smaller than about 6 nanometers go through into the urine. So a drug carrier has to be larger than that to stay in the blood.
+Z barriers in the glomerulus
+F glomfilter :: Small things pass the filter, large ones stay in the blood.
+
+@ 17.15.10T Organic names
+X Hydroxy is an OH group. That is picric acid, another explosive. The first T of TNT stands for something else.
+Y Amino is NH2. The N of TNT stands for nitro.
+Z That has an OH and three NH2 groups. TNT has neither of them.
+C The letters stand for trinitrotoluene. What is toluene?
+Y Toluene is a benzene ring with a methyl group. The three nitro groups sit at every second place, with the methyl group between two of them. They bring the oxygen for the explosion, so it needs no air.
+Z preferred IUPAC name of TNT
+F tnt :: A methyl group and three nitro groups on a benzene ring.
+
+@ 17.15.10B Computer science
+A hidden = hidden layer = hidden layers = hidden neurons
+- input = input layer = output = output layer :: Those layers touch the outside. The question asks for the ones in between.
+- deep = deep layers = deep learning :: A network with many of these layers is called deep. What is one of the layers called?
+- convolutional = convolution = dense = fully connected = recurrent = pooling = middle = intermediate = perceptron = latent :: That is a kind of layer. The question asks for the word for all the layers that you do not see from outside.
+C From outside you see what goes in and what comes out. You do not see these.
+Y Each neuron adds up what it gets, with weights, and passes the result on. The first layers may find edges, the next ones shapes, and the last ones faces. A network with many such layers is called deep.
+Z only connections to other neurons
+F neuralnet :: The layers between the input and the output.
+
+@ 17.7.14T DNA
+N 2 {2} u: hydrogen bonds = bonds = hydrogen bond = H bonds
+- 3 {3} :: That is for guanine and cytosine.
+- 1 {1} :: One would be too weak to hold the pair in place. There is one more.
+- 4 {4} :: Count again: there is one with an oxygen and one with a nitrogen.
+C G and C are held by three. The other pair is a little weaker.
+Y A pairs with T by two hydrogen bonds, and G with C by three. In DNA origami one long strand is folded into a shape by hundreds of short ones that pair with it at the right places. The first shapes, in 2006, were smiley faces.
+Z between thymine and adenine
+F atbonds :: Two hydrogen bonds hold A and T together.
+
+@ 17.7.14B Magnetic fields
+A dynamo theory = dynamo = dynamo effect = geodynamo = geodynamic magnetism = geodynamo theory = magnetic dynamo = dynamo mechanism = solar dynamo
+- electromagnetism = induction = electromagnetic induction = Faraday's law = magnetohydrodynamics = convection :: That is a part of it. The theory is named after a machine that makes electric current.
+- ferromagnetism = permanent magnetism = paleomagnetism = remanent magnetism :: A hot core is no permanent magnet. Its field comes from currents in moving metal.
+- plate tectonics = nebular theory = big bang :: The question is about where the magnetic field comes from.
+C It is named after a machine that makes electric current when it turns.
+Y In a core of liquid metal, heat makes the metal rise and the rotation twists the flow. The moving metal in the field makes currents, and the currents make the field. It keeps itself going as long as the metal flows. The Earth's field works this way.
+Z magnetic field generation
+F dynamoloop :: The flow makes current, the current makes the field, and the field makes more current.
+
+@ 15.4.1T Gene therapy
+X Cystic fibrosis comes from one broken gene, for a channel that lets chloride through.
+Y Sickle cell anemia comes from one changed letter in one gene. It is already treated this way.
+Z Hemophilia A comes from one broken gene, for a protein that makes blood clot. It is already treated this way.
+C Three of these are inherited. What causes the other one?
+Y Tuberculosis is an infection with a bacterium, and it is treated with antibiotics for many months. The other three come from one faulty gene, so a healthy copy can help.
+Z effectively treated with gene therapy
+F genether :: A harmless virus brings a healthy copy of the gene.
+
+@ 15.4.1B Fungi
+W Aspergillus is a mold and belongs to the sac fungi, the ascomycetes.
+X Saccharomyces is baker's yeast. It belongs to the sac fungi.
+Z Candida is a yeast too. It belongs to the sac fungi.
+C Basidiomycetes are the ones that make mushrooms. Which of these is a mushroom?
+Y Amanita is a genus of mushrooms with the red fly agaric and the deadly death cap. Mushrooms, bracket fungi, rusts and the fungus of dry rot all make their spores on small clubs called basidia.
+Z basidiomycete that causes dry rot
+F basidia :: Club fungi carry four spores on a club. Sac fungi have eight in a sac.
+
+@ 16.9.6T Particle physics
+1 The muon is a lepton, a heavy relative of the electron. It has no quarks.
+2 The kaon is a quark and an antiquark, and one of them is strange. It is a meson, so it is a hadron.
+3 The proton is three quarks. It is a baryon, so it is a hadron.
+4 The neutrino is a lepton. It has no quarks and no charge.
+C Hadrons are made of quarks. Which of these are?
+Y Hadrons feel the strong force and come in two kinds: baryons with three quarks and mesons with a quark and an antiquark. The four particles here are two hadrons and two leptons.
+Z particles that are hadrons
+F hadronsort :: Hadrons are made of quarks. Leptons are not.
+
+@ 16.9.6B Ribosomes
+W That is done by the 23S RNA in the large subunit. It is a ribozyme.
+X The codon at the A site is read by the anticodon of a transfer RNA.
+Y The start codon is read by the first transfer RNA, which carries a methionine.
+C The ribosome has to find the right place to start on a messenger RNA. Which sequence comes just before the start codon?
+Y The end of the 16S RNA pairs with the Shine-Dalgarno sequence, a few bases before the start codon. That puts the ribosome in the right place. All bacteria have this RNA and it changes slowly, so its sequence tells which kinds are in a sample.
+Z purpose of this sequence in the bacterium
+F shinedal :: The 16S RNA pairs with the messenger just ahead of the start codon.
+
+@ 17.8.10T Liquid crystals
+A smectic = smectic phase = smectic A = smectic C
+- nematic = nematic phase :: In that one the rods point the same way, but there are no layers. It is the one in displays.
+- cholesteric = chiral nematic = chiral = twisted nematic :: That one is like a nematic with a twist. It has no layers that slide.
+- columnar = discotic = lamellar = isotropic = lyotropic = crystalline = amorphous :: That is something else. The name comes from the Greek word for soap, which feels slippery.
+C The name comes from the Greek word for soap, which is slippery too.
+Y The rods all point the same way, and they also stand in layers. The layers slide over one another like wet bars of soap. With more heat the layers are lost, and then the common direction.
+Z layers can slide over one another
+F smectic :: With heat the layers are lost first, and then the direction.
+
+@ 17.8.10B Green algae
+1 They are eukaryotes, so they have mitochondria as well as chloroplasts.
+2 They have the same two chlorophylls as land plants, which came from them.
+3 Many have flagella. Chlamydomonas swims with two of them.
+C They are the closest relatives of land plants. And one that every lab grows, Chlamydomonas, can swim.
+Y Land plants came from green algae about 470 million years ago. That is why they share chlorophylls a and b, starch and cell walls of cellulose. Even mosses and ferns still have sperm that swim.
+Z true of these organisms
+F chlamy :: Chlamydomonas, a green alga that swims.
+
+@ 15.7.9T Electronics
+A electron = electrons = e^-
+- proton = protons = neutron = nucleus = nuclei :: Protons and neutrons have a spin too, and MRI uses it. In a chip something lighter moves.
+- photon = quark = positron = muon = hole :: Ordinary electronics uses the charge of a particle. This uses the spin of the same one.
+C It carries the current in every wire. Here its spin is used as well as its charge.
+Y The spin can be up or down, which can stand for one and zero. It stays that way without power. The heads of hard disks read bits with such an effect, giant magnetoresistance, which won the Nobel Prize in 2007.
+Z spintronic storage
+F spintron :: Two magnets the same way let the current through. Turn one, and it is blocked.
+
+@ 15.7.9B Young stars
+A T Tauri = T Tauri stars = T Tauri star = T-Tauri = TTauri stars = T Tau
+- protostar = protostars :: A protostar is still hidden in its cloud and growing. The question asks for the next stage, when the star can be seen.
+- main sequence = main-sequence stars = dwarf = brown dwarf = red giant = red dwarf :: The star is on its way to the main sequence. It is named after an example in the constellation of the bull.
+- Herbig Ae/Be = Herbig = Herbig-Haro = nova = supernova = pulsar = Cepheid :: That is another kind of object. This one is named after a star in the constellation of the bull.
+- pre-main sequence = pre-main-sequence = young stellar object = YSO :: That is the general term. The question asks for the group that is named after one star.
+C They are named after a star in Taurus, the bull. The name starts with a single letter.
+Y Such a star shines because it shrinks. Hydrogen does not burn in it yet. It is larger and brighter than it will be later, and it goes nearly straight down on the diagram. A disk of gas and dust around it may turn into planets.
+Z Hayashi track
+F hayashi :: The young star goes down first, and then over to the main sequence.
+
+@ 13.6.7T Solids
+W A photon is a piece of light. This one is a piece of vibration in a solid.
+Y A neutron is a particle of the nucleus. It can be used to study these vibrations.
+Z X-rays are light with a short wavelength.
+C Which name holds the Greek word for sound?
+Y The atoms of a solid are joined as if by springs, and their waves come in packets, as light does. They carry heat and sound, and they are the reason that a hot wire has more resistance.
+Z type of excitation
+F phonon :: A wave of moving atoms runs through the crystal.
+
+@ 13.6.7B Dark matter
+A dark matter = cold dark matter = CDM
+- dark energy :: Dark energy pushes the universe apart. It is not a material, and it is not counted in the mass.
+- WIMPs = WIMP = axions = axion = MACHOs = sterile neutrinos = neutrinos :: That is one idea of what it could be. The question asks for the name of the material.
+- antimatter = black holes = hydrogen = plasma = baryonic matter = ordinary matter :: Ordinary matter is only the other 15%. This material is not seen, only its gravity.
+C Nobody has seen it. Only its gravity shows that it is there.
+Y Galaxies turn so fast that they would fly apart if there were only the stars and the gas. Something we cannot see holds them together. Ordinary matter is only about 15% of all matter.
+Z 85% of the mass in the universe
+F darkpie :: Of all matter, most is dark.
+
+@ 15.5.12T Rare earth elements
+W Terbium is number 65, one of the lanthanides. It makes the green in screens.
+X Gadolinium is number 64, one of the lanthanides. It is used to make MRI pictures clearer.
+Y Lutetium is number 71, the last of the lanthanides.
+C Rare earth elements are the lanthanides, with scandium and yttrium. Which of the four is in the row below?
+Y Protactinium is number 91, an actinide. It sits between thorium and uranium, is radioactive and has no use. The rare earths are 17 metals that are found together, because their ions are so much alike.
+Z NOT a rare earth element
+F lanthrow :: The two rows below the periodic table.
+
+@ 15.5.12B Genetics
+A polyploidy = tetraploidy = polyploid = tetraploid = polyploidism
+- aneuploidy = trisomy = tetrasomy = aneuploid = nondisjunction :: That is one chromosome too many or too few. Here all of the chromosomes are there four times.
+- diploidy = diploid = haploid = haploidy :: Diploid means two copies, as in people. Switchgrass has four.
+- triploidy = triploid = hexaploid = hexaploidy = octoploid :: Count the copies: four of each.
+C Diploid is two sets. What is the word for many sets?
+Y It happens when a cell copies its chromosomes and does not divide. Many crops have more than two sets: durum wheat has four, bread wheat six and strawberries eight. Their cells are often larger, and so are the fruits.
+Z four copies of each
+F ploidy :: Two sets, four sets and six sets of the same chromosomes.
+
+@ 12.14.15T Materials
+A metal-organic frameworks = MOFs = MOF = metal organic frameworks = metal-organic framework = porous coordination polymers = metalorganic frameworks
+- zeolites = zeolite :: Zeolites are porous too, but they are made of silicon, aluminum and oxygen, without organic parts.
+- coordination complexes = coordination compounds = coordination polymers = coordination polymer = chelates = organometallics = organometallic = complex ions :: That is a wider group. This one is named for its three features: metal, organic and an open structure.
+- covalent organic frameworks = COFs = metal-organic polyhedra = MOPs = perovskites = porphyrins = aerogels = clathrates :: These have metal ions at the corners and organic rods between them, in an endless net.
+C The name says it all: the metal, the organic part, and a word for a structure like that of a building.
+Y The metal ions are the joints and the organic molecules are the rods. In between is empty space: one gram can have a surface as large as a football field. They store hydrogen, catch carbon dioxide and take water out of desert air.
+Z organic ligands
+F mofcage :: Metal joints and organic rods, with room inside.
+
+@ 12.14.15B Bacteria
+A Helicobacter pylori = H. pylori = Campylobacter pylori = H pylori
+? pylori = Helicobacter :: That is half of the name. The question asks for the genus and the species.
+- Escherichia coli = E. coli = Salmonella enterica = Salmonella = Clostridioides difficile = C. difficile = Clostridium difficile :: That one lives in the intestine or makes you sick there. The one that causes ulcers lives in the stomach.
+- Campylobacter jejuni = Campylobacter = Lactobacillus acidophilus = Bacteroides fragilis = Vibrio cholerae = Staphylococcus aureus :: That is a different one. The genus here is named for its shape, like a helix.
+C The genus is named for its shape, a helix. The species is named for the gate at the end of the stomach.
+Y For a long time stress was blamed for ulcers. In 1984 Barry Marshall drank a culture of these bacteria, got sick and cured himself with antibiotics. The Nobel Prize came in 2005. The bacteria live through the acid by making ammonia from urea around them.
+Z ulcers and stomach cancer
+F pylori :: The bacteria make a cloud of ammonia that keeps the acid away.
+
+@ 17.14.11T Respiration
+A glycolysis = glycolytic pathway = Embden-Meyerhof pathway = Embden-Meyerhof-Parnas pathway
+- Krebs cycle = citric acid cycle = TCA cycle = tricarboxylic acid cycle = Krebs :: That starts with acetyl-CoA. Hexokinase works on glucose, right after it enters the cell.
+- electron transport chain = oxidative phosphorylation = ETC = chemiosmosis :: That comes last. Hexokinase works at the very beginning, on glucose.
+- fermentation = gluconeogenesis = pentose phosphate pathway = Calvin cycle = glycogenolysis = pyruvate oxidation = beta oxidation = aerobic respiration = cellular respiration :: Hexokinase puts a phosphate on glucose. Which pathway splits glucose?
+C The name means splitting of sugar.
+Y Hexokinase takes a phosphate from ATP and puts it on glucose. The charge keeps the glucose inside the cell. Ten steps turn it into two molecules of pyruvate and give two ATP more than they cost.
+S $\text{glucose} + \text{ATP} \to \text{glucose-6-phosphate} + \text{ADP}$
+Z hexokinase
+F glycosteps :: From one glucose to two pyruvates: first ATP is paid, then it is earned.
+
+@ 17.14.11B Medicine
+A glucose = fluorodeoxyglucose = FDG = deoxyglucose = 2-deoxyglucose = fludeoxyglucose = 18F-FDG = D-glucose = glucose analog = 2-deoxy-D-glucose
+? sugar :: Which sugar?
+- fructose = sucrose = galactose = ribose = lactose = deoxyribose :: That is another sugar. This is the one in the blood that every cell burns.
+- water = oxygen = ammonia = carbon = iodine = technetium :: Water and ammonia can be used too, but with other isotopes. Fluorine-18 is put on the main fuel of the cell.
+- hemoglobin = antibody = protein = amino acid = DNA = dopamine :: The usual one is much smaller. It is the main fuel of the cell.
+C Cancer cells take up a lot of it, and so does the brain.
+Y One OH group is replaced with fluorine-18. The cells take it in and put a phosphate on it, but they cannot burn it, so it stays. Tumors burn a lot of sugar, and they light up in the picture. The isotope has a half-life of 110 minutes, so it is made on the same day.
+Z modified with fluorine-18
+F petscan :: The positron meets an electron, and two gamma rays fly off in opposite directions.

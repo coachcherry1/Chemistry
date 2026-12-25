@@ -14,10 +14,12 @@ const SAID = {
   RuBisCO: 'rubisco', ArgoNeuT: 'argo-newt', GeV: 'giga electron volts', MeV: 'mega electron volts', pH: 'P H', pKa: 'P K A',
   pKb: 'P K B', mRNA: 'M R N A', tRNA: 'T R N A', rRNA: 'R R N A', miRNA: 'M I R N A', siRNA: 'S I R N A', RuBP: 'R U B P',
   "Cdk's": 'C D K s', 'V-max': 'V max', NOT: 'not', LEAST: 'least', AD: 'A D', BC: 'B C', eV: 'electron volts', kJ: 'kilojoules',
-  mol: 'mole', 'kJ/mol': 'kilojoules per mole', 'g/mol': 'grams per mole', 'mol/L': 'moles per liter', cm: 'centimeters', nm: 'nanometers',
+  'K_{2}[Cu(CN)_{4}]': 'K 2, C U, C N 4', mol: 'mole', 'kJ/mol': 'kilojoules per mole', 'g/mol': 'grams per mole', 'mol/L': 'moles per liter', cm: 'centimeters', nm: 'nanometers',
   pm: 'picometers', 'm/s': 'meters per second', '°C': 'degrees Celsius', K: 'kelvins', '°': 'degrees', Cherenkov: 'Cherenkov',
   'cryo-EM': 'cryo E M', 'NaN': 'N A N', TEM: 'T E M', bi: 'B I', '½at^{2}': 'one half A T squared', 'H_{2}C=O': 'H 2 C double bond O', AU: 'astronomical units', J: 'joules',
   '3D-printed': '3 D printed', 'n-type': 'N type', 'p-type': 'P type', 'and/or': 'and or', 'O.': 'O.', BaP: 'B A P', LiI: 'L I I',
+  AND: 'and', OR: 'or', NAND: 'nand', XOR: 'ex or', TRUE: 'true', DUNE: 'dune', NOvA: 'nova', SOHO: 'so ho', PUREX: 'pure ex', PET: 'pet',
+  'COVID-19': 'covid 19', MOPs: 'mops', MOFs: 'moffs', Mu2e: 'mu to E', '1500s': 'fifteen hundreds',
   Å: 'angstroms', vs: 'versus', '-ase.': 'A S E.', III: 'three', SLAC: 'slack', 'x-axis': 'X axis', 'y-axis': 'Y axis', 'z-axis': 'Z axis',
 };
 /* capitals that are words, not formulas */

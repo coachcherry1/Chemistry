@@ -1059,3 +1059,536 @@ Y Viscosity tells how hard it is to make the layers of a fluid slide past each o
 S $\eta = \frac{\text{stress}}{\text{shear rate}}$
 Z viscosity of a fluid
 F viscosity :: The layers of a fluid drag on each other.
+
+@ 17.3.4T Kinetic theory
+W Planck's law gives the light that a hot body sends out at each wavelength.
+Y Wien's law gives the wavelength at which a hot body shines brightest.
+Z The Clausius-Clapeyron relation gives the vapor pressure of a liquid at each temperature.
+C Two of these are about light and one is about vapor pressure. Which is left?
+Y At any moment a few particles are slow, a few are very fast, and most are in between. The curve shows how many have each speed. When the gas is heated, the curve gets lower and wider and moves to the right.
+Z distribution of velocities
+F maxwell :: How many particles have each speed, in a cool gas and in a hot one.
+
+@ 17.3.4B Circuits
+N 360 {6*60} u: C = coulombs = coulomb
+- 6 {6} :: That is the charge in one second. A minute has 60 of them.
+- 0.1 {6/60} :: Multiply by the time. More time means more charge.
+- 10 {60/6} :: You divided the time by the current. An ampere is one coulomb in each second.
+- 21600 {6*3600} :: That is for a whole hour. The question asks for one minute.
+C An ampere is one coulomb per second. How many seconds are there?
+Y Current is the charge that passes in each second. The size of the resistor does not matter once the current is known.
+S $Q = It = (6\ \text{A})(60\ \text{s}) = 360\ \text{C}$
+Z how many coulombs of charge
+
+@ 16.9.8T Photons and matter
+A photon = photons = light = gamma ray = X-ray = gamma photon = X-ray photon
+- electron = electrons :: The electron is usually the charged particle that is hit. What hits it?
+- neutron = neutrons = proton = protons :: Compton's experiment used X-rays. Which particle are they made of?
+- positron = neutrino = alpha particle :: Compton sent X-rays into graphite. Which particle are they made of?
+C It has no mass and no charge, and still it knocks an electron away.
+Y Light bounces off the electron like one ball off another. It loses energy, so its wavelength gets longer. Compton's measurement in 1923 convinced many physicists that light comes in particles with momentum.
+Z Compton scattering
+F compton :: Light goes in with a short wavelength and comes out with a longer one.
+
+@ 16.9.8B Radiation
+N 16/9 {2**4/3**2} also: 1 7/9 u: times = x
+- 2/9 {2/3**2} :: The distance is right. The light from a star goes with the fourth power of its temperature: 2 times 2 times 2 times 2.
+- 16/3 {2**4/3} :: The temperature is right. Light spreads over a sphere, so divide by the square of the distance.
+- 4/9 {2**2/3**2} :: The star's light goes with the fourth power of its temperature, not the square.
+- 2/3 {2/3} :: Use the fourth power for the temperature and the square for the distance.
+- 9/16 {3**2/2**4} :: That is upside down. A hotter star gives more power, and distance takes it away.
+C A star's light goes with the fourth power of its temperature, and it thins out with the square of the distance.
+Y Twice the temperature gives 16 times the light. Three times the distance spreads it over 9 times the area. The gain is a little larger than the loss.
+S $\frac{2^4}{3^2} = \frac{16}{9}$
+Z by what factor will the power output
+F farther :: 16 times the light, spread over 9 times the area.
+
+@ 15.16.16T Magnetic fields
+W That is about how fields change with the motion of the observer, not about the divergence.
+X That is the law of Ampère: currents make magnetic fields.
+Y That is the law of Faraday. It is another one of the four equations.
+C Zero divergence means that as many lines leave any place as enter it. Can a line begin or end somewhere?
+Y A line that began somewhere would need a source, a single magnetic pole, and nobody has found one. So the lines close into loops. Inside a bar magnet they run from south to north. Electric lines are different: they begin and end on charges.
+Z the divergence of any magnetic field is zero
+F bloops :: Magnetic lines close on themselves. Electric lines begin and end on charges.
+
+@ 15.16.16B Capacitors
+N 0.27 {3*9*10e-6*1000} also: 27/100 u: mC = millicoulombs = milli-coulombs = millicoulomb = milli-coulomb
+- 0.09 {9*10e-6*1000} :: That is with one battery. Three in series add up to 27 volts.
+- 270 {3*9*10} :: That is in microcoulombs. A millicoulomb is a thousand of them.
+- 2.7 {3*9/10} :: Charge is capacitance times voltage. Multiply, and watch the micro and the milli.
+- 0.03 {9/3*10e-6*1000} :: Batteries in series add their voltages. They do not share one.
+C Batteries in series add up. Then the charge is the capacitance times the voltage.
+Y Three 9-volt batteries in a row make 27 volts. When no more current flows, the capacitor has the same voltage as the batteries.
+S $Q = CV = (10\ \text{µF})(27\ \text{V}) = 270\ \text{µC} = 0.27\ \text{mC}$
+Z equilibrium charge on the capacitor
+F seriescap :: Three batteries in a row charge one capacitor.
+
+@ 17.12.11T Thermodynamics
+W Isothermal means at a constant temperature. Heat usually has to flow to keep it so.
+X Quasi-static means so slow that the system is always in balance. Heat may flow.
+Z Cyclic means that the system comes back to where it started. Heat usually flows on the way.
+C Pump up a bicycle tire fast, and the pump gets hot. There is no time for heat to get out.
+Y With no heat, all the work goes into the internal energy. A gas that is squeezed this way gets hotter, which is how a diesel engine lights its fuel. A gas that expands this way cools, as rising air does before it makes a cloud.
+Z heat does not flow in or out
+F adiabatic :: Squeeze a gas with no way out for heat, and it warms.
+
+@ 17.12.11B Circuits
+N 4 {400e-6/5e-6/20} u: A = amperes = amps = ampere = amp
+- 80 {400/5} :: That is the voltage of the capacitor. Now divide by the resistance.
+- 1600 {400e-6/5e-6*20} :: Divide the voltage by the resistance. Do not multiply.
+- 0.0001 {20*5e-6} :: That is the time constant, RC, in seconds.
+- 0 {0} :: A capacitor blocks a steady current. When the circuit closes, its charge rushes out.
+C First find the voltage of the charged capacitor. Then use Ohm's law.
+Y At the first moment the capacitor acts like a battery of 80 volts. As its charge runs out the voltage falls, and so does the current.
+S $V = \frac{Q}{C} = \frac{400\ \text{µC}}{5\ \text{µF}} = 80\ \text{V}$
+S $I = \frac{V}{R} = \frac{80\ \text{V}}{20\ \Omega} = 4\ \text{A}$
+Z initial current
+F rcdecay :: The current starts at 4 amperes and fades.
+
+@ 14.7.20T Forces
+1 Wind resistance is a real push from the air, which can be felt in any frame.
+2 The centrifugal force appears only to someone who turns along, as in a car on a curve.
+3 The Coriolis force appears only to someone on a turning surface, such as the Earth.
+C A fictitious force is seen only from a seat that speeds up or turns. Which of these comes from something that touches you?
+Y No object pushes with a fictitious force. In a car on a curve you feel thrown outward, but from the road one sees you going straight on while the car turns. Winds curve on a turning Earth for the same reason.
+Z non-inertial or fictitious
+F fictitious :: Seen from the road, the ball goes straight. Seen from the disk, it curves.
+
+@ 14.7.20B Energy and power
+1 The force depends on how the potential energy changes from place to place, not on its value.
+2 Equilibrium is where the potential energy is flat. Zero can be on a steep slope.
+3 With a force there is an acceleration. Think of a ball that falls past the height you called zero.
+C You choose where zero is. Drop a ball past that height. Does it stop there?
+Y Only changes of potential energy mean something. The force is the slope of its graph, and the slope can have any value where the graph crosses zero.
+Z potential energy of zero
+F uslope :: At zero the graph can still be steep, and the steepness is the force.
+
+@ 15.8.14T Circular motion
+N π/2 {Math.PI*0.5/1} also: 1/2 π = 0.5π = half pi = half of pi = pi halves u: s = seconds = second = sec
+- π {2*Math.PI*0.5} :: You used 50 centimeters as the radius. It is the diameter.
+- 50π {Math.PI*50} :: The speed is in meters per second. Turn 50 centimeters into 0.5 meters.
+- 0.5 {0.5} :: The ball goes around the circle, not across it. Multiply by pi.
+- 0.25 {0.25} :: That is the radius in meters. Find the way around the circle.
+C How long is the way around? Divide it by the speed, and keep everything in meters.
+Y The way around a circle is pi times the diameter. At one meter per second, the number of meters is also the number of seconds: about 1.6.
+S $T = \frac{\pi d}{v} = \frac{\pi (0.5\ \text{m})}{1\ \text{m/s}} = \frac{\pi}{2}\ \text{s}$
+Z period of rotation
+
+@ 15.8.14B Magnetic force
+N 2 {2*2/2} u: times = x
+- 1 {2/2} :: Both currents double, so the force goes up by 2 times 2.
+- 4 {2*2} :: The two currents are right. The wires are also twice as far apart.
+- 1/2 {2/4} :: For a long wire the force falls with the distance, not with its square. And both currents double.
+- 8 {2*2*2} :: Moving the wires apart makes the force weaker. Divide by 2.
+C The force goes with both currents multiplied together, and falls with the distance.
+Y Each wire lies in the field of the other. Double both currents and the force is 4 times as large. Double the distance and it is halved.
+S $\frac{F}{L} = \frac{\mu_0 I_1 I_2}{2\pi d} \to \frac{2\times 2}{2} = 2$
+Z by what factor will the attractive force
+F twowires :: Currents in the same direction pull the wires together.
+
+@ 12.17.19T Elasticity
+A bulk modulus = bulk = bulk modulus of elasticity = modulus of compression
+- Young's modulus = Young's = elastic modulus = tensile modulus :: Young's modulus is for pulling or pushing along one line. Here the pressure comes from all sides.
+- shear modulus = shear = modulus of rigidity :: The shear modulus is for a push along the surface that slants the block.
+- density = hardness = viscosity = stiffness :: The quantity is a modulus: pressure divided by the change in size that it causes.
+- pressure = stress = compressive strength = strength :: That is what acts on the material. The question asks how well the material resists it.
+C There are three: Young's, shear and this one. The word means the whole volume of a thing.
+Y It is the pressure divided by the part of the volume that is lost. Water has a high one, 2 billion pascals, so even at the bottom of the deepest ocean trench it is squeezed by only about 5%.
+Z pressures coming from all sides
+F bulk :: Pressure from all sides makes a block smaller, but not flatter.
+
+@ 12.17.19B Units
+1 Stress is force divided by area, in pascals.
+2 Strain is the stretch divided by the length: meters over meters. The units cancel.
+3 Young's modulus is stress divided by strain, so it keeps the pascals.
+C In which of these do you divide a length by a length?
+Y Strain only tells what part of its length a bar has gained, so it has no unit. Stress and Young's modulus are both in pascals.
+Z dimensionless
+F strain :: The stretch is a part of the length, so the units cancel.
+
+@ 16.2.18T Graphs of motion
+W On plain axes it is a parabola. On log-log axes a power becomes a straight line.
+X A slope of 1 is for something that goes with the speed itself, such as momentum.
+Z A horizontal line would mean that the energy does not depend on the speed.
+C Kinetic energy goes with the speed squared. What does a logarithm do to a power?
+Y A logarithm brings the power down in front, so on a log-log plot any power is a straight line and its slope is the power. The mass only moves the line up.
+S $\log K = \log\left(\frac{1}{2}m\right) + 2\log v$
+Z uses a log-log plot
+F loglog :: The same data: a curve on plain axes, and a line of slope 2 on log axes.
+
+@ 16.2.18B Magnetic fields
+X That is the direction on the other side of the wire, below the x-axis.
+Y The field circles the wire. At this point it does not point away from the wire.
+Z The field circles the wire. It does not point toward it.
+C Point your right thumb along the current. Which way do the fingers go just above the wire?
+Y The field makes circles around the wire. With the thumb of the right hand along the x-axis, the fingers come out of the page above the wire and go into it below. Out of the page is positive z.
+S $\hat{x} \times \hat{y} = \hat{z}$
+Z what direction does the magnetic field
+F wirexy :: Above the wire the field comes out of the page.
+
+@ 15.1.3T Rotation
+A moment of inertia = rotational inertia = I = angular mass = the moment of inertia = moment inertia
+- torque :: Torque changes the angular momentum. It plays the part of force.
+- mass = radius = inertia = distance :: Mass alone is not enough. It matters how far the mass is from the axis.
+- momentum = velocity = linear momentum = moment = lever arm :: Turning has a partner for mass. It depends on where the mass sits.
+C A long pole is hard to spin even when it is light. What do we call that resistance to turning?
+Y It counts each bit of mass times the square of its distance from the axis. A skater who pulls in the arms makes it smaller, and the angular velocity goes up, so that the product stays the same.
+S $L = I\omega$
+Z multiplied with to give its angular momentum
+F skater :: Arms in: less rotational inertia, and a faster spin.
+
+@ 15.1.3B Waves
+1 A plucked string moves from side to side, while the wave runs along it. That is transverse.
+2 In sound the air moves back and forth along the way of the wave. That is longitudinal.
+3 A P wave pushes and pulls the rock along its way. That is longitudinal.
+4 An S wave shakes the rock from side to side. That is transverse.
+C Transverse means across. In which waves does the material move across the direction of travel?
+Y P waves arrive first, and S stands for second. S waves need something stiff to pull them back, so they cannot pass through a liquid. That is how we know that the outer core is liquid.
+Z mainly transverse
+F transverse :: Across the way, or along the way.
+
+@ 12.2.2T Nuclear decay
+A weak force = weak = weak nuclear force = weak interaction = weak nuclear = the weak force
+- strong force = strong = strong nuclear force = strong interaction = nuclear force :: The strong force holds the nucleus together. It cannot turn a proton into a neutron.
+- electromagnetic force = electromagnetism = electromagnetic = electric force :: That force pushes the protons apart. It cannot turn one into a neutron.
+- gravity = gravitational force = gravitational :: Gravity is far too weak between particles to matter here.
+C The mass number stays at 23, but one proton has become a neutron. Only one force can do that.
+Y Magnesium has 12 protons and sodium has 11, so a proton has turned into a neutron and given off a positron and a neutrino. That is beta plus decay. Only the weak force can change one kind of quark into another.
+S ${}^{23}_{12}\text{Mg} \to {}^{23}_{11}\text{Na} + e^+ + \nu$
+Z magnesium-23 to sodium-23
+F mg23 :: One proton turns into a neutron, and the total stays 23.
+
+@ 12.2.2B Forces
+N √3 {Math.cos(Math.PI/6)/Math.sin(Math.PI/6)} also: √3:1 = √3 to 1 = root 3 to 1 = square root of 3 to 1
+- 1/√3 {Math.tan(Math.PI/6)} :: That is upside down. On a gentle slope most of the weight presses into the plane.
+- √3/2 {Math.cos(Math.PI/6)} :: That is the normal force compared with the weight. Compare it with the force down the slope.
+- 1/2 {Math.sin(Math.PI/6)} :: That is the force down the slope compared with the weight.
+- 1 {1} :: The two are equal only at 45 degrees. This slope is less steep.
+- 2 {1/Math.sin(Math.PI/6)} :: That is the weight compared with the force down the slope.
+C Split the weight: one part presses into the plane, with the cosine, and one pulls along it, with the sine.
+Y On a plane at 30 degrees, the part of the weight that presses into the plane is mg times cosine 30, and the plane pushes back just as hard. The part along the plane is mg times sine 30. The mass cancels.
+S $\frac{mg\cos 30^\circ}{mg\sin 30^\circ} = \frac{\sqrt{3}/2}{1/2} = \sqrt{3}$
+Z ratio of the normal force to the force down the surface
+F inclinesplit :: The weight has one part into the plane and one along it.
+
+@ 17.2.8T Fluids
+W It is the other way around. Where the fluid is fast, its pressure is low.
+Y Then the pressure would rise with the speed. It falls.
+Z It does fall, but not in that way. Half the density times the square of the speed is taken away from the pressure.
+C Blow between two sheets of paper. Do they fly apart or come together?
+Y To speed up, the fluid must be pushed from behind harder than from ahead. So it is always moving from high pressure to low when it gains speed. In a narrow part of a pipe the fluid is fast and the pressure is low.
+S $P + \frac{1}{2}\rho v^2 + \rho gh = \text{constant}$
+Z Bernoulli's principle
+F bernoulli :: In the narrow part the water is fast and the pressure is low.
+
+@ 17.2.8B Phase changes
+N 0 {200-2000/80>0?0:1} u: degrees Celsius = C = degree Celsius = degrees = °C = degrees C = Celsius
+- 8 {2000/250} :: That would be right without ice. As long as there is ice, the heat goes into melting it.
+- 4.4 {2000/450} round :: That treats the ice as if it were water. The heat melts ice first.
+- 25 {2000/80} :: That is the number of grams of ice that melt. There is still ice left.
+C Melting a gram of ice takes 80 calories. Is there still ice left after 2,000?
+Y The heat melts 25 of the 200 grams of ice. While ice and water are together, the temperature stays at the melting point. All the energy goes into breaking the crystal and none into warming the water.
+S $m = \frac{Q}{L} = \frac{2000\ \text{cal}}{80\ \text{cal/g}} = 25\ \text{g}$ of the 200 g
+Z in thermal equilibrium with 200 grams of ice
+F icewater :: Only 25 of the 200 grams melt, so it stays at zero.
+
+@ 16.1.15T Units
+W Joules measure energy. Entropy is energy shared out over a temperature.
+X A newton is a force. Entropy needs an energy on top.
+Y Watts measure how fast energy is used.
+C The change in entropy is the heat divided by the temperature. Put in the units.
+Y The same heat gives more entropy to a cold thing than to a hot one, because it is divided by a smaller temperature. That is why heat always flows from hot to cold: the total goes up.
+S $\Delta S = \frac{Q}{T} \to \frac{\text{J}}{\text{K}}$
+Z units of entropy
+F entropyflow :: The cold side gains more entropy than the hot side loses.
+
+@ 16.1.15B Motion
+N 4 {Math.sqrt(2*16*0.5)} u: m/s = meters per second = meter per second
+- 16 {2*16*0.5} :: That is the square of the speed. Take the root.
+- 8 {16*0.5} :: Half a meter is a distance, not a time. Use the equation that has no time in it.
+- 2.83 {Math.sqrt(16*0.5)} round :: There is a 2 in front: the square of the speed is 2 times a times d.
+- 0.25 {Math.sqrt(2*0.5/16)} :: That is the time in seconds. Multiply it by the acceleration.
+C There is no time in the question. Which equation joins speed, acceleration and distance?
+Y From rest, the square of the speed is twice the acceleration times the distance. The car does it in a quarter of a second.
+S $v = \sqrt{2ad} = \sqrt{2(16)(0.5)} = \sqrt{16} = 4\ \text{m/s}$
+Z after it has traveled half a meter
+
+@ 15.9.10T Rotation
+W Angular momentum stands at right angles to the page in which the motion happens. The y-axis lies in that page.
+X The y-axis lies in the page of the motion. Angular momentum stands at right angles to it.
+Z That is for turning clockwise. Follow the particle: from (1, 1) it moves left and up.
+C Draw it. The particle is at the upper right and moves to the upper left. Does it circle the origin clockwise or not?
+Y It goes around the origin counterclockwise. Curl the fingers of the right hand that way, and the thumb points out of the page, along positive z.
+S $L_z = xp_y - yp_x = (1)(1) - (1)(-1) = 2$
+Z direction does the angular momentum vector point
+F rcrossp :: Counterclockwise around the origin, so the vector comes out of the page.
+
+@ 15.9.10B Rotation
+N 8 {Math.floor(0.5*3*6**2/(2*Math.PI))} u: rotations = rotation = turns = revolutions = full rotations
+- 54 {0.5*3*6**2} :: That is the angle in radians. One turn is 2 pi radians.
+- 9 {0.5*3*6**2/(2*Math.PI)} round :: The disk has made 8.6 turns. The question asks for full ones.
+- 17 {Math.floor(3*6**2/(2*Math.PI))} :: There is a one half in front, because the disk starts from rest.
+- 2 {Math.floor(3*6/(2*Math.PI))} :: That uses the final speed, 18 radians per second, as if it were the angle.
+C Find the angle as you would find a distance from rest: one half times the acceleration times the time squared. Then turn radians into rotations.
+Y The disk turns through 54 radians. Each turn is about 6.28 radians, so it has done 8 whole turns and more than half of the ninth.
+S $\theta = \frac{1}{2}\alpha t^2 = \frac{1}{2}(3)(6)^2 = 54\ \text{rad}$
+S $\frac{54}{2\pi} = 8.6$
+Z full rotations
+
+@ 13.2.20T Orbits
+W The direction and the size of the velocity change all the time, so linear momentum is not kept. The Sun pulls.
+X A planet is faster near the Sun and slower far away, so its kinetic energy changes.
+Z Energy of motion passes back and forth into potential energy. It is not kept by itself.
+C The Sun pulls straight toward itself, so it cannot turn the planet about the Sun. What stays the same without a torque?
+Y The area swept in a second is half the distance times the speed across it. That is the angular momentum divided by twice the mass. A planet that comes closer must go faster to keep it.
+Z sweeps out equal areas
+F equalareas :: Short and wide, or long and thin: the same area in the same time.
+
+@ 13.2.20B Oscillations
+N 72 {2*6**2} u: N/m = newtons per meter = newton per meter
+- 12 {2*6} :: Square the angular frequency first.
+- 18 {6**2/2} :: You divided by the mass. Omega squared is k over m, so multiply.
+- 36 {6**2} :: That is omega squared. Multiply by the mass.
+- 3 {6/2} :: Omega is the square root of k over m. Square it, and then multiply by the mass.
+C Omega is the square root of k over m. Solve it for k.
+Y A stiff spring swings its mass faster, and a heavy mass slows it down. To swing 2 kilograms at 6 radians per second takes a spring that pulls 72 newtons for each meter.
+S $\omega = \sqrt{\frac{k}{m}} \to k = m\omega^2 = (2)(6)^2 = 72\ \text{N/m}$
+Z value of the spring constant
+
+@ 15.8.8T Rotation
+A torque = moment = net torque = moment of force = external torque
+- force = net force :: Force is the rate of change of linear momentum. This is its partner for turning.
+- angular acceleration = acceleration :: That is the rate of change of the angular velocity. Multiply it by the rotational inertia.
+- moment of inertia = rotational inertia = impulse = angular impulse :: That is not a rate of change. What makes a wheel start to turn?
+- power = work = angular velocity :: That is not a rate of change of angular momentum. What makes a wheel start to turn?
+C A wrench gives it to a bolt. Longer wrench, more of it.
+Y Force changes momentum, and torque changes angular momentum. With no torque from outside, the angular momentum stays the same, which is why a spinning top or a planet keeps turning.
+S $\tau = \frac{\Delta L}{\Delta t}$
+Z rate of change of angular momentum
+F wrench :: The same force on a longer arm gives more torque.
+
+@ 15.8.8B Impulse
+N 10000 {0.001*1000/0.0001} also: 10^4 u: N = newtons = newton
+- 1 {0.001*1000} :: That is the momentum of the bullet. Divide it by the time.
+- 10 {0.001*1000/0.1} :: 0.1 milliseconds is one ten-thousandth of a second.
+- 10000000 {1*1000/0.0001} :: One gram is one thousandth of a kilogram.
+- 5000000 {0.5*0.001*1000**2/0.0001} :: You used the kinetic energy. Force is the change of momentum divided by the time.
+- 0.0001 {0.001*1000*0.0001} :: Divide by the time. A shorter stop means a larger force.
+C The force times the time equals the momentum that is lost. Put everything in kilograms, meters and seconds.
+Y The bullet carries only 1 kilogram meter per second of momentum, but it loses it in a ten-thousandth of a second. That is about the weight of a small car. An airbag does the opposite: it makes the time longer.
+S $F = \frac{\Delta p}{\Delta t} = \frac{(0.001\ \text{kg})(1000\ \text{m/s})}{0.0001\ \text{s}} = 10{,}000\ \text{N}$
+Z average stopping force
+
+@ 12.9.6T Electromagnetic induction
+A inductance = self-inductance = L = mutual inductance = self inductance
+- capacitance :: Capacitance is measured in farads. It stores energy in an electric field. This one uses a magnetic field.
+- resistance = impedance = reactance :: Those are measured in ohms.
+- current = voltage = magnetic field = magnetic flux :: Those have the ampere, the volt, the tesla and the weber. A coil has a property of its own.
+- induction = inductor :: That is the effect or the part. The property ends in -ance, like resistance.
+C A coil of wire has a lot of it. The word fits with resistance and capacitance.
+Y A coil fights every change of its current, because its own magnetic field would have to change too. One henry means that a change of one ampere in a second makes one volt. The unit is named after Joseph Henry, who found induction at about the same time as Faraday.
+Z henry
+F coil :: The current rises slowly, because the coil fights the change.
+
+@ 12.9.6B Circular motion
+N √2 {Math.sqrt(2)} u: times = x
+- 1/√2 {Math.SQRT1_2} :: Then the period would be shorter. Less acceleration means a slower turn, so it takes longer.
+- 2 {2} :: The acceleration goes with the square of the speed. Take the root.
+- 1/2 {0.5} :: Slower motion takes longer, and there is a square root as well.
+- 4 {4} :: You squared it. The period goes with the root of 1 over the acceleration.
+C The acceleration is the speed squared over the radius. If it is halved, what happens to the speed, and then to the time for one turn?
+Y Half the acceleration means that the speed squared is halved, so the speed is divided by the square root of 2. The way around is the same, so it takes the square root of 2 times as long.
+S $a = \frac{4\pi^2 r}{T^2} \to T = 2\pi\sqrt{\frac{r}{a}}$
+Z rotational period multiplied
+
+@ 12.12.22T Particle physics
+A W+ boson = W+ = W plus boson = W plus = W^+ = positive W boson = W^+ boson = W positive boson = W positive
+? W boson = W = W bosons = W particle = weak boson :: There are two of them. Which charge does this one have?
+- W- = W minus = W minus boson = W^- :: The proton loses a positive charge, so the particle that carries it away is positive.
+- Z boson = Z = Z0 = Z zero :: The Z boson has no charge. Here a proton turns into a neutron, so a positive charge has to leave.
+- gluon = photon = Higgs boson = Higgs = graviton :: That belongs to another force. Beta decay is the work of the weak force.
+- pion = up quark = quark = neutrino = positron :: Beta decay is the work of the weak force. What carries it?
+C The weak force has three carriers. The charge that leaves the proton is positive.
+Y An up quark in the proton turns into a down quark and lets go of this particle, which is more than 80 times as heavy as the proton itself. It can exist only for a moment, and then it becomes the positron and the neutrino.
+Z conversion of a proton into a neutron
+F wplus :: An up quark becomes a down quark, and the W carries the charge away.
+
+@ 12.12.22B Electric force
+N 20000 {Math.sqrt(9e9/22.5)} round u: m = meters = meter
+- 400000000 {9e9/22.5} :: That is the square of the distance. Take the root.
+- 200 {Math.sqrt(9e5/22.5)} :: Check the powers of ten. Coulomb's constant is 9 times 10^9.
+- 20 {Math.sqrt(9e9/22.5)/1000} :: That is in kilometers. The question asks for meters.
+C Coulomb's law with 9 times 10^9 on top. Solve it for the distance squared, and then take the root.
+Y One coulomb is a huge charge. Even 20 kilometers apart, two of them pull with the weight of a small child's bag of books, about 5 pounds.
+S $r = \sqrt{\frac{kq_1q_2}{F}} = \sqrt{\frac{9\times 10^9}{22.5}} = \sqrt{4\times 10^8} = 20{,}000\ \text{m}$
+Z 22.5-newton attraction
+
+@ 13.1.17T Elasticity
+W Pressure is not a strain, and shear is small in a long, thin beam.
+X Tension is right for one side. What happens on the inside of the bend?
+Z Compression is right for one side. What happens on the outside of the bend?
+C Bend an eraser. One side stretches. What does the other side do?
+Y The outside of the bend gets longer and the inside gets shorter. In the middle is a layer that keeps its length. That is why an I-beam has most of its steel at the top and at the bottom.
+Z most predominant in a bent beam
+F bentbeam :: Stretched on the outside of the bend, squeezed on the inside.
+
+@ 13.1.17B Gravity
+N 16 {100*(1/400)/(1/8)**2} u: percent = % = percent of g
+- 2 {100*(1/400)/(1/8)} :: Divide by the square of the radius, not by the radius.
+- 0.16 {(1/400)/(1/8)**2} :: That is the part of g. The question asks for a percentage.
+- 0.25 {100/400} :: That is the mass only. The planet is also much smaller, so you stand closer to its centre.
+- 1600 {100*100*(1/400)/(1/8)**2} :: There are too many zeros. 64 divided by 400 is 0.16.
+C Gravity goes with the mass, and is divided by the square of the radius.
+Y The small mass makes gravity 400 times weaker, and the small radius makes it 64 times stronger. The Moon is almost the same: it has 17% of g.
+S $\frac{g_p}{g} = \frac{1/400}{(1/8)^2} = \frac{64}{400} = 0.16 = 16\%$
+Z surface acceleration due to gravity
+
+@ 16.2.6T Electromagnetic induction
+A eddy currents = eddy current = eddy = Foucault currents = eddies
+? induced currents = induced current = current loops :: That is right, but those that swirl inside solid metal have a name of their own.
+- alternating current = AC = direct current :: That is what runs in the coil of the detector. The question asks for the loops that it makes in the metal.
+- magnetic domains = domains = electromagnetic induction = induction = inductance :: That is a part of magnetism or the name of the effect. The question asks for the loops of current.
+C Water that swirls behind a rock has the same name.
+Y The changing field pushes charges around in circles inside the metal. These loops make a small field of their own, and the detector hears it. An induction stove uses the same loops to heat a pan, and some trains use them as brakes.
+Z small loops of electric current
+F eddy :: The changing field makes loops of current in the coin, and the coin answers.
+
+@ 16.2.6B Refraction
+N √2 {Math.sin(Math.PI/4)/Math.sin(Math.PI/6)}
+- 1/√2 {Math.sin(Math.PI/6)/Math.sin(Math.PI/4)} :: That is upside down. No ordinary material has an index below 1.
+- 1.5 {45/30} :: Compare the sines of the angles, not the angles.
+- 2 {1/Math.sin(Math.PI/6)} :: That would be right if the light came out along the surface, at 90 degrees.
+- √3 {Math.sqrt(3)} :: That is for 60 degrees outside. The sine of 45 degrees is the square root of 2 over 2.
+C Snell's law: the index times the sine on one side equals the same on the other. The index of vacuum is 1.
+Y Light speeds up as it leaves the material, so it bends away from the line at right angles to the surface. The sines of 45 and 30 degrees give the index.
+S $n\sin 30^\circ = 1\cdot\sin 45^\circ \to n = \frac{\sqrt{2}/2}{1/2} = \sqrt{2}$
+Z index of refraction of the material
+F snellout :: 30 degrees inside, 45 degrees outside.
+
+@ 12.7.16T Forces
+N 1080 {60*18} u: N = newtons = newton
+- 588 {60*9.8} round :: That is the weight of the sprinter. The question asks for the push along the ground.
+- 3.3 {60/18} round :: Force is mass times acceleration. Multiply.
+- 1230 {60*Math.hypot(18,9.8)} round :: That includes the weight. Only the horizontal force is asked for.
+C Newton's second law gives the force on the sprinter. What does his third law say about the force on the block?
+Y The block pushes the sprinter forward with 1,080 newtons. By Newton's third law the sprinter pushes the block back just as hard.
+S $F = ma = (60\ \text{kg})(18\ \text{m/s}^2) = 1080\ \text{N}$
+Z horizontal force
+F sprinter :: The same push on both, in opposite directions.
+
+@ 12.7.16B Conservation of momentum
+N 108 {0.5*6*(2*9*5/(9+6))**2} u: J = joules = joule
+- 112.5 {0.5*9*5**2} :: That is all the energy of the ball before the collision. The ball keeps a little.
+- 27 {0.5*6*(9*5/(9+6))**2} :: That is for the two sticking together. In an elastic collision the block leaves twice as fast.
+- 75 {0.5*6*5**2} :: The block does not take over the speed of the ball. It leaves at 6 meters per second, because it is lighter.
+- 4.5 {0.5*9*((9-6)/(9+6)*5)**2} :: That is what the ball keeps. The question is about the block.
+- 6 {2*9*5/(9+6)} :: That is the speed of the block. Now find its kinetic energy.
+C In an elastic collision the block leaves with twice the speed of the centre of mass. Then use one half m v squared.
+Y The centre of mass moves at 45 divided by 15, or 3 meters per second, so the block leaves at 6. The ball goes on at 1 meter per second and keeps 4.5 joules, and 108 plus 4.5 is the 112.5 joules at the start.
+S $v_2 = \frac{2m_1}{m_1+m_2}v_1 = \frac{2(9)}{15}(5) = 6\ \text{m/s}$
+S $K = \frac{1}{2}(6)(6)^2 = 108\ \text{J}$
+Z elastic collision
+F elastic :: Before: 9 kilograms at 5. After: 9 kilograms at 1 and 6 kilograms at 6.
+
+@ 12.5.7T Diffraction
+A diffraction = diffract = diffracting
+- refraction :: Refraction is bending when a wave enters another material and changes its speed.
+- interference = superposition :: Interference is what happens when the bent waves meet. The question asks for the bending.
+- reflection = dispersion = scattering = polarization :: That is something else that waves do. The question asks for bending around obstacles.
+C You can hear someone around a corner because of it.
+Y Every wave spreads out behind an edge or an opening, and most of all when the opening is about as wide as the wavelength. Close to the opening the pattern is named after Fresnel, and far away, where the waves are flat, after Fraunhofer.
+Z bending around obstacles
+F gapwaves :: Waves spread out behind a narrow gap.
+
+@ 12.5.7B Particle physics
+A top = top quark = t = truth = truth quark
+- bottom = bottom quark = b = beauty :: The bottom quark was found in 1977. Its partner is 40 times as heavy, and took 18 years more.
+- charm = charm quark = strange = strange quark = up = down :: That one was known before 1980. The last of the six was found in 1995.
+- Higgs boson = Higgs = W boson = Z boson = gluon :: That is a boson and not a quark.
+- tau = muon = neutrino :: That is a lepton and not a quark.
+C It is the partner of the bottom quark.
+Y It weighs about as much as an atom of gold, all in one particle. That took so much energy to make that it was the last of the six quarks to be found, at Fermilab near Chicago. It falls apart before it can join any other quark.
+Z most massive known quark
+F quarkmass :: The six quarks: one is far heavier than all the rest.
+
+@ 15.6.15T Magnetic fields
+A magnetic = magnetic field = B field = B = B-field = electromagnetic
+- electric = electric field = E field :: An electric field moves charges. A compass needle is a small magnet.
+- gravitational = gravity = gravitational field :: Gravity pulls the needle down. It does not turn it.
+C A compass needle is a small magnet. What turns it?
+Y During a lecture in 1820 Oersted saw a compass needle move when he switched on a current. Until then electricity and magnetism were two separate subjects. The field makes circles around the wire.
+Z deflecting a compass needle
+F oersted :: The needles follow the circles around the wire.
+
+@ 15.6.15B Rotation
+W A hollow cylinder has all of its mass at the rim. It is the slowest of the four.
+X A solid cylinder is second. A ball has more of its mass close to the axis.
+Y In a hollow sphere the mass is all in the shell, far from the axis.
+C Rolling takes energy for the turning. Which shape keeps its mass closest to the axis?
+Y The mass and the size cancel, so only the shape counts. A solid sphere has the smallest share of energy in its turning, so the most is left for moving down the ramp.
+S $a = \frac{g\sin\theta}{1 + I/mr^2}: \quad \frac{I}{mr^2} = \frac{2}{5},\ \frac{1}{2},\ \frac{2}{3},\ 1$
+Z accelerate most quickly as it rolls down
+F rollrace :: The closer the mass is to the axis, the faster it rolls.
+
+@ 12.8.7T Electric field
+N 0 {0} u: V/m = volts per meter = volt per meter = N/C
+- 1.44e-9 {8.99e9*1.602e-19/1**2} round sci :: That would be right without the shell. The charges in the metal move and cancel the field inside.
+C The shell is metal, so its charges can move. Where do they go, and what is left inside?
+Y The free electrons in the metal shift until nothing pushes them any more. With them in place, the field in the hollow is zero everywhere, not only at the centre. A metal car protects you from lightning in the same way.
+Z thin metallic shell
+F faradaycage :: The charges in the shell move and cancel the field inside.
+
+@ 12.8.7B Capacitors
+N 12/13 {1/(1/2+1/3+1/4)} u: microfarads = microfarad = uF = µF = μF
+- 13/12 {1/2+1/3+1/4} :: You added the reciprocals. Now turn the sum over.
+- 9 {2+3+4} :: That is for capacitors in parallel. In series, add the reciprocals.
+- 3 {(2+3+4)/3} :: That is the average. In series, the total is less than the smallest one.
+- 24 {2*3*4} :: Do not multiply them. Add the reciprocals.
+C Capacitors in series work like resistors in parallel: add the reciprocals, and turn the sum over.
+Y In series each capacitor carries the same charge, and the voltages add up. So the total capacitance is less than that of the smallest one, 2 microfarads.
+S $\frac{1}{C} = \frac{1}{2}+\frac{1}{3}+\frac{1}{4} = \frac{13}{12} \to C = \frac{12}{13}\ \text{µF}$
+Z connected in series
+F capseries :: The same charge on each, so the voltages add.
+
+@ 16.8.9T Photons and matter
+W More light means more electrons, not faster ones. And a higher frequency gives them more energy, not less.
+X The frequency part is right. The brightness does not slow the electrons down.
+Y It is the other way around: frequency matters and brightness does not.
+C One photon frees one electron. What does a photon of a higher frequency have? And what does brighter light have more of?
+Y Each electron takes one photon. The energy of the photon goes with its frequency, and part of it pays for getting out of the metal. Brighter light only brings more photons, so more electrons come out. Einstein explained this in 1905.
+S $K_{max} = hf - W$
+Z photoelectric effect
+F photoelectric :: The energy rises in a straight line with the frequency, from a certain point on.
+
+@ 16.8.9B Hydrogen energy levels
+N 10 {13.6*(1-1/4)} round u: eV = electron volts = electron-volts = electron volt = electronvolts
+- 13.6 {13.6} :: That takes the electron all the way out of the atom. Here it only falls from level 2.
+- 3 {13.6/4} round :: That is what it takes to free an electron from level 2. The question asks for the difference between the levels.
+- 7 {13.6/2} round :: The energy goes with 1 over n squared: level 2 is at a quarter, not at a half.
+- 17 {13.6+13.6/4} round :: Take the difference of the two levels, not the sum.
+C Level 2 is at a quarter of 13.6 below zero. How far is it down to level 1?
+Y The electron falls from -3.4 to -13.6 electron-volts, and the photon carries the difference, 10.2. That light is ultraviolet, the strongest line of hydrogen in the sky.
+S $E = 13.6\left(\frac{1}{1^2}-\frac{1}{2^2}\right) = 10.2\ \text{eV}$
+Z from the N = 2 level to the N = 1 level
+
+@ 17.2.2T Floating
+N 1 {1}
+- 1/3 {1/3} :: That is how much of the object is under water. It is at rest, so what must the forces do?
+- 3 {3} :: The object floats at rest, so the two forces have to balance.
+- 2/3 {2/3} :: That is how much is above the water. It is at rest, so what must the forces do?
+C It floats and does not move. What does that say about the forces?
+Y At rest the forces cancel, so the water pushes up exactly as hard as gravity pulls down. The one-third only tells how dense the object is: a third as dense as water.
+Z floating in equilibrium
+F floatthird :: One third is under water. The two forces are equal.
+
+@ 17.2.2B Power
+N 120000 {4000*30} u: W = watts = watt also: 120 kW = 120 kilowatts
+- 133 {4000/30} round :: Power is force times speed. Multiply.
+- 45000 {1500*30} :: That is the momentum. Use the force of the engine, not the mass.
+- 675000 {0.5*1500*30**2} :: That is the kinetic energy, in joules. It does not change at a constant speed.
+- 6000000 {1500*4000} :: The mass is not needed here. Multiply the force by the speed.
+C In one second the car goes 30 meters. How much work does the force do on that stretch?
+Y Work is force times distance, so power is force times speed. All of it goes into beating the drag of the air and the tires. The mass of the car does not matter at a constant speed.
+S $P = Fv = (4000\ \text{N})(30\ \text{m/s}) = 120{,}000\ \text{W}$
+Z power that is being exerted

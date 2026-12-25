@@ -1,12 +1,12 @@
 /* node tools/validate.js: checks the activity without a browser, in a few seconds. Must pass before every commit.
  *
  * - house rules: no em dashes, relative paths, a manifest that lists every file, SCORM identifiers and a save key of its own
- * - the questions: data.js is what the bank builds; 50 toss-up and bonus pairs in each of the six categories, 2018 to 2022;
+ * - the questions: data.js is what the bank builds; 75 toss-up and bonus pairs in each of the six categories, 2018 to 2022;
  *   the wording is the Department of Energy's, letter for letter, apart from the repairs in question-bank/build/fixes.js
  * - the feedback: a line for every wrong choice and for every item of a list, a clue that does not give the answer away, a
  *   reason, a buzz phrase, a picture that exists with a caption; nothing read aloud holds markup or a sign that a voice drops
  * - the judge: every accepted form is right, every expected wrong answer gets its own line, the official answers pass, real
- *   words that look like an answer do not, 300 answers typed by hand get the verdict they should, and typing errors pass
+ *   words that look like an answer do not, 1,200 answers typed by hand get the verdict they should, and typing errors pass
  * - the sets: 300 simulated students: no question twice before a category is used up, no neighbours of one topic, missed
  *   questions back in the set, in the next one and after three more, at most half a set of reviews, the save under 4000
  *   characters and the same after it is read back
@@ -44,7 +44,7 @@ if (read(path.join(BANK, 'build', 'serials.json')) !== built.serials) fail('seri
 
 /* ------------------------------------------------------------------------------------------------- questions */
 const strip = (h) => (typeof h === 'string' ? h : h[0]).replace(/<sup>/g, '^').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/’/g, "'").replace(/[“”]/g, '"');
-const bare = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\[[^\]]*\](?=[ ,.;:?!)-]|$)/g, (m) => (/^\[(?:[A-Z][a-z]?|[A-Z][a-z])\]$/.test(m) ? m : '')).replace(/[^A-Za-z0-9+=√π×½<>%°]/g, '').toLowerCase();
+const bare = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\[[^\]]*\](?=[ ,.;:?!)-]|$)/g, (m) => (/^\[(?:[A-Z][a-z]?|[A-Z][a-z])\]$|[A-Z][a-z]?\(/.test(m) ? m : '')).replace(/[^A-Za-z0-9+=√π×½<>%°]/g, '').toLowerCase();
 const seen = {};
 DATA.items.forEach((it) => {
   if (seen[it.id]) fail(it.id + ' is there twice'); seen[it.id] = it;
@@ -58,7 +58,7 @@ DATA.items.forEach((it) => {
   const got = it.w.map(strip).join(' ') + ' ' + (it.o || []).map((o) => o.map(strip).join(' ')).join(' ');
   if (bare(want) !== bare(got)) fail(it.id + ': the wording differs from the official one\n    ' + bare(want) + '\n    ' + bare(got));
 });
-DATA.cats.forEach(([c, name]) => { const l = DATA.items.filter((i) => i.cat === c), T = l.filter((i) => /T$/.test(i.id)); if (l.length !== 100 || T.length !== 50 || T.some((t) => !seen[t.id.replace(/T$/, 'B')])) fail(name + ': not 50 pairs (' + l.length + ' questions)'); });
+DATA.cats.forEach(([c, name]) => { const l = DATA.items.filter((i) => i.cat === c), T = l.filter((i) => /T$/.test(i.id)); if (l.length !== 150 || T.length !== 75 || T.some((t) => !seen[t.id.replace(/T$/, 'B')])) fail(name + ': not 75 pairs (' + l.length + ' questions)'); });
 
 /* -------------------------------------------------------------------------------------------------- feedback */
 const BANNED = [/spontaneous/i, /Graham/, /van der Waals/i, /diagonal rule/i, /6\.022/, /\bobviously\b|\bsimply\b|\bof course\b|\bjust remember\b/i, /[\u2014]/, /  /, /\?\?|!!/, /\bincorrect\b/i];
@@ -105,7 +105,7 @@ sa.forEach((it) => {
   (j.ask || []).forEach((e) => e.w.forEach((x) => verdict(it, x, ['form'], e.fb)));
   if (j.t === 'w' && j.ok[0].split(' ').length === 1) (j.nt || []).forEach((w) => { checks++; const r = Judge.check(it, w); if (r.v === 'right') fail(it.id + ': the real word "' + w + '" passes for ' + j.ok[0]); });
   /* the official answer as it is printed */
-  const off = B.RAW[it.id].a.replace(/’/g, "'").replace(/\s*\[[^\]]*[a-z]-[^\]]*\]/gi, ''), main = off.replace(/(?:^|\s+)\((?![–-]?\d+, ).*$/, '');
+  const off = B.RAW[it.id].a.replace(/’/g, "'").replace(/\s*\[(?:[^\]]*[a-z]-[^\]]*|must [^\]]*|two)\]/gi, ''), main = off.replace(/(?:^|\s+)\((?!II\)|[–-]?\d+, ).*$/, '');
   if (!/IN ANY ORDER|RADIUS|SINE/.test(off)) verdict(it, main, ['right']);
   const dn = /do not accept: (.*?)\)$/i.exec(off);
   if (dn) dn[1].split(', ').forEach((a) => verdict(it, a, ['wrong', 'close', 'form']));

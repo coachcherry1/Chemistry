@@ -1002,3 +1002,516 @@ C Allo- means other. So where does an allosteric regulator bind?
 Y Allosteric means other place. The regulator binds away from the catalytic site, and it usually binds loosely, without a covalent bond. It works by changing the shape of the protein.
 Z NOT accurately describe allosteric regulation
 F allosteric :: The regulator binds at another place and changes the shape of the active site.
+
+@ 12.9.22T Reflexes
+A dive = diving = dive reflex = diving reflex = mammalian dive reflex = mammalian diving reflex = diving response
+- baroreflex = baroreceptor reflex :: The baroreflex answers a change in blood pressure. This one starts with cold water on the face.
+- knee-jerk = knee jerk = stretch reflex = patellar reflex :: That reflex moves a leg after a tap below the knee. It does not slow the heart.
+- startle = startle reflex = fight or flight = fight-or-flight :: Those speed the heart up. This one slows it down.
+- hibernation = torpor = bradycardia :: That names a slow heart or a slow body. The question asks for the reflex that starts it.
+C A seal does it every time it goes under. The reflex is named after what the animal is about to do.
+Y Cold water on the face tells the brain that the animal is under water. The heart slows and the vessels to the limbs narrow, so the oxygen in the blood lasts longer for the brain and the heart. People have the reflex too, only weaker.
+Z marine mammals upon feeling cold water on the face
+F divereflex :: The face goes under, and the heartbeats spread out.
+
+@ 12.9.22B Amino acids
+1 Asparagine ends in an amide group, which forms hydrogen bonds with water. It is polar.
+2 Tryptophan carries two fused rings, almost all carbon and hydrogen. It is nonpolar.
+3 Glutamine is asparagine with one more carbon. It ends in the same polar amide.
+C Two of these have almost the same side chain, with an amide at the end. Which one is the odd one out?
+Y The side chain decides. A chain or a ring of carbon and hydrogen avoids water, and one with an amide, an OH or a charge mixes with it.
+Z considered nonpolar
+F amides :: Asparagine and glutamine end in an amide. Tryptophan ends in rings.
+
+@ 12.17.5T Animal phyla
+1 Porifera are the sponges. Most have no symmetry at all.
+2 Cnidaria are jellyfish, corals and sea anemones. Their parts are arranged around a centre, like the slices of a pie.
+3 Mollusca are snails, clams and squid. They have a left and a right side: bilateral symmetry.
+4 Echinodermata are sea stars and sea urchins. The adults are built around a centre, usually in fives.
+C Picture one animal of each phylum: a sponge, a jellyfish, a snail and a sea star. Which could you cut like a pie?
+Y Radial symmetry suits an animal that sits still or drifts, because food and danger can come from any side. The young of echinoderms are bilateral, and become radial only when they grow up.
+Z exhibit radial symmetry
+F symmetry :: Radial: many ways to cut it in half. Bilateral: one way.
+
+@ 12.17.5B Brain
+A SCN = suprachiasmatic nucleus = suprachiasmatic nuclei = suprachiasmatic
+- pineal gland = pineal = pineal body :: The pineal gland makes melatonin when it is told to. The clock that tells it is in the hypothalamus.
+- hippocampus = amygdala = thalamus :: That is another part of the brain. The clock is a small group of cells inside the hypothalamus.
+- pituitary = pituitary gland :: The pituitary hangs below the hypothalamus. The clock is inside the hypothalamus.
+- melatonin :: Melatonin is the hormone of the night. The question asks for the group of neurons.
+C Its name says where it lies: just above the crossing of the optic nerves, the optic chiasm.
+Y The nucleus lies right above the place where the optic nerves cross, so it gets news of daylight from the eyes and sets the body's clock by it. Without light it keeps its own time, a little over 24 hours.
+Z circadian rhythms are controlled by
+F scn :: Light reaches the eye, the clock is set, and the pineal gland follows.
+
+@ 14.7.23T DNA structure
+A X-ray crystallography = X-ray diffraction = X-ray diffraction crystallography = xray crystallography = xray diffraction = crystallography = X-ray scattering
+? X-rays = X-ray = xrays :: What was done with the X-rays? Name the technique.
+- electron microscopy = microscopy = electron microscope :: A microscope of that time could not show a molecule as thin as DNA. She used the pattern made by scattered rays.
+- NMR = nuclear magnetic resonance :: NMR was not yet used for large molecules. She worked with X-rays.
+- gel electrophoresis = electrophoresis = chromatography :: That separates molecules by size. It does not show their shape.
+C Photo 51 is not a picture of the molecule. It is a pattern of spots, made by rays that pass between atoms.
+Y X-rays bend around the atoms of a DNA fiber and make a pattern on film. A helix gives an X of spots, and the spacing of the spots gives the size of each turn.
+Z Rosalind Franklin
+F photo51 :: X-rays go through the fiber, and the X on the film says helix.
+
+@ 14.7.23B Symbiosis
+A commensalism = commensal = commensalistic
+- mutualism = mutualistic :: In mutualism both gain. Here the humans gained little or nothing.
+- parasitism = parasitic :: In parasitism one is harmed. Nothing in the question says that the humans were hurt.
+- domestication = coevolution :: That is the whole process. The question asks for the kind of relationship at the start.
+- predation = competition :: Neither one ate the other or took its food. The wolves lived on scraps.
+C The wolves gained food from scraps. The people were neither helped nor harmed. What is that called?
+Y The word comes from the Latin for sharing a table. One side eats, and the other does not notice. When dogs began to guard and to hunt with people, both sides gained, and it became mutualism.
+Z humans derived little to no fitness benefit
+F symbiosis :: Plus and zero: one gains and the other is not affected.
+
+@ 12.5.16T Nervous system
+A glia = glial cells = glial cell = neuroglia = neuroglial cells
+~ astrocytes = astrocyte :: Astrocytes are the kind that feeds neurons. The question asks for the whole group.
+- Schwann cells = Schwann cell = oligodendrocytes = oligodendrocyte :: Those wrap axons in myelin. They are one kind in the group. Name the whole group.
+- microglia :: Microglia are the cleaners. They are one kind in the group. Name the whole group.
+- stem cells = blood cells = neurons = epithelial cells :: The question asks for cells that sit between the neurons and take care of them.
+C The name is Greek for glue.
+Y These cells feed neurons, wrap axons in myelin and clean up waste. The human brain has about as many of them as it has neurons.
+Z supporting cells
+F glia :: Astrocytes feed, oligodendrocytes insulate and microglia clean.
+
+@ 12.5.16B Plant life cycles
+A antheridia = antheridium
+- archegonia = archegonium :: Archegonia are the female ones. They hold the egg.
+- anther = anthers = stamen = stamens :: The anther is a part of a flower. It makes pollen, and is not a gametangium.
+- pollen = sperm = pollen grain :: Those are what is made. The question asks for the organ that makes sperm.
+- sporangia = sporangium :: Sporangia make spores. Gametangia make gametes.
+C It begins like the part of a flower that makes pollen.
+Y In mosses and ferns this organ on the gametophyte makes sperm, which swim to the egg through a film of water. The female organ is the archegonium.
+Z male gametangia
+F gametangia :: Sperm swim from the antheridium to the egg in the archegonium.
+
+@ 15.17.19T Animal societies
+A eusocial = eusociality = eusocial structure
+~ social = sociality :: Many animals are social. The strongest form, with a queen and workers, has a word of its own.
+- hierarchy = dominance hierarchy = pecking order :: A pecking order ranks animals that can all breed. Here most of them never do.
+- colony = colonial = colonies = hive :: A colony is just a group that lives together. Here most of the group never breed.
+- matriarchy = matriarchal = caste = caste system :: That names a part of it: a queen, or castes. The question asks for the word for the whole system.
+C Take the word social, and put the Greek prefix for true or good in front of it.
+Y Only one or a few in the group breed. The rest are workers that raise young that are not their own. By helping close relatives they still pass on copies of their own genes. Many bees and wasps live this way too.
+Z Ants, termites, and naked mole rats
+F eusocial :: One queen breeds. The workers raise her young.
+
+@ 15.17.19B Population growth
+1 Many young and little care means that most of them die early.
+2 They grow up fast and breed early, before the conditions change.
+3 Few young with much care is the other plan, K-selection. Elephants and people follow it.
+C The r stands for the rate of growth. Think of a fly or a dandelion. How many young, how fast, and how many survive?
+Y An r-selected species bets on numbers: many small young, quickly, with little care. A K-selected species lives near the carrying capacity, and puts more into fewer young.
+Z r-selected
+F survivorship :: An oyster loses most of its young at once. Most people live to old age.
+
+@ 15.9.5T Muscles and bones
+A joints = joint = synovial joints = synovial joint
+- ligaments = ligament = tendons = tendon :: Ligaments and tendons tie the parts together. The question names the shapes of the places where bones meet.
+- bones = bone :: Bones do not have those names. The places where they meet do.
+- muscles = muscle :: Muscles pull. The question is about where bones meet.
+- sockets = socket = cartilage :: That is one part of such a place. Name the whole structure.
+C The elbow is a hinge, and the hip is a ball and socket.
+Y The shape decides the movement. A hinge bends one way, a saddle, at the base of the thumb, moves two ways, and a ball in a socket turns in every direction.
+Z Saddle, hinge, and ball-and-socket
+F joints :: A hinge moves one way, a saddle two ways, and a ball in every direction.
+
+@ 15.9.5B Evolution
+1 Mammals appeared more than 200 million years ago, at about the same time as the first dinosaurs.
+2 Angiosperms are the flowering plants. The oldest clear fossils are about 130 million years old.
+3 Insects are the oldest: more than 400 million years, soon after plants came onto land.
+C Insects flew over the coal swamps, long before the dinosaurs. The first dinosaurs never saw a flower. Now put the three in order.
+Y Insects came first and lived for hundreds of millions of years without flowers. When flowering plants spread, bees and butterflies evolved along with them.
+Z chronologically in the order that they first originated
+F lifetimeline :: Insects, then mammals, then flowers.
+
+@ 17.8.13T Hormones
+A calcium = Ca2+ = Ca = calcium ion = calcium two plus = calcium ions = calcium 2+
+- sodium = Na+ = potassium = K+ :: Aldosterone from the adrenal glands looks after sodium and potassium.
+- iodide = iodine = I- :: Iodide is what the thyroid builds into its own hormones. The parathyroid glands sit behind the thyroid and do another job.
+- phosphate = phosphorus = PO4 :: The hormone does lower phosphate too, but its main job is the ion that hardens bone and lets muscles contract.
+- magnesium = Mg2+ = chloride = Cl- = iron :: That ion is not its main job. Which ion is stored in bone?
+C Bones are its store, and muscles cannot contract without it.
+Y When the level in the blood falls, the hormone makes bone release calcium, makes the kidneys keep it, and helps make vitamin D, which draws more of it from food. Calcitonin from the thyroid works the other way.
+Z Parathyroid hormone
+F pth :: Low calcium brings the hormone. Bone, kidney and gut bring the calcium back.
+
+@ 17.8.13B Biological molecules
+1 Starch is a chain of glucose. It holds only carbon, hydrogen and oxygen.
+2 The amino acid cysteine carries a sulfhydryl group, SH.
+3 DNA and RNA are made of carbon, hydrogen, oxygen, nitrogen and phosphorus. They have no sulfur to speak of.
+C Sulfhydryl means a sulfur with a hydrogen. Which of the three is made with sulfur?
+Y Two cysteines can join through their sulfurs in a disulfide bridge, which holds a protein in shape. Hair has many. In the Hershey-Chase experiment, sulfur marked the protein and phosphorus marked the DNA.
+Z sulfhydryl groups
+F sulfhydryl :: Two SH groups join and staple the protein.
+
+@ 16.7.5T Fungi
+A fungi = fungus = kingdom fungi = fungal
+- plants = plant = plantae :: In plants the nuclei fuse at once when egg and sperm join.
+- animals = animalia = animal :: In animals the nuclei of egg and sperm fuse soon after the cells do.
+- protists = protista = protist :: Some protists have more than one nucleus, but the dikaryon belongs to another kingdom.
+- bacteria = archaea = monera :: Bacteria have no nuclei to keep apart.
+C Mushrooms belong to it.
+Y Two threads join, but their nuclei stay apart, so each cell carries two kinds side by side. A mushroom is built of such cells. The nuclei fuse only just before spores are made.
+Z without the fusion of their nuclei
+F dikaryon :: The cells fuse first. The nuclei wait.
+
+@ 16.7.5B Viruses
+W Poliovirus carries RNA and copies it into RNA, with an RNA-dependent RNA polymerase.
+X Ebola carries RNA and copies it into RNA. The drug was tried on patients with Ebola before COVID-19 came.
+Y Influenza carries RNA and copies it with an RNA-dependent RNA polymerase of its own.
+C The drug blocks an enzyme that copies RNA into RNA. Which virus copies its RNA into DNA?
+Y HIV is a retrovirus. Its reverse transcriptase makes DNA from RNA, so it has no enzyme for this drug to block. The cell then makes new viral RNA from the DNA.
+Z inhibits RNA-dependent RNA polymerases
+F retro :: Most RNA viruses copy RNA to RNA. HIV goes through DNA.
+
+@ 12.16.3T Hormones
+W In Cushing's syndrome there is too much cortisol. It comes from the adrenal glands, or from steroid medicine.
+X In Addison's disease the adrenal glands make too little.
+Y Cretinism comes from too little thyroid hormone early in life. That is the opposite.
+C Hyper means too much. Which one is a disease of the thyroid, with too much hormone?
+Y In Graves' disease the immune system makes an antibody that acts like TSH. It switches the thyroid on and never lets go, so the body runs too fast: a racing heart, weight loss and often bulging eyes.
+Z hyperfunctioning of the thyroid gland
+F graves :: The antibody fits the receptor for TSH and keeps the thyroid on.
+
+@ 12.16.3B Chordates
+1 A lancelet has a tail that goes on past the anus, like all chordates.
+2 It filters its food from the water with slits in its pharynx.
+3 Its muscles grow from the middle layer of the embryo, the mesoderm, as in all animals with three layers.
+C A lancelet is a small chordate without a backbone. Which of these belong to every chordate?
+Y A lancelet shows the plan of a chordate as an adult: a notochord, a hollow nerve cord on the back, slits in the pharynx and a tail past the anus. In people most of these show only in the embryo.
+Z true of lancelets
+F lancelet :: A lancelet: the simple plan of a chordate.
+
+@ 17.6.8T Bacteria
+A peptidoglycan = murein = peptidoglycans = mucopeptide
+- cellulose :: Cellulose is the wall of plants. It is sugar only, with no peptides.
+- chitin :: Chitin is the wall of fungi. Its chains are not tied together by peptides.
+- lipopolysaccharide = LPS = lipopolysaccharides :: LPS sits in the outer membrane of Gram-negative bacteria. It is a fat with sugars.
+- glycoprotein = glycogen = starch :: That is not the wall. Join the words for a short protein and a sugar chain.
+C The name joins peptide with the word for a chain of sugars.
+Y Long chains of two sugars are tied together by short peptides into one big net around the cell. Penicillin blocks the enzyme that ties the knots, and the cell bursts.
+Z cross-linked by polypeptides
+F peptidoglycan :: Chains of sugars, tied together by peptides.
+
+@ 17.6.8B Productivity
+X Molybdenum and magnesium are plentiful in seawater. They do not run short.
+Y Magnesium is plentiful in seawater. The third one that runs short is what fertilizers on land also bring.
+Z Magnesium and molybdenum are plentiful in seawater, and nitrogen is missing from this list.
+C Magnesium is one of the main ions of sea salt. Cross out every list that has it.
+Y Algae need nitrogen and phosphorus, as crops do. Far from land the dust that brings iron is scarce, so iron runs out as well. Adding iron there has made the sea turn green.
+Z greatest increase of ocean primary production
+F bloom :: Add what is scarce and the algae bloom. Magnesium was never scarce.
+
+@ 17.13.3T Plant tissues
+A sclerenchyma = sclerenchyma tissue = sclerenchyma cells
+- parenchyma = parenchyma cells :: Parenchyma has thin walls. It does the everyday work, such as photosynthesis and storage.
+- collenchyma = collenchyma cells :: Collenchyma has walls that are thick in places, but without lignin, so it can still bend and grow.
+- xylem = tracheids = vessels = wood :: Xylem has lignin too, but it is vascular tissue, not ground tissue.
+- fibers = fiber = sclereids = sclereid = stone cells :: Those are the two kinds of cells in it. Name the tissue.
+C The three ground tissues have names that end in -enchyma. This one begins with the Greek for hard.
+Y Its cells grow a second wall filled with lignin and then die, leaving a hard frame. The fibers of hemp and the grit in a pear are both made of it.
+Z thick, lignified cell walls
+F groundtissue :: Thin walls, walls thick at the corners, and thick walls all around.
+
+@ 17.13.3B Heart
+W The ventricles contract because they are depolarized. Hyperpolarized cells would rest.
+X Blood runs from high pressure to low. To push it out, the ventricle must be higher than the aorta.
+Z The semilunar valves are the exits. They must be open for the blood to leave.
+C The ventricle squeezes. Which door must be shut so that the blood does not go back to the atrium?
+Y When the ventricles squeeze, the pressure slams the valves to the atria shut, which is the first heart sound. Then the semilunar valves open and the blood leaves. When they close again, that is the second sound.
+Z blood is expelled from the ventricles
+F systole :: In systole the way out is open and the way back is shut.
+
+@ 12.4.6T Metabolism
+W Photo means light. No sunlight reaches the vents.
+Y Photo means light, and there is none. Hetero means that they eat others, and these make their own food.
+Z Hetero means that they eat others. These bacteria build their food from carbon dioxide.
+C Two questions: does the energy come from light or from chemicals, and do they make their own food or eat it?
+Y Chemo: the energy comes from a chemical, hydrogen sulfide. Auto: they build their own food from carbon dioxide. The tube worms and clams at the vents live on what these bacteria make.
+Z oxidizing hydrogen sulfide
+F trophs :: Where the energy comes from, and where the carbon comes from.
+
+@ 12.4.6B The eye
+A retinal = retinaldehyde = 11-cis-retinal = cis-retinal = 11-cis retinal = vitamin A aldehyde
+~ retinol = vitamin A :: Retinol is vitamin A, the alcohol. The eye turns it into the aldehyde, and that is the molecule that bends. Listen to the last letters.
+- rhodopsin = opsin = opsins = photopsin :: Rhodopsin is the whole pigment, a protein with a small molecule inside. Name the small molecule that changes shape.
+- retina = rods = cones = rod = cone :: That is a part of the eye. The question asks for a molecule.
+- carotene = beta-carotene = beta carotene :: Beta-carotene is what the body cuts in half to make it.
+C It is made from vitamin A and sits inside the protein opsin. Its name is close to that of the layer at the back of the eye.
+Y The molecule has a bend at one double bond, and light straightens it. The protein around it changes shape in turn and starts a signal to the brain. Then an enzyme bends the molecule back.
+Z photoisomerization
+F retinal :: Light turns the bent form into the straight one.
+
+@ 17.15.13T Hormones
+A aldosterone
+- cortisol = hydrocortisone :: Cortisol comes from the same gland, but it is a glucocorticoid: it raises blood sugar.
+- ADH = vasopressin = antidiuretic hormone :: ADH makes the kidneys keep water. It comes from the hypothalamus and the pituitary.
+- adrenaline = epinephrine = noradrenaline = norepinephrine :: Adrenaline comes from the middle of the gland and prepares the body to fight or run.
+- renin = angiotensin = angiotensin II :: Renin and angiotensin give the order. The question asks for the hormone that the adrenal gland then makes.
+C Mineralocorticoid: a steroid from the cortex that looks after minerals. Its name ends like testosterone.
+Y When blood pressure falls, the kidneys send a signal that ends in this hormone. It makes the kidneys take back sodium, and water follows the sodium, so the pressure rises again. Potassium goes out in exchange.
+Z primary mineralocorticoid
+F aldosterone :: Sodium goes back to the blood and water follows. Potassium leaves.
+
+@ 17.15.13B Evolution
+X Mitochondria and chloroplasts are not two versions of one trait. They came from two different kinds of bacteria and do different jobs.
+Y Those are two processes, not one trait that arose twice.
+Z Human eyes and bird eyes come from the same eye in a shared ancestor. That is homology.
+C Homoplastic traits look alike or do the same job, but arose separately. Which pair does the same job with different parts?
+Y Both kinds of flagella push a cell along. The one of bacteria is a stiff screw of flagellin, turned by a motor at its base. The one of eukaryotes is a bundle of microtubules that bends. Nothing connects them but the job.
+Z homoplastic traits
+F flagella :: The same job, built in two different ways.
+
+@ 15.2.8T Animal phyla
+W A fruit fly is an insect. Its blood is loose in the body, and there are no water tubes.
+Y A jellyfish has a stomach with canals, but no tubes that work its feet.
+Z A dog is a vertebrate, with blood in vessels.
+C The system works the tube feet of sea stars. Which of these is a relative of the sea star?
+Y Sea cucumbers are echinoderms, like sea stars and sea urchins. All of them pump seawater through a ring and canals to push out their tube feet, which they use to walk, to hold on and to feed.
+Z water-vascular system
+F tubefeet :: Seawater fills the canals and pushes the tube feet out.
+
+@ 15.2.8B Translation
+A methionine = Met = M
+- formylmethionine = f-Met = N-formylmethionine = fMet :: That is how bacteria start. In eukaryotes the amino acid has no formyl group.
+- AUG = TAC = UAC = ATG :: AUG is the codon. The question asks for the amino acid that it stands for.
+- tryptophan = Trp = W :: Tryptophan also has only one codon, but it is UGG.
+- valine = Val = alanine = glycine = leucine = lysine = serine :: Another codon stands for that one. The start codon is AUG.
+C The codon is AUG. The amino acid contains sulfur.
+Y AUG means start, and it means methionine wherever it stands. So every new protein in a eukaryote begins with methionine, although it is often cut off later.
+Z start codon
+F startcodon :: The ribosome finds AUG and begins with Met.
+
+@ 17.12.6T Enzymes
+A ribozyme = ribozymes = catalytic RNA = RNA enzyme
+- enzyme = enzymes :: Most enzymes are proteins. An enzyme made of RNA has a name of its own.
+- ribosome = ribosomes :: A ribosome does have one at its heart, but it is a machine of RNA and protein. Name any RNA that acts as a catalyst.
+- mRNA = tRNA = rRNA = snRNA = siRNA = microRNA :: That names a kind of RNA by its job in the cell. The question asks for any RNA that speeds up a reaction.
+- ribonuclease = RNase = RNA polymerase :: That is a protein that cuts or makes RNA. Here the RNA itself does the work.
+C Join the word ribonucleic with the word enzyme.
+Y RNA is a single strand that can fold into a shape with a working pocket, as a protein does. The ribosome joins amino acids with its RNA. This is one reason to think that life may have begun with RNA.
+Z RNA that acts as a catalyst
+F ribozyme :: Folded RNA holds another strand and cuts it.
+
+@ 17.12.6B Membrane proteins
+1 Aquaporin is a channel for water. It runs right through the membrane.
+2 The sodium channel lets ions cross, so it has to reach from one side to the other.
+3 Ras is a switch on the inner side of the membrane. It is held there by a fatty tail and does not go through.
+C To let something across, a protein must reach from one side to the other. Which of the three are doors?
+Y A channel has to span the membrane. Ras only passes on a message inside the cell: it is anchored to the inner face by a lipid, like a boat on a chain.
+Z transmembrane proteins
+F transmembrane :: Two channels go through the membrane. Ras hangs on the inside.
+
+@ 15.1.22T Speciation
+A adaptive radiation = radiation = evolutionary radiation
+- allopatric speciation = allopatric = sympatric speciation = sympatric = founder effect :: That tells how two populations are split or begin. The question asks for the burst of many species into many niches.
+- natural selection = evolution = adaptation :: That goes on everywhere. One ancestor that quickly fills many niches has a special name.
+- divergent evolution = divergence :: That is true of any two species that grow apart. Here many arise quickly, one for each niche.
+- convergent evolution = convergence = coevolution :: In convergence, unrelated species become alike. Here one species becomes many different ones.
+C Darwin's finches did the same. The second word is also used for rays that spread out from one point.
+Y A few flies arrived on islands with many plants and few rivals. Each group took up another plant or place, and hundreds of species came from them. Many live nowhere else.
+Z occupy several different niches
+F adaptiverad :: One ancestor, many niches, many species.
+
+@ 15.1.22B Animal colours
+A warning coloration = aposematism = aposematic = warning coloring = aposematic coloration = warning color = warning colors = warning colouration = warning
+- camouflage = cryptic coloration = crypsis :: Camouflage hides an animal. These want to be seen.
+- mimicry = Batesian mimicry = Mullerian mimicry :: Mimicry is copying the look of another species. The question asks for the honest signal that is copied.
+- disruptive coloration = countershading :: Those break up or hide the outline. These colours do the opposite.
+C A bright yellow and black sign on a door says the same thing: keep out.
+Y A predator that tastes one bright frog remembers the colours and leaves the next one alone. Both sides gain, so the colours stay bright. Poison dart frogs, wasps and coral snakes use them.
+Z brightly colored to demonstrate their toxicity
+F warningcolor :: One bad taste, and the colours are remembered.
+
+@ 15.12.13T Citric acid cycle
+A oxaloacetate = oxaloacetic acid = oxalacetic acid = oxalacetate
+- pyruvate = pyruvic acid :: Pyruvate has three carbons, and it is turned into acetyl-CoA before the cycle.
+- malate = succinate = fumarate = malic acid = succinic acid = fumaric acid :: That one has four carbons too, but it comes later in the cycle. Which one is waiting at the start?
+- alpha-ketoglutarate = ketoglutarate = isocitrate :: That has five or six carbons. Take the two of acetyl away from the six of citrate.
+- citrate = citric acid :: Citrate is what is made. It has six carbons: two from acetyl, and four from what?
+C Six minus two is four. It is the last molecule of the cycle and the first, and its name begins with oxalo.
+Y The cycle ends where it begins. Two carbons come in as acetyl-CoA and join this four-carbon molecule to make citrate. Two leave as carbon dioxide, and the four-carbon molecule is made again.
+Z citrate is generated
+F krebsstart :: Four carbons and two make six. Two leave, and four are left.
+
+@ 15.12.13B Embryo development
+1 Cnidaria, such as jellyfish, are built from two layers. They are older than the split into two groups.
+2 In arthropods the first opening of the embryo becomes the mouth. They are protostomes.
+3 In echinoderms the first opening becomes the anus, and the mouth comes second. They are deuterostomes, as we are.
+C Deuterostome means mouth second. Which of these phyla is the closest to our own?
+Y Echinoderms and chordates share the way the embryo opens: anus first, mouth second. So a sea star is a closer relative of ours than a bee is.
+Z composed of deuterostomes
+F deuterostome :: The first opening: mouth in a protostome, anus in a deuterostome.
+
+@ 15.16.20T Body temperature
+A estivation = aestivation = summer torpor = estivate = aestivate
+- hibernation = winter sleep :: Hibernation is for the winter. The summer form has its own word.
+- torpor = daily torpor :: Torpor is any time of slowed metabolism, even a single night. Which word is only for summer?
+- dormancy = diapause = brumation :: That is a wider word, or one for insects or for reptiles in the cold. The question asks for the summer.
+- migration :: Migration is moving away. These animals stay and slow down.
+C In Latin, summer is aestas. The word sounds like hibernation, with summer in place of winter.
+Y Heat and drought can be as hard as cold. Lungfish sleep in dried mud and desert snails seal their shells until the rain comes back.
+Z during the summer
+F estivation :: The lungfish waits in the mud until the water returns.
+
+@ 15.16.20B Evolution
+A North America = North American
+- Asia = Eurasia :: The wild horses of today live in Asia, but their ancestors walked there over a land bridge.
+- Europe = Africa :: Zebras and asses live in Africa today, but the oldest horses are found somewhere else.
+- South America :: Horses reached South America late, over Panama. They evolved farther north.
+- Australia = Antarctica :: Horses never reached that continent until people brought them.
+C The Spanish brought horses back there in the 1500s.
+Y The fossils in Wyoming and Nebraska run from an animal the size of a dog, with four toes, to the horse with a single hoof. Some crossed to Asia over the Bering land bridge, and those lived on when the ones at home died out.
+Z extinct on that continent approximately 10,000 years ago
+F horses :: From a small animal with several toes to a large one with a single hoof.
+
+@ 14.10.22T Genetics
+N 6.25 {100/16} u: percent = % also: 25/4 = 6 1/4
+? 1/16 = 0.0625 = .0625 = 1 in 16 = 1 out of 16 = one sixteenth :: That is right as a fraction. The question asks for a percentage.
+- 18.75 {300/16} :: That is all the yellow, wrinkled peas, 3 in 16. Only one of the three breeds true: YYrr.
+- 25 {100/4} :: That is the chance for one trait. There are two, so multiply 1/4 by 1/4.
+- 56.25 {900/16} :: That is yellow and round. The question asks for yellow and wrinkled.
+- 33.3 {100/3} round :: That is the share among the yellow, wrinkled peas. The question asks for the share of all the offspring.
+- 12.5 {200/16} :: Those are the yellow, wrinkled peas that carry one green allele, Yyrr. They do not breed true.
+C True-breeding means that both alleles are the same. What is the chance of YY, and of rr?
+Y A plant that breeds true for yellow and wrinkled must be YYrr. Each half has a chance of 1 in 4, and the two genes are passed on separately.
+S $\text{YyRr} \times \text{YyRr}: \frac{1}{4}\,(\text{YY}) \times \frac{1}{4}\,(\text{rr}) = \frac{1}{16} = 6.25\%$
+Z true-breeding for both yellow and wrinkled
+F punnett16 :: Three of the 16 squares are yellow and wrinkled, and only one is YYrr.
+
+@ 14.10.22B Glycolysis
+A glucose = D-glucose = dextrose = blood sugar
+? sugar = hexose :: Which sugar?
+- fructose = mannose = galactose :: Hexokinase can take that sugar as well, but another one brings nearly all the energy.
+- ATP = adenosine triphosphate :: ATP gives the phosphate. The question asks for the sugar that receives it.
+- glucose-6-phosphate = glucose 6-phosphate = G6P :: That is the product. What was it before the phosphate was put on?
+- starch = glycogen = sucrose = maltose :: Hexokinase works on single sugars with six carbons, not on chains or pairs.
+C Hexo means a sugar with six carbons, and kinase means an enzyme that adds a phosphate. Which sugar starts glycolysis?
+Y This is the first step of glycolysis. The phosphate gives the glucose a charge, so it cannot slip back out of the cell.
+Z most important substrate of hexokinase
+F hexokinase :: ATP gives a phosphate, and the glucose can no longer leave the cell.
+
+@ 14.11.10T Mammals
+W Echidnas have hair, and spines, which are stiff hairs.
+X Echidnas do make milk, and feed it to their young.
+Z Echidnas have the opening in the skull behind the eye that marks all synapsids, mammals among them.
+C An echidna lays eggs but still feeds its young on milk. How does the milk come out?
+Y The echidna and the platypus are monotremes, the mammals that lay eggs. Their milk seeps out through patches of skin, and the young lap it up.
+Z Echidnas lack
+F monotreme :: Three kinds of mammals: eggs, a pouch, or a placenta.
+
+@ 14.11.10B Insects
+W The circulatory system of an insect is a tube-shaped heart that stirs loose blood. It carries no oxygen.
+X The digestive tract opens at the mouth and the anus only.
+Y The reproductive opening is at the end of the abdomen. Spiracles are in rows along the sides.
+C The name comes from the Latin for to breathe.
+Y Spiracles are small holes along the sides of an insect. Air goes in and runs through branching tubes, the tracheae, straight to the cells. The blood does not carry it, which is one reason why insects stay small.
+Z Spiracles on the surface of insects
+F spiracles :: Air goes in through the holes and straight to the cells.
+
+@ 16.10.8T Mitosis
+A kinetochores = kinetochore
+- centromeres = centromere :: The centromere is the place on the DNA. The question asks for the protein structure that sits on it.
+- centrosomes = centrosome = centrioles = centriole :: Centrosomes are at the poles, where the fibers start. The question asks where they end.
+- chromatids = chromatid = sister chromatids = histones = histone :: Those are parts of the whole chromosome. The fibers hold on to one small plate of protein.
+- cohesin = condensin = tubulin = microtubules :: That holds or packs the chromosomes, or builds the fibers. It is not what the fibers catch.
+C It begins like the word kinetic. It is what the fibers hold when they move the chromosomes.
+Y Each sister chromatid has one, facing its own pole. Fibers from both poles catch hold and pull until all the chromosomes stand in the middle. Only then does the cell let the sisters go.
+Z spindle fibers attach
+F kinetochore :: The fibers from the poles catch a plate of protein on each sister.
+
+@ 16.10.8B Vertebrates
+W True. Even snakes are tetrapods, because their ancestors had four legs.
+X True. Gnathostomes are the animals with jaws, and all of them have a backbone or its remains.
+Z True. The vertebrates are one group within the chordates.
+C Look for the false one. Think of a frog: four legs, but where does it lay its eggs?
+Y Frogs and salamanders have four limbs but no amnion. Their eggs have no shell and must stay wet. Amniotes, which are the reptiles, birds and mammals, are one branch of the tetrapods.
+Z is false
+F nestedvert :: Each group sits inside the next. Frogs are inside tetrapods but outside amniotes.
+
+@ 14.9.22T Fermentation
+A acetaldehyde = ethanal = acetic aldehyde
+- ethanol = ethyl alcohol = alcohol :: Ethanol is the last step. First comes the molecule that is left when carbon dioxide goes.
+- carbon dioxide = CO2 :: Carbon dioxide is what leaves. What is left behind?
+- lactate = lactic acid :: Lactate comes from the other fermentation, in muscles. No carbon dioxide leaves there.
+- acetyl-CoA = acetyl CoA = acetate = acetic acid :: That is made when there is oxygen. In fermentation the piece with two carbons stays an aldehyde.
+C Pyruvate has three carbons and loses one. What is left has two, and it is an aldehyde.
+Y Yeast takes a carbon dioxide off pyruvate, which makes the bubbles in bread and beer. The two carbons that are left are an aldehyde, and NADH turns it into ethanol. That gives back the NAD^+ that glycolysis needs.
+Z first decarboxylated
+F alcferment :: Three carbons, then two and a bubble, then ethanol.
+
+@ 14.9.22B Lipids
+A cis = Z = cis configuration = cis isomer = cis double bonds
+- trans = E :: Trans fats are straight and pack tightly. Most of them come from partly hydrogenated oils.
+- saturated = unsaturated :: The question asks how the two halves of the chain sit about the double bond.
+- L = D = S = R :: Those are for carbons with four different groups. A double bond has two other words.
+C It is the form that puts a kink in the chain. What is the opposite of trans?
+Y With both hydrogens on the same side, the chain has a bend, so the tails cannot pack closely. That keeps the membrane fluid. Fish in cold water have more such bends.
+Z stereochemistry on their double bond
+F cisfat :: The bend keeps the tails apart, and the membrane stays fluid.
+
+@ 13.2.22T Cell potential
+A totipotent = totipotency = totipotence = totipotential
+- pluripotent = pluripotency = pluripotential :: A pluripotent cell can make every tissue of the body, but not a whole organism. These plant cells can.
+- multipotent = multipotency = oligopotent :: A multipotent cell makes a few kinds, as bone marrow makes blood cells. These make them all.
+- stem cells = stem cell = meristem = meristematic :: Those are cells that keep dividing. The question asks for the word for being able to become anything.
+- regeneration = cloning = dedifferentiation :: That is what happens. The question asks for the ability.
+C In Latin, totus means all, and potens means able.
+Y A piece of carrot root in the right broth turns into a lump of simple cells and then into a whole new carrot plant. In animals only the fertilized egg and the first few cells can do this.
+Z give rise to all of the cell types
+F totipotent :: One grown cell, then a lump, then a whole plant.
+
+@ 13.2.22B Reproduction
+A oviparous = oviparity = egg-laying
+- ovoviviparous = ovoviviparity :: Those keep the eggs inside until they hatch, as some sharks do. Here the eggs hatch outside.
+- viviparous = viviparity :: Viviparous animals give birth to live young that were fed inside the mother.
+- amniotic = amniote :: An amniote has an egg with its own membranes, but we are amniotes too. Which word means laying eggs?
+- external fertilization = spawning :: That is where egg and sperm meet. The question asks where the egg hatches.
+C Ovum means egg, and parere means to give birth.
+Y Birds, most reptiles, frogs, most fish and insects lay eggs. Put together the word parts: ovi for egg, vivi for alive, and both for eggs that hatch inside.
+Z hatch outside the mother's body
+F oviparous :: Eggs laid, eggs kept inside, or young fed inside.
+
+@ 15.6.6T Plant cells
+A cell wall = cell walls = secondary cell wall = wall = the cell wall = primary cell wall
+- vacuole = central vacuole = tonoplast :: The vacuole takes the water in and pushes. What stops the cell from bursting?
+- cell membrane = plasma membrane = membrane :: An animal cell has a membrane too, and it bursts. What more does a plant cell have?
+- cellulose = lignin = pectin :: That is the material. Name the structure that is made of it.
+- cytoskeleton = turgor pressure = turgor :: That is not what holds the cell together from outside. Name the box around the cell.
+C An animal cell in the same water would burst. What does a plant cell have around its membrane?
+Y Water flows in, because the solution outside is thinner. The cell swells until it presses on the wall, and the wall presses back until no more water goes in. That pressure is turgor. It holds up a leaf, and a plant without it wilts.
+Z turgid, rather than to lyse
+F turgor :: The wall pushes back. Without a wall the cell bursts.
+
+@ 15.6.6B Productivity
+W An estuary is one of the richest places: rivers bring nutrients and the tides stir them.
+X The boreal forest is cold too, but it has trees and a longer summer. It makes about three times as much as this one.
+Y Wetlands are among the richest: water and nutrients never run short.
+C Productivity needs warmth, water and nutrients. Which of these has frozen soil and only a few weeks of summer?
+Y In the tundra the soil is frozen below the top layer, the summer is short, and little rain falls. Only the deserts and the open ocean make as little on each square meter.
+Z lowest net primary productivity
+F tundranpp :: Wet and warm makes much. Cold and dry makes little.
+
+@ 12.13.19T Fruits
+A multiple = collective = multiple fruit = collective fruit
+- aggregate = aggregate fruit :: An aggregate fruit, such as a raspberry, comes from one flower with many ovaries. The pineapple comes from many flowers.
+- accessory = accessory fruit = false fruit = pseudocarp :: In an accessory fruit, such as an apple, part of it does not come from the ovary. The question is about how many flowers.
+- simple = simple fruit = berry :: A simple fruit comes from one ovary of one flower.
+- compound = complex = composite :: The question asks for the usual word. It is the opposite of single.
+C Simple is one ovary, and aggregate is many ovaries of one flower. What do you call many flowers?
+Y The pineapple begins as a spike of a hundred or more flowers, and each makes a small fruit. They grow together into one. Every scale on the skin was once a flower. Figs and mulberries form in the same way.
+Z develops from several flowers
+F fruittypes :: One ovary, many ovaries in one flower, or many flowers.
+
+@ 12.13.19B Nervous system
+1 The bronchi relax for running, so that more air comes in. That is the sympathetic division.
+2 A faster heart is for fight or flight: sympathetic. The parasympathetic division slows it.
+3 The adrenal medulla gives adrenaline when the sympathetic nerves call for it.
+C Parasympathetic is for rest and digest. Does any of these belong to rest?
+Y All three prepare the body for action, so all three are sympathetic. The parasympathetic division does the reverse: it narrows the bronchi, slows the heart and gets the stomach to work.
+Z parasympathetic division
+F autonomic :: Fight or flight on one side, rest and digest on the other.

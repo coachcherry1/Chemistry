@@ -45,6 +45,7 @@ function clean(s, key, log) {
 function guides(s) {
   const say = [];
   const out = s.replace(/\s*\[([^\]]+)\]/g, (m, g, at, all) => {
+    if (/_\{/.test(g)) return m; /* a complex ion, [Cu(CN)_{4}], not a guide */
     const before = all.slice(0, at).replace(/\[[^\]]+\]/g, '');
     let w = /(\S+)$/.exec(before)[1].replace(/^["(]+|[,.;:?!)"]+$/g, '');
     if (w === 'I') w = /(\S+ \S+)$/.exec(before)[1];
@@ -235,7 +236,7 @@ function compile(e) {
     const label = (n) => (n.sci ? (() => { const m = /^(.+)e(-?\d+)$/.exec(n.l); return m[1] + ' × 10^{' + m[2] + '}'; })() : n.l);
     if (j.t === 'n') { const s = label(j) + unit(j); it.ans = T.html(s); it.ansSay = T.say(label(j)) + (j.u && j.u[0] !== 'times' ? ' ' + unitSay(j.u, j.v) : ''); }
     if (j.t === 'm') {
-      const parts = j.parts.map((p, i) => (j.vars ? j.vars[i] + ' = ' : '') + (p.t === 'n' ? label(p) + unit(p) : p.ok[0]));
+      const parts = j.parts.map((p, i) => (j.vars ? j.vars[i] + ' = ' : '') + (p.t === 'n' ? label(p) + unit(p) : p.ok[0].replace(/^([a-z])=/, '$1 = ')));
       /* "carbon, hydrogen and oxygen", but "x = 4, y = −9": a list whose order counts, or whose parts are named, has commas only */
       const join = (a) => (j.ord ? a.join(', ') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
       it.ans = join(parts.map(T.html));
@@ -284,7 +285,7 @@ function compile(e) {
 }
 
 /* how a voice says a unit; the ones that are not here are said by their longest name of one word */
-const UNIT = { 'm/s': 'meters per second', 'm/s^2': 'meters per second squared', 'W/m^2': 'watts per square meter', 'kg m/s': 'kilogram meters per second', 'kg m^2': 'kilogram meters squared',
+const UNIT = { 'm/s': 'meters per second', 'm/s^2': 'meters per second squared', 'W/m^2': 'watts per square meter', 'kJ/mol': 'kilojoules per mole', 'kg m/s': 'kilogram meters per second', 'kg m^2': 'kilogram meters squared',
   mpg: 'miles per gallon', AU: 'astronomical units', microfarads: 'microfarads', ohm: 'ohms', percent: 'percent' };
 function unitSay(u, v) {
   if (u[0] === 'ohm' && v <= 1) return 'ohm';

@@ -79,7 +79,7 @@ for checking each AP activity against how the exam asks; it is not an activity a
 
 | Folder | Activity |
 | --- | --- |
-| `science-bowl/high-school/science-bowl-practice-scorm/` | Science Bowl practice: pick a category, a clock (none, extra time, regional rules) and how to hear it, then answer toss-ups and bonuses read aloud; typed short answers judged like a moderator; feedback on the answer given, a clue, a second try, why and a picture; missed questions come back (sets of 10 or 20 from 600 DOE questions, 2018 to 2022) |
+| `science-bowl/high-school/science-bowl-practice-scorm/` | Science Bowl practice: pick a category, a clock (none, extra time, regional rules) and how to hear it, then answer toss-ups and bonuses read aloud; typed short answers judged like a moderator; feedback on the answer given, a clue, a second try, why and a picture; missed questions come back (sets of 10 or 20 from 900 DOE questions, 2018 to 2022) |
 
 **Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, the addition-reactions packages, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages, the AP midterm review, AP electron configurations, NMR and IR + NMR contains em
 dashes (the Lewis, resonance and drawing-tool validators allow them). The mass spec, naming, acids and ionization energy packages still load a browser save inside an LMS when
@@ -293,27 +293,27 @@ index's AP Chemistry tab. Long questions start at difficulty 4, short ones at 3.
 source PDFs, their raw text, `frq-text/` (clean hand-checked wording of every question), two multiple-choice practice exams (60 questions each, no keys) and `REFERENCE.md`, which is where to look when
 writing new AP questions. These are College Board materials, published as released.
 
-## Science Bowl (`science-bowl/`; package zip v3, SCHEMA 1; 600 questions)
+## Science Bowl (`science-bowl/`; package zip v4, SCHEMA 1; 900 questions)
 
 - **Folder for Science Bowl only** (the teacher). `PLAN.md` is the approved plan with the teacher's answers at its top: DOE sample questions of 2018 to 2022
-  only, in batches of 300 (25 toss-up and bonus pairs per category; two are built, 50 pairs per category) as the teacher asks for them, the student decides a close call (marked "own call"),
+  only, in batches of 300 (25 toss-up and bonus pairs per category; three are built, 75 pairs per category) as the teacher asks for them, the student decides a close call (marked "own call"),
   completed after the first full set with the best set's first-try percent as the score.
 - **One source:** `question-bank/questions/*.txt` (format in `question-bank/README.md`). `build/build.js` writes the package's `data.js` and `questions.json` (index page,
   review copies, answer key). Never edit those. `./build-all.sh` builds everything (`--images` after a picture changes); then `python3 tools/build_index.py` and
   `node science-bowl/question-bank/build/check-edits.js`. The clue, explanation and feedback lines can be edited on the index page (`content/overrides.json`).
-- **The question stays the DOE's wording,** checked letter by letter against `raw/` (repairs only in `fixes.js`). **Work every official answer again before using a question:** more than 35 were wrong or arguable;
+- **The question stays the DOE's wording,** checked letter by letter against `raw/` (repairs only in `fixes.js`). **Work every official answer again before using a question:** more than 60 were wrong or arguable;
   they are listed in the bank's README. Numbers, right and wrong, are computed in the source, never typed.
 - **No picture with a question,** unlike the house rule: a round has none and it could give the answer away. It comes with the explanation, drawn in `figs-*.js` from the numbers beside it.
 - **Rules followed:** the 2027 National Science Bowl rules (5 s and 20 s after the reading, the call at 5 s, only the first answer counts, exact and simplest form, units optional but right if given).
-- **Judge (`judge.js`):** right, wrong (with its line), close (own call), or right in the wrong form (asked again, not counted). `tools/judge-cases.js` holds 733 typed answers with their verdicts: add one for every misjudged answer a student reports.
+- **Judge (`judge.js`):** right, wrong (with its line), close (own call), or right in the wrong form (asked again, not counted). `tools/judge-cases.js` holds 1,205 typed answers with their verdicts: add one for every misjudged answer a student reports.
 - **Voice:** the browser's `speechSynthesis`; every word that would be misread has a spoken form (`text.js`, `node build/build.js --say`). No microphone. There is no voice in a cloud session, so the sound is checked by the teacher.
   It works on the teacher's phone (Dec 2026), but **not with the ringer off** (an iPhone's silent mode silences it), so the opening screen says so on a touch screen. `voice.js` is proven on a real phone: do not change how it starts without a real one to test on.
 - **The choices come one at a time** (zip v2, the teacher), box and letter too, each when its first word is read (`tell()` and `reveal_words()` in `app.js`), with every clock and way of hearing it. After an early buzz all are shown, to be chosen.
   In Learn, covered choices are not read until they are uncovered, and **Show it all now** skips the wait. The walkthrough's `coming` student checks it.
-- **Saves:** the questions waiting for review are packed one character each (`packRev` in `sched.js`), at most about 1,600 of 4,096 characters for all 600; saves of zips v1 and v2 still open (the validator checks both).
+- **Saves:** the questions waiting for review are packed one character each (`packRev` in `sched.js`), at most about 2,000 of 4,096 characters for all 900; saves of zips v1 to v3 still open (the validator checks both).
   `serials.json` numbers never change.
 - **Pictures:** `Figs` names are shared by all categories; a picture used by two questions with different points takes an argument (`F eras trilobites :: ...`). On a fixed light fill (rock, water, ice) use fixed colours, not `c1`, or dark mode hides them.
-- Teacher links `?q=<id>`, `&show`, `&show=all`, `?q=first`, `?seed=<n>`. SCORM ids `SCIBOWL_*`, save key `science-bowl-practice-state`. The three tools take under 15 s and can run at the same time.
+- Teacher links `?q=<id>`, `&show`, `&show=all`, `?q=first`, `?seed=<n>`. SCORM ids `SCIBOWL_*`, save key `science-bowl-practice-state`. The three tools take under 20 s and can run at the same time.
 
 ## Before every commit (in the package folder)
 

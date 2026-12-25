@@ -334,4 +334,230 @@
     s += t(40, 112, Math.sqrt(176), 7, '√176', '7', '15') + t(252, 112, 15, 7, '15', '7', '√274') + tx(98, 156, '15 is the hypotenuse:', { a: 'm' }) + tx(98, 172, 'about 13', { a: 'm', b: 1, c: 'c2' }) + tx(316, 156, '15 is a leg:', { a: 'm' }) + tx(316, 172, 'about 17', { a: 'm', b: 1, c: 'c2' });
     return [420, 180, s];
   };
+
+  /* ---------------------------------------------------------------- the third 50 questions */
+
+  /* words centred on x: plain, and bold */
+  function mt(x, y, s, c, z) { return tx(x, y, s, { a: 'm', c: c, z: z }); }
+  function mb(x, y, s, c, z) { return tx(x, y, s, { a: 'm', b: 1, c: c, z: z }); }
+  /* x and y axes that cross at (0, 0): the window in units, the scale in px */
+  function axes(ox, oy, u, a, b, c, d, xn, yn) {
+    var X = function (x) { return ox + x * u; }, Y = function (y) { return oy - y * u; };
+    return { X: X, Y: Y, s: ar(X(a), oy, X(b), oy, S, 1.6) + ar(ox, Y(c), ox, Y(d), S, 1.6) + tx(X(b) + 5, oy + 4, xn || 'x', { i: 1 }) + tx(ox + 7, Y(d) + 8, yn || 'y', { i: 1 }) };
+  }
+  /* a square mark for a right angle: at p, along the two directions u and v */
+  function square(p, u, v, z) { return pa('M' + K.r(p[0] + u[0] * z) + ' ' + K.r(p[1] + u[1] * z) + 'L' + K.r(p[0] + (u[0] + v[0]) * z) + ' ' + K.r(p[1] + (u[1] + v[1]) * z) + 'L' + K.r(p[0] + v[0] * z) + ' ' + K.r(p[1] + v[1] * z), 'ink', 1.6); }
+
+  F.cxabs = function () {
+    var g = axes(40, 116, 18, -1.4, 8, -2.6, 6.2, 'real', 'i'), X = g.X, Y = g.Y, s = g.s, one = function (a, b, c, t, dx, dy) { return ln(X(0), Y(0), X(a), Y(b), c, 2.6) + ci(X(a), Y(b), 4.6, c) + tx(X(a) + dx, Y(b) + dy, t, { b: 1, c: c }); };
+    s += one(1, 3, 'c1', '1 + 3i', -4, -9) + one(2, -1, 'c2', '2 − i', 8, 8) + one(5, 5, 'c3', '5 + 5i', 8, -2);
+    s += tx(214, 38, '1 + 3i:  √(1 + 9) = √10', { c: 'c1' }) + tx(214, 60, '2 − i:  √(4 + 1) = √5', { c: 'c2' }) + tx(214, 90, 'the product: √10 × √5') + tx(214, 108, '= √50 = 5√2', { b: 1, c: 'c3', z: 15 }) + tx(214, 142, 'The lengths multiply.');
+    return [410, 172, s];
+  };
+
+  F.rotpoint = function () {
+    var g = axes(118, 86, 10.5, -10, 14, -7, 7.4), X = g.X, Y = g.Y, s = g.s, c = [1, -4], p = [-7, 6], q = [11, 4], r = Math.hypot(8, 10);
+    s += ln(X(1), Y(-4), X(-7), Y(6), 'c1', 2.4) + ln(X(1), Y(-4), X(11), Y(4), 'c2', 2.4) + arc(X(1), Y(-4), r * 10.5 * 0.72, 126, 42, 'c3', 2.2, { head: 1 });
+    s += ci(X(1), Y(-4), 4.6, 'ink') + ci(X(-7), Y(6), 5, 'c1') + ci(X(11), Y(4), 5, 'c2') + tx(X(1) + 8, Y(-4) + 14, '(1, −4)') + tx(X(-7) - 4, Y(6) - 9, '(−7, 6)', { a: 'm', b: 1, c: 'c1' }) + tx(X(11) + 2, Y(4) - 10, '(11, 4)', { a: 'm', b: 1, c: 'c2' }) + square([X(1), Y(-4)], [-8 / r, -10 / r], [10 / r, -8 / r], 11);
+    s += tx(292, 44, 'from the centre:') + tx(292, 64, '8 left and 10 up', { c: 'c1', b: 1 }) + tx(292, 92, 'after the turn:') + tx(292, 112, '10 right and 8 up', { c: 'c2', b: 1 }) + tx(292, 142, '1 + 10 = 11, −4 + 8 = 4');
+    return [434, 164, s];
+  };
+
+  F.implies = function () {
+    var s = '', X = [60, 130, 240], rows = [['T', 'T', 'true'], ['F', 'T', 'true'], ['T', 'F', 'false'], ['F', 'F', 'true']];
+    s += bx(14, 34, 286, 56, 'l3') + bx(14, 10, 286, 24, 'fill') + mb(60, 27, 'A') + mb(130, 27, 'B') + mb(240, 27, 'A implies B');
+    rows.forEach(function (r, k) { var y = 53 + k * 28; r.forEach(function (v, j) { s += mb(X[j], y, v, j === 2 ? (v === 'true' ? 'c3' : 'c2') : null, 14); }); s += ln(14, 34 + k * 28, 300, 34 + k * 28, 'grid', 1.4); });
+    s += bx(14, 10, 286, 136, 'none', S, 1.8) + ln(95, 10, 95, 146, 'grid', 1.4) + ln(166, 10, 166, 146, 'grid', 1.4) + tx(312, 56, 'B is true:', { b: 1, c: 'c3' }) + tx(312, 74, 'true both times') + tx(312, 116, 'broken promise', { c: 'c2' });
+    return [420, 154, s];
+  };
+
+  F.bothheads = function () {
+    var s = mb(104, 18, 'the first flip') + mt(36, 80, 'Alice') + mt(118, 40, 'Bob'), n = ['H', 'T'], i, j, c = [['l3', 'c3', 'tie'], ['l5', 'c5', 'no tie'], ['l5', 'c5', 'no tie'], ['fill', S, 'again']];
+    s = mt(150, 16, 'Bob’s first flip') + '<g transform="rotate(-90 20 98)">' + mt(20, 102, 'Alice’s first flip') + '</g>';
+    for (i = 0; i < 2; i++) { s += mb(110 + i * 84, 34, n[i]) + mb(50, 76 + i * 58, n[i]); for (j = 0; j < 2; j++) { var q = c[i * 2 + j]; s += bx(68 + j * 84, 42 + i * 58, 84, 58, q[0], q[1], 2) + mb(110 + j * 84, 76 + i * 58, q[2], q[1], 15); } }
+    s += tx(256, 60, 'both tails: start over,') + tx(256, 76, 'nothing is decided') + tx(256, 106, 'three cases decide,') + tx(256, 122, 'one is a tie:') + tx(256, 146, '1/3', { b: 1, z: 18, c: 'c3' });
+    return [410, 166, s];
+  };
+
+  F.yintercept = function () {
+    var u = 10, X = function (x) { return 60 + x * 26; }, Y = function (y) { return 14 + (1 - y) * u; }, s = ar(X(-1), Y(0), X(5), Y(0), S, 1.6) + ar(X(0), Y(-15), X(0), Y(2), S, 1.6), k;
+    s += ln(X(-0.4), Y(-14.6), X(3.7), Y(1.8), 'c1', 2.8);
+    for (k = 3; k > 0; k--) s += pa('M' + X(k) + ' ' + Y(4 * k - 13) + 'H' + X(k - 1) + 'V' + Y(4 * k - 17), 'c5', 2, 'none', '4 3') + tx(X(k - 1) - 6, Y(4 * k - 15) + 5, '4', { a: 'e', c: 'c5', b: 1 });
+    s += ci(X(3), Y(-1), 5, 'c2') + ci(X(0), Y(-13), 5, 'c2') + tx(X(3) + 10, Y(-1) + 14, '(3, −1)', { b: 1, c: 'c2' }) + tx(X(0) + 12, Y(-13) + 7, '(0, −13)', { b: 1, c: 'c2' });
+    s += tx(238, 46, 'slope 4: one step left') + tx(238, 62, 'takes the line 4 down') + tx(238, 96, '−1 − 3 × 4 = ' + '−13', { b: 1, z: 15 });
+    return [400, 176, s];
+  };
+
+  F.arcCD = function () {
+    var X = 104, Y = 90, r = 72, P = function (a) { return [X + r * Math.cos(a * D), Y - r * Math.sin(a * D)]; }, A = P(200), B = P(110), C = P(110 - 72), E = P(110 - 174), s;
+    s = ci(X, Y, r, 'fill', S, 2) + arc(X, Y, r, 38, -64, 'c2', 5) + ln(A[0], A[1], B[0], B[1], 'ink', 2) + ln(A[0], A[1], C[0], C[1], 'ink', 2) + ln(A[0], A[1], E[0], E[1], 'ink', 2);
+    var an = function (p) { return Math.atan2(A[1] - p[1], p[0] - A[0]) / D; };
+    s += arc(A[0], A[1], 34, an(B), an(C), 'c1', 2.2) + arc(A[0], A[1], 42, an(C), an(E), 'c2', 2.6);
+    [[A, 'A', -11, 5], [B, 'B', -4, -8], [C, 'C', 11, 0], [E, 'D', 8, 14]].forEach(function (q) { s += ci(q[0][0], q[0][1], 4, 'ink') + mb(q[0][0] + q[2], q[0][1] + q[3], q[1], null, 15); });
+    s += tx(A[0] + 30, A[1] - 38, '36°', { c: 'c1', b: 1, z: 12 }) + tx(A[0] + 48, A[1] + 6, '51°', { c: 'c2', b: 1 }) + tx(212, 46, 'angle CAD = 87° − 36° = ' + (87 - 36) + '°', { c: 'c2', b: 1 }) + tx(212, 78, 'A lies on the circle, so') + tx(212, 94, 'the arc is twice the angle:') + tx(212, 122, '2 × 51° = ' + 2 * (87 - 36) + '°', { b: 1, z: 16, c: 'c2' });
+    return [420, 178, s];
+  };
+
+  F.givenB = function () {
+    var s = bx(12, 12, 230, 148, 'fill', S, 1.8, 4), x1 = 92, x2 = 150, y = 88, r1 = 46, r2 = 60, d = x2 - x1;
+    var a = (d * d + r1 * r1 - r2 * r2) / (2 * d), h = Math.sqrt(r1 * r1 - a * a), px = x1 + a, sh = 'M' + K.r(px) + ' ' + K.r(y - h) + 'A' + r1 + ' ' + r1 + ' 0 0 1 ' + K.r(px) + ' ' + K.r(y + h) + 'A' + r2 + ' ' + r2 + ' 0 0 1 ' + K.r(px) + ' ' + K.r(y - h) + 'Z';
+    s += ci(x2, y, r2, 'l1', 'c1', 2.4) + pa(sh, 'none', 0, 'l2') + ci(x1, y, r1, 'none', 'c2', 2.4) + ci(x2, y, r2, 'none', 'c1', 2.4) + mb(62, 40, 'A', 'c2', 16) + mb(214, 46, 'B', 'c1', 16) + mb(113, 94, '0.3', null, 15) + mb(172, 94, '0.4', null, 15) + mb(68, 94, '0.1', null, 15) + mt(32, 152, '0.2');
+    s += tx(262, 48, 'B has happened:') + tx(262, 64, 'only the blue circle counts', { c: 'c1', z: 12 }) + tx(262, 98, '0.3 ÷ (0.3 + 0.4)') + tx(262, 122, '= 3/7', { b: 1, z: 17 });
+    return [430, 168, s];
+  };
+
+  F.octprism = function () {
+    var X = 110, r = 72, q = 0.34, h = 78, T = 40, P = function (k, y) { var a = (k * 45 + 22.5) * D; return [X + r * Math.cos(a), y + r * q * Math.sin(a)]; }, s = '', k, top = [], bot = [];
+    for (k = 0; k < 8; k++) { top.push(P(k, T)); bot.push(P(k, T + h)); }
+    for (k = 0; k < 8; k++) { var n = (k + 1) % 8, back = k >= 4 && k <= 6; if (back) s += pa(poly([bot[k], bot[n]]), S, 1.6, 'none', '4 4'); if (k >= 5 && k <= 6) s += pa(poly([top[k], bot[k]]), S, 1.6, 'none', '4 4'); }
+    [7, 0, 1, 2, 3].forEach(function (i) { var n = (i + 1) % 8; s += pa(poly([top[i], top[n], bot[n], bot[i]]) + 'Z', 'c1', 2.2, i % 2 ? 'l1' : 'paper'); });
+    s += pa(poly(top) + 'Z', 'c2', 2.4, 'l2');
+    s += tx(214, 40, 'top 8 + bottom 8 + upright 8') + tx(214, 60, '= ' + 3 * 8 + ' edges', { b: 1 }) + tx(214, 94, '8 sides', { c: 'c1', b: 1 }) + tx(214, 112, 'and a top and a bottom', { c: 'c2', b: 1 }) + tx(214, 138, '8 + 2 = ' + (8 + 2) + ' faces', { b: 1, z: 15 });
+    return [410, 160, s];
+  };
+
+  F.boxdiag = function () {
+    var u = 20, P = function (x, y, z) { return [38 + y * 38 + x * 26 * 0.9, 142 - z * u + 0 - x * 17]; }, L = function (a, b, c, w, d) { return ln(a[0], a[1], b[0], b[1], c, w, d); }, O = P(0, 0, 0), E = P(1, 3, 6), s = '', e = S;
+    /* x goes back, y to the right, z up */
+    s += L(P(1, 0, 0), O, e, 1.6, '4 4') + L(P(1, 0, 0), P(1, 3, 0), e, 1.6, '4 4') + L(P(1, 0, 0), P(1, 0, 6), e, 1.6, '4 4');
+    s += L(O, P(0, 3, 0), 'c1', 2.4) + L(P(0, 3, 0), P(1, 3, 0), 'c1', 2.4) + L(P(1, 3, 0), E, 'c1', 2.4) + L(O, P(0, 0, 6), e, 1.8) + L(P(0, 0, 6), P(0, 3, 6), e, 1.8) + L(P(0, 3, 0), P(0, 3, 6), e, 1.8) + L(P(0, 3, 6), E, e, 1.8) + L(P(1, 0, 6), E, e, 1.8) + L(P(0, 0, 6), P(1, 0, 6), e, 1.8);
+    s += L(O, E, 'c2', 3.2) + ci(O[0], O[1], 4.4, 'c2') + ci(E[0], E[1], 4.4, 'c2') + mb(94, 158, '3', 'c1') + tx(168, 144, '1', { b: 1, c: 'c1' }) + tx(184, 72, '6', { b: 1, c: 'c1' }) + tx(4, 158, '(0, 0, 0)') + tx(182, 14, '(1, 3, 6)', { b: 1, c: 'c2' });
+    s += tx(246, 60, '1^2 + 3^2 + 6^2') + tx(246, 82, '= 1 + 9 + 36 = ' + (1 + 9 + 36)) + tx(246, 114, 'distance = √46', { b: 1, z: 15, c: 'c2' });
+    return [400, 166, s];
+  };
+
+  F.cubicroots = function () {
+    var f = function (x) { return x * x * x + 2 * x * x - 25 * x - 50; }, g = plot({ at: [44, 10, 250, 136], x: [-7, 7], y: [-140, 60], xt: [-6, -4, -2, 0, 2, 4, 6], yt: [-100, -50, 0, 50], yw: 34 }), s = g.s;
+    s += bx(g.X(-7), 10, g.X(0) - g.X(-7), 136, 'l3', null, 0, 0).replace('/>', ' opacity="0.5"/>') + ln(44, g.Y(0), 294, g.Y(0), 'ink', 1.8) + ln(g.X(0), 10, g.X(0), 146, 'ink', 1.8) + g.f(f, -6.6, 5.68, 'c1', 2.8) + g.dot(-5, 0, 'c3', 6) + g.dot(-2, 0, 'c3', 6) + g.dot(5, 0, S, 5);
+    s += mb(g.X(-5) - 13, g.Y(0) - 9, '−5', 'c3') + mb(g.X(-2) + 14, g.Y(0) - 9, '−2', 'c3') + mb(g.X(5) - 9, g.Y(0) - 9, '5', S) + tx(306, 36, 'x + 2 = 0', { b: 1, c: 'c3' }) + tx(306, 54, 'x + 5 = 0', { b: 1, c: 'c3' }) + tx(306, 72, 'x − 5 = 0', { c: S }) + tx(306, 106, 'Only the two') + tx(306, 122, 'negative ones') + tx(306, 138, 'are asked for.');
+    return [410, 170, s];
+  };
+
+  F.base7 = function () {
+    var s = '', k, r, c; for (k = 0; k < 24; k++) { r = Math.floor(k / 7); c = k % 7; s += ci(34 + c * 26, 34 + r * 30, 8, r < 3 ? 'c1' : 'c2'); }
+    for (r = 0; r < 3; r++) s += bx(18, 20 + r * 30, 188, 28, 'none', 'c1', 1.8, 14);
+    s += tx(222, 70, '3 sevens', { b: 1, c: 'c1', z: 15 }) + tx(222, 129, '3 ones', { b: 1, c: 'c2', z: 15 }) + tx(312, 50, '4 × 6 = ' + 4 * 6) + tx(312, 74, '= 3 × 7 + 3') + tx(312, 108, 'base 7: 33', { b: 1, z: 16 });
+    return [420, 150, s];
+  };
+
+  F.ijkring = function () {
+    var X = 90, Y = 92, r = 56, s = '', P = [[90, 'i', 'c1'], [-30, 'j', 'c2'], [210, 'k', 'c3']]; [[68, -8], [-52, -128], [188, 112]].forEach(function (a) { s += arc(X, Y, r, a[0], a[1], S, 2.6, { head: 1 }); });
+    P.forEach(function (q) { var x = X + r * Math.cos(q[0] * D), y = Y - r * Math.sin(q[0] * D); s += ci(x, y, 17, 'l' + q[2][1], q[2], 2.2) + tx(x, y + 6, q[1], { a: 'm', b: 1, i: 1, z: 18, c: q[2] }); });
+    s += tx(184, 36, 'with the arrow: plus', { b: 1 }) + tx(184, 55, 'i × j = k', { i: 1 }) + tx(184, 82, 'against it: minus', { b: 1 }) + tx(184, 101, 'k × j = −i', { i: 1 }) + tx(184, 128, 'itself: j × j = 0');
+    s += tx(300, 55, '3i × j = 3k', { c: 'c3', b: 1 }) + tx(300, 101, 'k × j = −i', { c: 'c1', b: 1 }) + tx(300, 128, '2j × j = 0', { c: S }) + tx(184, 160, 'together: −i + 3k', { b: 1, z: 15 });
+    return [410, 174, s];
+  };
+
+  F.asymptotes = function () {
+    var f = function (x) { return (12 * x * x - 5 * x + 4) / (9 * x * x - 16); }, g = plot({ at: [38, 10, 240, 146], x: [-6, 6], y: [-6, 8], xt: [-4, -2, 0, 2, 4], yt: [-4, 0, 4, 8], yw: 26 }), a = 4 / 3, s = g.s + ln(38, g.Y(0), 278, g.Y(0), S, 1.4) + ln(g.X(0), 10, g.X(0), 156, S, 1.4), cut = function (x1, x2) { var p = [], x; for (x = x1; x <= x2; x += 0.02) { var y = f(x); if (y <= 8 && y >= -6) p.push([g.X(x), g.Y(y)]); } return pa(poly(p), 'c1', 2.8); };
+    s += cut(-6, -a - 0.01) + cut(-a + 0.01, a - 0.01) + cut(a + 0.01, 6) + ln(g.X(a), 10, g.X(a), 156, 'c2', 2, '6 4') + ln(g.X(-a), 10, g.X(-a), 156, 'c2', 2, '6 4') + ln(38, g.Y(a), 278, g.Y(a), 'c3', 2, '6 4');
+    s += tx(292, 34, 'the bottom is zero:', { c: 'c2', b: 1 }) + tx(292, 52, '9x^2 = 16') + tx(292, 70, 'x = 4/3 and x = −4/3') + tx(292, 104, 'far away:', { c: 'c3', b: 1 }) + tx(292, 122, 'y → 12/9 = 4/3');
+    return [430, 180, s];
+  };
+
+  F.lastdigits = function () {
+    var s = '', k, end = [], hit; for (k = 0; k < 10; k++) { end.push(k * k % 10); s += bx(14 + k * 38, 18, 34, 26, 'fill', S, 1.4, 4) + mt(31 + k * 38, 36, k, null, 15) + pa('M' + (31 + k * 38) + ' 46L' + (31 + (k * k % 10) * 38) + ' 88', 'c1', 1.8) + K.head(31 + (k * k % 10) * 38, 92, Math.atan2(44, ((k * k % 10) - k) * 38), 'c1', 7); }
+    for (k = 0; k < 10; k++) { hit = end.indexOf(k) >= 0; s += bx(14 + k * 38, 96, 34, 28, hit ? 'l3' : 'l2', hit ? 'c3' : 'c2', 1.8, 4) + mb(31 + k * 38, 115, k, hit ? 'c3' : 'c2', 15); }
+    s += tx(14, 12, 'last digit of the number', { z: 12 }) + tx(14, 142, 'last digit of its square: never', {}) + tx(204, 142, end.sort(function (a, b) { return a - b; }) && [2, 3, 7, 8].join(', '), { b: 1, c: 'c2' });
+    return [404, 150, s];
+  };
+
+  F.trineq = function () {
+    var s = '', tri = function (x, y, x1, c, l, t) { /* sides x1, 30, 4 x1 */ var u = 4.6, a = x1 * u, b = 30 * u, d = 4 * x1 * u, p = (a * a - b * b + d * d) / (2 * d), h = Math.sqrt(Math.max(0, a * a - p * p)); return pa('M' + x + ' ' + y + 'L' + K.r(x + p) + ' ' + K.r(y - h) + 'L' + K.r(x + d) + ' ' + y + 'Z', c, 2.4, l) + mt(x + d / 2, y + 17, 4 * x1, c) + tx(x + p / 2 - 6, y - h / 2 - 6, x1, { a: 'e', c: c }) + mt(x + (p + d) / 2 + 8, y - h / 2 - 8, 30, c) + tx(220, y - 14, t, {}); };
+    s += tri(20, 62, 9, 'c3', 'l3', '9 + 30 = 39, more than 36') + tx(220, 66, 'perimeter 9 + 36 + 30 = ' + (9 + 36 + 30), { b: 1, c: 'c3' });
+    s += ln(20, 130, 20 + 40 * 4.6, 130, 'c2', 3) + ci(20, 130, 4, 'c2') + ci(66, 130, 4, 'c2') + ci(204, 130, 4, 'c2') + mt(43, 122, 10, 'c2') + mt(136, 122, 30, 'c2') + mt(112, 148, 40, 'c2') + tx(220, 126, '10 + 30 = 40:') + tx(220, 142, 'flat, not a triangle', { b: 1, c: 'c2' });
+    return [410, 156, s];
+  };
+
+  F.discrim = function () {
+    var g = plot({ at: [36, 10, 200, 136], x: [-1, 6], y: [-2, 14], xt: [0, 1, 2, 3, 4, 5, 6], yt: [0, 5, 10], yw: 24 }), f = function (x) { return x * x - 5 * x + 9; }, s = g.s + ln(36, g.Y(0), 236, g.Y(0), 'ink', 2) + ln(g.X(0), 10, g.X(0), 146, S, 1.4) + g.f(f, -0.85, 5.85, 'c1', 3) + g.dot(2.5, 2.75, 'c2', 5) + ar(g.X(2.5), g.Y(2.4), g.X(2.5), g.Y(0.15), 'c2', 2, { both: 1 }) + tx(g.X(2.5) + 8, g.Y(1), 'a gap', { c: 'c2', b: 1 });
+    s += tx(252, 40, 'b^2 − 4ac') + tx(252, 60, '= 25 − 36 = −11', { b: 1, z: 15 }) + tx(252, 94, 'below zero: no real root,') + tx(252, 110, 'so it never meets') + tx(252, 126, 'the x-axis');
+    return [410, 170, s];
+  };
+
+  F.segment60 = function () {
+    var X = 30, Y = 150, r = 134, P = function (a) { return [X + r * Math.cos(a * D), Y - r * Math.sin(a * D)]; }, A = P(0), B = P(60), s;
+    s = pa('M' + X + ' ' + Y + 'L' + poly([A]).slice(1) + 'A' + r + ' ' + r + ' 0 0 0 ' + K.r(B[0]) + ' ' + K.r(B[1]) + 'Z', 'c2', 2.4, 'l2') + pa(poly([[X, Y], A, B]) + 'Z', 'c1', 2.2, 'l1') + arc(X, Y, 26, 0, 60, 'ink', 1.8) + tx(X + 30, Y - 14, '60°', { b: 1 }) + mt(X + r / 2, Y + 17, '6') + tx(X + 24, 86, '6', { a: 'e' }) + ar(212, 60, 152, 82, 'c2', 1.8);
+    s += tx(218, 62, 'the segment', { b: 1, c: 'c2' }) + tx(218, 92, 'slice: 1/6 × 36π = 6π') + tx(218, 112, 'triangle: 9√3', { c: 'c1' }) + tx(218, 138, '6π − 9√3, about ' + (6 * Math.PI - 9 * Math.sqrt(3)).toFixed(2), { b: 1 });
+    return [410, 174, s];
+  };
+
+  F.diag15 = function () {
+    var X = 88, Y = 88, r = 74, s = '', k, P = function (k) { var a = (90 + k * 24) * D; return [X + r * Math.cos(a), Y - r * Math.sin(a)]; }, all = [];
+    for (k = 0; k < 15; k++) all.push(P(k)); s += pa(poly(all) + 'Z', 'ink', 2.2, 'fill');
+    for (k = 2; k < 14; k++) s += ln(all[0][0], all[0][1], all[k][0], all[k][1], 'c1', 1.8); all.forEach(function (p, i) { s += ci(p[0], p[1], i ? 3.2 : 5.5, i ? (i === 1 || i === 14 ? 'c2' : 'ink') : 'c1'); });
+    s += tx(192, 40, 'from one corner: 15 − 3 = 12', { c: 'c1', b: 1 }) + tx(192, 58, 'not to itself or its two neighbours') + tx(192, 92, 'Each diagonal has two ends:') + tx(192, 116, '15 × 12 ÷ 2 = ' + 15 * 12 / 2, { b: 1, z: 16 });
+    return [410, 172, s];
+  };
+
+  F.incircle = function () {
+    var u = 6.6, X = 28, Y = 122, P = function (x, y) { return [X + x * u, Y - y * u]; }, A = P(0, 0), B = P(35, 0), C = P(0, 12), I = P(5, 5), h = [35 * 12 / 37 / 37, 0], n = [12 / 37, 35 / 37], T = P(5 + 5 * n[0], 5 + 5 * n[1]), s;
+    s = pa(poly([A, B, C]) + 'Z', 'ink', 2.4, 'fill') + ci(I[0], I[1], 5 * u, 'l1', 'c1', 2.4) + ln(I[0], I[1], P(5, 0)[0], Y, 'c2', 2.2) + ln(I[0], I[1], X, I[1], 'c2', 2.2) + ln(I[0], I[1], T[0], T[1], 'c2', 2.2) + ci(I[0], I[1], 3.6, 'c2') + tx(I[0] + 4, I[1] + 20, 'r', { b: 1, i: 1, c: 'c2', z: 15 });
+    s += mt(X + 118, Y + 18, 35) + tx(X - 5, Y - 45, 12, { a: 'e' }) + tx(P(18, 6)[0] + 8, P(18, 6)[1] - 10, 37) + tx(246, 20, 'area = ½ × 12 × 35 = ' + 0.5 * 12 * 35) + tx(246, 40, 'half the way around:') + tx(246, 56, '(12 + 35 + 37) ÷ 2 = ' + (12 + 35 + 37) / 2) + tx(266, 84, 'r = ' + 210 + ' ÷ ' + 42 + ' = ' + 210 / 42, { b: 1, z: 15, c: 'c2' });
+    return [420, 148, s];
+  };
+
+  F.stretchzero = function () {
+    var f = function (x) { return 0.09 * (x - 6) * (x + 3); }, g = plot({ at: [36, 24, 300, 116], x: [0, 14], y: [-3.1, 3], xt: [0, 2, 4, 6, 8, 10, 12, 14], grid: false }), s = g.s + ln(36, g.Y(0), 336, g.Y(0), 'ink', 1.8) + g.f(f, 0, 9.0, 'c1', 2.8) + g.f(function (x) { return f(x / 2); }, 0, 14, 'c2', 2.8) + g.dot(6, 0, 'c1', 5.5) + g.dot(12, 0, 'c2', 5.5);
+    s += mb(g.X(6), g.Y(0) - 11, '6', 'c1', 15) + mb(g.X(12), g.Y(0) - 11, '12', 'c2', 15) + ar(g.X(0), g.Y(-2.3), g.X(6), g.Y(-2.3), 'c1', 1.8) + ar(g.X(0), g.Y(-2.75), g.X(12), g.Y(-2.75), 'c2', 1.8) + tx(g.X(8.4), g.Y(2.6), 'f(x)', { b: 1, c: 'c1', a: 'e' }) + tx(346, 128, 'f(x/2)', { b: 1, c: 'c2' }).replace('y="128"', 'y="' + K.r(g.Y(0.9)) + '"') + tx(346, 112, 'x/2 = 6') + tx(346, 130, 'x = 12', { b: 1, c: 'c2' });
+    return [410, 166, s];
+  };
+
+  F.sin3x = function () {
+    var g = plot({ at: [40, 12, 230, 128], x: [0, 1.75], y: [-1.15, 1.15], xt: [[0, '0'], [Math.PI / 3, 'π/3'], [Math.PI / 2, 'π/2']], yt: [-1, 0, 1], yw: 24 }), f = function (x) { return Math.sin(3 * x); }, area = function (a, b, l) { var p = [[g.X(a), g.Y(0)]], x; for (x = a; x <= b + 0.001; x += (b - a) / 40) p.push([g.X(x), g.Y(f(x))]); p.push([g.X(b), g.Y(0)]); return pa(poly(p) + 'Z', 'none', 0, l); }, s = g.s;
+    s += area(0, Math.PI / 3, 'l3') + area(Math.PI / 3, Math.PI / 2, 'l2') + ln(40, g.Y(0), 270, g.Y(0), 'ink', 1.6) + g.f(f, 0, 1.75, 'c1', 2.8) + mb(g.X(Math.PI / 6), g.Y(0.4), '+2/3', 'c3', 15) + mb(g.X(1.38), g.Y(-0.42), '−1/3', 'c2', 14);
+    s += tx(286, 48, 'one hump up: 2/3', { c: 'c3' }) + tx(286, 68, 'half a hump down: 1/3', { c: 'c2' }) + tx(286, 98, '2/3 − 1/3 = 1/3', { b: 1, z: 15 });
+    return [424, 164, s];
+  };
+
+  F.taylorsin = function () {
+    var g = plot({ at: [38, 10, 236, 134], x: [0, 4], y: [-1.2, 2.2], xt: [0, 1, 2, 3, 4], yt: [-1, 0, 1, 2], yw: 24 }), P = [function (x) { return x; }, function (x) { return x - x * x * x / 6; }, function (x) { return x - x * x * x / 6 + Math.pow(x, 5) / 120; }], s = g.s + ln(38, g.Y(0), 274, g.Y(0), S, 1.4);
+    s += g.f(P[0], 0, 2.15, 'c5', 2, '5 4') + g.f(P[1], 0, 2.86, 'c4', 2, '5 4') + g.f(Math.sin, 0, 4, 'c1', 3.4) + g.f(P[2], 0, 3.98, 'c2', 2.4) + g.dot(2, 14 / 15, 'c2', 5);
+    s += tx(g.X(2.2), g.Y(2.0), '1 term', { c: 'c5', b: 1 }) + tx(g.X(2.55), g.Y(-0.75), '2 terms', { c: 'c4', b: 1, a: 'e' }) + tx(g.X(3.62), g.Y(1.3), '3 terms', { c: 'c2', b: 1, a: 'e' }) + tx(g.X(3.2), g.Y(-0.95), 'sin x', { c: 'c1', b: 1 });
+    s += tx(290, 40, 'at x = 2:') + tx(290, 62, '2 − 8/6 + 32/120') + tx(290, 84, '= 14/15 = ' + (14 / 15).toFixed(4), { b: 1, c: 'c2' }) + tx(290, 112, 'sin 2 = ' + Math.sin(2).toFixed(4), { c: 'c1' });
+    return [424, 170, s];
+  };
+
+  F.compassrose = function () {
+    var X = 110, Y = 96, r = 62, s = ci(X, Y, r, 'fill', S, 2), n = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'], P = function (k, q) { var a = (90 - k * 22.5) * D; return [X + q * Math.cos(a), Y - q * Math.sin(a)]; };
+    n.forEach(function (t, k) { var a = P(k, r), b = P(k, r - (k % 4 ? 6 : 12)), c = P(k, r + (k % 4 ? 17 : 12)), hot = t === 'NNW' ? 'c1' : t === 'ENE' ? 'c2' : null; s += ln(a[0], a[1], b[0], b[1], S, 1.6); if (hot || k % 4 === 0) s += mb(c[0] + (t === 'NNW' ? -4 : t === 'ENE' ? 3 : 0), c[1] + 5, t, hot, hot ? 14 : 13); });
+    var u = P(15, 50), v = P(3, 50); s += ar(X, Y, u[0], u[1], 'c1', 3.4) + ar(X, Y, v[0], v[1], 'c2', 3.4) + arc(X, Y, 30, 107, 28, 'c3', 2.2, { head: 1 });
+    s += tx(222, 48, 'A quarter turn is 4 of') + tx(222, 64, 'the 16 directions:') + tx(222, 92, 'NNW, N, NNE, NE, ENE', { b: 1 }) + tx(222, 120, 'clockwise: north goes', {}) + tx(222, 136, 'to the east side');
+    return [410, 182, s];
+  };
+
+  F.sinconcave = function () {
+    var g = plot({ at: [36, 14, 260, 120], x: [0, 2 * Math.PI], y: [-1.25, 1.25], xt: [[0, '0'], [Math.PI, 'π'], [2 * Math.PI, '2π']], yt: [-1, 0, 1], yw: 24 }), s = g.s + ln(36, g.Y(0), 296, g.Y(0), S, 1.6) + g.f(Math.sin, 0, Math.PI, 'c1', 3.4) + g.f(Math.sin, Math.PI, 2 * Math.PI, 'c2', 3.4);
+    s += mb(g.X(Math.PI / 2), g.Y(0.42), 'bends down', 'c1') + mb(g.X(1.5 * Math.PI), g.Y(-0.32), 'bends up', 'c2') + g.dot(Math.PI, 0, 'ink', 5) + tx(312, 44, 'below the axis the') + tx(312, 60, 'curve bends up') + tx(312, 92, 'π to 2π', { b: 1, c: 'c2', z: 15 });
+    return [430, 158, s];
+  };
+
+  F.conjugate = function () {
+    var X = 130, Y = 88, s = ar(20, Y, 246, Y, 'ink', 2) + ar(X, 172, X, 6, S, 1.6) + tx(236, Y - 9, 'real', { a: 'e' }) + tx(X + 8, 14, 'i', { i: 1 }), dot = function (a, b, c, t) { return ci(X + a * 9.4, Y - b * 9.4, 5.5, c) + tx(X + a * 9.4 + (a < 0 ? -9 : 10), Y - b * 9.4 + 5, t, { b: 1, c: c, a: a < 0 ? 'e' : null }); };
+    s += pa('M' + X + ' ' + (Y - 66) + 'V' + (Y + 66), 'c2', 1.6, 'none', '4 4') + dot(0, -7, 'c1', '−7i') + dot(0, 7, 'c2', '7i') + dot(-6, 3, S, '−6 + 3i') + dot(-6, -3, S, '−6 − 3i') + ln(X - 56.4, Y - 28, X - 56.4, Y + 28, S, 1.4, '4 4');
+    s += tx(262, 52, 'The real part stays.') + tx(262, 76, 'The sign of the i part') + tx(262, 92, 'turns around.') + tx(262, 124, '0 − 7i → 0 + 7i', { b: 1, z: 15 });
+    return [410, 178, s];
+  };
+
+  F.meanvalue = function () {
+    var f = function (x) { return 1 + 0.42 * (x - 3.2) * (x - 3.2); }, m = (f(7) - f(4)) / 3, c = 5.5, g = plot({ at: [36, 10, 226, 134], x: [3, 8], y: [0, 9], xt: [3, 4, 5, 6, 7, 8], xl: 'x', grid: false }), s = g.s;
+    s += bx(g.X(4), 10, g.X(7) - g.X(4), 134, 'l3').replace('/>', ' opacity="0.6"/>') + g.f(f, 3, 7.55, 'c1', 3) + ln(g.X(4), g.Y(f(4)), g.X(7), g.Y(f(7)), 'c5', 2.4) + g.f(function (x) { return f(c) + m * (x - c); }, 4.4, 6.9, 'c2', 2.4, '6 4') + g.dot(4, f(4), 'c5', 5) + g.dot(7, f(7), 'c5', 5) + g.dot(c, f(c), 'c2', 5.5);
+    s += tx(276, 44, 'from end to end', { b: 1, c: 'c5' }) + tx(276, 74, 'the same slope,', { b: 1, c: 'c2' }) + tx(276, 90, 'at a point between') + tx(276, 106, '4 and 7') + tx(276, 138, '3 and 9 are outside,') + tx(276, 154, '7 is an end');
+    return [414, 178, s];
+  };
+
+  F.zscore = function () {
+    var g = plot({ at: [16, 14, 280, 118], x: [35, 89], y: [0, 1.08], xt: [38, 46, 54, 62, 70, 78, 86], xl: 'score', grid: false }), f = function (x) { var z = (x - 62) / 8; return Math.exp(-z * z / 2); }, s = g.s;
+    s += g.f(f, 35, 89, 'c1', 3) + ln(g.X(62), g.Y(0), g.X(62), g.Y(1), S, 1.6, '5 4') + ln(g.X(52), g.Y(0), g.X(52), g.Y(f(52)), 'c2', 2.6) + ci(g.X(52), g.Y(f(52)), 4.6, 'c2') + ar(g.X(62) - 2, g.Y(0.24), g.X(52) + 3, g.Y(0.24), 'c2', 2.4) + mb(g.X(57.2), g.Y(0.3), '1.25', 'c2') + mt(g.X(62), 11, 'mean 62') + mb(g.X(49.8) - 4, g.Y(f(52)) - 6, '52', 'c2', 16);
+    s += tx(306, 44, '1.25 × 8 = ' + 1.25 * 8) + tx(306, 66, '62 − 10 = ' + (62 - 10), { b: 1, z: 15, c: 'c2' }) + tx(306, 98, 'minus: below') + tx(306, 114, 'the mean');
+    return [400, 172, s];
+  };
+
+  F.clock12 = function () {
+    var X = 96, Y = 90, r = 70, s = ci(X, Y, r, 'fill', S, 2.4), k, P = function (h, q) { var a = (90 - h * 30) * D; return [X + q * Math.cos(a), Y - q * Math.sin(a)]; }, p = [];
+    for (k = 0; k < 12; k++) { var a = P(k, r - 14); s += (k === 5 ? ci(a[0], a[1], 12, 'l2', 'c2', 2) : '') + mb(a[0], a[1] + 5, k, k === 5 ? 'c2' : null, 14); }
+    for (k = 0; k <= 77; k += 0.5) { var q = 12 + k * 0.36, z = P(k, q); p.push(z); } s += pa(smooth(p), 'c1', 1.8) + ci(p[0][0], p[0][1], 3.4, 'c1') + K.head(p[154][0], p[154][1], Math.PI * 5 / 6 + 0.1, 'c1', 9);
+    s += tx(196, 48, '7 × 11 = 77 steps') + tx(196, 72, '6 times around = 72') + tx(196, 96, '5 steps are left', { b: 1, c: 'c2', z: 15 }) + tx(196, 130, 'or: 11 is one step back,') + tx(196, 146, 'so 7 steps back from 12: 5');
+    return [400, 172, s];
+  };
 })(Figs.F, Figs.k);
