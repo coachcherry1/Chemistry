@@ -1,5 +1,15 @@
 # Learning review: Science Bowl Practice
 
+## 2026-12-25, v2 (the teacher tried it on a phone: the choices came all at once)
+
+- **Dual code:** words and voice now arrive together everywhere. In v1 the four choices came up together when the reading ended, and in Learn the
+  whole question was there before a word was read. Now each word, and each choice with its letter, comes as it is read, one at a time, with every
+  clock and every way of hearing it.
+- **Retrieval practice:** in Learn the voice used to read the covered choices aloud while the student was asked to think of an answer first. It now
+  stops after the question, and the choices are read when the student uncovers them.
+- **Desirable difficulty:** the wait belongs to the reading, not to the page, so **Show it all now** ends it in Learn.
+- **To watch:** whether students press Show it all now on every question. If they do, silent reading suits them better.
+
 ## 2026-12-25, v1 (built from the approved plan)
 
 ### 1. Written for a novice

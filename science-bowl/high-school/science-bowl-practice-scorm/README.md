@@ -4,15 +4,15 @@ Toss-ups and bonuses for the National Science Bowl's six categories, read aloud,
 student gave really is, a clue, a second try, and why the right answer is right. 300 questions, 50 in each category, from the U.S.
 Department of Energy's sample questions of 2018 to 2022 (public domain); the feedback and the pictures were written for this activity.
 
-**Web version (GitHub Pages, once merged into `main`):**
+**Web version (GitHub Pages):**
 https://coachcherry1.github.io/Chemistry/science-bowl/high-school/science-bowl-practice-scorm/src/index.html
 
-**Schoology:** upload `dist/science-bowl-practice-v1.zip` as a SCORM package. It is marked completed after the first full set and reports the
+**Schoology:** upload `dist/science-bowl-practice-v2.zip` as a SCORM package. It is marked completed after the first full set and reports the
 best set's first-try percent (0 to 100, no mastery score). Students can come back for as many sets as they like; 300 questions are 30 sets of 10.
 
 **Check the voice first.** The reading uses the voice built into the browser, so nothing is sent anywhere. It has not been heard on a
 school Chromebook inside Schoology yet: play one question there before assigning it. With no voice the words appear at reading pace
-and the clocks still work.
+and the clocks still work. On an iPhone, silent mode (the ringer off) silences the voice too; the opening screen says so on a phone or tablet.
 
 ## What students do
 
@@ -20,7 +20,8 @@ and the clocks still work.
 2. **Pick a clock:** Learn (none), Extra time (10 s for a toss-up, 40 s for a bonus) or Regional rules (5 s and 20 s, with the call at 5 seconds
    left). The clock starts when the reading ends and never runs during feedback.
 3. **Pick how to hear it:** read aloud with the words on screen, read aloud only (the words stay hidden until the answer, as in a round), or
-   silent. The voice and its speed can be changed.
+   silent. The voice and its speed can be changed. The choices come one at a time, each as it is read (at reading pace in silence). In Learn,
+   **Show it all now** brings the rest at once, and choices that are covered are not read until the student uncovers them.
 4. **Pick 10 or 20 questions,** toss-up and bonus in turn. The first time, one guided question shows how it works.
 5. **Answer:** buzz (space bar), say the answer, then type or choose it. With a clock, 15 seconds to begin the answer (30 with extra time).
 6. **After a miss:** what that answer really is, a clue, a second try with no clock and no credit, then the answer, why, the worked steps, a picture

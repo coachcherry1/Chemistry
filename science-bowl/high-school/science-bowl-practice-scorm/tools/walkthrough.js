@@ -2,7 +2,7 @@
  *
  *   SHOTS=dir   also saves screenshots      DARK=1   in dark mode
  *
- * Six students run at the same time, in about half a minute altogether:
+ * Seven students run at the same time, in about half a minute altogether:
  *
  *   learn     no clock, silent, inside the LMS: the guided first question; right, wrong, wrong twice, passed; a choice is only
  *             selected until Submit; reloads before and after an answer; the results, the score, the completion, one interaction
@@ -12,6 +12,8 @@
  *   judge     a close call decided both ways, a right idea in the wrong form, "my first answer means the same"
  *   dumb      a voice that never starts: the words go on at reading pace and the clock still runs
  *   keys      a whole set by keyboard only
+ *   coming    the words and the choices come in as they are read, one choice at a time: with and without a clock, aloud, by ear
+ *             only and silent; covered choices are not read; a choice that is not there yet cannot be chosen
  *   web       no LMS: the save goes to the browser, and nothing breaks
  */
 const path = require('path');
@@ -80,6 +82,7 @@ async function student(browser, name, opt, play) {
     async answer(how) {
       const q = await t.q();
       if (q.covered) await page.click('#uncover');
+      if (await page.isVisible('#allnow')) await page.click('#allnow');
       if (q.k === 'mc') {
         const free = await page.evaluate((a) => [0, 1, 2, 3].filter((k) => k !== a && !document.querySelector('.choice[data-k="' + k + '"]').disabled), q.a);
         await page.click('.choice[data-k="' + (how === 'right' ? q.a : free[0]) + '"]');
@@ -139,6 +142,7 @@ const learn = async (t) => {
     if (q.k === 'mc') {
       /* a click only selects */
       if (q.covered) { ok(!(await page.isVisible('.choice')), q.id + ': the choices are not covered'); await page.click('#uncover'); }
+      if (await page.isVisible('#allnow')) await page.click('#allnow');
       ok(await page.isDisabled('#submit'), q.id + ': Submit works with nothing chosen');
       await page.click('.choice[data-k="0"]'); await page.click('.choice[data-k="1"]');
       ok(await page.locator('.choice.selected').count() === 1 && (await t.q()).first === null, q.id + ': a click did more than select');
@@ -218,6 +222,7 @@ const regional = async (t) => {
       if (q.toss) { await run(4600); ok((await t.q()).phase === 'think', q.id + ': the toss-up clock is too short'); await run(700); }
       else { await page.evaluate(() => { window.__said = []; }); await run(14500); ok(!(await page.evaluate(() => window.__said)).includes('5 seconds'), 'the call came too soon'); await run(900); ok((await page.evaluate(() => window.__said)).includes('5 seconds'), 'no call at 5 seconds left'); await t.shot('call'); await run(3900); ok((await t.q()).phase === 'think', 'the bonus clock is too short'); await run(1000); done.call = 1; }
       q = await t.q(); ok(q.phase === 'fix' && q.first === 'time', q.id + ': the clock ran out and nothing happened');
+      await run(100); ok((await page.evaluate(() => window.__said)).slice(-1)[0] === 'Time.', q.id + ': "Time." is not said');
       ok(!(await page.isVisible('.clue')), 'the clue came before it was asked for'); await page.click('#giveclue'); ok(await page.isVisible('.clue'), 'no clue');
       await t.answer('right'); ok(/clock ran out/.test(await page.textContent('.verdict')), 'nothing about the clock'); await page.click('#next'); done.time = 1; continue;
     }
@@ -270,6 +275,46 @@ const dumb = async (t) => {
   ok((await t.q()).phase === 'think', 'the clock does not start without a voice'); await page.clock.runFor(9000); ok((await t.q()).phase === 'think', 'extra time is too short'); await page.clock.runFor(1500); ok((await t.q()).first === 'time', 'extra time does not end');
 };
 
+/* how the question arrives: which choices are on screen at each step of the reading */
+const coming = async (t) => {
+  const { page, ok } = t, run = (ms) => page.clock.runFor(ms);
+  const look = () => page.evaluate(() => { const on = (e) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden'; const li = [...document.querySelectorAll('#choices li')]; return { n: li.filter(on).length, can: li.filter((e) => !e.firstChild.disabled).length, words: [...document.querySelectorAll('#qtext .w')].filter(on).length, stem: App.q().it.w.length, phase: App.q().phase, all: App.q().it.o ? App.q().it.o.length : 0 }; });
+  const pick = await page.evaluate(() => { const f = (g) => DATA.items.find(g).n; return { open: f((x) => x.k === 'mc' && x.open), shut: f((x) => x.k === 'mc' && !x.open), all: f((x) => x.k === 'all'), sa: f((x) => x.k === 'sa' && x.w.length > 12) }; });
+  const only = async (n, clock, hear) => {
+    await page.evaluate(([n, clock, hear]) => { const S = App.state(); S.demo = 1; S.opt.clock = clock; S.opt.hear = hear; S.opt.cats = [Sched.BY[n].cat]; window.__said = []; const B = Sched.build; Sched.build = function () { const C = B.apply(Sched, arguments); C.seq[0] = [n, 0]; return C; }; App.home(); document.getElementById('start').click(); Sched.build = B; }, [n, clock, hear]);
+  };
+  /* until the reading is over: the most that came in one step of a tenth of a second */
+  const watch = async (name, want) => {
+    let was = await look(), jump = 0, k = 0, seen = [was.n];
+    ok(was.n <= 1, name + ': ' + was.n + ' choices are there at the start');
+    while (was.n < want && k++ < 900) { await run(100); const s = await look(); jump = Math.max(jump, s.n - was.n); if (s.n !== was.n) seen.push(s.n); if (s.phase === 'answer') ok(s.can === s.n, name + ': ' + s.can + ' of ' + s.n + ' choices can be chosen'); was = s; }
+    ok(jump === 1 && was.n === want, name + ': the choices come ' + seen.join(', ')); notes.push(name + ': choices ' + seen.join(', '));
+  };
+  for (const [clock, hear] of [['regional', 'both'], ['regional', 'ear'], ['regional', 'eye'], ['learn', 'both'], ['learn', 'ear'], ['learn', 'eye']]) {
+    const name = clock + ' ' + hear;
+    await only(pick.open, clock, hear); await run(clock === 'regional' ? 0 : 100);
+    let s = await look();
+    if (hear !== 'ear') ok(clock === 'learn' && hear === 'eye' ? s.words === s.stem : s.words < 3, name + ': ' + s.words + ' of ' + s.stem + ' words are there at the start');
+    if (clock === 'learn') { await page.evaluate(() => { const c = document.querySelector('.choice'), d = c.disabled; c.disabled = false; c.click(); c.disabled = d; }); ok(await page.evaluate(() => App.q().sel) === null, name + ': a choice that is not there yet was chosen'); }
+    await watch(name, 4);
+    if (clock === 'regional') { let k = 0; while ((await look()).phase === 'read' && k++ < 200) await run(100); ok((await look()).phase === 'think', name + ': no clock after the last choice'); }
+    else ok(!(await page.isVisible('#allnow')) || hear === 'both', name + ': "Show it all now" stays');
+    if (clock === 'regional' && hear === 'both') await t.shot('all-read');
+  }
+  await only(pick.all, 'learn', 'both'); await run(100); await watch('a list, learn both', (await look()).all);
+  /* covered choices: not read, not seen, and then one at a time */
+  for (const hear of ['both', 'ear', 'eye']) {
+    await only(pick.shut, 'learn', hear); await run(60000);
+    let s = await look(); ok(s.n === 0 && await page.isVisible('#uncover'), hear + ': covered choices can be seen');
+    if (hear !== 'eye') ok(!(await page.evaluate(() => window.__said)).some((x) => /^W: /.test(x)), hear + ': covered choices are read');
+    await page.click('#uncover'); await run(100); await watch('uncovered, ' + hear, 4); await run(20000);
+    if (hear !== 'eye') { const said = await page.evaluate(() => window.__said); ok(['W', 'X', 'Y', 'Z'].every((c) => said.filter((x) => x.startsWith(c + ': ')).length === 1), hear + ': the choices are not read once each'); ok(await page.isVisible('#again'), hear + ': no "Read it again"'); await page.click('#again'); await run(500); ok((await look()).n === 4, hear + ': reading it again hides the choices'); }
+  }
+  /* all of it at once for a student who does not want to wait; the voice goes on */
+  await only(pick.sa, 'learn', 'both'); await run(300); let s = await look(); ok(s.words < s.stem, 'the words do not come as they are read'); ok(!(await page.isVisible('#again')), 'two buttons for the reading'); await t.shot('coming');
+  const n = (await page.evaluate(() => window.__said)).length; await page.click('#allnow'); s = await look(); ok(s.words === s.stem && !(await page.isVisible('#allnow')), '"Show it all now" does not'); await run(30000); ok((await page.evaluate(() => window.__said)).length > n, 'the voice stopped at "Show it all now"');
+};
+
 const keys = async (t) => {
   const { page, ok } = t;
   await page.evaluate(() => { App.state().demo = 1; });
@@ -281,6 +326,7 @@ const keys = async (t) => {
   while (await page.evaluate(() => App.view()) === 'set' && g++ < 30) {
     const q = await t.q();
     if (q.covered) { await page.focus('#uncover'); await page.keyboard.press('Enter'); }
+    if (await page.isVisible('#allnow')) { await page.focus('#allnow'); await page.keyboard.press('Enter'); }
     if (q.k === 'mc') { await page.keyboard.press('wxyz'[q.a]); await page.evaluate(() => document.activeElement.blur()); await page.keyboard.press('Enter'); }
     else if (q.k === 'sa') { await page.keyboard.type(await t.right()); await page.keyboard.press('Enter'); }
     else { if (!q.a.length) { await page.focus('#none'); await page.keyboard.press('Enter'); } for (const n of q.a) await page.keyboard.press(String(n)); await page.focus('#submit'); await page.keyboard.press('Enter'); }
@@ -303,7 +349,7 @@ const web = async (t) => {
 
 (async () => {
   const browser = await chromium.launch(), only = process.argv[2];
-  const list = [['learn', { lms: 1, still: 1, query: '?seed=11' }, learn], ['regional', { lms: 1, voice: 'yes', clock: 1, query: '?seed=4' }, regional], ['judge', { lms: 1, still: 1 }, judge], ['dumb', { lms: 1, voice: 'mute', clock: 1, query: '?seed=2' }, dumb], ['keys', { lms: 1, still: 1, query: '?seed=8' }, keys], ['web', { still: 1, query: '?seed=6' }, web]];
+  const list = [['learn', { lms: 1, still: 1, query: '?seed=11' }, learn], ['regional', { lms: 1, voice: 'yes', clock: 1, query: '?seed=4' }, regional], ['judge', { lms: 1, still: 1 }, judge], ['dumb', { lms: 1, voice: 'mute', clock: 1, query: '?seed=2' }, dumb], ['keys', { lms: 1, still: 1, query: '?seed=8' }, keys], ['coming', { voice: 'yes', clock: 1, query: '?seed=3' }, coming], ['web', { still: 1, query: '?seed=6' }, web]];
   await Promise.all(list.filter((x) => !only || x[0] === only).map((x) => student(browser, ...x)));
   await browser.close();
   console.log(notes.join('\n'));

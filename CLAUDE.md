@@ -293,7 +293,7 @@ index's AP Chemistry tab. Long questions start at difficulty 4, short ones at 3.
 source PDFs, their raw text, `frq-text/` (clean hand-checked wording of every question), two multiple-choice practice exams (60 questions each, no keys) and `REFERENCE.md`, which is where to look when
 writing new AP questions. These are College Board materials, published as released.
 
-## Science Bowl (`science-bowl/`; package zip v1, SCHEMA 1)
+## Science Bowl (`science-bowl/`; package zip v2, SCHEMA 1)
 
 - **Folder for Science Bowl only** (the teacher). `PLAN.md` is the approved plan with the teacher's answers at its top: DOE sample questions of 2018 to 2022
   only, 300 first (25 toss-up and bonus pairs per category) then batches after the teacher's review, the student decides a close call (marked "own call"),
@@ -307,6 +307,9 @@ writing new AP questions. These are College Board materials, published as releas
 - **Rules followed:** the 2027 National Science Bowl rules (5 s and 20 s after the reading, the call at 5 s, only the first answer counts, exact and simplest form, units optional but right if given).
 - **Judge (`judge.js`):** right, wrong (with its line), close (own call), or right in the wrong form (asked again, not counted). `tools/judge-cases.js` holds 299 typed answers with their verdicts: add one for every misjudged answer a student reports.
 - **Voice:** the browser's `speechSynthesis`; every word that would be misread has a spoken form (`text.js`, `node build/build.js --say`). No microphone. There is no voice in a cloud session, so the sound is checked by the teacher.
+  It works on the teacher's phone (Dec 2026), but **not with the ringer off** (an iPhone's silent mode silences it), so the opening screen says so on a touch screen. `voice.js` is proven on a real phone: do not change how it starts without a real one to test on.
+- **The choices come one at a time** (zip v2, the teacher), box and letter too, each when its first word is read (`tell()` and `reveal_words()` in `app.js`), with every clock and way of hearing it. After an early buzz all are shown, to be chosen.
+  In Learn, covered choices are not read until they are uncovered, and **Show it all now** skips the wait. The walkthrough's `coming` student checks it.
 - **Saves:** at most about 3,300 of 4,096 characters for 300 questions; a much bigger bank needs a tighter save (`Sched.pack`). `serials.json` numbers never change.
 - Teacher links `?q=<id>`, `&show`, `&show=all`, `?q=first`, `?seed=<n>`. SCORM ids `SCIBOWL_*`, save key `science-bowl-practice-state`. The three tools take under 15 s and can run at the same time.
 

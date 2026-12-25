@@ -104,7 +104,7 @@ var App = (function () {
 
   function voiceRow() {
     var o = opts();
-    if (o.hear === 'eye') return h('p', { 'class': 'hint voice', text: o.clock === 'learn' ? 'No sound. The whole question is on screen from the start.' : 'No sound. The words appear at reading pace, so you can still buzz early.' });
+    if (o.hear === 'eye') return h('p', { 'class': 'hint voice', text: o.clock === 'learn' ? 'No sound. The question is on screen from the start, and the choices follow one at a time.' : 'No sound. The words appear at reading pace, so you can still buzz early.' });
     if (!Voice.ok()) return h('p', { 'class': 'hint voice', id: 'novoice', text: 'This browser has no English voice yet. The words will appear at reading pace instead, and the clocks still work.' });
     var pick = h('select', { id: 'voice', 'aria-label': 'Voice', onchange: function () { o.voice = this.value; Voice.use(o.voice); save(); } }, Voice.list().map(function (v) {
       return h('option', { value: v.name, selected: v.name === Voice.current(), text: v.name.replace(/ \(.*\)$/, '').replace(/^Microsoft /, '') + (/en[-_]US/i.test(v.lang) ? '' : ' (' + v.lang + ')') });
@@ -112,7 +112,8 @@ var App = (function () {
     var speed = h('select', { id: 'speed', 'aria-label': 'Speed', onchange: function () { o.rate = +this.value; Voice.rate(o.rate); save(); } }, [[0.8, 'Slower'], [1, 'Normal speed'], [1.2, 'Faster']].map(function (r) {
       return h('option', { value: r[0], selected: r[0] === o.rate, text: r[1] });
     }));
-    return h('div', { 'class': 'voice' }, [pick, speed, h('button', { type: 'button', 'class': 'mini', id: 'testvoice', text: 'Test the voice', onclick: function () { Voice.say('Toss-up. Chemistry. Short answer. Can you hear this clearly?'); } })]);
+    return h('div', { 'class': 'voice' }, [pick, speed, h('button', { type: 'button', 'class': 'mini', id: 'testvoice', text: 'Test the voice', onclick: function () { Voice.say('Toss-up. Chemistry. Short answer. Can you hear this clearly?'); } }),
+      window.matchMedia && matchMedia('(pointer: coarse)').matches ? h('p', { 'class': 'hint', id: 'ringer', text: 'No sound? Turn the volume up. On an iPhone, turn the ringer on: silent mode silences the voice.' }) : null]);
   }
 
   function resumeCard() {
@@ -183,20 +184,20 @@ var App = (function () {
   function script(it) {
     var out = [], i = 0, buf = '', marks = [];
     out.push({ text: (isToss(it) ? 'Toss-up. ' : 'Bonus. ') + CAT[it.cat] + '. ' + KIND[it.k] + '.', marks: [], intro: true });
-    function flush() { if (buf) out.push({ text: buf, marks: marks }); buf = ''; marks = []; }
+    function flush(o) { if (buf) out.push({ text: buf, marks: marks, choice: !!o }); buf = ''; marks = []; }
     function word(t, lead) {
       var s = (lead || '') + spoken(t);
       if (buf) buf += ' ';
       marks.push([buf.length, i++]);
       buf += s;
-      if ((/[.?!:;]["”)]*$/.test(s) && buf.length > 40) || (/,$/.test(s) && buf.length > 130) || buf.length > 200) flush();
+      if ((/[.?!:;]["”)]*$/.test(s) && buf.length > 40) || (/,$/.test(s) && buf.length > 130) || buf.length > 200) flush(i > it.w.length);
     }
     it.w.forEach(function (t) { word(t); });
     flush();
     (it.o || []).forEach(function (o, k) {
       o.forEach(function (t, x) { word(t, x ? '' : (it.k === 'mc' ? 'WXYZ'[k] : k + 1) + ': '); });
       if (buf && !/[.?!:;,]$/.test(buf)) buf += '.';
-      flush();
+      flush(true);
     });
     return out;
   }
@@ -227,12 +228,48 @@ var App = (function () {
       return;
     }
     if (Q.timed) phase('read'); else phase('answer');
-    var parts = script(it);
-    if (hear === 'eye' && !Q.timed) { Q.word = words; Q.read = true; }
-    else {
-      Voice.read(parts, { silent: hear === 'eye', onword: heard, onend: function () { heard(words); readDone(); } });
-    }
+    /* read by the student, with no clock: the question is there from the start, and the choices follow one at a time */
+    if (hear === 'eye' && !Q.timed) Q.word = it.o ? it.w.length - 1 : words;
+    tell(Q.covered ? 'question' : 'all');
     paint();
+  }
+
+  /* reads the question, the choices, or both, aloud or at reading pace, and brings the words and the choices in as it goes.
+     Covered choices are not read either: they come one at a time once the student has thought of an answer */
+  function tell(part, again) {
+    var end = part === 'question' ? Q.it.w.length : Q.words, silent = Q.hear === 'eye';
+    if (silent && Q.word >= end - 1) { Q.reading = false; return; }
+    Q.reading = true;
+    Voice.read(script(Q.it).filter(function (c) { return part === 'all' ? !again || !c.intro : part === 'choices' ? c.choice : !c.choice && (!again || !c.intro); }),
+      { silent: silent, onword: heard, onend: function () { Q.reading = false; heard(end === Q.words ? end : end - 1); if (end === Q.words) readDone(); paint(); } });
+  }
+
+  /* the last word that can be on screen now: covered choices come later */
+  function last() { return Q.covered ? Q.it.w.length - 1 : Q.words - 1; }
+
+  function uncover() {
+    Q.covered = false;
+    Q.word = Math.max(Q.word, Q.it.w.length - 1);
+    tell('choices');
+    paint();
+  }
+
+  /* for a student who does not want to wait. The voice goes on */
+  function showAll() {
+    if (Q.hear === 'eye') { Voice.stop(); Q.reading = false; }
+    Q.word = last();
+    paint();
+  }
+
+  /* one button at a time: all of it now while it is coming, read it again when it is there */
+  function slots() {
+    var all = $('allnow'), again = $('again');
+    if (!all) return;
+    /* in silence a choice comes whole, with its first word */
+    var end = Q.hear === 'eye' && Q.it.o && !Q.covered ? Q.words - Q.it.o[Q.it.o.length - 1].length : last();
+    var coming = Q.hear !== 'ear' && Q.reading && Q.word < end;
+    all.hidden = !coming;
+    if (again) again.hidden = coming;
   }
 
   function heard(w) {
@@ -244,7 +281,6 @@ var App = (function () {
   }
 
   function readDone() {
-    Q.read = true;
     if (Q.phase !== 'read') return;
     Q.t0 = Date.now();
     Q.limit = isToss(Q.it) ? Q.clock.tossup : Q.clock.bonus;
@@ -275,7 +311,7 @@ var App = (function () {
     if (left > 0) return;
     clearInterval(timer);
     Q.limit = 0;
-    if (Q.phase === 'think') { if (Q.hear !== 'eye') Voice.say('Time.'); miss('time'); }
+    if (Q.phase === 'think') { miss('time'); if (Q.hear !== 'eye') Voice.say('Time.'); }
     else if (Q.phase === 'answer') { Q.why = 'stall'; miss('wrong'); }
   }
 
@@ -477,7 +513,7 @@ var App = (function () {
       box.appendChild(list);
       box.appendChild(h('p', { 'class': 'coverline', id: 'coverline', hidden: true }, [
         h('span', { text: 'Four choices are covered. Think of an answer first. ' }),
-        h('button', { type: 'button', 'class': 'mini', id: 'uncover', text: 'Show the choices', onclick: function () { Q.covered = false; paint(); } })
+        h('button', { type: 'button', 'class': 'mini', id: 'uncover', text: 'Show the choices', onclick: uncover })
       ]));
     }
     box.appendChild(h('p', { 'class': 'buzzline', id: 'buzzline', hidden: true }));
@@ -487,6 +523,7 @@ var App = (function () {
 
   function choose(k) {
     var it = Q.it;
+    if ($('choices').children[k].classList.contains('off')) return;
     if (Q.phase === 'answer') begun();
     else if (Q.phase !== 'fix' && Q.phase !== 'reveal') return;
     if (it.k === 'mc') { if (Q.struck[k]) return; Q.sel = k; }
@@ -517,12 +554,23 @@ var App = (function () {
     return key + '.';
   }
 
+  /* the words and the choices that have been read so far */
   function reveal_words() {
-    var show = Q.word, hide = Q.timed && (Q.phase === 'read' || Q.phase === 'think' || Q.phase === 'answer');
+    var P = Q.phase, coming = P === 'read' || P === 'think' || P === 'answer', buzzed = Q.timed && P === 'answer';
+    var hide = coming && (Q.timed || Q.hear !== 'eye');
     var ws = $('qpanel').querySelectorAll('.w');
     /* after a buzz the rest stays unread, except that a choice has to be seen to be chosen */
-    var from = Q.phase === 'answer' && Q.it.o ? Q.it.w.length : 1e9;
-    for (var k = 0; k < ws.length; k++) ws[k].classList.toggle('off', hide && k > show && k < from);
+    var from = buzzed && Q.it.o ? Q.it.w.length : 1e9;
+    for (var k = 0; k < ws.length; k++) ws[k].classList.toggle('off', hide && k > Q.word && k < from);
+    slots();
+    if (!Q.it.o) return;
+    /* a choice comes, box and letter too, when its first word is read */
+    var waiting = P !== 'answer' && P !== 'fix' && P !== 'reveal';
+    [].forEach.call($('choices').children, function (li, k) {
+      var off = coming && !buzzed && +li.querySelector('.w').getAttribute('data-i') > Q.word;
+      li.classList.toggle('off', off);
+      li.firstChild.disabled = off || waiting || !!Q.struck[k];
+    });
   }
 
   function paint() {
@@ -532,8 +580,8 @@ var App = (function () {
     $('qtext').hidden = hidden;
     $('listen').hidden = !hidden;
     if (hidden) {
-      $('listentext').textContent = P === 'read' || (P === 'answer' && !Q.read && !Q.timed) ? 'Listen. The words stay hidden until you answer.' : 'The words appear after your answer.';
-      $('listen').classList.toggle('on', P === 'read' || (!Q.timed && !Q.read));
+      $('listentext').textContent = P === 'read' || (P === 'answer' && Q.reading && !Q.timed) ? 'Listen. The words stay hidden until you answer.' : 'The words appear after your answer.';
+      $('listen').classList.toggle('on', P === 'read' || (!Q.timed && !!Q.reading));
     }
     reveal_words();
     var ws = box.querySelectorAll('.w');
@@ -547,8 +595,7 @@ var App = (function () {
     if (shown) b.textContent = buzzNote();
 
     if (it.o) {
-      var list = $('choices'), active = P === 'answer' || P === 'fix' || P === 'reveal', lines = it.k === 'mc' ? it.no : it.why;
-      var waiting = Q.timed && (P === 'read' || P === 'think');
+      var list = $('choices'), lines = it.k === 'mc' ? it.no : it.why;
       list.hidden = Q.covered;
       $('coverline').hidden = !Q.covered;
       list.classList.toggle('blind', hidden);
@@ -571,11 +618,7 @@ var App = (function () {
         }
         if (lines[k] && !line.hidden && !line.innerHTML) line.innerHTML = T(lines[k]);
         btn.className = 'choice' + (cls ? ' ' + cls : '') + (P === 'reveal' && it.k === 'mc' && k === it.a ? ' pulse' : '');
-        btn.disabled = !active || !!Q.struck[k] || waiting;
         btn.setAttribute('aria-pressed', String(!!on));
-        /* a number or letter not yet read is not on screen either */
-        var first = +btn.querySelector('.w').getAttribute('data-i');
-        li.classList.toggle('off', waiting && !hidden && first > Q.word);
       });
     }
     if ($('pic').parentNode !== box) box.appendChild($('pic'));
@@ -744,9 +787,11 @@ var App = (function () {
     if (it.k === 'sa') box.appendChild(h('p', { 'class': 'hint', text: HELP }));
     if (!Q.timed) box.appendChild(h('div', { 'class': 'btnrow low' }, [
       h('button', { type: 'button', 'class': 'ghostbtn', id: 'pass', text: 'I do not know', onclick: pass }),
-      Q.hear !== 'eye' ? h('button', { type: 'button', 'class': 'ghostbtn', id: 'again', text: 'Read it again', onclick: function () { Voice.read(script(Q.it).slice(1), { onword: heard }); } }) : null,
+      h('button', { type: 'button', 'class': 'ghostbtn', id: 'allnow', hidden: true, text: 'Show it all now', onclick: showAll }),
+      Q.hear !== 'eye' ? h('button', { type: 'button', 'class': 'ghostbtn', id: 'again', text: 'Read it again', onclick: function () { tell(Q.covered ? 'question' : 'all', true); paint(); } }) : null,
       Q.hear === 'ear' ? h('button', { type: 'button', 'class': 'ghostbtn', id: 'peek', text: 'Show the words', onclick: function () { Q.peek = true; this.hidden = true; paint(); } }) : null
     ]));
+    slots();
     refresh();
   }
 

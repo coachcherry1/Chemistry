@@ -30,6 +30,8 @@ function measure(args) {
     App.open(q, '');
     const un = document.getElementById('uncover'); if (un && un.offsetParent) click('#uncover');
     inside(q, 'answer', '#submit'); inside(q, 'answer', '#qpanel'); inside(q, 'answer', '#pass'); wide(q, 'answer');
+    /* the choices come one at a time: all of them now */
+    const now = document.getElementById('allnow'); if (now && now.offsetParent) { inside(q, 'answer', '#allnow'); click('#allnow'); }
     /* wrong answers */
     if (q.k === 'mc') {
       for (let k = 0, n = 0; k < 4; k++) if (k !== q.a) { click('.choice[data-k="' + k + '"]'); click('#submit'); n++; if (n < 3) { inside(q, 'after ' + n + ' wrong', '#qpanel'); inside(q, 'after ' + n + ' wrong', '#submit'); wide(q, 'after ' + n + ' wrong'); } }
