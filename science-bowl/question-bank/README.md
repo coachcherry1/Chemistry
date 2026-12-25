@@ -1,0 +1,62 @@
+# Science Bowl question bank
+
+300 high school questions (25 toss-up and bonus pairs in each of the six categories) from the U.S. Department of Energy's National Science Bowl
+sample questions, 2018 to 2022, with feedback written for the practice activity. The Office of Science says that its site's materials are in the public domain and
+asks to be acknowledged; its logo is not used.
+
+| File | What it is |
+| --- | --- |
+| `questions/<category>.txt` | **The source:** the answers and feedback for each question. Edit these |
+| `questions/first-try.txt` | The guided first question |
+| `raw/doe-2018-2022.json` | All 3,246 questions of sets 12 to 17 as the DOE wrote them, read by script. Used for the wording; not edited |
+| `questions.json` | The bank, generated: used by the index page, the review copies and the answer key |
+| `images/` | The feedback pictures as PNG files, generated |
+| `review-copy/` | A Word file and a PDF for each category, generated: every question with everything a student can be shown |
+| `build/` | `build.js` (the bank and the package's `data.js`), `images.js`, `review_copy.py`, `check-edits.js`; `text.js` (markup and how it is read aloud), `tex.js` (worked steps), `fixes.js` (repairs to the wording), `lookalikes.js` (real words that look like an answer), `serials.json` (a number per question that never changes, because saves use it) |
+
+A question is numbered as in the DOE's files: 17.1.1T is set 17, round 1, question 1, the toss-up; B is its bonus.
+
+## Building
+
+`../build-all.sh` builds the bank, the answer key, the zip and the review copies (add `--images` after a picture changes). Then, from the top of the
+repository, `python3 tools/build_index.py` and `node science-bowl/question-bank/build/check-edits.js`. `node build/build.js --say` prints every word that is read aloud differently from the way it is
+written; `--log` prints the repairs to the wording.
+
+**Edits from the index page:** the clue, the explanation and every feedback line can be edited there (Edit wording, then Edits, then
+download the file). `python3 tools/apply_edits.py <file>` puts them into `content/overrides.json`, which `build.js` reads, and rebuilds everything. The
+questions and answers are the DOE's and are changed only here.
+
+## The question files
+
+```
+@ 17.1.1B Photosynthesis                                  the question's number and its topic
+A rubisco = RuBP carboxylase                              the answer, and other forms that count
+- chlorophyll = chloroplast :: Chlorophyll is ...         wrong answers students give, and the line for them
+~ near answer :: note                                     a close call: the student decides
+? vague answer :: note                                    asked once to say more
+C It is the enzyme that ...                               the clue
+Y Rubisco is slow ...                                     why
+S $E = E^{\circ} - \frac{RT}{nF}\ln Q$                    a worked step (LaTeX between dollar signs)
+Z most abundant protein in plant leaves                   the words that settle it, copied from the question
+F codon :: caption                                        the picture (src/js/figs-*.js)
+```
+
+A number is computed, never typed: `N 1440 {0.8*30*60} u: m = meters`, and so is a wrong one: `- 24 {0.8*30} :: You multiplied by 30 ...`. Options: `round`, `sci`,
+`tol 0.02`, `also:` and `alt:`. A multiple choice question has a line for each wrong letter (`W`, `X`, `Y`, `Z`), written before the clue. A
+numbered list has a reason for each item (`1`, `2`, ...). `M` is an answer in several parts (`MO` when the order counts) and `E` an expression.
+Markup: `CO_2`, `10^{-3}`. No em dashes.
+
+## Adding questions
+
+Pick pairs from `raw/`, work each answer yourself before writing its feedback, and add the pair to the category's file. New questions get the next numbers in
+`serials.json`, so students' saves keep working. The validator checks the wording against `raw/`, that every accepted answer is accepted and every expected
+wrong one refused, and that both questions of a pair are there. It also expects 25 pairs in each category: change that number when a batch is added.
+
+**Left out because the official answer is wrong or can be argued** (worked again in December 2026): 12.14.4B, 12.14.10B, 13.4.10B, 13.16.13B, 14.9.12T, 14.11.2B, 14.11.9B, 14.12.6B,
+15.7.5B, 15.7.18T, 15.8.7B, 15.11.7B, 15.13.9B, 16.6.9T, 16.7.12B, 16.8.1B, 17.5.16B, 17.6.1T, 17.6.2B, 17.7.11B, 17.8.12B, 17.12.2B, 17.15.7T. In 17.6.12T the script lost a square root (the
+answer is 21√3), so its page has to be read by eye. The other questions of these sets have not been checked.
+
+## Repairs to the wording
+
+13 small slips, made by the files or by reading them with a script, are repaired in `build/fixes.js`: stray spaces inside a word or a formula (17.3.5T, 12.8.4T, 14.12.19B, 16.4.18T, 15.13.11T),
+a stray bracket (16.7.9B, 12.10.8T), lost subscripts (15.10.15B), a full stop or semicolon (12.16.2B, 16.3.10B), "Phosphorous" (12.7.4T), "Procession of the equinox" (12.1.8T) and "occurring in inside" (14.7.3T).

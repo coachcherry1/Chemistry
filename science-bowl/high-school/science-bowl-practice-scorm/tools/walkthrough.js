@@ -246,7 +246,7 @@ const judge = async (t) => {
   ok((await t.q()).phase === 'own', 'a close call is not given to the student'); await t.shot('close');
   let s = await t.save(); ok(/^w/.test(s.c[5]), 'an undecided close call is not saved as a miss');
   await page.click('#ownyes'); ok((await t.q()).first === 'right', 'the own call does not count'); s = await t.save(); ok(/^ro/.test(s.c[5]), 'the own call is not marked in the save: ' + s.c[5]); ok(!s.r, 'the own call left a review');
-  let d = await t.lms(), last = Math.max(...Object.keys(d).map((k) => +(/^cmi\.interactions\.(\d+)\.id$/.exec(k) || [0, -1])[1])); ok(d['cmi.interactions.' + last + '.result'] === 'correct', 'the own call is not reported as right');
+  let d = await t.lms(), last = Math.max(...Object.keys(d).map((k) => +(/^cmi\.interactions\.(\d+)\.id$/.exec(k) || [0, -1])[1])); ok(d['cmi.interactions.' + last + '.result'] === 'correct', 'the own call is not reported as right'); ok(/ \(own call\)$/.test(d['cmi.interactions.' + last + '.student_response']), 'the own call is not marked for the teacher');
   await only(close[0]); await page.fill('#typed', close[1]); await page.click('#submit'); await page.click('#ownno'); const q = await t.q(); ok(q.first === 'wrong' && q.phase === 'reveal', '"not the same" does not lead to the answer');
   s = await t.save(); ok(s.r, 'a close call that was wrong is not kept for review'); ok((await t.cur()).seq.some((x) => x[1] === 2), 'and does not come back'); await t.once();
   /* the right idea in the wrong form */

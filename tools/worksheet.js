@@ -31,7 +31,7 @@ async function snapshot(d){
   const stem=d.c==='ap'?'':(val(d,mc?'stem':'question')||'');
   const op=mc?val(d,'options'):null;
   const opts=mc?d.o.map((o,i)=>o.t==='img'?{t:'img',v:o.v}:{t:'text',v:(op&&op[i]!=null?op[i]:o.v)}):[];
-  const b={id:uid(),type:'q',qid:d.id,fmt:mc?'MC':'FR',stem,opts,im:d.im||'',s:1,lines:0,x:MARGIN,y:MARGIN,sizes:{}};
+  const b={id:uid(),type:'q',qid:d.id,lt:LT(d),fmt:mc?'MC':'FR',stem,opts,im:d.im||'',s:1,lines:0,x:MARGIN,y:MARGIN,sizes:{}};
   const srcs=[b.im,...opts.filter(o=>o.t==='img').map(o=>o.v)].filter(Boolean);
   const dims=await Promise.all(srcs.map(loadImg));srcs.forEach((s,i)=>b.sizes[s]=dims[i]);
   return b}
@@ -45,7 +45,7 @@ function inner(b,num){
   if(b.im){const z=imgDims(b,b.im);h+=`<div class="wsimgbox" style="width:${z.w}px"><img class="wsimg" src="${esc(b.im)}" width="${z.w}" height="${z.h}" alt=""><i class="wsimgh" data-h="main" title="Drag to resize this picture only"></i></div>`}
   if(b.fmt==='MC'){
     const imgs=b.opts.some(o=>o.t==='img');
-    h+=`<div class="wsopts${imgs?' g2':''}">`+b.opts.map((o,i)=>{const L='ABCD'[i];
+    h+=`<div class="wsopts${imgs?' g2':''}">`+b.opts.map((o,i)=>{const L=(b.lt||'ABCD')[i];
       if(o.t==='img'){const z=imgDims(b,o.v,true);return `<div class="wsopt wsoi"><span class="wsimgbox" style="width:${z.w}px"><img src="${esc(o.v)}" width="${z.w}" height="${z.h}" alt="Choice ${L}"><i class="wsimgh" data-h="opt" title="Drag to resize the choice pictures"></i></span></div>`}
       return `<div class="wsopt"><b>${L})</b> <span data-f="opt" data-i="${i}">${esc(o.v)}</span></div>`}).join('')+'</div>'}
   else if(b.lines)h+=`<div class="wslines">${'<div></div>'.repeat(b.lines)}</div>`;
@@ -178,7 +178,7 @@ function keyItems(){
   const nums=numbers();
   return sh().boxes.filter(b=>b.type==='q').sort((a,b)=>nums[a.id]-nums[b.id]).map(b=>{
     const d=dOf(b.qid)||{};let ans='';let img='';
-    if(b.fmt==='MC'){const L=d.oa||'';const i='ABCD'.indexOf(L),o=b.opts[i];ans=`${L}${o&&o.t==='text'?') '+o.v:''}`;if(o&&o.t==='img')img=o.v}
+    if(b.fmt==='MC'){const L=d.oa||'';const i=(b.lt||'ABCD').indexOf(L),o=b.opts[i];ans=`${L}${o&&o.t==='text'?') '+o.v:''}`;if(o&&o.t==='img')img=o.v}
     else{ans=val(d,'answer')||d.a||'';img=d.am||''}
     return {n:nums[b.id],id:b.qid,ans,img,why:sh().keyWhy?(d.w?val(d,d.f==='Multiple choice'?'why':'explanation'):''):''}})}
 const kdim={};
@@ -245,11 +245,11 @@ async function docx(){missing=[];
     if(b.im){const f=await getImg(b.im);if(f){const z=sizeOf(b,b.im);body+=para(pic(f,z.w,z.h),{after:60})}}
     if(b.fmt==='MC'){
       if(b.opts.some(o=>o.t==='img')){
-        const cell=async(o,i)=>{let c=`<w:p>${o.t==='img'?'':run('ABCD'[i]+') ',{b:true,sz})}`;if(o.t==='img'){const f=await getImg(o.v);if(f){const z=sizeOf(b,o.v,true);c+=pic(f,z.w,z.h)}}else c+=run(o.v,{sz});return `<w:tc><w:tcPr><w:tcW w:w="4800" w:type="dxa"/></w:tcPr>${c}</w:p></w:tc>`};
+        const cell=async(o,i)=>{let c=`<w:p>${o.t==='img'?'':run((b.lt||'ABCD')[i]+') ',{b:true,sz})}`;if(o.t==='img'){const f=await getImg(o.v);if(f){const z=sizeOf(b,o.v,true);c+=pic(f,z.w,z.h)}}else c+=run(o.v,{sz});return `<w:tc><w:tcPr><w:tcW w:w="4800" w:type="dxa"/></w:tcPr>${c}</w:p></w:tc>`};
         let tb='<w:tbl><w:tblPr><w:tblW w:w="9600" w:type="dxa"/></w:tblPr>';
         for(let r=0;r<b.opts.length;r+=2)tb+=`<w:tr>${await cell(b.opts[r],r)}${b.opts[r+1]?await cell(b.opts[r+1],r+1):'<w:tc><w:p/></w:tc>'}</w:tr>`;
         body+=tb+'</w:tbl>'+para('',{after:60})}
-      else b.opts.forEach((o,i)=>{body+=para(run('ABCD'[i]+')  ',{b:true,sz})+run(o.v,{sz}),{ind:360,after:20})})}
+      else b.opts.forEach((o,i)=>{body+=para(run((b.lt||'ABCD')[i]+')  ',{b:true,sz})+run(o.v,{sz}),{ind:360,after:20})})}
     else for(let i=0;i<(b.lines||0);i++)body+=para('',{border:true,after:200})}
   if(s.key){
     body+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>'+para(run(s.title+': Answer key',{b:true,sz:32}),{after:160});

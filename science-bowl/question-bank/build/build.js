@@ -78,6 +78,38 @@ function parse(file, cat) {
   return out;
 }
 
+/* Wording changed on the index page (content/overrides.json): the clue, the explanation and any feedback line. The index
+ * page shows CO₂ and 10⁻³ where these files have CO_2 and 10^{-3}, so the edited text is turned back first. */
+let EDITS = (() => {
+  const f = path.join(BANK, '..', '..', 'content', 'overrides.json');
+  if (!fs.existsSync(f)) return {};
+  const d = JSON.parse(fs.readFileSync(f, 'utf8'));
+  return d.edits || d;
+})();
+const SUB = '₀₁₂₃₄₅₆₇₈₉₊₋', SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻';
+function unplain(s) {
+  const back = (from) => (m) => [...m].map((c) => '0123456789+-'[from.indexOf(c)]).join('');
+  return s.trim().replace(/\s+/g, ' ').replace(/ᵗʰ/g, '^{th}')
+    .replace(new RegExp('[' + SUB + ']+', 'g'), (m) => '_{' + back(SUB)(m) + '}')
+    .replace(new RegExp('[' + SUP + ']+', 'g'), (m) => '^{' + back(SUP)(m) + '}')
+    .replace(/_([a-z]{2,})/g, '_{$1}');
+}
+function edit(e) {
+  const ch = EDITS[e.key];
+  if (!ch) return e;
+  Object.keys(ch).forEach((f) => {
+    const m = /^(no|near|ask)(\d+)$/.exec(f), one = { clue: 'C', explanation: 'Y', why: 'Y' }[f] || (/^fb([WXYZ1-9])$/.exec(f) || [])[1];
+    const txt = unplain(ch[f]);
+    if (m) {
+      const line = e.lines.filter((l) => l[0] === { no: '-', near: '~', ask: '?' }[m[1]])[m[2] - 1] || fail(e.at + ' ' + e.key + ': the edit "' + f + '" has no line');
+      line[1] = line[1].replace(/ :: .+$/, () => ' :: ' + txt);
+      /* in a multiple choice question a Y line before the clue is about choice Y, and one after it is the explanation */
+    } else if (one) ((one === 'Y' && f !== 'fbY' ? e.lines.slice().reverse() : e.lines).find((l) => l[0] === one) || fail(e.at + ' ' + e.key + ': the edit "' + f + '" has no line'))[1] = txt;
+    else fail(e.key + ': "' + f + '" cannot be edited here; change it in question-bank/questions/');
+  });
+  return e;
+}
+
 const calc = (src) => Function('"use strict"; return (' + src + ')')();
 const forms = (s) => s.split(' = ').map((x) => x.trim()).filter(Boolean);
 
@@ -268,7 +300,7 @@ function demo() {
 
 function all() {
   const items = [];
-  CATS.forEach(([k, , file]) => parse(file, k).forEach((e) => items.push(compile(e))));
+  CATS.forEach(([k, , file]) => parse(file, k).forEach((e) => items.push(compile(edit(e)))));
   const sf = path.join(__dirname, 'serials.json');
   const ser = fs.existsSync(sf) ? JSON.parse(fs.readFileSync(sf, 'utf8')) : [];
   items.forEach((it) => { if (!ser.includes(it.id)) ser.push(it.id); });
@@ -303,6 +335,11 @@ function slim(it) {
   return o;
 }
 
+/* [the answers a line is for, the line] */
+function pairs(it, kind) {
+  return it.j && it.j[kind] ? it.j[kind].map((x) => [(x.w || x.x || [x.l]).map(T.html).join(', '), it.fb[x.fb]]) : undefined;
+}
+
 /* the text of every file that this script writes */
 function files() {
   const { items, serials } = all();
@@ -312,16 +349,16 @@ function files() {
     ' * sample questions, 2018 to 2022 (public domain). The feedback is written for this activity. */\n';
   const js = head + 'var DATA = {\n  cats: ' + JSON.stringify(CATS.map(([k, n]) => [k, n])) + ',\n  demo: ' + JSON.stringify(slim(demo())) + ',\n  items: [\n' + slimmed.map((o) => JSON.stringify(o)).join(',\n') + '\n  ]\n};\n';
   const bank = items.map((it) => ({ id: it.id, category: CATS.find((c) => c[0] === it.cat)[1], topic: it.t, type: it.tb === 'T' ? 'toss-up' : 'bonus',
-    format: it.k === 'mc' ? 'Multiple choice' : 'Short answer', year: it.yr, set: it.set, round: it.rd, number: it.no, kind: it.k,
+    format: it.k === 'mc' ? 'Multiple choice' : 'Short answer', year: it.yr, set: it.set, round: it.rd, number: +it.id.split('.')[2].slice(0, -1), kind: it.k,
     stem: it.w.map((t) => t[0]).join(' '), options: it.o ? it.o.map((o) => o.map((t) => t[0]).join(' ')) : undefined,
     key: it.k === 'mc' ? 'WXYZ'[it.a] : it.a, answer: it.ans, official: it.src.a.replace(/ Before we leave,.*$/, ''),
     accepted: it.j && it.j.ok ? it.j.ok.slice(1) : it.j && it.j.also ? it.j.also : undefined,
-    wrong: it.k === 'mc' ? it.no : it.j && it.j.no ? it.j.no.map((x) => [x.w ? x.w.map(T.html).join(', ') : x.x ? x.x.map(T.html).join(', ') : T.html(x.l), it.fb[x.fb]]) : undefined,
-    reasons: it.why, clue: it.c, why: it.y, steps: it.s, buzz: T.html(it.zSrc), figure: it.f ? it.f.join('-') : undefined, caption: it.fc }));
+    wrong: it.k === 'mc' ? it.no : pairs(it, 'no'),
+    near: pairs(it, 'near'), ask: pairs(it, 'ask'), reasons: it.why, clue: it.c, why: it.y, steps: it.s, buzz: T.html(it.zSrc), figure: it.f ? it.f.join('-') : undefined, caption: it.fc }));
   return { items, js, bank: '[\n' + bank.map((b) => JSON.stringify(b)).join(',\n') + '\n]\n', serials: '[\n' + serials.map((s) => JSON.stringify(s)).join(',\n') + '\n]\n' };
 }
 
-module.exports = { all, demo, files, CATS, BANK, PKG, RAW, FIXES, slim, number, forms };
+module.exports = { all, demo, files, CATS, BANK, PKG, RAW, FIXES, slim, number, forms, unplain, T, withEdits: (x) => { EDITS = x; } };
 
 if (require.main === module) {
   const { items, js, bank, serials } = files();

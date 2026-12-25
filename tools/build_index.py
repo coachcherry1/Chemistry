@@ -17,9 +17,9 @@ QZ = 'organic-chemistry/acids-bases/acids-bases-quiz/'
 BANK = 'organic-chemistry/question-bank/'
 TAX = json.load(open(os.path.join(ROOT, 'content', 'taxonomy.json'), encoding='utf-8'))['organic']
 SEC_LABEL = {s['id']: s['label'] for t in TAX for s in t['sections']}
-COURSE_LABEL = {'organic': 'Organic Chemistry', 'honors': 'Honors Chemistry', 'ap': 'AP Chemistry'}
-CLASS_DIR = {'organic-chemistry': 'organic', 'chemistry': 'honors', 'ap-chemistry': 'ap'}
-GEN_TOPIC = {'imfs': 'Intermolecular Forces'}
+COURSE_LABEL = {'organic': 'Organic Chemistry', 'honors': 'Honors Chemistry', 'ap': 'AP Chemistry', 'sb': 'Science Bowl'}
+CLASS_DIR = {'organic-chemistry': 'organic', 'chemistry': 'honors', 'ap-chemistry': 'ap', 'science-bowl': 'sb'}
+GEN_TOPIC = {'imfs': 'Intermolecular Forces', 'high-school': 'Practice activity (all categories)'}
 
 
 def load(rel):
@@ -204,12 +204,60 @@ def ap_bank():
                         im=AP_BANK + q['im'], x=' '.join([q['id'], str(q['year']), 'AP released free response', q['title'], clean(q['text'])] + q['units']))
 
 
-LOADERS = [problems, quiz, bank, ap_bank, molecules, simulations]
+SB_BANK = 'science-bowl/question-bank/'
+SB_SIM = 'science-bowl/high-school/science-bowl-practice-scorm/src/index.html'
+SUBS = dict(zip('0123456789+-\u2212', '₀₁₂₃₄₅₆₇₈₉₊₋₋'))
+SUPS = dict(zip('0123456789+-\u2212', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻'), th='ᵗʰ')
+
+
+def plain(t):
+    """the Science Bowl bank's HTML (sub and sup only) as plain text; build.js turns an edited line back with unplain()"""
+    def small(table, mark):
+        return lambda m: table.get(m.group(1)) or (''.join(table[c] for c in m.group(1)) if all(c in table for c in m.group(1)) else mark + m.group(1))
+    t = re.sub(r'<sub>(.*?)</sub>', small(SUBS, '_'), t)
+    t = re.sub(r'<sup>(.*?)</sup>', small(SUPS, '^'), t)
+    return html.unescape(re.sub(r'<[^>]+>', '', t))
+
+
+def science_bowl():
+    """National Science Bowl sample questions (DOE, public domain) with the feedback written for the practice activity"""
+    path = os.path.join(ROOT, SB_BANK, 'questions.json')
+    if not os.path.exists(path):
+        return
+    for q in json.load(open(path, encoding='utf-8')):
+        mc = q['kind'] == 'mc'
+        stem = plain(q['stem'])
+        ed = {'question': stem, 'stem': stem, 'answer': plain(q['answer']), 'clue': plain(q['clue']), 'explanation': plain(q['why'])}
+        ed['why'] = ed['explanation']
+        lines = []                                                # [field, what it answers]: one per feedback line
+        opts = [plain(o) for o in q.get('options') or []]
+        if mc:
+            lines = [('fb' + 'WXYZ'[i], 'WXYZ'[i] + ') ' + opts[i], w) for i, w in enumerate(q['wrong']) if w]
+        elif opts:
+            ed['question'] += '\n' + '\n'.join(f'{i}) {o}' for i, o in enumerate(opts, 1))
+            lines = [(f'fb{i}', f'{i}) {opts[i - 1]}', w) for i, w in enumerate(q['reasons'], 1)]
+        else:
+            for kind, head in (('no', ''), ('near', 'Close call: '), ('ask', 'Asked to say more: ')):
+                lines += [(f'{kind}{i}', head + plain(l), w) for i, (l, w) in enumerate(q.get('wrong' if kind == 'no' else kind) or [], 1)]
+        for k, _, w in lines:
+            ed[k] = plain(w)
+        if q.get('accepted'):
+            ed['answer'] += ' (accept: ' + '; '.join(plain(a) for a in q['accepted']) + ')'
+        yield make_item(id=q['id'], k='question', f='Multiple choice' if mc else 'Free response', c='sb', tp=[q['category']], n=q['topic'],
+                        sub=f"{q['type'].capitalize()}, {q['format'].lower()} ({q['year']}: set {q['set']}, round {q['round']}, number {q['number']})",
+                        b=stem if mc else ed['question'], o=[dict(t='text', v=o) for o in opts] if mc else None, oa=q['key'] if mc else '',
+                        a=ed['answer'], w=ed['explanation'], am=SB_BANK + 'images/' + q['figure'] + '.png' if q.get('figure') else '',
+                        l=SB_SIM + '?q=' + q['id'], ed=ed, fb=[['clue', 'Clue after a miss']] + [[k, l] for k, l, _ in lines], st=q.get('steps') or [],
+                        fl=[['why' if mc else 'explanation', 'Explanation'], ['clue', 'Clue']] + [[k, 'Feedback for ' + l] for k, l, _ in lines],
+                        x=' '.join([q['id'], 'Science Bowl', q['type'], q['topic'], stem, ed['answer']] + opts + [ed[k] for k, _, _ in lines] + [ed['clue'], ed['explanation']]))
+
+
+LOADERS = [problems, quiz, bank, ap_bank, science_bowl, molecules, simulations]
 WORD = 'organic-chemistry/word-docs/'
 
 
 def docs():
-    """downloads: one Word question document and one answer key per organic chapter, plus the molecule data"""
+    """downloads: one Word question document and one answer key per organic chapter, plus the molecule data and the Science Bowl teacher copies"""
     out = []
     folder = os.path.join(ROOT, WORD)
     names = sorted(os.listdir(folder)) if os.path.isdir(folder) else []
@@ -221,16 +269,18 @@ def docs():
         k = [n for n in names if n.startswith(pre) and n.endswith('_Answer_Key.docx')]
         if q and k:
             out.append(dict(n='Ch. %s %s' % (t['id'], t['short']), g=t['id'], q=WORD + q[0], k=WORD + k[0]))
-    for n, p in [('Molecule data (CSV)', MOL + 'molecules.csv')]:
+    sb = SB_BANK + 'review-copy/'
+    for n, p in [('Molecule data (CSV)', MOL + 'molecules.csv')] + [
+            ('Science Bowl: ' + f[13:-20], sb + f) for f in (sorted(os.listdir(os.path.join(ROOT, sb))) if os.path.isdir(os.path.join(ROOT, sb)) else []) if f.endswith('.docx')]:
         if os.path.exists(os.path.join(ROOT, p)):
-            out.append(dict(n=n, g='', q=p, k=''))
+            out.append(dict(n=n, g='', q=urllib.parse.quote(p), k=''))
     return out
 
 
 def main():
     data = [it for loader in LOADERS for it in loader()]
     tax = {'organic': [dict(id=t['id'], label=t['label'], short=t['short'], sections=t['sections']) for t in TAX]}
-    for course in ('honors', 'ap'):
+    for course in ('honors', 'ap', 'sb'):
         names = sorted({tp for d in data if d['c'] == course for tp in d['tp']})
         tax[course] = [dict(id=n, label=n, short=n, sections=[]) for n in names]
     docs_ = docs()
@@ -238,7 +288,7 @@ def main():
     for d in data:
         for key in ('im', 'am', 'l', 'z'):
             v = d.get(key)
-            if v and not os.path.exists(os.path.join(ROOT, urllib.parse.unquote(v))):
+            if v and not os.path.exists(os.path.join(ROOT, urllib.parse.unquote(v.split('?')[0]))):
                 missing.append((d['id'], v))
         for o in d.get('o') or []:
             if o['t'] == 'img' and not os.path.exists(os.path.join(ROOT, o['v'])):

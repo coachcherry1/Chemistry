@@ -6,7 +6,7 @@ folder; fixes to shared code (saving, scoring, picker, 3D viewer, Lewis builder)
 that has a copy. Everything is on `main`; older work branches were merged in October 2026.
 
 **Folder layout:** `class/topic/package/`, for example `chemistry/bonding/lewis-structures-scorm/`. The classes are
-`chemistry/`, `ap-chemistry/` and `organic-chemistry/`. Packages elsewhere in this file are named by their folder
+`chemistry/`, `ap-chemistry/` and `organic-chemistry/`, with `science-bowl/` beside them. Packages elsewhere in this file are named by their folder
 alone; find one with `find . -name <folder> -type d`. All commands run inside the package folder, wherever it sits.
 A new package goes in the topic folder that fits it (make the folder if none does), one level below the class.
 `reference/ap-chemistry-frq/` holds the released AP free-response questions and scoring guidelines (2015 to 2026 except 2020, © College Board)
@@ -74,6 +74,12 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `organic-chemistry/addition-reactions/onestep-additions-scorm/` | Module 4 of 6: hydroboration-oxidation, catalytic hydrogenation, syn dihydroxylation and ozonolysis, in one step: syn beside anti (two O atoms onto one face, a bridge opened from below), B δ+ and H δ− (electronegativity, with sterics), hydroboration's two arrows worked, faded and alone, the OH where the B was, three ways to add water on one alkene, H₂ on a metal, OsO₄'s syn diol beside the peroxy acid's anti diol, cutting a C=C into two C=O (dienes too, a cyclic one included) and working backwards, every path mixed on the builder (about 40 min) |
 | `organic-chemistry/addition-reactions/synthesis-additions-scorm/` | Module 5 of 6: every path mixed: the chart from memory (thirteen reagents sorted, each product drawn), three questions after the path (worked, faded, alone), seven builds; then a synthesis: one-step (the target given, the questions turned round, two reagents may both count), addition or SN2, SN1, E2, E1 sorted, move a Br (eliminate, then add), move a C=C (add, then eliminate), five plans of one or two steps, retrosynthesis (about 40 min) |
 | `organic-chemistry/addition-reactions/review-additions-scorm/` | Module 6 of 6, counted: a mixed test review, 30 questions a run from 64 (a third substitution and elimination), an order of the student's own with topics spread out, a missed question back four later (ungraded, twice at most), a 4 s lock after a wrong answer, one graded build and one graded arrow drawing, results by topic with where to go back to (about 45 min) |
+
+**Science Bowl** (all six National Science Bowl categories, not a chemistry course)
+
+| Folder | Activity |
+| --- | --- |
+| `science-bowl/high-school/science-bowl-practice-scorm/` | Science Bowl practice: pick a category, a clock (none, extra time, regional rules) and how to hear it, then answer toss-ups and bonuses read aloud; typed short answers judged like a moderator; feedback on the answer given, a clue, a second try, why and a picture; missed questions come back (sets of 10 or 20 from 300 DOE questions, 2018 to 2022) |
 
 **Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, the addition-reactions packages, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages, the AP midterm review, AP electron configurations, NMR and IR + NMR contains em
 dashes (the Lewis, resonance and drawing-tool validators allow them). The mass spec, naming, acids and ionization energy packages still load a browser save inside an LMS when
@@ -286,6 +292,23 @@ out of the College Board papers with their diagrams (`images/AP<year>F<n>.png`),
 index's AP Chemistry tab. Long questions start at difficulty 4, short ones at 3. The papers have no answer keys. `reference/` keeps the
 source PDFs, their raw text, `frq-text/` (clean hand-checked wording of every question), two multiple-choice practice exams (60 questions each, no keys) and `REFERENCE.md`, which is where to look when
 writing new AP questions. These are College Board materials, published as released.
+
+## Science Bowl (`science-bowl/`; package zip v1, SCHEMA 1)
+
+- **Folder for Science Bowl only** (the teacher). `PLAN.md` is the approved plan with the teacher's answers at its top: DOE sample questions of 2018 to 2022
+  only, 300 first (25 toss-up and bonus pairs per category) then batches after the teacher's review, the student decides a close call (marked "own call"),
+  completed after the first full set with the best set's first-try percent as the score.
+- **One source:** `question-bank/questions/*.txt` (format in `question-bank/README.md`). `build/build.js` writes the package's `data.js` and `questions.json` (index page,
+  review copies, answer key). Never edit those. `./build-all.sh` builds everything (`--images` after a picture changes); then `python3 tools/build_index.py` and
+  `node science-bowl/question-bank/build/check-edits.js`. The clue, explanation and feedback lines can be edited on the index page (`content/overrides.json`).
+- **The question stays the DOE's wording,** checked letter by letter against `raw/` (repairs only in `fixes.js`). **Work every official answer again before using a question:** more than 20 were wrong or arguable;
+  they are listed in the bank's README. Numbers, right and wrong, are computed in the source, never typed.
+- **No picture with a question,** unlike the house rule: a round has none and it could give the answer away. It comes with the explanation, drawn in `figs-*.js` from the numbers beside it.
+- **Rules followed:** the 2027 National Science Bowl rules (5 s and 20 s after the reading, the call at 5 s, only the first answer counts, exact and simplest form, units optional but right if given).
+- **Judge (`judge.js`):** right, wrong (with its line), close (own call), or right in the wrong form (asked again, not counted). `tools/judge-cases.js` holds 299 typed answers with their verdicts: add one for every misjudged answer a student reports.
+- **Voice:** the browser's `speechSynthesis`; every word that would be misread has a spoken form (`text.js`, `node build/build.js --say`). No microphone. There is no voice in a cloud session, so the sound is checked by the teacher.
+- **Saves:** at most about 3,300 of 4,096 characters for 300 questions; a much bigger bank needs a tighter save (`Sched.pack`). `serials.json` numbers never change.
+- Teacher links `?q=<id>`, `&show`, `&show=all`, `?q=first`, `?seed=<n>`. SCORM ids `SCIBOWL_*`, save key `science-bowl-practice-state`. The three tools take under 15 s and can run at the same time.
 
 ## Before every commit (in the package folder)
 

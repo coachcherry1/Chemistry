@@ -1,6 +1,14 @@
 # Science Bowl practice: plan for one SCORM package (high school)
 
-Status: **waiting for the teacher's approval. Nothing is built yet.** The open questions are at the end.
+Status: **approved by the teacher on 2026-12-25 with all four suggestions, and version 1 is built.** The answers:
+
+1. **Years:** 2018 to 2022 only (sets 12 to 17).
+2. **Size:** 300 questions first, 25 toss-up and bonus pairs in each category, then more in batches after the teacher's review.
+3. **Close calls:** the student decides, and the answer is marked "own call".
+4. **Schoology score:** completed after the first full set; the score is the best set's first-try percent.
+
+What came out different: 165 questions have a picture (about 60 were planned), and 81 of the 300 (27%) are multiple choice instead of a third, which
+is the share in the DOE's own files. The rest of this page is the plan as it was approved.
 
 **Folder:** `science-bowl/` at the top of the repository, for Science Bowl only. The package would be
 `science-bowl/high-school/science-bowl-practice-scorm/`, with the question bank beside it in `science-bowl/question-bank/`.

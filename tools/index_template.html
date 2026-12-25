@@ -75,7 +75,7 @@ a{color:var(--acc)}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
 .panel{border-top:1px dashed var(--line);padding-top:8px;display:flex;flex-direction:column;gap:6px}
 .ans{color:var(--good);font-weight:650}
-.src{font-size:12px;color:var(--mute)}
+.src{font-size:12px;color:var(--mute)}.fbl{font-size:13.5px}.fbl b{display:block;color:var(--mute);font-size:12px}
 .edit label{font-size:12px;font-weight:650;color:var(--mute);display:block;margin:6px 0 2px}
 .edit textarea,.edit input{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--bg);resize:vertical}
 .edit textarea{min-height:76px}
@@ -171,9 +171,9 @@ function writeHash(){const p=new URLSearchParams();if(S.course!=='organic')p.set
 /* ---------- navigation ---------- */
 function nav(){
   const st=$('#side').scrollTop;
-  $('#courses').innerHTML=[['organic'],['honors'],['ap'],['']].map(([c])=>`<button data-course="${c}" aria-pressed="${S.course===c}">${c?COURSES[c]:'All courses'}</button>`).join('');
+  $('#courses').innerHTML=[['organic'],['honors'],['ap'],['sb'],['']].map(([c])=>`<button data-course="${c}" aria-pressed="${S.course===c}">${c?COURSES[c]:'All courses'}</button>`).join('');
   $('#kinds').innerHTML=[['','All']].concat(Object.entries(KINDS)).map(([k,l])=>`<button data-kind="${k}" aria-pressed="${S.kind===k}">${l}<b>${count(['kind'],d=>!k||d.k===k)}</b></button>`).join('');
-  const courses=S.course?[S.course]:['organic','honors','ap'];let h='';
+  const courses=S.course?[S.course]:['organic','honors','ap','sb'];let h='';
   for(const c of courses){
     if(!S.course)h+=`<h2>${COURSES[c]}</h2>`;else h+='<h2>Topics</h2>';
     h+=`<button class="t" data-topic="" aria-pressed="${!S.topic}"><span>All topics</span><span class="c">${count(['topic','sec'],d=>d.c===c)}</span></button>`;
@@ -196,6 +196,7 @@ function pills(){
   $('#pills').innerHTML=out.map(([k,l])=>`<span class="pill">${esc(l)}<button data-clear="${k}" aria-label="Remove filter">&times;</button></span>`).join('')+(dd?`<span class="dlpill">Word docs for this chapter: <a href="${esc(dd.q)}" download>Questions</a> <a href="${esc(dd.k)}" download>Answer key</a></span>`:'')}
 /* ---------- cards ---------- */
 const val=(d,k)=>(edits[d.id]&&edits[d.id][k]!==undefined)?edits[d.id][k]:(d.ed?d.ed[k]:(k==='answer'?d.a:''));
+const LT=d=>d.c==='sb'?'WXYZ':'ABCD';
 const bodyKey=d=>d.f==='Multiple choice'?'stem':'question';
 function secChips(d){if(!d.s.length)return '';const L=d.s.slice(0,3).map(s=>`<button class="chip" data-gosec="${s}" title="${esc(SEC[s])}">${esc(s)} ${esc((SEC[s]||'').replace(/^[\d.]+\s*/,'').slice(0,34))}</button>`).join('');
   return `<div class="chips">${L}${d.s.length>3?`<span class="src">+${d.s.length-3}</span>`:''}</div>`}
@@ -209,12 +210,12 @@ function card(d){
     if(d.c==='ap'&&d.im)wide=true;
     h=head+`<h3>${esc(d.n)}</h3>`+(d.sub?`<div class="sub">${esc(d.sub)}</div>`:'')+`<div class="body">${esc(val(d,bodyKey(d)))}</div>`+(d.im?`<img loading="lazy" src="${esc(d.im)}" alt="">`:'');
     if(mc){const op=val(d,'options'),imgs=d.o.some(o=>o.t==='img');wide=imgs;
-      h+=`<div class="opts ${imgs?'grid2':''}">`+d.o.map((o,i)=>{const L='ABCD'[i],right=show&&L===d.oa;
+      h+=`<div class="opts ${imgs?'grid2':''}">`+d.o.map((o,i)=>{const L=LT(d)[i],right=show&&L===d.oa;
         return `<div class="opt ${right?'right':''}">${o.t==='img'?'':`<b>${L})</b>`}${o.t==='img'?`<img loading="lazy" src="${esc(o.v)}" alt="Choice ${L}">`:`<span>${esc(op&&op[i]!=null?op[i]:o.v)}</span>`}</div>`}).join('')+'</div>'}
     h+=secChips(d);
     if(isEd){h+=editForm(d)}
-    else{h+=`<div class="actions"><button class="btn small" data-ans="${d.id}">${show?'Hide answer':'Show answer'}</button>${d.ed?`<button class="btn small" data-edit="${d.id}">Edit wording</button>`:''}${WS.btn(d)}</div>`;
-      if(show){h+='<div class="panel">'+(mc?`<div class="ans">Answer: ${d.oa}</div>`:`<div class="ans">${esc(val(d,'answer'))}</div>`)+(d.am?`<img loading="lazy" src="${esc(d.am)}" alt="">`:'')+`<div>${esc(val(d,mc?'why':'explanation'))}</div>`+(d.m.Source?`<div class="src">Source: ${esc(d.m.Source)}</div>`:'')+'</div>'}}
+    else{h+=`<div class="actions"><button class="btn small" data-ans="${d.id}">${show?'Hide answer':'Show answer'}</button>${d.ed?`<button class="btn small" data-edit="${d.id}">Edit wording</button>`:''}${WS.btn(d)}${d.l?`<a class="btn small" href="${esc(d.l)}" target="_blank" rel="noopener">Try it</a>`:''}</div>`;
+      if(show){h+='<div class="panel">'+(mc?`<div class="ans">Answer: ${d.oa}</div>`:`<div class="ans">${esc(val(d,'answer'))}</div>`)+(d.am?`<img loading="lazy" src="${esc(d.am)}" alt="">`:'')+`<div>${esc(val(d,mc?'why':'explanation'))}</div>`+(d.st||[]).map(x=>`<div>${x}</div>`).join('')+(d.fb||[]).map(([k,l])=>`<div class="fbl"><b>${esc(l)}</b> ${esc(val(d,k))}</div>`).join('')+(d.m.Source?`<div class="src">Source: ${esc(d.m.Source)}</div>`:'')+'</div>'}}
   }else if(d.k==='molecule'){
     h=head+`<h3>${esc(d.n)}</h3><div class="sub">${esc(d.sub)}</div>`+`<img loading="lazy" src="${esc(d.im)}" alt="${esc(d.n)}">`+secChips(d)+
       `<div class="actions"><button class="btn small" data-ans="${d.id}">${show?'Hide details':'Details'}</button><button class="btn small" data-copy="${esc(d.m.SMILES)}">Copy SMILES</button></div>`+
@@ -227,7 +228,7 @@ function editForm(d){
   let h='<div class="panel edit">';
   for(const [k,label] of d.fl){
     if(k==='options'){const op=val(d,'options')||[];h+=`<label>${label} (text choices only)</label>`;
-      d.o.forEach((o,i)=>{if(o.t==='text')h+=`<input data-f="options" data-i="${i}" value="${esc(op[i]!=null?op[i]:o.v)}" aria-label="Choice ${'ABCD'[i]}">`})}
+      d.o.forEach((o,i)=>{if(o.t==='text')h+=`<input data-f="options" data-i="${i}" value="${esc(op[i]!=null?op[i]:o.v)}" aria-label="Choice ${LT(d)[i]}">`})}
     else h+=`<label>${label}</label><textarea data-f="${k}">${esc(val(d,k))}</textarea>`}
   return h+`<div class="actions"><button class="btn primary small" data-save="${d.id}">Save edit</button><button class="btn small" data-cancel="${d.id}">Cancel</button><button class="btn small" data-reset="${d.id}">Reset to original</button></div></div>`}
 function render(){

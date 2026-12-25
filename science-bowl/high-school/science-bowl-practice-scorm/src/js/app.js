@@ -405,6 +405,7 @@ var App = (function () {
     if (C.seq[C.i][1] === 2) return;
     var it = Q.it, ans = it.k === 'mc' ? 'WXYZ'[it.a] : strip(T(it.ans));
     var said = v === 'time' ? 'no answer: time' : v === 'pass' ? 'no answer: did not know' : it.k === 'mc' && Q.said ? Q.said[0] : Q.said || 'no answer';
+    if (!v) said += ' (own call)';   /* only decide() and claim() report without a verdict: the student compared the answers */
     SCORM.recordAnswer('SB-' + it.id.replace(/\./g, '-') + '-set' + (S.sets + 1), said, ans, right, it.k === 'mc' ? 'choice' : 'fill-in');
   }
 

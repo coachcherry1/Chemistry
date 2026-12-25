@@ -36,6 +36,10 @@ const { DATA, Judge, Figs, Sched, UI, CONFIG } = vm.runInContext('({ DATA: DATA,
 const built = B.files();
 if (read(path.join(SRC, 'js', 'data.js')) !== built.js) fail('data.js is not what the bank builds: run node build/build.js in question-bank/');
 if (read(path.join(BANK, 'questions.json')) !== built.bank) fail('questions.json is not what the bank builds');
+JSON.parse(built.bank).forEach((q) => {
+  if (q.id !== q.set + '.' + q.round + '.' + q.number + (q.type === 'toss-up' ? 'T' : 'B')) fail(q.id + ' has the wrong set, round or number in questions.json');
+  if (q.figure && !fs.existsSync(path.join(BANK, 'images', q.figure + '.png'))) fail(q.id + ' has no picture file: run node build/images.js in question-bank/');
+});
 if (read(path.join(BANK, 'build', 'serials.json')) !== built.serials) fail('serials.json is not what the bank builds');
 
 /* ------------------------------------------------------------------------------------------------- questions */
