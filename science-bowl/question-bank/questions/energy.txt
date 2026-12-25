@@ -1,0 +1,515 @@
+@ 12.10.16T Batteries
+A nickel-metal hydride = nickel metal hydride = NiMH = Ni-MH = nickel-metal hydride battery = nickel hydride = metal hydride
+- lithium-ion = lithium ion = lithium = Li-ion = lithium-ion battery :: Lithium-ion batteries took over in phones and laptops, but the question asks for a battery that contains nickel by name.
+- nickel-zinc = nickel zinc = nickel-iron = nickel iron = NiZn :: That type exists, but it is not the one that took over from nickel-cadmium.
+- nickel-hydrogen = nickel hydrogen = NiH2 :: Close: that one stores hydrogen as a gas under pressure, and it is used in satellites. The common one stores the hydrogen in a metal.
+- alkaline = zinc-carbon = lead-acid = lead acid :: That battery has no nickel in it.
+C The cadmium was replaced by an alloy that soaks up hydrogen. The short name is NiMH.
+Y Cadmium is poisonous. In the newer battery a metal alloy stores hydrogen as a hydride and takes the place of the cadmium. It holds about twice the energy in the same size.
+Z replaced nickel-cadmium batteries
+
+@ 12.10.16B Energy units
+N 1.6e-9 {10e9*1.6e-19} sci u: J = joules = joule
+- 1.6e-10 {1e9*1.6e-19} :: That is 1 GeV. The question has 10 GeV.
+- 1.6e-12 {10e6*1.6e-19} :: Giga is 10^9. You used 10^6, which is mega.
+- 1.6e-18 {10*1.6e-19} :: That is 10 electron volts. Giga means a billion of them.
+- 6.3e28 {10e9/1.6e-19} :: You divided. An electron volt is a tiny part of a joule, so the number of joules has to be small.
+- 1.6e-19 {1.6e-19} :: That is a single electron volt.
+C One electron volt is 1.6 × 10^{-19} joules, and giga is 10^9.
+Y Change GeV to electron volts, then multiply by the joules in one electron volt.
+S $10 \times 10^9\ \text{eV} \times \frac{1.6 \times 10^{-19}\ \text{J}}{1\ \text{eV}} = 1.6 \times 10^{-9}\ \text{J}$
+Z In joules, what is the energy
+
+@ 17.4.13T Chemical formulas
+A Al_2O_3
+- AlO :: The charges have to cancel. Aluminum is 3+ and oxide is 2-, so one of each leaves a charge of 1+.
+- Al_3O_2 :: The numbers are swapped. Two aluminums give 6+ and three oxides give 6-.
+- AlO_2 = Al_2O = AlO_3 = Al_3O_4 = Al_2O_2 :: Check the charges: aluminum is 3+ and oxide is 2-. The total has to be zero.
+- Al(OH)_3 :: That is aluminum hydroxide. An oxide has only the metal and oxygen.
+- Fe_2O_3 = FeO :: That is an oxide of iron. The symbol for aluminum is Al.
+C Aluminum is always 3+ and oxide is 2-. How many of each make zero?
+Y Two aluminum ions (6+) and three oxide ions (6-) cancel. The layer sticks tightly to the metal and keeps out more oxygen, so aluminum does not rust away the way iron does.
+S $2(+3) + 3(-2) = 0$
+Z chemical formula for aluminum oxide
+
+@ 17.4.13B Hormones
+X Oxytocin is a peptide, a chain of nine amino acids.
+Y Thyroxine is made from the amino acid tyrosine, with four iodine atoms.
+Z Insulin is a protein of 51 amino acids.
+C Steroid hormones are made from cholesterol, a lipid. Which of the four is a steroid?
+Y Cortisol is a steroid, made from cholesterol in the adrenal glands. Because it is nonpolar enough, it slips through the cell membrane and works inside the cell.
+Z lipid-derived hormone
+F steroid :: Cortisol: the four joined rings of a steroid.
+
+@ 13.6.13T Hydrogen production
+A electrolysis = electrolysis of water = water electrolysis
+- hydrolysis :: Hydrolysis uses water to split another molecule. Here the water itself is split.
+- photolysis = photosynthesis :: Photolysis splits water with light, as plants do. This method uses electricity.
+- thermolysis = pyrolysis :: That splits a molecule with heat. This method uses electricity.
+- steam reforming = steam methane reforming = reforming :: Steam reforming makes hydrogen from natural gas. This method starts with water alone.
+- electrophoresis = electroplating :: Electricity is right, but that method moves or coats something. This one splits.
+~ water splitting = splitting water = water-splitting = electrocatalysis :: That describes it. The usual name is one word.
+C The name means splitting with electricity.
+Y An electric current pulls water apart: hydrogen at the negative electrode and oxygen at the positive one, twice as much hydrogen as oxygen. A good catalyst lowers the voltage that is wasted.
+S $2\ \text{H}_2\text{O} \to 2\ \text{H}_2 + \text{O}_2$
+Z splitting water into its components
+F electrolysis :: Twice as much hydrogen as oxygen.
+
+@ 13.6.13B Fusion
+A plasma = plasmas = ionized gas
+- gas = gases = hot gas :: Close. The gas is so hot that its atoms have come apart. That is a phase of its own.
+- liquid = solid = superfluid = Bose-Einstein condensate = supercritical fluid :: Fusion needs over 100 million kelvins. What does a gas turn into when it gets that hot?
+C It is a gas so hot that the electrons have come off the atoms. The Sun is made of it.
+Y A plasma is made of loose ions and electrons, so magnetic fields can hold it. A stellarator is a twisted ring of magnets that keeps the plasma away from the walls.
+Z confine what phase of matter
+
+@ 17.10.9T Neutrinos
+W A sterile neutrino is a guess: one that would feel only gravity. The oscillations are between the three known kinds.
+Y Baryons are made of three quarks. Neutrinos are leptons, with no quarks in them.
+Z Tachyons would go faster than light. Nobody has ever found one.
+C A particle without mass moves at the speed of light, and no time passes for it. Could it change on the way?
+Y Neutrinos change from one kind to another as they travel. To change, a particle needs time to pass for it, so it must be slower than light, and that means it has mass. The discovery won the Nobel Prize in 2015.
+Z when they discovered neutrino oscillations
+
+@ 17.10.9B Materials
+1 Stainless steel melts at about 1,400 to 1,450 degrees Celsius.
+2 Alumina is aluminum oxide, a ceramic held together by strong ionic bonds. It melts at about 2,070 degrees Celsius.
+3 Cast iron has about 3 to 4 percent carbon, which lowers its melting point to about 1,200 degrees Celsius.
+C Carbon lowers the melting point of iron, which is why iron with a lot of it is easy to cast. And one of the three is a ceramic.
+Y Cast iron holds the most carbon and melts first. Steel holds very little and melts later. Alumina is a ceramic, used to line furnaces.
+Z increasing order of melting point
+F melting :: Approximate melting points in degrees Celsius.
+
+@ 14.10.4T Superconductors
+W Piezoelectric crystals, such as quartz, make a voltage when they are squeezed.
+X It is the opposite: a superconductor pushes magnetic fields out.
+Y A superfluid is a liquid that flows without friction, such as helium below 2.2 kelvins. Niobium is a solid metal.
+C At 4 kelvins niobium is below its critical temperature. What happens to its electrical resistance?
+Y Below 9.3 kelvins the resistance of niobium drops to zero. The chamber then wastes almost no energy as heat, so the electron gun can run without a break.
+Z niobium cooled to 4 kelvins
+F superc :: Below 9.3 kelvins the resistance is gone.
+
+@ 14.10.4B Seeing atoms
+A hydrogen = H = hydrogen atoms = hydrogens = hydrogen atom
+- carbon = C = nitrogen = N = oxygen = O = sulfur = S :: That atom has enough electrons to show up with X-rays. Which atom has only one?
+- magnesium = Mg = iron = Fe = zinc = Zn = phosphorus = P :: Heavy atoms have many electrons, so X-rays see them best of all.
+~ deuterium = proton = protons = hydrogen-2 :: Right atom, but use the ordinary name of the element.
+C X-rays bounce off electrons. Which atom has the fewest?
+Y X-rays are scattered by electrons, so hydrogen, with only one, is almost invisible to them. Neutrons are scattered by the nucleus, and the hydrogen nucleus scatters them well.
+Z neutron-scattering methods directly detect
+F scatter :: How strongly each atom scatters X-rays and neutrons.
+
+@ 16.4.6T Photosynthesis
+A NADPH = NADPH2 = NADPH + H+
+- NADP+ = NADP :: That is the empty form, before it picks up electrons. A reducing agent has electrons to give.
+- NADH = NAD+ = NAD :: NADH does this job in respiration. In photosynthesis the carrier has one more letter, for a phosphate.
+- ATP = ADP :: ATP brings energy, not electrons. A reducing agent gives electrons.
+- FADH2 = FAD :: That carrier works in respiration.
+- oxygen = O2 = glucose = water = G3P = ferredoxin :: That is not the cofactor that carries electrons to the Calvin cycle.
+C It carries two electrons and a proton to the Calvin cycle. The empty form is NADP^+.
+Y In the light reactions NADP^+ picks up two electrons and a proton. The loaded carrier takes them to the Calvin cycle, where they turn carbon dioxide into sugar.
+S $\text{NADP}^+ + \text{H}^+ + 2e^- \to \text{NADPH}$
+Z reducing agent during carbon fixation
+
+@ 16.4.6B Refrigerators
+N 1.5 {30/(50-30)} also: 3/2 = 1 1/2
+- 0.6 {30/50} :: You divided by the heat that leaves. Divide by the work, which is the difference between the two heats.
+- 2.5 {50/(50-30)} :: That is for a heat pump, which is judged by the heat it delivers. A refrigerator is judged by the heat it takes out of the cold side.
+- 1.67 {50/30} :: Divide the heat taken out of the cold side by the work, 50 - 30.
+- 0.67 {(50-30)/30} :: Upside down. It is the heat removed divided by the work.
+- 20 {50-30} :: That is the work, in joules. Divide the heat removed by it.
+C Coefficient of performance is what you want divided by what you pay: heat removed ÷ work.
+Y Energy is conserved, so the 20 extra joules on the hot side must be the work that was put in. For each joule of work, the refrigerator moves 1.5 joules of heat.
+S $W = 50 - 30 = 20\ \text{J}$
+S $\text{COP} = \frac{30}{20} = 1.5$
+Z removes 30 Joules from a low-temperature reservoir
+F fridge :: 30 joules from the cold side and 20 joules of work make 50.
+
+@ 17.3.2T Forces
+W Gravity between two protons is far too weak, about 10^{36} times weaker than their electric push.
+X The electromagnetic force pushes protons apart. Something stronger has to hold them.
+Y The weak force changes one kind of quark into another, as in beta decay. It does not hold anything together.
+C It has to beat the electric push between the protons.
+Y The strong force is about a hundred times stronger than the electric push, but it reaches only as far as the nearest neighbours in the nucleus. That is why very large nuclei are unstable.
+Z force that holds nuclei together
+F forces :: Each force has its own carrier.
+
+@ 17.3.2B Fusion
+X A spallator shoots protons at a heavy metal to knock out neutrons. It is not shaped like a ring.
+Y A solenoid is a coil of wire wound along a straight line.
+Z Lawson has a criterion, not a device: how hot, how dense and how long a plasma must be held for fusion to pay off.
+C Toroidal means shaped like a doughnut. The name is short for a Russian phrase.
+Y A tokamak is a ring-shaped chamber. Strong magnets keep the hot plasma away from the walls.
+Z deployed in what toroidal
+F tokamak :: The plasma runs around the ring, and the magnets hold it off the walls.
+
+@ 17.8.16T Electricity
+A dielectric breakdown = electric breakdown = electrical breakdown = breakdown = dielectric failure
+- static electricity = static = electrostatic discharge = electric discharge = discharge = static discharge :: That is what builds up or flows. The question asks for the name of the failure of the insulator.
+- ionization = ionisation :: Ionization is what happens to the air molecules. The question asks for the name of the failure of the insulator.
+- short circuit = arcing = arc = spark = conduction :: That is what you see. The question asks for the name of the failure of the insulator.
+- superconductivity = photoelectric effect = induction = resistance :: Think about the insulator: a strong enough field makes it fail.
+~ avalanche breakdown = insulation breakdown = insulator breakdown = avalanche :: That is close to it. The usual name uses another word for an insulator.
+C Dielectric is another word for an insulator. What happens to it?
+Y Air is a good insulator until the electric field reaches about 3 million volts per meter. Then electrons are torn off the molecules, the air turns into a path of ions, and the current rushes through.
+Z insulator fails to impede the flow of current
+
+@ 17.8.16B Periodic table
+1 Tellurium is in group 16, under selenium.
+2 Selenium is in group 16, under sulfur.
+3 Arsenic is one column to the left, in group 15, under phosphorus.
+C The chalcogens are the column that starts with oxygen.
+Y Group 16 is oxygen, sulfur, selenium, tellurium and polonium. Each has six valence electrons, so it often gains two.
+Z elements that are chalcogens
+F group16 :: The chalcogens are group 16.
+
+@ 13.6.1T DNA replication
+A helicase = DNA helicase
+- DNA polymerase = polymerase :: Polymerase adds the new nucleotides. It comes in after the strands are apart.
+- primase :: Primase lays down the short RNA primer. The strands are already apart by then.
+- ligase = DNA ligase :: Ligase joins the pieces of the new strand at the end.
+- topoisomerase = gyrase = DNA gyrase :: That enzyme works ahead of the fork and takes out the extra twist. Another one opens the helix.
+- single-strand binding protein = single strand binding protein = SSB = nuclease :: Those proteins keep the strands apart. Another one pulls them apart.
+C It is named for the helix that it opens. Most enzymes end in -ase.
+Y Helicase runs along the DNA like the slider of a zipper and breaks the hydrogen bonds between the bases. It burns ATP to do it.
+Z unwinding the DNA double helix
+F okazaki helicase :: Helicase opens the fork.
+
+@ 13.6.1B Light
+A gamma ray = gamma = gamma rays = gamma-ray = gamma radiation
+- X-ray = X-rays = xray = x ray = x rays :: X-rays are close, but the Fermi telescope looks at light with even more energy.
+- ultraviolet = UV :: Go farther. The Fermi telescope looks at the light with the most energy of all.
+- infrared = IR = visible = visible light = optical :: That is the part for telescopes such as Webb and Hubble. Fermi looks at the light with the most energy.
+- radio = radio waves = microwave = microwaves :: That is the end with the least energy. Fermi looks at the other end.
+C It is the part with the shortest wavelengths and the most energy.
+Y The air stops gamma rays, so the telescope has to be in space. It sees pulsars, exploding stars and the jets of black holes.
+Z Fermi space telescope
+F spectrum gamma :: Gamma rays have the shortest wavelengths.
+
+@ 15.9.9T Chlorophyll
+A magnesium = Mg = magnesium ion = Mg2+
+- iron = Fe :: Iron sits in the middle of a very similar ring, the heme of hemoglobin. Chlorophyll has another metal.
+- manganese = Mn :: Manganese works close by, in the cluster that splits water. The ring of chlorophyll holds a metal from group 2.
+- copper = Cu = zinc = Zn = cobalt = Co = nickel = Ni :: That metal is found in other proteins or vitamins. Chlorophyll holds a metal from group 2.
+- calcium = Ca = potassium = sodium :: Right idea if you chose group 2, but go up one row.
+C It is in group 2, and it burns with a bright white light.
+Y A magnesium ion sits in the middle of a ring with four nitrogens. Put iron there instead and you have the heme of hemoglobin.
+Z reaction center in chlorophyll
+F porphyrin :: The magnesium is held by four nitrogens.
+
+@ 15.9.9B Nerves
+A acetylcholine = ACh
+- acetylcholinesterase = cholinesterase = AChE :: That is the enzyme that the agents block. Which neurotransmitter does this enzyme break down?
+- dopamine = serotonin = GABA = glutamate = norepinephrine = noradrenaline = epinephrine = adrenaline = glycine = histamine :: Nerve agents make muscles seize up. Which neurotransmitter tells a muscle to contract?
+~ choline :: Close. The full name has two parts.
+C It carries the signal from a nerve to a muscle.
+Y Nerve agents block the enzyme that clears this messenger away. It piles up, the muscles cannot relax, and breathing stops.
+Z breakdown of organophosphorus nerve agents
+
+@ 17.9.7T Units
+W That is a speed. The Hubble constant is a speed divided by a distance.
+Y It does have units: kilometers per second per megaparsec. The two lengths cancel, but the second stays.
+Z That is 1 over the Hubble constant, about 14 billion years: roughly the age of the universe.
+C It is a speed divided by a distance. Cancel the two lengths.
+Y The usual units are kilometers per second per megaparsec. Kilometers and megaparsecs are both lengths, so only one over seconds is left.
+S $\frac{\text{speed}}{\text{distance}} = \frac{\text{m/s}}{\text{m}} = \frac{1}{\text{s}}$
+Z units of the Hubble constant
+
+@ 17.9.7B Semiconductors
+W Boron has 3 valence electrons, one fewer than silicon. It leaves holes: p-type.
+Y Gallium has 3 valence electrons, one fewer than silicon. It leaves holes: p-type.
+Z Indium has 3 valence electrons, one fewer than silicon. It leaves holes: p-type.
+C The n stands for negative: extra electrons. Silicon has 4 valence electrons, so which atom has 5?
+Y Antimony is in group 15, under arsenic. Four of its five valence electrons bond with the silicon around it, and the fifth is free to carry current.
+Z n-type dopant
+F doping :: Four electrons make bonds, and the fifth is free.
+
+@ 12.2.3T Medical imaging
+A hydrogen = H = hydrogen-1 = hydrogen atoms = H-1
+- carbon = oxygen = nitrogen = sodium = phosphorus :: There is plenty of it in the body, but MRI listens for the nuclei of a lighter element.
+- iron = gadolinium = helium :: Gadolinium is sometimes injected to sharpen the picture, and helium cools the magnet. The signal comes from another element.
+- iodine = barium = technetium = fluorine :: That is used in other scans. MRI needs no added element.
+- water = fat :: Water and fat are where it is found. Which element in them gives the signal?
+~ proton = protons :: The right nucleus. Name the element.
+C Every water molecule has two atoms of it.
+Y The nucleus of a hydrogen atom acts like a tiny magnet. A radio pulse tips these magnets, and as they swing back they send out a signal. The body is mostly water and fat, so hydrogen is everywhere.
+Z measure the distribution of what element
+
+@ 12.2.3B Fuel cells
+1 Methane works in hot fuel cells, which turn it into hydrogen and carbon monoxide first.
+2 Hydrogen is the most common fuel. The only product is water.
+3 Carbon monoxide poisons the platinum in the cool fuel cells of cars, but the hot, solid-oxide kind burns it as fuel.
+C A fuel only has to give electrons to oxygen. And some fuel cells run at over 600 degrees Celsius.
+Y Any substance that oxygen can oxidize may be a fuel. Hot, solid-oxide fuel cells use hydrogen, carbon monoxide and even methane.
+Z could be used in a fuel cell
+F fuelcell :: The fuel gives up electrons on one side, and oxygen takes them on the other.
+
+@ 13.1.15T Photons
+N 4 {1600/400} u: photons = photon
+- 1/4 {400/1600} :: Upside down. The long-wavelength photons are the weak ones, so it takes more than one.
+- 2 {2} :: The energy of a photon goes with 1 over its wavelength. Four times the wavelength means a quarter of the energy.
+- 1200 {1600-400} :: That is a difference in nanometers. Compare the energies instead.
+- 16 {(1600/400)**2} :: The energy goes with 1 over the wavelength, not with its square.
+C The energy of a photon is hc/λ. How does a 1600-nanometer photon compare with a 400-nanometer one?
+Y Energy is conserved, so the photons that go in must carry at least as much energy as the one that comes out. Four times the wavelength means a quarter of the energy, so it takes four.
+S $\frac{E_{400}}{E_{1600}} = \frac{1600}{400} = 4$
+Z minimum number of 1600-nanometer photons
+F upconvert :: Four weak photons carry the energy of one strong photon.
+
+@ 13.1.15B Materials
+W The length of a tube says nothing about how well it carries a current.
+X Nanotubes are very strong, which helps in light, tough materials. Electronics needs something else.
+Z Flexible tubes help in bendable screens, but only because they already have the property you want.
+C What does every wire and every chip have to do?
+Y A nanotube is a rolled-up sheet of carbon hexagons, and its shared electrons can move along the tube, as in graphite. Some tubes conduct like metals and others are semiconductors, so they can be wires or switches.
+Z usefulness in electronics applications
+
+@ 16.4.18T Biofuels
+A lignin
+- cellulose :: Cellulose is the most abundant one. The question asks for the second, which is much harder to break down.
+- hemicellulose = hemi-cellulose = xylan :: Hemicellulose is made of sugars and comes apart easily. The one you want is not a sugar.
+- pectin = starch = glycogen = sucrose :: That is a carbohydrate. The one you want is not a sugar.
+- chitin = keratin = suberin = cutin = rubber :: That is not in wood in large amounts.
+C It glues the fibers of wood together and makes them stiff. Paper makers have to remove it.
+Y Lignin is a tangled network of aromatic rings with no regular pattern, so few enzymes can take it apart. It surrounds the cellulose that biofuel makers want.
+Z second-most-abundant polymer found in wood
+
+@ 16.4.18B Neutrons
+A moderator = moderators = neutron moderator
+- control rod = control rods = absorber = neutron absorber = neutron poison :: Those swallow neutrons. This material only slows them down.
+- coolant = shield = shielding = reflector = target :: That has another job. Which material slows the neutrons down?
+- water = graphite = heavy water = paraffin = beryllium = hydrogen :: That is an example. The question asks for the general term.
+- superconductor = scintillator = insulator = damper :: Think of a word for something that makes things less extreme.
+C The person who reads the questions in a Science Bowl match has the same title.
+Y A neutron loses the most speed when it hits a nucleus about as heavy as itself. That is why materials full of hydrogen, such as water, work so well.
+Z slowed down by passing them through
+
+@ 15.1.4T Photosynthesis
+A thylakoids = thylakoid
+- grana = granum :: A granum is a whole stack of these sacs. The question asks for the sac itself, and cyanobacteria do not stack them.
+- chloroplast = chloroplasts :: Cyanobacteria have no chloroplasts. Which sacs inside a chloroplast do the work?
+- stroma = lumen = cytoplasm :: That is a space, not a sac.
+- cristae = mitochondria = vacuole = vacuoles = vesicles = cisternae = Golgi :: Those have another job. Photosynthesis needs a membrane full of chlorophyll.
+~ thylakoid membrane = thylakoid membranes = lamellae = lamella :: Close. The membrane is the wall of the sac. The sac has a one-word name.
+C The stacks are called grana. What is a single sac called?
+Y The light reactions take place in the membrane of these flat sacs. In plants they are piled into grana inside a chloroplast. In cyanobacteria they lie in layers under the cell wall.
+Z perform photosynthesis in what flattened sacs
+F thylakoid :: Loose in a cyanobacterium, stacked in a plant's chloroplast.
+
+@ 15.1.4B Light
+W One nanometer is an X-ray.
+Y One millimeter is about where microwaves begin.
+Z One meter is a radio wave.
+C Red light ends at about 0.7 micrometers. Near-infrared comes right after it.
+Y Near-infrared runs from about 0.75 to 2.5 micrometers. Near means near the red end of visible light.
+Z Near-infrared light corresponds to
+F spectrum nir :: Near-infrared lies just past red.
+
+@ 14.9.2T Magnets
+W The lanthanoids give away their outer s electrons when they bond.
+X The p block is on the right side of the table. The lanthanoids are not in it.
+Y Partly filled d shells make magnets out of iron, cobalt and nickel. The lanthanoids are in another block.
+C The lanthanoids are the first of the two rows below the periodic table. Which block is that?
+Y The lanthanoids fill the 4f orbitals. There are seven of them, so many electrons can stay unpaired, and each unpaired electron is a tiny magnet. Neodymium magnets work this way.
+Z partially occupied shells
+F blocks :: The lanthanoids are the first row of the f block.
+
+@ 14.9.2B Splitting water
+1 Yes: four protons for every two water molecules.
+2 Yes: oxygen is what bubbles off.
+3 Hydrogen is made in the other half-reaction, at the other electrode.
+4 Heavy water is water with deuterium in it. No half-reaction makes it.
+C Oxidation means losing electrons. Write it out: 2 H_2O → ... + 4e^-.
+Y At the positive electrode, water gives up electrons and falls apart into oxygen and protons. The protons and electrons meet at the other electrode and make the hydrogen.
+S $2\ \text{H}_2\text{O} \to \text{O}_2 + 4\ \text{H}^+ + 4e^-$
+Z products of the water oxidation half-reaction
+F electrolysis oxidation :: Water is oxidized at the positive electrode.
+
+@ 15.13.11T Catalysts
+A activation energy = activation = energy of activation = Ea = activation barrier
+- free energy = Gibbs free energy = Gibbs energy = enthalpy = heat of reaction = reaction energy :: A catalyst does not change where the reaction starts or ends, so that stays the same.
+- kinetic energy = thermal energy = heat :: Temperature changes that. A catalyst changes the path.
+- potential energy = chemical energy = bond energy = internal energy :: The whole diagram shows potential energy. Which part of it does a catalyst lower?
+~ transition state energy = transition state = energy barrier = energy of the transition state :: You have the right place on the diagram. What is the climb up to it called?
+C It is the height of the hill between reactants and products.
+Y A catalyst opens a new path with a lower hill, so more collisions have enough energy to get over it. The start and the end stay where they were.
+Z on a reaction coordinate
+F catalyst :: A lower hill between the same start and end.
+
+@ 15.13.11B Nuclear medicine
+W The liver has no hydroxyapatite to hold the radium.
+X A tumor in the brain has no hydroxyapatite to hold the radium.
+Y The thyroid collects iodine, so radioactive iodine is used there.
+C Hydroxyapatite is a mineral of calcium. Where does the body keep its calcium?
+Y Bone is made of hydroxyapatite, a calcium phosphate. Radium is in group 2, below calcium, so the body builds it into bone, where its alpha particles kill the tumor cells around it.
+Z radium concentrates in hydroxyapatite
+
+@ 17.5.12T Isotopes
+A neutrons = neutron
+- protons = proton :: All hydrogen has one proton. With another number it would be another element.
+- electrons = electron :: Both have one electron. What is different inside the nucleus?
+- quarks = nucleons :: The question asks which kind of particle in the nucleus. One kind is the same in both.
+C Isotopes are the same element with different masses. What adds mass but no charge?
+Y Deuterium has one neutron and tritium has two. Each has one proton and one electron, so their chemistry is almost the same.
+Z differ only in their number of what subatomic particle
+F hisotopes :: One proton each, and 0, 1 or 2 neutrons.
+
+@ 17.5.12B Nuclear reactors
+W The coolant carries the heat away. Some reactors dissolve a little boron in it, but it is still the water that cools.
+Y A neutron source gives off neutrons. Boron swallows them.
+Z Boron is a poor conductor of electricity.
+C Boron-10 is very good at swallowing neutrons. Which part needs that?
+Y The control rods slide in between the fuel rods and soak up neutrons, which slows the chain reaction. Pull them out and it speeds up.
+S ${}^{10}_{5}\text{B} + {}^{1}_{0}\text{n} \to {}^{7}_{3}\text{Li} + {}^{4}_{2}\text{He}$
+Z boron is also used in what component
+
+@ 15.10.15T Nuclear reactors
+A Cherenkov radiation = Cherenkov effect = Cherenkov = Cherenkov light = Cerenkov radiation = Cerenkov = Vavilov-Cherenkov radiation = Cherenkov glow
+- fluorescence = phosphorescence = luminescence = radioluminescence = chemiluminescence :: In fluorescence, a molecule soaks up light and gives it back. This glow comes from fast electrons in the water.
+- bremsstrahlung = braking radiation :: That is the X-rays given off when electrons are stopped suddenly. This glow comes from electrons that outrun light.
+- blackbody radiation = black body radiation = thermal radiation = incandescence :: The water is not hot enough to glow. The light comes from fast electrons.
+- photoelectric effect = Compton scattering = ionization = radioactivity = gamma radiation = nuclear fission = fission :: That does not make the blue light. Something in the water goes faster than light does there.
+C It is light's version of a sonic boom, and it is named for a Russian physicist.
+Y Light travels through water at only three quarters of its top speed. Electrons from the reactor go faster than that, and their light piles up into a cone, like the shock wave of a supersonic plane.
+Z blue glow emanating from the core
+F cherenkov :: The electron outruns its own light, and the waves pile up in a cone.
+
+@ 15.10.15B Oxidation states
+N 5 {-(2*2+3*-3)} also: V
+- -5 {-5} :: Check the sign: two zincs give +4, three nitrides give -9, and the total has to be zero.
+- 3 {3} :: Antimony can be +3, but here it has to balance -9 + 4.
+- 9 {9} :: That balances the nitrides alone. The two zincs already give +4.
+- -3 {-3} :: Nitrogen is the one at -3. Antimony has to be positive to balance it.
+- 2 {2} :: That is zinc. Antimony makes up the rest.
+C Zinc is always +2 and nitride is -3. The total has to be zero.
+Y Two zincs give +4 and three nitrides give -9, so antimony has to add +5.
+S $2(+2) + x + 3(-3) = 0$, so $x = +5$
+Z oxidation state on the antimony
+
+@ 14.7.18T Batteries
+W The cathode is the other electrode, usually an oxide with cobalt or iron. Graphite is the cathode only while the battery charges.
+Y A catholyte is the liquid next to the cathode.
+Z A bipolar plate joins one cell to the next in a fuel cell.
+C In discharge, the lithium stored in the graphite gives up its electrons. What is losing electrons called, and where does it happen?
+Y Oxidation happens at the anode. In discharge, lithium in the graphite loses electrons. They go around through the circuit, and the lithium ions go through the electrolyte.
+S $\text{LiC}_6 \to \text{C}_6 + \text{Li}^+ + e^-$
+Z graphite electrode during battery discharge
+F liion :: In discharge, ions and electrons both leave the graphite, by different roads.
+
+@ 14.7.18B Nuclear decay
+A neutrino = antineutrino = electron antineutrino = electron neutrino = neutrinos = antineutrinos = anti-neutrino = anti neutrino
+- electron = beta particle = beta = electrons = positron :: Both kinds of decay give off electrons. What else does ordinary beta decay give off?
+- gamma ray = gamma = photon = alpha particle = alpha :: That is not part of beta decay itself.
+- neutron = proton = W boson :: The neutron turns into a proton in both kinds. What is missing from the special kind?
+C It has no charge and almost no mass, and it was found only in 1956.
+Y Each ordinary beta decay gives off an electron and an antineutrino. In the special kind, never seen so far, the two antineutrinos would cancel each other. That would show that the neutrino is its own antiparticle.
+S $\text{n} \to \text{p} + e^- + \bar{\nu}$
+Z double beta decay does not
+
+@ 15.1.16T Quarks
+A neutron = neutrons
+- proton = protons :: The proton is the other way around: two up quarks and one down quark.
+- electron = electrons = neutrino = muon :: That is a lepton, and it is not made of quarks.
+- pion = meson = kaon = pi meson :: A meson has only two quarks. This particle has three.
+C Up quarks have a charge of +2/3 and down quarks -1/3. Add them up.
+Y Two downs and one up add up to a charge of zero, and the common particle with three quarks and no charge is the neutron.
+S $-\frac{1}{3} - \frac{1}{3} + \frac{2}{3} = 0$
+Z two down quarks and one up quark
+F quarks :: Up is +2/3 and down is -1/3.
+
+@ 15.1.16B Fiber optics
+A total internal reflection = TIR
+- refraction = Snell's law = law of refraction :: Refraction is bending at a surface. Here the light must not get out at all.
+- reflection = law of reflection :: Partly right. An ordinary reflection lets some light through. The full name says that none gets out.
+- diffraction = interference = dispersion = polarization = diffusion :: That would not keep the light inside.
+- critical angle :: The critical angle is where it starts. What is the effect called?
+~ internal reflection = total reflection :: One word of the full name is missing.
+C The name has three words: all of the light, on the inside, bounces.
+Y Light in the glass hits the wall at such a low angle that it cannot get out, so all of it bounces back in. This works only because light is slower in the core than in the coating around it.
+S $\sin\theta_\text{critical} = \frac{n_\text{coating}}{n_\text{core}}$
+Z light will remain within a fiber-optic cable
+F fiber :: Past the critical angle, all of the light stays inside.
+
+@ 14.7.3T Fusion
+M deuterium = hydrogen-2 = H-2 = D = heavy hydrogen = 2H ; tritium = hydrogen-3 = H-3 = T = 3H
+- protium = hydrogen-1 = hydrogen = H-1 :: Ordinary hydrogen fuses in the Sun, but far too slowly for a reactor. Use the two heavier isotopes.
+- helium = helium-4 = helium-3 = lithium = uranium = uranium-235 = plutonium :: The question asks for isotopes of hydrogen.
+C One has one neutron and the other has two.
+Y This pair fuses at the lowest temperature, about 100 million kelvins. The products are helium and a fast neutron that carries most of the energy.
+S ${}^{2}_{1}\text{H} + {}^{3}_{1}\text{H} \to {}^{4}_{2}\text{He} + {}^{1}_{0}\text{n}$
+Z isotopes of hydrogen
+F fusion :: Deuterium and tritium make helium and a fast neutron.
+
+@ 14.7.3B Biofuels
+A biodiesel = diesel = bio-diesel = bio diesel = biodiesel fuel
+- ethanol = bioethanol = alcohol = methanol = butanol :: Those are alcohols, made by fermenting sugar or corn. The question asks for esters made from oil or fat.
+- biogas = methane = natural gas :: Biogas is methane from rotting waste. The question asks for esters made from oil or fat.
+- vegetable oil = biomass = lipids = triglycerides = fats :: That is the starting material. What is the fuel called?
+- kerosene = gasoline = petroleum = jet fuel = biogasoline = coal :: Trucks and buses burn it, but not that one.
+~ fatty acid methyl esters = FAME = methyl esters = green diesel = renewable diesel :: That is the chemical name or a close relative. The fuel has a simpler name.
+C Trucks and buses can burn it, because their engines have no spark plugs.
+Y Oil or fat reacts with methanol, and each fat molecule gives three long-chain esters and one glycerol. The esters burn in an ordinary diesel engine.
+Z class of biofuel is made from vegetable oil or animal fat
+
+@ 17.7.8T Quarks
+W A quark is never found on its own.
+X Two make a meson: a quark and an antiquark.
+Z Four make a tetraquark, the rare particle in the question.
+C Protons and neutrons are baryons. What are they made of?
+Y A baryon is made of three quarks. The proton is up, up, down, and the neutron is up, down, down.
+Z does a baryon have
+F quarks :: The proton and the neutron are baryons: three quarks each.
+
+@ 17.7.8B Pressure
+W One hundred atmospheres is the pressure about 1 kilometer down in the ocean.
+X One thousand atmospheres is about the pressure at the bottom of the deepest ocean trench.
+Z A billion atmospheres is far more than at the centre of Jupiter.
+C One atmosphere is about 10^5 pascals, and giga is 10^9.
+Y 120 gigapascals is 1.2 × 10^{11} pascals, and dividing by 10^5 leaves about a million. That is close to the pressure at the bottom of Earth's mantle.
+S $\frac{120 \times 10^9\ \text{Pa}}{1.0 \times 10^5\ \text{Pa/atm}} = 1.2 \times 10^6\ \text{atm}$
+Z number of atmospheres
+
+@ 13.17.6T Nuclear decay
+M beta = beta decay = beta minus = beta minus decay = beta-minus = beta particle ; alpha = alpha decay = alpha particle
+- gamma = gamma decay = gamma ray :: Gamma decay changes neither the mass number nor the atomic number.
+- positron = positron emission = electron capture = beta plus :: Those lower the atomic number. Here one of the steps has to raise it.
+- neutron = neutron emission = proton emission = fission = spontaneous fission :: The mass number drops by exactly 4. Which particle has a mass number of 4?
+C The mass number drops by 4, from 227 to 223. That is one decay. But then the atomic number, 89 - 2, is one too low for radium, 88.
+Y An alpha takes away 4 of mass and 2 of charge. That would make 87, so a beta decay has to add 1, and 88 is radium.
+S ${}^{227}_{89}\text{Ac} \to {}^{227}_{90}\text{Th} + {}^{0}_{-1}\beta$
+S ${}^{227}_{90}\text{Th} \to {}^{223}_{88}\text{Ra} + {}^{4}_{2}\text{He}$
+Z What two types of decay
+F decaymap :: Beta goes one step right. Alpha goes two left and four down.
+
+@ 13.17.6B Microscopes
+A cryoelectron microscopy = cryo-electron microscopy = cryo-EM = cryo EM = cryo = cryogenic electron microscopy = cryoEM = cryogenic = cryo electron microscopy
+- scanning electron microscopy = SEM = scanning = scanning electron :: That scans the surface of a coated sample. The question asks for the kind named after the cold.
+- transmission electron microscopy = TEM = transmission = transmission electron :: This is a kind of transmission microscopy. The question asks for the name that tells you the sample is frozen.
+- X-ray crystallography = X-ray diffraction = electron diffraction :: That is not microscopy. Read the end of the question again.
+- scanning tunneling microscopy = STM = atomic force microscopy = AFM = fluorescence microscopy = confocal microscopy = light microscopy :: That does not use a beam of electrons through a frozen sample.
+~ freeze-fracture = freeze fracture = freezing = frozen electron microscopy :: Freezing is the right idea. The name starts with the Greek word for cold.
+C The first part of the name is Greek for icy cold.
+Y Water that is frozen fast enough turns to glass instead of crystals, so it does not tear the molecules. The method won the Nobel Prize in Chemistry in 2017.
+Z form vitreous ice
+
+@ 15.2.12T Surfaces
+A adsorption = physical adsorption
+- absorption = absorb :: One letter off, and it matters. In absorption the gas goes into the inside, like water into a sponge. Here it stays on the surface.
+- adhesion = cohesion = sticking :: Adhesion is about two materials sticking together. There is a special word for gas molecules on a solid.
+- deposition = condensation = sublimation = desublimation :: That is a change of phase. Here the gas molecules only stick to the surface.
+- diffusion = effusion = filtration = osmosis = catalysis :: That is about moving through something. Here the gas molecules stay on the surface.
+- desorption :: That is the reverse, when the molecules let go.
+~ chemisorption = physisorption = sorption = surface adsorption :: That is a close relative. The general word is expected.
+C One letter is different from the word for what a sponge does.
+Y Adsorption is on the surface, and absorption is into the inside. A material full of tiny holes has a huge surface, so it can hold a lot of gas.
+Z adhere to the surface of a solid
+F adsorb :: On the surface, or into the inside.
+
+@ 15.2.12B Bases
+W A pK_b of 1 would be close to a strong base.
+Y A pK_b of 7 is for a base almost a thousand times weaker.
+Z A pK_b of 10 is for a very weak base, such as aniline.
+C Ammonia has a pK_b of about 4.7. Trimethylamine is ammonia with three methyl groups.
+Y Trimethylamine is a weak base with a pK_b of about 4.2, a little stronger than ammonia, because methyl groups push electrons toward the nitrogen. It gives fish its smell.
+S $\text{p}K_b = 14.0 - \text{p}K_a = 14.0 - 9.8 = 4.2$
+Z physical properties of trimethylamine

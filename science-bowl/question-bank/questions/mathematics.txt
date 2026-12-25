@@ -1,0 +1,546 @@
+@ 17.1.5T Conic sections
+X A line goes on forever and closes nothing in.
+Y A hyperbola has two branches, and both open out forever.
+Z A parabola is open on one side and never closes.
+C Which of the four is a closed loop?
+Y An ellipse is the only closed curve here. Its area is π times half of its length times half of its width, and a circle is the special case where both are equal.
+Z encloses a region of finite area
+F conics :: Only the ellipse closes up.
+
+@ 17.1.5B Divisibility
+N 3555 {[...Array(9000).keys()].map(i => i + 1000).find(n => n % 9 === 0 && String(n).split('5').length === 4)}
+- 5553 = 5535 = 5355 {5553} :: The digits are right. Put the smallest one first.
+- 1555 {1555} :: These digits add up to 16. For 9, the sum has to be a multiple of 9.
+- 5550 = 5055 {5550} :: That is divisible by 3, not by 9: its digits add up to 15.
+C A number is divisible by 9 when its digits add up to a multiple of 9. Three 5's make 15 already.
+Y The digits must add up to 18, since 27 would need a digit of 12. So the fourth digit is 3, and the smallest number puts it first.
+S $5 + 5 + 5 + d = 18$, so $d = 3$
+Z divisible by 9
+
+@ 17.11.9T Derivatives
+N 1/37 {1/(1+6**2)}
+- 1/36 {1/6**2} :: The formula is 1 over 1 plus x squared. The 1 is missing.
+- 1/7 {1/(1+6)} :: Square the 6 first.
+- 37 {1+6**2} :: That is the bottom of the fraction. The derivative is 1 over it.
+- -1/37 {-1/(1+6**2)} :: The minus sign belongs to arccotangent. Arctangent always rises.
+C The derivative of arctan x is 1 over (1 + x^2).
+Y Arctangent climbs steeply at zero and then flattens out, so its slope at 6 is small. It is one to know by heart.
+S $\frac{d}{dx}\arctan x = \frac{1}{1 + x^2} = \frac{1}{1 + 36} = \frac{1}{37}$
+Z derivative with respect to x of arctangent x
+
+@ 17.11.9B Polynomials
+N 24 {2*new Set([1,2,3,4,6,12].flatMap(p => [1,2,4,8].map(q => p/q))).size}
+- 12 {new Set([1,2,3,4,6,12].flatMap(p => [1,2,4,8].map(q => p/q))).size} :: Each one can be positive or negative, so double it.
+- 48 {2*6*4} :: Many of those fractions are the same number, such as 2/2 and 4/4. Reduce them before you count.
+- 20 {20} :: List them in order: the whole numbers, then halves, quarters and eighths in lowest terms. Then double.
+C Each candidate is a factor of 12 over a factor of 8. List them in lowest terms and count both signs.
+Y The top divides the last coefficient, 12, and the bottom divides the first, 8. In lowest terms there are 12 different fractions, and each can be positive or negative.
+S $1, 2, 3, 4, 6, 12, \frac{1}{2}, \frac{3}{2}, \frac{1}{4}, \frac{3}{4}, \frac{1}{8}, \frac{3}{8}$ make 12
+S $12 \times 2 = 24$
+Z possible rational roots
+
+@ 15.3.8T Counting
+N 21 {7*6/2}
+- 42 {7*6} :: That counts every pair twice. Red with blue and blue with red are the same two marbles.
+- 49 {7*7} :: The same marble cannot be drawn twice, and the order does not matter.
+- 14 {7*2} :: Each of the 7 marbles can go with 6 others. Then ask whether the order matters.
+- 28 {7*8/2} :: The second marble is one of the 6 that are left, not 7 + 1.
+C There are 7 choices for one marble and 6 for the other. Does the order matter?
+Y Both marbles are drawn at once, so the order does not matter: a combination, 7 choose 2.
+S $\frac{7 \times 6}{2} = 21$
+Z drawn simultaneously
+
+@ 15.3.8B Number patterns
+N 3 {Number(7n**99n % 10n)}
+- 7 {7} :: The units digits repeat every four powers: 7, 9, 3, 1. Where in the cycle is 99?
+- 9 {9} :: 99 is one more step along: it leaves 3 when divided by 4.
+- 1 {1} :: 7 to the 100th ends in 1, because 100 is a multiple of 4. The 99th is one step before.
+C The units digits of the powers of 7 repeat: 7, 9, 3, 1.
+Y Only the last digit matters at each step, so the pattern repeats every four powers. 99 is three past a multiple of four, so take the third digit in the cycle.
+S $99 = 4 \times 24 + 3$, and the third digit of $7, 9, 3, 1$ is $3$
+Z units digit of 7
+F cycle7 :: The units digits of the powers of 7 go around in a circle of four.
+
+@ 12.5.17T Coordinate geometry
+N 4√2 {Math.hypot(4-0, 9-5)}
+- 8 {(4-0)+(9-5)} :: That is the distance along the two sides. The straight line is shorter.
+- 32 {4**2+4**2} :: That is the square of the distance. Take the square root.
+- 4 {4} :: That is how far apart they are in one direction. They differ by 4 in x and by 4 in y.
+C The points differ by 4 across and 4 up. Use the Pythagorean theorem.
+Y The two points are opposite corners of a square with a side of 4, so the distance is the diagonal, 4 times root two.
+S $\sqrt{(4-0)^2 + (9-5)^2} = \sqrt{32} = 4\sqrt{2}$
+Z distance between the points
+
+@ 12.5.17B Areas
+N 2/3 {(5**2-3**2)/(7**2-5**2)}
+- 1 {(5-3)/(7-5)} :: The two rings are equally wide, but the outer one is longer all the way around.
+- 3/2 {(7**2-5**2)/(5**2-3**2)} :: Upside down. The question asks for the smaller ring over the larger one.
+- 25/49 {25/49} :: Those are whole circles. A ring is a circle with the inner circle cut out.
+- 5/7 {5/7} :: Those are the radii. Areas go with the squares of the radii.
+C The area of a ring is the outer circle minus the inner circle.
+Y Areas go with the square of the radius. The π cancels in the ratio.
+S Smaller ring: $25\pi - 9\pi = 16\pi$
+S Larger ring: $49\pi - 25\pi = 24\pi$
+S $\frac{16\pi}{24\pi} = \frac{2}{3}$
+Z the area of the smaller annulus
+F rings :: Equal widths, but not equal areas.
+
+@ 14.13.18T Sets
+N 5 {37+28-60} u: students = student
+- 65 {37+28} :: That counts everyone who is in both clubs twice. There are only 60 students.
+- 23 {60-37} :: That is how many are in the chess club only.
+- 32 {60-28} :: That is how many are in the science club only.
+- 9 {37-28} :: The difference between the clubs does not say who is in both. Add them and compare with 60.
+C 37 + 28 is more than 60. Who was counted twice?
+Y Adding the two clubs counts the students in both of them twice. The extra over 60 is exactly how many there are.
+S $37 + 28 - 60 = 5$
+Z how many are in both
+F venn :: The overlap was counted twice.
+
+@ 14.13.18B Rational functions
+E y = 2x-6
+- 2x :: That is only the first step of the division. Carry on until the remainder is a plain number.
+- 2x+6 :: Check the sign: 2x times 3 is 6x, and it is subtracted.
+- 2x-5 :: The -5 is part of the top of the fraction. Do the long division.
+- 2 :: A horizontal asymptote needs the same degree on the top and the bottom. Here the top is one degree higher.
+C Divide 2x^2 - 5 by x + 3. The asymptote is the quotient. Forget the remainder.
+Y Far from the origin, the remainder over x + 3 shrinks to zero, so the curve hugs the line given by the quotient.
+S $\frac{2x^2 - 5}{x + 3} = 2x - 6 + \frac{13}{x + 3}$
+Z oblique asymptote
+F oblique :: The curve hugs the line y = 2x - 6.
+
+@ 15.8.5T Factors
+N 15 {(function g(a, b) { return b ? g(b, a % b) : a; })(60, 285)}
+- 5 {5} :: 5 divides both, but 3 divides both as well. Multiply them.
+- 3 {3} :: 3 divides both, but 5 divides both as well. Multiply them.
+- 1140 {60*285/15} :: That is the least common multiple. The greatest common factor divides both numbers.
+- 30 {30} :: 30 does not divide 285, which is odd.
+C Write each number as a product of primes. Which primes do they share?
+Y Take every prime that the two numbers share. 60 and 285 share one 3 and one 5.
+S $60 = 2^2 \times 3 \times 5, \quad 285 = 3 \times 5 \times 19$
+S $3 \times 5 = 15$
+Z greatest common factor
+
+@ 15.8.5B Percentages
+N 175 {112/0.8**2} u: jellybeans = jelly beans = jellybean
+- 156.8 {112*1.4} :: That adds back 40 percent of what is left. Each 20 percent was taken from a larger number.
+- 186.67 {112/0.6} :: Two days of 20 percent are not 40 percent. The second day's 20 percent comes from a smaller jar.
+- 161.28 {112*1.2**2} :: Undoing a loss of 20 percent is not adding 20 percent. If 80 percent is left, divide by 0.8.
+- 140 {112/0.8} :: That is the end of the first day. Go back one more day.
+C Each day 80 percent is left. Divide by 0.8 once for each day.
+Y Eating 20 percent leaves 80 percent, so each day multiplies the number by 0.8. To go back in time, divide by 0.8 twice.
+S $\frac{112}{0.8} = 140$, and $\frac{140}{0.8} = 175$
+Z eats 20% of the jellybeans left in a jar
+F beans :: Each day leaves 80 percent of the day before.
+
+@ 12.4.23T Absolute value
+M -2 {3-5} ; 8 {3+5}
+- 2 :: Check it: 2 - 3 is -1, and its absolute value is 1, not 5.
+- -8 :: Check it: -8 - 3 is -11, and its absolute value is 11, not 5.
+C The distance from x to 3 is 5. There are two such places on the number line.
+Y An absolute value of 5 means the inside is 5 or -5, so there are two equations to solve.
+S $x - 3 = 5$ gives $x = 8$
+S $x - 3 = -5$ gives $x = -2$
+Z absolute value
+F abs :: Two points are 5 away from 3.
+
+@ 12.4.23B Derivatives
+N 12 {2*5+2}
+- 39 {5**2+2*5+4} :: That is the value of the simplified function at 5. Now take its derivative first.
+- 75 {3*5**2} :: That divides the derivative of the top by the derivative of the bottom. That rule is for limits, not for derivatives.
+- 10 {2*5} :: The derivative of 2x is 2. Add it.
+C x^3 - 8 is a difference of cubes. Divide first, and the derivative becomes easy.
+Y The top has x - 2 as a factor, so the fraction is a plain quadratic. The quotient rule gives the same answer with much more work.
+S $\frac{x^3 - 8}{x - 2} = x^2 + 2x + 4$
+S The derivative is $2x + 2 = 2(5) + 2 = 12$
+Z derivative evaluated at x = 5
+
+@ 17.7.3T Triangles
+N 68 {8*17/2}
+- 136 {8*17} :: That is a rectangle. A triangle is half of it.
+- 60 {8*15/2} :: That is the right triangle with 17 as its longest side. The two given sides can meet at the right angle instead.
+- 25 {8+17} :: Those are the sides added up. The area is half the product when they meet at a right angle.
+C Fix the side of 17 as the base. At what angle should the side of 8 stand to be as tall as possible?
+Y With 17 as the base, the height is largest when the side of 8 stands straight up. So the largest triangle has a right angle between the two sides.
+S $\frac{1}{2} \times 17 \times 8 = 68$
+Z largest possible area of the triangle
+
+@ 17.7.3B Algebra
+N 216 {(96/16)**3}
+- 6 {96/16} :: That is the side of the cube. The question asks for its volume.
+- 120 {216-96} :: That is the volume of the new solid.
+- 36 {6*6} :: That is the area of one face. The question asks for the volume.
+- 96 {96} :: That is how much smaller the new solid is.
+C Call the side x. The new volume is x(x + 4)(x - 4).
+Y (x + 4)(x - 4) is x^2 - 16, so the new solid is smaller by 16x. That difference is 96.
+S $x(x+4)(x-4) = x^3 - 16x$
+S $16x = 96$, so $x = 6$ and $x^3 = 216$
+Z volume 96 less than that of the original cube
+
+@ 12.12.5T Lines
+W The left side is the same, so the slope is the same: that line is parallel.
+X This line has slope -4/5. The sign changed, but the slope was not turned over.
+Y This line has slope 5/4. It was turned over, but the sign did not change.
+C The given line has slope 4/5. Turn it over and change its sign.
+Y Perpendicular slopes multiply to -1. The given line has slope 4/5, so a perpendicular one has slope -5/4.
+S $4x - 5y = 20$ has slope $\frac{4}{5}$, and $5x + 4y = 40$ has slope $-\frac{5}{4}$
+Z perpendicular to the line
+
+@ 12.12.5B Triangles
+N 12√30 {Math.sqrt(20*(20-17)*(20-12)*(20-11))}
+- 66 {12*11/2} :: That needs a right angle between 11 and 12. But 121 + 144 is 265, not 289.
+- 4320 {20*3*8*9} :: Take the square root of that.
+- 40 {17+12+11} :: That is the perimeter. Half of it goes into Heron's formula.
+C All three sides are known, so use Heron's formula. Start with half of the perimeter.
+Y Heron's formula gives the area from the three sides alone. Here s is half of the perimeter.
+S $s = \frac{17 + 12 + 11}{2} = 20$
+S $\sqrt{20 \times 3 \times 8 \times 9} = \sqrt{4320} = \sqrt{144 \times 30} = 12\sqrt{30}$
+Z sides of length 17, 12, and 11
+
+@ 15.6.17T Sequences
+N 6 {(39-15)/(8-4)}
+- 24 {39-15} :: That is the whole change from the fourth term to the eighth. It is made of several equal steps.
+- 4.8 {(39-15)/5} :: From the fourth term to the eighth there are 4 steps, not 5.
+- 3 {(39-15)/8} :: Count the steps from the fourth term to the eighth: there are 4.
+C How many steps lead from the fourth term to the eighth?
+Y In an arithmetic sequence every step adds the same number. From the fourth term to the eighth there are four steps.
+S $\frac{39 - 15}{8 - 4} = \frac{24}{4} = 6$
+Z fourth term 15 and eighth term 39
+
+@ 15.6.17B Circles
+MO √31 {Math.sqrt(16+81-66)} ; 4 {8/2} ; -9 {-18/2} vars: radius x y
+- 31 :: That is the radius squared. Take the square root.
+- -4 :: The equation has (x - 4)^2, so the centre is at positive 4.
+- 9 :: The equation has (y + 9)^2, so the centre is at negative 9.
+- √66 = 66 :: Complete the squares first: add 16 and 81 to both sides.
+C Complete the square for x and for y: half of -8, squared, and half of 18, squared.
+Y Completing the square turns the equation into the standard form of a circle. The signs of the centre are the opposite of the signs in the brackets.
+S $(x^2 - 8x + 16) + (y^2 + 18y + 81) = -66 + 16 + 81$
+S $(x - 4)^2 + (y + 9)^2 = 31$
+Z radius and the coordinates of the center
+
+@ 12.3.14T Trigonometry
+W Cosine is even: the cosine of -x equals the cosine of x.
+X Cosine never settles down. It keeps swinging between -1 and 1, so it has no horizontal asymptote.
+Z The graph is smooth at zero, with a slope of 0.
+C Sketch the graph. How far is it from one peak to the next?
+Y The graph repeats every 2π. It is also even, smooth everywhere and never levels off, which rules out the other three.
+Z cosine of x
+F cosine :: From one peak to the next is 2π.
+
+@ 12.3.14B Complex numbers
+E -2+2i
+- -2+6i :: Check the cube: i^3 is -i, not i.
+- -4+2i :: Check the fourth power: i^4 is 1, not -1.
+- 4+2i :: Check the square: i^2 is -1, not 1.
+- 2+2i :: Check the plain numbers: -3 and 1 make -2.
+C The powers of i go around: i, -1, -i, 1.
+Y Replace each power of i, then collect the plain numbers and the i's.
+S $4i + 3(-1) + 2(-i) + 1 = -2 + 2i$
+Z expression involving the complex number i
+
+@ 12.7.19T Limits
+N 7 {Math.abs(3*3-2)}
+- -7 {-7} :: An absolute value is never negative.
+- 11 {3*3+2} :: Inside the bars it is 3x minus 2.
+- 1 {3-2} :: Multiply 3 by x first: 3 times 3.
+C The function has no gap or jump at 3, so just put 3 in.
+Y A continuous function has no surprises: its limit is its value. An absolute value of a line is continuous everywhere.
+S $|3(3) - 2| = |7| = 7$
+Z limit as x approaches 3
+
+@ 12.7.19B Transformations
+1 A rotation moves the whole figure as one piece, so all distances stay the same.
+2 Points on one line stay on one line.
+3 The line now points in another direction, so its slope is different.
+4 The figure is not bent or stretched, so all angles stay the same.
+C Turn a triangle by 90 degrees in your head. What is different about it?
+Y A rotation keeps size and shape, so distances, straight lines and angle measures are kept. Only directions change, and a slope is a direction.
+Z preserved under a rotation
+F rotate :: Same size and shape, new directions.
+
+@ 16.7.9T Factors
+N 320 {[...Array(1600).keys()].map(i => i + 1).filter(d => 1600 % d === 0).reverse()[3]}
+- 400 {1600/4} :: That is the third largest. Count 1600 itself as the first.
+- 200 {1600/8} :: One is missing in between: 5 divides 1600.
+- 5 {5} :: That is the fourth smallest factor. Divide 1600 by it.
+- 4 {4} :: Look for the largest factors: divide 1600 by its smallest ones.
+C The largest factors are 1600 divided by the smallest ones: 1, 2, 4 and then?
+Y Factors come in pairs that multiply to 1600. The fourth smallest is 5, so the fourth largest is 1600 ÷ 5.
+S $1600, \quad 800, \quad 400, \quad \frac{1600}{5} = 320$
+Z 4th-largest integer factor of 1600
+
+@ 16.7.9B Circles
+N 25/3 {25/3}
+- 25/4 {25/4} :: That is where the line crosses the x-axis.
+- -7/3 {3-(4/3)*4} :: The slope is -4/3, not 4/3. The line goes down to the right.
+- 6 {3+(3/4)*4} :: The slope is -4/3, not -3/4. The radius has slope 3/4: turn it over and change the sign.
+- 5 {5} :: That is where the circle crosses the y-axis. The tangent line passes above it.
+C The tangent is at right angles to the radius, and the radius to (4, 3) has slope 3/4.
+Y The radius has slope 3/4, so the tangent has slope -4/3. Follow it back from (4, 3) to x = 0.
+S $y = 3 - \frac{4}{3}(x - 4)$
+S At $x = 0$: $y = 3 + \frac{16}{3} = \frac{25}{3}$
+Z tangent to the circle
+F tangent :: The tangent is at right angles to the radius.
+
+@ 12.10.8T Integrals
+X The power is right, but the minus sign is gone.
+Y That goes the other way: it is the antiderivative of -8x^3.
+Z That goes the other way, and the sign is wrong too.
+C If -8x^3 is an antiderivative of the function, then the function is the derivative of -8x^3.
+Y Read it slowly: -8x^3 is the antiderivative, so the answer is its derivative.
+S $\frac{d}{dx}(-8x^3) = -24x^2$
+Z as an antiderivative
+
+@ 12.10.8B Trigonometry
+MO -15/17 {-15/Math.hypot(8,15)} ; 15/8 {-15/-8} also: 1 7/8 vars: sine tangent
+- 15/17 :: The point is below the x-axis, so y is negative, and so is the sine.
+- -15/8 :: Tangent is y over x. A negative over a negative is positive.
+- -8/17 = 8/17 :: That is the cosine, x over r. The sine is y over r.
+- 8/15 :: Upside down: tangent is y over x.
+C The distance from the origin is √(8^2 + 15^2) = 17. Sine is y/r and tangent is y/x.
+Y The point is in the third quadrant, where x and y are both negative. So the sine is negative and the tangent is positive.
+S $r = \sqrt{(-8)^2 + (-15)^2} = 17$
+S $\sin = \frac{y}{r} = -\frac{15}{17}, \quad \tan = \frac{y}{x} = \frac{-15}{-8} = \frac{15}{8}$
+Z terminal side of an angle in standard position
+F terminal :: Both coordinates are negative.
+
+@ 16.1.2T Prime factors
+X An odd exponent leaves a prime without a partner: 2^3 = 8 is not a perfect square.
+Y 2^4 = 16 is a perfect square, and 4 is not prime.
+Z 2^2 = 4 is a perfect square, and its exponent, 2, is not.
+C Square 2^3 × 5. What happens to each exponent?
+Y Squaring a number doubles every exponent in its prime factorization, and a doubled whole number is even.
+S $(2^3 \times 5)^2 = 2^6 \times 5^2$
+Z prime factorization of a perfect square
+
+@ 16.1.2B Solids
+N 432π {2*Math.PI*9*(9+15)}
+- 270π {2*Math.PI*9*15} :: That is only the side. Add the circles at the top and the bottom.
+- 351π {2*Math.PI*9*15+Math.PI*81} :: That has only one of the two circles.
+- 1215π {Math.PI*81*15} :: That is the volume. The question asks for the surface area.
+- 1188π {2*Math.PI*18*(18+15)} :: That uses the diameter as the radius. The radius is 9.
+C Unroll the side: a rectangle as wide as the circle is around. Then add the two circles.
+Y The diameter is 18, so the radius is 9. The side unrolls into a rectangle, 2πr wide and h tall, and there are two circles.
+S Side: $2\pi r h = 2\pi(9)(15) = 270\pi$
+S Two circles: $2\pi r^2 = 2\pi(81) = 162\pi$
+S $270\pi + 162\pi = 432\pi$
+Z height 15 and diameter 18
+F cylinder :: The side unrolls into a rectangle.
+
+@ 15.5.19T Probability
+N 4/11 {4/(7+4)}
+- 7/11 {7/(7+4)} :: That is the chance that it does not happen. The odds are against it.
+- 4/7 {4/7} :: That compares the two parts. A probability compares one part with the whole, 7 + 4.
+- 7/4 {7/4} :: A probability is never larger than 1.
+C Odds of 7 to 4 against: 7 chances to fail and 4 to succeed. How many in all?
+Y Odds compare part with part. A probability compares part with whole, and the whole is 7 + 4 = 11.
+S $\frac{4}{7 + 4} = \frac{4}{11}$
+Z odds against an event are 7 to 4
+
+@ 15.5.19B Complex numbers
+E 5+6i
+- 17+2i :: The two parts cannot be divided separately. Multiply the top and the bottom by the conjugate.
+- 25+30i :: Now divide by the bottom, which is 5.
+- 9/5+6i :: Check the last product on the top: -4i × 2i is -8i^2, which is +8.
+- -25/3-10i :: Check the bottom: (1 - 2i)(1 + 2i) is 1 + 4, not 1 - 4.
+C Multiply the top and the bottom by the conjugate of the bottom, 1 + 2i.
+Y The conjugate clears the i from the bottom, because (1 - 2i)(1 + 2i) is 1 + 4.
+S $\frac{(17 - 4i)(1 + 2i)}{(1 - 2i)(1 + 2i)} = \frac{17 + 34i - 4i + 8}{5}$
+S $\frac{25 + 30i}{5} = 5 + 6i$
+Z standard a + bi form
+
+@ 14.11.5T Exponents
+N -32 {Math.cbrt(-8)**5}
+- 32 {32} :: The size is right. A negative number to an odd power stays negative.
+- -13.33 {-8*5/3} :: A power is not a multiplication. Take the cube root, then the fifth power.
+- -10 {-2*5} :: The cube root is right. Now raise -2 to the fifth power instead of multiplying by 5.
+- 1/32 {1/32} :: The exponent is positive, so nothing goes to the bottom of a fraction.
+C The bottom of the exponent is a root and the top is a power. Take the cube root first.
+Y Doing the root first keeps the numbers small. The cube root of -8 is -2.
+S $(-8)^{5/3} = \left(\sqrt[3]{-8}\right)^5 = (-2)^5 = -32$
+Z 5/3 power
+
+@ 14.11.5B Probability
+N 1/5 {(1/9)/((8*0.5+1)/9)}
+- 1/9 {1/9} :: That was the chance before the flip. Heads makes the double-headed coin more likely.
+- 1/2 {1/2} :: The fair coins together show heads far more often than the one special coin does.
+- 5/9 {(8*0.5+1)/9} :: That is the chance of getting heads at all.
+- 2/9 {2/9} :: Count only the sides that show heads: 8 on the fair coins and 2 on the special one.
+C Count the sides that show heads. Each one is equally likely to be the one you see.
+Y There are 10 heads in the jar: one on each of the 8 fair coins and two on the special coin. You are looking at one of the 10, and 2 of them belong to the special coin.
+S $\frac{2}{8 + 2} = \frac{1}{5}$
+Z comes up heads
+F coins :: Ten heads in the jar, and two of them are on one coin.
+
+@ 14.14.10T Continuity
+X The graph goes from -6 up to -4. Nothing says that it reaches -2.
+Y The graph goes from -6 up to -4. Nothing says that it gets above zero.
+Z The graph goes from -6 up to -4. Nothing says that it gets above zero.
+C The graph gets from a height of -6 to a height of -4 without a jump. Which height must it pass?
+Y A continuous graph cannot skip a height. On its way from -6 to -4 it has to pass every value in between, and -5 is the only choice that lies there.
+Z intermediate value theorem
+F ivt :: However it wiggles, the curve has to cross the height -5.
+
+@ 14.14.10B Number patterns
+N 5 {(12+2)-(8+1)}
+- 4 {4} :: 45, 50, 55 and 60 are right, but 50 has two factors of 5.
+- 14 {12+2} :: That is for 60 factorial. The permutations leave out the numbers from 40 down.
+- 9 {8+1} :: That is for 40 factorial, the part that is divided away.
+- 2 {2} :: A zero comes from a 5 and a 2. Look for every multiple of 5 from 41 to 60.
+C Write it out: 60 × 59 × ... × 41. How many factors of 5 are in there?
+Y Every zero at the end needs a 5 and a 2, and there are plenty of 2's. So count the 5's, and remember that 50 has two.
+S $60, 55, 50, 45$ give $1 + 1 + 2 + 1 = 5$
+Z permutations of 60 objects taken 20 at a time
+
+@ 17.10.4T Sequences
+N 40 {1+3+9+27}
+- 16 {1+3+5+7} :: That adds 2 each time. In a geometric sequence each term is multiplied by the same number.
+- 27 {27} :: That is the fourth term. Add up all four.
+- 13 {1+3+9} :: That is only three terms.
+- 121 {1+3+9+27+81} :: That is five terms.
+C Each term is 3 times the one before. Write down four of them.
+Y Geometric means multiplying by the same number each time, here by 3.
+S $1 + 3 + 9 + 27 = 40$
+Z geometric sequence with first two terms 1 and 3
+
+@ 17.10.4B Solids
+N 2 {(4/3)/((1/3)*2)}
+- 4 {(4/3)/(1/3)} :: The height of the cone is 2r, not r.
+- 1/2 {((1/3)*2)/(4/3)} :: Upside down. The question asks for the sphere over the cone.
+- 3/2 {2/(4/3)} :: That is a cylinder over the sphere. The cone has the factor of one third.
+- 1 {1} :: Write both volumes with r. The height of the cone is 2r.
+C The height of the cone is 2r. Write both volumes using r only.
+Y A cone, a sphere and a cylinder of the same width and height have volumes in the ratio 1 to 2 to 3. Archimedes was proud of that one.
+S Sphere: $\frac{4}{3}\pi r^3$
+S Cone: $\frac{1}{3}\pi r^2(2r) = \frac{2}{3}\pi r^3$
+S The ratio is $\frac{4}{2} = 2$
+Z height equals the diameter of the sphere
+F archimedes :: Same width and height: the volumes go 1, 2, 3.
+
+@ 16.3.6T Circles
+N 290 {360-2*35} u: degrees = degree = °
+- 70 {2*35} :: That is the short way from A to C. The arc named ABC has to pass through B.
+- 325 {360-35} :: The arc across from an inscribed angle is twice the angle. Double the 35 first.
+- 35 {35} :: The arc is not equal to the angle. An inscribed angle is half of the arc across from it.
+- 145 {180-35} :: An inscribed angle is half of the arc across from it, and a whole circle is 360 degrees.
+C An inscribed angle is half of the arc across from it. And which arc passes through B?
+Y The angle at B looks at the arc from A to C on the far side, which is 70 degrees. Arc ABC is named with B in it, so it is the rest of the circle.
+S $360^\circ - 2(35^\circ) = 290^\circ$
+Z measure of arc ABC
+F inscribed :: The arc named ABC goes through B.
+
+@ 16.3.6B Polynomials
+M -3 {-3} ; -7 {-7}
+- 3 :: 3 does solve the equation, but the question asks for negative integers only.
+- 7 :: Check the sign: x + 7 = 0 gives a negative number.
+- 9 = -9 :: x^2 = 9, so x is the square root of 9, positive or negative.
+C Factor by grouping: the first two terms share x^2 and the last two share -9.
+Y Grouping gives a factor of x + 7 twice. The three roots are -7, -3 and 3, and only two of them are negative.
+S $x^2(x + 7) - 9(x + 7) = (x + 7)(x - 3)(x + 3)$
+Z over the negative integers
+
+@ 12.16.2T Probability
+N 3/5 {2*(3/6)*(3/5)}
+- 1/2 {1/2} :: After the first marble only 5 are left, and 3 of them are the other colour.
+- 3/10 {(3/6)*(3/5)} :: That is red first and then blue. Blue first and then red counts too.
+- 2/5 {2/5} :: That is the chance that the two marbles match.
+- 1/4 {1/4} :: The second draw depends on the first, because the first marble is not put back.
+C Take any marble first. Of the 5 that are left, how many are the other colour?
+Y It does not matter which colour comes first. Whatever it is, 3 of the 5 marbles left are the other colour.
+S $\frac{3}{5}$
+Z without replacement
+
+@ 12.16.2B Systems of equations
+MO 8 {9-1} ; -4 {9-13} ; 5 {9-4} vars: x y z
+- 9 = 18 :: That is a sum: x + y + z = 9. Subtract each equation from it to get one unknown at a time.
+- 4 = -5 = -8 = 6 = 3 = 13 = 1 :: Put your numbers back into the equations: x + y = 4, y + z = 1 and x + z = 13.
+C Add all three equations. Every unknown shows up twice.
+Y Adding the three equations gives twice the sum of the unknowns. Take each equation away from that sum, and one unknown is left.
+S $2(x + y + z) = 4 + 1 + 13 = 18$, so $x + y + z = 9$
+S $x = 9 - 1 = 8, \quad y = 9 - 13 = -4, \quad z = 9 - 4 = 5$
+Z three equations in three unknowns
+
+@ 17.7.9T Polynomials
+W Putting in -1 changes the sign of every other coefficient, so the sum changes.
+X Putting in 0 leaves only the constant term, not the sum of all the coefficients.
+Z Putting in 2 multiplies the coefficients by 8, 4 and 2 before they are added.
+C Which value of x turns every power of x into 1?
+Y Put x = 1 in and every power becomes 1, so the value is just the sum of the coefficients. That sum is zero, so 1 is a zero.
+S $f(1) = a + b + c + d = 0$
+Z coefficients sum to zero
+
+@ 17.7.9B Quadratics
+MO -4 {24/(2*-3)} ; 25 {-3*16+24*4-23} vars: x y
+- 4 :: Check the sign: -b/2a is 24 divided by -6.
+- -23 :: That is where the graph crosses the y-axis.
+- -167 :: That puts x = 4 in. The vertex is at x = -4.
+C The x of the vertex is -b/2a. Then put it back in to find y.
+Y The vertex is halfway between the two sides of the parabola, at x = -b/2a. This one opens downward, so the vertex is its highest point.
+S $x = -\frac{-24}{2(-3)} = -4$
+S $y = -3(16) + 96 - 23 = 25$
+Z coordinates of the vertex
+
+@ 14.12.19T Similar figures
+N 16/25 {(4/5)**2}
+- 4/5 {4/5} :: That is the ratio of the lengths. Areas go with the square of the lengths.
+- 25/16 {(5/4)**2} :: That is the image over the original. The question asks for the original over the image.
+- 5/4 {5/4} :: That is the scale factor for lengths. Square it for areas, then check the order.
+C Areas change by the square of the scale factor. And which figure goes on top of the ratio?
+Y Every length is multiplied by 5/4, so the area is multiplied by 25/16. The question puts the original on top, so turn the ratio over.
+S $\frac{\text{original}}{\text{image}} = \frac{1}{(5/4)^2} = \frac{16}{25}$
+Z dilated with scale factor 5/4
+
+@ 14.12.19B Parametric equations
+M -1 {-2+1} ; 5 {4+1}
+- 4 = -2 :: Those are the values of t. The question asks for y, which is t + 1.
+- 3 :: Check the smaller solution for t: it is -2, not 2.
+C Set t^2 - 2t equal to 8 and solve for t. Then find y.
+Y First find t from x, then use t to find y. Both solutions count.
+S $t^2 - 2t - 8 = (t - 4)(t + 2) = 0$, so $t = 4$ or $t = -2$
+S $y = t + 1 = 5$ or $-1$
+Z At what values of y
+
+@ 17.5.7T Complex numbers
+N 97 {4**2+9**2}
+- -65 {4**2-9**2} :: Check the last product: -9i × 9i is -81i^2, which is +81.
+- 65 {9**2-4**2} :: The two squares are added, because i^2 is -1.
+- 13 {4+9} :: Square each part before you add.
+C A number times its conjugate is a^2 + b^2. The i's cancel.
+Y The middle terms cancel and i^2 turns the minus into a plus, so the result is always a^2 + b^2, a real number.
+S $(4 - 9i)(4 + 9i) = 16 - 81i^2 = 16 + 81 = 97$
+Z and its conjugate
+
+@ 17.5.7B Averages
+N 26 {3/(1/20+1/25+1/40)} round u: mpg = miles per gallon
+- 28 {(20+25+40)/3} :: That averages the three numbers. For the same distance, the car with 20 miles per gallon burns the most fuel, so it counts for more.
+- 85 {20+25+40} :: Combined miles per gallon is all the miles divided by all the gallons.
+- 25 {25} :: The middle value is not the combined one. Divide all the miles by all the gallons.
+C Let each car drive 200 miles. How many gallons do they burn in all?
+Y Combined miles per gallon is all the miles over all the gallons. When the distances are equal, this is the harmonic mean, which leans toward the smaller numbers.
+S $\frac{200}{20} + \frac{200}{25} + \frac{200}{40} = 10 + 8 + 5 = 23$ gallons
+S $\frac{600}{23} = 26.1 \approx 26$
+Z drive the same number of miles
+
+@ 15.3.1T Probability
+N 5/26 {2*5/52}
+- 3/13 {2*6/52} :: A queen is not a number card. In each suit the even ones are 2, 4, 6, 8 and 10.
+- 5/52 {5/52} :: There are two red suits, hearts and diamonds.
+- 5/13 {4*5/52} :: That counts all four suits. Only two are red.
+- 2/13 {2*4/52} :: Do not forget the 10.
+- 1/4 {1/4} :: Half of the cards are red, but less than half of a suit is even: 2, 4, 6, 8 and 10 out of 13.
+C Two red suits. In each one, the even cards are 2, 4, 6, 8 and 10.
+Y There are 5 even cards in each suit and 2 red suits, so 10 cards out of 52.
+S $\frac{2 \times 5}{52} = \frac{10}{52} = \frac{5}{26}$
+Z red even-numbered card
+
+@ 15.3.1B Absolute value
+N 10/11 {10/11}
+- -4 {-4} :: Put -4 back in. The left side is -27, and an absolute value cannot be negative.
+- -10/11 {-10/11} :: Check the sign: 6x + 5x = 7 + 3.
+- 4 {4} :: Put 4 back in: the left side is 21 and the right side is 13.
+C Solve both cases, then put each answer back into the equation. One of them fails.
+Y Solving the two cases gives -4 and 10/11. An absolute value is never negative, and -4 would make it -27, so -4 is out.
+S $6x - 3 = 5x - 7$ gives $x = -4$, which fails the check
+S $6x - 3 = -(5x - 7)$ gives $11x = 10$, so $x = \frac{10}{11}$
+Z equals the absolute value

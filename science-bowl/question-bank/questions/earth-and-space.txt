@@ -1,0 +1,513 @@
+@ 12.3.10T Geologic time
+A Mesozoic = Mesozoic era
+- Jurassic = Triassic = Cretaceous = Jurassic period = Triassic period = Cretaceous period :: That is a period. The question asks for the era, which holds three periods: Triassic, Jurassic and Cretaceous.
+- Paleozoic = Paleozoic era :: The Paleozoic ended just before the dinosaurs appeared. It was the time of trilobites, fish and the first reptiles.
+- Cenozoic = Cenozoic era :: The Cenozoic began when the dinosaurs died out. It is the age of mammals.
+- Precambrian = Proterozoic = Phanerozoic = Hadean = Archean :: That is an eon, or several of them. The question asks for an era.
+~ age of reptiles = age of dinosaurs :: That is the nickname. The question asks for the name of the era.
+C Its name means middle life. The era before it means old life, and the era after it means new life.
+Y Dinosaurs lived from about 230 to 66 million years ago, inside the Mesozoic. The era has three periods: Triassic, Jurassic and Cretaceous.
+Z geologic era
+F eras :: The Mesozoic is the middle one of the three eras.
+
+@ 12.3.10B Minerals
+W Quartz comes last. It is what is left when the magma has almost cooled.
+X Calcium-rich feldspar starts early and potassium feldspar comes near the end, but olivine is there before both.
+Y Amphibole comes in the middle, after olivine and pyroxene.
+C Bowen's reaction series lists the minerals from the hottest to the coolest. Which one is at the top?
+Y The first mineral to crystallize is the one with the highest melting point. In Bowen's reaction series that is olivine, and quartz is the last.
+Z will crystallize first
+F bowen :: As the magma cools, the minerals come out from the top down.
+
+@ 12.10.14T Oceans
+A Sargasso Sea = Sargasso
+- Caribbean Sea = Caribbean = Gulf of Mexico :: Its water is warm and clear, but it is not named for a seaweed, and it has coasts.
+- North Sea = Baltic Sea = Norwegian Sea = Labrador Sea = Irish Sea :: That sea is cold and rich in nutrients.
+- Mediterranean Sea = Mediterranean = Red Sea = Black Sea = Dead Sea :: That sea lies between lands. This one is in the open ocean.
+~ Sargassum Sea = Sargassum :: That is the name of the seaweed. The name of the sea ends a little differently.
+C It is the only sea without a coast. Four ocean currents are its borders.
+Y Sargassum floats there in golden mats. The sea lies in the middle of the great circle of currents in the North Atlantic. Water sinks slowly there, so few nutrients come up and few plankton cloud it.
+Z genus of brown seaweed
+F gyre :: Four currents turn around a sea without a coast.
+
+@ 12.10.14B Fossils
+W Being found everywhere helps: rocks on different continents can be matched.
+Y A short time on Earth helps: the fossil then points to one narrow slice of time.
+Z Hard parts help: shells and bones are far more likely to be preserved.
+C An index fossil gives the age of a rock. What would make old and young rocks look the same?
+Y Highly conserved means that the body hardly changed over time, so the fossil looks the same in old and young rocks and cannot tell them apart. A good index fossil is common, widespread, easy to recognize and short-lived, like an ammonite.
+Z poor index fossil
+
+@ 17.2.5T Water on Earth
+W The oceans hold the most, about 97 percent.
+X Ice sheets and glaciers hold most of the fresh water, almost 2 percent of all the water.
+Y Lakes, rivers and swamps hold only about 0.01 percent, but that is still more than ten times as much as the air does.
+C If all the water in it fell as rain at once, it would cover Earth only about 2.5 centimeters deep. Which reservoir is that?
+Y The air holds only about 0.001 percent of Earth's water at any one time. It matters so much because the water in it is replaced every nine days or so.
+Z contains the least total water
+F water :: Areas to scale. The dot for the air is too small to see.
+
+@ 17.2.5B Minerals
+1 Pyroxene has two cleavage planes, nearly at right angles to each other.
+2 Olivine has no good cleavage. It breaks along curved, glassy surfaces.
+3 Mica has one perfect cleavage plane, so it peels into thin sheets.
+C A single cleavage plane means that the mineral splits into flat sheets. Which one does that?
+Y Mica is built of sheets that are held together weakly, so it splits between the sheets and nowhere else. Pyroxene splits in two directions, and olivine in none.
+Z single well-defined cleavage plane
+
+@ 17.9.18T History of astronomy
+A Ptolemy = Claudius Ptolemy = Ptolemy of Alexandria = Claudius Ptolemaeus = Ptolemaeus
+- Copernicus = Nicolaus Copernicus :: Copernicus put the Sun in the centre, in 1543. The question asks for the person whose model he replaced.
+- Aristotle :: Aristotle also put Earth in the centre, but he was a philosopher who lived about 500 years earlier.
+- Hipparchus :: Hipparchus lived in the second century BC. This mathematician built on his work, in the second century AD.
+- Aristarchus = Aristarchus of Samos :: Aristarchus put the Sun in the centre long before Copernicus did, but few people believed him.
+- Galileo = Galileo Galilei = Kepler = Johannes Kepler = Tycho Brahe = Brahe :: That is some 1,400 years too late. The question is about the second century.
+- Eratosthenes = Euclid = Pythagoras = Archimedes :: That mathematician lived centuries earlier and is known for other work.
+C He lived in Alexandria, in Egypt, and wrote the Almagest. His name starts with a silent P.
+Y Ptolemy put Earth near the centre and let each planet ride on a small circle, an epicycle, that moves along a larger one. That explained why planets sometimes seem to move backward. The model lasted about 1,400 years.
+Z geocentric model of the solar system
+F epicycle :: A small circle on a large one makes a planet seem to loop backward.
+
+@ 17.9.18B Comets
+X The solar wind blows away from the Sun, so an ion tail never points toward it.
+Y A tail is not a trail left behind. Its direction depends on where the Sun is, not on where the comet came from.
+Z At its closest point the comet moves sideways past the Sun. Its ion tail still points straight away from the Sun.
+C The solar wind blows the tail. Which way does the solar wind blow, and what lies on that side of the comet?
+Y The solar wind pushes the ions straight away from the Sun. The comet is between the Sun and Earth, so away from the Sun means toward Earth.
+Z passes between Earth and the Sun at its perihelion
+F comet :: The ion tail points straight away from the Sun, whatever way the comet moves.
+
+@ 15.16.17T Winds
+A geostrophic = geostrophic winds = geostrophic wind = geostrophic flow
+- trade winds = trades = westerlies = easterlies = polar easterlies = prevailing winds :: Those winds blow near the ground, where friction matters too. The question asks for the type that comes from only two forces in balance.
+- jet stream = jet streams :: The jet stream is close to being one. The question asks for the general type.
+- gradient = gradient wind = gradient winds :: A gradient wind follows a curved path, so its two forces are not quite in balance.
+- cyclone = cyclonic = anticyclonic = cyclones :: Those are winds that turn around low or high pressure. The question asks for the type that comes from this balance.
+- Coriolis = Coriolis winds :: That is one of the two forces. What is the wind called when both balance?
+C The word is made of the Greek words for Earth and turning.
+Y The pressure gradient pushes air toward low pressure, and the Coriolis effect turns it until the two balance. The wind then blows along the isobars, not across them. This happens high up, away from the friction of the ground.
+Z balance between the horizontal pressure gradient force
+F geostrophic :: The two forces cancel, and the wind follows the isobars.
+
+@ 15.16.17B Minerals
+1 Plagioclase is made of calcium, sodium, aluminum, silicon and oxygen. It has no iron or magnesium, and it is light in colour.
+2 Quartz is only silicon and oxygen. No mineral is more felsic.
+3 Amphibole contains iron and magnesium, and it is dark.
+C Mafic comes from magnesium and ferric, a word for iron. Which of the three contain them?
+Y Mafic minerals are rich in magnesium and iron and usually dark: olivine, pyroxene, amphibole and biotite. Quartz and the feldspars are light, or felsic.
+Z that are mafic
+
+@ 15.7.1T The Moon
+A terminator = terminator line = lunar terminator
+- equator = lunar equator :: The equator lies halfway between the poles. It is half in the light and half in the dark, like any other line around the moon.
+- horizon = limb = lunar limb :: That is the edge of the moon as you see it. The question asks for the edge of the light.
+- meridian = prime meridian = longitude :: A meridian is fixed to the ground. This line sweeps around as the moon turns.
+- penumbra = umbra = shadow line :: Umbra and penumbra are parts of a shadow in an eclipse. This line is there every day.
+~ twilight zone = grey line = gray line = twilight line :: Some books use that name. The usual word is a single one.
+C The word means the place where something ends. It is also the name of a robot in the movies.
+Y It is the line of sunrise or sunset on the moon. The shadows are longest there, so craters are easiest to see along it.
+Z separates the dark and light hemispheres
+F terminator :: Along the terminator the Sun is rising or setting.
+
+@ 15.7.1B Earth's atmosphere
+W That was the second atmosphere, made of gases from volcanoes.
+Y That is the air of today. The oxygen came much later, from photosynthesis.
+Z Those three gases have always been only a small part of the air.
+C Primordial means the very first. What were the planets themselves made from, and what was that cloud mostly made of?
+Y Earth formed in a cloud of mostly hydrogen and helium, so its first air was the same. Those light gases escaped into space, and volcanoes then made a second atmosphere.
+Z Earth's primordial atmosphere
+
+@ 16.2.3T Rock layers
+A superposition = principle of superposition = law of superposition = superposition principle = steno's law of superposition
+- original horizontality = principle of original horizontality = law of original horizontality :: That principle says that sediment is laid down in flat layers. The question is about which layer is older.
+- cross-cutting relationships = cross cutting = cross-cutting = principle of cross-cutting relationships :: That principle says that a fault or a dike is younger than the rock it cuts through.
+- lateral continuity = principle of lateral continuity :: That principle says that a layer continues sideways until it thins out or meets something.
+- faunal succession = fossil succession = principle of faunal succession :: That principle says that fossils follow one another in a definite order. It works even when the layers are far apart.
+- uniformitarianism :: That principle says that the processes of today also shaped the past.
+- unconformity = stratigraphy :: Stratigraphy is the study of layers, and an unconformity is a gap in them. The question asks for the principle about their order.
+C Physics uses the same word for waves that add. It means placed on top.
+Y Each layer has to be laid down on top of one that is already there. So the oldest is at the bottom and the youngest at the top, unless something turned the rocks over later.
+Z youngest beds are always at the top
+F layers :: Each new layer lands on top of the older ones.
+
+@ 16.2.3B Ocean currents
+W Upwelling can be a result of the spiral, when it moves surface water away from a coast. It is not a cause.
+X Downwelling can be a result of the spiral, when it piles water up against a coast. It is not a cause.
+Y The Coriolis force turns moving water, but something has to set the water moving first.
+C Something has to push the surface water, and something has to turn it. What are the two?
+Y The wind drags the top layer, which drags the layer below it, and so on down. The Coriolis force turns each layer a little farther than the one above, and each moves more slowly, so the arrows wind down like a spiral staircase.
+Z Ekman spiral
+F ekman :: Each deeper layer moves more slowly and is turned a little farther.
+
+@ 17.9.6T Fusion in stars
+A carbon-12 = C-12 = 12C = carbon 12
+- carbon = C :: Carbon is the right element. The question asks for the isotope, so add up the mass numbers.
+- carbon-13 = C-13 = carbon-14 = C-14 :: Right element, wrong mass number. Three alpha particles, with a mass number of 4 each.
+- oxygen-16 = O-16 = oxygen :: That takes one more alpha particle.
+- beryllium-8 = Be-8 = beryllium = helium-4 :: That is where it starts. Now add another alpha particle.
+- nitrogen-14 = nitrogen = boron = lithium :: Count the protons: three alpha particles have 2 + 2 + 2.
+C An alpha particle has a mass number of 4 and 2 protons. Add up three of them.
+Y Three alpha particles make 12 nucleons and 6 protons. Beryllium-8 falls apart almost at once, so the third alpha particle has to hit it very quickly. That takes about 100 million kelvins, in the core of a red giant.
+S ${}^{4}_{2}\text{He} + {}^{4}_{2}\text{He} \to {}^{8}_{4}\text{Be}$
+S ${}^{8}_{4}\text{Be} + {}^{4}_{2}\text{He} \to {}^{12}_{6}\text{C}$
+Z triple-alpha process
+F triplealpha :: Three alpha particles make one carbon-12 nucleus.
+
+@ 17.9.6B Moon phases
+N 50 {50} u: percent = %
+? half = 1/2 = 0.5 = one half :: The idea is right. The question asks for a percent.
+- 25 {25} :: The quarter in the name is how far the Moon has gone around Earth. Half of the side we see is lit.
+- 100 {100} :: That is a full Moon.
+- 0 {0} :: That is a new Moon.
+- 75 {75} :: That is a gibbous Moon, a few days later.
+C A first-quarter Moon looks like a half circle.
+Y The Moon has gone a quarter of the way around Earth, so we look at it from the side of the sunlight. Half of the face that we see is lit and half is dark.
+Z First Quarter Moon
+F phases :: The quarter is the Moon's place in its orbit. What we see is half lit.
+
+@ 15.9.21T Greenhouse gases
+A methane = CH4 = methane gas
+- carbon dioxide = CO2 :: The deep sea holds a lot of carbon dioxide, but it is dissolved in the water. The gas in the cages is another carbon compound.
+- water vapour = water vapor = water = H2O :: The cages are made of water. What gas is inside them?
+- nitrous oxide = N2O = ozone = hydrogen = nitrogen = ammonia :: That gas is not stored in the sea floor in large amounts.
+- natural gas = ethane = propane :: Natural gas is a mixture. Name the gas that makes up most of it.
+~ methane hydrate = methane clathrate = methane hydrates = methane clathrates = gas hydrate :: That is the name of the whole thing, cage and gas. The gas alone has a one-word name.
+C It is the main part of natural gas, and it is the simplest hydrocarbon.
+Y Cold and high pressure freeze water into cages around methane molecules: methane hydrate, the ice that burns. If the water warms up, the cages melt and the gas gets out. Kilogram for kilogram, methane warms the planet about 28 times as much as carbon dioxide does over 100 years.
+Z trapped in cage-like structures in ocean sediment
+F clathrate :: A methane molecule in a cage of 20 water molecules.
+
+@ 15.9.21B Plate tectonics
+X Felsic rock is less dense, so it floats higher.
+Y Warmer crust is less dense, so it floats higher.
+Z The arc of volcanoes grows on the plate that stays on top.
+C The denser plate sinks. What happens to the sea floor as it moves away from the ridge where it formed?
+Y Oceanic crust cools as it ages. The older plate is colder, thicker and denser, so it sinks beneath the younger one.
+Z more likely to subduct
+F subduct :: The older, colder and denser plate goes down.
+
+@ 17.7.13T The Sun
+A corona = solar corona = the corona
+- photosphere = surface :: The photosphere is the surface that we see. It is about 5,800 kelvins, far too cool for its gas to escape.
+- chromosphere :: The chromosphere is the thin red layer below. The particles leave from the layer above it.
+- core = radiative zone = convective zone = convection zone = radiation zone :: That is deep inside the Sun. The solar wind leaves from the outside.
+- heliosphere = heliopause = magnetosphere :: That is what the solar wind blows into. The question asks where it comes from.
+- coronal holes = coronal hole = sunspots = solar flares = flares :: Those are places or events. The question asks for the layer.
+C It is the white halo that you see around the Sun in a total eclipse.
+Y The corona is at more than a million kelvins. Its protons and electrons move so fast that the Sun's gravity cannot hold them, and they stream out through the solar system.
+Z solar wind is a stream of particles
+F sun :: The corona is the outermost layer.
+
+@ 17.7.13B Moon phases
+W The third-quarter Moon rises at about midnight.
+X The new Moon rises with the Sun.
+Z The full Moon rises as the Sun sets.
+C A first-quarter Moon is a quarter of a turn behind the Sun. How long does Earth take for a quarter of a turn?
+Y The first-quarter Moon stands 90 degrees east of the Sun, so it rises 6 hours after the Sun does. It is highest at about sunset and sets at about midnight.
+Z first-quarter moon rise above the horizon
+F moonrise :: The later the phase, the later the Moon rises.
+
+@ 14.13.15T Streams
+W The amount of water that passes each second is the discharge.
+X How often a stream floods is its recurrence interval.
+Z How fast a stream cuts into its bed depends on competence, but on many other things too.
+C Think of a weightlifter: competence is the heaviest single thing you can lift.
+Y Competence is the largest particle a stream can move, and it depends on the speed of the water. Its partner, capacity, is the total amount of sediment the stream can carry.
+Z stream's competence
+
+@ 14.13.15B Volcanoes
+A water = groundwater = ground water = seawater = sea water = surface water = liquid water = H2O = lake water
+- steam = water vapour = water vapor :: Steam is what does the blasting. What does the magma heat to make it?
+- air = oxygen = the atmosphere :: Magma that meets only air does not explode for that reason.
+- gas = gases = carbon dioxide = CO2 = sulfur dioxide :: Gases inside the magma drive other kinds of eruptions. This kind needs something from outside.
+- rock = crust = limestone = sediment :: Magma meets rock everywhere. What in the rock can boil?
+~ ice = snow = glacier = glaciers = a glacier :: Ice does it too, once it has melted. The usual answer is simpler.
+C Phreatic comes from the Greek word for a well. What do you find in a well?
+Y The heat turns the water to steam in a flash. Steam takes up over a thousand times more room than the water did, so it blasts out rock and ash, often with no fresh lava at all.
+Z phreatic eruption
+
+@ 12.8.8T Planets
+A Earth = the Earth = planet Earth
+- Mercury :: Close: Mercury is a tiny bit less dense, 5.43 grams per cubic centimeter to 5.51. It has a larger iron core for its size, but it does not squeeze itself as hard.
+- Venus :: Close: Venus has 5.24 grams per cubic centimeter. Its slightly larger neighbour has 5.51.
+- Mars :: Mars has only 3.93 grams per cubic centimeter. Its iron core is small.
+- Jupiter :: Jupiter has the most mass, but it is mostly hydrogen and helium: only 1.33 grams per cubic centimeter.
+- Saturn = Uranus = Neptune :: The giant planets are the least dense ones. Saturn would even float on water.
+C It has an iron core, and it is the largest of the rocky planets.
+Y Earth has 5.51 grams per cubic centimeter. It is rock around an iron core, like Mercury and Venus, but it is the most massive of the three, so its own weight squeezes it the most.
+Z planet in the solar system is the most dense
+F density :: Average density in grams per cubic centimeter.
+
+@ 12.8.8B Stars
+A Chandrasekhar limit = Chandrasekhar = Chandrasekhar mass = 1.4 solar masses = 1.4 = 1.4 times the mass of the Sun = 1.44 solar masses = 1.44
+- Tolman-Oppenheimer-Volkoff limit = TOV limit = Oppenheimer limit = Tolman-Oppenheimer-Volkoff = Oppenheimer-Volkoff limit :: That is the limit for a neutron star, a little over 2 solar masses. Above it a black hole forms.
+- Eddington limit = Eddington luminosity = Eddington :: That is a limit on how bright a star can be before its light blows it apart.
+- Roche limit = Roche :: That is how close a moon can come to its planet before the tides pull it to pieces.
+- Schwarzschild radius = Schwarzschild limit = event horizon :: That is the size of a black hole. The question asks for a limit of mass.
+C It is also the greatest mass that a white dwarf can have: 1.4 solar masses. It is named for an astrophysicist from India.
+Y Electrons resist being squeezed together, and that pressure can hold up at most 1.4 solar masses. When the iron core grows past that, it collapses in less than a second, and the rest of the star is blown off.
+Z mass of its iron core exceeds
+
+@ 15.4.2T Weather
+X Continental tropical air is hot and dry. It comes from deserts.
+Y Maritime polar air is cold, but it is already damp, because it comes from the ocean.
+Z Maritime tropical air is warm and damp. It brings rain and thunderstorms.
+C The air has to be cold, and dry before it reaches the lake. Does it come from land or from sea?
+Y Cold, dry air from Canada blows over the warmer lake and picks up heat and moisture. The damp air rises, cools and drops its snow on the far shore.
+Z Lake-effect snow
+F lakeeffect :: Cold, dry air loads up over the lake and unloads on the far shore.
+
+@ 15.4.2B Rock layers
+N 90 {90} u: degrees = degree = ° w: right angle = a right angle
+- 0 {0} :: They do not point the same way. Strike is level along the bed, and dip goes down it.
+- 45 {45} :: The dip angle can be 45 degrees. The question asks for the angle between the two directions, which is always the same.
+- 180 {180} :: Strike is a line, so 180 degrees would be the same line. The dip direction is not along it.
+C Strike is a level line on the tilted bed. Which way would a ball roll from that line?
+Y Strike is the direction of a level line on the bed. Dip points straight down the slope, and the steepest way down is always at right angles to the level line.
+Z strike and dip direction of a rock layer
+F strike :: Strike runs level along the bed. Dip runs straight down it.
+
+@ 15.8.6T Stars
+A supernova = type two supernova = type II supernova = type 2 supernova = core-collapse supernova = core collapse supernova = supernova explosion
+- nova :: A nova is a much smaller blast on the surface of a white dwarf, and the star survives it.
+- type Ia supernova = type 1a supernova = type one supernova = type I supernova = type 1 supernova :: Right kind of event, wrong type. A type Ia leaves nothing behind, and this one left a neutron star.
+- planetary nebula :: That is a small star that gently puffs off its outer layers. This was violent.
+- Big Bang = black hole = gamma ray burst = supergiant = red giant :: The nebula is the wreck of one star that blew up. What is that event called?
+- collision = star collision = neutron star merger = merger = kilonova :: No collision was needed. The star blew itself up at the end of its life.
+C Chinese astronomers saw it in the year 1054, as a new star bright enough to be seen by day.
+Y The core of a massive star collapsed and the outer layers were blown off. The gas is still spreading, and the core is now a pulsar that spins 30 times a second.
+Z created the Crab Nebula
+
+@ 15.8.6B Orbits
+N 8/3 {2+1*2/3} u: AU = astronomical units = astronomical unit
+- 2/3 {1*2/3} :: That is how far the heavier star is from the centre of mass. Add the 2 AU of the lighter star.
+- 8 {2+3*2} :: The heavier star is closer to the centre of mass, not farther away.
+- 6 {3*2} :: The heavier star is closer to the centre of mass: divide by 3, do not multiply.
+- 4 {2+2} :: The centre of mass is in the middle only if the two masses are equal.
+- 4/3 {2-1*2/3} :: The centre of mass lies between the stars, so add the two distances.
+C Mass × distance is the same on both sides of the centre of mass. Find the distance of the heavier star, then add.
+Y The two stars balance like children on a seesaw: the one with 3 times the mass sits 3 times closer.
+S $1 \times 2 = 3 \times r$, so $r = \frac{2}{3}\ \text{AU}$
+S $2 + \frac{2}{3} = \frac{8}{3}\ \text{AU}$
+Z distance between the stars' centers of mass
+F barycenter :: Three times the mass, three times closer to the centre of mass.
+
+@ 17.14.16T Distances in space
+X Models of fusion do not tell you how bright one particular star really is.
+Y Redshift gives distances only for faraway galaxies. A standard candle is a star or explosion whose true brightness is known.
+Z Where a star is found does not tell you how bright it really is.
+C A standard candle is a lamp whose true brightness you know. What can you time on a star that pulses?
+Y The slower a Cepheid pulses, the brighter it really is, as Henrietta Leavitt found in 1908. Time the pulse, read off the true brightness, compare it with how bright the star looks, and you have the distance.
+Z Cepheid variables can be used as standard candles
+F cepheid :: Time the pulse and you know the true brightness.
+
+@ 17.14.16B Light and distance
+N 40 {1000/5**2} u: W/m^2 = watts per square meter = watts per meter squared = W/m2
+- 200 {1000/5} :: The light spreads out over an area, so divide by the square of 5.
+- 25000 {1000*5**2} :: Farther from the Sun means less light, not more.
+- 5000 {1000*5} :: Farther from the Sun means less light, not more.
+- 8 {1000/5**3} :: Light spreads over an area, so the power is 2, not 3.
+C Five times as far away, the same light is spread over how many times the area?
+Y Light follows an inverse-square law. At 5 times the distance it is spread over 25 times the area.
+S $\frac{1000}{5^2} = \frac{1000}{25} = 40\ \text{W/m}^2$
+Z distance of 5 astronomical units
+F invsq5 :: Five times as far, spread over 25 times the area.
+
+@ 17.10.8T Comets
+A Kuiper belt = Edgeworth-Kuiper belt = Kuiper = Edgeworth Kuiper belt
+- Oort cloud = Oort :: The Oort cloud sends the long-period comets. It is hundreds of times farther away.
+- asteroid belt = main belt = main asteroid belt :: The asteroid belt lies between Mars and Jupiter. This region is beyond Neptune.
+- heliosphere = heliopause = heliosheath :: That is where the solar wind ends. Comets come from a belt of icy bodies.
+~ scattered disk = scattered disc = trans-Neptunian region :: The scattered disk overlaps this region, and many short-period comets do start there. The expected answer is the belt.
+C Pluto is one of its icy bodies.
+Y Short-period comets take less than 200 years for one trip, and most travel in the same plane as the planets, like the flat belt they come from. Long-period comets arrive from every direction, out of the round Oort cloud.
+Z beyond the orbit of Neptune
+F solarscale :: Distances from the Sun. Each step along the line is ten times farther.
+
+@ 17.10.8B Light from stars
+W A star has to be at about 5,000 kelvins to be brightest in yellow light.
+X A star has to be at about 4,800 kelvins to be brightest in orange light.
+Y Close: the star looks red. But a peak in red light takes at least 4,000 kelvins.
+C The peak wavelength in nanometers is 2.9 million divided by the temperature. Red light ends at about 700.
+Y The peak is at 1,160 nanometers, in the infrared. The star still looks red, because the edge of its spectrum reaches into the visible.
+S $\lambda_\text{peak} = \frac{2.9 \times 10^6\ \text{nm K}}{2500\ \text{K}} = 1160\ \text{nm}$
+Z temperature of 2500 kelvins
+F wien :: At 2,500 kelvins the peak lies outside the visible band.
+
+@ 16.3.10T Eclipses
+A annular = annular eclipse = annular solar eclipse
+- partial = partial eclipse = partial solar eclipse :: In a partial eclipse the Sun, Moon and Earth are not lined up perfectly. Here they are.
+- total = total eclipse = total solar eclipse = totality :: In a total eclipse the Moon covers the whole Sun. Here it looks too small for that.
+- hybrid = hybrid eclipse :: A hybrid eclipse is total in some places and this kind in others.
+- annual = annual eclipse :: Very close. Annual means once a year. The word you want means ring-shaped.
+- lunar = lunar eclipse = penumbral = penumbral eclipse :: In a lunar eclipse Earth's shadow falls on the Moon. This one is an eclipse of the Sun.
+~ ring of fire = ring :: That is the nickname. The scientific word means ring-shaped.
+C A bright ring of the Sun is left. The word means ring-shaped, like an annulus in geometry.
+Y The Moon's orbit is an ellipse. When the Moon is far away it looks a little smaller than the Sun, so a ring of sunlight stays around it.
+Z not large enough to fully cover the Sun
+F annular :: Near and far: the Moon covers the Sun, or leaves a ring.
+
+@ 16.3.10B Planets
+1 Saturn is mostly hydrogen, and deep inside the pressure is several million atmospheres.
+2 Uranus is an ice giant. Most of it is water, ammonia and methane, with hydrogen only near the outside, where the pressure is too low.
+3 Neptune is an ice giant. Most of it is water, ammonia and methane, with hydrogen only near the outside, where the pressure is too low.
+C Hydrogen turns into a metal only above a million atmospheres. Which planet is large enough and mostly hydrogen?
+Y Deep inside Jupiter and Saturn, hydrogen is squeezed until its electrons move freely, as in a metal. Currents in that layer make their strong magnetic fields. Uranus and Neptune have too little hydrogen deep down.
+Z layer of liquid metallic hydrogen
+
+@ 12.1.8T Climate cycles
+W Eccentricity is how stretched the orbit is. It changes over about 100,000 years.
+Y Precession is the wobble of Earth's axis. It takes about 26,000 years.
+Z Apsidal precession is the slow turning of the whole orbit. It takes about 112,000 years.
+C The three cycles are stretch, tilt and wobble. The one you want is the tilt.
+Y Obliquity is the tilt of Earth's axis. It rocks between about 22 and 24.5 degrees, once every 41,000 years. More tilt means hotter summers and colder winters.
+Z 41,000 year period
+F milank :: Stretch, tilt and wobble.
+
+@ 12.1.8B Galaxies
+A spiral = spiral galaxy = spiral galaxies
+- elliptical = elliptical galaxy = elliptical galaxies :: Elliptical galaxies are smooth and have no arms. These words describe arms.
+- irregular = irregular galaxy :: An irregular galaxy has no clear shape. These words describe arms.
+- lenticular = lenticular galaxy :: A lenticular galaxy is a disk without arms. These words describe arms.
+- barred spiral = barred = barred spiral galaxy :: That is one kind, with a bar through the middle. The two words describe the arms of the whole type.
+C Both words describe the arms.
+Y A grand design galaxy has two clear, long arms. In a flocculent one the arms are broken into many short patches, like tufts of wool.
+Z grand design
+F galaxies :: Grand design on the left, flocculent on the right.
+
+@ 17.3.13T Moons
+W Callisto is the farthest out of the four, and its old surface is covered with craters.
+X Ganymede is the third one out and the largest moon in the solar system. It is icy.
+Y Titan belongs to Saturn.
+C Its surface is yellow and orange with sulfur, and it has the shortest name of the four.
+Y From the inside out they are Io, Europa, Ganymede and Callisto: I Eat Green Carrots. Io's orbit is not quite a circle, so Jupiter's pull keeps squeezing and stretching it, and the friction melts the rock inside.
+Z closest to Jupiter
+F galilean :: The four Galilean moons, with their distances to scale.
+
+@ 17.3.13B Telescopes
+N 25 {5**2}
+- 5 {5} :: The light collected goes with the area of the mirror, not with its diameter.
+- 125 {5**3} :: That would be a volume. A mirror collects light over its area.
+- 10 {5*2} :: Square the 5, do not double it.
+C Light-gathering power is the area of the opening. How does the area of a circle grow with its diameter?
+Y A telescope is a bucket for light. The area of its opening goes with the square of the diameter, so it collects 25 times as much.
+S $\frac{\text{area}_2}{\text{area}_1} = 5^2 = 25$
+Z light-gathering power
+
+@ 12.8.19T Streams
+A bed load = bedload = bed-load
+- suspended load = suspension = suspended sediment :: That is the fine silt and clay that the water carries without touching the bottom.
+- dissolved load = dissolved :: Those are ions, such as calcium, that you cannot see at all.
+- saltation :: Saltation is bouncing along the bottom. It is one way that this load moves. What is the load called?
+- traction = creep :: That is the word for the sliding and rolling itself. What is the sediment called?
+- alluvium = sediment = silt = gravel = delta :: The question asks for the name of this part of the load.
+~ traction load = tractive load = contact load :: Some books do use that name. The usual one names the part of the stream it touches.
+C It is named for the part of the stream that it travels along.
+Y A stream carries a dissolved load (ions), a suspended load (silt and clay) and a bed load (sand, pebbles and larger). The bed load moves only when the water is fast enough.
+Z slides and rolls along the stream bed
+F streamload :: Three ways a stream carries its load.
+
+@ 12.8.19B Earthquake waves
+1 Ultramafic rock, such as the peridotite of the mantle: about 8 kilometers per second. It is the stiffest.
+2 Felsic rock, such as granite: about 6 kilometers per second.
+3 Mafic rock, such as basalt or gabbro: about 7 kilometers per second.
+C Waves travel faster through stiffer rock. More iron and magnesium makes it stiffer.
+Y From felsic to mafic to ultramafic the rock gets denser, but it gets stiffer even faster, so P-waves speed up. The jump from about 7 to 8 kilometers per second marks the bottom of the crust, the Moho.
+Z increasing order of speed of P-waves
+
+@ 17.4.12T Greenhouse gases
+W Carbon dioxide is the yardstick, with a value of 1. It matters most because there is so much of it.
+X Methane is at about 28, kilogram for kilogram.
+Y Close: nitrous oxide is at about 270. One of the others is in the thousands.
+C The scale compares one kilogram with one kilogram, not the total amounts. Which gas is made for refrigerators and air conditioners?
+Y Hydrofluorocarbons absorb infrared light at wavelengths where the air is otherwise clear, and many last for years. The one in car air conditioners is at about 1,500, and others are at over 10,000.
+Z greatest 100-year global-warming potential
+F gwp :: Warming over 100 years, for one kilogram of each gas.
+
+@ 17.4.12B Metamorphic rocks
+1 Marble is limestone that grew new crystals. Its calcite grains are blocky, so they have nothing to line up.
+2 Quartzite is sandstone whose quartz grains have grown together. They are blocky too.
+3 Anthracite is hard coal. It has no flat minerals, and it breaks along curved, shiny surfaces.
+C Foliated rocks split into sheets or show bands, because flat minerals such as mica have lined up. Do these three contain mica?
+Y Foliation needs flat minerals that line up when the rock is squeezed from one direction, as in slate, phyllite, schist and gneiss. Marble, quartzite and anthracite have none.
+Z metamorphic rocks that are foliated
+
+@ 17.11.1T The Sun
+W The convective zone lies under the visible surface. It goes from about 2 million kelvins at the bottom to 5,800 at the top.
+Y In the transition zone the temperature shoots up to a million kelvins. The minimum is well below that.
+Z The corona is at more than a million kelvins.
+C The minimum is just above the surface that we see. Which layer starts there?
+Y The temperature falls to about 4,400 kelvins at the top of the photosphere, right where the chromosphere begins. Above that it climbs again, to over a million kelvins in the corona.
+Z temperature reaches a minimum
+F suntemp :: The temperature is lowest at the bottom of the chromosphere.
+
+@ 17.11.1B Light from hydrogen
+1 From 3 to 2: the red line of hydrogen, 656 nanometers.
+2 The spin flip: a tiny change in energy, so a very long wavelength, 21 centimeters. These are radio waves.
+3 From 2 to 1: the largest drop in energy, so the shortest wavelength, 122 nanometers, in the ultraviolet.
+C The larger the drop in energy, the shorter the wavelength. Which drop is the largest?
+Y The levels crowd together toward the top, so the step from 2 to 1 is the largest. Flipping the spin changes the energy by almost nothing. Astronomers map the gas of the Milky Way with that 21-centimeter line.
+Z in order of increasing wavelength
+F hlevels :: The largest step makes the shortest wavelength.
+
+@ 15.13.12T Magma
+W The rock is not heated as it rises. It even cools a little.
+X More pressure keeps hot rock solid.
+Y Cooling turns melt into rock, not rock into melt.
+C The mantle down there is hot enough to melt, but it is solid. What holds it solid, and what changes as it rises?
+Y Pressure keeps the hot mantle solid. Under a ridge it rises, the pressure drops, and it starts to melt with no added heat: decompression melting. In subduction zones, water does the job instead.
+Z formation of rock melt at mid-ocean spreading ridges
+F solidus :: The rising rock crosses the melting line without being heated.
+
+@ 15.13.12B Volcanoes
+1 The roof falls in last, when the chamber below it is empty.
+2 The eruption empties the magma chamber.
+3 First, magma pushes in from below and fills a chamber.
+C The roof needs something to fall into. What makes the empty space, and what was there before?
+Y Magma fills a chamber, a huge eruption empties it, and the roof is left with nothing under it. It drops, and leaves a basin much wider than a crater.
+Z formation of a caldera
+F caldera :: Fill, empty, fall in.
+
+@ 13.1.19T Planets
+A Uranus = planet Uranus
+- Neptune :: Neptune also needed a telescope, but it was found later, in 1846, after its pull on this planet gave it away.
+- Saturn = Jupiter = Mars = Venus = Mercury :: That planet is bright enough to see without a telescope. People have known it since ancient times.
+- Pluto :: Pluto was found in 1930, and it is now called a dwarf planet.
+- Ceres :: Ceres was found in 1801, and it is now called a dwarf planet.
+C William Herschel found it in 1781 from his garden in England.
+Y The planets out to Saturn can be seen with the naked eye. Uranus is just at the limit, so nobody noticed that it moves until Herschel saw it as a small disk in his telescope.
+Z first planet discovered with the aid of a telescope
+
+@ 13.1.19B Stars
+1 Type A stars are white, at about 7,500 to 10,000 kelvins. Sirius is one.
+2 Type M stars are red and the coolest, at about 2,400 to 3,700 kelvins.
+3 Type F stars are yellowish white, at about 6,000 to 7,500 kelvins.
+C From the hottest to the coolest, the types are O, B, A, F, G, K, M. The question asks for the coolest first.
+Y Learn the order with a sentence: Oh, Be A Fine Guy, Kiss Me. It runs from the hottest, blue O, to the coolest, red M. Here you have to read it backward.
+Z in terms of increasing temperature
+F spectral :: From blue and hot to red and cool.
+
+@ 12.8.5T Nitrogen cycle
+A nitrogen fixation = fixation = nitrogen fixing = fixing nitrogen = N2 fixation = fixing
+- nitrification :: In nitrification, soil bacteria turn ammonium into nitrite and nitrate. The step you want starts with nitrogen gas.
+- denitrification :: That goes the other way: bacteria turn nitrate back into nitrogen gas.
+- ammonification = decomposition = mineralization :: That is the decay of dead matter into ammonia. The step you want starts with nitrogen gas.
+- assimilation = absorption = uptake :: That is when plants take in nitrate or ammonium. The step you want comes first.
+- carbon fixation = photosynthesis :: That step takes in carbon dioxide. Lightning works on another gas.
+- oxidation = combustion = ionization :: That describes the chemistry. The question asks for the name of the step in the cycle.
+C Lightning breaks the strong triple bond of nitrogen gas. What is it called when that gas is turned into compounds that plants can use?
+Y The heat of lightning splits nitrogen molecules, and the atoms join with oxygen. Rain carries the products into the soil as nitrate. Bacteria on the roots of beans and clover fix far more nitrogen than lightning does.
+Z performed by lightning
+F ncycle :: Lightning and bacteria both take nitrogen out of the air.
+
+@ 12.8.5B Oceans and climate
+A El Nino = El Niño = ENSO = El Nino Southern Oscillation = El Nino event = El Nino-Southern Oscillation
+- La Nina = La Niña :: That is the opposite: cold water off South America, good fishing and drier winters in Southern California.
+- upwelling = coastal upwelling :: Upwelling brings up the cold water that feeds the anchovies. In this event it stops.
+- Pacific Decadal Oscillation = PDO = North Atlantic Oscillation :: That one changes over 20 or 30 years. This event comes every 2 to 7 years.
+- monsoon = hurricane = global warming = climate change = drought = atmospheric river :: Look for the event that warms the eastern Pacific every few years.
+~ Southern Oscillation :: That is the part in the air, a seesaw of pressure. The warm water has its own name.
+C Fishermen in Peru named it in Spanish, because it came around Christmas.
+Y The trade winds weaken, and the warm water that they had piled up in the west flows back toward South America. Off Peru, cold water full of nutrients stops rising, so the anchovies leave. California gets more storms.
+Z poor Peruvian anchovy fishing
+F elnino :: When the trade winds weaken, the warm water moves east.

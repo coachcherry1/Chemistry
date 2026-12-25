@@ -1,0 +1,486 @@
+@ 12.11.15T Solubility equilibrium
+W The solution already holds all the NaCl it can. Extra chloride upsets that balance, so something must change.
+X Nothing here makes a gas. HCl stays dissolved as H^+ and Cl^-.
+Y Hydrogen chloride dissolves very well in water, as ions. It does not come out as a solid.
+C HCl brings in more Cl^-. Which way does NaCl(s) ⇌ Na^+(aq) + Cl^-(aq) shift?
+Y In a saturated solution the solid and its ions are in equilibrium. Extra Cl^- from the HCl pushes it back toward solid NaCl. Adding an ion that is already there is called the common ion effect.
+Z saturated sodium chloride solution
+F commonion :: The extra chloride ions push sodium ions out of solution, as solid NaCl.
+
+@ 12.11.15B Liquids and surfaces
+W Mercury atoms are neutral, so the glass does not push them away. The curve comes from how strongly mercury holds on to itself.
+X Mercury is an element. Its atoms are not polar at all.
+Y Viscosity is how slowly a liquid flows. It does not shape the surface.
+C Does mercury pull harder on itself or on the glass? Think of how it rolls into beads on a table.
+Y Cohesive forces hold mercury to mercury, and adhesive forces hold it to glass. Metallic bonding makes the cohesion much stronger, so mercury pulls away from the wall and bulges up. Water does the reverse: it climbs the glass.
+Z convex meniscus
+F meniscus :: Mercury holds on to itself. Water holds on to the glass.
+
+@ 17.1.2T Acids and bases
+A nitrate = NO_{3}^{-} = NO3- = NO3 = nitrate ion
+- nitrite = NO2- = NO2 :: Nitrite, NO_2^-, comes from nitrous acid, HNO_2. Nitric acid is HNO_3.
+- nitride = N3- :: Nitride is nitrogen alone, N^{3-}. The oxygens of nitric acid stay where they are.
+- nitric acid = HNO3 :: That is the acid itself. Take one H^+ away from it.
+- H2NO3+ = nitronium :: That is the acid with an extra H^+. A conjugate base has one H^+ fewer.
+C Nitric acid is HNO_3. Take away one H^+ and name the ion that is left.
+Y HNO_3 gives away H^+ and leaves NO_3^-. A conjugate base is the acid minus one H^+. An -ic acid leaves an -ate ion, and an -ous acid leaves an -ite ion.
+Z conjugate base of nitric acid
+
+@ 17.1.2B Periodic trends
+1 Lowest, 1.9: the farthest from fluorine.
+2 Highest, 3.0: the closest to fluorine.
+3 In the middle, 2.2: to the right of silicon, but below nitrogen.
+C Electronegativity rises toward fluorine: to the right and up. Where are the three on the periodic table?
+Y Silicon and phosphorus are neighbours in period 3, and phosphorus is on the right, so it is higher. Nitrogen sits above phosphorus, so it is higher still.
+Z increasing electronegativity
+F enegs :: Electronegativity rises to the right and up, toward fluorine.
+
+@ 17.3.12T Separating mixtures
+X Chromatography separates by how strongly each substance sticks to a solid while a liquid or gas carries it along.
+Y NMR spectroscopy identifies a structure. It does not separate anything.
+Z Mass spectrometry sorts ions by their mass-to-charge ratio.
+C Boil the mixture and collect what comes over first.
+Y The substance with the lowest boiling point evaporates most easily and leaves the top of the column first. Refineries separate crude oil this way.
+Z differences in boiling point
+
+@ 17.3.12B Electron clouds
+W Ionizing removes an electron completely. Here the cloud is only pushed out of shape.
+Y Hydrophilicity is how well a substance mixes with water.
+Z A hard atom is one that is difficult to distort: the opposite of what the question asks.
+C The cloud is pushed to one side, so one end is slightly positive and the other slightly negative. The word starts with that idea.
+Y The more electrons a particle has, and the farther they are from the nucleus, the easier the cloud is to distort. That is why London dispersion forces grow with the number of electrons.
+Z distortion of an electron cloud
+F polar :: A charge nearby pulls the cloud to one side.
+
+@ 12.6.9T Electrochemistry
+A Faraday constant = Faraday = F = Faraday's constant = a faraday
+- gas constant = R = ideal gas constant :: R is on the top of the fraction, RT over nF. The question asks for the bottom.
+- n = number of electrons = moles of electrons :: n is on the bottom too, but it changes from reaction to reaction. The question asks for the constant beside it.
+- Avogadro's number = Avogadro's constant = Avogadro :: That is how many electrons are in a mole. Multiply it by the charge of one electron and you have the answer.
+- elementary charge = e = charge of an electron :: That is the charge of one electron. The question asks for a whole mole of them.
+- coulomb :: The coulomb is the unit of charge. Name the constant: about 96,500 coulombs for each mole of electrons.
+C The Nernst equation has RT on the top of a fraction and n times this constant on the bottom.
+Y The Faraday constant is about 96,500 coulombs per mole of electrons: the charge of one electron times Avogadro's number. It turns moles of electrons into charge.
+S $E = E^\circ - \frac{RT}{nF}\ln Q$
+Z charge present in one mole of electrons
+
+@ 12.6.9B Chemical equilibrium
+1 More reactant pushes the reaction forward.
+2 There are 2 moles of gas on each side, so the volume makes no difference.
+3 A catalyst speeds up both directions equally. Equilibrium comes sooner but does not move.
+C Write the equation and count the moles of gas on each side.
+Y H_2(g) + Br_2(g) ⇌ 2 HBr(g). Adding H_2 shifts it to the right. A change of volume matters only when the two sides have different numbers of moles of gas, and a catalyst never moves an equilibrium.
+Z shift the equilibrium towards products
+
+@ 17.10.7T Bond strength
+W The carbon-carbon triple bond is strong, about 840 kJ/mol, but it is not the top.
+X H–F is the strongest single bond, about 565 kJ/mol, but a triple bond beats it.
+Z The carbon-nitrogen triple bond is the runner-up, about 890 kJ/mol.
+C Which of these bonds makes a gas so unreactive that it fills 78 percent of the air?
+Y The nitrogen-nitrogen triple bond takes about 945 kJ/mol to break. That is why N_2 is so unreactive and why turning it into ammonia takes so much energy.
+Z which of the following bonds is strongest
+F bondE :: Energy needed to break each bond.
+
+@ 17.10.7B Thermochemistry
+A Hess's law = Hess = Hess law = Hess' law = law of constant heat summation
+- first law of thermodynamics = conservation of energy = law of conservation of energy :: The answer follows from the conservation of energy, but this rule for adding up reactions has its own name.
+- Coulomb's law :: Coulomb's law explains the size of the lattice energy, one step of the cycle. The question asks about adding all the steps.
+- Le Chatelier's principle = Le Chatelier :: That is about how an equilibrium shifts. The question is about adding up enthalpy changes.
+- Gibbs = Gibbs free energy :: That combines enthalpy and entropy. The question is about adding enthalpies.
+C Add the reactions and you add their ΔH values. The law carries a chemist's name of four letters.
+Y Enthalpy depends only on where you start and where you end, not on the path. So the ΔH of a reaction is the sum of the ΔH values of any steps that lead there. A Born-Haber cycle does this to find a lattice energy.
+Z series of reactions can be combined
+
+@ 12.4.4T Electron configurations
+N 2 {4-2}
+- 0 {2-2} :: The n = 2 shell is empty now, so the outermost shell with electrons in it is n = 1. How many are there?
+- 4 {4} :: Four is all the electrons of a neutral beryllium atom. This ion has lost two.
+- 8 {8} :: Only shells from n = 2 up can hold eight. After losing two electrons, beryllium looks like helium.
+C Beryllium is 1s^2 2s^2. Take two electrons away. Which shell is now the outermost, and how many electrons are in it?
+Y Be^{2+} has lost both of its 2s electrons and is left with 1s^2, just like helium. Its outermost occupied shell is n = 1, with 2 electrons.
+Z beryllium two plus cation
+
+@ 12.4.4B Nuclear decay
+A carbon = C = carbon-13 = C-13
+- oxygen = O = oxygen-13 :: Oxygen has one proton more. That is what beta minus decay would do. A positron carries a positive charge away.
+- nitrogen = N = nitrogen-12 :: The number of protons changes, so the element changes.
+- boron = B = boron-9 :: Boron is two protons down, as in alpha decay. One positron takes away one positive charge.
+C A positron carries off one positive charge. Nitrogen has 7 protons. Which element has 6?
+Y In positron emission a proton turns into a neutron. The atomic number goes down by one and the mass number stays the same, so nitrogen-13 becomes carbon-13.
+S ${}^{13}_{7}\text{N} \to {}^{13}_{6}\text{C} + {}^{0}_{+1}\beta$
+Z decays by positron emission
+
+@ 15.12.2T Chemical equilibrium
+A Le Chatelier's principle = Le Chatelier = Le Châtelier's principle = Le Chatelier principle
+- law of mass action = mass action :: The law of mass action gives the expression for K. The question asks for the principle about what happens after a change.
+- reaction quotient = Q :: Comparing Q with K also gives the direction, but the question asks for a principle with a chemist's name.
+- Hess's law = Hess :: Hess's law adds up enthalpies. This question is about how an equilibrium shifts.
+C Disturb an equilibrium and it shifts to undo part of the change. The principle carries a French chemist's name.
+Y Add a reactant and the reaction shifts forward to use some of it up. Take away a product and it also shifts forward. That is Le Châtelier's principle.
+Z predict the direction of changes in the equilibrium point
+
+@ 15.12.2B Intermolecular forces
+1 In the middle, 65 °C: hydrogen bonding, but only 18 electrons.
+2 Lowest, -89 °C: London dispersion forces only, with 18 electrons.
+3 Highest, 164 °C: hydrogen bonding, and 48 electrons, so much stronger London dispersion forces.
+C Name the intermolecular forces in each one first. Then compare the numbers of electrons.
+Y Ethane has only London dispersion forces, so it is lowest. The other two can hydrogen bond, and butanoic acid also has far more electrons than methanol, so it is highest.
+Z increasing boiling point
+F bp3 :: Stronger forces between molecules, higher boiling point.
+
+@ 12.5.5T Oxidation states
+W In CuO copper is +2, so oxygen is -2.
+X In H_2O each hydrogen is +1, so oxygen is -2.
+Z In H_3PO_4 each hydrogen is +1 and phosphorus is +5, so each oxygen is -2.
+C In which choice is oxygen not combined with any other element?
+Y An element on its own has an oxidation state of zero, and O_2 is oxygen on its own. In almost every compound oxygen is -2.
+Z oxidation state of oxygen equal to zero
+
+@ 12.5.5B Metal complexes
+W Water holds the ion with one oxygen atom and is easily pushed off.
+X Ethylenediamine holds the ion with two nitrogen atoms. One of the other choices holds it with six atoms.
+Y Methylamine holds the ion with one nitrogen atom only.
+C Count the places where each ligand can hold the metal ion. More places, more stable.
+Y EDTA wraps around the ion and holds it in six places: four oxygen atoms and two nitrogen atoms. A ligand that holds with several atoms makes a more stable complex. This is the chelate effect.
+Z most stable complex
+F chelate :: Each line is one atom of the ligand holding the metal ion.
+
+@ 12.7.4T Octet rule
+X Sulfur is in period 3 and can hold more than eight electrons, as in SF_6.
+Y Phosphorus is in period 3 and can hold more than eight electrons, as in PCl_5.
+Z Xenon is in period 5 and can hold more than eight electrons, as in XeF_4.
+C Which one is in period 2, where there is room for only eight?
+Y An atom in period 2 has room for eight valence electrons and no more. Carbon almost always makes four bonds and stops there. From period 3 on, atoms can have an expanded octet.
+Z LEAST likely to violate the octet rule
+
+@ 12.7.4B Concentration
+N 0.56 {10/200/(90/1000)} round u: molal = m = mol/kg = mol per kg = moles per kilogram
+- 0.5 {10/200/(100/1000)} :: You divided by all 100 grams of the solution. Molality divides by the solvent only, and just 90 grams of it is water.
+- 0.05 {10/200} :: That is the moles of salt in 100 grams of solution. Now divide by the kilograms of water.
+- 5.6 {10/200/(9/1000)} :: A factor of ten too large. In 100 grams of solution there are 90 grams of water, or 0.090 kilograms.
+- 0.056 {10/200/0.9} :: A factor of ten too small. 90 grams of water is 0.090 kilograms, not 0.90.
+C Take 100 grams of solution: 10 grams of salt and 90 grams of water. Molality is moles of solute per kilogram of solvent.
+Y The trap is the 10 percent: it is 10 grams of salt in 100 grams of solution, so only 90 grams is water. Molality uses the mass of the solvent, not of the solution.
+S Moles of salt: $10\ \text{g} \times \frac{1\ \text{mol}}{200\ \text{g}} = 0.050\ \text{mol}$
+S Molality: $\frac{0.050\ \text{mol}}{0.090\ \text{kg}} = 0.56\ \text{mol/kg}$
+Z 10%-by-mass
+
+@ 13.1.4T Titration
+A endpoint = end point
+- equivalence point = equivalence = stoichiometric point :: The equivalence point is where the moles of base match the moles of acid, with or without an indicator. The question is about the colour you see.
+- half-equivalence point = half equivalence point = midpoint :: Halfway, the pH equals the pKa. No colour change marks it.
+- neutral point = neutralization point = neutralization :: Neutral means pH 7. An indicator can change colour at other pH values.
+C The equivalence point is about moles. The word for what you see is a different one.
+Y The indicator changes colour at the endpoint. With a well-chosen indicator, the endpoint falls almost exactly at the equivalence point, but the two are not the same thing.
+Z point at which the indicator changes color
+F titration :: The equivalence point is a fact about moles. The endpoint is what you see.
+
+@ 13.1.4B Vapor pressure
+W Sodium chloride does not evaporate, and it splits into two ions, so it lowers the vapour pressure the most.
+X Sucrose does not evaporate, so it takes up room at the surface and lowers the vapour pressure.
+Z Pure water beats the salt and the sugar solutions. But one solute here evaporates more easily than water does.
+C A solute that cannot evaporate lowers the vapour pressure. What does a solute do that evaporates easily?
+Y Ethanol has weaker forces between its molecules than water and a higher vapour pressure. Mixed in, it adds its own vapour, so the total is above that of pure water.
+Z highest vapor pressure at room temperature
+F vapor :: Estimated vapour pressures at 25 °C, from Raoult's law.
+
+@ 14.11.22T Bond polarity
+1 No difference: the two atoms are the same.
+2 A small difference, about 0.4.
+3 A larger one, about 0.8.
+4 The largest, about 1.8. Fluorine is the most electronegative element.
+C Polarity grows with the difference in electronegativity between the two atoms.
+Y Carbon to carbon has no difference at all. Against hydrogen, the difference grows from carbon to nitrogen to fluorine, as electronegativity rises across the period.
+Z increasing order of polarity
+F bondpol :: Difference in electronegativity across each bond.
+
+@ 14.11.22B Bonding in organic molecules
+1 The six pi electrons are spread evenly over the whole ring.
+2 A CH_2 stands between the two double bonds, so their p orbitals cannot overlap.
+3 The double bonds are neighbours, with one single bond between them, so the four p orbitals overlap.
+C Is there exactly one single bond between the double bonds?
+Y Pi electrons spread out when double and single bonds take turns: every atom in the row then has a p orbital that overlaps with its neighbours. In 1,4-pentadiene the CH_2 in the middle breaks the row.
+Z delocalized pi bond system
+F pisystems :: The shaded atoms each have a p orbital that overlaps with the next one.
+
+@ 17.6.9T Net ionic equations
+A spectator ions = spectator ion = spectators = spectator
+- precipitate = solid = precipitates :: The precipitate is the new solid. It appears on one side only.
+- common ions = common ion :: A common ion is one shared by two dissolved salts. The question asks for the ions that take no part.
+- counterions = counter ions = polyatomic ions :: That word says nothing about taking part in the reaction. These ions only watch.
+C They watch the reaction and take no part in it.
+Y Spectator ions stay dissolved, exactly the same before and after. Cross them out on both sides and what is left is the net ionic equation.
+S $\text{Ag}^+ + \text{NO}_3^- + \text{Na}^+ + \text{Cl}^- \to \text{AgCl(s)} + \text{Na}^+ + \text{NO}_3^-$
+Z appear on both sides of an equation
+
+@ 17.6.9B Leaving groups
+W Fluoride is the worst of the four: it is the strongest base, and the C–F bond is the strongest.
+X Chloride can leave, but two of the others are better.
+Y Bromide is a good leaving group, but one is better.
+C A good leaving group is a weak base. Which of the four has the strongest acid, HX?
+Y The weaker the base, the better the leaving group. HI is the strongest acid of the four, so I^- is the weakest base and leaves most easily.
+Z best leaving group
+
+@ 14.10.12T Kinetics
+A second = second order = 2 = two = 2nd = 2nd order = second-order
+- first = first order = 1 = one = 1st = first-order :: For first order the straight line is the natural log of the concentration against time.
+- zero = zero order = 0 = zeroth = zeroth order = zero-order :: For zero order the straight line is the concentration itself against time.
+- third = third order = 3 = three :: Only three straight lines are used: concentration, its natural log, and one over the concentration. The last belongs to order two.
+C Three graphs can be a straight line: [A], ln [A] and 1/[A], for orders zero, one and two.
+Y Each order has its own straight line: [A] for zero order, ln [A] for first order, 1/[A] for second order. For 1/[A] the slope is the rate constant k.
+S $\frac{1}{[A]_t} = kt + \frac{1}{[A]_0}$
+Z one over the concentration
+F orders :: The graph that comes out straight tells you the order.
+
+@ 14.10.12B Electron configurations
+X Cr^{3+} has 21 electrons, [Ar]3d^3: three more than argon.
+Y Pd^{2+} has 44 electrons, [Kr]4d^8: eight more than krypton.
+Z Ti^{2+} has 20 electrons, [Ar]3d^2: two more than argon.
+C Count the electrons left in each ion. Which count is 18, 36 or 54?
+Y Yttrium has 39 electrons and loses 3, which leaves 36: the same as krypton.
+S $39 - 3 = 36$, the number of electrons in krypton
+Z noble gas electron configuration
+
+@ 13.4.16T Thermodynamics
+W Both negative describes the opposite change, freezing.
+X Ice takes in heat to melt, so delta H is positive.
+Z The particles of a liquid can be arranged in more ways than those of a solid, so delta S is positive.
+C Does ice take in heat when it melts? Are the particles freer afterwards?
+Y Melting takes in heat to loosen the hydrogen bonds, so ΔH > 0. The particles then move past each other in many more arrangements, so ΔS > 0. That is why melting is thermodynamically favorable only above 0 °C.
+S $\Delta G = \Delta H - T\Delta S$
+Z melting ice
+
+@ 13.4.16B Phase changes
+1 Highest, 273 K: water has hydrogen bonding.
+2 In the middle, 217 K: London dispersion forces only, with 22 electrons.
+3 Lowest, 91 K: London dispersion forces only, with 10 electrons.
+C The triple point is close to the melting point. Which solid is held together most strongly?
+Y At the triple point solid, liquid and gas exist together, close to the melting point. Water hydrogen bonds; carbon dioxide and methane have only London dispersion forces, and methane has fewer electrons.
+Z increasing triple point temperature
+F triple :: Triple point temperatures.
+
+@ 15.13.1T Phase changes
+A sublimation = subliming = sublime
+- evaporation = vaporization = boiling :: Evaporation starts from a liquid. The food is frozen, so the water in it is a solid.
+- deposition = desublimation :: Deposition is the reverse, gas to solid. Here the ice has to leave.
+- melting = fusion :: The ice never melts. The low pressure lets it skip the liquid.
+- condensation :: Condensation is gas to liquid. Here the water has to leave as a gas.
+C The food is frozen and the pressure is very low. The ice never becomes a liquid.
+Y Below about 0.006 atmospheres liquid water cannot exist, so gentle heating turns ice straight into vapour. The food dries without shrinking.
+Z freeze-drying process
+F phase :: Below the triple point, heating takes ice straight to vapour.
+
+@ 15.13.1B Naming and reactions
+M hydrogen sulfide = dihydrogen sulfide = dihydrogen monosulfide ; lithium iodide
+- H2S = LiI :: The right substance, but the question asks for its name.
+- hydrosulfuric acid :: That is the name of H_2S dissolved in water. The question wants the name of the compound.
+- hydrogen sulfate = sulfuric acid = hydrogen sulfite :: Sulfide is S^{2-}, with no oxygen. The -ate and -ite endings mean oxygen.
+- lithium iodate = lithium iodite = lithium hydroxide :: The iodine comes from HI, so it is iodide, I^-, with no oxygen.
+- water = hydrogen = iodine = sulfur :: Nothing here changes its charge. The ions only swap partners.
+C The ions swap partners: H^+ goes with S^{2-}, and Li^+ goes with I^-. Name the two compounds.
+Y A double replacement: H^+ from the strong acid joins the sulfide ion and leaves as H_2S, the gas that smells of rotten eggs. Lithium iodide stays in solution.
+S $2\,\text{HI} + \text{Li}_2\text{S} \to \text{H}_2\text{S} + 2\,\text{LiI}$
+Z hydroiodic acid and lithium sulfide
+
+@ 12.9.13T Naming organic compounds
+A 1-iodopropane = 1 iodopropane
+- 2-iodopropane = 2 iodopropane = isopropyl iodide :: That has the iodine on the middle carbon: isopropyl iodide. Propyl by itself is attached at the end carbon.
+- 3-iodopropane = 3 iodopropane :: Number the chain from the end nearer to the iodine, so the number is 1.
+- propyl iodide = n-propyl iodide :: That is the common name in the question. The systematic name starts from propane.
+~ iodopropane :: The number matters: 2-iodopropane is a different compound.
+C Propane with one iodine on it. On which carbon, counted from the nearer end?
+Y A propyl group is attached at its end carbon, so the iodine is on carbon 1: 1-iodopropane. With the iodine on carbon 2 the common name is isopropyl iodide.
+Z propyl iodide
+F iodo :: Two different compounds: the number says where the iodine is.
+
+@ 12.9.13B Molecular polarity
+1 Four equal bonds point to the corners of a tetrahedron, so their pulls cancel each other out.
+2 Three C–Cl bonds pull one way and nothing equal pulls back from the hydrogen side.
+3 The molecule is bent, so the two pulls do not cancel each other out.
+C Ask first: is the molecule radially symmetric? If it is, the pulls of its polar bonds cancel each other out.
+Y SiCl_4 is a tetrahedron with four identical atoms, radially symmetric, so it has no net dipole. CHCl_3 has one atom that is different, and H_2S is bent, so both have one.
+Z net dipole moment
+F dipoles :: Arrows show which way each bond pulls the electrons. Do the pulls cancel?
+
+@ 17.1.8T Resonance
+W A single atom with four lone pairs can be drawn in only one way.
+X Cyanide has one good structure: a triple bond, with the charge on carbon.
+Z Hydroxide has one single bond and only one structure.
+C In which one can a double bond be drawn in several equal places?
+Y Carbonate has one double bond and three equal oxygen atoms, so the double bond can be drawn in three places. The real ion is the average of the three.
+Z largest number of reasonable resonance structures
+F carbonate :: The double bond can be drawn to any of the three oxygen atoms.
+
+@ 17.1.8B Soap and water
+X Electronegativity belongs to atoms. Soap cannot change it.
+Y A little soap hardly moves the boiling point, and nobody boils the water to wash dishes.
+Z A little soap hardly moves the freezing point, and it has nothing to do with cleaning.
+C Water beads up on a greasy plate. With soap it spreads out flat. What changed?
+Y Soap collects at the surface and gets between the water molecules, so they pull on each other less there. The water then spreads into small gaps, and the oily end of the soap dissolves in grease.
+Z soap changes what property of the water
+
+@ 13.5.14T Gas laws
+A Charles's law = Charles' law = Charles law = Charles
+- Boyle's law = Boyle :: Boyle's law is pressure and volume, at constant temperature. The question has volume and temperature.
+- Gay-Lussac's law = Gay-Lussac = Gay Lussac's law = Amontons's law = Amontons' law :: In most textbooks that is pressure and temperature, at constant volume. The question has volume and temperature.
+- Avogadro's law = Avogadro :: Avogadro's law is volume and moles. The question has volume and temperature.
+- ideal gas law = combined gas law = PV=nRT :: That law has everything in it. The question asks for the one with only volume and temperature.
+C Boyle has P and V. Gay-Lussac has P and T. Avogadro has V and n. Who has V and T?
+Y At constant pressure, doubling the kelvin temperature doubles the volume. Drawn as a graph, the straight line points back to zero volume at -273 °C, absolute zero.
+Z volume of an ideal gas is directly proportional to its temperature
+F charles :: At constant pressure the line points to zero volume at absolute zero.
+
+@ 13.5.14B Nuclear decay
+1 Too many neutrons (8 for 6 protons), so one neutron turns into a proton.
+2 Too few neutrons (6 for 7 protons), so it does the reverse: positron emission.
+3 Too heavy: it gives off an alpha particle and becomes lead-206.
+C Beta minus decay turns a neutron into a proton. Which nucleus has too many neutrons?
+Y Compare neutrons with protons. Carbon-14 has too many neutrons and undergoes beta minus decay, nitrogen-13 has too few, and very heavy nuclei such as polonium-210 usually give off alpha particles.
+Z beta-minus decay
+
+@ 12.1.18T Gases
+1 Slowest: Cl_2 is the heaviest, 71 g/mol.
+2 Fastest: He is the lightest, 4 g/mol.
+3 In the middle: N_2 is 28 g/mol.
+C At the same temperature all gases have the same average kinetic energy. So which particles move fastest?
+Y Same temperature, same average kinetic energy, ½mv^2. A lighter particle must then move faster, so it reaches the hole more often. Remember that chlorine and nitrogen are Cl_2 and N_2.
+Z increasing rate of effusion
+F effusion :: Same average kinetic energy, so the lighter particle is faster. Arrow length shows typical speed at 25 °C.
+
+@ 12.1.18B Periodic trends
+1 Highest: 8 protons, and the other electrons in the same shell shield poorly.
+2 In the middle: 5 protons.
+3 Lowest: 4 protons.
+C All three are in period 2. What is added each time you move one place to the right?
+Y Going right across a period, each step adds a proton. The new electron goes into the same shell and shields the others poorly, so the pull on the valence electrons keeps growing.
+Z increasing order of effective nuclear charge
+F zeff :: Pull felt by the valence electrons, estimated with Slater's rules.
+
+@ 17.2.10T Acids and bases
+W Sulfuric acid, H_2SO_4, can give away two H^+: diprotic.
+Y Hydrochloric acid, HCl, can give away one H^+: monoprotic.
+Z Ethanoic acid has four hydrogen atoms, but only the one on oxygen comes off: monoprotic.
+C Tri- means three. Which acid has three hydrogens it can give away?
+Y Phosphoric acid, H_3PO_4, has three OH groups and gives away its H^+ ions one at a time: H_2PO_4^-, then HPO_4^{2-}, then PO_4^{3-}.
+Z triprotic acid
+
+@ 17.2.10B Hybridization
+A sp^{2} = sp2 = sp 2 = sp squared = sp two
+- sp3 = sp^3 = sp 3 = sp cubed = sp three :: sp^3 goes with four groups around the carbon. Here there are three: a double bond counts once.
+- sp = s p :: sp goes with two groups around the carbon. Here there are three: O, H and H.
+- sp3d = dsp3 = sp3d2 :: Carbon has no room for more than four groups. Count the groups in H_2C=O.
+C Draw H_2C=O. How many groups are around the carbon, if the double bond counts once?
+Y The carbon has three groups around it: one oxygen and two hydrogens. Three groups means sp^2: flat, with angles near 120°, and one p orbital left over for the pi bond.
+Z the carbon atom in formaldehyde
+F formaldehyde :: Three groups around the carbon: sp^{2}.
+
+@ 13.2.1T Pressure
+W Water is less dense than mercury, so its column has to be taller, not shorter.
+X The factor would be 1 only if water were as dense as mercury.
+Z That is near the height of a water barometer in feet, not the factor.
+C The same air pressure holds up both columns. Mercury is 13.6 times as dense as water.
+Y Pressure at the bottom of a column is density × g × height. Water is 13.6 times less dense, so it needs a column 13.6 times as tall: about 10 meters instead of 76 centimeters.
+S $h_\text{water} = 13.6 \times 0.760\ \text{m} = 10.3\ \text{m}$
+Z water instead of mercury
+F barometer :: The same air pressure holds up both columns.
+
+@ 13.2.1B Colligative properties
+N 101 {100+0.512*2} round u: degrees = degrees Celsius = C = °C = degree Celsius
+- 99 {100-0.512*2} :: The size is right, but a dissolved substance raises the boiling point.
+- 102 {100+0.512*2*2} :: That counts two particles for each unit. Urea is a molecule and does not split into ions.
+- 104 {100+1.86*2} :: You used 1.86, the constant for freezing. For boiling, water's constant is 0.512.
+- 100 {100} :: The solute raises the boiling point by about one degree, so it does not round to 100.
+C The boiling point goes up by 0.512 °C for each molal of particles. Urea does not split into ions.
+Y Urea stays in one piece, so 2 molal means 2 moles of particles per kilogram of water. Each one raises the boiling point by 0.512 °C.
+S $\Delta T_b = i K_b m = 1 \times 0.512 \times 2 = 1.02\ ^\circ\text{C}$
+S $100 + 1.02 = 101\ ^\circ\text{C}$
+Z 2-molal solution of urea
+
+@ 13.3.13T Electrochemistry
+A salt bridge = porous disk = porous disc = porous barrier
+- wire = external circuit = wires :: The wire carries electrons from one electrode to the other. The question asks what carries the ions.
+- anode = cathode = electrode = electrodes :: The reactions happen at the electrodes. The question asks what connects the two solutions.
+- voltmeter :: The voltmeter reads the voltage. It connects the electrodes, not the solutions.
+~ membrane = semipermeable membrane = ion exchange membrane :: Some cells do use a membrane. The usual name in a galvanic cell is salt bridge.
+C In drawings it is an upside-down U-shaped tube filled with a salt.
+Y Electrons leaving one side would pile up charge and stop the cell. The salt bridge lets ions move and keeps both solutions neutral: negative ions go to the anode and positive ions to the cathode.
+Z allows ions to flow between the compartments
+F cell :: Electrons go through the wire. Ions go through the salt bridge.
+
+@ 13.3.13B Orbitals
+N 3 {5-1-1}
+- 4 {5-1} :: Four is all the nodes, n - 1. A p orbital has one flat node, and that one is not radial.
+- 1 {1} :: One is the number of flat (angular) nodes in a p orbital. The question asks for the round ones.
+- 5 {5} :: Five is n. The number of radial nodes is n - l - 1, and l is 1 for a p orbital.
+- 2 {5-2-1} :: That uses l = 2, which is a d orbital. For a p orbital l is 1.
+C There are n - 1 nodes in all. A p orbital has one flat node. The rest are radial.
+Y The total number of nodes is n - 1 = 4. One of them is the flat node through the nucleus that every p orbital has, which leaves 3 radial ones.
+S Radial nodes: $n - \ell - 1 = 5 - 1 - 1 = 3$
+Z radial nodes are in a 5p orbital
+F radial :: The 5p orbital's radial function crosses zero three times.
+
+@ 17.11.18T Atomic structure
+N 2 {2} w: squared = second power = second
+- 1 {1} :: Two things grow with Z. The pull of the nucleus is stronger, and the electron also sits closer.
+- -2 {-2} :: The -2 belongs to n, the energy level. The energy goes as Z^2 over n^2.
+C The energy of a one-electron atom is -13.6 electron volts times Z^2 over n^2.
+Y With Z protons the pull is Z times as strong and the electron sits Z times closer, so the energy grows with Z^2. Helium's one-electron ion needs 4 × 13.6 = 54.4 electron volts to ionize.
+S $E_n = -13.6\ \text{eV} \times \frac{Z^2}{n^2}$
+Z number of protons in the atom raised to what power
+
+@ 17.11.18B Conformations
+1 In the middle, about 3.8 kJ/mol higher: the CH_3 groups are 60° apart and crowd each other.
+2 Lowest: the CH_3 groups are as far apart as they can be, 180°.
+3 Highest, about 16 to 19 kJ/mol higher: the bonds on the two carbons line up.
+C Look down the bond in the middle. How far apart are the two CH_3 groups in each conformation?
+Y Lined-up (eclipsed) bonds repel each other the most. Of the two staggered shapes, gauche has the CH_3 groups close together, so anti is the lowest.
+Z rotational conformations
+F newman :: Butane seen along its middle bond.
+
+@ 14.8.10T Isomers
+A enantiomers = enantiomer
+- diastereomers = diastereomer = diastereoisomers :: Diastereomers are stereoisomers that are not mirror images of each other.
+- stereoisomers = stereoisomer :: Stereoisomers are the whole family. The question describes one kind: mirror images.
+- constitutional isomers = structural isomers = constitutional isomer :: Those have their atoms connected in a different order. Mirror images are connected in the same order.
+- geometric isomers = cis-trans isomers = cis trans isomers :: Cis and trans isomers are not mirror images of each other.
+- conformers = conformational isomers = conformations :: Conformations turn into each other by rotating a bond. These two cannot.
+- meso compounds = meso :: A meso compound is the same as its mirror image. The question says non-superimposable.
+~ optical isomers = mirror image isomers = chiral isomers :: Optical isomers is an older name for the same thing.
+C They are related like your left hand and your right hand.
+Y Enantiomers have the same atoms, connected in the same order, but as mirror images that cannot be laid on top of each other. It takes a carbon with four different groups, or something like it.
+Z non-superimposable mirror images
+F enantio :: No turning makes the left one match the right one.
+
+@ 14.8.10B Solids
+A molecular solid = molecular = molecular crystal
+- covalent network solid = network covalent = covalent network = network solid = network covalent solid = covalent solid :: That is silicon dioxide, one giant network. Carbon dioxide is made of separate small molecules.
+- ionic solid = ionic = metallic solid = metallic :: Carbon and oxygen are both nonmetals and share electrons. There are no ions and no metal.
+- dry ice :: Dry ice is its everyday name. The question asks what type of solid it is.
+- amorphous solid = amorphous = crystalline solid = crystalline = crystal :: That says how orderly the solid is. The question asks what kind of particles it is made of.
+C Is dry ice one giant network, or separate molecules that hold on to each other weakly?
+Y Solid CO_2 is a stack of separate molecules held together only by London dispersion forces, so it sublimes at -78 °C. SiO_2 looks similar on paper but is a covalent network that melts above 1,600 °C.
+Z type of solid does carbon dioxide form
+
+@ 15.17.4T Naming acids
+A chlorous acid
+- chloric acid :: Chloric acid is HClO_3, with one more oxygen. HClO_2 comes from chlorite, not chlorate.
+- hypochlorous acid :: Hypochlorous acid is HClO, with one oxygen fewer.
+- perchloric acid :: Perchloric acid is HClO_4, with the most oxygens.
+- hydrochloric acid :: Hydrochloric acid is HCl, with no oxygen at all.
+- chlorite = hydrogen chlorite = chlorous :: Chlorite, ClO_2^-, is the ion. Turn the -ite ending into the ending of an acid and add the word acid.
+C The ion ClO_2^- is chlorite. An -ite ion becomes an -ous acid.
+Y Count the oxygens. Chloric acid, HClO_3, comes from chlorate. One oxygen fewer is chlorous, two fewer is hypochlorous, and one more is perchloric. An -ate ion gives an -ic acid and an -ite ion gives an -ous acid.
+Z the compound HClO_{2}
+F oxyacids :: The number of oxygens decides the name.
+
+@ 15.17.4B Atomic structure
+N 1/9 {(1/9)/(1/1)}
+- 9 {9} :: That is n = 1 over n = 3. The question asks for n = 3 over n = 1.
+- 1/3 {1/3} :: The energy depends on n squared, not on n.
+- 3 {3} :: The energy goes as one over n squared, so the higher level has the smaller number.
+- 1/27 {1/27} :: The power is two, not three: one over n squared.
+C The energy of level n is -13.6 electron volts divided by n squared.
+Y Level 1 is at -13.6 electron volts and level 3 at -13.6/9 = -1.5 electron volts. The higher the level, the closer the energy is to zero.
+S $\frac{E_3}{E_1} = \frac{-13.6/3^2}{-13.6/1^2} = \frac{1}{9}$
+Z ratio of the energy of the n = 3 energy level to that of the n = 1
+F hlevels :: The levels of the hydrogen atom crowd together toward zero.

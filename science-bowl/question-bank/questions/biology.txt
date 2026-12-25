@@ -1,0 +1,498 @@
+@ 17.1.1T Vestibular system
+A semicircular canals = semicircular ducts = semi circular canals
+- cochlea :: The cochlea is one coiled tube, and it detects sound. The question asks for three tubes that sense the head turning.
+- otoliths = otolith organs = utricle = saccule = utricle and saccule = vestibule :: The utricle and saccule sense gravity and straight-line acceleration with tiny crystals. Turning is sensed by a set of three tubes.
+- eustachian tube = auditory tube :: The Eustachian tube is a single tube that evens out the air pressure in the middle ear. It has nothing to do with balance.
+- ossicles = hammer anvil stirrup = malleus incus stapes :: Those are the three small bones that carry sound through the middle ear. The question asks for tubes.
+C Three loops in the inner ear, each in a different plane. Name the shape of a loop, then a word for a tube.
+Y When the head turns, the fluid inside these three loops lags behind and bends the hair cells at one end. The loops stand at right angles to each other, so together they sense a turn in any direction.
+Z composed of three interconnected tubes
+F canals :: Three loops at right angles: one for each direction the head can turn.
+
+@ 17.1.1B Photosynthesis
+A rubisco = ribulose 1,5-bisphosphate carboxylase/oxygenase = ribulose bisphosphate carboxylase = RuBP carboxylase
+- chlorophyll :: Chlorophyll is a pigment, not a protein. The answer is an enzyme.
+- cellulose = lignin = starch :: That is not a protein. Cellulose and starch are carbohydrates; the answer is an enzyme.
+- collagen = keratin = actin :: That is a protein of animals. Collagen is the most abundant protein in animals; a leaf has a different winner.
+- ATP synthase :: ATP synthase sits in the thylakoid membrane, but a leaf holds far more of the enzyme that fixes CO_2.
+C It is the enzyme that attaches CO_2 to a five-carbon sugar, RuBP, in the Calvin cycle.
+Y Rubisco is slow: each enzyme fixes only a few CO_2 molecules a second, so a leaf makes a huge amount of it. In many plants it is close to half of the dissolved protein in the leaf.
+Z most abundant protein in plant leaves
+
+@ 17.7.5T Chromosome disorders
+W Cystic fibrosis comes from a change in one gene (CFTR) on chromosome 7. The number of chromosomes is normal.
+X Down syndrome is an aneuploidy, but of chromosome 21, which is not a sex chromosome. Read the last two words again.
+Y Sickle cell disease comes from one changed base in a hemoglobin gene. The number of chromosomes is normal.
+C Aneuploidy means a wrong number of chromosomes. Which choice has a missing or extra X or Y?
+Y A person with Turner syndrome has one X and no second sex chromosome (45,X instead of 46). A wrong number of chromosomes is an aneuploidy, and here it is a sex chromosome.
+Z aneuploidy of the sex chromosomes
+
+@ 17.7.5B Hardy-Weinberg equilibrium
+1 Genetic drift is chance, and chance matters less in a large population. That is why the equilibrium assumes a very large one.
+2 Random mating is one of the five conditions.
+3 In equilibrium the allele frequencies stay the same from one generation to the next. Changing frequencies would be evolution.
+C Genetic equilibrium is Hardy-Weinberg equilibrium: the population is not evolving. Test each statement against that.
+Y Hardy-Weinberg equilibrium needs a large population, random mating, no mutation, no migration and no selection. Then the allele frequencies stay constant.
+Z genetic equilibrium
+
+@ 13.6.16T Translation
+A tRNA = transfer RNA = transfer
+- mRNA = messenger RNA = messenger :: Messenger RNA carries the instructions (the codons) from the DNA. It does not carry amino acids.
+- rRNA = ribosomal RNA = ribosomal :: Ribosomal RNA is part of the ribosome itself. The question asks what travels to the ribosome.
+- miRNA = siRNA = microRNA = interfering RNA :: Those small RNAs switch genes off. They do not carry amino acids.
+C One end holds an amino acid. The other end has an anticodon.
+Y Each transfer RNA carries one amino acid and has a three-base anticodon. The anticodon pairs with the matching codon on the mRNA, so the right amino acid is added next.
+Z carries amino acids
+F codon :: The anticodon of the tRNA pairs with the codon of the mRNA. The amino acid rides on the other end.
+
+@ 13.6.16B Evolution
+X Divergent evolution starts from one ancestor whose descendants grow different, like a whale's flipper and a bat's wing. Birds and insects did not get their wings from a shared winged ancestor.
+Y Adaptive selection is not the name of a pattern of evolution. Natural selection shaped both wings, but the question asks why two unrelated groups ended up alike.
+Z Stabilizing selection keeps the average form within one species. It does not compare two groups.
+C Did birds and insects inherit their wings from the same winged ancestor?
+Y Wings evolved separately in birds and in insects, because flying was useful to both. Unrelated groups growing alike is convergent evolution, and such wings are called analogous structures.
+Z the wing of a bird and the wing of an insect
+
+@ 17.3.11T Heart
+A diastole = diastolic = diastolic phase = ventricular diastole
+- systole = systolic = ventricular systole :: Systole is the opposite phase: the ventricles contract and push blood out. The question says relaxing.
+- repolarization = T wave :: Repolarization is the electrical reset just before the muscle relaxes. The question asks for the name of the phase.
+- atrial systole = atrial contraction :: The atria contract near the end of this phase, to top up the ventricles. The whole phase has another name.
+C In a blood pressure of 120 over 80, the lower number is named after this phase.
+Y In diastole the ventricles relax and fill with blood. In systole they contract and push it out. Blood pressure is written as systolic over diastolic.
+Z ventricles are relaxing
+
+@ 17.3.11B Elements in the body
+M carbon = C ; hydrogen = H ; oxygen = O
+- nitrogen :: Nitrogen comes fourth, at about 3 percent. One lighter element beats it because it is in water and in every fat, sugar and protein.
+- calcium :: Calcium is in bones and teeth, but it is only about 1.5 percent of the body, fifth on the list.
+- iron :: Iron is important in blood, but an adult has only about 4 grams of it.
+- phosphorus :: Phosphorus is about 1 percent of the body. Think of what water and organic molecules are made of.
+C Most of the body is water. Most of the rest is organic molecules. Which elements are in both?
+Y Oxygen is about 65 percent of the body's mass, carbon about 18 percent and hydrogen about 10 percent. Water supplies most of the oxygen; carbon is the frame of every organic molecule.
+Z By mass, what three elements
+F body :: Percent of the body's mass. The first three make up about 93 percent.
+
+@ 15.17.6T Protists and algae
+A diatoms = diatom
+- radiolarians = radiolaria :: Radiolarians also build with silica, but one spiny skeleton, not a double shell, and they do not make chrysolaminarin.
+- dinoflagellates :: Dinoflagellates have plates of cellulose and two flagella. Their shells are not silica.
+- foraminifera = forams = foraminiferans :: Foraminifera build shells of calcium carbonate, not silica.
+- coccolithophores :: Coccolithophores are covered with scales of calcium carbonate, not silica.
+C These algae live in a glass box made of two halves that fit together like a dish and its lid.
+Y Diatoms are algae with a glassy wall of silica in two overlapping halves. They store energy as chrysolaminarin and make a large share of the oxygen in the oceans.
+Z double shells from silica
+
+@ 15.17.6B Monocots and eudicots
+1 Petals in threes or sixes point to a monocot, such as a lily. Eudicots have petals in fours or fives.
+2 One thick main root is typical of eudicots, such as a carrot or a dandelion. Monocots have many thin fibrous roots.
+3 Parallel veins belong to monocots, such as grass. The veins of a eudicot leaf branch like a net.
+C Picture a grass or a lily (monocots) beside a bean or a dandelion (eudicots). Test each feature on both.
+Y Eudicots have a taproot, net-like veins, petals in fours or fives and two seed leaves. Monocots have fibrous roots, parallel veins, petals in threes and one seed leaf.
+Z more commonly seen in eudicots than in monocots
+F monocot :: The same three features, compared.
+
+@ 15.3.16T Meiosis
+A crossing over = crossover = crossing-over = chromosomal crossover = crossover events = recombination = genetic recombination = homologous recombination
+- independent assortment :: Independent assortment decides which homologous chromosome goes to which cell. It does not change what is on a chromatid, so the sisters would still match.
+- synapsis = pairing :: Synapsis is the pairing of the homologous chromosomes. The answer is the exchange that happens while they are paired.
+- nondisjunction :: Nondisjunction is an error in which chromosomes fail to separate. The question asks about something normal.
+- mutation = mutations :: A mutation can change one chromatid, but it is rare and can happen in mitosis too.
+C In prophase I the homologous chromosomes pair up and trade pieces. Name the trade.
+Y In prophase I homologous chromosomes swap matching pieces. One sister chromatid now carries a piece from the other homologous chromosome, so the two sisters are no longer identical.
+Z why sister chromatids in meiosis are not identical
+F crossing :: Before, the sister chromatids match. After the swap, they do not.
+
+@ 15.3.16B Hershey-Chase experiment
+A sulfur = sulphur = S = sulfur-35 = S-35
+- phosphorus = phosphorus-32 = P-32 :: Phosphorus is the other half of the experiment: it is in DNA (the backbone) and hardly in proteins. The question asks for the reverse.
+- nitrogen = nitrogen-15 :: Nitrogen is in proteins and in the bases of DNA, so it cannot tell them apart.
+- carbon = carbon-14 = hydrogen = oxygen :: That element is in proteins and in DNA, so it cannot tell them apart.
+C Two amino acids, cysteine and methionine, contain this element.
+Y Cysteine and methionine contain sulfur; DNA has none. Radioactive sulfur marked the protein coats of the phages, and radioactive phosphorus marked their DNA. Only the phosphorus went into the bacteria, so genes are made of DNA.
+Z found in proteins but not in DNA
+F phage :: Which label ends up inside the cell shows what genes are made of.
+
+@ 12.6.10T Plant water loss
+W Roots take water in. Very little leaves through them.
+X The cuticle is the wax that keeps water in. Only a small part of the loss, about 5 to 10 percent, gets through it.
+Y Lenticels are pores in the bark for gas exchange. They lose a little water, far less than the leaves do.
+C Which openings must a leaf keep open to let CO_2 in?
+Y Stomata open to let CO_2 in, and water vapour from the moist inside of the leaf goes out the same way. That is about 90 percent of the water a plant loses.
+Z loses the greatest amount of water
+
+@ 12.6.10B Flower parts
+W A complete flower has all four parts: sepals, petals, stamens and pistil. This one has no sepals.
+Y Monoecious describes a plant with separate male flowers and female flowers. This flower has stamens and a pistil together.
+Z Imperfect means the flower is missing its stamens or its pistil. This one has both, so it is perfect.
+C Check the four parts: sepals, petals, stamens, pistil. Which one is missing?
+Y A flower with any of the four parts missing is incomplete. Perfect and imperfect are only about stamens and pistil, so this flower is perfect but incomplete.
+Z no sepals
+F flower :: Four parts make a complete flower. This one lacks the sepals.
+
+@ 16.2.7T Metabolism
+A anabolic = anabolism = anabolic reactions
+- catabolic = catabolism :: Catabolic reactions do the opposite: they break molecules down and release energy. Read the end of the question again: build up.
+- endergonic = endothermic :: That describes the energy only. The question asks for the word about building molecules in metabolism.
+- metabolism = metabolic :: Metabolism is both halves together, building up and breaking down. Name the building half.
+~ biosynthesis = biosynthetic = synthesis :: Biosynthesis is another name for the same idea. Science Bowl wants the word that pairs with catabolic.
+C It pairs with catabolic. One builds up, the other breaks down.
+Y Anabolic reactions spend energy (ATP) to build large molecules, such as proteins from amino acids. Catabolic reactions break molecules down and release energy.
+Z build up complex molecules
+
+@ 16.2.7B Cell signaling
+W A cell that signals to itself is autocrine signaling.
+Y Vasopressin travels in the blood to the kidneys, far away. That is endocrine signaling.
+Z Insulin travels in the blood to the liver, the muscles and fat. That is endocrine signaling.
+C Para- means beside. In which choice does the signal act only on the cells nearby?
+Y A paracrine signal spreads only to the neighbouring cells. Histamine from mast cells acts on the tissue around them, which is why a bee sting swells in one spot.
+Z paracrine signaling
+F signal :: The three kinds differ by how far the signal travels.
+
+@ 14.8.23T DNA packing
+A nucleosome = nucleosomes
+- histone = histones = histone octamer = histone proteins :: Histones are the proteins in the middle of the bead. The bead is the histones together with the DNA wrapped around them.
+- chromatin :: Chromatin is the whole material, beads and string together. Name one bead.
+- chromatid = chromosome :: A chromosome is the fully packed form. The beads are the first step of the packing.
+- nucleotide :: A nucleotide is one unit of the DNA strand. The bead has about 147 base pairs wound around it.
+C DNA wound almost twice around eight proteins. The word ends in -some, which means body.
+Y Each bead is a nucleosome: about 147 base pairs of DNA wound around eight histone proteins. The string between the beads is linker DNA.
+Z "bead" in the "beads on a string" model
+F nucleosome :: One bead is the DNA plus the histones it is wound around.
+
+@ 14.8.23B Building polymers
+A water = H_{2}O = H2O = a water molecule
+- carbon dioxide = CO2 :: CO_2 leaves in some reactions of respiration. Joining two monomers releases something smaller.
+- phosphate = pyrophosphate :: Pyrophosphate leaves when nucleotides are joined to make DNA. For amino acids, look at the OH and the H at the two ends that meet.
+- hydrogen = oxygen = hydroxide = hydroxyl :: One monomer gives up OH and the other gives up H. Put the two together: what molecule is that?
+- ammonia :: The nitrogen stays in the chain, in the new peptide bond. What is made from the OH of one end and the H of the other?
+C The reaction is called dehydration synthesis.
+Y One amino acid gives up an OH and the next one an H. They leave together as H_2O and a peptide bond forms. Adding water back, hydrolysis, breaks the bond.
+Z the removal of what molecule
+F peptide :: OH from one amino acid and H from the next leave as water.
+
+@ 15.8.4T Brain
+W Memory depends mostly on the hippocampus and the cerebral cortex.
+Y The breathing rhythm is set in the brainstem, by the medulla and the pons.
+Z Vision is processed at the back of the cerebrum, in the occipital lobe.
+C Alcohol slows this part of the brain down, and people stagger.
+Y The cerebellum compares what the muscles are doing with what the brain ordered, and corrects them. That gives balance, posture and smooth movement.
+Z cerebellum
+F brain :: The cerebellum sits low at the back, behind the brainstem.
+
+@ 15.8.4B Blood vessels
+1 In the middle: fewer and wider vessels than capillaries, so the blood speeds up again.
+2 Slowest: billions of capillaries side by side have the largest total cross section.
+3 Fastest: the blood has just been pushed out of the heart into a small total area.
+C The same volume of blood passes every level each second. Where the total cross section is largest, the blood is slowest.
+Y The flow is the same everywhere, so the blood is slow where the total area is large. All the capillaries together have the largest area, so the blood crawls there and has time to exchange gases.
+Z increasing mean blood velocity
+F velocity :: Where the total area is largest, the blood is slowest.
+
+@ 17.11.5T Gene transfer
+A horizontal gene transfer = lateral gene transfer = HGT = LGT
+- transformation :: Transformation is one way to do it: a cell takes up loose DNA. The question lists several ways, so it wants the name for all of them.
+- transduction :: Transduction is the way that uses a virus. The question lists several ways, so it wants the name for all of them.
+- conjugation :: Conjugation is the way that uses a plasmid and direct contact. The question wants the name for all of the ways.
+- vertical gene transfer = vertical transfer :: Vertical transfer is from parent to offspring. Plasmids and viruses move genes between cells that are not parent and offspring.
+- gene flow :: Gene flow is alleles moving between populations of one species, by mating. Here DNA moves by plasmids and viruses.
+C Genes that pass from parent to offspring move vertically. What about genes that move sideways?
+Y Genes usually pass down, from parent to offspring. Moving sideways, from one genome to another by a plasmid, a transposon or a virus, is horizontal gene transfer. It is how antibiotic resistance spreads between bacteria.
+Z from one genome to another via plasmids
+
+@ 17.11.5B Muscle contraction
+1 Fourth: calcium binds to troponin, which changes shape and pulls tropomyosin off the actin.
+2 Second: the muscle's action potential runs along the membrane and down the T-tubules.
+3 Third: the signal in the T-tubules opens the calcium channels of the sarcoplasmic reticulum.
+4 First: the nerve releases acetylcholine onto the muscle.
+C Follow the signal: nerve, then muscle membrane, then calcium, then the proteins of the filament.
+Y The nerve releases acetylcholine, the membrane and T-tubules depolarize, calcium leaves the sarcoplasmic reticulum, and calcium binds troponin, which uncovers the actin so that myosin can pull.
+Z sequence of a skeletal muscle contraction
+F muscle :: The signal goes from the nerve to the filament in four steps.
+
+@ 17.4.10T Speciation
+A allopatric = allopatric speciation = allopatry
+- sympatric = sympatric speciation = sympatry :: Sympatric speciation happens in the same place, with no barrier. The question names a barrier.
+- parapatric = parapatric speciation :: Parapatric speciation happens in neighbouring areas that still touch. The question names a barrier.
+- peripatric = peripatric speciation :: Peripatric speciation is a special case, with a small group at the edge. The question wants the general term.
+- geographic isolation = reproductive isolation = isolation :: Isolation is the cause. The question wants the name of the kind of speciation it leads to.
+- adaptive radiation = divergent evolution :: That is one ancestor giving many different species. The question asks about how one split starts: a barrier.
+C Allo- means other and -patric means homeland. The answer uses both.
+Y A river, a mountain range or an ocean splits a population. With no gene flow across it, the two halves change separately until they can no longer interbreed: allopatric speciation.
+Z interrupted by a geographic barrier
+
+@ 17.4.10B Bacteria
+W The opposite: small proteins protect the DNA of an endospore, so it resists ultraviolet light.
+X An endospore is dormant. No metabolism can be detected in it.
+Y The thick coat keeps the Gram stain out, so an endospore shows up as a clear spot. A special stain with heat is needed.
+C What survives boiling better: a wet, busy cell or a dry, inactive one?
+Y The core of an endospore has lost most of its water and is dormant, inside a thick coat. That is why it survives boiling, drying and ultraviolet light.
+Z survive in extreme environments
+
+@ 15.17.13T Muscles and bones
+A insertion = insertion point = point of insertion
+- origin :: The origin is the other end, the one that stays still. The question says this end moves.
+- tendon :: A tendon is the tissue that joins a muscle to a bone. The question asks for the name of the attachment point.
+- ligament :: A ligament joins bone to bone, not muscle to bone.
+- joint :: A joint is where two bones meet. The question asks where the muscle attaches.
+C A muscle has two attachment points. The origin stays still. Name the other one.
+Y The origin stays still and the insertion moves toward it. The biceps starts at the shoulder blade (origin) and ends on the radius (insertion), so the forearm rises.
+Z moves when the muscle contracts
+F biceps :: The insertion is pulled toward the origin.
+
+@ 15.17.13B Productivity
+1 In the middle: grass grows fast, but only in the wet season.
+2 Lowest: the open ocean has light but very few nutrients.
+3 Highest: warm, wet and sunny all year.
+C The question says per unit area. The ocean is huge, but how much grows in each square meter of it?
+Y Per square meter, a tropical rain forest makes about 2,200 grams of plant matter a year, a savanna about 900 and the open ocean about 125. The ocean's total is large only because it is so big.
+Z net primary productivity per unit area
+F npp :: Typical net primary productivity for each square meter.
+
+@ 15.8.12T Blood glucose
+A glucagon
+- insulin :: Insulin does the opposite job: beta cells release it when blood glucose is high, and it lowers the glucose.
+- glycogen :: Glycogen is the stored carbohydrate in the liver. The hormone that breaks it down has nearly the same name, with the ending -agon.
+- adrenaline = epinephrine :: Adrenaline also raises blood glucose, but it comes from the adrenal glands, not the pancreas.
+- somatostatin :: Somatostatin comes from the delta cells of the pancreas. The question asks about the alpha cells.
+- cortisol :: Cortisol comes from the adrenal glands, not the pancreas.
+C When the glucose is gone, this hormone tells the liver to release more.
+Y Low glucose: alpha cells release glucagon and the liver breaks glycogen down into glucose. High glucose: beta cells release insulin and cells take the glucose up. The two work against each other.
+Z in response to low blood glucose
+F glucose :: Two hormones pull the blood glucose back from both sides.
+
+@ 15.8.12B Glycolysis
+A PFK = phosphofructokinase = PFK-1 = phosphofructokinase-1
+- hexokinase = glucokinase :: Hexokinase does the first step, glucose to glucose-6-phosphate. This step starts from fructose-6-phosphate.
+- aldolase :: Aldolase does the next step: it splits fructose-1,6-bisphosphate into two halves.
+- pyruvate kinase :: Pyruvate kinase does the last step of glycolysis and makes pyruvate.
+- isomerase = phosphoglucose isomerase = glucose-6-phosphate isomerase :: The isomerase makes fructose-6-phosphate from glucose-6-phosphate, one step earlier. This step adds a phosphate.
+- fructose bisphosphatase = fructose-1,6-bisphosphatase = FBPase :: That enzyme runs the reverse step, in gluconeogenesis: it takes the phosphate off.
+- fructokinase :: Close: fructokinase works on plain fructose. This fructose already carries a phosphate, so the name starts with phospho-.
+C Build the name: it adds a phosphate (kinase) to a fructose that already has one (phospho-).
+Y The name says what it does: phospho-fructo-kinase moves a phosphate from ATP onto fructose-6-phosphate. It is the main control point of glycolysis: ATP slows it down and AMP speeds it up.
+Z fructose-6-phosphate to fructose-1,6-bis-phosphate
+
+@ 17.5.3T Ecology
+A population = populations
+- species :: A species is all the populations of that kind, everywhere. The question says they live together.
+- community = biological community :: A community is all the different species in one place. The question says the same species.
+- ecosystem :: An ecosystem is all the species in one place plus the water, soil and air around them.
+- niche = habitat :: A habitat is a place and a niche is a way of living. The question asks for a group.
+~ deme :: A deme is a local breeding group, a narrower word for nearly the same thing.
+C One species, one place: the level between one organism and the community.
+Y From small to large: organism, population (one species in one place), community (all the species there), ecosystem (the community and its surroundings).
+Z same species that live together
+F levels :: One species in one place is a population.
+
+@ 17.5.3B Anticodons
+X UAC does pair with AUG, but written from its 3 prime end. The question reads from 5 prime to 3 prime, so turn it around.
+Y AUC would pair with the codon GAU. The start codon is AUG.
+Z CUA would pair with UAG, which is a stop codon. The start codon is AUG.
+C The start codon is AUG. Write the pairing bases under it, then read them starting from the 5 prime end.
+Y The start codon is 5′ AUG 3′. The strands run in opposite directions, so the pairing bases are 3′ UAC 5′. Read from 5 prime to 3 prime, that is CAU.
+Z initiator tRNA
+F anticodon :: The strands run in opposite directions, so the anticodon is read from the other end.
+
+@ 16.8.4T Digestion
+A fats = lipids = fat = lipid = dietary fats
+- proteins = protein = amino acids :: Amino acids go straight into the blood of the intestine. The question names a carrier for something that does not dissolve in blood.
+- carbohydrates = sugars = glucose = carbs :: Sugars dissolve in blood and go straight into it. They need no carrier.
+- vitamins = minerals = water :: That is not a macronutrient. The three classes are carbohydrates, proteins and one more.
+~ triglycerides = triacylglycerols :: Triglycerides are the main fat inside a chylomicron. The question asks for the class: fats.
+C Which of the three macronutrients does not dissolve in water?
+Y Fats do not dissolve in blood, so the cells of the intestine pack them into chylomicrons, droplets with a coat of protein and phospholipid, and send them out through the lymph.
+Z what class of macronutrients
+
+@ 16.8.4B Enzyme kinetics
+1 With enough substrate, the substrate beats the inhibitor to the active site, so the enzyme still reaches the same V-max.
+2 More substrate is needed to reach half of V-max, so the Michaelis constant goes up.
+3 The complex of enzyme and substrate has the same structure. The inhibitor only means that fewer of them form.
+C The inhibitor and the substrate compete for the same site. What happens when the substrate floods the enzyme?
+Y A competitive inhibitor blocks the active site, and adding substrate pushes it out. So V-max stays the same, but half of V-max is reached at a higher substrate concentration: a larger Michaelis constant.
+Z competitive inhibitor
+F inhibitor :: Same top, but half of the top is reached later.
+
+@ 15.9.12T Operons
+A promoter = promoter region = promoter site = promoter sequence
+- operator :: The operator is the switch where a repressor sits. RNA polymerase binds to the site next to it.
+- repressor :: A repressor is a protein that blocks transcription. The question asks for a site on the DNA.
+- enhancer :: An enhancer boosts transcription from far away, in eukaryotes. The question asks where RNA polymerase itself binds.
+- TATA box :: The TATA box is one short piece of many eukaryotic versions of this site. Name the whole site.
+- start codon = AUG :: The start codon is where translation starts, on the mRNA. The question is about transcription.
+- origin of replication = origin :: That is where DNA copying starts. The question is about transcription.
+C An operon has three parts in a row: this site, the operator, then the genes.
+Y RNA polymerase binds to the promoter, in front of the genes. The operator beside it is the switch: a repressor sitting there keeps the polymerase from moving on.
+Z to which RNA polymerase binds
+F operon :: RNA polymerase lands on the promoter, just before the genes.
+
+@ 15.9.12B Cell cycle control
+A phosphate = phosphate group = phosphoryl = phosphoryl group = phosphates = PO4
+- methyl = methyl group :: Methyl groups are added by methyltransferases. The k in Cdk stands for kinase.
+- acetyl = acetyl group :: Acetyl groups are added by acetyltransferases. The k in Cdk stands for kinase.
+- ubiquitin :: Ubiquitin marks a protein for destruction and is added by ligases. The k in Cdk stands for kinase.
+- ATP = adenosine triphosphate :: ATP is where the group comes from. Name the group that is moved.
+~ phosphorus = P :: Phosphorus is the element. The group that a kinase moves is a phosphate.
+C The k in Cdk stands for kinase. What do all kinases add?
+Y Cdk is short for cyclin-dependent kinase. A kinase moves a phosphate from ATP onto another protein, which switches it on or off. That is how the cell is pushed into the next phase.
+Z Cdk's are enzymes
+
+@ 14.14.23T Heart rhythm
+A AV node = atrioventricular node = A-V node = AVN
+- SA node = sinoatrial node = pacemaker :: The SA node is the one that has failed in the question.
+- Purkinje fibers = Purkinje :: Purkinje fibers can pace the heart too, but at only 20 to 40 beats a minute. A faster tissue takes over first.
+- bundle of His = AV bundle = atrioventricular bundle :: The bundle of His comes after the answer in the signal's path. The faster pacemaker is the node it starts from.
+- vagus nerve = medulla :: Nerves speed the heart up or slow it down, but the beat itself starts in the heart. Which tissue is next in line?
+C The signal reaches this second node on the border between the atria and the ventricles.
+Y The SA node normally sets 60 to 100 beats a minute. If it fails, the next fastest pacemaker takes over: the AV node, at about 40 to 60.
+Z If the sinoatrial node fails
+F conduction :: If the first pacemaker stops, the next one down the path takes over.
+
+@ 14.14.23B RNA processing
+1 The cap is a modified guanine, not cytosine.
+2 The cap goes on in the nucleus, while the RNA is still being made.
+3 The tail of adenines is also added in the nucleus, before the RNA leaves.
+C All of the processing is done before the mRNA leaves the nucleus. Then check the base in the cap.
+Y In the nucleus the RNA gets a cap of modified guanine (7-methylguanosine) at the 5 prime end and a tail of adenines at the 3 prime end, and its introns are cut out. Only then does it go to the cytosol.
+Z eukaryotic mRNA processing
+F mrna :: Cap, splicing and tail are all finished in the nucleus.
+
+@ 17.3.5T Lakes
+X An oligotrophic lake is poor in nutrients: clear and blue, with little growing in it. Oligo- means few.
+Y Mesotrophic is in between: some nutrients and some growth. The question says highly productive.
+Z A dystrophic lake is brown from the acids of dead plants, and not very productive.
+C Eu- means well and -trophic means feeding. Which lake is well fed?
+Y Plenty of nitrogen and phosphorus feeds a thick growth of algae, so the water is green and productive: eutrophic. When the algae die and rot, the oxygen at the bottom can run out.
+Z green and highly-productive lake
+
+@ 17.3.5B Cellular respiration
+W The citric acid cycle runs in the matrix, inside the mitochondrion.
+Y Pyruvate is decarboxylated after it enters the mitochondrion, in the matrix.
+Z Oxidative phosphorylation runs on the inner membrane of the mitochondrion.
+C One of these needs no oxygen, and even cells without mitochondria do it.
+Y Glycolysis splits glucose into two pyruvates in the cytosol. The pyruvate then enters the mitochondrion, where the other three happen.
+Z does NOT occur within the mitochondrion
+F respiration :: Only the first stage is outside the mitochondrion.
+
+@ 14.12.23T Photorespiration
+A photorespiration = photo respiration = photo-respiration
+- Calvin cycle = C3 cycle = carbon fixation :: In the Calvin cycle rubisco adds CO_2 to RuBP. That is the carboxylating the question mentions. Name what happens when it adds O_2 instead.
+- respiration = cellular respiration = aerobic respiration :: Ordinary respiration happens in mitochondria and makes ATP. The pathway that starts with rubisco happens only in the light, so its name has a prefix.
+- photosynthesis = light reactions :: Photosynthesis is the goal. The question asks for the wasteful pathway that C4 plants avoid.
+- transpiration :: Transpiration is water loss through the stomata. The question is about what rubisco does with O_2.
+C It uses O_2 and gives off CO_2, like respiration, but only in the light.
+Y On a hot, dry day the stomata close, CO_2 runs low, and rubisco grabs O_2 instead. That is photorespiration, and it wastes carbon and energy. C4 plants pump CO_2 to rubisco so that O_2 has little chance.
+Z oxidizes RuBP rather than carboxylating it
+
+@ 14.12.23B Kidney
+1 Third: a long loop down into the medulla and back up.
+2 First: the cup around the glomerulus that catches the filtrate.
+3 Last: many nephrons empty into it.
+4 Second: the twisted tube right after the cup. Proximal means near.
+C A cup catches the filtrate. Then come a twisted tube, a loop, another twisted tube and a shared pipe. Proximal means near the start.
+Y Glomerulus, Bowman's capsule, proximal tubule, loop of Henle, distal tubule, collecting duct. Proximal means near the glomerulus and distal means far from it.
+Z filtrate would pass through them
+F nephron :: Follow the filtrate from the cup to the collecting duct.
+
+@ 15.10.23T Embryo development
+A gastrulation = gastrula = gastrula stage
+- blastulation = blastula = blastocyst :: The blastula comes just before: a hollow ball with one layer of cells. The three layers form when it folds inward.
+- neurulation = neurula :: Neurulation comes just after: the ectoderm folds into the neural tube. The three layers are already there.
+- cleavage = morula :: Cleavage is the first set of cell divisions. No layers have formed yet.
+- organogenesis :: Organs form later, from the three layers.
+- implantation = fertilization :: That is far too early. The layers form when the hollow ball of cells folds inward.
+C The hollow ball of cells folds in and starts to make the gut. The name begins with the Greek word for stomach.
+Y The hollow blastula folds inward and makes three layers: ectoderm (skin and nerves), mesoderm (muscle, bone and blood) and endoderm (the lining of the gut and lungs).
+Z three germ layers
+F gastrula :: The ball folds inward, and one layer becomes three.
+
+@ 15.10.23B Heart valves
+A aortic = aortic valve = aortic semilunar valve = left semilunar valve = aortic semilunar
+- mitral = mitral valve = bicuspid = bicuspid valve = left atrioventricular valve = left AV valve :: The mitral valve is shut while the ventricles contract, so that no blood goes back into the left atrium.
+- tricuspid = tricuspid valve = right atrioventricular valve = right AV valve :: The tricuspid valve is shut while the ventricles contract, so that no blood goes back into the right atrium.
+- pulmonary = pulmonary valve :: The question already names that one. Which valve does the left ventricle push blood through?
+C Both ventricles contract at the same time. The right one pushes blood out through the pulmonary valve. And the left one?
+Y Both ventricles contract together. The right one pushes blood through the pulmonary valve to the lungs, and the left one through the aortic valve to the body. The two valves to the atria are shut.
+Z pulmonary valve is open
+F valves :: While the ventricles contract, the two exits are open and the two entrances are shut.
+
+@ 12.7.8T Pigments
+W Red is absorbed well too, but the peaks in the blue are taller.
+X Yellow is absorbed only weakly.
+Y Green is absorbed the least. The green light that is not absorbed is what makes a leaf look green.
+C Chlorophyll takes in light at both ends of the visible spectrum. Which end has the taller peaks?
+Y Chlorophyll a and b have their tallest peaks in the blue (near 430 and 455 nanometers) and smaller ones in the red. Green light is mostly reflected.
+Z most strongly absorb
+F chlorophyll :: The tallest peaks are in the blue, and the green is a valley.
+
+@ 12.7.8B Nitrogen fixation
+1 Peanuts are legumes and have root nodules.
+2 Soybeans are legumes and have root nodules.
+3 Alfalfa is a legume too. Farmers grow it to put nitrogen back into the soil.
+C Which plant family has these nodules? Then test each plant: is it in the family?
+Y All three are legumes. Bacteria called rhizobia live in the nodules on their roots and turn N_2 from the air into ammonia that the plant can use.
+Z nitrogen-fixing root nodules
+
+@ 14.7.17T DNA replication
+A DNA ligase = ligase
+- DNA polymerase = polymerase = DNA polymerase I = DNA polymerase III :: DNA polymerase builds the fragments, but it cannot join the end of one to the start of the next.
+- helicase = DNA helicase :: Helicase unwinds the double helix ahead of the copying.
+- primase :: Primase lays down the short RNA primers where each fragment starts.
+- topoisomerase = gyrase = DNA gyrase :: Topoisomerase takes the twist out of the DNA ahead of the fork. It does not join fragments.
+- telomerase :: Telomerase lengthens the ends of chromosomes. It does not join fragments.
+C It ties the pieces together. The name comes from the Latin word for tie, as in ligament.
+Y One strand has to be copied backwards, in short pieces called Okazaki fragments. DNA ligase seals the gaps in the backbone and turns the pieces into one strand.
+Z joins all of the various Okazaki fragments together
+F okazaki :: The lagging strand is made in pieces. Ligase joins them.
+
+@ 14.7.17B Nondisjunction
+N 4 {2*2}
+- 2 {2} :: Two is the answer for an error in meiosis II, where only one of the two cells divides wrongly. Here the error comes first.
+- 1 {1} :: One error, but both cells of the first division are already wrong, and each of them divides again.
+- 3 {3} :: Work it through: after the first division one cell has a chromosome too many and the other one too few. Then each cell divides.
+- 0 {0} :: Nondisjunction means the chromosomes did not separate properly. Some of the cells must be wrong.
+C After the first division, are both cells wrong or only one? Then each cell divides again.
+Y In meiosis I a whole pair goes to one side. One cell has a chromosome too many and the other has one too few. Both divide again, so all four are abnormal: two with one extra and two with one missing.
+Z nondisjunction occurs in meiosis I
+F nondisjunction :: The error comes first, so all four cells carry it.
+
+@ 15.12.9T Nervous system
+A meninges = the meninges = meninx
+- dura = dura mater = dura matter = pia = pia mater = pia matter = arachnoid = arachnoid mater = arachnoid matter :: That is one of the three layers. The question asks for the name of all three together.
+- myelin = myelin sheath :: Myelin wraps single nerve fibers. The question asks about the coverings of the whole spinal cord.
+- cerebrospinal fluid = CSF :: That is the liquid between two of the layers. Name the layers.
+- vertebrae = spinal column = spine :: Those are the bones around the cord. The question asks for membranes.
+- meningitis :: Meningitis is the infection of these layers. Take off the -itis ending.
+C An infection of these layers is called meningitis.
+Y From the outside in: the dura mater (tough), the arachnoid mater (like a web) and the pia mater (right on the cord). Together they are the meninges, and they cover the brain as well.
+Z three layers of membranes collectively called what
+
+@ 15.12.9B Membrane proteins
+W Cysteine is small, and its S–H group makes it slightly polar. One of the other choices has a much larger oily side chain.
+X Glutamic acid is negative at the pH of the body. A charged side chain avoids the oily middle of the membrane.
+Y Lysine is positive at the pH of the body. A charged side chain avoids the oily middle of the membrane.
+C The middle of a membrane is oily. Which side chain is made of carbon and hydrogen only?
+Y The inside of a membrane is made of hydrocarbon tails, so nonpolar side chains fit best there. The side chain of phenylalanine is a benzene ring: only carbon and hydrogen.
+Z intramembrane domain
+F sidechains :: Only one of these side chains is all carbon and hydrogen.
+
+@ 17.9.16T Genetics
+A pleiotropic = pleiotropy = pleiotropic allele = pleiotropic gene
+- polygenic = polygenic inheritance :: Polygenic is the reverse: many genes act on one trait, such as height. Here one allele acts on several traits.
+- epistatic = epistasis :: Epistasis is one gene hiding the effect of another gene. The question is about one allele with several effects.
+- codominant = codominance = incomplete dominance :: That is about how two alleles show up in one trait. The question is about one allele and several traits.
+- dominant :: A dominant allele shows when one copy is present. The question is about how many traits it changes.
+- linked = linkage = linked genes :: Linked genes sit close together on one chromosome. The question is about one allele.
+C One allele, many effects. The reverse, many genes for one trait, is called polygenic.
+Y The sickle cell allele is an example: it changes the shape of red blood cells, causes anemia, damages organs and protects against malaria. One allele with many effects is pleiotropic.
+Z influences two or more phenotypic traits
+F pleiotropy :: One gene to many traits, or many genes to one trait.
+
+@ 17.9.16B Menstrual cycle
+W In the proliferative phase estrogen rises and progesterone stays low.
+Y Menstruation starts because progesterone has fallen.
+Z At ovulation another hormone, LH, peaks. Progesterone starts to rise only after it.
+C Progesterone comes from the corpus luteum, which forms after ovulation.
+Y After ovulation the empty follicle becomes the corpus luteum, which makes progesterone. The peak is about a week later, in the secretory phase, and it keeps the lining of the uterus ready.
+Z Progesterone levels reach a peak
+F cycle :: Progesterone rises only after ovulation.

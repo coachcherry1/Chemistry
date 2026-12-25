@@ -1,0 +1,537 @@
+@ 17.1.6T Kinetic energy
+W Twice the volume is twice the mass. With v^2 cut to a quarter, that gives only half of the energy back.
+X Twice the density is twice the mass. With v^2 cut to a quarter, that gives only half of the energy back.
+Z Twice the volume and four times the density is 8 times the mass, twice as much as is needed.
+C Kinetic energy is ½mv^2. Halve the speed: what happens to v^2? So how many times larger must the mass be?
+Y Half the speed means a quarter of v^2, so the mass must be 4 times as large. Mass is density × volume, and doubling both makes 4 times the mass.
+S $\frac{1}{2}(4m)\left(\frac{v}{2}\right)^2 = \frac{1}{2}mv^2$
+Z cut its speed in half while keeping its kinetic energy constant
+
+@ 17.1.6B Motion
+N 1440 {0.8*30*60} u: m = meters = meters north = m north
+- 24 {0.8*30} :: That multiplies by 30 as if the minutes were seconds. Change the minutes to seconds first.
+- 2250 {30*60/0.8} :: You divided. Displacement is velocity × time.
+- 37.5 {30/0.8} :: You divided, and the time is still in minutes. Displacement is velocity × time in seconds.
+- 86400 {0.8*30*3600} :: That uses 3600 seconds in a minute. 3600 seconds is an hour.
+C Displacement is velocity × time, and the time has to be in seconds.
+Y The velocity is per second and the time is in minutes, so change the time first. The minutes and the seconds cancel and only meters are left.
+S $30\ \text{min} \times \frac{60\ \text{s}}{1\ \text{min}} \times \frac{0.8\ \text{m}}{1\ \text{s}} = 1440\ \text{m}$
+Z displacement after 30 minutes
+
+@ 17.1.12T Waves
+X Rayleigh waves roll along the surface of the ground, and the ground moves in ellipses.
+Y A standing wave stays in place, with nodes that never move. It is not named for the direction of the motion.
+Z In a transverse wave the motion is at right angles to the direction of travel, like a wave on a rope.
+C Think of a sound wave, or a long spring pushed and pulled from one end.
+Y The particles move back and forth along the line the wave travels, bunching up (compressions) and spreading out (rarefactions). Sound is the usual example.
+Z periodic compressions and rarefactions
+F waves :: The arrows show how each particle moves. Both waves travel to the right.
+
+@ 17.1.12B Energy and power
+N 67 {60*10/9} round u: min = minutes = minute
+- 1.5 {9*10/60} :: Upside down. The LED uses less power, so it can run longer than 10 minutes, not less.
+- 600 {60*10} :: That is the energy, in watt-minutes. Now divide it by the 9 watts of the LED.
+- 90 {9*10} :: That is what the LED uses in 10 minutes. Set 60 × 10 equal to 9 × t.
+- 66 {66} :: 600 ÷ 9 is 66.67. The nearest whole number is one higher.
+C Energy is power × time. Set 60 × 10 equal to 9 × t.
+Y The energy is the same for both bulbs, so the smaller power needs the longer time. The 60 watts in the name of the LED is only a label for its brightness.
+S $60\ \text{W} \times 10\ \text{min} = 9\ \text{W} \times t$
+S $t = \frac{600}{9} = 66.7 \approx 67\ \text{min}$
+Z actually consumes 9 watts of power
+
+@ 13.1.12T Equilibrium of a body
+A equilibrium = dynamic equilibrium = mechanical equilibrium = in equilibrium
+- static equilibrium = static :: Static means it is not moving at all. With no net force and no net torque a body can still move at a constant velocity or spin at a constant rate.
+- at rest = rest = stationary = motionless :: It may be at rest, but it may also move at a constant velocity. Which word covers both?
+- constant velocity = uniform motion = inertia :: That is one thing the body can do. The question asks for the name of the state.
+~ balanced = balance :: The right idea. The scientific word means equally balanced.
+C All the forces cancel and all the torques cancel. One word covers both a body at rest and one that moves steadily.
+Y No net force means no change in velocity, and no net torque means no change in rotation. That is equilibrium. Static equilibrium is the special case in which nothing moves.
+Z no net torque and no net forces
+
+@ 13.1.12B Resistors
+N 1/2 {1/(1/2+1/2+1/1)} u: ohm = ohms = Ω
+- 1 {1/(1/2+1/2)} :: That is the square without the diagonal. The resistor on the diagonal is a third path.
+- 2/3 {1/(1/2+1/1)} :: That counts the diagonal and only one way around the square. There are two ways around.
+- 5 {5} :: That puts all five resistors in one line. From A to C the current can choose among three paths.
+- 1/5 {1/5} :: That puts all five side by side. The sides come in pairs, one after the other.
+- 2 {1/2+1/2+1/1} :: That is 1 over the resistance. Turn it over.
+C From A to C there are three paths: through B, through D, and straight across.
+Y Each way around the square is two 1-ohm resistors in a row, 2 ohms. So 2 ohms, 2 ohms and the 1-ohm diagonal are side by side.
+S $\frac{1}{R} = \frac{1}{2} + \frac{1}{2} + \frac{1}{1} = 2$
+S $R = \frac{1}{2}\ \Omega$
+Z equivalent resistance in ohms between points A and C
+F squarecircuit :: Three paths from A to C: 2 ohms, 1 ohm and 2 ohms.
+
+@ 14.10.7T Fluids
+A viscosity = viscous forces = viscous force = viscous friction
+- surface tension :: Surface tension is a pull along the surface of a liquid. The question is about layers sliding past each other inside it.
+- cohesion = adhesion = cohesive forces :: Cohesion is the attraction between the molecules. The question asks for the friction between moving layers.
+- drag = drag force = fluid resistance :: Drag acts on an object that moves through a fluid. Here the fluid rubs against itself.
+- turbulence = laminar flow :: That describes the way a fluid flows. The question asks for what holds the flow back.
+- density :: A dense liquid can still flow easily, as mercury does. The question is about friction between the layers.
+~ internal friction :: Internal friction describes it. The one-word name is wanted.
+C Honey has a lot of it and water has little.
+Y When one layer of a fluid slides past the next, they drag on each other. The more they drag, the slower the fluid pours. Stronger attractions between molecules usually mean more viscosity.
+Z prevent them from flowing freely
+
+@ 14.10.7B Heat engines
+N 2/3 {1-273/819}
+- 1 {1-0/546} :: That used degrees Celsius. Zero degrees Celsius is not zero on the absolute scale: change both to kelvins.
+- 1/3 {273/819} :: That is the part of the heat that is wasted. Subtract it from 1.
+- 1/2 {1-273/546} :: The hot side is 546 degrees Celsius, which is 819 kelvins.
+C The best possible efficiency is 1 - T_{cold}/T_{hot}, with both temperatures in kelvins.
+Y No engine can turn all of its heat into work. The best one, a Carnot engine, depends only on the two temperatures. In kelvins the cold one is a third of the hot one, so a third of the heat is always wasted.
+S $T_\text{cold} = 0 + 273 = 273\ \text{K}, \quad T_\text{hot} = 546 + 273 = 819\ \text{K}$
+S $1 - \frac{273}{819} = 1 - \frac{1}{3} = \frac{2}{3}$
+Z maximum possible efficiency
+F engine :: Of every 3 joules of heat taken in, at least 1 is wasted.
+
+@ 12.10.15T Phase changes
+W The heat goes into turning water into steam, not into raising the temperature.
+X Heating faster makes the water boil faster, not hotter.
+Y The temperature does not rise at all until the last drop of water is gone.
+C While there is still water left to boil, where does all the heat go?
+Y As long as liquid water and steam are together, every joule goes into pulling molecules out of the liquid. The temperature stays at the boiling point until all the water is steam.
+Z mixture of steam and liquid water
+F heating :: On the flat part, the heat turns water into steam and the temperature waits.
+
+@ 12.10.15B Gravity
+N 10 {Math.sqrt(100)} u: times = times as fast = x
+- 100 {100} :: The mass is 100 times as large, but the escape speed goes with the square root of the mass.
+- 1/10 {1/Math.sqrt(100)} :: A heavier Earth pulls harder, so the rocket must be faster, not slower.
+- 1000 {100*10} :: The size stays the same, so only the mass changes: 100 times. Then take the square root.
+- 50 {100/2} :: Take the square root of 100, not half of it.
+C Escape speed is √(2GM/R). The size is the same. What happens to M when the density is 100 times as large?
+Y Same size and 100 times the density means 100 times the mass. The escape speed goes with the square root of the mass, so it is 10 times as large.
+S $v = \sqrt{\frac{2GM}{R}}$, so the factor is $\sqrt{100} = 10$
+Z escape Earth's gravitational field
+
+@ 15.2.13T Orbits
+A second = second law = 2 = two = 2nd = 2nd law = Kepler's second law = second law of planetary motion = law of equal areas = equal areas in equal times = equal areas
+- first = first law = 1 = one = 1st = 1st law = Kepler's first law :: The first law says that orbits are ellipses with the Sun at one focus. It says nothing about speed.
+- third = third law = 3 = three = 3rd = 3rd law = Kepler's third law :: The third law compares the periods and sizes of different orbits. The question is about one orbit.
+C Angular momentum stays the same, so the planet speeds up when it is close. Which law is about equal areas?
+Y Constant angular momentum means that r^2 times the angular velocity never changes. The area swept out each second is half of that, so it never changes either: equal areas in equal times.
+Z angular momentum of the system is constant
+F kepler :: The two shaded areas are equal, and so are the times.
+
+@ 15.2.13B Motion
+N 11 {3+1.6*5} u: m/s = meters per second = meter per second
+- 8 {1.6*5} :: That is the speed the ball gains. It already had 3 meters per second when it was thrown.
+- 52 {3+9.8*5} :: That uses the gravity of Earth. On the moon it is 1.6 meters per second squared.
+- 35 {3*5+0.5*1.6*25} :: That is how far it falls, in meters. The question asks for its speed.
+- 5 {1.6*5-3} :: It was thrown down, the same way gravity pulls, so the two add.
+- -11 {-11} :: The question asks for speed, and speed is never negative. Only a velocity can have a minus sign.
+C It starts at 3 meters per second and gains 1.6 every second. The throw and gravity point the same way.
+Y Every second the ball gains another 1.6 meters per second. After five seconds it has gained 8, on top of the 3 it started with.
+S $v = 3 + 1.6 \times 5 = 11\ \text{m/s}$
+Z directly downward off a cliff
+
+@ 12.1.17T Capacitors
+N 2 {1/(1/3+1/6)} u: microfarads = microfarad = µF = uF = micro farads
+- 9 {3+6} :: Capacitors add up when they are side by side, in parallel. In series the total is smaller than the smallest one.
+- 1/2 {1/3+1/6} :: That is 1 over the capacitance. Turn it over.
+- 4.5 {(3+6)/2} :: The total in series is not an average. It is smaller than the smallest capacitor.
+- 18 {3*6} :: Now divide that product by the sum, 9.
+C Capacitors in series combine the way resistors in parallel do.
+Y In series, one over the total is the sum of one over each. The total is always less than the smallest one.
+S $\frac{1}{C} = \frac{1}{3} + \frac{1}{6} = \frac{1}{2}$
+S $C = 2\ \mu\text{F}$
+Z series combination
+
+@ 12.1.17B Motion
+N 50 {(250/75-2.5)*60} u: min = minutes = minute
+- 37.5 {2.5*60*0.25} :: The speed is 25 percent lower, but the time is not 25 percent longer. It is 100/75, or 4/3, as long.
+- 200 {250/75*60} :: That is the whole return trip. Subtract the usual 150 minutes.
+- 0.83 {250/75-2.5} :: That is in hours. The question asks for minutes.
+- 3.33 {250/75} :: That is the return trip in hours. Subtract the usual 2.5 hours and change to minutes.
+C First find the distance: 100 kilometers per hour for two and a half hours.
+Y The distance is 250 kilometers. At 75 kilometers per hour it takes 3 hours 20 minutes, which is 50 minutes more than 2 hours 30.
+S $100\ \text{km/h} \times 2.5\ \text{h} = 250\ \text{km}$
+S $\frac{250\ \text{km}}{75\ \text{km/h}} = 3\frac{1}{3}\ \text{h} = 200\ \text{min}$
+S $200 - 150 = 50\ \text{min}$
+Z How much longer, in minutes
+
+@ 16.7.16T Light
+W A microwave photon has about a thousandth of an electron volt, or less.
+Y Ultraviolet starts at about 3 electron volts.
+Z An X-ray photon has a hundred electron volts or more.
+C Divide 1240 by the energy in electron volts and you have the wavelength in nanometers.
+Y Visible photons have about 1.7 (red) to 3.1 (violet) electron volts. 2 electron volts is orange-red light, at 620 nanometers.
+S $\lambda = \frac{1240\ \text{eV nm}}{2\ \text{eV}} = 620\ \text{nm}$
+Z energy of 2 electron volts
+F spectrum :: A photon of 2 electron volts is orange-red light.
+
+@ 16.7.16B Sound
+N 99 {10**(-12+14)-10**(-12+12)} u: W/m^2 = watts per meter squared = watts per square meter = W/m2
+- 20 {140-120} :: Decibels are not watts per meter squared. A difference of 20 decibels means 100 times the intensity.
+- 100 {10**(-12+14)} :: That is the intensity of the louder sound, and also the ratio. The question asks for the difference.
+- 2 {2} :: 20 decibels is two factors of ten. Find each intensity first, then subtract.
+- 10 {10} :: Every 10 decibels is a factor of ten, so 20 decibels is a factor of 100. Find both intensities and subtract.
+C Zero decibels is 10^{-12} watts per meter squared, and every 10 decibels multiplies that by ten.
+Y A sound of 120 decibels carries 1 watt per meter squared, about where it starts to hurt. 140 decibels is 100 times that.
+S $140\ \text{dB}: 10^{-12} \times 10^{14} = 100\ \text{W/m}^2$
+S $120\ \text{dB}: 10^{-12} \times 10^{12} = 1\ \text{W/m}^2$
+S $100 - 1 = 99\ \text{W/m}^2$
+Z absolute difference in intensity
+
+@ 12.5.4T Nuclear decay
+A beta decay = beta minus decay = beta-minus decay = beta = beta minus
+- alpha decay = alpha :: Alpha decay lowers the mass number by 4. Here it stays at 14.
+- positron emission = beta plus decay = beta plus = positron decay = electron capture :: Those lower the atomic number. Here it goes up, from 6 to 7.
+- gamma decay = gamma = gamma emission :: Gamma decay does not change the element. Here carbon becomes nitrogen.
+C The mass number stays at 14 and the atomic number goes from 6 to 7. What must have left?
+Y A neutron turns into a proton and an electron, and the electron leaves as a beta particle. The mass number stays the same and the atomic number goes up by one.
+S ${}^{14}_{6}\text{C} \to {}^{14}_{7}\text{N} + {}^{0}_{-1}\beta$
+Z carbon-14 into nitrogen-14
+
+@ 12.5.4B Free fall
+N 78 {0.5*9.8*4**2} round u: m = meters = meter
+- 39 {9.8*4} :: That is the hammer's speed when it lands, in meters per second.
+- 157 {9.8*4**2} :: You left out the ½ in d = ½gt^2.
+- 20 {0.5*9.8*4} :: You forgot to square the 4 seconds.
+- 80 {0.5*10*4**2} :: That uses 10 for g. To the nearest meter you need 9.8.
+C The distance fallen is ½gt^2, with g = 9.8.
+Y It starts from rest and speeds up all the way, so the distance grows with the square of the time.
+S $d = \frac{1}{2}gt^2 = \frac{1}{2}(9.8)(4)^2 = 78.4 \approx 78\ \text{m}$
+Z takes 4 seconds for the hammer to hit the ground
+
+@ 12.10.23T Particle physics
+A gluons = gluon
+- photon = photons :: The photon carries the electromagnetic force.
+- W and Z bosons = W boson = Z boson = W and Z = W bosons = Z bosons :: The W and Z bosons carry the weak force.
+- graviton = gravitons :: The graviton would carry gravity, but nobody has detected one and it is not in the Standard Model.
+- pion = pions = mesons = meson :: Pions carry the force between whole protons and neutrons, but they are made of quarks. The question says elementary.
+- Higgs boson = Higgs = Higgs bosons :: The Higgs boson is tied to the mass of particles. It does not carry the strong force.
+- quarks = quark :: Quarks feel the strong force. What do they pass back and forth?
+C They glue the quarks together.
+Y Quarks pull on each other by exchanging gluons. The same force, leaking out of the protons and neutrons, holds the whole nucleus together.
+Z exchange particle for the strong nuclear force
+F forces :: Each force has its own carrier.
+
+@ 12.10.23B Particle physics
+1 A boson with spin 1. It carries the electromagnetic force.
+2 A fermion with spin ½, like all leptons.
+3 A fermion with spin ½, like all quarks.
+C Fermions are the particles that make up matter. Bosons carry the forces.
+Y Fermions have half-integer spin and no two can share the same state. All quarks and leptons are fermions. The force carriers, such as the photon, are bosons.
+Z considered fermions
+
+@ 17.10.17T Gravity
+N 1/9 {1/3**2}
+- 1/3 {1/3} :: The force goes with the square of the distance. Square the 3.
+- 9 {3**2} :: Right number, wrong direction: farther apart means a weaker force.
+- 3 {3} :: Farther apart means a weaker force, and the distance is squared.
+- 1/6 {1/6} :: Squaring 3 gives 9, not 6.
+C The force is Gm_1m_2/r^2. Put 3r in place of r.
+Y Gravity is an inverse-square law. Three times the distance means the pull is spread over nine times the area, so it is one ninth as strong.
+S $\frac{1}{(3)^2} = \frac{1}{9}$
+Z distance between two gravitationally-bound bodies is tripled
+F invsq :: Three times as far, spread over nine times the area.
+
+@ 17.10.17B Quantum rules
+W The aufbau principle says that electrons fill the orbitals of lowest energy first.
+X The uncertainty principle limits how well a position and a momentum can both be known.
+Y Hund's rule is about different orbitals of equal energy: one electron goes in each before any pair up.
+C No two electrons in one atom can have the same four quantum numbers. Who said so?
+Y Two electrons in the same orbital already share n, l and m_l. The Pauli exclusion principle says that all four quantum numbers cannot match, so their spins must be opposite.
+Z within the same orbital of an atom must have opposite spins
+
+@ 12.6.20T Nuclear decay
+A lead = Pb = lead-206
+- thorium = Th = thorium-234 :: Thorium is the first stop: uranium-238 gives off an alpha particle and becomes thorium-234.
+- polonium = Po = polonium-210 :: Polonium-210 is the last stop before the end. One more alpha decay is left.
+- radon = Rn = radium = Ra :: That is one of the stops on the way. It is radioactive too, so the series goes on.
+- bismuth = Bi = thallium = Tl = mercury = gold :: Close on the periodic table, but not the stable end of this series.
+C The end is a stable, heavy metal used to shield people from radiation.
+Y From 238 to 206 is 32 units of mass, or 8 alpha decays. They take away 16 protons, and 6 beta decays give 6 back: 92 - 16 + 6 = 82, which is lead.
+S $\frac{238 - 206}{4} = 8$ alpha decays, then $92 - 16 + 6 = 82$
+Z the 206 isotope
+
+@ 12.6.20B Lenses
+M 9 {6*(1/(1/9-1/15))/15} u: cm = centimeters = centimeter alt: -9 ; inverted = upside down = upside-down = real and inverted
+- 22.5 {1/(1/9-1/15)} :: That is how far the image is from the lens. The height grows by 22.5 ÷ 15.
+- 4 {6*15/22.5} :: The ratio is upside down. The image is farther from the lens than the object, so it is larger.
+- 3.6 {6*9/15} :: That uses the focal length as the image distance. Find the image distance first.
+- upright = right side up = virtual = erect :: The object is farther away than the focal length, so the rays cross and the image is upside down.
+C Find the image distance from 1/f = 1/d_o + 1/d_i. The height then grows by d_i ÷ d_o.
+Y The object is outside the focal length, so the rays really meet on the other side, and the image is real and upside down. It is 1.5 times as far away as the object, so it is 1.5 times as tall.
+S $\frac{1}{d_i} = \frac{1}{9} - \frac{1}{15} = \frac{2}{45}$, so $d_i = 22.5\ \text{cm}$
+S $h_i = 6 \times \frac{22.5}{15} = 9\ \text{cm}$, inverted
+Z double convex lens with a 9-centimeter focal length
+F lens :: The rays cross, so the image is upside down.
+
+@ 13.17.4T Magnetic force
+X That is the direction for a positive charge. The electron is negative, so the force is reversed.
+Y The field points along z. The magnetic force is always at right angles to the field, so it cannot point along z.
+Z The field points along z. The magnetic force is always at right angles to the field, so it cannot point along z.
+C Use the right-hand rule for a positive charge first: x cross z points to negative y. Then remember the sign of an electron.
+Y The force is q times v cross B. For a positive charge, +x cross +z points to -y. An electron has a negative charge, so the force on it points the other way, to +y.
+S $\hat{x} \times \hat{z} = -\hat{y}$, and the charge is negative, so $F$ points to $+\hat{y}$
+Z An electron is moving along the x-axis in the positive direction
+F lorentz :: For an electron, turn the right-hand rule around.
+
+@ 13.17.4B Sound
+N 1.7 {343/(2*100)} tol 0.02 u: m = meters = meter
+- 3.4 {343/100} :: That is a whole wavelength. In the fundamental only half a wavelength fits in the pipe.
+- 0.86 {343/(4*100)} :: A quarter of a wavelength is for a pipe that is closed at one end and open at the other.
+- 0.29 {100/343} :: Upside down. The wavelength is the speed divided by the frequency.
+C Closed at both ends means the air cannot move at either end. How much of a wavelength fits between two nodes?
+Y The air cannot move at a closed end, so there is a node at each end and half a wavelength fits in between. The speed of sound in air is about 340 meters per second.
+S $\lambda = \frac{340\ \text{m/s}}{100\ \text{Hz}} = 3.4\ \text{m}$
+S $L = \frac{\lambda}{2} = 1.7\ \text{m}$
+Z hollow pipe closed at both ends
+F pipe :: Half a wavelength fits between the closed ends.
+
+@ 17.7.4T Units
+1 Energy is measured in joules: kilogram-meters squared per second squared.
+2 Momentum is mass times velocity: kilograms times meters per second.
+3 Impulse is the change in momentum, so it has the same unit (also called the newton-second).
+C Kilogram-meters per second is a mass times a velocity. Which quantities are that?
+Y Momentum is mv. Impulse is force times time, and it equals the change in momentum, so the units match: a newton-second is a kilogram-meter per second. Energy has one more factor of velocity.
+Z kilogram-meters per second
+
+@ 17.7.4B Gravity
+N 16 {4**2}
+- 64 {4**3} :: That would be for equal densities, where the volume decides. Here the surface gravity is equal: g = GM/R^2.
+- 4 {4} :: The radius is squared in g = GM/R^2, so square the 4.
+- 1/16 {1/4**2} :: Upside down. A larger planet with the same gravity needs more mass.
+- 2 {2} :: The mass goes with the square of the radius, not with its square root.
+C The surface gravity is GM/R^2. If R is 4 times as large and g is the same, what happens to M?
+Y You stand 4 times farther from the centre, which alone would make gravity 16 times weaker. To make up for it, the planet needs 16 times the mass.
+S $g = \frac{GM}{R^2}$, so $\frac{M}{M_\text{Earth}} = 4^2 = 16$
+Z same surface gravity as Earth
+
+@ 14.9.14T Atomic structure
+W Ten times too small. An angstrom is about the size of an atom, and 0.05 is far inside it.
+Y Ten times too large. Five angstroms is wider than most molecules of a few atoms.
+Z Far too large. An atom is about one angstrom across.
+C The Bohr radius is 53 picometers. How many picometers are in one angstrom?
+Y The electron is most likely to be found at the Bohr radius, 53 picometers. One angstrom is 100 picometers, or 10^{-10} meters.
+S $53\ \text{pm} \times \frac{1\ \text{Å}}{100\ \text{pm}} = 0.53\ \text{Å}$
+Z ground state of a hydrogen atom
+F r1s :: The curve peaks at the Bohr radius.
+
+@ 14.9.14B Resistors
+N 6 {1/(1/4-1/12)} u: ohm = ohms = Ω
+- 3 {1/(1/4+1/12)} :: That adds another path. Taking a path away has to make the resistance larger.
+- 8 {12-4} :: Resistances side by side do not subtract. Their reciprocals do.
+- 16 {4+12} :: That puts the resistor in series. It was one of three parallel paths, and it is gone.
+- 1/6 {1/4-1/12} :: That is 1 over the resistance. Turn it over.
+C Take 1/12 away from 1/4, then turn the result over.
+Y With fewer paths, the current has a harder time, so the resistance goes up, from 4 to 6 ohms.
+S $\frac{1}{R} = \frac{1}{4} - \frac{1}{12} = \frac{1}{6}$
+S $R = 6\ \Omega$
+Z disconnected from the circuit
+
+@ 15.7.12T Circuits
+N 4 {(12/6)**2*1} u: W = watts = watt
+- 20 {(12/6)**2*5} :: That is the power in the 5-ohm resistor. The question asks about the battery's own 1 ohm.
+- 24 {12*(12/6)} :: That is all the power the battery supplies. The question asks for the part lost inside it.
+- 144 {12**2/1} :: The 12 volts are shared with the 5-ohm resistor. Find the current first.
+- 2 {12/6} :: That is the current, in amperes. Now use I^2r with the 1 ohm.
+- 5.76 {(12/5)**2*1} :: The battery's 1 ohm belongs in the total resistance: 5 + 1 = 6 ohms.
+C Find the current through 5 + 1 ohms. Then use I^2r with the battery's 1 ohm.
+Y The internal resistance is in series with the resistor, so the same 2 amperes go through both. Of the 24 watts, 20 go to the resistor and 4 heat the battery.
+S $I = \frac{12\ \text{V}}{5\ \Omega + 1\ \Omega} = 2\ \text{A}$
+S $P = I^2 r = (2)^2 (1) = 4\ \text{W}$
+Z dissipated by the battery itself
+F battery :: The same 2 amperes go through both resistances.
+
+@ 15.7.12B Forces
+1 The normal force is at right angles to the surface of the ramp, so it leans. It would point straight up only on level ground.
+2 Friction works against the sliding, so it points up the ramp.
+3 Gravity always points straight down, whatever the ramp does.
+C Normal means perpendicular. Perpendicular to what?
+Y Draw the three forces: gravity straight down, the normal force at right angles to the ramp, and friction up the ramp, against the motion.
+Z true of a block sliding down a ramp
+F ramp :: The normal force is at right angles to the ramp, not to the ground.
+
+@ 15.6.20T Pendulums
+W For small swings, a wider swing is also faster, so the period stays the same.
+X The mass cancels out: a heavier bob is pulled harder but is also harder to move.
+Z Stronger gravity brings the bob back sooner, so the period gets shorter.
+C The period is 2π√(L/g). What is on top?
+Y Only the length and gravity are in the formula. A longer pendulum has farther to go and takes longer: four times the length gives twice the period.
+S $T = 2\pi\sqrt{\frac{L}{g}}$
+Z increase the period of oscillation of a simple pendulum
+
+@ 15.6.20B Impulse
+N 8 {2**3} u: kg m/s = kilogram-meters per second = kilogram meters per second = newton seconds = newton-seconds = N s
+- 12 {3*2**2} :: That is the force at t = 2. The force keeps changing, so add it up over the whole time: integrate.
+- 24 {3*2**2*2} :: That uses the final force for the whole time. The force was smaller before.
+- 6 {6} :: You need the integral of 3t^2, which is t^3, from 0 to 2.
+C The change in momentum is the integral of the force over time.
+Y Impulse is force added up over time: the area under the curve of force against time. It equals the change in momentum.
+S $\Delta p = \int_0^2 3t^2\,dt = 2^3 - 0^3 = 8\ \text{kg m/s}$
+Z what is the change in momentum
+F impulse :: The shaded area is the change in momentum.
+
+@ 17.14.7T Circuits
+W Ohm's law, V = IR, describes one resistor. It is not about conservation.
+X Thevenin's law swaps a complicated circuit for one source and one resistor.
+Z The loop law comes from the conservation of energy: the voltages around a loop add up to zero.
+C Charge cannot pile up at a point. What flows in has to flow out.
+Y At a junction the current that comes in equals the current that goes out, because charge is neither made nor lost there. That is conservation of charge.
+Z direct consequence of the conservation of charge
+
+@ 17.14.7B Power
+N 245 {200*9.8*2/16} u: W = watts = watt
+- 250 {200*10*2/16} :: That uses 10 for g. Use 9.8 to get the exact answer.
+- 25 {200*2/16} :: 200 kilograms is the mass. The force needed is the weight, mass times 9.8.
+- 3920 {200*9.8*2} :: That is the work, in joules. Power is work divided by time.
+- 122.5 {200*9.8/16} :: The crate rises 2 meters, so multiply by 2.
+C Power is work divided by time, and the work is the weight times the height.
+Y The forklift does 3920 joules of work against gravity in 16 seconds.
+S $W = mgh = 200 \times 9.8 \times 2 = 3920\ \text{J}$
+S $P = \frac{3920\ \text{J}}{16\ \text{s}} = 245\ \text{W}$
+Z average power output
+
+@ 16.4.14T Work
+N -1200 {300*4*Math.cos(Math.PI)} u: J = joules = joule
+- 1200 {300*4} :: The size is right, but your force points up the hill and the car moves down. Opposite directions make the work negative.
+- 75 {300/4} :: Work is force times distance, not divided by it.
+- 0 {0} :: Work is zero only if nothing moves or the force is at right angles to the motion. This car moved 4 meters.
+C Which way is your force? Which way does the car move? Same way: positive. Opposite ways: negative.
+Y You push up the hill and the car goes down it, so your push takes energy away from the car. That is negative work.
+S $W = Fd\cos 180^\circ = 300 \times 4 \times (-1) = -1200\ \text{J}$
+Z the car slides 4 meters down the hill
+
+@ 16.4.14B Circular motion
+W The normal force is the wall pushing the riders in toward the centre. It is horizontal and cannot hold them up.
+Y Centripetal force is a name for the inward force, which here is the push of the wall. It is horizontal.
+Z Centrifugal force is what the riders seem to feel, pushing them outward. It is horizontal too.
+C Gravity pulls the riders down. Which force can the wall give that points up, along its surface?
+Y The wall pushes the riders inward, hard. That large normal force makes a large friction force, and friction points up the wall and balances gravity.
+Z pressed against the walls with their feet above the ground
+F rotor :: Only friction points up.
+
+@ 12.8.4T Pendulums
+N 4 {2**2}
+- 2 {2} :: The period goes with the square root of the length. The length has to change by more than that.
+- 1.41 {Math.sqrt(2)} :: That is the change in the period if you double the length. The question asks for the reverse.
+- 1/4 {1/4} :: Upside down. A longer period needs a longer pendulum.
+- 8 {2**3} :: The power is two: square the 2.
+C The period is 2π√(L/g). To double a square root, what must happen inside it?
+Y The period goes with the square root of the length. To double the period, make the length 2^2 = 4 times as long.
+S $\sqrt{\frac{L_\text{new}}{L_\text{old}}} = 2$, so $\frac{L_\text{new}}{L_\text{old}} = 4$
+Z double the period of a simple pendulum
+
+@ 12.8.4B Reflection
+N 130 {180-2*25} u: degrees = degree = °
+- 50 {2*25} :: That treats 25 degrees as the angle from the normal. It is measured from the ground.
+- 65 {90-25} :: That is the angle between one ray and the normal. The question asks for the angle between the two rays.
+- 155 {180-25} :: The reflected ray also makes 25 degrees with the ground. Subtract both.
+- 25 {25} :: That is the angle with the ground. The question asks for the angle between the two rays.
+C Draw both rays. Each makes 25 degrees with the ground. How much of the 180 degrees is left between them?
+Y The ray leaves at the same angle it came in, so both rays are 25 degrees above the ground, on opposite sides. The rest of the straight angle is between them.
+S $180^\circ - 25^\circ - 25^\circ = 130^\circ$
+Z 25 degrees measured from the horizontal
+F mirror :: Both rays make 25 degrees with the ground.
+
+@ 15.7.17T Electric flux
+N 1 {1} w: unity
+? unchanged = it is unchanged = no change = there is no change = it does not change = same = the same = stays the same :: The idea is right. The question says by what factor, so the answer has to be a number.
+- 9 {3**2} :: The area is 9 times as large, but the field there is 9 times as weak. Multiply the two.
+- 1/9 {1/9} :: The field is 9 times as weak, but the area is 9 times as large. Multiply the two.
+- 3 {3} :: The size of the sphere does not matter. What decides the flux?
+- 27 {3**3} :: The volume does not matter. What decides the flux is the charge inside.
+- 0 {0} :: The flux is zero only if the charges inside add up to zero. These two are equal.
+C Gauss's law: the flux depends only on the charge inside. Does the charge inside change?
+Y Gauss's law says that the flux through a closed surface depends only on the charge inside. The bigger sphere has the same two charges in it, so the flux is multiplied by 1.
+S $\Phi = \frac{q_\text{inside}}{\varepsilon_0}$
+Z net electric flux through the sphere
+F flux :: The same number of field lines cross both spheres.
+
+@ 15.7.17B Standing waves
+N 6 {1/(0.4/2)+1} u: nodes = node
+- 5 {1/(0.4/2)} :: That is the number of loops. Each loop has a node at both ends, so there is one node more.
+- 4 {1/(0.4/2)-1} :: That counts only the nodes in the middle. The two fixed ends are nodes too.
+- 2.5 {1/0.4} :: That is the number of wavelengths. Nodes come every half wavelength.
+- 3 {3} :: Nodes come every half wavelength, not every wavelength.
+C Nodes are half a wavelength apart, 20 centimeters. Count the ones at the two fixed ends as well.
+Y Half a wavelength is 20 centimeters, so there are nodes at 0, 20, 40, 60, 80 and 100 centimeters. The fixed ends cannot move, so they are nodes.
+S $\frac{100\ \text{cm}}{20\ \text{cm}} = 5$ loops, so $5 + 1 = 6$ nodes
+Z How many nodes
+F string :: Five loops have six nodes, counting both ends.
+
+@ 17.1.18T Thermodynamics
+W Adiabatic means that no heat goes in or out.
+X Isothermal means that the temperature stays constant.
+Y Isobaric means that the pressure stays constant, as in a barometer.
+C Iso- means the same. Which ending is from the Greek word for space?
+Y Isochoric comes from the Greek for equal space: the volume stays constant, as in a sealed, rigid tank. The gas then does no work.
+Z volume of a gas must remain constant
+F pv :: On a pressure-volume graph, constant volume is a vertical line.
+
+@ 17.1.18B Motion
+N 4 {2*50/5**2} u: m/s^2 = meters per second squared = m/s2 = m/s/s = meter per second squared
+- 2 {50/5**2} :: You left out the ½ in d = ½at^2.
+- 10 {50/5} :: That is the average velocity, in meters per second.
+- 20 {2*50/5} :: That is the final velocity, in meters per second. Divide by the time once more.
+C It starts from rest, so d = ½at^2. Solve it for a.
+Y Starting from rest, the distance is ½at^2. Twice the distance divided by the time squared gives the acceleration.
+S $a = \frac{2d}{t^2} = \frac{2(50)}{(5)^2} = 4\ \text{m/s}^2$
+Z starts at rest
+
+@ 16.4.2T Heat transfer
+A radiation = thermal radiation = electromagnetic radiation = radiative = radiative heat transfer
+- conduction = thermal conduction :: Conduction needs particles that touch. Between the Sun and Earth there is almost nothing.
+- convection :: Convection needs a moving liquid or gas. Between the Sun and Earth there is almost nothing.
+~ light = sunlight = electromagnetic waves :: Light is what carries the heat. The question asks for the name of the type of heat transfer.
+C Between the Sun and Earth is empty space. Which kind of heat transfer needs no matter?
+Y Electromagnetic waves cross empty space, so radiation is the only way for the Sun's heat to reach us.
+Z from the Sun to Earth
+
+@ 16.4.2B Waves
+A superposition = principle of superposition = superposition principle
+- interference = constructive interference = destructive interference = wave interference :: Interference is the pattern you see. The question asks for the principle that makes it: add the displacements.
+- resonance :: Resonance is a large response at a natural frequency.
+- Huygens' principle = Huygens = Huygens principle :: Huygens' principle treats every point of a wave front as a new source.
+- diffraction :: Diffraction is the spreading of a wave around an edge.
+- Doppler effect = Doppler :: The Doppler effect is a change of frequency when the source moves.
+C Put one wave on top of the other. The word means placed on top.
+Y Where two waves overlap, the total displacement is the sum of the two. After that each wave goes on as if nothing had happened. Interference is what the sum looks like.
+Z their displacements add together
+F superpose :: Where the pulses overlap, their heights add.
+
+@ 12.1.6T Graphs of motion
+A acceleration
+- displacement = distance = position = distance traveled :: That is the area under the graph, not its slope.
+- velocity = speed :: Velocity is what is plotted up the side. Velocity is the slope of a position graph.
+- jerk :: Jerk is the slope of an acceleration graph.
+- force = momentum :: That needs the mass too. The graph has only velocity and time.
+C Slope is rise over run: a change in velocity divided by a change in time.
+Y The slope is the change in velocity divided by the time it took, in meters per second per second: acceleration. The area under the graph is the displacement.
+Z velocity as the y axis and time as the x axis
+F vt :: Rise over run: change in velocity over change in time.
+
+@ 12.1.6B Oscillations
+N √2/2 {Math.sqrt(1/2)}
+- √2 {Math.sqrt(2)} :: That is the change in the period. A heavier block moves more slowly, so the frequency goes down.
+- 1/2 {1/2} :: The frequency goes with the square root of k over m, so take the square root of ½.
+- 2 {2} :: A heavier block oscillates more slowly, so the factor is less than 1.
+- 1/4 {1/4} :: The frequency goes with the square root of k over m, not with its square.
+C The frequency is √(k/m)/2π. Put 2m in place of m.
+Y The frequency goes with one over the square root of the mass. Double the mass and the frequency is multiplied by one over root two, which is the same as root two over two, about 0.71.
+S $\sqrt{\frac{1}{2}} = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2}$
+Z the mass of the block doubles
+
+@ 14.7.5T Sound
+X 100 beats a second is a rough buzz: the strings are 100 hertz apart.
+Y 440 hertz is a common pitch for the note A itself. A beat frequency is a difference.
+Z A beat frequency of 880 hertz would mean that the strings are 880 hertz apart.
+C The beat frequency is the difference between the two frequencies. Closest in pitch means the smallest difference.
+Y Two notes that are nearly the same slide in and out of step, and you hear the loudness pulse. The slower the pulse, the closer the notes. At zero beats they match.
+S $f_\text{beat} = |f_1 - f_2|$
+Z closest to having the same pitch
+F beats :: Two notes a little apart: the loudness pulses at the difference of their frequencies.
+
+@ 14.7.5B Satellites
+1 That is true only of a geostationary orbit, a circle above the equator. Other geosynchronous satellites trace a figure eight in the sky.
+2 The mass of a satellite cancels out. The altitude depends on the period and on the mass of Earth.
+3 That is what geosynchronous means: one trip around for each turn of Earth.
+C Geosynchronous is not the same word as geostationary. Which one stays above a single point?
+Y Geosynchronous means only that the period matches one turn of Earth, one sidereal day (23 hours 56 minutes). A geostationary orbit is the special case that also stays above one point.
+Z satellites in geosynchronous orbits
