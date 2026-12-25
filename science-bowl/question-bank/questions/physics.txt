@@ -111,7 +111,7 @@ Z escape Earth's gravitational field
 A second = second law = 2 = two = 2nd = 2nd law = Kepler's second law = second law of planetary motion = law of equal areas = equal areas in equal times = equal areas
 - first = first law = 1 = one = 1st = 1st law = Kepler's first law :: The first law says that orbits are ellipses with the Sun at one focus. It says nothing about speed.
 - third = third law = 3 = three = 3rd = 3rd law = Kepler's third law :: The third law compares the periods and sizes of different orbits. The question is about one orbit.
-C Angular momentum stays the same, so the planet speeds up when it is close. Which law is about equal areas?
+C Angular momentum stays the same, so the planet speeds up when it is close. Which of the three laws is about the speed along one orbit?
 Y Constant angular momentum means that r^2 times the angular velocity never changes. The area swept out each second is half of that, so it never changes either: equal areas in equal times.
 Z angular momentum of the system is constant
 F kepler :: The two shaded areas are equal, and so are the times.

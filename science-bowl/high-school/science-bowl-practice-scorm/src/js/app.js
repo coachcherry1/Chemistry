@@ -269,7 +269,7 @@ var App = (function () {
     if (Q.phase === 'think' && !isToss(Q.it) && left <= 5 && !Q.called) {
       Q.called = true;
       $('side').classList.add('hurry');
-      var c = $('clockline'); if (c) c.textContent = '5 seconds!';
+      var c = $('clockline'); if (c) c.textContent = 'seconds left. Begin your answer.';
       if (Q.hear !== 'eye') Voice.say('5 seconds');
     }
     if (left > 0) return;
@@ -577,6 +577,7 @@ var App = (function () {
         li.classList.toggle('off', waiting && !hidden && first > Q.word);
       });
     }
+    if ($('pic').parentNode !== box) box.appendChild($('pic'));
     picture(shown && (Q.first !== 'right' || Q.late || Q.more || Q.own));
     side();
     coach();
@@ -590,21 +591,31 @@ var App = (function () {
     if (!show || !f || !Figs.has(f[0])) { box.innerHTML = ''; return; }
     if (box.firstChild) return;
     var fig = h('figure', { 'class': 'fig' });
-    fig.innerHTML = Figs.draw(f[0], f[1]);
+    fig.innerHTML = Figs.draw(f[0], f[1], 'Picture. ' + spoken(Q.it.fc));
     fig.appendChild(rich('figcaption', '', T(Q.it.fc)));
     box.appendChild(fig);
   }
 
-  /* the picture takes the room that is left under the question, so that nothing has to be scrolled to */
+  /* the picture goes under the question, or beside it under the explanation when there is more room there, and takes the room
+     that is left, so that nothing has to be scrolled to. A few long lists leave no room while the right answer is given once:
+     there it waits for the next screen */
+  var LOW = 190, LEAST = 140;
   function fit() {
-    var svg = document.querySelector('#pic svg');
+    var pic = $('pic'), svg = document.querySelector('#pic svg'), left = $('qpanel'), right = $('side');
     if (!svg) return;
+    if (pic.parentNode !== left) left.appendChild(pic);
+    pic.hidden = false;
     svg.style.height = '';
     if (window.innerWidth < 900) return;
-    var vb = svg.viewBox.baseVal, box = $('pic').clientWidth, full = Math.min(box * vb.height / vb.width, vb.height * 1.45);
-    var over = $('qpanel').getBoundingClientRect().bottom + window.scrollY - window.innerHeight + 8;
-    var cur = Math.min(svg.getBoundingClientRect().height, full);
-    svg.style.height = Math.round(Math.max(Math.min(full, cur - over), Math.min(150, full))) + 'px';
+    var vb = svg.viewBox.baseVal, room = function (n) { return window.innerHeight - 8 - n.getBoundingClientRect().bottom - window.scrollY; };
+    pic.hidden = true;
+    var under = room(left), beside = room(right);
+    pic.hidden = false;
+    var text = pic.getBoundingClientRect().height - svg.getBoundingClientRect().height + 8;
+    if (under - text < LOW && beside > under) { right.appendChild(pic); under = beside; }
+    var full = Math.min(pic.clientWidth * vb.height / vb.width, vb.height * 1.45);
+    if (Q.phase === 'reveal' && under - text < Math.min(LEAST, full)) { pic.hidden = true; return; }
+    svg.style.height = Math.round(Math.max(Math.min(full, under - text), Math.min(LEAST, full))) + 'px';
   }
 
   /* ------------------------------------------------------------ the right */
@@ -615,13 +626,14 @@ var App = (function () {
     var box = $('side'), P = Q.phase;
     if (box.getAttribute('data-phase') === P + Q.tries + (Q.clue ? 'c' : '') && P !== 'done') { refresh(); return; }
     box.setAttribute('data-phase', P + Q.tries + (Q.clue ? 'c' : ''));
-    box.className = 'panel side ' + P;
+    box.className = 'panel side';
     box.innerHTML = '';
     ({ read: buzzer, think: buzzer, answer: answering, own: owning, fix: fixing, reveal: revealing, done: finished })[P](box);
     if (P === 'read') { var bz = $('buzz'); if (bz) bz.focus({ preventScroll: true }); }
     if (P === 'answer' || P === 'fix') focusAnswer();
-    if (P === 'reveal' && Q.it.k === 'sa') { /* the answer is read first; the box is one Tab or click away */ focusOn('#answer'); }
-    if (P === 'done') focusOn('#next');
+    /* the answer is read first; the box is one Tab or click away */
+    if (P === 'reveal') $('answer').focus({ preventScroll: true });
+    if (P === 'done') $('next').focus({ preventScroll: true });
   }
 
   function refresh() {
@@ -680,8 +692,8 @@ var App = (function () {
         return h('button', { type: 'button', 'class': 'kbd', text: c, 'aria-label': { '√': 'square root', 'π': 'pi', '²': 'squared', '³': 'cubed', '^': 'to the power', '/': 'divided by', '−': 'minus' }[c], onclick: function () { insert(input, c); } });
       }).concat([h('span', { id: 'preview', 'class': 'preview', 'aria-hidden': 'true' })])));
     } else {
-      out.push(h('p', { 'class': 'picked', id: 'picked', text: pickedText() }));
-      out.push(h('div', { 'class': 'btnrow' }, [
+      out.push(h('div', { 'class': 'btnrow pickrow' }, [
+        h('p', { 'class': 'picked', id: 'picked', text: pickedText() }),
         h('button', { type: 'button', id: 'submit', 'class': 'primary submit-answer', text: label, onclick: function () { if (Q.phase === 'reveal') once(); else submit(); } }),
         it.k === 'all' ? h('button', { type: 'button', id: 'none', 'class': 'ghostbtn', 'aria-pressed': String(!!Q.none), text: 'None of them', onclick: function () { begun(); Q.none = !Q.none; Q.picks = []; paint(); } }) : null,
         it.k === 'rank' ? h('button', { type: 'button', 'class': 'ghostbtn', id: 'clear', text: 'Clear', onclick: function () { Q.picks = []; paint(); } }) : null
@@ -737,6 +749,11 @@ var App = (function () {
     refresh();
   }
 
+  function returns() {
+    var C = S && S.cur;
+    return !solo && Q.kind !== DEMO && !!C && C.seq.some(function (q, k) { return k > C.i && q[0] === Q.it.n; });
+  }
+
   /* what the student answered, and what that answer really is */
   function verdict(box) {
     var head, body = null, cls = 'bad';
@@ -745,6 +762,7 @@ var App = (function () {
       head = Q.own ? 'Right, by your own call.' : 'Right.';
       if (Q.spell && !Q.own) body = 'Spelled: ' + T(Q.it.ans) + '.';
     } else if (Q.late) { cls = 'good'; head = Q.first === 'time' ? 'Right. You knew it, and the clock ran out. Next time, trust it and buzz.' : 'Right this time.'; if (Q.spell) body = 'Spelled: ' + T(Q.it.ans) + '.'; }
+    else if (Q.phase === 'done') { cls = 'warn'; head = Q.given ? 'That is the answer.' : 'Here is the answer.'; if (returns()) body = 'This question comes back later in the set.'; }
     else if (Q.reopened) { head = Q.first === 'time' ? 'The clock ran out on this one.' : Q.first === 'pass' ? 'You passed on this one.' : 'Your first answer here was not right.'; }
     else if (Q.phase === 'fix' && Q.first === 'time' && !Q.clue) { cls = 'warn'; head = 'Time.'; body = 'No clock now. If you know it, answer it.'; }
     else if (Q.why === 'stall' && !Q.tries) { head = 'That counts as a wrong answer.'; body = 'You buzzed but did not begin an answer in ' + Q.clock.start + ' seconds. Buzz when you have the words ready.'; }
@@ -793,7 +811,8 @@ var App = (function () {
 
   function answerLine() {
     var it = Q.it, a = (it.k === 'mc' ? 'WXYZ'[it.a] + ') ' : '') + T(it.ans);
-    if (it.k === 'rank') a += ' <span class="names">(' + it.a.map(function (n) { return option(it, n - 1); }).join(', ') + ')</span>';
+    var names = it.k === 'rank' ? it.a.map(function (n) { return option(it, n - 1); }).join(', ') : '';
+    if (names && names.replace(/<[^>]+>/g, '').length < 62) a += ' <span class="names">(' + names + ')</span>';
     var n = h('div', { 'class': 'answer', id: 'answer', tabindex: '-1' }, [h('span', { 'class': 'lab', text: 'Answer' }), rich('b', 'atext', a), h('button', { type: 'button', 'class': 'mini look', text: 'Look again', onclick: function () { cover(false); } })]);
     return n;
   }
@@ -809,7 +828,7 @@ var App = (function () {
   function whole() { return 'The answer: ' + spoken(Q.it.ans) + '. ' + spoken(Q.it.y); }
 
   function revealing(box) {
-    verdict(box);
+    if (Q.first !== 'pass' || Q.twice || Q.reopened) verdict(box);
     box.appendChild(answerLine());
     explain(box);
     var it = Q.it, sa = it.k === 'sa';
@@ -937,6 +956,7 @@ var App = (function () {
 
   /* -------------------------------------------------------------- keyboard */
 
+  /* every key that is used here is taken (preventDefault): the focus moves on at once, and Enter would press what it lands on */
   function keys(e) {
     if (view !== 'set' || !Q || e.ctrlKey || e.metaKey || e.altKey) return;
     var typing = /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName), P = Q.phase, k = e.key;
@@ -946,11 +966,11 @@ var App = (function () {
     if (Q.it.o && !Q.covered && (P === 'answer' || P === 'fix' || P === 'reveal')) {
       var n = Q.it.k === 'mc' ? 'wxyz'.indexOf(k.toLowerCase()) : '123456789'.indexOf(k);
       if (k.length === 1 && n >= 0 && n < Q.it.o.length) { e.preventDefault(); choose(n); return; }
-      if (k === 'Enter' && !e.repeat && e.target.tagName !== 'BUTTON') { if (P === 'reveal') once(); else submit(); return; }
+      if (k === 'Enter' && !e.repeat && e.target.tagName !== 'BUTTON') { e.preventDefault(); if (P === 'reveal') once(); else submit(); return; }
       /* Enter on a choice that is already selected submits it */
       if (k === 'Enter' && !e.repeat && e.target.classList.contains('choice') && e.target.getAttribute('aria-pressed') === 'true' && Q.it.k === 'mc' && P !== 'reveal') { e.preventDefault(); submit(); return; }
     }
-    if (k === 'Enter' && P === 'done' && e.target.tagName !== 'BUTTON') next();
+    if (k === 'Enter' && !e.repeat && P === 'done' && e.target.tagName !== 'BUTTON') { e.preventDefault(); next(); }
   }
 
   /* ------------------------------------------------------------------ start */
@@ -973,16 +993,20 @@ var App = (function () {
     window.addEventListener('resize', function () { if (view === 'set') fit(); });
     /* a teacher's link to one question, with nothing saved: ?q=17.1.1T, and &show for the answer at once */
     var q = query('q'), it = q && (q === 'first' ? DATA.demo : DATA.items.filter(function (x) { return x.id.toLowerCase() === q.toLowerCase(); })[0]);
-    if (it) {
-      solo = true;
-      ask(it, 0);
-      if (query('show')) { Q.first = 'pass'; if (query('show') === 'all') { Q.unfold = true; done(); } else reveal(); }
-      return;
-    }
+    if (it) { open(it, query('show')); return; }
     home();
+  }
+
+  /* one question by itself. how: '' to answer it, '1' with the answer shown, 'all' with every line of the feedback */
+  function open(it, how) {
+    solo = true;
+    ask(it, 0);
+    if (!how) return;
+    Q.first = 'pass';
+    if (how === 'all') { Q.unfold = true; done(); } else reveal();
   }
 
   document.addEventListener('DOMContentLoaded', init);
 
-  return { state: function () { return S; }, q: function () { return Q; }, view: function () { return view; }, home: home, buzz: buzz, script: script, next: next };
+  return { state: function () { return S; }, q: function () { return Q; }, view: function () { return view; }, home: home, buzz: buzz, script: script, next: next, open: open };
 })();

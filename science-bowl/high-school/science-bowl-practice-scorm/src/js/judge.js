@@ -268,7 +268,7 @@ var Judge = (function () {
   function plain(s, isNumber) {
     s = String(s).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, function (m) { return '^(' + m.split('').map(function (c) { return SUP[c]; }).join('') + ')'; });
     s = s.replace(/½/g, ' 1/2').replace(/⅓/g, ' 1/3').replace(/⅔/g, ' 2/3').replace(/¼/g, ' 1/4').replace(/¾/g, ' 3/4').replace(/⅕/g, ' 1/5')
-      .replace(/[−–—]/g, '-').replace(/[×·∙⋅]/g, '*').replace(/÷/g, '/').replace(/\u2044/g, '/').replace(/π/g, ' pi ')
+      .replace(/[−–\u2014]/g, '-').replace(/[×·∙⋅]/g, '*').replace(/÷/g, '/').replace(/\u2044/g, '/').replace(/π/g, ' pi ')
       .replace(/√/g, ' sqrt ').replace(/≈|~/g, '').replace(/[{[]/g, '(').replace(/[}\]]/g, ')').replace(/\u00a0/g, ' ');
     s = s.replace(/\bthe\s+(?=(square\s*)?root|answer)/gi, '').replace(/\b(square\s*root|root|radical)(\s+of)?\b/gi, ' sqrt ')
       .replace(/\b(negative|minus)\s+/gi, '-').replace(/\b(divided by|over)\b/gi, '/');

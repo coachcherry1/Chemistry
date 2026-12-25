@@ -244,7 +244,7 @@ A Chandrasekhar limit = Chandrasekhar = Chandrasekhar mass = 1.4 solar masses = 
 - Eddington limit = Eddington luminosity = Eddington :: That is a limit on how bright a star can be before its light blows it apart.
 - Roche limit = Roche :: That is how close a moon can come to its planet before the tides pull it to pieces.
 - Schwarzschild radius = Schwarzschild limit = event horizon :: That is the size of a black hole. The question asks for a limit of mass.
-C It is also the greatest mass that a white dwarf can have: 1.4 solar masses. It is named for an astrophysicist from India.
+C It is also the greatest mass that a white dwarf can have. It is named for an astrophysicist from India.
 Y Electrons resist being squeezed together, and that pressure can hold up at most 1.4 solar masses. When the iron core grows past that, it collapses in less than a second, and the rest of the star is blown off.
 Z mass of its iron core exceeds
 

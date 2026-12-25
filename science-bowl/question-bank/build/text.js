@@ -134,10 +134,18 @@ function words(src) { return norm(src).split(' ').filter(Boolean); }
 
 function tokens(src) {
   const ws = words(src);
-  return ws.map((w, i) => {
-    const h = html(w), s = sayWord(w, ws[i - 1]);
-    return [h, s];
+  const out = ws.map((w, i) => [html(w), sayWord(w, ws[i - 1])]);
+  /* words in brackets are an aside, not a formula: a voice needs a pause before and after them */
+  ws.forEach((w, i) => {
+    if (!/^\(/.test(w) || !i) return;
+    let j = i;
+    while (j < ws.length && !/\)[.,;:?!]*$/.test(ws[j])) j++;
+    const inside = ws.slice(i, j + 1).join(' ');
+    if (j === ws.length || /[=+−^√]|\d\/\d/.test(inside) || !/[A-Za-z]{3}|[A-Z]{2}/.test(inside)) return;
+    if (!/[.,;:?!]$/.test(out[i - 1][1])) out[i - 1][1] += ',';
+    if (j < ws.length - 1 && !/[.,;:?!]$/.test(out[j][1])) out[j][1] += ',';
   });
+  return out;
 }
 
 function say(src) { return tokens(src).map((t) => t[1]).join(' ').replace(/\s+/g, ' ').trim(); }

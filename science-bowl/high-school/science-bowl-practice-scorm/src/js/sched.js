@@ -48,7 +48,8 @@ var Sched = (function () {
   function pack(S) {
     var o = { v: CONFIG.SCHEMA, n: S.sets, s: bits(S.seen), b: S.best, d: S.done, m: S.demo,
       r: Object.keys(S.rev).map(function (n) { return (+n).toString(36) + '.' + S.rev[n][0] + '.' + S.rev[n][1].toString(36); }).join(','),
-      t: CATS.map(function (c) { return S.tot[c].join('.'); }),
+      /* the seconds are saved in tenths, so that no number holds a point */
+      t: CATS.map(function (c) { return S.tot[c].slice(0, 6).concat(Math.round(S.tot[c][6] * 10)).join('.'); }),
       h: S.hist.slice(-8),
       o: [mask(S.opt.cats), CK.indexOf(S.opt.clock), HK.indexOf(S.opt.hear), S.opt.len, S.opt.rate, S.opt.voice.slice(0, 60)] };
     if (S.cur) o.c = [mask(S.cur.cats), CK.indexOf(S.cur.clock), HK.indexOf(S.cur.hear), S.cur.i,
@@ -63,13 +64,13 @@ var Sched = (function () {
     try {
       S.sets = o.n || 0; S.seen = unbits(o.s || ''); S.best = o.b || 0; S.done = o.d || 0; S.demo = o.m || 0; S.hist = o.h || [];
       (o.r ? o.r.split(',') : []).forEach(function (x) { x = x.split('.'); var n = parseInt(x[0], 36); if (BY[n]) S.rev[n] = [+x[1], parseInt(x[2], 36)]; });
-      (o.t || []).forEach(function (x, i) { S.tot[CATS[i]] = x.split('.').map(Number); });
+      (o.t || []).forEach(function (x, i) { S.tot[CATS[i]] = x.split('.').map(Number); S.tot[CATS[i]][6] /= 10; });
       if (o.o) S.opt = { cats: unmask(o.o[0]), clock: CK[o.o[1]] || 'learn', hear: HK[o.o[2]] || 'both', len: o.o[3] || 10, rate: o.o[4] || 1, voice: o.o[5] || '' };
       if (o.c) {
         var V = { r: 'right', w: 'wrong', t: 'time', p: 'pass' };
         S.cur = { cats: unmask(o.c[0]), clock: CK[o.c[1]], hear: HK[o.c[2]], i: o.c[3],
           seq: o.c[4].split(',').map(function (x) { x = x.split('.'); return [parseInt(x[0], 36), +x[1]]; }),
-          res: o.c[5].split(',').map(function (x) { var m = /^([rwtp])(o?)(-?\d*)$/.exec(x); return m ? { v: V[m[1]], own: m[2] ? 1 : 0, b: m[3] === '' ? null : +m[3] } : null; }) };
+          res: o.c[5].split(',').map(function (x) { var m = /^([rwtp])(o?)(-?[\d.]*)$/.exec(x); return m ? { v: V[m[1]], own: m[2] ? 1 : 0, b: m[3] === '' ? null : +m[3] } : null; }) };
         if (!S.cur.clock || !S.cur.hear || S.cur.seq.some(function (q) { return !BY[q[0]]; })) S.cur = null;
       }
     } catch (e) { return blank(); }
@@ -150,7 +151,7 @@ var Sched = (function () {
     if (res.v === 'time') t[3]++;
     if (res.own) t[4]++;
     if (res.b != null && res.b >= 0) { t[5]++; t[6] += res.b; }
-    S.seen[n] = 1;
+    if (q[1] === 0) S.seen[n] = 1;
     if (!right) S.rev[n] = [0, num + CONFIG.wait[0]];
     else if (S.rev[n]) {
       if (S.rev[n][0] >= CONFIG.wait.length - 1) delete S.rev[n];

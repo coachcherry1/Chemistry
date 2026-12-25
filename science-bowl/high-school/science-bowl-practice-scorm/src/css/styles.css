@@ -225,6 +225,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .step math { font-size: 1.06em; }
 .sayit { font-size: 0.92rem; color: var(--muted); }
 .once { border: 1.5px solid var(--accent); border-radius: 8px; padding: 7px 11px 9px; display: flex; flex-direction: column; gap: 6px; }
+.pickrow .picked { margin-right: 6px; }
 .once .picked { font-size: 1rem; min-height: 0; }
 .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .compare > div { background: var(--box); border: 1px solid var(--line); border-radius: 7px; padding: 8px 12px; }
@@ -277,6 +278,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
   .home h2:not(:first-child) { margin-top: 7px; }
   .src { margin-top: 7px; }
   .buzzer { width: 214px; height: 214px; }
+  .choice { min-height: 38px; padding: 4px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .listen.on .bars i { animation: none; height: 18px; }

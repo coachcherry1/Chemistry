@@ -201,7 +201,7 @@ function compile(e) {
 
     const unit = (n) => (n.u && !/^(ohm|percent|times)$/.test(n.u[0]) ? ' ' + n.u[0] : n.u && n.u[0] === 'ohm' ? (n.v === 1 ? ' ohm' : ' ohms') : '');
     const label = (n) => (n.sci ? (() => { const m = /^(.+)e(-?\d+)$/.exec(n.l); return m[1] + ' × 10^{' + m[2] + '}'; })() : n.l);
-    if (j.t === 'n') { const s = label(j) + unit(j); it.ans = T.html(s); it.ansSay = T.say(label(j)) + (j.u && !/^(percent|times)$/.test(j.u[0]) ? ' ' + unitSay(j.u) : ''); }
+    if (j.t === 'n') { const s = label(j) + unit(j); it.ans = T.html(s); it.ansSay = T.say(label(j)) + (j.u && j.u[0] !== 'times' ? ' ' + unitSay(j.u, j.v) : ''); }
     if (j.t === 'm') {
       const parts = j.parts.map((p, i) => (j.vars ? j.vars[i] + ' = ' : '') + (p.t === 'n' ? label(p) + unit(p) : p.ok[0]));
       /* "carbon, hydrogen and oxygen", but "x = 4, y = −9": a list whose order counts, or whose parts are named, has commas only */
@@ -222,7 +222,7 @@ function compile(e) {
     ['no', 'near', 'ask'].forEach((k) => { if (!j[k].length) delete j[k]; });
     /* real words that look like the answer: never taken for a misspelling of it */
     const own = new Set([].concat(j.ok || [], ...(j.parts || []).map((p) => p.ok || [])).flatMap((o) => J.words(o)));
-    const nt = [...new Set([...own].flatMap((w) => LOOK[w] || []))].filter((w) => !own.has(w)).sort();
+    const nt = [...new Set([...own].flatMap((w) => LOOK[w] || []))].filter((w) => !own.has(w) && !J.words(w).every((x) => own.has(x))).sort();
     if (nt.length) j.nt = nt;
     it.j = j;
   }
@@ -251,8 +251,12 @@ function compile(e) {
   return it;
 }
 
-function unitSay(u) {
-  return u.slice().sort((a, b) => (/^[a-z]+$/i.test(b) ? b.length : 0) - (/^[a-z]+$/i.test(a) ? a.length : 0))[0].replace('/', ' per ');
+/* how a voice says a unit; the ones that are not here are said by their longest name of one word */
+const UNIT = { 'm/s': 'meters per second', 'm/s^2': 'meters per second squared', 'W/m^2': 'watts per square meter', 'kg m/s': 'kilogram meters per second',
+  mpg: 'miles per gallon', AU: 'astronomical units', microfarads: 'microfarads', ohm: 'ohms', percent: 'percent' };
+function unitSay(u, v) {
+  if (u[0] === 'ohm' && v <= 1) return 'ohm';
+  return UNIT[u[0]] || u.slice().sort((a, b) => (/^[a-z]+$/i.test(b) ? b.length : 0) - (/^[a-z]+$/i.test(a) ? a.length : 0))[0];
 }
 
 /* the guided first question */
@@ -293,16 +297,34 @@ function slim(it) {
   o.c = spoken(it.c, it.cSrc);
   o.y = spoken(it.y, it.ySrc);
   if (it.s) o.s = it.s;
-  if (it.f) { o.f = it.f; o.fc = it.fc; }
+  if (it.f) { o.f = it.f; o.fc = spoken(it.fc, it.fcSrc); }
   o.z = it.z;
   if (it.say) o.say = it.say;
   return o;
 }
 
-module.exports = { all, demo, CATS, BANK, PKG, RAW, FIXES, slim, number, forms };
+/* the text of every file that this script writes */
+function files() {
+  const { items, serials } = all();
+  const slimmed = items.slice().sort((a, b) => a.n - b.n).map(slim);
+  const head = '/* data.js: written by science-bowl/question-bank/build/build.js. Do not edit: change the files in\n' +
+    ' * science-bowl/question-bank/questions/ and build again. Questions: U.S. Department of Energy, National Science Bowl\n' +
+    ' * sample questions, 2018 to 2022 (public domain). The feedback is written for this activity. */\n';
+  const js = head + 'var DATA = {\n  cats: ' + JSON.stringify(CATS.map(([k, n]) => [k, n])) + ',\n  demo: ' + JSON.stringify(slim(demo())) + ',\n  items: [\n' + slimmed.map((o) => JSON.stringify(o)).join(',\n') + '\n  ]\n};\n';
+  const bank = items.map((it) => ({ id: it.id, category: CATS.find((c) => c[0] === it.cat)[1], topic: it.t, type: it.tb === 'T' ? 'toss-up' : 'bonus',
+    format: it.k === 'mc' ? 'Multiple choice' : 'Short answer', year: it.yr, set: it.set, round: it.rd, number: it.no, kind: it.k,
+    stem: it.w.map((t) => t[0]).join(' '), options: it.o ? it.o.map((o) => o.map((t) => t[0]).join(' ')) : undefined,
+    key: it.k === 'mc' ? 'WXYZ'[it.a] : it.a, answer: it.ans, official: it.src.a.replace(/ Before we leave,.*$/, ''),
+    accepted: it.j && it.j.ok ? it.j.ok.slice(1) : it.j && it.j.also ? it.j.also : undefined,
+    wrong: it.k === 'mc' ? it.no : it.j && it.j.no ? it.j.no.map((x) => [x.w ? x.w.map(T.html).join(', ') : x.x ? x.x.map(T.html).join(', ') : T.html(x.l), it.fb[x.fb]]) : undefined,
+    reasons: it.why, clue: it.c, why: it.y, steps: it.s, buzz: T.html(it.zSrc), figure: it.f ? it.f.join('-') : undefined, caption: it.fc }));
+  return { items, js, bank: '[\n' + bank.map((b) => JSON.stringify(b)).join(',\n') + '\n]\n', serials: '[\n' + serials.map((s) => JSON.stringify(s)).join(',\n') + '\n]\n' };
+}
+
+module.exports = { all, demo, files, CATS, BANK, PKG, RAW, FIXES, slim, number, forms };
 
 if (require.main === module) {
-  const { items, serials } = all();
+  const { items, js, bank, serials } = files();
   if (process.argv.includes('--say')) {
     const seen = {};
     const strip = (h) => h.replace(/<sup>/g, '^').replace(/<sub>/g, '_').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/’/g, "'").replace(/[“”]/g, '"');
@@ -314,22 +336,10 @@ if (require.main === module) {
     Object.keys(seen).sort().forEach((k) => console.log(k + '   [' + seen[k][0] + (seen[k].length > 1 ? ' and ' + (seen[k].length - 1) + ' more' : '') + ']'));
     process.exit(0);
   }
-  fs.writeFileSync(path.join(__dirname, 'serials.json'), '[\n' + serials.map((s) => JSON.stringify(s)).join(',\n') + '\n]\n');
-  const slimmed = items.slice().sort((a, b) => a.n - b.n).map(slim);
-  const head = '/* data.js: written by science-bowl/question-bank/build/build.js. Do not edit: change the files in\n' +
-    ' * science-bowl/question-bank/questions/ and build again. Questions: U.S. Department of Energy, National Science Bowl\n' +
-    ' * sample questions, 2018 to 2022 (public domain). The feedback is written for this activity. */\n';
+  fs.writeFileSync(path.join(__dirname, 'serials.json'), serials);
   fs.mkdirSync(path.join(PKG, 'src', 'js'), { recursive: true });
-  const js = head + 'var DATA = {\n  cats: ' + JSON.stringify(CATS.map(([k, n]) => [k, n])) + ',\n  demo: ' + JSON.stringify(slim(demo())) + ',\n  items: [\n' + slimmed.map((o) => JSON.stringify(o)).join(',\n') + '\n  ]\n};\n';
   fs.writeFileSync(path.join(PKG, 'src', 'js', 'data.js'), js);
-  const bank = items.map((it) => ({ id: it.id, category: CATS.find((c) => c[0] === it.cat)[1], topic: it.t, type: it.tb === 'T' ? 'toss-up' : 'bonus',
-    format: it.k === 'mc' ? 'Multiple choice' : 'Short answer', year: it.yr, set: it.set, round: it.rd, number: it.no, kind: it.k,
-    stem: it.w.map((t) => t[0]).join(' '), options: it.o ? it.o.map((o) => o.map((t) => t[0]).join(' ')) : undefined,
-    key: it.k === 'mc' ? 'WXYZ'[it.a] : it.a, answer: it.ans, official: it.src.a.replace(/ Before we leave,.*$/, ''),
-    accepted: it.j && it.j.ok ? it.j.ok.slice(1) : it.j && it.j.also ? it.j.also : undefined,
-    wrong: it.k === 'mc' ? it.no : it.j && it.j.no ? it.j.no.map((x) => [x.w ? x.w.map(T.html).join(', ') : x.x ? x.x.map(T.html).join(', ') : T.html(x.l), it.fb[x.fb]]) : undefined,
-    reasons: it.why, clue: it.c, why: it.y, steps: it.s, buzz: T.html(it.zSrc), figure: it.f ? it.f.join('-') : undefined, caption: it.fc }));
-  fs.writeFileSync(path.join(BANK, 'questions.json'), '[\n' + bank.map((b) => JSON.stringify(b)).join(',\n') + '\n]\n');
+  fs.writeFileSync(path.join(BANK, 'questions.json'), bank);
   const by = {};
   items.forEach((it) => { by[it.cat] = by[it.cat] || { mc: 0, sa: 0, all: 0, rank: 0, fig: 0 }; by[it.cat][it.k]++; if (it.f) by[it.cat].fig++; });
   console.log(items.length + ' questions, data.js ' + Math.round(js.length / 1024) + ' KB');
