@@ -663,7 +663,7 @@ N 19.6 {9.8*2} u: m/s = meters per second = meter per second
 - 98 {5*9.8*2} :: You multiplied by the mass. Without air, all masses fall alike. That product is the momentum.
 - 9.8 {9.8} :: That is the speed after 1 second.
 - 39.2 {9.8*4} :: You squared the time. Time is squared in the distance, not in the speed.
-~ 20 {10*2} :: You used 10 for g. Science Bowl uses 9.8 when the numbers in a problem do not say otherwise.
+- 20 {10*2} :: You used 10 for g. Science Bowl uses 9.8 when the numbers in a problem do not say otherwise.
 C Each second of falling adds 9.8 meters per second, whatever the mass is.
 Y The mass is there to distract you. Gravity pulls harder on a heavier mass, but that mass is also harder to speed up, and the two cancel.
 S $v = gt = (9.8\ \text{m/s}^2)(2\ \text{s}) = 19.6\ \text{m/s}$
@@ -788,7 +788,7 @@ F tangentaxis :: The axis touches the surface, one radius from the centre.
 
 @ 14.8.15T Weight
 N 1.96 {9.8*4/20} also: 49/25 = 1 24/25 u: m/s^2 = meters per second squared = m/s2 = m/s/s = meter per second squared
-~ 2 {10*4/20} :: You used 10 for g. Science Bowl uses 9.8 when the numbers in a problem do not say otherwise.
+- 2 {10*4/20} :: You used 10 for g. Science Bowl uses 9.8 when the numbers in a problem do not say otherwise.
 - 0.2 {4/20} :: That is how many times Earth's gravity it is. Multiply it by 9.8.
 - 49 {9.8*20/4} :: You turned the fraction over. The backpack weighs less there, so g is smaller.
 - 2.45 {9.8/4} :: Divide the two weights by each other: 4 out of 20 is one fifth, not one fourth.
@@ -835,7 +835,7 @@ Z internal resistance of 2 ohms
 F internal :: Three amperes leave the battery: 2 through 1 Ω and 1 through 2 Ω.
 
 @ 15.15.4T Photons and matter
-A pair production = electron-positron pair production = pair creation = electron positron pair production = electron-positron pair creation
+A pair production = pair formation = electron-positron pair production = pair creation = electron positron pair production = electron-positron pair creation
 - photoelectric effect = photoelectric absorption = photoelectric :: The photoelectric effect wins at low energies. The question asks about very high ones.
 - annihilation = pair annihilation :: Annihilation is the reverse: an electron and a positron meet and turn into photons.
 - fission = photofission = photodisintegration :: A photon can break up a nucleus, but that is rare. The usual process at high energy makes matter out of light.
@@ -923,7 +923,7 @@ Z same mass but one-half its current radius
 F halfsun :: The same mass at the same distance gives the same pull.
 
 @ 17.2.14B Radiation
-A fourth power = 4 = four = fourth = 4th = 4th power = power of four = power of 4 = to the fourth = to the fourth power
+A fourth power = 4 = four = fourth = 4th = 4th power = power of four = power of 4 = to the fourth = to the fourth power = T^4 = T4 = T to the fourth
 - 2 = two = second = squared = square :: The square is for distance: light spreads out as one over the distance squared. Temperature counts for much more.
 - 1 = one = first :: Doubling the kelvins does far more than double the light.
 - 3 = three = third = cubed :: Close, but one more. Doubling the kelvins gives 16 times the light.
@@ -935,7 +935,7 @@ S $2^4 = 16$
 Z proportional to what power of the absolute temperature
 
 @ 14.11.13T Fluids
-A 16P = 16 P = 16 = sixteen = 16 times P = 16 times = sixteen P = 16 times as much = 16*P
+A 16P = 16 P = 16 = sixteen = 16 times P = 16 times = sixteen P = sixteen times = sixteen times P = 16 times as much = 16*P
 - 2P = 2 P = 2 = two P = two :: Halving the radius does much more than that. The flow goes with the fourth power of the radius.
 - 4P = 4 P = 4 = four P = four :: Four is for the area. The flow also slows because more of the blood is near the wall.
 - 8P = 8 P = 8 = eight P = eight :: That is two cubed. The radius counts to the fourth power.

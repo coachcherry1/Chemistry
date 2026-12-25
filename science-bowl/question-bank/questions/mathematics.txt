@@ -805,7 +805,7 @@ N 9 {3**2}
 - 1 {1} :: The chain rule brings out a 3 each time you take the derivative.
 - 6 {3*2} :: The two 3s are multiplied, not added.
 - 27 {3**3} :: That is after three derivatives.
-~ -9 {-9} :: The second derivative is -9 cos 3x. The amplitude is a size, so it is not negative.
+- -9 {-9} :: The second derivative is -9 cos 3x. The amplitude is a size, so it is not negative.
 C Each derivative brings out a 3 from the inside. Two derivatives: what is in front?
 Y The first derivative is -3 sin 3x and the second is -9 cos 3x. The amplitude is how far the wave goes from its middle line, so the minus sign does not count.
 S $y = -9\cos 3x$

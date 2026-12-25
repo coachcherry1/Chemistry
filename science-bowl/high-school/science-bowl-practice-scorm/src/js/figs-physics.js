@@ -240,4 +240,252 @@
     return [420, 172, s];
   };
   K.spread = spread;
+
+  /* ---------------------------------------------------------------- the second 50 questions */
+
+  F.diode = function () {
+    var s = '', one = function (y, on) {
+      var x = 100, o = bx(x, y, 100, 46, 'l2', 'c2', 1.8) + bx(x + 100, y, 100, 46, 'l1', 'c1', 1.8) + (on ? '' : bx(x + 62, y + 1, 76, 44, 'paper', null)), k;
+      for (k = 0; k < 6; k++) { var a = on ? 22 + (k % 3) * 32 : 14 + (k % 3) * 20, b = y + 14 + (k > 2) * 19; o += ci(x + a, b, 5.5, 'paper', 'c2', 1.8) + tx(x + a, b + 3.8, '+', { a: 'm', b: 1, z: 11, c: 'c2' }) + ci(x + 200 - a, b, 5.5, 'c1') + tx(x + 200 - a, b + 3.4, '−', { a: 'm', b: 1, z: 11, c: 'paper' }); }
+      return o + ln(66, y + 23, x, y + 23, 'ink', 2) + ln(x + 200, y + 23, 334, y + 23, 'ink', 2) + tx(56, y + 28, on ? '+' : '−', { a: 'm', b: 1, z: 18, c: on ? 'c2' : 'c1' }) + tx(344, y + 28, on ? '−' : '+', { a: 'm', b: 1, z: 18, c: on ? 'c1' : 'c2' });
+    };
+    s += tx(150, 14, 'p side: holes', { a: 'm', b: 1, c: 'c2' }) + tx(250, 14, 'n side: electrons', { a: 'm', b: 1, c: 'c1' });
+    s += one(22, 1) + ar(178, 78, 196, 78, 'c2', 2) + ar(222, 78, 204, 78, 'c1', 2) + tx(364, 40, 'current', { b: 1 }) + tx(364, 55, 'flows', { b: 1 });
+    s += one(104, 0) + ar(180, 160, 150, 160, 'c2', 2) + ar(220, 160, 250, 160, 'c1', 2) + tx(200, 131, 'empty', { a: 'm', c: S }) + tx(364, 122, 'no', { b: 1 }) + tx(364, 137, 'current', { b: 1 });
+    return [420, 170, s];
+  };
+
+  F.birefringence = function () {
+    var s = pa('M130 24H290L310 150H150Z', 'c1', 2, 'l1') + tx(276, 142, 'calcite', { a: 'e', c: 'c1', b: 1 });
+    s += ar(16, 86, 100, 86, 'ink', 2.4) + ln(100, 86, 140, 86, 'ink', 2.4) + tx(58, 72, 'one ray in', { a: 'm', b: 1 });
+    s += ln(140, 86, 300, 86, 'c2', 2.4) + ar(300, 86, 350, 86, 'c2', 2.4) + ln(140, 86, 294.6, 53, 'c3', 2.4) + ar(294.6, 53, 350, 53, 'c3', 2.4);
+    [176, 208, 240, 272].forEach(function (x) { s += ci(x, 86, 3, 'c2'); var y = 86 - (x - 140) * 33 / 154.6; s += ln(x - 1.6, y - 8, x + 1.6, y + 8, 'c3', 2); });
+    s += tx(356, 57, 'two out', { b: 1 }) + tx(356, 90, 'of it', { b: 1 }) + ci(24, 118, 3, 'c2') + tx(34, 122, 'field in and out') + tx(34, 137, 'of the page') + ln(22, 154, 26, 168, 'c3', 2) + tx(34, 166, 'field up and down');
+    return [420, 174, s];
+  };
+
+  F.modes2 = function () {
+    var s = '', w = function (y, n) { var p = [], q = [], x; for (x = 0; x <= 260; x += 4) { var h = 24 * Math.sin(n * Math.PI * x / 260); p.push([30 + x, y - h]); q.push([30 + x, y + h]); } return pa(poly(p), 'c1', 2.6) + pa(poly(q), 'c1', 1.4, 'none', '4 4') + ln(30, y - 26, 30, y + 26, 'ink', 3) + ln(290, y - 26, 290, y + 26, 'ink', 3); };
+    s += w(40, 1) + w(112, 2) + ci(160, 112, 4, 'c2') + tx(306, 38, 'first mode', {}) + tx(306, 54, 'half a wave', { c: S }) + tx(306, 108, 'second mode', { b: 1 }) + tx(306, 124, 'one whole wave', { c: S });
+    s += ar(30, 154, 290, 154, 'ink', 1.6, { both: 1 }) + tx(160, 170, 'L = λ, so f = v ÷ L = 11.3 ÷ 0.08 = 141 Hz', { a: 'm', b: 1 });
+    return [420, 178, s];
+  };
+
+  F.faraday = function () {
+    var s = '', k, lp = function (x, n, on) { var o = ov(x, 84, 58, 42, 'none', 'c1', 4), p = [[0, 0], [-28, -14], [28, -14], [-28, 16], [28, 16], [0, -28], [0, 28]]; for (k = 0; k < n; k++) o += ci(x + p[k][0], 84 + p[k][1], 6, 'paper', 'c4', 1.6) + ci(x + p[k][0], 84 + p[k][1], 1.8, 'c4'); return o; };
+    s += lp(86, 2) + lp(286, 7) + ar(156, 84, 214, 84, 'ink', 2.4) + tx(185, 72, 'more field', { a: 'm', b: 1, c: 'c4' });
+    s += K.arc(286, 84, 72, 60, 8, 'c2', 3, { head: 1 }) + K.arc(286, 84, 72, 240, 188, 'c2', 3, { head: 1 }) + tx(366, 74, 'voltage', { b: 1, c: 'c2' }) + tx(366, 90, 'and', { c: 'c2' }) + tx(366, 106, 'current', { b: 1, c: 'c2' });
+    s += tx(86, 148, 'little field through it', M) + tx(286, 166, 'field coming out of the page', { a: 'm', c: 'c4' });
+    return [420, 174, s];
+  };
+
+  F.rayleigh = function () {
+    var g = plot({ at: [52, 12, 236, 122], x: [380, 720], y: [0, 9.5], xt: [400, 500, 600, 700], yt: [0, 2, 4, 6, 8], xl: 'wavelength (nm)', yl: 'light scattered', yw: 26 }), s = '', C = [[380, 430, '#6a3fd0'], [430, 490, '#2f6fe0'], [490, 565, '#2f9e44'], [565, 590, '#e0b400'], [590, 625, '#ee7a1a'], [625, 720, '#d42a2a']];
+    var f = function (x) { return Math.pow(650 / x, 4); };
+    C.forEach(function (q) { var p = [[g.X(q[0]), g.Y(0)]], x; for (x = q[0]; x <= q[1]; x += 5) p.push([g.X(x), g.Y(f(x))]); p.push([g.X(q[1]), g.Y(0)]); s += pa(poly(p) + 'Z', 'none', 0, q[2]); });
+    s = g.s + '<g opacity="0.75">' + s + '</g>' + g.f(f, 380, 720, 'ink', 2.4) + g.dot(450, f(450), 'ink', 4.5) + g.dot(650, 1, 'ink', 4.5);
+    s += tx(304, 40, 'blue, 450 nm: ' + f(450).toFixed(1), { b: 1, c: 'c1' }) + tx(304, 60, 'red, 650 nm: 1', { b: 1, c: 'c2' }) + tx(304, 96, 'half as long:') + tx(304, 112, 'scattered 16') + tx(304, 128, 'times as much');
+    return [420, 170, s];
+  };
+
+  F.bindcurve = function () {
+    var P = [[1, 0], [2, 1.11], [3, 2.83], [4, 7.07], [6, 5.33], [7, 5.61], [9, 6.46], [12, 7.68], [16, 7.98], [20, 8.03], [28, 8.45], [40, 8.55], [56, 8.79], [62, 8.79], [84, 8.72], [107, 8.55], [138, 8.39], [165, 8.15], [197, 7.92], [208, 7.87], [235, 7.59], [238, 7.57]];
+    var g = plot({ at: [46, 10, 350, 128], x: [0, 240], y: [0, 10], xt: [0, 50, 100, 150, 200], yt: [0, 2, 4, 6, 8], xl: 'mass number', yl: 'MeV per nucleon', yw: 26 });
+    var s = g.s + g.p(P, 'c1', 2.6) + g.dot(1, 0, 'c2', 6) + g.dot(4, 7.07, 'c1', 4) + g.dot(56, 8.79, 'c3', 5) + g.dot(235, 7.59, 'c1', 4);
+    s += tx(g.X(1) + 12, g.Y(0) - 8, 'hydrogen-1: zero, one proton alone', { b: 1, c: 'c2', h: 1 }) + tx(g.X(4) + 12, g.Y(5.4), 'helium-4', { h: 1 }) + tx(g.X(56), g.Y(8.79) + 20, 'iron: the most', { a: 'm', b: 1, c: 'c3', h: 1 }) + tx(g.X(236), g.Y(7.59) + 20, 'uranium-235', { a: 'e', h: 1 });
+    return [420, 170, s];
+  };
+
+  F.workangle = function () {
+    var s = ln(10, 140, 410, 140, 'ink', 2) + bx(70, 84, 90, 56, 'l1', 'c1', 2, 4), x = 160, y = 104, F0 = 116, a = 60 * D;
+    s += ar(x, y, x + F0 * Math.cos(a), y - F0 * Math.sin(a) + 8, 'c2', 3) + ar(x, y, x + F0 * Math.cos(a), y, 'c3', 3) + ln(x + F0 * Math.cos(a), y - 4, x + F0 * Math.cos(a), y - F0 * Math.sin(a) + 14, S, 1.4, '4 4') + K.arc(x, y, 26, 0, 60, 'ink', 1.6);
+    s += tx(x + 30, y - 14, '60°', { b: 1 }) + tx(x + 40, 26, '200 N', { b: 1, c: 'c2', a: 'e' }) + tx(x + 66, y - 3, 'along the floor:', { b: 1, c: 'c3' }) + tx(x + 66, y + 13, '200 × cos 60° = 100 N', { b: 1, c: 'c3' });
+    s += ar(70, 160, 230, 160, 'ink', 1.6, { both: 1 }) + tx(150, 176, '3 m', { a: 'm', b: 1 }) + tx(250, 165, 'work = 100 N × 3 m = 300 J', { b: 1 });
+    return [430, 182, s];
+  };
+
+  F.hsteps = function () {
+    var s = ar(20, 164, 20, 8, S, 1.8) + tx(28, 16, 'energy', { c: S }), y = function (n) { return 26 + 128 / (n * n); };
+    s += ln(70, 26, 230, 26, S, 1.6, '5 4') + tx(238, 30, 'free: energy 0', { c: S });
+    [1, 2, 3, 4].forEach(function (n) { s += K.level(70, 230, y(n), n === 3 ? 'c2' : 'ink', 2.6) + (n < 4 ? tx(62, y(n) + (n === 3 ? 7 : 4), 'n = ' + n, { a: 'e', z: 12 }) : ''); });
+    s += ar(120, y(1), 120, y(3) + 2, 'c1', 2.8) + tx(128, 104, 'first step: 8/9', { b: 1, c: 'c1' }) + ar(196, y(3), 196, 27, 'c2', 2);
+    s += tx(238, 48, 'last step: 1/9', { b: 1, c: 'c2' }) + tx(238, 100, '(1/9) ÷ (8/9) = 1/8', { b: 1, z: 14 }) + tx(238, 158, '13.6 eV below free', { c: S });
+    return [420, 172, s];
+  };
+
+  F.pipes2 = function () {
+    var s = '', x = function (f) { return 96 + f * 0.72; };
+    s += tx(210 + 40, 14, 'the notes of one pipe (hertz)', { a: 'm', c: S });
+    [['closed', 'c2', [50, 150, 250, 350], 'one end'], ['open', 'c1', [100, 200, 300, 400], 'both ends']].forEach(function (q, k) { var y = 58 + k * 66; s += tx(84, y - 2, q[0], { a: 'e', b: 1, c: q[1] }) + tx(84, y + 13, q[3], { a: 'e', z: 11.5, c: S }) + ln(96, y, 400, y, 'soft', 1.6); q[2].forEach(function (f) { s += ln(x(f), y - 16, x(f), y + 16, q[1], 4) + tx(x(f), y + 31, f, { a: 'm', b: 1 }) + ln(x(f), 26, x(f), 128, 'grid', 1); }); });
+    s += tx(210, 172, 'odd multiples of 50 against all multiples of 100: none is the same', { a: 'm', z: 12 });
+    return [420, 180, s];
+  };
+
+  F.suction = function () {
+    var s = bx(20, 130, 150, 40, 'l1', 'c1', 1.6) + pa('M88 20V160M108 20V160', S, 2.2) + bx(89, 60, 18, 100, 'l1') + ln(89, 60, 107, 60, 'c1', 2) + bx(80, 6, 36, 16, 'fill', S, 1.8, 3) + tx(124, 18, 'pump', { b: 1 }) + tx(116, 46, 'nothing left: vacuum', { c: S });
+    s += [40, 62, 130, 152].map(function (x) { return ar(x, 96, x, 126, 'c2', 2.4); }).join('') + tx(30, 86, 'air', { b: 1, c: 'c2' }) + tx(146, 86, 'air', { b: 1, c: 'c2' });
+    s += ar(192, 60, 192, 130, 'ink', 1.6, { both: 1 }) + tx(200, 100, 'about 10 m', { b: 1 });
+    s += tx(290, 66, '1 atmosphere of air') + tx(290, 82, 'pushes as hard as') + tx(290, 98, '10 m of water weigh', { b: 1 }) + tx(290, 136, 'A pump at the bottom', { c: S }) + tx(290, 152, 'can push higher.', { c: S });
+    return [430, 176, s];
+  };
+
+  F.parallel2 = function () {
+    var s = '', bulb = function (x, y, on) { return (on ? many(8, function (k) { var a = k * Math.PI / 4; return ln(x + 19 * Math.cos(a), y + 19 * Math.sin(a), x + 25 * Math.cos(a), y + 25 * Math.sin(a), '#e0a800', 2.4); }) : '') + ci(x, y, 14, on ? '#ffe27a' : 'fill', on ? 'c5' : 'soft', 2) + pa('M' + (x - 9) + ' ' + (y - 9) + 'l18 18m0 -18l-18 18', on ? 'c5' : 'soft', 1.6); };
+    var cir = function (x, on) { return pa('M' + x + ' 82V28H' + (x + 150) + 'V68M' + (x + 150) + ' 96V140H' + x + 'V94M' + (x + 76) + ' 28V' + (on ? 68 : 50) + 'M' + (x + 76) + ' ' + (on ? 96 : 114) + 'V140', 'ink', 2) + ln(x - 14, 82, x + 14, 82, 'ink', 3) + ln(x - 7, 93, x + 7, 93, 'ink', 3) + (on ? bulb(x + 76, 82, 1) : tx(x + 76, 86, 'out', { a: 'm', c: S })) + bulb(x + 150, 82, 1); };
+    s += cir(28, 1) + cir(238, 0) + tx(102, 164, 'both the same', M) + tx(312, 164, 'the other is just as bright', { a: 'm', b: 1 }) + tx(312, 16, 'one bulb taken out', { a: 'm', c: S }) + tx(102, 16, 'before', { a: 'm', c: S });
+    return [420, 172, s];
+  };
+
+  F.gravpot = function () {
+    var g = plot({ at: [44, 14, 240, 128], x: [0, 4], y: [-1.6, 0.1], xt: [[1, 'R'], [2, '2R'], [3, '3R']], xl: 'distance from the centre', yl: 'potential' });
+    var s = bx(g.X(0), 14, g.X(1) - g.X(0), 128, 'l5') + g.s + ln(g.X(0), g.Y(0), g.X(4), g.Y(0), S, 1, '4 4') + tx(g.X(4) + 5, g.Y(0) + 4, '0', { c: S });
+    s += g.f(function (x) { return -(3 - x * x) / 2; }, 0, 1, 'c2', 3.4) + g.f(function (x) { return -1 / x; }, 1, 4, 'c1', 3.4);
+    s += tx(g.X(0.5), 32, 'inside', { a: 'm', b: 1, c: 'c2' }) + tx(300, 50, 'outside: −1/r', { b: 1, c: 'c1' }) + tx(300, 66, 'flattens out slowly', { c: S }) + tx(300, 104, 'inside: grows with r^2', { b: 1, c: 'c2' }) + tx(300, 120, 'the shape of a bowl', { c: S });
+    return [430, 176, s];
+  };
+
+  F.hadrons = function () {
+    var q = function (x, y, t, l, c, bar) { return ci(x, y, 17, l, c, 2) + tx(x, y + 5, t, { a: 'm', b: 1, z: 15 }) + (bar ? ln(x - 4.5, y - 9, x + 4.5, y - 9, 'ink', 1.8) : ''); };
+    var s = ci(96, 80, 50, 'fill', S, 1.6) + q(76, 66, 'u', 'l2', 'c2') + q(116, 66, 'u', 'l3', 'c3') + q(96, 102, 'd', 'l1', 'c1') + tx(96, 20, 'baryon: 3 quarks', { a: 'm', b: 1 }) + tx(96, 152, 'the proton', { a: 'm', c: S });
+    s += ov(304, 80, 58, 34, 'fill', S, 1.6) + q(278, 80, 'u', 'l2', 'c2') + q(330, 80, 'd', 'paper', 'c2', 1) + tx(304, 20, 'meson: quark and antiquark', { a: 'm', b: 1, c: 'c2' }) + tx(304, 136, 'the pion, π^+', { a: 'm', c: S }) + tx(304, 152, 'the bar marks the antiquark', { a: 'm', c: S, z: 11.5 });
+    return [420, 160, s];
+  };
+
+  F.tangentaxis = function () {
+    var s = '', b = function (x, ax) { return ci(x, 92, 46, 'l1', 'c1', 2) + ci(x, 92, 2.6, 'ink') + ln(ax, 24, ax, 160, 'c2', 2.4, '7 4'); };
+    s += b(84, 84) + tx(84, 14, 'through the centre', M) + tx(84, 178, '(2/5)mr^2 = 18', { a: 'm', b: 1 });
+    s += b(286, 240) + ln(240, 92, 286, 92, 'ink', 1.8) + tx(263, 86, 'r = 3 m', { a: 'm', z: 12, b: 1 }) + tx(262, 14, 'along the surface', M) + tx(286, 178, '18 + mr^2 = 18 + 45 = 63 kg m^2', { a: 'm', b: 1, c: 'c2' });
+    s += pa('M226 34a14 5 0 1 0 28 0', 'c2', 2) + K.head(254, 32, -Math.PI / 2, 'c2', 7) + pa('M70 34a14 5 0 1 0 28 0', 'c2', 2) + K.head(98, 32, -Math.PI / 2, 'c2', 7) + tx(344, 70, 'farther from') + tx(344, 86, 'the mass:') + tx(344, 102, 'harder to turn');
+    return [430, 186, s];
+  };
+
+  F.sixquarks = function () {
+    var s = '', d = [['up', 'charm', 'top'], ['down', 'strange', 'bottom']], m = [['2.2 MeV', '1,270 MeV', '173,000 MeV'], ['4.7 MeV', '95 MeV', '4,200 MeV']];
+    ['first', 'second', 'third'].forEach(function (t, k) { s += tx(130 + k * 112, 14, t + ' generation', { a: 'm', c: S, z: 11.5 }); });
+    d.forEach(function (r2, i) { s += tx(4, 46 + i * 62, i ? 'charge −1/3' : 'charge +2/3', { z: 11.5, c: S }); r2.forEach(function (t, k) { var x = 80 + k * 112, y = 22 + i * 62; s += bx(x, y, 102, 50, i ? 'l1' : 'l2', i ? 'c1' : 'c2', 1.8, 8) + tx(x + 51, y + 22, t, { a: 'm', b: 1, z: 14 }) + tx(x + 51, y + 39, m[i][k], { a: 'm', z: 11.5 }); }); });
+    s += tx(246, 152, 'top was also called truth, and bottom beauty', { a: 'm', c: S });
+    return [420, 160, s];
+  };
+
+  F.internal = function () {
+    var res = function (x, y, t, c, v) { return bx(x - 26, y - 10, 52, 20, 'paper', c, 2, 3) + tx(x, y + 4.5, t, { a: 'm', b: 1, c: c, z: 12 }); };
+    var s = pa('M60 74V30H340V140H60V84M210 30V140', 'ink', 2) + ln(44, 74, 76, 74, 'ink', 3) + ln(52, 84, 68, 84, 'ink', 3) + tx(36, 84, '8 V', { a: 'e', b: 1 }) + res(130, 30, '2 Ω', 'c5') + tx(130, 58, 'inside the battery', { a: 'm', z: 11.5, c: S });
+    s += '<g>' + bx(184, 76, 52, 20, 'paper', 'c2', 2, 3) + tx(210, 90.5, '1 Ω', { a: 'm', b: 1, c: 'c2', z: 12 }) + bx(314, 76, 52, 20, 'paper', 'c1', 2, 3) + tx(340, 90.5, '2 Ω', { a: 'm', b: 1, c: 'c1', z: 12 }) + '</g>';
+    s += ar(172, 20, 200, 20, 'ink', 2.4) + tx(186, 12, '3 A', { a: 'm', b: 1 }) + ar(222, 104, 222, 130, 'c2', 2.4) + tx(230, 122, '2 A', { b: 1, c: 'c2' }) + ar(352, 104, 352, 130, 'c1', 2.4) + tx(360, 122, '1 A', { b: 1, c: 'c1' });
+    s += tx(210, 166, '8 V ÷ (2 + 2/3) Ω = 3 A, and it splits 2 to 1', M);
+    return [420, 174, s];
+  };
+
+  F.pairprod = function () {
+    var s = pa(wave(16, 176, 84, 9, 20), 'c5', 2.4) + tx(94, 62, 'photon', { a: 'm', b: 1, c: 'c5' }) + tx(94, 112, 'more than 1.022 MeV', { a: 'm', z: 11.5, c: S }) + ci(206, 116, 17, 'l2', 'c2', 2) + tx(206, 121, '+', { a: 'm', b: 1, z: 17, c: 'c2' }) + tx(206, 150, 'nucleus', { a: 'm', c: S });
+    s += pa('M180 84Q250 78 300 34', 'c1', 2.6) + pa('M180 84Q250 90 300 134', 'c2', 2.6) + ci(306, 29, 11, 'l1', 'c1', 2) + tx(306, 33.5, '−', { a: 'm', b: 1, z: 15, c: 'c1' }) + ci(306, 139, 11, 'l2', 'c2', 2) + tx(306, 144, '+', { a: 'm', b: 1, z: 15, c: 'c2' }) + ci(180, 84, 4, 'ink');
+    s += tx(324, 33, 'electron', { b: 1, c: 'c1' }) + tx(324, 143, 'positron', { b: 1, c: 'c2' }) + tx(300, 82, 'light has become') + tx(300, 98, 'matter and antimatter');
+    return [430, 160, s];
+  };
+
+  F.overtone = function () {
+    var s = '', t = function (y, n) { var p = [], q = [], x, W = 230; for (x = 0; x <= W; x += 3) { var h = 17 * Math.sin(n * Math.PI / 2 * x / W); p.push([40 + x, y - h]); q.push([40 + x, y + h]); } return pa('M' + 270 + ' ' + (y - 22) + 'H40V' + (y + 22) + 'H270', 'ink', 2.6) + pa(poly(p), 'c1', 2.4) + pa(poly(q), 'c1', 1.3, 'none', '4 4'); };
+    s += t(38, 1) + t(108, 3) + tx(286, 34, 'fundamental') + tx(286, 50, '1 quarter wave', { c: S }) + tx(286, 104, 'first overtone', { b: 1 }) + tx(286, 120, '3 quarter waves', { c: S });
+    s += tx(30, 112, 'closed', { a: 'm', r: -90, z: 11.5, c: S }) + ar(40, 146, 270, 146, 'ink', 1.6, { both: 1 }) + tx(155, 163, '2 m = (3/4)λ, so λ = 8/3 m', { a: 'm', b: 1 });
+    return [420, 172, s];
+  };
+
+  F.alphagamma = function () {
+    var s = K.level(20, 130, 24, 'c1', 3.4) + tx(75, 16, 'radium-226', { a: 'm', b: 1, c: 'c1' }) + K.level(210, 330, 104, 'c2', 3.4) + tx(336, 108, 'radon-222, excited', { z: 11.5, b: 1, c: 'c2' }) + K.level(210, 330, 144, 'c3', 3.4) + tx(336, 148, 'radon-222', { b: 1, c: 'c3', z: 11.5 });
+    s += ar(110, 26, 226, 100, 'ink', 2.4) + ar(60, 26, 208, 142, S, 1.6, { dash: '5 4' }) + tx(186, 58, 'alpha, 4.6 MeV', { b: 1 }) + tx(56, 118, 'alpha, 4.8 MeV:', { c: S }) + tx(56, 134, 'most of the time', { c: S });
+    s += pa('M270 106q8 5 0 9t0 9t0 9', 'c5', 2.6) + K.head(270, 142, Math.PI / 2, 'c5', 9) + tx(284, 129, 'gamma', { b: 1, c: 'c5' });
+    return [450, 160, s];
+  };
+
+  F.charles0 = function () {
+    var g = plot({ at: [58, 12, 220, 122], x: [0, 400], y: [0, 34], xt: [0, 100, 200, 273], yt: [[0, '0'], [22.4, '22.4']], xl: 'temperature (K)', yl: 'volume (L)', yw: 40 }), f = function (t) { return 22.4 * t / 273; };
+    var s = g.s + g.f(f, 90, 400, 'c1', 3) + g.f(f, 0, 90, 'c1', 3, '6 5') + g.dot(273, 22.4, 'c1', 5) + g.dot(0, 0, 'c2', 6) + tx(g.X(88), g.Y(0) - 6, '0 K: 0 L', { b: 1, c: 'c2', h: 1 });
+    s += tx(302, 48, 'model particles') + tx(302, 64, 'have no size,') + tx(302, 80, 'so nothing is left', { b: 1 }) + tx(302, 112, 'a real gas turns', { c: S }) + tx(302, 128, 'liquid first', { c: S });
+    return [430, 170, s];
+  };
+
+  F.positron = function () {
+    var s = '', k;
+    for (k = 0; k < 6; k++) s += ln(60 + k * 60, 30, 60 + k * 60, 126, 'grid', 1.4) + K.head(60 + k * 60, 84, Math.PI / 2, 'soft', 7);
+    s += bx(30, 16, 360, 13, 'l2', 'c2', 1.6, 2) + bx(30, 127, 360, 13, 'l1', 'c1', 1.6, 2) + tx(46, 26.5, '+  +  +  +  +', { b: 1, c: 'c2' }) + tx(46, 137.5, '−  −  −  −  −', { b: 1, c: 'c1' });
+    s += pa('M36 78H130Q240 78 372 42', 'c1', 3) + K.head(376, 41, -15 * D, 'c1', 10) + pa('M130 78Q240 78 372 114', 'c4', 3) + K.head(376, 115, 15 * D, 'c4', 10);
+    s += tx(276, 46, 'electron, −1', { a: 'e', b: 1, c: 'c1', h: 1 }) + tx(276, 118, 'positron, +1', { a: 'e', b: 1, c: 'c4', h: 1 }) + tx(210, 160, 'same mass, so both bend by the same amount', M);
+    return [420, 168, s];
+  };
+
+  F.refract = function () {
+    var s = bx(0, 84, 450, 92, 'l1') + ln(0, 84, 450, 84, 'c1', 2), k, th1 = 45 * D, th2 = 28 * D, x0 = 210;
+    s += tx(10, 20, 'air: fast', { b: 1 }) + tx(10, 104, 'water: slow', { b: 1, c: 'c1' }) + ln(x0, 10, x0, 170, S, 1.2, '4 4');
+    for (k = -2; k <= 4; k++) { var c = x0 + k * 26, L1 = 70; var ux = Math.cos(th1), uy = -Math.sin(th1); s += ln(c, 84, c + L1 * ux * (k > 1 ? 0.6 : 1), 84 + L1 * uy * (k > 1 ? 0.6 : 1), 'c2', 1.8); }
+    for (k = -2; k <= 4; k++) { var c2 = x0 + k * 26; s += ln(c2, 84, c2 - 70 * Math.cos(th2) * 0.9, 84 + 70 * Math.sin(th2) * 0.9, 'c2', 1.8); }
+    s += ar(x0 - 74, 10, x0, 84, 'ink', 3) + ar(x0, 84, x0 + 88 * Math.sin(th2), 84 + 88 * Math.cos(th2), 'ink', 3);
+    s += tx(12, 140, 'this end slows down', { b: 1 }) + tx(12, 156, 'first: the wave turns', { b: 1 }) + ln(84, 128, 98, 118, 'ink', 1.4) + tx(290, 130, 'the crests are closer') + tx(290, 146, 'together here') + tx(316, 30, 'crests far apart');
+    return [450, 176, s];
+  };
+
+  F.halfsun = function () {
+    var s = '', row = function (y, r, t) { return ci(52, y, r, '#f2b632', 'c5', 2) + ci(310, y, 8, 'c1') + ln(52, y, 300, y, S, 1.2, '4 4') + ar(300, y - 14, 246, y - 14, 'c2', 3) + tx(326, y + 5, t); };
+    s += row(50, 32, 'the Sun today') + row(134, 16, 'half the radius') + tx(274, 28, 'pull', { a: 'm', b: 1, c: 'c2' }) + tx(274, 112, 'the same pull', { a: 'm', b: 1, c: 'c2' }) + tx(176, 68, '1 AU', { a: 'm' }) + tx(176, 152, '1 AU, from the centre', { a: 'm' }) + ci(52, 50, 2.6, 'ink') + ci(52, 134, 2.6, 'ink');
+    return [430, 168, s];
+  };
+
+  F.artery = function () {
+    var s = '', t = function (y, r, p, c, l) { var o = bx(60, y - r, 180, 2 * r, l, null) + ln(60, y - r, 240, y - r, c, 3) + ln(60, y + r, 240, y + r, c, 3), v = [-0.66, -0.33, 0, 0.33, 0.66]; v.forEach(function (q) { o += ar(84, y + q * r, 84 + 110 * (1 - q * q), y + q * r, c, 1.8, { z: 6 }); }); return o; };
+    s += t(48, 32, 1, 'c1', 'l1') + t(128, 16, 1, 'c2', 'l2') + ar(44, 48, 44, 16, 'ink', 1.4) + tx(38, 38, 'r', { a: 'e', i: 1 }) + ar(44, 128, 44, 112, 'ink', 1.4) + tx(38, 126, 'r/2', { a: 'e', i: 1 });
+    s += tx(256, 44, 'pressure P', { b: 1, c: 'c1' }) + bx(256, 52, 8, 10, 'c1') + tx(256, 122, 'pressure 16P', { b: 1, c: 'c2' }) + bx(256, 130, 128, 10, 'c2') + tx(256, 160, '2^4 = 16', { b: 1 }) + tx(312, 160, 'for the same flow', { c: S });
+    return [420, 168, s];
+  };
+
+  F.slit = function () {
+    var s = '', one = function (x, a, t) { var o = bx(x, 14, 6, 62 - a / 2, 'ink') + bx(x, 76 + a / 2, 6, 62 - a / 2, 'ink'), k, w = 300 / a, p = [], y; for (k = 0; k < 4; k++) o += ln(x - 34 + k * 9, 22, x - 34 + k * 9, 130, 'c1', 1.6); for (y = -62; y <= 62; y += 1) { var u = Math.PI * y / w, I = u === 0 ? 1 : Math.pow(Math.sin(u) / u, 2); p.push([x + 92 + 44 * Math.sqrt(I) * 0.9, 76 + y]); }
+      o += ln(x + 92, 14, x + 92, 138, S, 1.6) + pa(poly(p), 'c2', 2.4) + pa('M' + (x + 8) + ' 76L' + (x + 90) + ' ' + (76 - w) + 'M' + (x + 8) + ' 76L' + (x + 90) + ' ' + (76 + w), S, 1.2, 'none', '4 4') + tx(x + 50, 158, t, { a: 'm', b: 1 }); return o; };
+    s += one(48, 22, 'wide slit: narrow band') + one(258, 7, 'narrow slit: wide band');
+    return [420, 166, s];
+  };
+
+  F.mercury = function () {
+    var s = pa('M20 24v116q0 14 14 14h182q14 0 14 -14v-116', 'soft', 2.4) + bx(22, 74, 206, 79, '#aab4bd', null, 0, 12) + ln(22, 74, 228, 74, '#6b7780', 1.6), X = 14;
+    s += bx(40, 74 - 34 * 0.93, 44, 34, 'l1', 'c1', 2, 3) + tx(62, 63, 'water', { a: 'm', z: 11.5, b: 1 }) + bx(103, 74 - 34 * (1 - 7.9 / 13.6), 44, 34, 'l5', 'c5', 2, 3) + tx(125, 82, 'iron', { a: 'm', z: 11.5, b: 1 }) + bx(166, 118, 44, 34, '#f2c94c', 'c5', 2, 3) + tx(188, 140, 'gold', { a: 'm', z: 11.5, b: 1, c: '#13202b' }) + tx(62, 128, 'mercury', { a: 'm', b: 1, c: '#13202b' });
+    [['water', 1, 'c1'], ['iron', 7.9, 'c1'], ['mercury', 13.6, 'soft'], ['gold', 19.3, 'c2']].forEach(function (q, k) { var y = 30 + k * 28; s += tx(302, y + 12, q[0], { a: 'e', b: k === 2 }) + bx(308, y, q[1] * 4.2, 15, q[2], null, 0, 2) + tx(312 + q[1] * 4.2, y + 12, q[1], { b: 1, z: 12 }); });
+    s += tx(338, 156, 'density (g/cm^3)', { a: 'm', z: 11.5, c: S });
+    return [420, 164, s];
+  };
+
+  F.catenary = function () {
+    var a = 34, f = function (x) { return a * (Math.cosh(x / a) - 1); }, p = [], q = [], x, s = '';
+    for (x = -60; x <= 60; x += 3) { p.push([90 + x, 124 - 100 + 96 - 0 - (f(60) - f(x)) + 0]); q.push([310 + x, 26 + f(x)]); }
+    p = p.map(function (t) { return [t[0], 26 + (f(60) - (f(t[0] - 90) > f(60) ? f(60) : f(t[0] - 90)))]; });
+    s += pa(poly(p), 'c1', 3) + many(p.length, function (k) { return k % 2 ? '' : ov(p[k][0], p[k][1], 4, 3, 'paper', 'c1', 1.6); });
+    s += pa(poly(q), 'c2', 9) + ln(230, 26 + f(60) + 2, 390, 26 + f(60) + 2, 'ink', 2) + ci(30, 26, 4, 'ink') + ci(150, 26, 4, 'ink');
+    s += qa(172, 78, 200, 40, 226, 74, 'ink', 2) + tx(190, 104, 'turned over', { a: 'm', c: S }) + tx(90, 152, 'a hanging chain: only pull', { a: 'm' }) + tx(310, 152, 'an arch: only push', { a: 'm', b: 1 });
+    return [420, 162, s];
+  };
+
+  F.halves = function () {
+    var s = '', x = 20, w = 190, k, cs = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'], L = ['1', '1/2', '1/4', '1/8', '', ''];
+    for (k = 0; k < 7; k++) { s += bx(x, 44, w, 44, ['l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l1'][k], cs[k % 6], 1.6) + (L[k] ? tx(x + w / 2, 71, L[k], { a: 'm', b: 1, z: k < 3 ? 16 : 11 }) : ''); x += w; w /= 2; }
+    s += pa('M400 36V96', 'ink', 2.4, 'none', '5 4') + ar(20, 104, 400, 104, 'ink', 1.6, { both: 1 }) + tx(210, 122, 'never past 2', { a: 'm', b: 1 }) + tx(210, 28, '1/R = 1 + 1/2 + 1/4 + 1/8 + ... = 2', { a: 'm', b: 1, z: 14 }) + tx(210, 148, 'so R = 1/2 ohm, less than the smallest resistor', M);
+    return [420, 158, s];
+  };
+
+  F.lever = function () {
+    var x = function (m) { return 40 + m * 48; }, s = ln(x(0), 90, x(7), 90, 'ink', 5) + pa('M' + x(5) + ' 93l-15 28h30z', 'c5', 2, 'l5');
+    s += bx(x(0) - 15, 57, 30, 30, 'l1', 'c1', 2, 3) + tx(x(0), 77, '8', { a: 'm', b: 1, z: 15 }) + bx(x(7) - 23, 41, 46, 46, 'l2', 'c2', 2, 3) + tx(x(7), 70, '20', { a: 'm', b: 1, z: 17 }) + tx(x(0), 48, 'kg', { a: 'm', c: S }) + tx(x(7), 33, 'kg', { a: 'm', c: S });
+    s += ar(x(0), 136, x(5), 136, 'c1', 1.8, { both: 1 }) + ar(x(5), 136, x(7), 136, 'c2', 1.8, { both: 1 }) + tx(x(2.5), 154, '5 m: 8 × 5 = 40', { a: 'm', b: 1, c: 'c1' }) + tx(x(6), 154, '2 m: 20 × 2 = 40', { a: 'm', b: 1, c: 'c2' });
+    return [430, 164, s];
+  };
+
+  F.wirefield = function () {
+    var s = '', k, x = 118, y = 88;
+    [26, 48, 72].forEach(function (r2, i) { s += ci(x, y, r2, 'none', 'c1', 2.6 - i * 0.6); [40, 160, 280].forEach(function (a) { var t = a * D; s += K.head(x + r2 * Math.cos(t) - 3 * Math.sin(t), y - r2 * Math.sin(t) - 3 * Math.cos(t), -t - Math.PI / 2, 'c1', 10); }); });
+    s += ci(x, y, 11, 'paper', 'c2', 2.6) + ci(x, y, 4, 'c2') + tx(222, 40, 'the dot is the tip of an arrow:', {}) + tx(222, 56, 'current toward you', { b: 1, c: 'c2' }) + tx(222, 92, 'the field circles the wire,', {}) + tx(222, 108, 'counter-clockwise', { b: 1, c: 'c1' }) + tx(222, 140, 'right thumb toward you:', { c: S }) + tx(222, 156, 'watch the fingers', { c: S });
+    return [420, 176, s];
+  };
+
+  F.viscosity = function () {
+    var s = bx(40, 24, 220, 12, 'c2', null, 0, 2) + bx(40, 132, 220, 12, 'soft', null, 0, 2) + bx(40, 36, 220, 96, 'l1'), k;
+    for (k = 0; k < 6; k++) { var y = 44 + k * 16, L = 104 * (1 - k / 5.6); s += ln(40, y + 8, 260, y + 8, 'grid', 1) + ar(80, y, 80 + L, y, 'c1', 2.2); }
+    s += ar(264, 30, 304, 30, 'c2', 3) + tx(280, 18, 'pull the top plate', { b: 1, c: 'c2' }) + tx(280, 70, 'each layer drags on') + tx(280, 86, 'the one below it') + tx(280, 122, 'motion turns into', { c: S }) + tx(280, 138, 'heat', { c: S }) + tx(150, 162, 'the bottom layer stands still', { a: 'm', c: S });
+    return [420, 170, s];
+  };
 })(Figs.F, Figs.k);

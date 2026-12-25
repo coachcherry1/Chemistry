@@ -24,14 +24,14 @@ var Judge = (function () {
   /* words that name the kind of thing, and change nothing when they are added to a right answer or left out of it */
   var KIND = set('law principle effect process phase stage type kind group region zone layer reaction ion atom particle decay ' +
     'radiation cell force gene valve state form element gas compound molecule bond planet era period epoch belt wave ray organ ' +
-    'current wind star galaxy angle number value constant method enzyme protein hormone order structure material rock mineral ' +
+    'current wind star galaxy angle number value constant method enzyme protein hormone order structure shape geometry material rock mineral ' +
     'species isotope speciation limit term step unit units rule theorem stage tissue tube muscle bone sea ocean eclipse equation');
 
   function set(s) { var o = {}; s.split(' ').forEach(function (w) { o[w] = 1; }); return o; }
 
   var GREEK = { 'α': 'alpha', 'β': 'beta', 'γ': 'gamma', 'δ': 'delta', 'Δ': 'delta', 'λ': 'lambda', 'Λ': 'lambda', 'π': 'pi', 'σ': 'sigma', 'Ω': 'ohm', 'ω': 'omega', 'µ': 'mu', 'μ': 'mu' };
   /* British spellings, and a few letters that change nothing */
-  var SPELL = [[/sulph/g, 'sulf'], [/our\b/g, 'or'], [/grey/g, 'gray'], [/centre/g, 'center'], [/metre/g, 'meter'], [/litre/g, 'liter'],
+  var SPELL = [[/sulph/g, 'sulf'], [/([a-z]{2})our\b/g, '$1or'], [/grey/g, 'gray'], [/centre/g, 'center'], [/metre/g, 'meter'], [/litre/g, 'liter'],
     [/aluminium/g, 'aluminum'], [/haem/g, 'hem'], [/oestr/g, 'estr'], [/oeso/g, 'eso'], [/foet/g, 'fet'], [/isation/g, 'ization'],
     [/yse\b/g, 'yze'], [/mould/g, 'mold'], [/\bdisc/g, 'disk'], [/defence/g, 'defense'], [/palaeo/g, 'paleo'], [/archaea/g, 'archea'],
     [/anaem/g, 'anem'], [/leuco/g, 'leuko'], [/oe(?=d|c)/g, 'e'], [/programme/g, 'program']];
@@ -271,7 +271,7 @@ var Judge = (function () {
     s = s.replace(/½/g, ' 1/2').replace(/⅓/g, ' 1/3').replace(/⅔/g, ' 2/3').replace(/¼/g, ' 1/4').replace(/¾/g, ' 3/4').replace(/⅕/g, ' 1/5')
       .replace(/[−–\u2014]/g, '-').replace(/[×·∙⋅]/g, '*').replace(/÷/g, '/').replace(/\u2044/g, '/').replace(/π/g, ' pi ')
       .replace(/√/g, ' sqrt ').replace(/≈|~/g, '').replace(/[{[]/g, '(').replace(/[}\]]/g, ')').replace(/\u00a0/g, ' ');
-    s = s.replace(/\bthe\s+(?=(square\s*)?root|answer)/gi, '').replace(/\b(square\s*root|root|radical)(\s+of)?\b/gi, ' sqrt ')
+    s = s.replace(/(\d)\s+out\s+of\s+(?=\d)/gi, '$1/').replace(/\bthe\s+(?=(square\s*)?root|answer)/gi, '').replace(/\b(square\s*root|root|radical)(\s+of)?\b/gi, ' sqrt ')
       .replace(/\b(negative|minus)\s+/gi, '-').replace(/\b(divided by|over)\b/gi, '/');
     if (isNumber) {
       s = spellNumbers(s);

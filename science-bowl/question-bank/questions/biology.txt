@@ -842,7 +842,7 @@ Z a neuron at rest
 F restpump :: At rest the gates are shut and the pump keeps running.
 
 @ 15.13.5T Cell cycle control
-A G_{0} = G0 = G zero = G naught = G-zero = G-naught = G nought = G0 phase = quiescence
+A G_{0} = G0 = G zero = G not = G naught = G-zero = G-naught = G nought = G0 phase = quiescence
 - S = S phase = synthesis :: S phase is where a cell goes when it passes the checkpoint. There it copies its DNA.
 - G2 = G two = G2 phase :: G2 comes after the DNA has been copied. This cell has not got that far.
 - apoptosis = programmed cell death :: A badly damaged cell may be sent to die, but the question asks for a resting state.
@@ -866,7 +866,7 @@ Z X-shaped structure
 F crossing :: Where the two chromosomes swapped pieces, they still hang together: that point is a chiasma.
 
 @ 14.8.14T Inheritance
-N 50 {100*(1/4+1/4)} u: percent = % also: 0.5 = 1/2
+N 50 {100*(1/4+1/4)} u: percent = % also: 0.5 = 1/2 w: half = one half = half of them = a half
 - 25 {100*1/4} :: That counts one kind only. Both AA and aa breed true.
 - 75 {100*3/4} :: That is how many show the dominant colour. Two thirds of those are Aa, and Aa does not breed true.
 - 100 {100} :: That would need a true-breeding parent. This plant carries two different alleles.

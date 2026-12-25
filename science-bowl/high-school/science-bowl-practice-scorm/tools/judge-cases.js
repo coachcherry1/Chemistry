@@ -301,4 +301,438 @@ module.exports = `
 16.4.6T|NADPH|right
 16.4.6T|NADH|wrong
 12.5.5B|x|wrong
+17.10.6T|hypothalmus|right
+17.10.6T|the hypothalamus|right
+17.10.6T|thalamus|wrong
+17.10.6B|ektoderm|right
+17.10.6B|endoderm|wrong
+12.10.2T|two|right
+12.10.2T|2|right
+12.10.2T|3|wrong
+12.5.22T|plasmid|right
+12.5.22T|plasmid DNA|right
+12.5.22B|islets of langerhans|right
+12.5.22B|islet cells|right
+12.5.22B|beta cells|right
+16.4.9T|microtubule|right
+16.4.9T|microfilaments|wrong
+15.9.22T|nematodes|right
+15.9.22T|roundworms|right
+15.9.22T|annelida|wrong
+17.13.9T|negative gravitropism|right
+17.13.9T|geotropism|right
+17.13.9T|phototropism|wrong
+17.13.9B|tripsin|right
+17.13.9B|trypsinogen|wrong
+15.5.17T|dopamene|right
+15.5.17T|serotonin|wrong
+15.5.17B|3/16|right
+15.5.17B|3 out of 16|right
+15.5.17B|three sixteenths|right
+15.5.17B|9/16|wrong
+15.5.8T|sleeping sickness|right
+15.5.8T|african sleeping sickness|right
+15.5.8T|trypanosomiasis|right
+15.5.8T|malaria|wrong
+15.13.23T|Ca2+|right
+15.13.23T|calcium ions|right
+15.13.23T|sodium|wrong
+12.8.6B|fovea centralis|right
+12.8.6B|the fovia|right
+12.8.6B|macula|wrong
+13.1.7T|cartilidge|right
+13.1.7T|bone|wrong
+13.1.7B|zylem|right
+13.1.7B|phloem|wrong
+12.8.11B|decarboxilation|right
+12.8.11B|oxidation|form
+15.4.16T|denature|right
+15.4.16T|denaturing|right
+15.4.16B|batesian mimicry|right
+15.4.16B|batsian|right
+15.4.16B|mullerian|wrong
+15.10.6T|carrying capacity|right
+15.10.6T|K|form
+12.17.13T|guanosine|right
+12.17.13T|G|right
+12.17.13T|adenine|wrong
+15.13.5T|G0|right
+15.13.5T|G not|right
+15.13.5T|G2|wrong
+15.13.5B|chiasmata|right
+15.13.5B|kiasma|close
+15.13.5B|centromere|wrong
+14.8.14T|50%|right
+14.8.14T|half|right
+14.8.14T|25|wrong
+12.12.12T|H+|right
+12.12.12T|hydrogen ions|right
+12.12.12T|electrons|wrong
+12.12.12B|microgleal cells|right
+12.12.12B|astrocytes|wrong
+12.9.8T|kitin|close
+12.9.8T|cellulose|wrong
+16.10.14T|billirubin|right
+16.10.14T|bile|wrong
+12.14.9T|crisper|right
+12.14.9T|CRISPR-Cas9|right
+15.5.14B|dehydrogination|right
+15.5.14B|hydrogenation|wrong
+16.5.8T|boxite|right
+16.5.8T|hematite|wrong
+14.8.21T|70|right
+14.8.21T|70 g|right
+14.8.21T|70.0|right
+14.8.21T|10|wrong
+14.8.21B|sp3|right
+14.8.21B|sp^3|right
+14.8.21B|sp cubed|right
+14.8.21B|sp2|wrong
+15.9.8T|unsaturated hydrocarbon|right
+15.9.8T|saturated|wrong
+15.9.8T|alkene|wrong
+15.10.21B|18|right
+15.10.21B|9|wrong
+14.9.13T|6|right
+14.9.13T|4|wrong
+14.9.13B|N2H4|right
+14.9.13B|hydrazene|right
+14.9.13B|chloramine|wrong
+16.2.14T|3|right
+16.2.14T|1.5|wrong
+16.2.14B|4/3|right
+16.2.14B|1.33|form
+16.2.14B|2/3|wrong
+15.1.1T|candella|right
+15.1.1T|lumen|wrong
+15.1.1B|allotrope|right
+15.1.1B|isomers|wrong
+15.1.1B|isotopes|wrong
+17.10.13T|hunds rule|right
+17.10.13T|Hund|right
+17.10.13T|aufbau principle|wrong
+13.2.7B|0.4|right
+13.2.7B|0.40%|right
+13.2.7B|0.004|wrong
+16.6.7T|ethyl alcohol|right
+16.6.7T|CH3CH2OH|right
+16.6.7T|methanol|wrong
+16.6.7B|butan-2-ol|right
+16.6.7B|2-butanol|right
+16.6.7B|1-butanol|wrong
+12.10.1B|5|right
+12.10.1B|6|wrong
+12.8.2T|tetrahedral shape|right
+12.8.2T|tetrahedron|right
+12.8.2T|square planar|wrong
+12.8.2B|NH4+ and Cl-|right
+12.8.2B|calcium|wrong
+12.8.16T|Ge|right
+12.8.16T|germainium|right
+12.8.16T|gallium|wrong
+14.13.20T|diels alder|right
+14.13.20T|Diels-Alder cycloaddition|right
+14.13.20T|cycloaddition|wrong
+16.5.2T|see-saw|right
+16.5.2T|tetrahedral|wrong
+16.5.2T|trigonal bipyramidal|wrong
+16.5.2B|Al(OH)4-|right
+16.5.2B|Al(OH)4^-|right
+16.5.2B|Al(OH)3|wrong
+15.16.22T|bcc|right
+15.16.22T|body centred cubic|right
+15.16.22T|face centered cubic|wrong
+15.16.22T|fcc|wrong
+13.1.23T|80|right
+13.1.23T|-80|wrong
+13.1.23B|sodium hypochlorate|wrong
+13.1.23B|sodium chlorite|wrong
+13.1.23B|bleach|wrong
+14.9.10T|polarisation|right
+14.9.10T|the polarization of the light|right
+14.9.10T|frequency|wrong
+14.13.11T|1|right
+14.13.11T|first power|right
+14.13.11T|2|wrong
+14.13.11B|141|right
+14.13.11B|141 hertz|right
+14.13.11B|140|wrong
+14.13.11B|70.7|wrong
+16.9.14B|H-1|right
+16.9.14B|protium|right
+16.9.14B|hydrogen|form
+16.9.14B|deuterium|wrong
+16.9.14B|iron-56|wrong
+13.3.9B|300 joules|right
+13.3.9B|600|wrong
+13.1.6T|19.6|right
+13.1.6T|20|wrong
+13.1.6B|0.096|right
+13.1.6B|9.6 cm|form
+13.1.6B|0.06|wrong
+15.9.20T|1.7|right
+15.9.20T|1.73|form
+15.9.20T|0.87|wrong
+15.9.20B|1/8|right
+15.9.20B|0.125|right
+15.9.20B|1/9|wrong
+14.14.4T|1|right
+14.14.4T|it stays the same|right
+14.14.4T|2|wrong
+14.14.4B|20|right
+14.14.4B|4|wrong
+13.16.21T|meson|right
+13.16.21T|baryon|wrong
+13.16.21B|63|right
+13.16.21B|18|wrong
+14.8.15T|1.96|right
+14.8.15T|2|wrong
+14.8.15B|33.6|right
+14.8.15B|33.6 km/s|right
+14.9.6T|quarks|right
+14.9.6T|leptons|wrong
+14.9.6B|2|right
+14.9.6B|2 amps|right
+14.9.6B|3|wrong
+15.15.4T|pair creation|right
+15.15.4T|pair formation|right
+15.15.4T|annihilation|wrong
+15.15.4B|8/3|right
+15.15.4B|2.67|form
+15.15.4B|4|wrong
+14.12.9B|11.25|right
+14.12.9B|11.3|form
+14.12.9B|7.5|wrong
+16.3.7T|0|right
+16.3.7T|zero liters|right
+16.3.7T|0.08|wrong
+17.2.14B|4|right
+17.2.14B|T^4|right
+17.2.14B|2|wrong
+14.11.13T|16P|right
+14.11.13T|16|right
+14.11.13T|sixteen times|right
+14.11.13T|4P|wrong
+16.10.1T|catenery|right
+16.10.1T|parabola|wrong
+16.10.1B|1/2|right
+16.10.1B|0.5|right
+16.10.1B|2|wrong
+14.12.22T|positron|right
+14.12.22T|anti-electron|right
+14.12.22T|protons|wrong
+14.12.22B|5k|right
+14.12.22B|-5k|wrong
+14.12.22B|5|form
+15.12.5B|1705|right
+15.12.5B|1,705|right
+17.2.1T|-1/3|right
+17.2.1T|negative one third|right
+17.2.1T|1/3|wrong
+17.2.1T|-3|wrong
+17.2.1B|86|right
+17.2.1B|47|wrong
+13.3.19T|(-7,4)|right
+13.3.19T|-7, 4|right
+13.3.19T|(4,-7)|wrong
+13.3.19T|(7,-8)|wrong
+13.3.19B|5/2|right
+13.3.19B|2.5|right
+13.3.19B|7|wrong
+15.16.11T|4|right
+15.16.11B|7805|right
+16.5.11T|15|right
+16.5.11B|root 14|right
+16.5.11B|√14|right
+16.5.11B|3.74|form
+16.5.11B|14|wrong
+15.16.19T|13|right
+15.16.19T|12|wrong
+15.16.19B|636|right
+16.5.17T|91|right
+16.5.17B|18|right
+14.10.8T|16/5|right
+14.10.8T|3.2|right
+14.10.8B|5/27|right
+14.10.8B|1/6|wrong
+12.8.1T|100|right
+12.8.1B|16|right
+13.2.13T|12|right
+13.2.13T|0.2|wrong
+13.2.13T|0.2 hours|form
+13.2.13B|-√3|right
+13.2.13B|negative square root of 3|right
+13.2.13B|-sqrt(3)|right
+13.2.13B|√3|wrong
+17.9.2T|462|right
+17.9.2B|0.028|right
+17.9.2B|2.8%|right
+17.6.6T|9|right
+17.6.6B|84|right
+16.2.17T|19|right
+16.2.17T|18|wrong
+16.2.17B|17/52|right
+16.3.18B|16|right
+17.7.15B|11/14|right
+13.2.10B|pi/6|right
+13.2.10B|pi over 6|right
+13.2.10B|1/6 pi|form
+13.2.10B|1/6|wrong
+17.4.2T|(-3,-5)|right
+17.4.2T|(3,5)|wrong
+17.4.2B|49/12|right
+13.5.17T|27|right
+13.5.17T|20|wrong
+13.5.17B|9|right
+15.11.8T|64|right
+15.11.8B|-64|right
+15.11.8B|64|wrong
+14.13.22T|y=-2x-7|right
+14.13.22T|-2x-7|right
+14.13.22T|y=2x+7|wrong
+14.13.22B|36|right
+13.6.17T|1800|right
+13.6.17B|46|right
+15.16.6T|3/2|right
+15.16.6T|1.5|right
+15.16.6T|2/3|wrong
+15.16.6B|19/3|right
+12.12.10B|125|right
+12.12.10B|5|wrong
+14.9.1T|1/6|right
+14.9.1B|2|right
+14.10.5B|13 and 17|right
+14.10.5B|17, 13|right
+15.8.21B|mantle and crust|right
+15.8.21B|crust and core|wrong
+17.1.3B|laminar flow|right
+17.1.3B|turbulent|wrong
+17.1.3B|lamanar|right
+16.8.6B|21|right
+12.12.20T|first quarter moon|right
+12.12.20T|third quarter|wrong
+12.12.20B|1/2|right
+12.12.20B|2|wrong
+13.16.4T|trojan asteroids|right
+13.16.4T|moons|wrong
+13.16.4B|sun spots|right
+13.16.4B|sunspots|right
+13.16.4B|solar flares|wrong
+12.3.23T|flowing artesian wells|right
+12.3.23T|artesian well|form
+12.3.23B|nonconformity|wrong
+12.3.23B|disconformaty|right
+12.3.23B|unconformity|form
+13.15.19T|Mg|right
+13.15.19T|calcium|wrong
+13.15.19B|glaciers|right
+13.15.19B|ice|right
+13.15.19B|river|wrong
+16.3.4T|six|right
+16.3.4T|hexagon|right
+15.17.2T|radio waves|right
+15.17.2T|microwave|wrong
+17.10.2T|neptune|right
+17.10.2T|uranus|wrong
+17.10.2B|chromatic abberation|right
+17.10.2B|spherical aberration|wrong
+17.2.11T|doppler shift|right
+17.2.11T|dopler effect|right
+17.2.11T|redshift|wrong
+13.6.8B|ionosphere|wrong
+13.6.8B|thermosphere|right
+13.6.8B|stratosphere|wrong
+16.8.12T|full and new|right
+16.8.12T|new moon and full moon|right
+16.8.12T|first quarter and third quarter|wrong
+12.3.17B|CNO|right
+12.3.17B|carbon nitrogen oxygen cycle|right
+12.3.17B|proton-proton chain|wrong
+17.9.12T|the water table|right
+17.9.12T|aquifer|wrong
+13.17.18T|io|right
+13.17.18T|europa|wrong
+12.5.15T|the mantle|right
+12.5.15T|outer core|wrong
+12.1.9T|hydrogen fuel cell|right
+12.1.9T|battery|wrong
+12.1.9B|inflation|right
+12.1.9B|big bang|close
+14.8.3T|antibiotic|right
+14.8.3T|antibodies|wrong
+14.8.3T|drugs|form
+14.8.3B|epicentre|right
+14.8.3B|focus|wrong
+16.3.17T|antibodies|right
+16.3.17T|immunoglobins|right
+16.3.17T|antigens|wrong
+16.3.17B|born oppenheimer|right
+16.3.17B|Born-Openheimer|right
+16.1.7T|sp2|right
+16.1.7T|sp3|wrong
+16.1.7B|CH4|right
+16.1.7B|ethane|wrong
+16.5.10B|graphine|close
+16.5.10B|graphite|wrong
+15.16.15T|lambda|right
+15.16.15T|Λ|right
+15.16.15T|hubble constant|wrong
+15.16.15B|10|right
+15.16.15B|ten|right
+15.16.15B|60|wrong
+13.2.9T|histone proteins|right
+13.2.9T|nucleosomes|wrong
+13.3.15T|1|right
+13.3.15T|1:1|right
+13.3.15T|equal|right
+13.1.9T|irridium|right
+13.1.9T|Ir|right
+13.1.9T|platinum|wrong
+13.1.9B|heterogenous|right
+13.1.9B|homogeneous|wrong
+13.15.18T|antartic circumpolar current|right
+13.15.18T|gulf stream|wrong
+13.15.18B|K|right
+13.15.18B|calcium|wrong
+17.12.15T|meisner effect|right
+17.12.15T|meissner|right
+17.1.10T|platinum|right
+17.1.10T|palladium|wrong
+17.1.10T|gold|wrong
+15.4.13B|uncertainty|right
+15.4.13B|heisenburg uncertainty principle|right
+15.4.13B|pauli exclusion principle|wrong
+13.17.15B|carbonic anhydrase|right
+13.17.15B|carbonic anhydrace|right
+13.17.15B|catalase|wrong
+15.17.10T|t-cells|right
+15.17.10T|T lymphocytes|right
+15.17.10T|B cells|wrong
+15.14.6T|H2O|right
+15.14.6T|carbon dioxide|wrong
+14.14.15T|gluon|right
+14.14.15T|leptons|wrong
+14.14.15B|3|right
+14.14.15B|2|wrong
+13.16.6B|electron|right
+13.16.6B|protons|wrong
+16.3.11T|methylation|right
+16.3.11T|acetylation|wrong
+16.3.11B|glue ball|right
+16.3.11B|meson|wrong
+14.10.10B|exciton|right
+14.10.10B|excitron|right
+14.10.10B|phonons|wrong
+17.3.14B|4+|right
+17.3.14B|4|right
+17.3.14B|2|wrong
+15.3.10B|sigma|right
+15.3.10B|pi|wrong
+15.15.6T|cloud condensation nuclei|right
+15.15.6T|aerosols|wrong
+15.15.6T|condensation nucleus|right
+15.15.6B|higgs|right
+15.15.6B|god particle|close
+17.2.18B|H2|right
+17.2.18B|oxygen|wrong
 `.trim().split('\n').map((l) => l.split('|'));
