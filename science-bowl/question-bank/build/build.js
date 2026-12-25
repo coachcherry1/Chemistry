@@ -46,6 +46,8 @@ function guides(s) {
   const say = [];
   const out = s.replace(/\s*\[([^\]]+)\]/g, (m, g, at, all) => {
     if (/_\{/.test(g)) return m; /* a complex ion, [Cu(CN)_{4}], not a guide */
+    if (/^(He|Ne|Ar|Kr|Xe|Rn)$/.test(g)) return m; /* a noble gas core, [Ar] 3d^{6}, not a guide */
+    if (/short pause/.test(g)) return ''; /* a whole configuration spelled out: text.js reads those */
     const before = all.slice(0, at).replace(/\[[^\]]+\]/g, '');
     let w = /(\S+)$/.exec(before)[1].replace(/^["(]+|[,.;:?!)"]+$/g, '');
     if (w === 'I') w = /(\S+ \S+)$/.exec(before)[1];
@@ -93,7 +95,7 @@ function unplain(s) {
   return s.trim().replace(/\s+/g, ' ').replace(/ᵗʰ/g, '^{th}')
     .replace(new RegExp('[' + SUB + ']+', 'g'), (m) => '_{' + back(SUB)(m) + '}')
     .replace(new RegExp('[' + SUP + ']+', 'g'), (m) => '^{' + back(SUP)(m) + '}')
-    .replace(/_([a-z]{2,})/g, '_{$1}');
+    .replace(/_([a-z]{2,})/g, '_{$1}').replace(/([_^])\(([^()]+)\)/g, '$1{$2}');
 }
 function edit(e) {
   const ch = EDITS[e.key];
@@ -229,7 +231,7 @@ function compile(e) {
       const vars = / vars: (.+)$/.exec(body);
       if (vars) { j.vars = vars[1].split(' '); body = body.slice(0, vars.index); }
       j.parts = body.split(' ; ').map((p) => (/\{/.test(p) ? number(p, e.at) : { t: 'w', ok: forms(p) }));
-    } else if (L.E) { j.t = 'e'; const m = /^(?:(\w) = )?(.+)$/.exec(L.E); if (m[1]) j.pre = m[1]; j.x = m[2]; it.ans = T.html(L.E); it.ansSay = T.say(L.E.replace(/([+-])/g, ' $1 ').replace(/^ - /, '-')); }
+    } else if (L.E) { j.t = 'e'; if (/ bare$/.test(L.E)) { j.bare = 1; L.E = L.E.replace(/ bare$/, ''); } const m = /^(?:(\w) = )?(.+)$/.exec(L.E); if (m[1]) j.pre = m[1]; j.x = m[2]; it.ans = T.html(L.E); it.ansSay = T.say(L.E.replace(/([+-])/g, ' $1 ').replace(/^ - /, '-')); }
     else fail(e.at + ' ' + e.key + ' has no answer line');
 
     const unit = (n) => (n.u && !/^(ohm|percent|times)$/.test(n.u[0]) ? ' ' + n.u[0] : n.u && n.u[0] === 'ohm' ? (n.v === 1 ? ' ohm' : ' ohms') : '');
@@ -246,7 +248,7 @@ function compile(e) {
     const push = (txt) => { it.fb.push(T.html(txt)); (it.fbSrc = it.fbSrc || []).push(txt); return it.fb.length - 1; };
     j.no = no.map(pair).map(([lhs, txt, at]) => {
       const i = push(txt);
-      if (/\{/.test(lhs)) { const n = number(lhs, at); return { n: n.v, l: n.l, calc: n.calc, fb: i }; }
+      if (/\{/.test(lhs)) { const n = number(lhs, at); const e = { n: n.v, l: n.l, calc: n.calc, fb: i }; if (n.w) e.w = n.w; return e; }
       if (j.t === 'e') return { x: forms(lhs), fb: i };
       return { w: forms(lhs), fb: i };
     });
@@ -285,7 +287,7 @@ function compile(e) {
 }
 
 /* how a voice says a unit; the ones that are not here are said by their longest name of one word */
-const UNIT = { 'm/s': 'meters per second', 'm/s^2': 'meters per second squared', 'W/m^2': 'watts per square meter', 'kJ/mol': 'kilojoules per mole', 'kg m/s': 'kilogram meters per second', 'kg m^2': 'kilogram meters squared',
+const UNIT = { 'km/s^2': 'kilometers per second squared', 'm/s': 'meters per second', 'm/s^2': 'meters per second squared', 'W/m^2': 'watts per square meter', 'kJ/mol': 'kilojoules per mole', 'kg m/s': 'kilogram meters per second', 'kg m^2': 'kilogram meters squared',
   mpg: 'miles per gallon', AU: 'astronomical units', microfarads: 'microfarads', ohm: 'ohms', percent: 'percent' };
 function unitSay(u, v) {
   if (u[0] === 'ohm' && v <= 1) return 'ohm';

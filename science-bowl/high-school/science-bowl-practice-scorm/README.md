@@ -1,15 +1,15 @@
 # Science Bowl Practice (high school, SCORM 1.2)
 
 Toss-ups and bonuses for the National Science Bowl's six categories, read aloud, with feedback on wrong answers: what the answer the
-student gave really is, a clue, a second try, and why the right answer is right. 900 questions, 150 in each category, from the U.S.
+student gave really is, a clue, a second try, and why the right answer is right. 1,200 questions, 200 in each category, from the U.S.
 Department of Energy's sample questions of 2018 to 2022 (public domain); the feedback and the pictures were written for this activity.
 
 **Web version (GitHub Pages):**
 https://coachcherry1.github.io/Chemistry/science-bowl/high-school/science-bowl-practice-scorm/src/index.html
 
-**Schoology:** upload `dist/science-bowl-practice-v4.zip` as a SCORM package. It is marked completed after the first full set and reports the
-best set's first-try percent (0 to 100, no mastery score). Students can come back for as many sets as they like; 900 questions are 90 sets of 10.
-A package already posted can be replaced by this one: the saves of v1, v2 and v3 still open, and the new questions join the old ones.
+**Schoology:** upload `dist/science-bowl-practice-v5.zip` as a SCORM package. It is marked completed after the first full set and reports the
+best set's first-try percent (0 to 100, no mastery score). Students can come back for as many sets as they like; 1,200 questions are 120 sets of 10.
+A package already posted can be replaced by this one: the saves of v1 to v4 still open, and the new questions join the old ones.
 
 **Check the voice first.** The reading uses the voice built into the browser, so nothing is sent anywhere. It has not been heard on a
 school Chromebook inside Schoology yet: play one question there before assigning it. With no voice the words appear at reading pace
@@ -32,7 +32,7 @@ and the clocks still work. On an iPhone, silent mode (the ringer off) silences t
 
 ## Short answers
 
-239 questions are multiple choice; the other 661 are answered as in a round. `judge.js` reads a typed answer the way a moderator hears a spoken one:
+334 questions are multiple choice; the other 866 are answered as in a round. `judge.js` reads a typed answer the way a moderator hears a spoken one:
 
 - **Terms:** capitals, plurals, hyphens and small misspellings are forgiven. A misspelling that is another real word is not
   (mitosis for meiosis, nitrate for nitrite). A last name is enough for a law.
@@ -47,7 +47,7 @@ and the clocks still work. On an iPhone, silent mode (the ringer off) silences t
 
 A missed question comes back four questions later (not counted), in the next set, and three sets after it is right. Questions waiting for
 review fill at most half of a set. New questions are not repeated until a category is used up. The save holds this in at most about
-2,000 of Schoology's 4,096 characters, even with every question waiting for review.
+2,300 of Schoology's 4,096 characters, even with every question waiting for review.
 
 Schoology records one interaction per counted question: its number (SB-17-1-1T-set3), what the student answered, the official answer, right or wrong.
 

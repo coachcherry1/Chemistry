@@ -1513,3 +1513,519 @@ Y After random steps the average displacement is zero, but the average of its sq
 S $\langle x^2 \rangle = 2Dt$
 Z result in a straight line
 F randomwalk :: Each path wanders. The average of the square rises in a straight line.
+
+@ 15.6.10T Units
+A calorie = calories = small calorie = gram calorie = cal = gram-calorie
+- kilocalorie = kcal = kilocalories = food calorie = large calorie = kilogram calorie :: That is a thousand times more: it warms a whole kilogram of water by one degree. It is the one on food labels.
+- joule = joules = J = kilojoule = kJ :: A joule is defined by work, a force of one newton over one meter. It takes 4.184 joules to warm the gram of water.
+- BTU = British thermal unit = therm = watt = erg :: The BTU warms a pound of water by one degree Fahrenheit.
+- specific heat = heat capacity = degree = kelvin = specific heat capacity :: That is a property of the water, not a unit of heat.
+C Food labels use a unit of the same name, but they count thousands of these.
+Y The unit made the numbers for water easy: one gram, one degree, one unit of heat. Today it is defined by the joule. The Calorie on a food label is a kilocalorie, or 1,000 of these.
+S $1\ \text{cal} = 4.184\ \text{J}$
+Z raise the temperature of one gram of water
+F calorie :: One gram, one degree, 4.184 joules.
+
+@ 15.6.10B Precipitation
+W Strontium is in group 2 below calcium. Its sulfate hardly dissolves, like barium sulfate.
+Y Lead(II) is one of the exceptions. White lead sulfate forms on the plates of a car battery.
+Z Mercury(I) is one of the exceptions, with sulfate as with chloride.
+C Most sulfates dissolve. The exceptions are those of strontium, barium, lead and mercury(I). Calcium sulfate dissolves only a little.
+Y Zinc sulfate dissolves very well, more than 50 grams in 100 milliliters of water. The other three are on the list of exceptions, and less than a tenth of a gram dissolves.
+Z most soluble in water
+F sulfates :: Grams that dissolve in 100 mL of water at room temperature.
+
+@ 13.6.18T Naming ions
+A iron(III) periodate = ferric periodate = iron III periodate = iron 3 periodate = iron (III) periodate = iron(III) metaperiodate = iron three periodate
+? iron periodate :: Iron has more than one charge. Which one is it here?
+- iron(II) periodate = ferrous periodate = iron II periodate = iron(IV) periodate :: Three periodates with a charge of 1- each need an iron with a charge of 3+.
+- iron(III) iodate = ferric iodate = iron III iodate = iron iodate = iron(III) iodite = iron(III) hypoiodite :: Iodate is IO_3^-. This ion has one more oxygen.
+- iron(III) iodide = ferric iodide = iron iodide = iron(III) iodide tetroxide :: Iodide has no oxygen.
+- iron triperiodate = iron tri periodate = iron(III) triperiodate :: Prefixes are for compounds of nonmetals. In a salt the charge of the metal tells how many ions there are.
+- iron(III) perchlorate = ferric perchlorate = iron(III) permanganate :: That is another ion with four oxygens. This one has iodine.
+C Think of chlorate and perchlorate: ClO_3^- and ClO_4^-. Iodine works the same way.
+Y IO_4^- has one more oxygen than iodate, so it is periodate, just as ClO_4^- is perchlorate. Three of them carry a charge of 3-, so the iron is 3+.
+S $x + 3(-1) = 0 \to x = +3$
+Z name of the ionic salt
+
+@ 13.6.18B Precipitation
+1 Zinc sulfate is not on the list of exceptions, so it dissolves.
+2 Aluminum sulfate dissolves well. Water plants use it to make the dirt clump together and sink.
+3 Iron(III) sulfate dissolves too, and it gives a yellow, acidic solution.
+C Most sulfates dissolve. The exceptions are strontium, barium, lead and mercury(I), and calcium in part. Is any of the three one of those?
+Y Learn the exceptions, because everything else dissolves. None of the three metals is on the list.
+Z sulfate salts that are soluble in water
+
+@ 12.17.16T Solids
+X Table salt is ionic. The water molecules pull its ions apart. Toluene cannot.
+Y Acetic acid makes hydrogen bonds with water and mixes with it in any amount.
+Z Sodium methoxide is ionic. It dissolves in water and reacts with it, and toluene cannot pull its ions apart.
+C Toluene is a nonpolar liquid. Which of the four is nonpolar?
+Y Like dissolves like. The four polar bonds of carbon tetrachloride point to the corners of a tetrahedron and cancel, so the molecule is nonpolar. In water it sinks to the bottom as a separate layer.
+Z more soluble in toluene than in water
+F likelike :: Carbon tetrachloride under water, and mixed with toluene.
+
+@ 12.17.16B Vapor pressure
+W Vapor pressure against temperature is a curve that gets steeper and steeper, not a line.
+X That is a curve too. The equation has a logarithm in it.
+Y Close, but the temperature has to be turned over. The natural log of the pressure against the temperature is still bent.
+C Write the free energy in two ways: RT times a logarithm, and enthalpy minus T times entropy. Then divide by RT.
+Y The slope of the line is minus the enthalpy of vaporization over R, and the y-intercept is the entropy of vaporization over R. So one straight line gives both.
+S $\ln P = -\frac{\Delta H_{\text{vap}}}{R}\left(\frac{1}{T}\right) + \frac{\Delta S_{\text{vap}}}{R}$
+Z determine the entropy from the y-intercept
+F vantline :: The slope gives the enthalpy. The point on the axis gives the entropy.
+
+@ 16.7.18T Solids
+X Sodium chloride dissolves, but its free ions conduct very well.
+Y Silicon dioxide is sand. It does not dissolve in water.
+Z Hexane is nonpolar. It floats on water and does not mix with it.
+C It has to dissolve, and it has to stay in whole molecules. Which one do you stir into tea?
+Y A solution conducts only if it has ions. The OH groups of sucrose make hydrogen bonds with water, so it dissolves, but as whole, neutral molecules. It is a nonelectrolyte.
+Z not electrically conductive
+F conductbulb :: Molecules do not carry a current. Ions do.
+
+@ 16.7.18B Formulas
+A C_2H_7N = CH_3CH_2NH_2 = C_2H_5NH_2 = C2H7N = NC2H7 = H7C2N = H7NC2 = C2NH7 = NH2CH2CH3 = NH2C2H5 = CH3CH2NH2 = C2H5NH2
+- C_2H_5N = C_2H_6N = C_2H_8N = C_2H_7NH_2 = C_2H_6NH_2 = C_2H_4NH_2 :: Count the hydrogens: three on the first carbon, two on the second and two on the nitrogen.
+- CH_5N = CH_3NH_2 = C_3H_9N = C_3H_7NH_2 :: Eth means two carbons.
+- C_2H_6O = C_2H_5OH = C_2H_6 = C_2H_3N = CH_3CONH_2 = C_2H_5NO = C_2H_5NO_2 :: Amine means a nitrogen with single bonds, and no oxygen.
+C Eth means two carbons. Take ethane, and put NH_2 in place of one hydrogen.
+Y Ethane is C_2H_6. One hydrogen is replaced by NH_2, which leaves five hydrogens on the carbons and two on the nitrogen, seven in all.
+Z chemical formula of ethanamine
+F ethanamine :: Three, two and two hydrogens.
+
+@ 13.4.4T Acids and bases
+A common ion effect = common-ion effect = common ion = Le Chatelier's principle = Le Chatelier = Le Chatelier's = common ion principle
+- buffer = buffering = buffer effect = buffering effect = buffer solution :: The mixture is a buffer, but the question asks why the salt moves the equilibrium.
+- neutralization = hydrolysis = dilution = salting out = precipitation :: Sodium fluoride does not neutralize the acid. It brings an ion that is already in the equilibrium.
+- leveling effect = solvent effect = inductive effect = salt effect = chelate effect :: Both the acid and the salt give the same ion. The effect is named for that.
+C The acid and the salt share an ion, F^-.
+Y Hydrofluoric acid is weak, so it is in equilibrium with H^+ and F^-. The added F^- pushes the reaction back toward HF and uses up H^+, so the pH goes up.
+S $\text{HF} \rightleftharpoons \text{H}^+ + \text{F}^-$
+Z less acidic if you add sodium fluoride
+
+@ 13.4.4B Kinetics
+N 1 {1} w: first = first order = unimolecular = first-order = 1st = 1st order
+- 0 {0} w: zero = zeroth :: For zero order the rate constant has the units of the rate itself, molar per second.
+- 2 {2} w: second = second order = second-order :: For second order the units are one over molar per second. Hertz has no concentration in it.
+- 3 {3} w: third = third order :: Hertz is one over seconds, with no concentration in it.
+C A hertz is one over seconds. What does it have to be multiplied by to give a rate in molar per second?
+Y The rate has the units of concentration over time. If the constant is one over time, it has to be multiplied by one concentration. That is first order, as in radioactive decay.
+S $\text{rate} = k[\text{A}]^1: \quad \frac{\text{M}}{\text{s}} = \frac{1}{\text{s}} \times \text{M}$
+Z rate constant is expressed in hertz
+
+@ 14.9.3T Acids and bases
+1 HCl has a single hydrogen to give. It is monoprotic.
+2 H_2SO_4 has two hydrogens on oxygen, and it can give both.
+3 H_3PO_4 has three hydrogens on oxygen. It is triprotic.
+C Diprotic means that it can give two protons. Write the three formulas.
+Y HCl gives one proton, H_2SO_4 two and H_3PO_4 three. For sulfuric acid the first one comes off completely, and the second one only in part.
+S $\text{H}_2\text{SO}_4 \to \text{H}^+ + \text{HSO}_4^- \rightleftharpoons 2\ \text{H}^+ + \text{SO}_4^{2-}$
+Z diprotic acids
+
+@ 14.9.3B Organic reactions
+A bromoethane = ethyl bromide = 1-bromoethane = CH3CH2Br = C2H5Br = CH_3CH_2Br = C_2H_5Br = monobromoethane
+~ 2-bromoethane :: That is the right molecule. With only two carbons, either one is number 1, so the name needs no number.
+- 1,2-dibromoethane = dibromoethane = ethylene dibromide = ethylene bromide = 1,1-dibromoethane = 1 2 dibromoethane :: That is what bromine, Br_2, makes. HBr brings one hydrogen and one bromine.
+- vinyl bromide = bromoethene = bromoethylene = bromoacetylene :: The double bond opens. The product has only single bonds.
+- ethane = ethanol = bromomethane = bromopropane = 2-bromopropane = 1-bromopropane = methyl bromide = polyethylene :: Ethylene has two carbons. One gets the H, and the other gets the Br.
+? alkyl halide = haloalkane = alkyl bromide = bromoalkane :: That is the family. How many carbons does it have?
+C The double bond opens. One carbon takes the H, and the other takes the Br.
+Y The pi electrons take the proton of HBr. That leaves a positive carbon, and bromide goes there. Both carbons of ethylene are alike, so there is only one product.
+S $\text{CH}_2\text{=CH}_2 + \text{HBr} \to \text{CH}_3\text{CH}_2\text{Br}$
+Z reaction of ethylene and hydrogen bromide
+F hbradd :: H goes to one carbon, and Br to the other.
+
+@ 17.3.18T Separating mixtures
+W Gasoline is a mix of hydrocarbons that is the same all through.
+X Clean air is a mix of gases that is the same all through.
+Z Vinegar is acetic acid in water, the same all through.
+C Homogeneous means the same all through, down to the molecules. In which one can you see a beam of light from the side?
+Y Smoke is made of tiny solid bits floating in a gas. They are far larger than molecules, so they scatter light, and in the end they settle. That makes it heterogeneous, a colloid.
+Z NOT a homogeneous mixture
+F smokemix :: Single molecules, or clumps of thousands.
+
+@ 17.3.18B Net ionic equations
+W That is true. Nitrate floats around before and after, so it is left out.
+Y That is true. Silver chloride is a white solid.
+Z That is true. Each nitrate that came with a silver ion is left with one sodium ion.
+C A spectator ion is the same before and after. Which ions end up in the solid?
+Y Silver and chloride make the solid, so they take part. Sodium and nitrate only watch. So the statement that silver is a spectator is the false one.
+S $\text{Ag}^+(aq) + \text{Cl}^-(aq) \to \text{AgCl}(s)$
+Z NOT true for the reaction between silver nitrate and sodium chloride
+F agclmix :: Silver and chloride leave the solution. The other two stay.
+
+@ 12.5.11T Acids and bases
+1 H_3PO_3 has three hydrogens, but one of them is on the phosphorus and stays there. The other two come off, so it is diprotic.
+2 HI has a single hydrogen, so it is monoprotic.
+3 H_2SeO_4 is built like sulfuric acid, with selenium in place of sulfur. It gives two protons.
+C Polyprotic means more than one proton to give. Write the formulas. Selenium is right below sulfur.
+Y Only a hydrogen on an oxygen comes off easily. Phosphorous acid has two of those and selenic acid has two. HI has a single hydrogen.
+Z polyprotic
+F h3po3 :: The hydrogen on phosphorus stays. The two on oxygen come off.
+
+@ 12.5.11B Organic reactions
+A E1 = E1 mechanism = unimolecular elimination = elimination unimolecular = elimination 1 = first-order elimination = E1 elimination = elimination first order = E-1 = E one
+? elimination = dehydration = elimination reaction = beta elimination :: That is right. But does it go in one step, or through a carbocation?
+- E2 = bimolecular elimination = E2 elimination = elimination bimolecular = E1cB :: E2 needs a strong base that takes the hydrogen while the group leaves. In sulfuric acid there is no strong base.
+- SN1 = SN2 = substitution = addition = hydrolysis = condensation = hydration = nucleophilic substitution :: The product has a double bond and nothing new on the carbons, so it is an elimination.
+C Water leaves first, and that makes a carbocation. How many molecules take part in that slow step?
+Y The acid puts a proton on the OH group and turns it into water, a good leaving group. It leaves, and a secondary carbocation is left. Then a neighbouring carbon gives up a proton, and the double bond forms.
+Z dehydration of isopropanol
+F e1dehyd :: Protonate, lose water, lose a proton.
+
+@ 16.5.14T Organic reactions
+A Markovnikov's rule = Markovnikov = Markovnikov rule = Markownikoff's rule = Markovnikov's = Markownikoff = Markovnikoff's rule = Markovnikov addition
+- anti-Markovnikov = anti-Markovnikov rule = anti Markovnikov = anti-Markovnikov addition :: That is the reverse, where the H goes to the carbon with fewer hydrogens.
+- Zaitsev's rule = Zaitsev = Saytzeff's rule = Hofmann's rule = Hofmann rule = Zaitsev rule :: That is about elimination, where a double bond is made. This one is about adding to a double bond.
+- Hund's rule = Huckel's rule = octet rule = Cram's rule = Baldwin's rules = Bredt's rule = Aufbau principle :: That rule is about something else. This one is named after a Russian chemist who studied additions to alkenes.
+C The hydrogen goes to the carbon that already has more hydrogens. The rule has the name of a Russian chemist.
+Y The hydrogen lands first, and it lands where the positive charge that it leaves behind is most stable: on the carbon with more carbon neighbours. Then the halide goes there.
+Z rule in organic synthesis
+F marko :: H goes to the end, and the positive charge to the middle.
+
+@ 16.5.14B Infrared spectroscopy
+W That takes visible or ultraviolet light, which carries much more energy.
+Y That takes X-rays, the most energetic of the four.
+Z Nuclear spins flip with radio waves, in NMR.
+C Infrared light has less energy than visible light. What can it make a molecule do?
+Y A bond is like a spring with two weights. Infrared light has the same frequency as its stretching and bending, so the bond takes it up. A C=O bond shows a strong band near 1,700 per centimeter, so the spectrum shows which groups are there.
+Z Infrared spectroscopy
+F specranges :: What each kind of light can move.
+
+@ 12.15.7T Bond polarity
+W An ionic bond needs a large difference in energy. This one is slight.
+X In a dative bond both electrons come from one atom. The energies do not tell you that.
+Y That needs orbitals of the same energy, as between two atoms of the same element.
+C Lower orbitals mean that the atom holds electrons more tightly. What does a small difference do to a shared pair?
+Y The bonding orbital lies closer in energy to the orbital of A, so it looks more like A, and the electrons spend more time there. A gets a small negative charge. The larger the difference, the more ionic the bond.
+Z slightly lower in energy
+F polarmo :: The bonding pair sits closer to A.
+
+@ 12.15.7B Organic synthesis
+X An amide needs an amine. Here there is an alcohol.
+Y An anhydride comes from two acids that lose water. Here nearly everything around is ethanol.
+Z That needs a source of chlorine, such as thionyl chloride.
+C An acid and an alcohol lose water. The products smell of fruit.
+Y This is Fischer esterification. The acid catalyst makes the carbonyl carbon more positive, and ethanol attacks it. The reaction is an equilibrium, and the large excess of ethanol pushes it toward the product.
+S $\text{RCOOH} + \text{C}_2\text{H}_5\text{OH} \rightleftharpoons \text{RCOOC}_2\text{H}_5 + \text{H}_2\text{O}$
+Z carboxylic acid is stirred in a large excess of ethanol
+F fischer :: The acid gives up OH, and the alcohol gives up H.
+
+@ 16.4.4T Kinetics
+N 1/16 {(1/4)**2} also: 0.0625 = 6.25% = one sixteenth
+- 1/4 {1/4} :: That is first order. For second order, square the change.
+- 16 {4**2} :: The concentration went down, so the rate goes down.
+- 1/2 {Math.sqrt(1/4)} :: You took the square root. Second order means square it.
+- 1/8 {1/4/2} :: Order is a power, not a factor. Square the quarter.
+- 1/64 {(1/4)**3} :: That is third order.
+C Second order means that the rate depends on the concentration squared.
+Y Quarter the concentration, and square the quarter. Two molecules of A have to meet, and with a quarter of them around, each partner is four times harder to find.
+S $\left(\frac{1}{4}\right)^2 = \frac{1}{16}$
+Z second order
+F order2 :: The rate follows the square of the concentration.
+
+@ 16.4.4B Electron configurations
+W That is what the simple filling order gives. Copper moves one electron to fill the 3d level.
+Y A d level holds ten electrons at most, and this one lists the 3d level twice.
+Z 4s fills before 4p.
+C Copper is one of the exceptions. A full 3d level is worth moving one electron for.
+Y With ten electrons the 3d level is full, and that is slightly lower in energy than two in 4s. The single 4s electron explains why copper forms Cu^+ and conducts so well. Chromium does the same to get a half-full 3d level.
+Z electron configurations is correct for neutral copper
+F cuboxes :: One electron moves from 4s, and 3d is full.
+
+@ 17.5.4T Isomers
+A racemization = racemisation = racemizing = racemize = racemization reaction = racemic
+- epimerization = epimerisation = mutarotation :: That changes one centre out of several, so the result is not a mirror image.
+- inversion = Walden inversion = inversion of configuration = SN2 :: That turns every molecule into the other form. The question ends with half of each.
+- resolution = chiral resolution = enantioselective = asymmetric synthesis :: That is the reverse: it separates a mixture into the two forms.
+? isomerization = isomerisation = enantiomerization = SN1 = SN1 reaction = stereoisomerization :: That can do it. What is the word for ending with an equal mixture of the two?
+C An equal mixture of the two mirror images is called a racemate.
+Y The two mirror images turn light in opposite directions, so in an equal mixture the effects cancel. It happens when a centre becomes flat for a moment and can be closed again from either side, with the same chance.
+Z equal mixture of both stereoisomers
+F racemize :: From one form to half and half.
+
+@ 17.5.4B Kinetics
+W A constant change in concentration is zero order. In first order the drop gets smaller as the reactant is used up.
+Y That is second order, or zero order. In first order the half-life does not depend on the concentration.
+Z The product has no part in the rate of a first-order reaction.
+C Think of radioactive decay. After each half-life, what fraction is left?
+Y The rate is proportional to what is left, so in equal times an equal share disappears: 20% of whatever is there, for example. That is also why the half-life is always the same.
+S $\frac{\Delta[\text{A}]}{[\text{A}]} \approx -k\,\Delta t$
+Z true of first-order reactions
+F percentdrop :: Each bar is 80% of the one before it.
+
+@ 17.7.12T Bonding
+A dative = coordinate = coordinate covalent = dative covalent = dipolar = dative bond = coordinate bond = coordination = coordinate covalent bond = dative covalent bond = coordinated
+- polar = polar covalent = nonpolar = ionic = metallic = covalent = hydrogen = pi = sigma :: That word tells how the pair is shared, or whether it is shared. The question asks where the pair came from.
+- Lewis = Lewis acid = Lewis acid-base = electrophilic = nucleophilic = donor = ligand = chelate = bidentate :: The donor is a Lewis base. What is the bond itself called?
+C The word comes from the Latin for giving. The other name is the one used for metal complexes.
+Y Ammonia has a lone pair, and boron in BF_3 has room for one. The nitrogen brings both electrons. Once the bond is there, it is a covalent bond like any other. Metal complexes are held together this way.
+Z both shared electrons originate from the same atom
+F ammonborane :: Nitrogen brings both electrons of the bond.
+
+@ 17.7.12B Soap and water
+A micelles = micelle = micellar = micellar structures = normal micelles
+- liposomes = liposome = vesicles = vesicle = bilayers = lipid bilayer = bilayer = lipid bilayers :: Those have two layers, with water inside. This one has a single layer and no water in the middle.
+- reverse micelles = inverted micelles = reverse micelle = inverse micelles :: In that one the heads point in and the tails point out. It forms in oil.
+- surfactants = surfactant = phospholipids = lipids = amphiphiles = soap = detergent = detergents = amphiphilic :: Those are the single molecules. What is the ball that they form?
+- colloids = emulsion = droplets = lipoproteins = chylomicrons = aggregates = droplet :: That is a wider word. What is the ball with the tails inside called?
+C Soap makes them in water, with the grease in the middle.
+Y The tails cannot make hydrogen bonds with water, so they hide together in the middle, and the heads face the water. This starts only above a certain concentration of soap. At higher concentrations the balls grow into rods, and the rods line up as a liquid crystal.
+Z hydrophobic tails directed inward
+F micelle :: Heads to the water, tails to the middle.
+
+@ 12.3.4T Isomers
+W Structural isomers have their atoms joined in a different order. Number the chain from the other end and compare.
+Y Diastereomers differ in space at two or more centres. This molecule has no such centre.
+Z Enantiomers are mirror images that do not match. This molecule matches its mirror image.
+C Draw both. Then turn one of them around.
+Y Counting from the other end turns carbon 4 into carbon 1. The rule is to give the OH group the lowest number, so the correct name is 1-butanol, and 4-butanol is a wrong name for the same molecule.
+Z relationship between 1-butanol and 4-butanol
+F sameend :: One molecule, counted from either end.
+
+@ 12.3.4B Shapes of molecules
+1 Xenon has four bonds and two lone pairs, six pairs in all. The lone pairs sit on opposite sides, so the molecule is square planar.
+2 The four polar bonds point to the corners of a square, and opposite ones cancel.
+3 There are two lone pairs, and in a lone pair the electrons are paired.
+C Count the pairs around xenon: eight electrons of its own, and one from each fluorine.
+Y Twelve electrons around xenon make six pairs: four bonds and two lone pairs. The lone pairs stay as far apart as they can, above and below. What is left is a flat square, and its bond dipoles cancel.
+S $8 + 4 = 12\ \text{electrons} = 6\ \text{pairs}$
+Z true of xenon tetrafluoride
+F xef4 :: Four bonds in a square, with a lone pair above and one below.
+
+@ 17.2.4T Acids and bases
+A OH^- = hydroxide = hydroxide ion = OH- = hydroxide ions = OH = OH minus = hydroxides = HO-
+- H^+ = H_3O^+ = hydronium = hydrogen ion = hydrogen = proton = hydronium ion = hydrogen ions = H :: That is what an acid gives in water.
+- oxide = O2- = water = H2O = electron = electron pair = lone pair = conjugate acid = oxygen = peroxide :: Arrhenius thought only of water solutions. Which ion do sodium and potassium hydroxide share?
+~ hydroxyl = hydroxyl ion = hydroxyl group :: That is the name of the group in an alcohol. What is the ion called?
+C NaOH and KOH are the classic examples. What do they have in common?
+Y Arrhenius: an acid gives H^+ in water, and a base gives this ion. Together they make water. Ammonia did not fit well, because it has no such ion to give, and that is why Brønsted and Lowry later defined a base as something that takes a proton.
+S $\text{NaOH}(s) \to \text{Na}^+(aq) + \text{OH}^-(aq)$
+Z According to Arrhenius
+
+@ 17.2.4B Formulas
+W Water is 11% hydrogen by mass: 2 out of 18.
+Y The hydronium ion is 16% hydrogen: 3 out of 19. It is an ion, too, not a compound.
+Z HO_3 is only 2% hydrogen: 1 out of 49.
+C For each formula, divide the mass of the hydrogens by the whole mass.
+Y Take 100 grams: 5.9 grams of hydrogen are 5.9 moles, and 94.1 grams of oxygen are also 5.9 moles. The ratio is one to one, and H_2O_2 is the only choice with that.
+S $\frac{2(1.0)}{2(1.0) + 2(16.0)} = \frac{2}{34} = 5.9\%$
+Z 5.9% hydrogen by mass
+F hpercent :: Hydrogen in percent of the mass.
+
+@ 14.7.11T Titration
+W With a strong acid the equivalence point is at pH 7, because the salt that is left does nothing to water.
+Y A base cannot be titrated with sodium hydroxide, which is a base too.
+Z A base cannot be titrated with sodium hydroxide. A weak base with a strong acid ends below 7.
+C All of the acid is gone at the equivalence point. What is left in the flask, and what does it do to water?
+Y A weak acid leaves its conjugate base, such as acetate. It takes a proton from some of the water and makes OH^-, so the solution is slightly basic.
+S $\text{A}^- + \text{H}_2\text{O} \rightleftharpoons \text{HA} + \text{OH}^-$
+Z pH at the equivalence point is above 7
+
+@ 14.7.11B Shapes of molecules
+1 Carbon has two double bonds and no lone pair, so they point opposite ways.
+2 Selenium keeps a lone pair, just as sulfur does in SO_2. The lone pair pushes the bonds together, so the molecule is bent.
+3 Beryllium has only two pairs around it, so the molecule is straight.
+4 Xenon has three lone pairs in a ring around its waist, and the two fluorines sit above and below.
+C Count what is around the middle atom, lone pairs included. A single lone pair bends the molecule. Three in a ring do not.
+Y Two groups around the middle atom give a straight line. So do five, when three of them are lone pairs, as in xenon difluoride. Selenium dioxide has three groups, one of them a lone pair, so it is bent.
+Z molecules that are linear
+F linears :: Three straight molecules and a bent one.
+
+@ 13.15.1T Gas laws
+N 36 {Math.round(82*2.7/(0.0821*300)*4)} u: g = grams = gram
+- 9 {82*2.7/(0.0821*300)} round :: That is the number of moles. Helium has 4 grams in a mole.
+- 400 {82*2.7/(0.0821*27)*4} round :: The temperature has to be in kelvins. 27 degrees Celsius is 300 K.
+- 18 {82*2.7/(0.0821*300)*2} round :: Helium has a mass number of 4, not 2.
+- 40 {82*2.7/(0.0821*273)*4} round :: That is for 0 degrees Celsius. The tank is at 27.
+C Find the moles first: PV over RT, with the temperature in kelvins. Then 4 grams for each mole.
+Y PV = nRT gives the moles. Helium atoms travel alone, so one mole is only 4.0 grams.
+S $n = \frac{PV}{RT} = \frac{(2.7)(82)}{(0.0821)(300)} = 9.0\ \text{mol}$
+S $9.0\ \text{mol} \times \frac{4.0\ \text{g}}{1\ \text{mol}} = 36\ \text{g}$
+Z how much helium is in the tank
+
+@ 13.15.1B Kinetics
+N 600 {Math.round(8.314*Math.log(2)/(1/50-1/100)/100)*100} u: J = joules = joule = J/mol = joules per mole = J per mol alt: 576 = 580
+- 300 {Math.round(8.314*Math.log(2)*50/100)*100} :: Take one over each temperature first, and then subtract: 1/50 - 1/100. If you did that, check that you used the natural log.
+- 288 {8.314*Math.log(2)*50} round :: Take one over each temperature first, and then subtract: 1/50 - 1/100 is 1/100.
+- 250 {8.314*Math.log10(2)*100} round :: Use the natural log of 2, 0.693, not the common log.
+- 800 {Math.round(8.314*100/100)*100} :: The natural log of 2 is 0.693. Do not leave it out.
+- 6 {8.314*Math.log(2)} round :: That still has to be divided by 1/50 - 1/100.
+C Use the Arrhenius equation at both temperatures and divide. The natural log of 2 is 0.693, and R is 8.31.
+Y Dividing the two equations removes the unknown factor. One over 50 minus one over 100 is one over 100, so the answer is 100 times R times the natural log of 2, or 576 joules per mole.
+S $\ln\frac{k_2}{k_1} = \frac{E_a}{R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right)$
+S $E_a = \frac{(8.314)(0.693)}{\frac{1}{50} - \frac{1}{100}} = 576 \approx 600\ \text{J/mol}$
+Z activation energy
+
+@ 12.17.3T Organic synthesis
+X Lithium aluminum hydride gives H^-. That turns an aldehyde into a primary alcohol.
+Y Sodium borohydride gives H^- too, so the alcohol is primary.
+Z Sodium hydride is a strong base, not a source of carbon. It pulls off protons.
+C In an aldehyde the carbonyl carbon has one carbon neighbour. In a secondary alcohol it has two. Which reagent brings a carbon?
+Y The carbon of a Grignard reagent is bonded to magnesium and is partly negative, so it attacks the carbon of the C=O. The aldehyde carbon then has two carbon neighbours and an OH.
+S $\text{RCHO} + \text{R'MgBr} \to \text{RR'CHOMgBr} \to \text{RR'CHOH}$
+Z convert an aldehyde to a secondary alcohol
+F grignard :: The reagent brings the second carbon.
+
+@ 12.17.3B Naming organic compounds
+1 Para means straight across the ring. The parent is phenol, benzene with an OH group.
+2 The OH carbon of phenol is number 1, so the amine is on carbon 4.
+3 Named as aniline, the carbon with the NH_2 is number 1, and the OH is on carbon 4.
+C Two of the names start from phenol, and one starts from aniline. Draw each one.
+Y All three names draw the same molecule. The rules prefer phenol, so 4-aminophenol is the systematic name. Acetaminophen, the medicine in Tylenol, is made from it.
+Z unambiguously represent the structure
+F aminophenol :: One molecule, numbered from either group.
+
+@ 13.5.20T Electrochemistry
+A Downs cell = Downs = Down's cell = Downs process = Down cell = Downs electrolytic cell
+- Hall-Heroult = Hall-Heroult cell = Hall cell = Hall process = Hall-Heroult process :: That one makes aluminum from its oxide.
+- chlor-alkali = chloralkali = chlor-alkali cell = membrane cell = diaphragm cell = Castner cell = mercury cell = Castner-Kellner cell :: Close. In water you get hydrogen and sodium hydroxide, not the metal. Sodium needs molten salt.
+- galvanic cell = voltaic cell = galvanic = voltaic = fuel cell = Daniell cell = battery :: Those make electricity. This one uses it.
+? electrolytic cell = electrolytic = electrolysis cell = electrolyzer :: That is the kind. This one has the name of its inventor.
+C It is named after the American who patented it in 1924. His last name sounds like the opposite of ups.
+Y The salt has to be molten, because in water hydrogen would form in place of sodium. Calcium chloride is added to lower the melting point from 801 to about 600 degrees Celsius. A screen keeps the sodium and the chlorine apart, because they would react at once.
+S $2\ \text{NaCl}(l) \to 2\ \text{Na}(l) + \text{Cl}_2(g)$
+Z Sodium metal is produced by the electrolysis
+F downscell :: Sodium at the cathode, chlorine at the anode, and a screen between them.
+
+@ 13.5.20B Oxidation states
+N -1 {-2/2} also: 1- w: minus one = negative one
+- -2 {-2} :: That is the usual state, but here two oxygens are bonded to each other. Add it up: hydrogen is +1, and the total is zero.
+- 1 {1} :: Check the sign. Hydrogen is +1, so oxygen has to balance it.
+- 0 {0} :: That is for oxygen gas. Here each oxygen also holds a hydrogen.
+- -1/2 {-0.5} :: That is superoxide, as in KO_2.
+- -4 {-4} :: That would be two oxygens at -2 each. The hydrogens give only +2.
+C Hydrogen is +1. Two of them give +2, and there are two oxygens to share it.
+Y The two oxygens share the bond between them equally, so each gains only the electron from its hydrogen. That is why peroxide is a strong oxidizer: it would like to get to -2.
+S $2(+1) + 2x = 0 \to x = -1$
+Z oxygen in hydrogen peroxide
+
+@ 13.4.21T Electrochemistry
+A standard hydrogen electrode = SHE = hydrogen electrode = normal hydrogen electrode = NHE = reversible hydrogen electrode = hydrogen half cell = hydrogen half-cell = the standard hydrogen electrode
+? hydrogen = H2 = reference electrode = standard electrode :: Which electrode exactly? Its name has three words.
+- platinum = platinum electrode = graphite = carbon electrode = inert electrode :: Platinum is the metal in it, but it only passes the electrons. What reacts there?
+- calomel = saturated calomel electrode = SCE = silver chloride = silver-silver chloride = Ag/AgCl = silver chloride electrode = glass electrode = calomel electrode :: That one is easier to use in the lab, but its own potential was measured against the zero point.
+- anode = cathode = zinc electrode = copper electrode = salt bridge = lithium electrode :: A single electrode has no potential of its own. Which gas was chosen for zero?
+C The gas in it is the lightest of all.
+Y Only a difference in potential can be measured, so one electrode was chosen as zero: hydrogen gas at 1 bar over platinum in acid with 1 molar H^+. Everything else is compared with it: zinc is at -0.76 volts and copper at +0.34.
+S $2\ \text{H}^+(aq) + 2e^- \to \text{H}_2(g) \qquad E^{\circ} = 0$
+Z electrode as the zero point
+F shecell :: Hydrogen gas over platinum, in acid.
+
+@ 13.4.21B Concentration
+N 12.5 {1.5*0.1/12*1000} also: 25/2 = 12 1/2 u: mL = milliliters = milliliter = ml
+- 0.0125 {1.5*0.1/12} :: That is in liters. The question asks for milliliters.
+- 125 {1.5*1/12*1000} :: 100 millimolar is 0.1 molar, not 1 molar.
+- 150 {1.5*100} :: That is the number of millimoles of acid. Now divide by 12 molar.
+- 1.25 {1.5*0.01/12*1000} :: 100 millimolar is 0.1 molar, not 0.01.
+- 18 {1.5*12} :: You multiplied. The strong acid is 120 times more concentrated, so you need 120 times less of it.
+C How many millimoles are in 1.5 liters of the weak solution? The strong one has 12 millimoles in each milliliter.
+Y Diluting does not change the number of moles. The solution is 120 times weaker, so the volume is 120 times larger. Pour the acid into the water, never the other way.
+S $V = \frac{(0.100\ \text{M})(1500\ \text{mL})}{12\ \text{M}} = 12.5\ \text{mL}$
+Z How many milliliters of concentrated hydrochloric acid
+F dilute :: The same number of moles in 120 times the volume.
+
+@ 13.16.18T Electron configurations
+W That takes two electrons out of 3d. The 4s electrons leave first.
+X That takes one from 4s and one from 3d. Both come from 4s.
+Z An ion in its ground state has no reason to lift an electron to 4p.
+C Neutral iron is 4s^2 3d^6. Which electrons are farthest from the nucleus?
+Y 4s fills before 3d, but it also empties first, because once there are 3d electrons, the 4s ones are farther out and higher in energy. So iron loses both 4s electrons and keeps all six in 3d. Losing one more gives Fe^{3+}, with a half-full 3d^5.
+S $[\text{Ar}]4s^2 3d^6 \to [\text{Ar}]3d^6 + 2e^-$
+Z correct for the aqueous iron 2+ ion
+F feboxes :: The two electrons of 4s leave.
+
+@ 13.16.18B Catalysts
+W Hydrogen does split on the surface. That is the hardest part of the reaction, and the metal does it.
+Y Ethylene does stick to the surface, with its pi electrons.
+Z The two meet on the surface and join there. That is how the product forms.
+C The catalyst is a solid, and it can do its work only on its surface. Which step happens somewhere else?
+Y In the gas alone, hydrogen would have to be split without help, and that takes 436 kilojoules per mole. On a metal such as nickel it comes apart easily, and the atoms walk over to the ethylene.
+Z would not occur
+F surfhyd :: Three steps, all of them on the metal.
+
+@ 13.6.5T Formulas
+X That is closer to dichloromethane, CH_2Cl_2, which is 14% carbon. Chloroform has three chlorines.
+Y One atom in five is carbon, but a chlorine atom is about three times as heavy.
+Z Percent by mass is about mass, not about the number of atoms. Chlorine is heavy.
+C Chloroform is CHCl_3. A chlorine atom has a mass of about 35.5.
+Y Carbon is 12 out of a total of 119.5. Nearly 90% of the mass is chlorine, and that makes chloroform much denser than water.
+S $\frac{12.0}{12.0 + 1.0 + 3(35.5)} = \frac{12.0}{119.5} = 10\%$
+Z percent by mass of chloroform that is carbon
+F chcl3mass :: Most of the mass is chlorine.
+
+@ 13.6.5B Acids and bases
+X That is the pKa. The pH would be the same if there were as much ammonia as ammonium.
+Y That is ten times more base than acid. Here there is ten times more acid.
+Z That is the pH of a strong base at 0.02 molar. Ammonia is weak, and most of the mixture is ammonium.
+C The pKa of ammonium is 9.3. There is ten times more acid than base. Which way does that move the pH, and by how much?
+Y Each factor of ten moves the pH of a buffer by one unit. There is more of the acid, ammonium, so the pH is one unit below the pKa.
+S $\text{pH} = 9.3 + \log\frac{0.02}{0.2} = 9.3 - 1 = 8.3$
+Z buffered aqueous system
+F nh3buffer :: Ten times more ammonium puts the pH one unit below the pKa.
+
+@ 12.13.12T Kinetics
+W The rate goes down, because there is less and less cyclopentadiene.
+X A constant rate is zero order. This one depends on the concentration, squared.
+Z A constant half-life is first order.
+C In second order two molecules have to meet. What happens to the wait when there are fewer of them?
+Y The half-life of a second-order reaction is one over k times the concentration. Each time half is used up, the next half-life is twice as long.
+S $t_{1/2} = \frac{1}{k[\text{A}]_0}$
+Z dimerization of a solution of cyclopentadiene
+F dimerhalf :: Each half-life is twice as long as the one before.
+
+@ 12.13.12B Chemical equilibrium
+W That depends on the sign of delta-H, and the question does not give it.
+X That depends on the sign of delta-H, and the question does not give it.
+Y That shifts it toward the side with more gas. Here that is the left side.
+C Delta-H is delta-U plus RT times the change in moles of gas. What does it mean that delta-H is smaller?
+Y Delta-H is less than delta-U only if the number of moles of gas goes down. So the right side has less gas, and squeezing the mixture pushes the reaction there. This does not depend on whether it gives off heat.
+S $\Delta H = \Delta U + \Delta n\,RT < \Delta U \to \Delta n < 0$
+Z delta-H is less than delta-U
+
+@ 15.5.4T Chemical equilibrium
+W If the rate constants were zero, nothing would react at all.
+X That is true only if the equilibrium constant is exactly 1.
+Y The reactions do not stop. That is what the word dynamic says.
+C Dynamic means that something is still moving. So why does nothing seem to change?
+Y Both reactions go on at the same rate, so each substance is made as fast as it is used up. The rate is the rate constant times the concentrations, and it is the rates that are equal, not the constants.
+Z dynamic equilibrium
+F dynamic :: The two rates meet, and neither is zero.
+
+@ 15.5.4B Octet rule
+N -1 {4-2-3} also: 1- w: minus one = negative one
+- 0 {4-4} :: Count again: carbon has a lone pair (2) and half of the triple bond (3), five in all. A neutral carbon has four.
+- 1 {1} :: Carbon has one electron more than it needs, so the charge is negative.
+- -2 {-2} :: The whole ion has a charge of only 1-.
+- 2 {2} :: That is the oxidation state. For a formal charge, split each bond in half.
+- -3 {-3} :: The whole ion has a charge of only 1-.
+C Draw it: a triple bond, and a lone pair on each atom. Carbon gets its lone pair and half of the bond.
+Y Carbon has four electrons of its own. Here it has five: two in the lone pair and three from the triple bond. Nitrogen has five too, and that is what it needs, so its charge is zero. So metals and acids attach to the carbon.
+S $4 - 2 - \frac{6}{2} = -1$
+Z formal charge on the carbon atom
+F cnformal :: Five electrons belong to carbon, one more than its four.
+
+@ 15.10.14T Electron configurations
+N 4 {6-2} u: electrons = electron
+- 6 {6} :: That is all of the valence electrons. Two of them are in 3s.
+- 2 {2} :: That is the number in 3s. The rest are in 3p.
+- 10 {6+4} :: That includes the 2p electrons. They are core electrons, not valence electrons.
+- 3 {3} :: There are three p orbitals, and one of them holds a pair.
+C Sulfur is in group 16, so it has six valence electrons. How many of them fit into 3s?
+Y Two of the six fill 3s, and four are left for 3p. There are three p orbitals, so one holds a pair and two hold a single electron. That is why sulfur usually makes two bonds.
+S $[\text{Ne}]3s^2 3p^4$
+Z sulfur's valence electrons are in p orbitals
+F sboxes :: Two in 3s and four in 3p.
+
+@ 15.10.14B Bonding in organic molecules
+N 3 {2+1} u: pi bonds = pi bond = bonds w: 3 pi bonds = 3 pi bond = 3 pi = three pi bonds
+- 1 {1} :: That is the C=C. The cyano group has a triple bond too.
+- 2 {2} :: The triple bond has two pi bonds, and the C=C has one more.
+- 4 {3+1} :: A triple bond is one sigma bond and two pi bonds, not three.
+- 5 {3+2} :: The first bond between two atoms is always a sigma bond. Count only the rest.
+C Cyano is a carbon and a nitrogen with a triple bond. Ene is a double bond. How many pi bonds does each one have?
+Y A double bond has one pi bond, and a triple bond has two. The first bond between any two atoms is a sigma bond.
+S $2\ (\text{C}\equiv\text{N}) + 1\ (\text{C=C}) = 3$
+Z How many pi bonds
+F cyanohexene :: Two in the triple bond and one in the double bond.

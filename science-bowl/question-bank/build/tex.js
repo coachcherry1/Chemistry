@@ -5,7 +5,8 @@
  *
  * A copy of the AP midterm review's tex.js, extended with what the Science Bowl steps need:
  *   {} as an empty base (nuclear prescripts), \sqrt[3]{}, \hat{}, \bar{}, \int, \ell, | |, \sin \cos \tan \arctan,
- *   \pi \Omega \lambda \theta \mu \nu \varepsilon \Phi \Lambda \tau \omega \eta \rho \sigma, \binom{}{}, \overline{}, \cosh, \ldots, \infty, \langle, \rangle
+ *   \pi \Omega \lambda \theta \mu \nu \varepsilon \Phi \Lambda \tau \omega \eta \rho \sigma, \binom{}{}, \overline{}, \cosh, \ldots, \infty, \langle, \rangle,
+ *   \equiv (a triple bond), \mid, \star, \partial, \gcd, \vec{}
  * Anything unknown throws, so the build stops on a typo.
  */
 'use strict';
@@ -15,12 +16,12 @@ function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const OPS = { '=': '=', '+': '+', '-': '−', '(': '(', ')': ')', '[': '[', ']': ']', ':': ':', ',': ',', '/': '/', ';': ';',
   '<': '<', '>': '>', '?': '?', '|': '|', "'": '′', '!': '!' };
 const CMDS = { times: '×', approx: '≈', rightarrow: '→', to: '→', leftarrow: '←', div: '÷', cdot: '·',
-  rightleftharpoons: '⇌', propto: '∝', neq: '≠', le: '≤', ge: '≥', lt: '<', gt: '>', uparrow: '↑', downarrow: '↓', pm: '±', int: '∫', ldots: '…', infty: '∞', langle: '⟨', rangle: '⟩', perp: '⊥', cap: '∩', angle: '∠' };
+  rightleftharpoons: '⇌', propto: '∝', neq: '≠', le: '≤', ge: '≥', lt: '<', gt: '>', uparrow: '↑', downarrow: '↓', pm: '±', int: '∫', ldots: '…', infty: '∞', langle: '⟨', rangle: '⟩', perp: '⊥', cap: '∩', angle: '∠', equiv: '≡', mid: '|', star: '⋆' };
 const GREEK = { alpha: 'α', beta: 'β', chi: 'χ', Pi: 'Π', phi: 'φ', Delta: 'Δ', Sigma: 'Σ', pi: 'π', Omega: 'Ω', lambda: 'λ', theta: 'θ', mu: 'μ',
   nu: 'ν', varepsilon: 'ε', Phi: 'Φ', gamma: 'γ', ell: 'ℓ', Lambda: 'Λ',
-  tau: 'τ', omega: 'ω', eta: 'η', rho: 'ρ', sigma: 'σ' };
-const FUNCS = { log: 'log', ln: 'ln', sin: 'sin', cos: 'cos', tan: 'tan', arctan: 'arctan', cosh: 'cosh' };
-const ACCENTS = { hat: '^', bar: '¯' };
+  tau: 'τ', omega: 'ω', eta: 'η', rho: 'ρ', sigma: 'σ', partial: '∂' };
+const FUNCS = { log: 'log', ln: 'ln', sin: 'sin', cos: 'cos', tan: 'tan', arctan: 'arctan', cosh: 'cosh', gcd: 'gcd' };
+const ACCENTS = { hat: '^', bar: '¯', vec: '→' };
 
 function toMathML(src, display) {
   let i = 0;

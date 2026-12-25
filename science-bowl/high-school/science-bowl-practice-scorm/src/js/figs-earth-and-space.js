@@ -14,12 +14,12 @@
     return [420, 148, s];
   };
 
-  F.bowen = function () {
-    var s = '', L = [['Olivine', 1], ['Pyroxene'], ['Amphibole'], ['Biotite']];
+  F.bowen = function (arg) {
+    var both = arg === 'both', s = '', L = [['Olivine', !both], ['Pyroxene'], ['Amphibole'], ['Biotite']];
     s += ar(26, 20, 26, 172, 'c1', 4, { z: 13 }) + tx(38, 18, 'hot magma', { b: 1, c: 'c2' }) + tx(38, 178, 'cooler', { b: 1, c: 'c1' });
     L.forEach(function (q, k) { var y = 26 + k * 27; s += bx(112 + k * 9, y, 96, 22, q[1] ? 'l2' : 'fill', q[1] ? 'c2' : S, q[1] ? 2.6 : 1.3, 5) + tx(160 + k * 9, y + 15.5, q[0], { a: 'm', b: q[1] }); });
-    s += pa('M276 26h100l-18 103h-82z', S, 1.3, 'fill') + tx(320, 62, 'plagioclase', M) + tx(320, 78, 'feldspar', M) + tx(320, 100, 'calcium to', { a: 'm', z: 11, c: S }) + tx(320, 113, 'sodium', { a: 'm', z: 11, c: S });
-    s += bx(150, 136, 200, 20, 'fill', S, 1.3, 5) + tx(250, 150.5, 'potassium feldspar, muscovite', { a: 'm', z: 11.5 }) + bx(190, 160, 120, 21, 'l1', 'c1', 2, 5) + tx(250, 175, 'Quartz: last', { a: 'm', b: 1 }) + tx(160, 16, 'first', { a: 'm', c: 'c2', b: 1 });
+    s += pa('M276 26h100l-18 103h-82z', both ? 'c2' : S, both ? 2.6 : 1.3, both ? 'l2' : 'fill') + tx(320, 62, 'plagioclase', { a: 'm', b: both }) + tx(320, 78, 'feldspar', { a: 'm', b: both }) + (both ? tx(326, 16, 'little by little', { a: 'm', c: 'c2', b: 1 }) : '') + tx(320, 100, 'calcium to', { a: 'm', z: 11, c: S }) + tx(320, 113, 'sodium', { a: 'm', z: 11, c: S });
+    s += bx(150, 136, 200, 20, 'fill', S, 1.3, 5) + tx(250, 150.5, 'potassium feldspar, muscovite', { a: 'm', z: 11.5 }) + bx(190, 160, 120, 21, 'l1', 'c1', 2, 5) + tx(250, 175, 'Quartz: last', { a: 'm', b: 1 }) + tx(both ? 176 : 160, 16, both ? 'step by step' : 'first', { a: 'm', c: both ? 'ink' : 'c2', b: 1 });
     return [420, 186, s];
   };
 
@@ -450,11 +450,12 @@
     return [420, 172, s];
   };
 
-  F.moraines = function () {
+  F.moraines = function (arg) {
+    var mid = arg === 'medial';
     var s = pa('M20 0H120L150 60L180 0H280Q270 70 236 130Q150 178 64 130Q30 70 20 0Z', '#8fb6d6', 1.6, ICE);
-    s += pa('M26 0Q36 70 70 128', '#8c6f55', 7) + pa('M274 0Q264 70 230 128', '#8c6f55', 7) + pa('M150 60V148', '#8c6f55', 7) + pa('M56 140Q150 190 244 140', 'c2', 9);
+    s += pa('M26 0Q36 70 70 128', '#8c6f55', 7) + pa('M274 0Q264 70 230 128', '#8c6f55', 7) + pa('M150 60V148', mid ? 'c2' : '#8c6f55', mid ? 9 : 7) + pa('M56 140Q150 190 244 140', mid ? '#8c6f55' : 'c2', 9);
     s += ar(96, 34, 104, 104, '#1c63a5', 3) + ar(204, 34, 196, 104, '#1c63a5', 3) + tx(110, 84, 'flow', { c: '#1c63a5', b: 1, z: 12 });
-    s += tx(296, 38, 'lateral: along the side', { b: 1 }) + ln(292, 34, 270, 44, S, 1.4) + tx(296, 84, 'medial: down the middle', { b: 1 }) + ln(292, 80, 156, 116, S, 1.4) + tx(296, 146, 'end: across the front', { b: 1, c: 'c2' }) + ln(292, 142, 250, 144, S, 1.4) + pa('M150 0L132 0L150 40L168 0Z', INK, 1, ROCK3);
+    s += tx(296, 38, 'lateral: along the side', { b: 1 }) + ln(292, 34, 270, 44, S, 1.4) + tx(296, 84, 'medial: down the middle', { b: 1, c: mid ? 'c2' : 'ink' }) + ln(292, 80, 156, 116, S, 1.4) + tx(296, 146, 'end: across the front', { b: 1, c: mid ? 'ink' : 'c2' }) + ln(292, 142, 250, 144, S, 1.4) + pa('M150 0L132 0L150 40L168 0Z', INK, 1, ROCK3);
     return [450, 176, s];
   };
 
@@ -960,10 +961,10 @@
     return [424, 156, s];
   };
 
-  F.soilprofile = function () {
-    var s = '', k, L = [['O', 'leaves', 16, '#3a2c1c', '#ffffff'], ['A', 'topsoil, dark', 30, '#6b4a2c', '#ffffff'], ['E', 'washed out, pale', 26, '#d8c6a4', INK], ['B', 'subsoil: clay and iron', 46, '#b8562e', '#ffffff'], ['C', 'broken rock', 32, '#a9a295', INK]], y = 12;
-    L.forEach(function (q) { s += bx(30, y, 210, q[2], q[3]) + tx(42, y + q[2] / 2 + 5, q[0], { b: 1, z: 15, c: q[4] }) + tx(70, y + q[2] / 2 + 4.5, q[1], { c: q[4], b: q[0] === 'B' }); y += q[2]; });
-    for (k = 0; k < 14; k++) s += ov(210 + rnd(k, 1) * 24, 90 + rnd(k, 2) * 34, 3.4, 1.6, '#ffd9b8'); s += bx(30, 12, 210, y - 12, 'none', S, 1.8) + pa('M262 26V92', 'c1', 3) + K.head(262, 98, Math.PI / 2, 'c1', 11) + tx(276, 40, 'rain carries clay') + tx(276, 56, 'and iron down') + tx(276, 96, 'they collect in B:', { b: 1, c: 'c2' }) + tx(276, 112, 'red and sticky');
+  F.soilprofile = function (arg) {
+    var pale = arg === 'E', s = '', k, L = [['O', 'leaves', 16, '#3a2c1c', '#ffffff'], ['A', 'topsoil, dark', 30, '#6b4a2c', '#ffffff'], ['E', 'washed out, pale', 26, '#d8c6a4', INK], ['B', 'subsoil: clay and iron', 46, '#b8562e', '#ffffff'], ['C', 'broken rock', 32, '#a9a295', INK]], y = 12;
+    L.forEach(function (q) { s += bx(30, y, 210, q[2], q[3]) + tx(42, y + q[2] / 2 + 5, q[0], { b: 1, z: 15, c: q[4] }) + tx(70, y + q[2] / 2 + 4.5, q[1], { c: q[4], b: q[0] === (pale ? 'E' : 'B') }); if (pale && q[0] === 'E') s += bx(27, y - 1, 216, q[2] + 2, 'none', 'c2', 3); y += q[2]; });
+    for (k = 0; k < 14; k++) s += ov(210 + rnd(k, 1) * 24, 90 + rnd(k, 2) * 34, 3.4, 1.6, '#ffd9b8'); s += bx(30, 12, 210, y - 12, 'none', S, 1.8) + pa('M262 26V92', 'c1', 3) + K.head(262, 98, Math.PI / 2, 'c1', 11) + tx(276, 40, 'rain carries clay') + tx(276, 56, 'and iron down') + (pale ? tx(276, 82, 'E is left pale: sand', { b: 1, c: 'c2' }) + tx(276, 98, 'and silt, few minerals') : tx(276, 96, 'they collect in B:', { b: 1, c: 'c2' }) + tx(276, 112, 'red and sticky'));
     return [404, 170, s];
   };
 
@@ -981,5 +982,292 @@
     s += ci(X, Y, 22, '#ffd76a', '#ffefc0', 2) + tx(X, 20, 'behind the star', { a: 'm', c: '#d5e2ee', z: 12 }) + tx(X, 134, 'in front: night side', { a: 'm', c: '#d5e2ee', z: 12 }) + tx(X, 162, 'seen from here', { a: 'm', c: '#ffffff', b: 1, z: 12 }) + tx(212, 34, 'almost full', { a: 'm', c: '#ffe9b0', b: 1, z: 12 });
     s += tx(268, 44, 'Just before it goes', {}) + tx(268, 60, 'behind, we see nearly') + tx(268, 76, 'all of its day side.', { b: 1, c: 'c2' }) + tx(268, 108, 'Star and planet') + tx(268, 124, 'together are brightest', { b: 1 }) + tx(268, 140, 'then.');
     return [410, 180, s];
+  };
+
+  /* ---------------------------------------------------------------- the fourth 50 questions */
+
+  F.ekmancoast = function () {
+    var s = bx(0, 0, 170, 172, SEA) + pa('M130 0C122 30 142 56 132 88S146 140 138 172H170V0Z', INK, 1.4, ROCK2) + tx(6, 18, 'from above', { c: INK, b: 1 }) + ar(108, 34, 108, 92, INK, 4) + tx(56, 48, 'wind', { c: INK, b: 1 }) + ar(100, 116, 34, 116, '#0b4f8a', 5) + tx(22, 138, 'the water: west', { c: '#0b4f8a', b: 1 }) + tx(142, 160, 'land', { c: INK, z: 11 });
+    s += clip(196, 0, 224, 172, bx(196, 44, 224, 128, SEA) + pa('M420 172V30H372L330 60C318 110 262 150 196 158V172Z', INK, 1.4, ROCK2)) + tx(200, 18, 'from the south', { b: 1 }) + ar(330, 56, 236, 56, '#0b4f8a', 5) + tx(204, 78, 'warm water out', { c: INK }) + pa('M276 130C298 116 312 98 321 76', '#1c63a5', 5) + K.head(324, 68, -1.1, '#1c63a5', 12) + tx(204, 110, 'cold water', { c: INK, b: 1 }) + tx(204, 125, 'comes up', { c: INK, b: 1 });
+    return [420, 172, s];
+  };
+
+  F.mafelsic = function () {
+    var s = '', R = [['silica', 'about 50%', 'about 72%', 1], ['iron and magnesium', 'much', 'little', 0], ['potassium', 'little', 'much', 1], ['density, g/cm^3', '3.0', '2.7', 0], ['melts at', 'about 1,200 °C', 'about 700 °C', 0]];
+    s += bx(150, 4, 128, 30, '#3b3f45', null, 0, 4) + mb(214, 24, 'basalt: mafic', '#ffffff') + bx(288, 4, 128, 30, '#e6c9bd', null, 0, 4) + mb(352, 24, 'granite: felsic', INK);
+    R.forEach(function (q, k) { var y = 58 + k * 25; if (k % 2 === 0) s += bx(4, y - 17, 412, 25, 'fill'); s += tx(10, y, q[0]) + mt(214, y, q[1], q[3] ? null : 'c2').replace('<text', q[3] ? '<text' : '<text font-weight="700"') + mt(352, y, q[2], q[3] ? 'c2' : null).replace('<text', q[3] ? '<text font-weight="700"' : '<text'); });
+    return [420, 168, s];
+  };
+
+  F.atoll = function () {
+    /* the reef stands on the slope, between d1 and d2 from the middle, and always reaches the surface */
+    var one = function (x, top, w, d1, d2, t) { var sl = function (d) { return top + (d - 16) * (140 - top) / (w - 16); }; return pa('M' + (x - w) + ' 140L' + (x - 16) + ' ' + top + 'H' + (x + 16) + 'L' + (x + w) + ' 140Z', INK, 1.2, ROCK3) + [-1, 1].map(function (m) { return pa('M' + (x + m * d1) + ' 67H' + (x + m * d2) + 'L' + (x + m * (d2 + 3)) + ' ' + K.r(sl(d2 + 3)) + 'L' + (x + m * d1) + ' ' + K.r(sl(d1)) + 'Z', INK, 1, '#f3b8a4'); }).join('') + mt(x, 158, t); };
+    var s = bx(0, 66, 420, 74, SEA) + one(70, 24, 62, 32.3, 41, 'volcano and reef') + one(212, 54, 64, 32, 46, 'it sinks') + one(352, 98, 64, 32, 50, 'only the ring is left') + ln(0, 66, 420, 66, '#1c63a5', 2) + ln(0, 140, 420, 140, INK, 2) + ar(116, 22, 160, 22, S, 2) + ar(266, 22, 310, 22, S, 2) + mt(212, 27, 'millions of years', S) + mt(352, 58, 'lagoon') + tx(4, 180, 'the pink reef keeps growing up to the light', { c: 'c2', b: 1 });
+    return [420, 188, s];
+  };
+
+  F.microburst = function () {
+    var s = pa('M96 62C70 62 70 34 98 34C100 10 140 4 158 20C176 2 226 6 230 28C262 24 270 58 240 62Z', S, 2, 'fill'), k; [120, 146, 172, 198, 222].forEach(function (x) { s += ar(x, 68, x, 134, 'c1', 3.4); }); for (k = 0; k < 14; k++) s += ln(114 + k * 8.6, 74 + (k % 4) * 14, 112 + k * 8.6, 84 + (k % 4) * 14, S, 1.4);
+    s += ln(6, 156, 414, 156, S, 2.4) + ar(150, 146, 52, 146, 'c2', 4) + ar(192, 146, 292, 146, 'c2', 4) + tx(278, 50, 'cold, heavy air falls', { b: 1, c: 'c1' }) + tx(278, 66, 'up to 4 km wide') + tx(300, 140, 'rushes out', { b: 1, c: 'c2' }) + pa('M14 116l34 6l10 -6l-4 9l-40 -4z', 'ink', 1.4, 'ink') + pa('M28 118l-8 -12h6l12 13z', 'ink', 1, 'ink') + tx(4, 98, 'a plane', {}) + mt(110, 172, 'headwind', 'c2') + mt(250, 172, 'tailwind', 'c2');
+    return [420, 178, s];
+  };
+
+  F.hadley = function () {
+    var s = '', X = [40, 210, 380], c = function (m) { var a = 210 + m * 10, b = 210 + m * 162; return ar(a, 116, a, 48, 'c2', 3.4) + ar(a + m * 8, 40, b - m * 8, 40, 'c2', 3) + ar(b, 48, b, 116, 'c1', 3.4) + ar(b - m * 8, 124, a + m * 12, 124, 'c1', 3); };
+    s += c(-1) + c(1) + pa('M170 26C154 26 154 8 172 10C176 -4 200 -4 206 6C222 -4 244 2 244 12C262 10 264 26 248 26Z', S, 1.6, 'fill') + ln(6, 136, 414, 136, 'c5', 4) + mb(210, 154, 'the equator', 'c2') + mb(48, 154, '30° S') + mb(372, 154, '30° N') + mb(210, 82, 'rises: clouds, rain', 'c2') .replace('<text', '<text') + tx(56, 82, 'sinks: clear', { b: 1, c: 'c1' }) + tx(364, 82, 'sinks: clear', { b: 1, c: 'c1', a: 'e' }) + mt(210, 174, 'on the way back, the spin of the Earth turns the wind to the west', null, 12.5);
+    s = s.replace(mb(210, 82, 'rises: clouds, rain', 'c2'), mb(210, 82, 'rises', 'c2')).replace(ar(200, 116, 200, 48, 'c2', 3.4), ar(182, 116, 182, 48, 'c2', 3.4)).replace(ar(220, 116, 220, 48, 'c2', 3.4), ar(238, 116, 238, 48, 'c2', 3.4));
+    return [420, 180, s];
+  };
+
+  F.aerosizes = function () {
+    var X = function (v) { return 40 + (Math.log(v) / Math.LN10 + 2) * 74; }, s = '', L = [['soot', 0.02, 0.8, 'c2'], ['sea salt', 0.2, 12, 'c1'], ['pollen', 10, 100, 'c3'], ['volcanic ash', 0.8, 900, 'c5']];
+    [[0.01, '0.01'], [0.1, '0.1'], [1, '1'], [10, '10'], [100, '100'], [1000, '1,000']].forEach(function (t) { s += ln(X(t[0]), 20, X(t[0]), 142, 'grid', 1.2) + mt(X(t[0]), 158, t[1], null, 11.5); }); L.forEach(function (q, k) { var y = 26 + k * 30, w = X(q[2]) - X(q[1]); s += bx(X(q[1]), y, w, 20, q[3], null, 0, 10) + (w > 90 ? mb(X(q[1]) + (k === 3 ? 72 : w / 2), y + 15, q[0], 'paper') : tx(X(q[2]) + 8, y + 15, q[0], { b: 1, c: q[3] })); });
+    s += ln(X(70), 12, X(70), 142, 'ink', 2.2, '5 4') + mt(X(70), 10, 'a hair', 'ink') + mt(220, 174, 'width, in thousandths of a millimeter');
+    return [430, 180, s];
+  };
+
+  F.contours = function () {
+    var s = '', k, sh = function (x, y, a, b, w, c, o) { return ov(x, y, a, b, 'none', c || 'c5', w, o || 0); }; [[52, 40], [38, 29], [24, 18], [11, 8]].forEach(function (q) { s += sh(66, 64, q[0], q[1], 2); });
+    for (k = 0; k < 7; k++) s += pa('M' + (164 + k * 4.4) + ' 14C' + (184 + k * 4.4) + ' 44 ' + (156 + k * 4.4) + ' 84 ' + (180 + k * 4.4) + ' 116', 'c5', 2); s += pa('M150 14C158 50 138 84 152 116', 'c5', 2) + pa('M232 14C246 50 226 84 250 116', 'c5', 2);
+    [[54, 40], [38, 27], [22, 14]].forEach(function (q, i) { s += sh(350, 64, q[0], q[1], 2); if (i) for (k = 0; k < 14; k++) { var a = k / 14 * 2 * Math.PI, u = [350 + q[0] * Math.cos(a), 64 + q[1] * Math.sin(a)]; s += ln(u[0], u[1], u[0] - 6 * Math.cos(a), u[1] - 6 * Math.sin(a), 'c5', 1.6); } }); s += ov(350, 64, 10, 5, 'c1');
+    s += mb(66, 134, 'a hill', 'c2') + mt(66, 150, 'closed lines') + mb(200, 134, 'a cliff') + mt(200, 150, 'lines pressed together') + mb(350, 134, 'a pond', 'c2') + mt(350, 150, 'closed, marks point in');
+    return [420, 158, s];
+  };
+
+  F.eventhorizon = function () {
+    var x = 130, y = 90, s = bx(0, 0, 262, 180, NIGHT) + ci(x, y, 48, '#000000', '#f2a35c', 2.6), far = [[x + 92, y - 50], [x - 90, y + 48], [x + 18, y - 72]];
+    s += pa('M' + (x + 62) + ' ' + (y + 12) + 'q30 14 62 10', '#ffe08a', 2.6) + K.head(x + 130, y + 21, -0.1, '#ffe08a', 10) + pa('M' + (x - 60) + ' ' + (y - 22) + 'q-26 -20 -58 -26', '#ffe08a', 2.6) + K.head(x - 124, y - 50, 3.4, '#ffe08a', 10) + pa('M' + (x + 28) + ' ' + (y - 20) + 'q14 26 -16 24', '#8fb6d6', 2.6) + K.head(x + 6, y + 4, 3.3, '#8fb6d6', 10) + pa('M' + (x - 26) + ' ' + (y + 24) + 'q-14 -22 14 -24', '#8fb6d6', 2.6) + K.head(x - 7, y - 1, -0.1, '#8fb6d6', 10) + ci(x, y, 3, '#ffffff') + tx(x - 44, y + 68, 'event horizon', { c: '#f2a35c', b: 1 });
+    s += tx(276, 40, 'outside: some light', {}) + tx(276, 56, 'still gets away', { b: 1 }) + tx(276, 92, 'inside: every path', {}) + tx(276, 108, 'leads to the middle', { b: 1 }) + tx(276, 144, 'mass of the Sun:') + tx(276, 160, '3 km from the centre');
+    return [420, 180, s];
+  };
+
+  F.kirkgaps = function () {
+    var X = function (a) { return 20 + (a - 2) * 262; }, s = '', G = [[2.5, '3:1'], [2.82, '5:2'], [2.95, '7:3'], [3.27, '2:1']], k, a, d; for (k = 0; k < 74; k++) { a = 2.1 + k * 0.0167; d = 42 + 46 * Math.exp(-Math.pow((a - 2.38) / 0.17, 2)) + 38 * Math.exp(-Math.pow((a - 2.62) / 0.1, 2)) + 42 * Math.exp(-Math.pow((a - 3.12) / 0.1, 2)); if (a < 2.18) d *= 0.35; G.forEach(function (g) { d *= 1 - 0.96 * Math.exp(-Math.pow((a - g[0]) / 0.021, 2)); }); if (a > 3.29) d *= 0.12; s += bx(X(a), 132 - d, 3.6, d, 'c1'); }
+    G.forEach(function (g, i) { s += mb(X(g[0]) + 2, 12, g[1], 'c2') + ar(X(g[0]) + 2, 18, X(g[0]) + 2, i === 3 ? 84 : 34, 'c2', 2); }); s += ln(20, 132, 400, 132, S, 1.6); [2, 2.5, 3, 3.5].forEach(function (t) { s += mt(X(t), 148, t.toFixed(1), null, 11.5); }); s += mt(210, 164, 'distance from the Sun, in astronomical units');
+    return [424, 170, s];
+  };
+
+  F.ppstep = function () {
+    var P = function (x, y, n) { return ci(x, y, 17, n ? 'l1' : 'l2', n ? 'c1' : 'c2', 2.2) + mb(x, y + 6, n ? 'n' : 'p', n ? 'c1' : 'c2', 16); }, s = P(30, 66) + P(110, 66) + ar(49, 66, 66, 66, S, 2.4) + ar(91, 66, 74, 66, S, 2.4) + ar(140, 66, 196, 66, S, 2.6) + mt(168, 54, 'weak force', 'c4') + P(232, 66) + P(264, 66, 1) + mt(248, 106, 'deuterium') + mt(70, 106, 'two protons');
+    s += ar(290, 52, 332, 26, 'c2', 2.4) + tx(338, 28, 'e^+', { b: 1, c: 'c2', z: 15 }) + tx(364, 28, 'positron', {}) + ar(292, 76, 332, 92, S, 2.4, { dash: '5 4' }) + tx(338, 98, 'ν', { b: 1, z: 15 }) + tx(364, 98, 'neutrino', {});
+    s += bx(44, 122, 332, 30, 'fill', null, 0, 6) + mt(210, 142, 'inside the proton: an up quark becomes a down quark', null, 12);
+    return [424, 158, s];
+  };
+
+  F.rrlight = function () {
+    var g = plot({ at: [48, 10, 240, 128], x: [0, 1.65], y: [13.4, 11.9], xt: [0, 0.5, 1, 1.5], yt: [12, 12.5, 13], xl: 'time, days', yl: 'magnitude', yw: 36 }), s = g.s, P = [], k, T = 0.55; for (k = 0; k <= 330; k++) { var t = k / 200, u = ((t / T) % 1); P.push([t, u < 0.13 ? 13.1 - 1 * (0.5 - 0.5 * Math.cos(Math.PI * u / 0.13)) : 13.1 - Math.exp(-(u - 0.13) / 0.24) * 0.98 - 0.02 * (1 - u)]); }
+    s += g.p(P, 'c1', 3) + ar(g.X(0.63), g.Y(11.97), g.X(0.63 + T), g.Y(11.97), 'c2', 1.8, { both: 1 }) + mb(g.X(0.63 + T / 2), g.Y(11.97) + 16, 'half a day', 'c2') + tx(302, 44, 'up: fast', { b: 1 }) + tx(302, 62, 'down: slow', { b: 1 }) + tx(302, 98, 'every one about as') + tx(302, 113, 'bright as 50 Suns');
+    return [420, 174, s];
+  };
+
+  F.orbitenergy = function () {
+    var s = ln(30, 62, 300, 62, S, 1.8), B = [[50, 1, 'kinetic', '+K', 'c3'], [140, -2, 'potential', '−2K', 'c1'], [230, -1, 'total', '−K', 'c2']]; B.forEach(function (q) { var h = q[1] * 40; s += bx(q[0], h > 0 ? 62 - h : 62, 50, Math.abs(h), q[4], null, 0, 2) + mb(q[0] + 25, h > 0 ? 82 : 52, q[2], q[4]) + mb(q[0] + 25, h > 0 ? 46 : 62 - h - 14, q[3], 'paper', 16); });
+    s += tx(312, 66, 'zero: just free', { c: S }) + tx(312, 92, 'below zero:', { b: 1 }) + tx(312, 108, 'bound to the Earth') + tx(312, 136, '+K more: gone');
+    return [430, 150, s];
+  };
+
+  F.typeia = function () {
+    var s = bx(0, 0, 420, 150, NIGHT) + ci(84, 74, 52, '#e8643c') + pa('M130 52C170 60 214 66 238 84C258 98 276 86 272 74', '#f2a35c', 5) + ov(268, 76, 34, 10, 'none', '#f2a35c', 3) + ci(268, 76, 9, '#e8f1ff', '#ffffff', 1.4), k, a; for (k = 0; k < 14; k++) { a = k / 14 * 2 * Math.PI; s += ln(372 + 12 * Math.cos(a), 76 + 12 * Math.sin(a), 372 + (k % 2 ? 26 : 36) * Math.cos(a), 76 + (k % 2 ? 26 : 36) * Math.sin(a), '#ffe08a', 3); }
+    s += ci(372, 76, 14, '#fff6d8') + ar(308, 76, 330, 76, '#ffffff', 2.4) + tx(84, 142, 'a large neighbour', { a: 'm', c: '#ffffff' }) + tx(262, 116, 'white dwarf', { a: 'm', c: '#ffffff', b: 1 }) + tx(262, 131, 'near 1.4 Suns', { a: 'm', c: '#ffffff' }) + tx(372, 131, 'type Ia', { a: 'm', c: '#ffe08a', b: 1 });
+    return [420, 150, s];
+  };
+
+  F.eccbars = function () {
+    return [420, 196, bars([['Mercury', 0.206, '0.21', 'c2', 1], ['Mars', 0.093, '0.09', 'c2', 1], ['Saturn', 0.054, '0.05'], ['Jupiter', 0.049, '0.05'], ['Uranus', 0.047, '0.05'], ['Earth', 0.017, '0.02'], ['Neptune', 0.009, '0.01'], ['Venus', 0.007, '0.01']], { left: 80, top: 4, gap: 24, h: 17, right: 60 })];
+  };
+
+  F.contraction = function () {
+    var k = 78, s = tx(4, 16, 'from the Earth', { b: 1, c: 'c1' }) + ci(24, 48, 9, 'l1', 'c1', 2) + ci(24 + 4 * k, 48, 9, 'c5') + ar(38, 48, 10 + 4 * k, 48, 'c1', 2, { both: 1 }) + mb(24 + 2 * k, 40, '4 light-years', 'c1') + tx(352, 40, '6.7 years', {}) + tx(4, 98, 'from the ship: everything moves past, and is shorter', { b: 1, c: 'c2' });
+    s += ov(24, 130, 7.2, 9, 'l1', 'c1', 2) + ov(24 + 3.2 * k, 130, 7.2, 9, 'c5') + ar(38, 130, 10 + 3.2 * k, 130, 'c2', 2, { both: 1 }) + mb(24 + 1.6 * k, 122, '3.2 light-years', 'c2') + tx(300, 122, '5.3 years') + tx(300, 140, '4 × 0.8 = 3.2', { b: 1, c: 'c2' });
+    return [420, 152, s];
+  };
+
+  F.caloris = function () {
+    var x = 116, y = 88, R = 74, s = ci(x, y, R, '#b7b1a8', '#6d675e', 2) + ci(x, y, 58, '#d9a05b', '#6d675e', 1.4), k; [22, 44, 66].forEach(function (a) { [1, -1].forEach(function (m) { s += pa('M' + (x - R + 4) + ' ' + (y + m * a * 0.14) + 'C' + (x - 26) + ' ' + (y + m * a) + ' ' + (x + 26) + ' ' + (y + m * a) + ' ' + (x + R - 5) + ' ' + (y + m * a * 0.14), '#1c63a5', 2.2, 'none', '6 4'); }); });
+    s += pa('M' + (x - R + 3) + ' ' + (y - 24) + 'Q' + (x - R + 14) + ' ' + y + ' ' + (x - R + 3) + ' ' + (y + 24), 'c2', 7) + ar(8, y, 38, y, 'c2', 4); for (k = -2; k <= 2; k++) s += pa('M' + (x + R - 6 - Math.abs(k)) + ' ' + (y + k * 9 - 4) + 'l9 4l-9 4z', 'ink', 1, 'ink');
+    s += tx(2, 14, 'Caloris basin', { b: 1, c: 'c2' }) + ln(34, 20, 43, 62, 'c2', 1.2) + tx(210, 72, 'broken ground,', { b: 1 }) + tx(210, 88, 'hills and cracks,') + tx(210, 104, 'exactly opposite') + ln(206, 84, 194, 86, S, 1.2) + tx(210, 142, 'the shock went through', { c: 'c1' }) + tx(210, 157, 'the core and around it', { c: 'c1' });
+    return [420, 172, s];
+  };
+
+  F.twovolc = function () {
+    var s = pa('M8 118L78 34Q86 30 94 34L164 118Z', INK, 1.4, ROCK3) + pa('M30 118L82 52M142 118L90 52M52 118L84 66M120 118L88 66', '#7a5a36', 1.4) + ln(86, 34, 86, 118, 'c2', 4) + bx(4, 118, 166, 14, ROCK2, INK, 1) + pa('M4 132L170 160V172L4 144Z', INK, 1.2, '#6d7f8f') + ar(30, 146, 70, 153, '#ffffff', 2);
+    s += pa('M210 118Q320 66 416 118Z', INK, 1.4, '#5a4a44') + ln(314, 92, 314, 118, 'c2', 4) + bx(206, 118, 212, 14, '#6d7f8f', INK, 1) + pa('M296 172C296 152 306 146 312 134H318C324 146 334 152 334 172Z', 'none', 0, 'c2');
+    s += mb(86, 14, 'composite, steep') + mb(314, 14, 'shield, flat', 'c2') + tx(128, 46, 'sticky magma') + tx(128, 62, 'with water') + mt(314, 60, 'runny magma') + tx(2, 188, 'plate goes down: not on Venus') + mt(318, 188, 'hot spot: Venus has these', 'c2');
+    return [420, 194, s];
+  };
+
+  F.tephra = function () {
+    var s = '', cols = [['lake', 62, ['#8fa9a0', '#a9bdb4', '#8fa9a0']], ['bog', 96, ['#6b5236', '#7d6243', '#5a452e']], ['ice core', 44, [ICE, '#cfe3f2', ICE]]], x, k; cols.forEach(function (q, i) { x = 24 + i * 100; [0, 1, 2].forEach(function (j) { s += bx(x, 26 + j * 42, 54, 42, q[2][j]); }); s += bx(x, q[1], 54, 9, INK) + bx(x, 26, 54, 126, 'none', S, 1.8) + mt(x + 27, 18, q[0]); }); s += ln(78, 66.5, 124, 100.5, 'c2', 2, '5 4') + ln(178, 100.5, 224, 48.5, 'c2', 2, '5 4');
+    s += tx(296, 48, 'the same ash', { b: 1, c: 'c2' }) + tx(296, 64, 'in all three:', { c: 'c2' }) + tx(296, 80, 'one eruption,') + tx(296, 95, 'one date') + tx(296, 130, 'above it: younger') + tx(296, 146, 'below it: older');
+    return [420, 160, s];
+  };
+
+  F.oiltrap = function () {
+    var arch = function (y, h) { return 'M0 ' + (y + 46) + 'Q70 ' + (y + 40) + ' 140 ' + y + 'T280 ' + (y + 46) + 'V' + (y + 46 + h) + 'Q210 ' + (y + 40 + h) + ' 140 ' + (y + h) + 'T0 ' + (y + 46 + h) + 'Z'; }, A = function (y, h, c) { return pa('M0 ' + (y + 44) + 'C70 ' + (y + 44) + ' 80 ' + y + ' 140 ' + y + 'S210 ' + (y + 44) + ' 280 ' + (y + 44) + 'V' + (y + 44 + h) + 'C210 ' + (y + 44 + h) + ' 200 ' + (y + h) + ' 140 ' + (y + h) + 'S70 ' + (y + 44 + h) + ' 0 ' + (y + 44 + h) + 'Z', INK, 1.2, c); };
+    var s = clip(0, 0, 280, 176, bx(0, 0, 280, 176, ROCK2) + A(20, 26, '#7b848c') + A(46, 46, '#efe0b0') + A(92, 90, ROCK3) + clip(0, 0, 280, 72, pa('M0 90C70 90 80 47 140 47S210 90 280 90V72H0Z', 'none', 0, '#f6c9c0')) + clip(0, 0, 280, 86, '')), k;
+    s = clip(0, 0, 280, 176, bx(0, 0, 280, 176, ROCK2) + A(20, 26, '#7b848c') + A(46, 46, '#efe0b0') + clip(0, 0, 280, 61, A(46, 46, '#f3b8a4')) + clip(0, 61, 280, 15, A(46, 46, '#3a2c1c')) + clip(0, 76, 280, 100, A(46, 46, '#9cc7e6')) + A(92, 90, ROCK3)) + bx(0, 0, 280, 176, 'none', S, 1.6);
+    s += mt(140, 38, 'tight cap rock', '#ffffff') + mt(140, 58, 'gas', INK, 12) + mt(140, 73, 'oil', '#ffffff', 12) + mt(140, 88, 'water', INK, 12) + mt(140, 140, 'source rock, 60 to 120 °C', '#ffffff', 12) + ar(40, 120, 70, 92, INK, 2.2) + tx(292, 40, 'low permeability:', { b: 1 }) + tx(292, 56, 'nothing gets out') + tx(292, 88, 'high permeability:', { b: 1, c: 'c2' }) + tx(292, 104, 'open sandstone,', { c: 'c2' }) + tx(292, 119, 'it can flow', { c: 'c2' });
+    return [420, 176, s];
+  };
+
+  F.corecut = function () {
+    var x = 106, y = 92, k = 84 / 6371, s = ci(x, y, 84, '#c9a27a', '#6d5238', 1.6) + ci(x, y, 3480 * k, '#f2a35c', '#8a4b1c', 1.6) + ci(x, y, 1220 * k, '#fff0c0', '#8a4b1c', 1.8);
+    s += tx(206, 40, 'mantle and crust', {}) + ln(202, 36, 168, 48, S, 1.2) + tx(206, 80, 'outer core: liquid', { b: 1, c: 'c2' }) + ln(202, 78, 138, 84, S, 1.2) + tx(206, 97, '95% of the core’s mass', { c: 'c2' }) + tx(206, 132, 'inner core: solid', { b: 1 }) + ln(202, 128, 114, 98, S, 1.2) + tx(206, 149, '4% of the volume, a little') + tx(206, 164, 'denser: 5% of the mass');
+    return [420, 184, s];
+  };
+
+  F.parallax25 = function () {
+    var s = '', y = 92, k; s += ov(50, y, 18, 62, 'none', S, 1.6) + ci(50, y, 11, '#f2b632', '#a86b00', 1.6) + ci(50, y - 62, 7, 'c1') + ci(50, y + 62, 7, 'c1') + ci(236, y, 7, 'c2') + ln(50, y - 62, 390, y + 51.3, 'c1', 1.8) + ln(50, y + 62, 390, y - 51.3, 'c1', 1.8) + ln(50, y, 236, y, S, 1.4, '4 3') + arc(236, y, 60, 161.6, 180, 'c2', 2.2); for (k = 0; k < 9; k++) s += ci(396 + (k % 2) * 10, 18 + k * 18, 2.2, S);
+    s += tx(140, y - 6, '0.4″', { b: 1, c: 'c2' }) + tx(64, 24, 'January') + tx(64, 172, 'July') + mt(262, y + 26, 'the star', 'c2') + tx(256, 20, 'far stars stand still', {}) + tx(210, 164, '1 ÷ 0.4 = 2.5 parsecs', { b: 1, z: 15 });
+    return [420, 184, s];
+  };
+
+  F.ecapture = function () {
+    var P = function (x, y, n, r) { r = r || 20; return ci(x, y, r, n ? 'l1' : 'l2', n ? 'c1' : 'c2', 2.4) + mb(x, y + r * 0.34, n ? 'n' : 'p', n ? 'c1' : 'c2', r * 0.95); }, s = ci(26, 60, 11, 'l5', 'c5', 2.2) + mb(26, 65, 'e^−', 'c5') + mb(62, 66, '+', S, 18) + P(104, 60) + ar(138, 60, 196, 60, S, 2.8) + mt(167, 48, 'weak force', 'c4', 12) + P(234, 60, 1) + mb(276, 66, '+', S, 18) + ar(296, 60, 342, 60, S, 2.4, { dash: '5 4' }) + mb(354, 66, 'ν', 'ink', 17) + mt(104, 100, 'proton') + mt(26, 90, 'electron') + mt(234, 100, 'neutron') + mt(354, 90, 'neutrino');
+    s += mt(210, 134, 'charge: −1 + 1 = 0, so the neutron and the neutrino have none');
+    return [420, 142, s];
+  };
+
+  F.altimetry = function () {
+    var s = clip(0, 0, 420, 178, pa('M0 84C80 84 120 84 160 78C190 72 210 58 226 58S262 72 292 78C332 84 372 84 420 84V178H0Z', '#1c63a5', 1.8, SEA) + pa('M0 178V158H150C186 156 204 112 226 108C248 112 266 156 302 158H420V178Z', INK, 1.4, ROCK3)); [[120, 150], [170, 134], [332, 150], [282, 134]].forEach(function (p) { s += ar(p[0], p[1] - 34, p[0] + (226 - p[0]) * 0.36, p[1] - 28, '#0b4f8a', 2.6); });
+    s += bx(214, 6, 24, 14, 'fill', 'ink', 1.8, 2) + bx(188, 8, 22, 9, 'l1', 'c1', 1.6) + bx(242, 8, 22, 9, 'l1', 'c1', 1.6) + ar(222, 22, 222, 54, 'c2', 2.2) + ar(230, 54, 230, 22, 'c2', 2.2) + tx(270, 18, 'satellite with radar') + tx(270, 44, 'a bump of a few meters', { c: 'c2', b: 1 }) + ln(266, 42, 244, 56, 'c2', 1.2) + tx(8, 126, 'pulled toward', { c: INK }) + tx(8, 141, 'the mountain', { c: INK }) + tx(4, 60, 'sea level', {}) + ln(0, 84, 420, 84, INK, 1.1, '3 4');
+    return [420, 178, s];
+  };
+
+  F.anvil = function () {
+    var s = bx(0, 0, 268, 176, '#cfe3f2') + bx(0, 0, 268, 34, '#b9cfe6') + ln(0, 34, 268, 34, 'c2', 2.2, '6 4') + pa('M92 146C70 146 72 124 86 120C70 108 84 92 96 92C86 76 98 64 108 66C102 56 104 50 84 46C52 44 40 40 30 34H262C240 44 214 44 184 50C176 56 180 66 178 74C194 80 190 98 180 100C196 108 194 124 182 126C194 134 186 146 172 146Z', '#8fa4b5', 1.8, '#ffffff') + ln(0, 162, 268, 162, INK, 2) + ar(120, 136, 120, 74, 'c2', 3) + ar(152, 136, 152, 74, 'c2', 3); [100, 120, 140, 160].forEach(function (x) { s += ln(x, 148, x - 5, 158, '#1c63a5', 1.8); });
+    s += tx(280, 28, 'tropopause', { b: 1, c: 'c2' }) + tx(280, 44, 'about 12 km up') + tx(280, 76, 'warm air rises until') + tx(280, 91, 'it meets air that is') + tx(280, 106, 'no longer colder') + tx(280, 138, 'then it spreads out:') + tx(280, 154, 'the anvil', { b: 1 });
+    return [420, 176, s];
+  };
+
+  F.hurricanepath = function () {
+    var X = function (lon) { return 8 + (100 - lon) * 3.1; }, Y = function (lat) { return 172 - (lat - 5) * 3.6; }, m = function (L) { return L.map(function (q) { return [X(q[0]), Y(q[1])]; }); }, s = clip(0, 0, 270, 178, bx(0, 0, 270, 178, SEA) + pa(poly(m([[100, 52], [100, 26], [97.4, 26], [97, 28], [94, 29.6], [90, 29.3], [85, 29.8], [83, 29], [82.6, 27], [81, 25.2], [80.2, 26.8], [81.4, 30.7], [79, 33.2], [75.6, 35.3], [76, 37.5], [74, 40.4], [70, 41.7], [70.6, 43.2], [67, 44.8], [61, 45.4], [64, 47.5], [56, 51.6], [56, 53]])) + 'Z', INK, 1.4, ROCK2) + pa(poly(m([[84.8, 21.9], [80, 23], [74.3, 20.3], [77.5, 19.9], [82, 22.2]])) + 'Z', INK, 1.2, ROCK2) + pa(poly(m([[74.4, 18.4], [73, 19.9], [68.5, 18.6], [71, 17.8]])) + 'Z', INK, 1.2, ROCK2) + pa(poly(m([[78, 5], [77, 8.6], [72, 11.8], [62, 10.6], [54, 5]])) + 'Z', INK, 1.4, ROCK2) + pa(poly(m([[17.5, 14], [16.6, 21], [13, 27], [10, 30], [10, 5], [13, 9]])) + 'Z', INK, 1.4, ROCK2));
+    s += pa(smooth(m([[27, 12], [42, 14], [55, 17], [66, 22], [72.6, 28], [73, 33], [68, 38.6], [56, 43.4], [44, 47]])), 'c2', 4.4) + K.head(X(41), Y(48.4), -0.42, 'c2', 14); [[30, 18], [46, 21]].forEach(function (q) { s += ar(X(q[0]), Y(q[1] + 1), X(q[0]) - 26, Y(q[1]) , INK, 2); }); [[56, 36], [40, 39]].forEach(function (q) { s += ar(X(q[0]), Y(q[1]), X(q[0]) + 26, Y(q[1] + 1), INK, 2); }); s += bx(0, 0, 270, 178, 'none', S, 1.4) + ln(0, Y(30), 270, Y(30), INK, 1.1, '4 4');
+    s += tx(282, 48, 'westerlies:', { b: 1 }) + tx(282, 64, 'back to the northeast') + tx(282, 90, '30° N', { c: S }) + tx(282, 130, 'trade winds:', { b: 1 }) + tx(282, 146, 'to the west');
+    return [420, 178, s];
+  };
+
+  F.marsfrost = function () {
+    var s = clip(0, 0, 262, 172, bx(0, 0, 262, 70, '#f0d2b0') + pa('M0 70Q60 60 130 68T262 64V172H0Z', 'none', 0, '#b8562e') + pa('M0 92Q60 84 130 90T262 88V172H0Z', 'none', 0, '#d7e6f2') + pa('M112 60V110H172V60Z', 'none', 0, '#f0d2b0') + pa('M112 68V108H172V67', INK, 1.4)), k; for (k = 0; k < 34; k++) s += pa('M' + (8 + rnd(k, 1) * 246) + ' ' + (118 + rnd(k, 2) * 48) + 'l5 -4l5 3l-3 5z', 'none', 0, '#b98a70'); for (k = 0; k < 5; k++) s += bx(118 + k * 11, 104, 8, 5, '#ffffff', '#8fb6d6', 1);
+    s += pa('M18 66L40 42H88L110 66M34 42V34H94V42', INK, 3) + bx(38, 26, 52, 18, '#8c98a4', INK, 1.6, 2) + pa('M90 34L128 22L146 56', INK, 3) + pa('M138 54h16l-3 12h-10z', INK, 1.4, '#8c98a4') + ar(142, 98, 142, 78, '#1c63a5', 2.2) + bx(0, 0, 262, 172, 'none', S, 1.4);
+    s += tx(274, 40, 'a few centimeters', {}) + tx(274, 55, 'of dust', { b: 1 }) + ln(270, 48, 236, 78, S, 1.2) + tx(274, 96, 'ice and rock,', { b: 1, c: 'c1' }) + tx(274, 112, 'frozen for years', { c: 'c1' }) + tx(274, 144, 'in the open, the ice') + tx(274, 159, 'turned into vapor');
+    return [420, 172, s];
+  };
+
+  F.pegasus = function () {
+    /* right ascension in hours, declination in degrees, north up and east to the left */
+    var X = function (r) { return 206 - (r > 12 ? r - 24 : r) * 15 * 5.0 * 0.86; }, Y = function (d) { return 178 - (d - 10) * 5.0; }, st = { a: [0.14, 29.1], b: [23.063, 28.1], c: [23.08, 15.2], d: [0.22, 15.2], e: [0.655, 30.9], f: [1.162, 35.6], g: [0.946, 38.5], h: [0.83, 41.1], i: [2.065, 42.3] }, P = function (k) { return [X(st[k][0]), Y(st[k][1])]; }, m = [X(0.712), Y(41.27)], s = bx(0, 0, 300, 184, NIGHT), k;
+    [['a', 'b'], ['b', 'c'], ['c', 'd'], ['d', 'a']].forEach(function (e) { s += ln(P(e[0])[0], P(e[0])[1], P(e[1])[0], P(e[1])[1], '#8fb6d6', 1.6); }); [['a', 'e'], ['e', 'f'], ['f', 'i']].forEach(function (e) { s += ln(P(e[0])[0], P(e[0])[1], P(e[1])[0], P(e[1])[1], '#5d7488', 1.4); }); s += ln(P('f')[0], P('f')[1], P('g')[0], P('g')[1], '#f2a35c', 2) + ln(P('g')[0], P('g')[1], P('h')[0], P('h')[1], '#f2a35c', 2); Object.keys(st).forEach(function (k) { s += ci(P(k)[0], P(k)[1], 'abcdfi'.indexOf(k) >= 0 ? 4.4 : 3, '#ffffff'); });
+    s += ov(m[0], m[1], 13, 5, '#f2d9a0', '#ffe08a', 1.4, 35) + tx(P('e')[0] + 4, P('e')[1] + 18, '1', { c: '#ffe08a', b: 1 }) + tx(P('f')[0] - 14, P('f')[1] + 14, '2', { c: '#ffe08a', b: 1 }) + mt((P('a')[0] + P('c')[0]) / 2, P('c')[1] + 20, 'the Great Square', '#ffffff') + tx(m[0] + 20, m[1] + 2, 'the galaxy', { c: '#ffe08a', b: 1 });
+    s += tx(312, 40, '1, 2: two stars', {}) + tx(312, 56, 'out from the') + tx(312, 71, 'corner') + tx(312, 102, 'then turn right,') + tx(312, 117, 'past two faint stars');
+    return [430, 184, s];
+  };
+
+  F.decomp = function () {
+    var g = plot({ at: [48, 22, 230, 140], x: [0, 1700], y: [130, 0], xt: [0, 500, 1000, 1500], yt: [0, 40, 80, 120], grid: false, yl: 'depth, km', yw: 30, bare: true }), sol = function (d) { return 1090 + 4.4 * d; }, geo = function (d) { return 1420 * (1 - Math.exp(-d / 42)); }, up = function (d) { return 1390 + 0.5 * d; }, L = function (f, a, b) { var p = [], d; for (d = a; d <= b + 0.01; d += 2) p.push([f(d), d]); return p; }, melt = L(sol, 0, 78).concat(L(up, 0, 78).reverse()), s = pa(poly(melt.map(function (q) { return [g.X(q[0]), g.Y(q[1])]; })) + 'Z', 'none', 0, 'l5') + g.s + ln(48, 22, 278, 22, S, 1.6) + ln(48, 22, 48, 162, S, 1.6);
+    s += g.p(L(sol, 0, 130), 'c5', 2.8) + g.p(L(geo, 0, 130), S, 2.2, '6 4') + g.p(L(up, 6, 128), 'c2', 3.4) + K.head(g.X(1390), g.Y(2), -Math.PI / 2, 'c2', 13) + g.dot(up(76), 76, 'c2', 6) + mt(163, 14, 'temperature, °C') .replace(/$/, '');
+    s = s.replace(/<text[^>]*>(0|500|1000|1500)<\/text>/g, function (t) { return t; }) + tx(290, 44, 'melt', { b: 1, c: 'c5' }) + ln(286, 42, g.X(1330), g.Y(22), S, 1.2) + tx(290, 96, 'melting starts', { b: 1, c: 'c2' }) + tx(290, 112, 'here', { b: 1, c: 'c2' }) + ln(286, 100, g.X(1445), g.Y(76), 'c2', 1.2) + tx(290, 144, 'red: rising rock', { c: 'c2' }) + tx(60, 150, 'dashed: normal rock', { c: S }) + tx(290, 160, 'gold: melting line', { c: 'c5' });
+    return [420, 184, s];
+  };
+
+  F.ozoneyear = function () {
+    var V = [270, 262, 255, 250, 245, 238, 228, 205, 150, 118, 175, 255, 272], N = 'J F M A M J J A S O N D'.split(' '), g = plot({ at: [44, 10, 256, 130], x: [0, 12], y: [0, 320], xt: N.map(function (n, i) { return [i + 0.5, n]; }), yt: [0, 100, 200, 300], grid: false, yl: 'ozone, Dobson units', yw: 30 }), s = bx(g.X(8.7), 10, g.X(11.7) - g.X(8.7), 130, 'l3') + g.s;
+    s += pa(smooth(V.map(function (v, i) { return [g.X(i === 12 ? 12 : i + 0.5), g.Y(v)]; })), 'c1', 3) + g.dot(9.5, 118, 'c2', 6) + mb(g.X(10.2), 24, 'spring', 'c3') + tx(312, 56, 'October:', { b: 1, c: 'c2' }) + tx(312, 72, 'less than half', { c: 'c2' }) + tx(312, 104, 'June to August:', {}) + tx(312, 119, 'polar night');
+    return [420, 164, s];
+  };
+
+  F.psychro = function () {
+    var s = '', T = function (x, t, wet, dry) { var y = 128 - t * 3.1; return bx(x - 6, 14, 12, 116, 'paper', S, 1.6, 6) + ln(x, 130, x, y, 'c2', 5) + ci(x, 136, 9, 'c2') + (wet ? bx(x - 11, 126, 22, 24, 'l1', 'c1', 1.8, 6) : '') + tx(x + 10, y + 4, t + ' °C', { b: 1 }) + mt(x, 166, wet ? 'wet' : 'dry', wet ? 'c1' : null); };
+    s += T(44, 30) + T(116, 18, 1) + T(258, 30) + T(330, 29, 1) + mb(84, 186, 'dry air: 12 degrees apart', 'c2') + mb(298, 186, 'humid air: nearly the same', 'c1') + ln(200, 10, 200, 190, 'grid', 1.6) + tx(131, 112, 'water', { c: 'c1' }) + tx(131, 126, 'evaporates', { c: 'c1' }) + tx(131, 140, 'and cools', { c: 'c1' });
+    return [420, 192, s];
+  };
+
+  F.seafloorage = function () {
+    var g = plot({ at: [46, 26, 244, 126], x: [0, 125], y: [7, 0], xt: [0, 25, 50, 75, 100, 125], yt: [0, 2, 4, 6], xl: 'age of the floor, million years', yl: 'depth, km', yw: 26, grid: false, bare: true }), f = function (t) { return 2.5 + 0.35 * Math.sqrt(t); }, p = [], t; for (t = 0; t <= 125; t += 2.5) p.push([g.X(t), g.Y(f(t))]);
+    var s = bx(g.X(0), g.Y(0), g.X(125) - g.X(0), g.Y(7) - g.Y(0), SEA) + pa(poly(p) + 'V' + g.Y(7) + 'H' + g.X(0) + 'Z', INK, 1.4, ROCK3) + g.s + g.dot(0, 2.5, 'c2', 5) + g.dot(100, 6, 'c2', 5) + tx(g.X(0) + 9, g.Y(2.1), 'ridge, 2.5 km', { c: INK, b: 1 }) + tx(g.X(100), g.Y(5), '6 km', { a: 'm', c: INK, b: 1 }) + tx(46, 14, 'the sea surface') + tx(304, 60, 'young: hot,') + tx(304, 75, 'light, high') + tx(304, 112, 'old: cold,', { b: 1, c: 'c1' }) + tx(304, 127, 'dense, low', { b: 1, c: 'c1' });
+    return [420, 186, s];
+  };
+
+  F.circumpolar = function () {
+    var x = 138, y = 82, s = bx(0, 0, 276, 164, NIGHT), k, W = [[-14, -8], [-6, 5], [1, -3], [9, 6], [15, -6]], cas = function (a, d, c) { var X = x + d * Math.cos(a), Y = y - d * Math.sin(a), q = W.map(function (w) { var t = -a + Math.PI / 2; return [X + w[0] * Math.cos(t) - w[1] * Math.sin(t), Y + w[0] * Math.sin(t) + w[1] * Math.cos(t)]; }); return pa(poly(q), c, 1.6) + q.map(function (p) { return ci(p[0], p[1], 2.4, '#ffffff'); }).join(''); };
+    s += pa('M0 148H276V164H0Z', 'none', 0, '#2c3b30') + ln(0, 148, 276, 148, '#8fb6d6', 2) + ci(x, y, 46, 'none', '#ffe08a', 1.6, '5 4') + ci(x, y, 3.6, '#ffffff') + tx(x + 7, y + 4, 'pole', { c: '#ffffff' }) + cas(1.6, 46, '#ffe08a') + cas(3.6, 46, '#8fb6d6') + cas(-0.7, 46, '#8fb6d6'); s += arc(x, y, 104, 20, -20, '#f2a35c', 1.8, { head: 1 }).slice(0, 0);
+    s += pa(K.arcd(x, y, 106, 0, 180) + 'M' + (x - 106) + ' ' + y + 'A106 106 0 0 0 ' + (x - 82) + ' 148M' + (x + 106) + ' ' + y + 'A106 106 0 0 1 ' + (x + 82) + ' 148', '#f2a35c', 1.6, 'none', '5 4'); s = clip(0, 0, 276, 164, s) + tx(288, 48, 'near the pole:', { b: 1 }) + tx(288, 64, 'never sets') + tx(288, 100, 'farther out:', { b: 1, c: 'c5' }) + tx(288, 116, 'dips below the', { c: 'c5' }) + tx(288, 131, 'horizon each day', { c: 'c5' });
+    return [420, 164, s];
+  };
+
+  F.marefill = function () {
+    var s = '', one = function (x, fill, t, b) { var r = pa('M' + x + ' 60H' + (x + 22) + 'L' + (x + 34) + ' 46L' + (x + 52) + ' 82Q' + (x + 100) + ' 98 ' + (x + 148) + ' 82L' + (x + 166) + ' 46L' + (x + 178) + ' 60H' + (x + 200) + 'V140H' + x + 'Z', INK, 1.4, '#cfcac0'); if (fill) r += pa('M' + (x + 42.5) + ' 64H' + (x + 157.5) + 'L' + (x + 148) + ' 82Q' + (x + 100) + ' 98 ' + (x + 52) + ' 82Z', INK, 1.4, '#4a4d54') + [70, 100, 130].map(function (d) { return ln(x + d, 140, x + d, 86, '#4a4d54', 5) + ar(x + d, 134, x + d, 104, '#e8643c', 2); }).join(''); return r + mb(x + 100, 160, t, b ? 'c2' : null); };
+    s += one(4, false, 'first: a huge impact') + one(216, true, 'later: lava from below', 1) + mb(316, 81, 'basalt', '#ffffff') + tx(8, 32, 'bright highland') + ln(40, 36, 24, 56, S, 1.2);
+    return [420, 168, s];
+  };
+
+  F.mercallimap = function () {
+    var x = 130, y = 88, s = bx(0, 0, 262, 176, '#dfe8d4') , L = [[82, 62, '#f8e3a0', 'IV'], [60, 45, '#f2b35c', 'VI'], [36, 28, '#e8743c', 'VIII'], [15, 12, '#b8262e', 'X']]; s += ov(x, y, 112, 80, '#eef0d0', '#a9a295', 1.2) + tx(x - 98, y + 5, 'II', { a: 'm', c: INK, b: 1 }); L.forEach(function (q, i) { s += ov(x, y, q[0], q[1], q[2], '#a9a295', 1.2); s += i < 3 ? tx(x - (q[0] + L[i + 1][0]) / 2, y + 5, q[3], { a: 'm', c: INK, b: 1 }) : tx(x, y + 5, q[3], { a: 'm', c: '#ffffff', b: 1 }); }); s = clip(0, 0, 262, 176, s) + bx(0, 0, 262, 176, 'none', S, 1.4);
+    s += tx(274, 30, 'magnitude: 7.0', { b: 1 }) + tx(274, 46, 'one for the whole map') + tx(274, 80, 'X: buildings fall', { b: 1, c: 'c2' }) + tx(274, 98, 'VIII: walls crack') + tx(274, 116, 'VI: dishes break') + tx(274, 134, 'IV: windows rattle') + tx(274, 152, 'II: hardly felt');
+    return [420, 176, s];
+  };
+
+  F.zeeman = function () {
+    var s = '', strip = function (y, xs, t) { var r = '', k; for (k = 0; k < 40; k++) r += bx(120 + k * 7, y, 7.3, 30, 'hsl(' + (52 - k * 0.8) + ',85%,' + (62 - k * 0.12) + '%)'); xs.forEach(function (x) { r += bx(x - 2, y, 4, 30, INK); }); return r + tx(4, y + 20, t, { b: 1 }); };
+    s += strip(6, [260], 'no field') + strip(56, [236, 260, 284], 'strong field') + strip(106, [], 'weak field') + pa('M250 106H270V136H250Z', 'none', 0, INK).replace('<path', '<path opacity="0.55"') + bx(256, 106, 8, 30, INK) + mt(260, 154, 'too close to see apart: one wider line') + tx(408, 26, '1', { b: 1 }) + tx(408, 76, '3', { b: 1 });
+    return [424, 162, s];
+  };
+
+  F.amphidrome = function () {
+    var x = 116, y = 88, s = bx(4, 4, 224, 168, SEA, INK, 1.4, 26), k, a; for (k = 0; k < 12; k++) { a = k * 30 * D; s += ln(x + 7 * Math.cos(a), y - 5 * Math.sin(a), x + 84 * Math.cos(a), y - 60 * Math.sin(a), '#ffffff', 1.6); if (k % 3 === 0) s += tx(x + 98 * Math.cos(a), y - 72 * Math.sin(a) + 4, k + ' h', { a: 'm', c: INK, b: 1, z: 12 }); }
+    s += ov(x, y, 34, 25, 'none', INK, 1.2, 0, '4 3') + ov(x, y, 70, 51, 'none', INK, 1.2, 0, '4 3') + ci(x, y, 6, 'c2') + pa('M' + (x + 46) + ' ' + (y - 14) + 'A54 40 0 0 0 ' + (x + 8) + ' ' + (y - 38), INK, 2.6) + K.head(x, y - 38.6, 3.1, INK, 10);
+    s += tx(240, 40, 'white lines: where it', {}) + tx(240, 55, 'is high tide, by the hour') + tx(240, 90, 'the middle: no tide', { b: 1, c: 'c2' }) + tx(240, 124, 'dashed: 1 m, then 2 m') + tx(240, 139, 'of tide farther out');
+    return [420, 176, s];
+  };
+
+  F.teapot = function () {
+    /* Sagittarius: right ascension in hours, declination in degrees, east to the left */
+    var X = function (r) { return 34 + (19.25 - r) * 15 * 0.876 * 9.2; }, Y = function (d) { return 26 + (-20.5 - d) * 9.2; }, st = { e: [18.403, -34.4], d: [18.35, -29.8], l: [18.466, -25.4], p: [18.761, -27.0], s: [18.921, -26.3], t: [19.116, -27.7], z: [19.044, -29.9], g: [18.097, -30.4] }, P = function (k) { return [X(st[k][0]), Y(st[k][1])]; }, c = [X(17.761), Y(-29.0)], s = bx(0, 0, 290, 176, NIGHT), k;
+    for (k = 0; k < 9; k++) s += ov(196 + k * 13, 128 - k * 15, 30, 13, '#6f7f94', null, 0, -48).replace('<ellipse', '<ellipse opacity="0.32"'); 'g-d g-e e-d d-l l-p p-d p-s s-t t-z z-p z-e'.split(' ').forEach(function (b) { var u = P(b[0]), v = P(b[2]); s += ln(u[0], u[1], v[0], v[1], '#8fb6d6', 1.6); }); Object.keys(st).forEach(function (k) { s += ci(P(k)[0], P(k)[1], 3.6, '#ffffff'); }); s = clip(0, 0, 290, 176, s);
+    s += ci(c[0], c[1], 7, 'none', '#f2a35c', 2.4) + ln(c[0] - 12, c[1], c[0] + 12, c[1], '#f2a35c', 1.6) + ln(c[0], c[1] - 12, c[0], c[1] + 12, '#f2a35c', 1.6) + tx(P('z')[0] - 6, P('z')[1] + 34, 'handle', { a: 'm', c: '#ffffff' }).slice(0, 0) + tx(302, 62, 'the centre of', { b: 1, c: 'c2' }) + tx(302, 78, 'the Milky Way', { b: 1, c: 'c2' }) + tx(302, 112, 'just past the') + tx(302, 127, 'spout of the teapot');
+    return [430, 176, s];
+  };
+
+  F.pulsarbeam = function () {
+    var s = bx(0, 0, 196, 170, NIGHT), x = 84, y = 86, b = function (a) { var u = [Math.cos(a), -Math.sin(a)], v = [-u[1], u[0]]; return pa('M' + x + ' ' + y + 'L' + (x + u[0] * 100 + v[0] * 15) + ' ' + (y + u[1] * 100 + v[1] * 15) + 'L' + (x + u[0] * 100 - v[0] * 15) + ' ' + (y + u[1] * 100 - v[1] * 15) + 'Z', 'none', 0, '#ffe08a').replace('<path', '<path opacity="0.85"'); }; s = clip(0, 0, 196, 170, s + b(0.35) + b(0.35 + Math.PI)) + ln(x, 16, x, 154, '#ffffff', 1.6, '5 4') + ci(x, y, 15, '#9cc7e6', '#ffffff', 1.6) + pa('M' + (x - 26) + ' 28A26 8 0 0 0 ' + (x + 24) + ' 31', '#ffffff', 2) + K.head(x + 27, 28, -0.8, '#ffffff', 9) + ci(178, 52, 9, '#3f8fd0', '#ffffff', 1.4) + tx(150, 34, 'Earth', { c: '#ffffff', b: 1 });
+    var g = plot({ at: [226, 40, 188, 76], x: [0, 6], y: [0, 1.1], xt: [0, 1.337, [2.674, '2.674'], [4.011, '4.011']], xl: 'time, seconds', yl: 'signal', grid: false }), p = [[0, 0.04]], k; for (k = 0; k < 5; k++) { var t = k * 1.337 + 0.02; p.push([t, 0.04], [t + 0.05, [0.9, 0.7, 1, 0.8, 0.95][k]], [t + 0.12, 0.04]); } p.push([6, 0.04]); s += g.s + g.p(p, 'c2', 2.2) + tx(226, 24, 'one pulse for each turn', { b: 1, c: 'c2' });
+    return [424, 170, s];
+  };
+
+  F.foliation = function () {
+    var s = '', k, x, y, a; [[8, 0], [230, 1]].forEach(function (q) { s += bx(q[0] + 24, 30, 120, 96, '#e3dccd', INK, 1.4, q[1] ? 2 : 4); for (k = 0; k < 24; k++) { x = q[0] + 24 + 16 + (k % 6) * 18 + rnd(k, 1) * 6 - 3; y = 44 + Math.floor(k / 6) * 23 + rnd(k, 2) * 6 - 3; a = q[1] ? rnd(k, 3) * 10 - 5 : rnd(k, 4) * 180; s += '<g transform="rotate(' + a.toFixed(0) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')">' + bx(x - 9, y - 2.6, 18, 5.2, '#4a5a68', null, 0, 2) + '</g>'; } });
+    s += ar(92, 4, 92, 26, S, 2.4) + ar(92, 152, 92, 130, S, 2.4) + ar(8, 78, 28, 78, S, 2.4) + ar(176, 78, 156, 78, S, 2.4) + ar(290, 0, 290, 27, 'c2', 5) + ar(338, 0, 338, 27, 'c2', 5) + ar(290, 156, 290, 129, 'c2', 5) + ar(338, 156, 338, 129, 'c2', 5) + mt(92, 172, 'the same from all sides') + mb(314, 172, 'harder from above: layers', 'c2');
+    return [420, 178, s];
+  };
+
+  F.icelevel = function () {
+    var s = '', one = function (x, ice, sea, t) { var g = clip(x, 20, 196, 124, bx(x, sea, 196, 144 - sea, SEA) + pa('M' + x + ' 144V74H' + (x + 88) + 'L' + (x + 118) + ' 96L' + (x + 142) + ' 124L' + (x + 196) + ' 132V144Z', INK, 1.4, ROCK2) + (ice ? pa('M' + x + ' 74V34Q' + (x + 50) + ' 34 ' + (x + 72) + ' 74Z', '#8fb6d6', 1.6, ICE) : '')); return g + bx(x, 20, 196, 124, 'none', S, 1.4) + mb(x + 98, 14, t); };
+    s += one(4, false, 88, 'warm time') + one(220, true, 108, 'ice age') + ln(338, 88, 414, 88, '#1c63a5', 1.6, '4 3') + ar(392, 89, 392, 107, 'c2', 2.4) + mt(374, 78, '120 m', 'c2') + tx(230, 58, 'ice', { c: INK, b: 1 }) + mb(50, 112, 'land', INK) + mb(266, 112, 'land', INK) + tx(146, 116, 'sea', { c: INK, b: 1 }).slice(0, 0) + tx(302, 162, 'old sea floor, now dry', { a: 'm', c: 'c2', b: 1 }) + ln(320, 151, 337, 100, 'c2', 1.4) + tx(4, 162, 'water in the sea');
+    return [420, 170, s];
+  };
+
+  F.rockgrid = function () {
+    var s = '', C = [['felsic', '#ecd3c8'], ['intermediate', '#b9b9b4'], ['mafic', '#5b5f66']], R = [['slowly, deep: large crystals', ['granite', 'diorite', 'gabbro']], ['fast, on top: tiny crystals', ['rhyolite', 'andesite', 'basalt']]], i, j, k; C.forEach(function (c, i) { s += mt(158 + i * 100, 14, c[0]); });
+    R.forEach(function (r, j) { var y = 22 + j * 62, w = r[0].split(': '); s += tx(4, y + 24, w[0] + ':', { z: 12 }) + tx(4, y + 40, w[1], { z: 12, b: 1 }); C.forEach(function (c, i) { var x = 110 + i * 100, on = i === 2 && !j, dark = i === 2; s += bx(x, y, 96, 54, c[1], on ? 'c2' : INK, on ? 4 : 1.2, 3); for (k = 0; k < (j ? 34 : 9); k++) { var z = j ? 1.6 : 5.6; s += pa('M' + (x + 8 + rnd(k, i + 1) * 78) + ' ' + (y + 6 + rnd(k, i + 5) * 40) + 'l' + z + ' ' + -z * 0.7 + 'l' + z + ' ' + z * 0.8 + 'l' + -z + ' ' + z + 'z', 'none', 0, dark ? '#8c929a' : '#7d7a74'); } s += bx(x + 14, y + 18, 68, 19, c[1], null, 0, 3) + mb(x + 48, y + 32, r[1][i], dark ? '#ffffff' : INK); }); });
+    s += tx(110, 162, 'olivine, augite and calcium-rich plagioclase: mafic', { c: 'c2', b: 1, z: 12.5 });
+    return [430, 170, s];
+  };
+
+  F.anticut = function () {
+    var L = [['#8a5a34', 28], ['#c98a54', 54], ['#e3c08a', 80], ['#a9b28c', 106], ['#7f9aa8', 132]], x = 150, y = 150, s = '', k, r; for (k = L.length - 1; k >= 0; k--) s += pa(K.arcd(x, y, L[k][1], 0, 180) + 'Z', INK, 1.2, L[k][0]); s = clip(0, 88, 300, 62, s) + pa(K.arcd(x, y, 132, 28, 152), S, 1.6, 'none', '5 4') + pa(K.arcd(x, y, 106, 36, 144), S, 1.6, 'none', '5 4') + ln(6, 88, 296, 88, '#3f7a3f', 3) + ln(18, 150, 282, 150, INK, 1.2) + ln(x, 72, x, 88, 'c2', 2.4) + mb(x, 66, 'hinge: oldest', 'c2') + ar(x + 24, 78, x + 112, 78, 'c1', 3) + ar(x - 24, 78, x - 112, 78, 'c1', 3) + mt(x, 12, 'worn away', S) + mb(x, 124, '1', '#ffffff', 14).slice(0, 0);
+    s += tx(306, 74, 'younger and', { b: 1, c: 'c1' }) + tx(306, 90, 'younger rock', { b: 1, c: 'c1' }) + tx(306, 106, 'on both sides', { c: 'c1' }) + tx(20, 168, 'the arch, cut flat by erosion');
+    return [420, 174, s];
+  };
+
+  F.teleangles = function () {
+    var y = 72, a = 60, f = 250, g = 50, F0 = a + f, E = F0 + g, h = 14, t = h / f, s = ln(8, y, 416, y, S, 1.2, '5 4') + ov(a, y, 7, 50, 'l1', 'c1', 2) + ov(E, y, 5, 26, 'l1', 'c1', 2); [-34, 0, 34].forEach(function (d) { var hE = d + (h - d) * (f + g) / f, m = -h / g; s += ln(12, y + d - t * 48, a, y + d, 'c5', 1.8) + ln(a, y + d, E, y + hE, 'c5', 1.8) + ar(E, y + hE, E + 50, y + hE + 50 * m, 'c5', 1.8); });
+    s += ci(F0, y + h, 3.6, 'c2') + ar(a, 136, F0, 136, 'c1', 2, { both: 1 }) + ar(F0, 136, E, 136, 'c2', 2, { both: 1 }) + mb((a + F0) / 2, 152, 'objective: 1,000 mm', 'c1') + mb(E, 152, 'eyepiece: 20 mm', 'c2').replace('<text', '<text') + tx(4, 14, 'small angle in') + tx(416, 14, '50 times as wide', { a: 'e', b: 1 }) + mt(210, 172, 'not to scale: 1,000 ÷ 20 = 50', S);
+    return [424, 178, s];
+  };
+
+  F.cooltime = function () {
+    var s = '', ball = function (x, r, n) { var k, a, q = ci(x, 78, r, '#f2a35c', '#8a4b1c', 2) + ci(x, 78, r * 0.55, '#ffe08a'); for (k = 0; k < n; k++) { a = k / n * 2 * Math.PI; q += ar(x + (r + 4) * Math.cos(a), 78 + (r + 4) * Math.sin(a), x + (r + 17) * Math.cos(a), 78 + (r + 17) * Math.sin(a), 'c2', 1.8, { z: 6 }); } return q; }; s += ball(56, 24, 6) + ball(190, 48, 12) + mb(56, 162, 'radius 1') + mb(190, 162, 'radius 2');
+    s += tx(278, 44, 'heat inside: × 8', { b: 1 }) + tx(278, 66, 'surface: × 4', { b: 1, c: 'c2' }) + tx(278, 98, 'time to cool:') + tx(278, 118, '8 ÷ 4 = × 2', { b: 1, c: 'c1', z: 15 });
+    return [420, 168, s];
   };
 })(Figs.F, Figs.k);

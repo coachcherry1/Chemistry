@@ -1491,3 +1491,499 @@ C The planet shines like our Moon, with the star's light. When is it full?
 Y Just before it goes behind the star, almost the whole day side of the planet faces us, like a full moon. It adds its light to that of the star. When it passes behind, the brightness drops a little, and from that drop astronomers find out how bright and hot the planet is.
 Z will the star-planet system appear brightest
 F exophase :: The planet has phases. It is almost full just before it goes behind the star.
+
+@ 16.6.14T Ocean currents
+A west = westward = to the west = W = toward the west = offshore = away from the coast
+- south = southward = S = to the south = toward the south :: That is where the wind pushes. The spin of the Earth turns the water away from that direction.
+- east = eastward = E = onshore = to the east = toward the coast :: That is to the left of the wind. In the northern hemisphere the water turns to the right.
+- north = northward = N = to the north :: The wind does not push the water back against itself.
+- southwest = southwestward = SW :: That is the surface layer alone, about 45 degrees from the wind. Added up over all of the depth, the turn is 90 degrees.
+C In the northern hemisphere the net flow is 90 degrees to the right of the wind. Face the way the wind blows.
+Y This is Ekman transport. The surface water leaves the coast, and cold water full of nutrients comes up from below to take its place. That is why the coast of California has cool summers and rich fishing.
+Z net water movement
+F ekmancoast :: The wind goes south, the water goes west, and cold water comes up.
+
+@ 16.6.14B Igneous rocks
+1 Mafic rocks have less silica, about 50%. Felsic rocks have about 70%.
+2 Iron and magnesium make mafic rocks heavier: about 3.0 against 2.7 for granite.
+3 Basalt melts at about 1,200 degrees Celsius, and granite at about 700 to 800.
+C Mafic comes from magnesium and iron, felsic from feldspar and silica. Which is heavier, and which melts first?
+Y Mafic rocks have less silica, but more iron and magnesium, so they are darker and denser. They crystallize first and melt last. That is why ocean floor sinks under continents.
+Z mafic
+F mafelsic :: Basalt and granite compared.
+
+@ 15.16.2T Volcanoes
+X Waves do cut into the island, but that alone does not make the ocean floor sink.
+Y An empty magma chamber can make a crater. It does not lower the whole island and the floor around it.
+Z Atolls are rings of coral. They are not pieces of a broken volcano.
+C The hot spot stays, and the plate moves. What does the rock do when it leaves the warm, lifted place?
+Y Over the plume the sea floor is hot and pushed up. As the plate carries the volcano away, the floor cools, gets denser and sinks. Corals keep growing up to the light, and in the end only their ring is left. Darwin worked this out on the voyage of the Beagle.
+Z oceanic volcanos eventually sink and form atolls
+F atoll :: The island sinks, and the coral keeps up with the surface.
+
+@ 15.16.2B Weather
+A microburst = microbursts = micro burst = wet microburst = dry microburst
+? downburst = downbursts :: That is right, but downbursts come in two sizes. What is one less than four kilometers wide called?
+- macroburst = macrobursts :: That is the larger kind, more than four kilometers wide.
+- tornado = tornadoes = funnel cloud = waterspout = mesocyclone = supercell = squall = wall cloud :: In a tornado the air turns and rises. This air falls straight down.
+- gust front = derecho = wind shear = hail = cold front = squall line = outflow boundary = haboob :: That is a longer line of wind, or an effect of it. What is the small, sudden downdraft itself?
+C The first part of the word means small.
+Y Rain and evaporation cool the air inside the storm. It gets heavy, falls, hits the ground and rushes out on all sides, at up to 270 kilometers per hour. For a plane that is landing, a headwind turns into a tailwind within seconds, so airports have radar to warn of it.
+Z strong cold downdraft
+F microburst :: Cold air falls and rushes out on all sides.
+
+@ 12.13.21T Igneous rocks
+A plagioclase feldspar = plagioclase = plagioclase feldspars = plag = plagioclases = plagioclase series = anorthite = albite
+? feldspar = feldspars :: There are two kinds of feldspar, and one of them is not on this branch. Which one is it?
+- olivine = pyroxene = amphibole = biotite = hornblende = biotite mica = augite :: That is on the other branch, the discontinuous one, where one mineral changes into another.
+- potassium feldspar = orthoclase = quartz = muscovite = K-feldspar = mica = K feldspar = muscovite mica :: That comes later, after the two branches have joined.
+C Its composition goes smoothly from calcium-rich to sodium-rich.
+Y As the magma cools, the crystals trade calcium for sodium little by little, but the structure stays the same. So it is one mineral all the way down. On the other branch olivine turns into pyroxene, and then into amphibole and biotite.
+Z continuous branch of Bowen's reaction series
+F bowen both :: One branch jumps from mineral to mineral, and the other changes little by little.
+
+@ 12.13.21B Winds
+1 The trade winds blow from east to west on both sides of the equator.
+2 The air sinks near 30 degrees north and south, not near 5.
+3 Sinking air gets warmer and dries out, so there are few clouds. Most of the great deserts lie near 30 degrees.
+C Think of the trade winds and of the Hadley cell. Where are the deserts?
+Y Warm air rises at the equator, moves toward the poles, and sinks at about 30 degrees. From there it flows back along the ground, and the spin of the Earth turns it toward the west.
+Z true regarding winds
+F hadley :: Up at the equator, down at 30 degrees.
+
+@ 15.5.7T Atmosphere
+A aerosols = aerosol = atmospheric aerosols = aerosol particles
+~ particulates = particulate matter = particulate = particulate matters :: Close. That is the word for the bits themselves, most of all when they pollute the air. The official answer is the word for tiny bits hanging in air.
+- PM2.5 = PM10 = particles = fine particles :: That tells their size. What is the word for tiny bits hanging in the air?
+- condensation nuclei = cloud condensation nuclei = condensation nucleus = dust = pollutants = colloids = smog = colloid = haze :: That is one kind, or one thing that they do. What is the general name?
+- sediment = sediments = tephra = greenhouse gases = precipitates = suspended load :: That lies on the ground or in water, or it is a gas. These hang in the air.
+C It is also the word for a spray can.
+Y They are so small that they float for days, and after a large eruption for years. They reflect sunlight, and water needs them to make cloud drops. The eruption of Pinatubo in 1991 cooled the whole Earth by about half a degree Celsius.
+Z what type of suspended solids
+F aerosizes :: Sizes from thinner to thicker than a hair.
+
+@ 15.5.7B Maps
+1 The contours of a hill are rings, one inside the other.
+2 At a cliff the lines come very close together or touch, but they run along it. They do not close around it.
+3 A pond lies in a low place. The line around it closes, often with small ticks that point down.
+C A closed line has the same height all around. Which of the three can you walk around without going up or down?
+Y Each contour joins points of the same height. Around a hilltop and around a hollow the line comes back to where it began. A cliff shows as many lines pressed together.
+Z closed contours on a topographic map
+F contours :: A hill, a cliff and a hollow from above.
+
+@ 13.5.19T Black holes
+A event horizon = event horizons = the event horizon = horizon
+- singularity = black hole = accretion disk = ergosphere = photon sphere = wormhole = white hole :: That is something at a black hole, or the hole itself. The question asks for the boundary.
+- Schwarzschild radius = gravitational radius :: Close. That is the distance from the centre. What is the boundary itself called?
+- cosmic microwave background = heliopause = light cone = Hubble sphere = Hubble radius = edge of the universe = Roche limit :: That is another limit. This one cuts off a region so that nothing can come out.
+C Things that happen behind it can never be seen from outside, like a ship that has gone below the line where the sea meets the sky.
+Y Inside it even light would have to go faster than it can to get out. For a black hole with the mass of the Sun it would be only 3 kilometers from the centre. In 2019 the shadow of one was seen for the first time, in the galaxy M87.
+S $r = \frac{2GM}{c^2}$
+Z rest of the universe
+F eventhorizon :: Light outside can still get away. Light inside cannot.
+
+@ 13.5.19B Asteroids
+A Kirkwood gaps = Kirkwood gap = Kirkwood = Kirkwood's gaps
+- Cassini division = Encke gap = Roche limit = Cassini gap :: Those are gaps in the rings of Saturn. They come from resonances with moons.
+- Lagrange points = Lagrangian points = Trojans = Hilda group = Trojan points :: At those places asteroids collect. The question asks for places that are nearly empty.
+- Kuiper gap = Kuiper cliff = Kuiper belt = Oort cloud = Hill sphere = Kuiper belt gaps :: That is far out, beyond Neptune.
+C They are named after Daniel, an American astronomer of the 1800s. His last name has a wood in it.
+Y An asteroid that goes around exactly three times while Jupiter goes around once gets its pull at the same place again and again. That stretches its orbit until it meets Mars or the Earth and is thrown out. Many meteorites come from these places.
+Z regions of the asteroid belt
+F kirkgaps :: Asteroids by their distance from the Sun. The gaps are resonances with Jupiter.
+
+@ 15.9.15T Fusion in stars
+A weak = weak nuclear = weak force = weak nuclear force = the weak force = weak interaction = weak nuclear interaction
+- strong = strong force = strong nuclear = strong nuclear force = strong interaction :: That holds the nuclei together afterward. But only one force can turn a proton into a neutron.
+- electromagnetic = electromagnetism = electroweak = electrical = electric = Coulomb = electrostatic = electromagnetic force :: That pushes the two protons apart. Which force changes one kind of quark into another?
+- gravity = gravitational = gravitational force = nuclear = gravitation :: Gravity brings the protons close together. It cannot change a proton into a neutron.
+C It is the force behind beta decay.
+Y When two protons meet, one of them has to become a neutron, and an up quark has to become a down quark. Only the weak force can do that, and it does it very rarely: a proton in the Sun waits billions of years. That is why the Sun burns so slowly.
+S $p + p \to d + e^+ + \nu_e$
+Z converted to neutrons through interactions
+F ppstep :: One proton becomes a neutron, and the two stay together.
+
+@ 15.9.15B Star clusters
+W Classical Cepheids are young and heavy. The stars in a globular cluster are very old and light.
+X T Tauri stars are newborn. A globular cluster stopped making stars billions of years ago.
+Y Mira stars are red giants. There are some in clusters, but very few, because that stage is short.
+C The stars in a globular cluster are more than 10 billion years old. Which type is old, light and poor in metals?
+Y RR Lyrae stars burn helium in their cores and pulse in less than a day. There are so many in globular clusters that they were once called cluster variables. All of them have about the same true brightness, so they show how far away the cluster is.
+Z most prevalent in globular clusters
+F rrlight :: An RR Lyrae star gets bright fast and fades slowly, in about half a day.
+
+@ 17.11.13T Orbits
+E -K bare
+- K :: The size is right. But a satellite is bound to the Earth, so its total energy is below zero.
+- -2K :: That is the potential energy alone. Add the kinetic energy to it.
+- 0K :: With zero energy it would just escape.
+- 2K = 3K = -3K :: In a circular orbit the potential energy is -2 times the kinetic energy. Add the two.
+C In a circular orbit the potential energy is -2K. Add the kinetic energy.
+Y Gravity supplies the turning force, so mv^2 is equal to GMm over r. That makes the potential energy -2K, and the sum is -K. To get away completely, the satellite needs just another K.
+S $\frac{mv^2}{r} = \frac{GMm}{r^2} \to U = -\frac{GMm}{r} = -mv^2 = -2K$
+S $E = K + U = K - 2K = -K$
+Z total mechanical energy
+F orbitenergy :: Kinetic, potential and total energy.
+
+@ 17.11.13B Stars
+A white dwarf = white dwarfs = white dwarf star = white dwarves = carbon-oxygen white dwarf = CO white dwarf
+- neutron star = pulsar = black hole = magnetar = neutron stars :: A neutron star has hardly any carbon left to burn. The object asked for is made of carbon and oxygen.
+- red giant = supergiant = red supergiant = main sequence star = red dwarf = star = giant star = blue supergiant = massive star :: In a large star carbon burns quietly in the core. The runaway burning asked for happens in a small, dead star.
+- brown dwarf = protostar = planet = black dwarf = nova = planetary nebula :: That has no carbon that can burn, or it is an event. Which dead star is made of carbon?
+? supernova = type Ia supernova = type 1a supernova = type Ia supernovae :: That is what comes out of it. Which object explodes?
+C It is the dead core of a star like the Sun, made of carbon and oxygen, and as large as the Earth.
+Y When it takes in matter from a neighbour and gets close to 1.4 times the mass of the Sun, carbon starts to burn. The star cannot expand to cool down, so the fire runs away, and all of it explodes as a type Ia supernova.
+Z Carbon deflagration
+F typeia :: Matter from a neighbour feeds the white dwarf until the carbon catches fire.
+
+@ 13.16.22T Orbits
+M Mars ; Mercury = the planet Mercury
+- Pluto :: Pluto has a more eccentric orbit than any planet, but it has been a dwarf planet since 2006.
+- Venus :: That orbit is almost a perfect circle, the roundest of all.
+- Neptune = Earth = the Earth :: That orbit is almost a circle.
+- Jupiter = Saturn = Uranus :: That orbit has an eccentricity of about 0.05. Two planets have more.
+C One is the closest to the Sun. The other one led Kepler to his ellipses.
+Y Mercury has an eccentricity of 0.21, and Mars has 0.09. Kepler had very good data on Mars, and no circle would fit them. With the orbit of Venus he might never have found the ellipse.
+Z most eccentric orbits
+F eccbars :: The eccentricity of the eight orbits. Zero is a circle.
+
+@ 13.16.22B Relativity
+N 3.2 {4*Math.sqrt(1-0.6**2)} also: 16/5 = 3 1/5 u: light years = light-years = light year = ly
+- 5 {4/0.8} :: The distance gets shorter for the traveler, not longer. Multiply by 0.8.
+- 2.4 {4*0.6} :: The factor is not the speed itself. It is the root of 1 minus the speed squared.
+- 2.56 {4*0.64} :: That is without the square root.
+- 1.6 {4*0.4} :: The factor is not 1 minus the speed. Square the speed first, and take the root at the end.
+- 6.7 {4/0.6} round :: That is the time in years as seen from the Earth.
+- 4 {4} :: That is what somebody at rest measures. For the traveler the distance is shorter.
+C Moving lengths shrink by the root of 1 minus v^2. What is that for 0.6?
+Y For the astronaut the space between the stars rushes past, so it is shortened by a factor of 0.8. At 0.6 of the speed of light the trip takes 5.3 years on board. From the Earth it seems to take 6.7.
+S $L = L_0\sqrt{1 - v^2/c^2} = 4\sqrt{1 - 0.36} = 4(0.8) = 3.2$
+Z from the reference frame of the astronaut
+F contraction :: The same trip from the Earth and from the ship.
+
+@ 15.16.23T Mercury
+A Caloris = Caloris Planitia = Caloris basin = Caloris impact basin = Caloris Basin
+- Hellas = Hellas Planitia = Argyre = Valhalla = Aitken = South Pole-Aitken = Chicxulub = Orientale = Mare Imbrium = Imbrium = South Pole-Aitken basin :: That one is on another planet or moon. The question asks about Mercury.
+- Rembrandt = Beethoven = Tolstoj = Raditladi = Borealis = Rachmaninoff :: That one is on Mercury too, but it is not the largest young basin.
+C Its name is the Latin word for heat. It lies where the Sun is overhead when Mercury is closest to it.
+Y The basin is about 1,550 kilometers wide. The shock went through and around the whole planet and came together on the far side, where it broke the ground into hills. When a spacecraft first saw those hills in 1974, they were called weird terrain.
+Z zone of disrupted and fractured terrain
+F caloris :: The waves meet on the far side.
+
+@ 15.16.23B Venus
+X Its lavas are mostly mafic, like basalt. It has thousands of flat shield volcanoes.
+Y Many of its lava plains are less than a billion years old, and some volcanoes may still be active.
+Z That is true, but hot spots make shield volcanoes, as on Hawaii. It does not explain why the steep kind is missing.
+C On the Earth, where do you find steep volcanoes such as Mount Fuji? What has to go down there?
+Y Steep composite volcanoes come from sticky magma with much water in it. That forms where a plate goes down and brings water along. Venus has no moving plates and almost no water.
+Z composite volcanos are not common on Venus
+F twovolc :: Steep above a sinking plate, and flat above a hot spot.
+
+@ 12.16.9T Dating rocks
+W Shells are dated by carbon-14 or by their chemistry.
+X Dead organisms are dated by carbon-14.
+Z Ice-rafted debris is stone that icebergs dropped. It tells about cold times, but it is no clock.
+C Tephra is the Greek word for ash.
+Y An eruption covers a whole region with ash within days, and each eruption has its own chemistry. If you find the same ash in a lake, a bog and an ice core, those layers have the same age.
+Z deals with age-dating
+F tephra :: The same ash in three places has the same age.
+
+@ 12.16.9B Fossil fuels
+1 Oil has to be able to flow through the rock to the well. Sandstone with open pores is good for that.
+2 The cap has to keep the oil and gas from rising to the surface. Shale and salt are good for that.
+3 It is the other way around. Gas forms deeper, where it is hotter, because heat breaks oil into smaller molecules.
+C Permeability tells how easily a liquid flows through. What do you want in the reservoir, and what in the lid? And does it get hotter or colder as you go down?
+Y Oil forms between about 60 and 120 degrees Celsius, at a depth of 2 to 4 kilometers. Deeper down the heat breaks it into gas. Both rise through open rock until a tight layer stops them.
+Z true of fossil fuels
+F oiltrap :: Open rock below, a tight lid above.
+
+@ 14.9.15T Earth's core
+W That is about the share of the inner core. It is the small, solid part.
+X The inner core is only a third as wide as the whole core, and volume goes with the cube.
+Y The outer core is much larger than that. The inner core is only a third as wide, and volume goes with the cube.
+C The inner core has a radius of 1,220 kilometers, the whole core 3,480. What fraction of the volume is that?
+Y The inner core takes up only about 4% of the volume. It is a little denser, so it has about 5% of the mass. The other 95% is liquid iron, and its motion makes the magnetic field.
+S $\left(\frac{1220}{3480}\right)^3 = 0.043$
+Z contained within the outer core
+F corecut :: The solid inner core is a small ball in a large, liquid one.
+
+@ 14.9.15B Glaciers
+W A lateral moraine lies along the side of a glacier. A medial moraine lies in the middle.
+X A medial moraine lies in the middle of a glacier. It is made from two lateral ones.
+Z That is a terminal moraine. A medial moraine runs along the whole glacier as a dark stripe.
+C Lateral means at the side, and medial means in the middle. What happens where two glaciers flow together?
+Y Rock falls from the valley walls onto the sides of the ice. Where two glaciers join, the two inner edges come together, and their rocks become one stripe down the middle. By counting the stripes you can tell how many glaciers have joined.
+Z lateral and medial moraines
+F moraines medial :: Two edges become one stripe in the middle.
+
+@ 16.5.15T Distances in space
+N 2.5 {1/0.4} also: 5/2 = 2 1/2 u: parsecs = parsec = pc
+- 0.4 {0.4} :: That is the parallax itself. The distance is one over it.
+- 8.2 {2.5*3.26} round 1 :: That is in light-years. The question asks for parsecs.
+- 25 {25} :: One over 0.4 is 2.5. Check the decimal point.
+- 0.16 {0.16} :: Do not square it. The distance is one over the parallax.
+- 4 {4} :: One over 0.4 is 2.5.
+C The distance in parsecs is one over the parallax in arcseconds.
+Y A parsec is defined that way: a star with a parallax of one arcsecond is one parsec away. The closer a star is, the more it seems to move while the Earth goes around the Sun. Only a few stars are as close as this one.
+S $d = \frac{1}{p} = \frac{1}{0.4} = 2.5\ \text{pc}$
+Z star with a parallax of 0.4 arcseconds
+F parallax25 :: The star seems to shift as the Earth goes around the Sun.
+
+@ 16.5.15B Stars
+W In alpha decay a helium nucleus leaves. No proton changes.
+X In beta-plus decay a proton becomes a neutron too, but it gives off a positron. Here an electron is taken in.
+Y In beta-minus decay a neutron becomes a proton. That is the opposite.
+C An electron goes in, and a proton becomes a neutron. What would you call that, in plain words?
+Y A proton takes in an electron and becomes a neutron, and a neutrino leaves. In some nuclei, such as potassium-40, this happens with one of the atom's own electrons. In a dying star the pressure does it to nearly all of the protons.
+S $p + e^- \to n + \nu_e$
+Z formation of a neutron star
+F ecapture :: An electron goes in, and a neutrino comes out.
+
+@ 12.12.2T Plate tectonics
+W That is only a millimeter a year. The Atlantic would then be more than ten times older than it is.
+Y No plate moves that fast. The fastest move about 15 centimeters a year.
+Z No plate moves that fast. The fastest move about 15 centimeters a year.
+C It is about as fast as your fingernails grow.
+Y Most plates move between 1 and 10 centimeters a year. Satellites can measure it. In a million years 3 centimeters a year add up to 30 kilometers, and in 150 million years they opened the Atlantic.
+S $\frac{4500\ \text{km}}{150\ \text{million years}} = 3\ \text{cm per year}$
+Z relative motion per year
+
+@ 12.12.2B Oceans
+X Sonar is sound, and there is no air in space to carry it. It works from ships.
+Y A robot under water maps a small area by itself. It is not what a satellite measures.
+Z That is not needed, and radio waves hardly go through sea water.
+C Radar cannot go through water. But is the surface of the sea really flat?
+Y A mountain under the sea pulls water toward itself, so the surface above it is a few meters higher. Radar measures that height to a few centimeters. Ships with sonar map finer details, but they have covered only about a quarter of the ocean floor.
+Z mapped by altimeters
+F altimetry :: The sea stands higher over a mountain on its floor. (The bump is drawn much too large.)
+
+@ 14.7.13T Weather
+A cumulonimbus = cumulonimbus cloud = cumulonimbus clouds = cumulonimbus incus = Cb = cumulo-nimbus = cumulo nimbus
+? thunderstorm = thundercloud = thunderhead = storm cloud = thunderstorm cloud = thunderheads = anvil cloud :: That is what it is. What is its name in the list of clouds?
+- cumulus = nimbostratus = cirrus = stratus = altocumulus = cumulus congestus = nimbus = stratocumulus = cirrostratus = cirrocumulus = altostratus :: That one does not grow up to the tropopause. The name asked for joins the words for heap and for rain.
+- lenticular = mammatus = lenticular cloud = shelf cloud = wall cloud = supercell :: That is another shape, or a part of the storm.
+C Its name joins the Latin words for heap and for rain.
+Y The air rises as long as it is warmer than its surroundings. At the tropopause the air around it stops getting colder, so the cloud cannot rise and spreads out flat. The anvil points in the direction that the storm is moving.
+Z reached the tropopause
+F anvil :: The cloud spreads out where it can no longer rise.
+
+@ 14.7.13B Winds
+A westerlies = westerly winds = prevailing westerlies = antitrades = westerly = westerlies winds = westerly = the westerlies = anti-trades = Westerlies
+- trade winds = easterlies = trades = northeast trades = tropical easterlies = northeast trade winds = easterly winds :: Those carry the storm to the west at first, across the Atlantic. Farther north another wind takes over.
+- polar easterlies = jet stream = polar jet stream = Gulf Stream = doldrums = horse latitudes = polar jet = subtropical jet :: That is another wind, or a current. Which winds blow between 30 and 60 degrees?
+- Coriolis effect = Coriolis force = monsoon = Coriolis = Bermuda high = sea breeze :: That helps to turn it, but the question asks for a belt of winds.
+C Winds are named for where they come from. These blow toward the northeast.
+Y In the tropics the trade winds push a hurricane to the west. North of about 30 degrees it gets into winds from the west, and they carry it back over the Atlantic. That is why many storms miss the coast or run along it.
+Z curving of Atlantic hurricanes
+F hurricanepath :: First to the west, and then back to the northeast.
+
+@ 17.13.11T Mars
+A permafrost = permanently frozen ground = permafrost layer = perma frost = cryosphere = permafrost soil = cryotic soil
+- regolith = tundra = clay = bedrock = soil = basalt = clays = sediment = mantle = aquifer :: That is the ground itself. What is ground called that stays frozen for years?
+- ice = glacier = ice cap = dry ice = glaciers = frost = polar cap = snow = ice sheet = groundwater :: Dry ice is carbon dioxide, and a glacier lies on top. The question asks for frozen ground.
+C Alaska and Siberia have it too. The word is short for permanent and frost.
+Y It is ground that stays below freezing for years. In 2008 the lander Phoenix scraped away a few centimeters of dust on Mars and found white ice. In a few days the ice was gone: in the thin air it turns straight into vapor.
+Z subsurface layer of what type of ground
+F marsfrost :: Dust on top, and ice in the ground below it.
+
+@ 17.13.11B Constellations
+W Orion's belt points to Sirius and to Aldebaran. It is on the other side of the winter sky.
+X The Southern Cross is far to the south. Andromeda is in the north.
+Y The Sickle is in Leo, a spring constellation. Andromeda is seen in the fall.
+C Andromeda is a fall constellation. Which of the four is high in the sky on a fall evening?
+Y Start at the corner star of the square that belongs to Andromeda, go two stars out along the chain, and turn right. The faint patch there is the galaxy, 2.5 million light-years away. It is the farthest thing that most people can see without a telescope.
+Z general vicinity of the Andromeda Galaxy
+F pegasus :: From the square, two stars out, and then to the side.
+
+@ 17.8.3T Magma
+A geotherm = geothermal gradient = geotherms = the geotherm = mantle geotherm = adiabat = mantle adiabat = geothermal curve
+- liquidus = melting point = solidus = melting curve = triple point = melting temperature :: The solidus is where melting begins. The question asks for the line of the actual temperature at each depth.
+- Moho = lithosphere = asthenosphere = Mohorovicic discontinuity = crust = mantle = isotherm = isobar = LAB = lithosphere-asthenosphere boundary :: That is a layer or a boundary in the Earth, or another line. This one shows how the temperature grows with depth.
+C It is a line that shows the temperature of the Earth at each depth. The word has Earth and heat in it.
+Y The melting point of rock falls when the pressure falls. A rising mass of mantle hardly cools, so at some depth its temperature is above its melting point. That is how magma forms under mid-ocean ridges, without any extra heat.
+Z Decompression melting will occur
+F decomp :: The rising rock keeps its heat, and it meets the line where melting starts.
+
+@ 17.8.3B Atmosphere
+A spring = springtime = austral spring = southern spring = the spring = early spring = southern hemisphere spring
+- winter = austral winter = polar winter = southern winter :: The chlorine gets ready in the dark winter. But it needs one more thing to destroy ozone: light.
+- summer = austral summer = southern summer :: By then warmer air has mixed in from the north and filled the hole.
+- fall = autumn = austral autumn :: In the fall the special clouds have not formed yet.
+~ September = October = September and October = November :: That is the right month. What season is it there?
+C The reactions need the cold of the winter before and the first sunlight after it.
+Y In the dark winter thin clouds of ice form high up, and chlorine from old refrigerants gets ready on them. When the Sun comes back in September, the light sets it free, and it destroys ozone within weeks. The hole is slowly getting smaller, because the world stopped making those gases.
+Z most pronounced in what Southern hemisphere season
+F ozoneyear :: Ozone over Antarctica through the year.
+
+@ 17.13.17T Weather
+W That is what the dry bulb measures.
+X That is what a barometer measures.
+Z That needs the temperature and the speed of the wind.
+C Water evaporates from the wet cloth and cools the bulb. When does it cool less?
+Y In dry air much water evaporates, and the wet bulb gets much colder than the dry one. In air that is full of water vapor nothing evaporates, and both show the same. A table turns the difference into the relative humidity.
+Z wet bulb of a psychrometer
+F psychro :: The drier the air, the larger the difference.
+
+@ 17.13.17B Oceanic crust
+W Sediment does lie on old crust and presses on it, but it is light. It is not the main reason.
+Y Old crust in the middle of a plate is not squeezed much.
+Z Water that gets into the rock makes lighter minerals. That makes the crust less dense.
+C New crust is hot. What happens to it over a hundred million years, and what does that do to its volume?
+Y Rock shrinks when it cools, so it gets denser and rides lower. At the ridge the water is about 2.5 kilometers deep, and over crust that is 100 million years old about 6 kilometers. In the end the plate is heavy enough to sink into the mantle.
+Z the crust will become more dense
+F seafloorage :: The older the floor, the colder it is, and the deeper it lies.
+
+@ 13.4.11T Constellations
+A circumpolar = circumpolar constellation = circumpolar constellations = circum polar = circumpolar star
+- polar = arctic = northern = equatorial = zodiacal = zodiac = ecliptic = seasonal = southern :: That tells where it is. The word asked for says that it goes around the pole.
+- perpetual = stationary = fixed = permanent = nocturnal = perennial = visible = constant :: That describes it, but there is a word in astronomy for it.
+C It goes around the pole of the sky. The word starts like circumference.
+Y The sky seems to turn around the pole once a day. A constellation that is closer to the pole than the pole is to the horizon never touches the horizon. For most of the United States Cassiopeia and the Little Dipper are such constellations.
+Z never appears to set
+F circumpolar :: Its circle around the pole stays above the horizon.
+
+@ 13.4.11B The Moon
+A basalt = basalts = mare basalt = basaltic rock = basaltic = lunar basalt = basaltic lava = mare basalts
+- anorthosite = breccia = regolith = KREEP = anorthosites = breccias = norite = troctolite :: Anorthosite makes up the bright highlands. The dark plains are made of something else.
+- granite = gabbro = andesite = rhyolite = obsidian = pumice = limestone = sandstone = meteorite = marble = peridotite :: The dark plains are old lava. Which rock is most common in lava on the Earth?
+? igneous = igneous rock = volcanic rock = lava = mafic = volcanic :: That is right. Which igneous rock?
+C It is the same dark rock that makes up Hawaii and the floor of the oceans.
+Y The seas of the Moon are plains of lava, 3 to 4 billion years old. The lava filled huge craters from below. It has more iron than the bright highlands, and that is why it is dark.
+Z brought back primarily what type of rock
+F marefill :: Dark lava filled the crater from below.
+
+@ 15.2.18T Earthquakes
+A Modified Mercalli = Modified Mercalli intensity scale = Mercalli = Mercalli scale = Modified Mercalli scale = MMI = Mercalli intensity scale = Modified Mercalli intensity = modified Mercali = MMI scale
+- Richter = Richter scale = moment magnitude = moment magnitude scale = magnitude = Mw :: That gives one number for the whole earthquake. The question asks for the shaking at one place.
+- Saffir-Simpson = Fujita = seismograph = seismometer = Beaufort = Enhanced Fujita = Mohs = Rossi-Forel = volcanic explosivity index :: That is for storms or something else, or it is an instrument.
+? intensity = intensity scale = seismic intensity = shindo = Japanese scale = JMA :: Which scale? It has the name of an Italian.
+C It is named after an Italian and written with Roman numerals, from one to twelve.
+Y It tells what people felt and what broke, so it changes from place to place. The magnitude tells how much energy was set free, and it is one number for the whole earthquake. A strong shock far away can have a low intensity where you are.
+Z intensity of shaking
+F mercallimap :: One magnitude, but many intensities.
+
+@ 15.2.18B Igneous rocks
+1 Mafic rocks have less silica: about 50%, against 70%.
+2 Potassium goes into the feldspar of felsic rocks, such as the pink crystals in granite.
+3 Basalt melts at about 1,200 degrees Celsius, granite at about 700 to 800.
+C Felsic comes from feldspar and silica, mafic from magnesium and iron. Which minerals crystallize first?
+Y The minerals with iron and magnesium crystallize first, at the highest temperature. Silica and potassium stay in the melt until the end. So felsic rock has more of both, and it melts at a lower temperature.
+Z true of igneous rocks
+F mafelsic :: Basalt and granite compared.
+
+@ 17.12.8T Light from stars
+A Zeeman effect = Zeeman = Zeeman splitting = Zeeman broadening = the Zeeman effect
+- Stark effect = Stark = Stark broadening = Stark splitting :: Close. That is the same thing for an electric field.
+- Doppler effect = Doppler broadening = Doppler shift = Doppler = redshift = blueshift = rotational broadening = pressure broadening = thermal broadening :: That comes from motion or from pressure. The question asks about a magnetic field.
+- Hall effect = Faraday effect = Compton effect = Paschen-Back effect = Faraday rotation = Raman effect = Lorentz broadening = hyperfine splitting = polarization = Meissner effect :: That is something else. This one is named after a Dutch physicist who shared the Nobel Prize in 1902.
+C It is named after a Dutch physicist whose last name starts with Z.
+Y In a magnetic field, levels that had the same energy move apart, so one line becomes three or more. If they are too close to see one by one, the line just looks wider. That is how the field in sunspots was found, thousands of times stronger than the field of the Earth.
+Z magnetic field can broaden spectral lines
+F zeeman :: One line without the field, three with it.
+
+@ 17.12.8B Stars
+X Merging neutron stars make the heaviest elements, such as gold and platinum.
+Y Dying stars of low mass make carbon, nitrogen, and some elements beyond iron, slowly.
+Z Cosmic rays break up nuclei and make lithium, beryllium and boron.
+C The first row of the d block has manganese, iron, cobalt and nickel. Which event turns a whole star of carbon and oxygen into iron?
+Y A white dwarf that explodes burns its carbon and oxygen all the way to nickel-56, which decays to iron. Each one makes more than half of a solar mass of it. Large stars that explode make some too, but keep much of it in the neutron star.
+S ${}^{56}\text{Ni} \to {}^{56}\text{Co} \to {}^{56}\text{Fe}$
+Z first-row d-block metals
+
+@ 12.17.18T Soils
+W The A horizon is topsoil. It is dark with rotted plants.
+X The B horizon is where the minerals arrive that were washed out above.
+Y The C horizon is broken rock. It has not been washed out.
+C Its letter stands for a word that means washing out: eluviation.
+Y Rain in a forest washes clay, iron and aluminum down. A pale, sandy layer is left behind, and what was washed out collects below, in the B horizon.
+Z relatively high concentration of sand and silt
+F soilprofile E :: The pale layer has lost its clay and iron.
+
+@ 12.17.18B Tides
+A amphidromic point = amphidromic points = tidal nodes = tidal node = amphidrome = nodal point = node = amphidromic = amphidromic node = amphidromes = amphidromic system
+- neap tide = slack tide = slack water = spring tide = null point = antinode = equilibrium point :: That is a time, or another point. The question asks for a place where the water never rises or falls.
+- poles = North Pole = Lagrange point = Mediterranean = barycenter = equator = doldrums = pole = South Pole = Bay of Fundy = zenith = nadir :: The tides are small there, but that is not the name of such a point.
+C It is Greek for running around. The tide runs around it like the hand of a clock.
+Y The Coriolis effect turns the tide in each ocean basin into a wave that goes around. In the middle the height does not change, like the centre of a wheel. The range gets larger the farther you go from that point.
+Z does not have tides
+F amphidrome :: The high tide runs around a point where the sea stays level.
+
+@ 17.1.9T Constellations
+A Sagittarius = the archer = Sagitarius = constellation Sagittarius = Sagittarius constellation
+- Scorpius = Scorpio = Ophiuchus = Libra = Capricornus = Aquila = Corona Australis :: Close. That one is right next to it.
+- Orion = Cygnus = Virgo = Andromeda = Ursa Major = Centaurus = Taurus = Gemini = Leo = Auriga = Perseus = Coma Berenices = Hydra = Pegasus :: That is in another part of the sky. Look for the teapot, low in the south in summer.
+? Sagittarius A* = Sagittarius A = Sgr A* = Sagittarius A star :: That is the black hole itself. Which constellation is it named after?
+C It is an archer, but most people see a teapot.
+Y The centre is 26,000 light-years away, behind so much dust that ordinary light cannot get through. Infrared and radio waves can. They show stars that race around a black hole with 4 million times the mass of the Sun.
+Z galactic center of the Milky Way
+F teapot :: The Milky Way rises from the spout of the teapot like steam.
+
+@ 17.1.9B Stars
+A pulsar = pulsars = radio pulsar = pulsating radio star = CP 1919 = PSR B1919+21
+? neutron star = neutron stars = magnetar = rotating neutron star :: That is what it turned out to be. What is the object called because of its bursts?
+- quasar = quasars = black hole = blazar = radio galaxy = supernova = Cepheid = Cepheid variable = white dwarf = variable star = fast radio burst = active galaxy :: That one does not send out bursts at exact intervals. The name asked for has the word pulse in it.
+- LGM = little green men = LGM-1 = aliens :: That was the first nickname, as a joke. What is it called today?
+C The name has the word pulse in it.
+Y It is a neutron star that spins and sends out a beam like a lighthouse. The first one flashed every 1.337 seconds, so exactly that it was called LGM-1 as a joke, for little green men. Bell was a graduate student. The Nobel Prize went to her advisor.
+Z Jocelyn Bell discover in 1967
+F pulsarbeam :: Each time the beam sweeps past the Earth, there is a pulse.
+
+@ 16.10.16T Metamorphic rocks
+W Heat alone makes a rock without layers, such as hornfels next to magma.
+X Grain size changes how the layers look, but it does not make them.
+Y Water speeds up the changes, but it has no direction.
+C Foliation means that flat minerals lie side by side. What makes them turn the same way?
+Y When the rock is squeezed harder from one side than from the others, flat minerals such as mica grow at right angles to that push. That gives slate, schist and gneiss their layers. With the same pressure on all sides you get marble or quartzite, without layers.
+Z develop foliation
+F foliation :: Squeezed from above, the flat crystals line up.
+
+@ 16.10.16B Coasts
+W Sea ice floats, so it already pushes away its own weight of water. Freezing it does not change the sea level.
+Y A storm moves sand around. It does not lower the sea.
+Z Sediment fills the sea a little, so the water would rise.
+C An emergent coast has come up out of the water. What could take water out of the sea for thousands of years?
+Y Ice on land is water that is missing in the sea. At the peak of the last ice age the sea was about 120 meters lower, and you could walk from Siberia to Alaska. Old beaches high above the water are a sign of an emergent coast.
+Z formation of an emergent coast
+F icelevel :: Water that lies on land as ice is missing in the sea.
+
+@ 12.15.3T Igneous rocks
+W Basalt has the same minerals, but it cooled fast, so the crystals are too small to see.
+X Andesite is in between: it has more silica and hardly any olivine.
+Z Granite has quartz and potassium feldspar. Olivine never forms together with quartz.
+C Phaneritic means that you can see the crystals. So did it cool slowly or fast? And are those minerals light or dark?
+Y Olivine, augite and calcium-rich plagioclase make a mafic rock. Large crystals mean that it cooled slowly, deep down. The same magma on the surface would be basalt. Most of the lower ocean crust is made of this rock.
+Z characterized as being composed of crystals
+F rockgrid :: The minerals give the column, and the size of the crystals gives the row.
+
+@ 12.15.3B Folds
+W That is a syncline, where the youngest layers are in the middle.
+Y The surface cuts through layers of different ages, so the age changes.
+Z The layers have not been overturned, so the lower ones are older. The shape of the fold tells the rest.
+C An anticline is an arch. If you cut off its top, which layer comes to light in the middle: the lowest or the highest?
+Y In an arch the oldest layers are pushed up in the middle. When erosion cuts it flat, they lie at the hinge, and the layers get younger on both sides. In a syncline it is the reverse.
+Z walks from the hinge to the limb
+F anticut :: The oldest layer is in the middle of a cut arch.
+
+@ 15.10.20T Telescopes
+A magnification = magnifying power = angular magnification = magnifying = magnification power = power
+- resolution = resolving power = light-gathering power = light gathering power = aperture = brightness = angular resolution :: That depends on how wide the main lens is. The ratio of the focal lengths gives something else.
+- f-number = focal ratio = f number = field of view = focal length = f-ratio = f/number = length = plate scale :: The f-number is the focal length over the width of the lens. Here two focal lengths are compared.
+C If the ratio is 50, the Moon looks 50 times as wide.
+Y With an objective of 1,000 millimeters and an eyepiece of 20, the Moon looks 50 times as wide. A shorter eyepiece gives a higher number, but not more detail: that depends on the width of the lens.
+S $M = \frac{f_{\text{objective}}}{f_{\text{eyepiece}}} = \frac{1000}{20} = 50$
+Z quantifies what property of the telescope
+F teleangles :: The two focal lengths set how much the angle grows.
+
+@ 15.10.20B Planets
+N 1 {3-2} w: one = first = 1st power = first power = the first = one power
+- 3 {3} :: That is the energy alone, which goes with the volume. The loss goes with the surface.
+- 2 {2} :: That is the loss alone, which goes with the surface. The energy goes with the volume.
+- -1 {2-3} :: Upside down. The energy goes on top.
+- 3/2 {3/2} :: Dividing powers means taking the exponents away: 3 minus 2.
+- 5 {3+2} :: Dividing powers means taking the exponents away. Do not add them.
+- 4 {4} :: The heat goes with the volume, and the loss with the surface. Divide them.
+C The heat is in the whole volume, and it leaves through the surface. What is the volume over the surface?
+Y The energy grows with the volume, the radius cubed. The loss grows with the surface, the radius squared. What is left is the radius to the first power. That is why the small Moon went cold long ago, and the Earth still has volcanoes.
+S $\frac{R^3}{R^2} = R^1$
+Z what power of the planet's radius
+F cooltime :: Twice the radius: 8 times the heat, 4 times the surface, twice the time.

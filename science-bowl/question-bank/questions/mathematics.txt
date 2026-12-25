@@ -1674,3 +1674,597 @@ C The polynomial is (x - a)(x - b)(x - c). What do you get when you put in x = 1
 Y You do not need the zeroes. The polynomial is the product of x - a, x - b and x - c, so put in 1 and read off the answer. The zeroes are 2, 3 and 4, which gives the same.
 S $p(1) = 1 - 9 + 26 - 24 = -6$
 Z three zeroes of the polynomial
+
+@ 13.1.20T Factorials
+N 6 {720%7}
+- 0 {0} :: 7 is a prime number, and it is not one of the factors of 6 factorial. So something has to be left.
+- 720 {720} :: That is 6 factorial itself. Now divide it by 7 and keep the remainder.
+- 102 {102} :: That is the quotient. The question asks for what is left over.
+- 1 {1} :: 7 times 102 is 714. How much is missing to 720?
+C 6 factorial is 720. What is the largest multiple of 7 below that?
+Y 7 times 102 is 714, and 6 are left. Wilson's theorem says that this always happens: for a prime p, the number (p - 1) factorial leaves a remainder of p - 1.
+S $6! = 720 = 7(102) + 6$
+Z remainder when 6 factorial is divided by 7
+
+@ 13.1.20B Polynomials
+N 7 {63/9}
+- -7 {-7} :: Check the sign. The last term is -63, and that is minus the product of the three zeroes.
+- -3 {-3} :: The second complex zero is -3i. The question asks for the real one.
+- 9 {9} :: That is the product of 3i and -3i. Now divide 63 by it.
+- 63 {63} :: That is the product of all three zeroes. Divide it by the product of the other two.
+- 3 {3} :: The coefficients are real, so -3i is a zero too. Then the three zeroes add up to 7.
+C The coefficients are real, so complex zeroes come in pairs. What is the other one? The three of them add up to 7.
+Y If 3i is a zero, then -3i is one too, and the two add up to zero. The sum of all three is 7, so the real one is 7. Grouping the terms shows the same.
+S $x^3 - 7x^2 + 9x - 63 = (x^2 + 9)(x - 7)$
+Z real zero of the polynomial
+
+@ 12.5.8T Graphs
+W The minus sign turns the graph of x^5 over, so it goes down from left to right.
+X The minus sign turns the graph of x^5 over, so it goes down. Then check the bend with the second derivative.
+Z The second derivative is -20x^3. At x = -4 that is positive.
+C Take the first derivative and the second, and look only at the signs at x = -4.
+Y The first derivative, -5x^4, is negative, so the graph falls. The second, -20x^3, is positive when x is negative, so the graph bends upward. After x = 0 it still falls, but it bends downward.
+S $y' = -5(-4)^4 < 0 \qquad y'' = -20(-4)^3 > 0$
+Z true regarding the graph
+F negfifth :: It falls all the way, and the bend changes at zero.
+
+@ 12.5.8B Circles
+MO 11 {Math.sqrt(81+36+4)} ; -6 {-12/2} ; 2 {4/2} vars: radius x y
+- 11, 6, -2 :: The signs of the centre are the other way: x + 6 is zero at x = -6.
+- 9, -6, 2 :: Completing the squares adds 36 and 4 to the 81.
+- 121, -6, 2 :: That is the radius squared. Take the square root.
+C Complete the square for x and for y. Whatever you add on the left has to be added on the right too.
+Y Half of 12 is 6, and half of -4 is -2. Adding 36 and 4 to both sides makes the right side 121, which is 11 squared.
+S $(x + 6)^2 + (y - 2)^2 = 81 + 36 + 4 = 121 = 11^2$
+Z radius and the coordinates of the center
+
+@ 16.4.13T Percents
+N 3200 {8/0.0025}
+- 32 {8*4} :: That is for one fourth of the number. Here it is one fourth of a percent.
+- 320 {8/0.025} :: One fourth of a percent is 0.0025. Count the zeros.
+- 800 {8*100} :: That is for one percent. One fourth of a percent is four times smaller.
+- 0.02 {8*0.0025} :: That is one-fourth percent of 8. The question asks the other way around: 8 is the part.
+- 2 {2} :: That is one fourth of 8. Here 8 is the small part, and the number is much larger.
+C If 8 is one fourth of a percent, how much is one percent? And a hundred percent?
+Y Four times 8 is 32, and that is one percent. A hundred times 32 is 3,200.
+S $\frac{8}{0.0025} = 8(4)(100) = 3200$
+Z one-fourth percent of what number
+
+@ 16.4.13B Algebra
+N 72/25 {3*64/4*6/100} also: 2.88 = 2 22/25
+- 36/125 {0.288} :: The constant is 48. Then 48 times 6, over 100, is 2.88. Check the decimal point.
+- 18/5 {3*8/4*6/10} :: The z is squared: use 64 and 100, not 8 and 10.
+- 225/32 {3*(6/4)*(100/64)} :: Inversely means that a larger z makes x smaller. Turn the second ratio around.
+- 32/25 {3*(4/6)*(64/100)} :: Proportional to y means that a larger y makes x larger. Turn the first ratio around.
+- 48 {48} :: That is the constant. Now use it with y = 6 and z = 10.
+C Write x = ky/z^2. Find k from the first set of numbers.
+Y The constant is 3 times 64 over 4, which is 48. With the new numbers, 48 times 6 is 288, over 100.
+S $k = \frac{xz^2}{y} = \frac{3(64)}{4} = 48$
+S $x = \frac{48(6)}{100} = \frac{72}{25}$
+Z what is the value of x when y = 6
+
+@ 17.4.8T Divisibility
+W The smallest such number is 210. It has only one factor 2, and 12 needs two of them.
+X The smallest such number is 210. It has only one factor 3, and 18 needs two of them.
+Y The smallest such number is 210. It has only one factor 2, and 60 needs two of them.
+C Find the least common multiple of 30 and 42. Every such x is a multiple of it.
+Y 30 is 2 times 3 times 5, and 42 is 2 times 3 times 7. Their least common multiple is 210. So x has the factors 2, 3, 5 and 7, and 70 needs only 2, 5 and 7.
+S $\text{lcm}(30, 42) = 2 \cdot 3 \cdot 5 \cdot 7 = 210 = 3(70)$
+Z must also be divisible by which of the following
+F venn3042 :: The factors of 30 and of 42, with the shared ones in the middle.
+
+@ 17.4.8B Asymptotes
+E y = 3x + 9
+- y=3x-6 :: Check the sign in the division: 3x minus -15x is 18x.
+- y=3x :: That is the first step. Go on dividing: 18x over 2x is 9.
+- y=3x+3/2 :: You divided only by the 2x. The -5 changes the next step.
+- y=3 :: The top has a higher degree than the bottom, so the asymptote is a slanted line.
+C Divide the polynomials, and leave out the remainder.
+Y 6x^2 over 2x is 3x. Taking away 3x times (2x - 5) leaves 18x, and 18x over 2x is 9. The remainder over 2x - 5 goes to zero far out, so the graph gets as close to the line as you like.
+S $\frac{6x^2 + 3x - 7}{2x - 5} = 3x + 9 + \frac{38}{2x - 5}$
+Z slant asymptote of the graph
+F slantline :: Far out, the curve hugs the line.
+
+@ 15.6.12T Matrices
+N -48 {-4*2-(-5*-8)}
+- 32 {-4*2+(-5*-8)} :: Take the second product away: ad minus bc.
+- 48 {48} :: Check the order and the signs: ad minus bc, with -5 times -8 = +40.
+- -32 {8-40} :: -4 times 2 is -8, not 8.
+- 42 {-4*-8-(-5*2)} :: Multiply along the diagonals, not down the columns.
+C The determinant is ad minus bc. Watch the signs: what is -5 times -8?
+Y The first diagonal gives -8. The second gives +40, and that is taken away. The size, 48, is the area of the parallelogram that the two rows make.
+S $ad - bc = (-4)(2) - (-5)(-8) = -8 - 40 = -48$
+Z determinant of the 2-by-2 matrix
+
+@ 15.6.12B Trigonometry
+MO -12/13 {-12/Math.hypot(5,12)} ; 12/5 {-12/-5} also: 2 2/5 = 2.4 vars: sine tangent
+- 12/13, 12/5 :: The point is below the x-axis, so the sine is negative.
+- -5/13, 5/12 :: You mixed up x and y. The sine uses y, which is -12.
+- -12/13, -12/5 :: Both x and y are negative, so y over x is positive.
+- -5/13, 12/5 :: That is the cosine. The sine is y over the distance from the origin.
+C How far is the point from the origin? The sine is y over that distance, and the tangent is y over x.
+Y The distance is 13, from the 5, 12, 13 triangle. In the third quadrant both x and y are negative, so the sine is negative and the tangent is positive.
+S $\sin\theta = \frac{y}{r} = -\frac{12}{13} \qquad \tan\theta = \frac{y}{x} = \frac{-12}{-5} = \frac{12}{5}$
+Z sine and tangent, respectively
+F quadthree :: Left and down: both sides are negative.
+
+@ 15.3.21T Quadratics
+N -24 {(-6)**2-4*15}
+- 96 {36+60} :: It is b squared minus 4ac.
+- 24 {24} :: Check the order: 36 minus 60.
+- -96 {-36-60} :: The square of -6 is +36.
+- 21 {36-15} :: Do not forget the 4 in 4ac.
+- 0 {0} :: 36 and 60 are not equal.
+C It is the part under the root in the quadratic formula: b^2 - 4ac.
+Y 36 minus 60 is -24. A negative discriminant means that there are no real zeroes: the parabola never touches the x-axis.
+S $b^2 - 4ac = (-6)^2 - 4(1)(15) = 36 - 60 = -24$
+Z discriminant of the quadratic function
+F paraabove :: The parabola stays above the axis.
+
+@ 15.3.21B Areas
+N 25π {Math.PI*(50-25)} u: square centimeters = cm^2 = square centimeter = cm2 = sq cm w: 25 pi
+- 50π {Math.PI*50} :: That is the outer circle. Take away the inner one.
+- 100π {Math.PI*(200-100)} :: The 10 is a diameter of the inner circle, not a radius. The radii are 5 and 5 root 2.
+- 75π {Math.PI*75} :: The areas are 50 pi and 25 pi. Take one from the other. Do not add.
+- 25 {25} :: The area of a circle has pi in it.
+C The inner circle touches the sides. The outer one goes through the corners. What are the two radii?
+Y The inner radius is 5. The outer radius is half of the diagonal, 5 times the square root of 2. The areas are 25 pi and 50 pi. For any square, the outer circle is exactly twice the inner one.
+S $\pi(5\sqrt{2})^2 - \pi(5)^2 = 50\pi - 25\pi = 25\pi$
+Z circumscribing circle and its inscribed circle
+F twocircles :: The outer circle is twice the inner one.
+
+@ 15.14.7T Polynomials
+W 3 goes into 15, and 1 goes into 6, so it is possible.
+X 1 goes into 15, and 3 goes into 6, so it is possible.
+Z 3 goes into 15, and 2 goes into 6, so it is possible.
+C The top has to go into the last number, and the bottom has to go into the first one. Check the bottom of each choice.
+Y A rational root in lowest terms has a top that divides 15 and a bottom that divides 6. A bottom of 5 does not divide 6, so 3/5 is not possible.
+S $\frac{p}{q}: \quad p \mid 15, \quad q \mid 6$
+Z NOT a possible rational root
+
+@ 15.14.7B Geometry
+N 34 {4*(42/3+3)/2} u: inches = in = inch
+- 22 {4*(42/3-3)/2} :: That is the smaller square.
+- 8.5 {(14+3)/2} :: That is the side. The question asks for the perimeter.
+- 14 {14} :: That is the sum of the two sides. Now find the larger one.
+- 56 {4*14} :: That is the sum of the two perimeters.
+- 12 {12} :: That is the difference of the perimeters.
+C The sides differ by 3. The difference of two squares is the difference of the sides times their sum.
+Y 42 divided by 3 gives 14 for the sum of the sides. The sides differ by 3, so the larger one is 8.5, and four times that is 34.
+S $a^2 - b^2 = (a - b)(a + b) \to 42 = 3(a + b)$
+S $a = \frac{14 + 3}{2} = 8.5 \to 4a = 34$
+Z perimeter, in inches, of the larger square
+F squarestrip :: The coloured part is 42. Laid out straight, it is 3 wide and 14 long.
+
+@ 12.15.4T Derivatives
+E 3x^2y^2
+- 2x^3y :: That is the derivative with respect to y.
+- 6x^2y :: Take only one derivative. The y stays as it is.
+- 3x^2 :: The y^2 is a constant factor, and it stays.
+- 3x^2 + 2y :: Treat y as if it were a number. It is multiplied, so it stays as a factor.
+- x^2y^2 :: The power 3 comes down as a factor.
+C With respect to x means: treat y as if it were a number.
+Y The y^2 is just a constant factor here, like a 7. The derivative of x^3 is 3x^2, and y^2 stays with it.
+S $\frac{\partial}{\partial x}\left(x^3 y^2\right) = 3x^2 y^2$
+Z partial derivative with respect to x
+
+@ 12.15.4B Probability
+N 81/125 {(3/5)**2+2*(3/5)**2*(2/5)} also: 0.648 = 64.8%
+- 9/25 {(3/5)**2} :: That is for winning the first two games. It can also lose one of the first two and win the third.
+- 54/125 {3*(3/5)**2*(2/5)} :: After two wins the series is over. So count the ways in which the last game is a win.
+- 27/125 {(3/5)**3} :: That is three wins. Two are enough.
+- 63/125 {(3/5)**2+(3/5)**2*(2/5)} :: The one loss can come in the first game or in the second. That is two ways.
+- 36/125 {2*(3/5)**2*(2/5)} :: Those are the series of three games. Add the ones that end after two.
+C List the ways: win-win, win-lose-win, lose-win-win.
+Y Win-win has a chance of 9/25. Each of the two series with one loss has 18/125. Together that is 45/125 plus 36/125. A longer series helps the better team: 60% in one game becomes about 65%.
+S $\left(\frac{3}{5}\right)^2 + 2\left(\frac{3}{5}\right)^2\left(\frac{2}{5}\right) = \frac{45 + 36}{125} = \frac{81}{125}$
+Z probability that Team A wins the series
+F bestofthree :: Three paths lead to a win for Team A.
+
+@ 15.12.10T Prime factors
+N 42 {2*3*7}
+- 168 {168} :: Use each prime factor only once.
+- 12 {2+3+7} :: That is the sum. The question asks for the product.
+- 21 {3*7} :: 168 is even, so 2 is one of them.
+- 14 {2*7} :: The digits of 168 add up to 15, so it can be divided by 3.
+- 6 {2*3} :: 168 divided by 24 is 7. That is a prime too.
+- 84 {84} :: Use the 2 only once.
+C Divide by 2 as long as you can. What is left?
+Y 168 is 8 times 21, so the primes are 2, 3 and 7. The 2 is there three times, but it counts only once.
+S $168 = 2^3 \cdot 3 \cdot 7 \to 2 \cdot 3 \cdot 7 = 42$
+Z three different prime factors
+
+@ 15.12.10B Polygons
+W That is almost 8, about as long as the radius. With 36 sides each side is much shorter.
+X Two radii to neighbouring corners make 10 degrees. Cut that triangle in half before you use the sine.
+Y The cosine of 5 degrees is almost 1, so that is the whole diameter.
+C Draw two radii to neighbouring corners. How large is the angle between them? Then cut the triangle in half.
+Y The full circle divided by 36 is 10 degrees. Half of the triangle has an angle of 5 degrees and a long side of 8, so half of the side is 8 sin 5 degrees. That makes about 1.4 for each side.
+S $2(8\sin 5^{\circ}) = 16\sin 5^{\circ} \approx 1.39$
+Z length of one of its sides
+F chord10 :: Half of the angle, half of the side.
+
+@ 15.13.4T Functions
+W The first function may miss some of set B, so the composition may miss some of set C.
+Y If f misses a part of set B, the values of g for that part are never reached.
+Z Something can be said. Follow two different elements of A through both functions.
+C Injective means that different inputs give different outputs. Follow two different inputs through f and then through g.
+Y f sends different inputs to different places, and g keeps them apart, because it is injective too. So g of f is injective. It need not be surjective, because f may not reach all of B.
+Z hold for the composition g of f
+F injmap :: No two arrows end at the same place, but one place is missed.
+
+@ 15.13.4B Complex numbers
+E 65 + 142i
+- 21 + 20i :: That is the square. Multiply by 5 + 2i once more.
+- 125 + 8i :: You cannot cube each part alone. Multiply it out.
+- 125 - 8i :: You cannot cube each part alone. Multiply it out.
+- 185 + 142i :: i^2 is -1, so 3 times 5 times 4 is taken away.
+- 65 + 158i :: i^3 is -i, so the 8 is taken away.
+- 145 + 142i :: Take 20i times 2i: that is -40, and 21 times 5 is 105.
+C Square it first, and then multiply by 5 + 2i once more. i^2 is -1.
+Y The square is 25 + 20i - 4, or 21 + 20i. Times 5 + 2i gives 105 + 42i + 100i - 40.
+S $(5 + 2i)^2 = 21 + 20i$
+S $(21 + 20i)(5 + 2i) = 105 - 40 + (42 + 100)i = 65 + 142i$
+Z cube of the complex number
+
+@ 17.12.4T Statistics
+W 34% lie between the mean and one standard deviation. Add the half that is below the mean.
+X 68% lie within one standard deviation on both sides. A percentile counts everything below.
+Z That is within two standard deviations on both sides.
+C A percentile tells how much lies below. How much is below the mean? And how much between the mean and one standard deviation?
+Y Half of the data are below the mean, and 34% lie between the mean and one standard deviation above it. Together that is 84%.
+S $50\% + \frac{68\%}{2} = 84\%$
+Z closest to which of the following percentiles
+F bell84 :: Everything to the left of one standard deviation above the mean.
+
+@ 17.12.4B Parametric equations
+1 11 = 3t - 1 gives t = 4. Then y = -3 and z = 19. All three fit.
+2 5 = 3t - 1 gives t = 2. Then y = 1 fits, but z would be 11, not 8.
+3 -10 = 3t - 1 gives t = -3. Then y = 11 and z = -9. All three fit.
+C Find t from the x of each point. Then see if the same t gives the y and the z.
+Y A point lies on the line only if one value of t gives all three coordinates. For the second point x and y ask for t = 2, but z asks for 5/4.
+S $x = 5 \to t = 2 \to z = 4(2) + 3 = 11 \neq 8$
+Z lie on the line with parametric equations
+
+@ 15.3.17T Counting
+N 20 {8+10+2} u: socks = sock
+- 4 {4} :: That is enough for a pair of some colour. It has to be a red pair.
+- 19 {8+10+1} :: After 19 you can be sure of one red sock. You need two.
+- 18 {8+10} :: With 18 you may have all of the white and blue ones, and no red one at all.
+- 2 {2} :: That works only if you are very lucky. The question asks when you can be certain.
+- 8 {24/6*2} :: That is what you would expect on the average. The question asks when you can be certain.
+- 24 {24} :: You do not need all of them. Two red ones are enough.
+C Think of the worst luck. How many socks could you take without having two red ones?
+Y In the worst case all 18 white and blue socks come first. The next two have to be red. With 19 you could still have only one red sock.
+S $8 + 10 + 2 = 20$
+Z certain that you will have at least one pair of red socks
+F socks20 :: The worst luck: every other sock comes first.
+
+@ 15.3.17B Derivatives
+N 11 {2*7-3}
+- 37 {49-21+9} :: That is the value of the fraction at x = 7. Take the derivative first.
+- 17 {2*7+3} :: x^3 + 27 divided by x + 3 has -3x in it, not +3x.
+- 14 {2*7} :: The -3x gives -3.
+- 147 {3*49} :: That is the derivative of the top only.
+- 4 {7-3} :: The derivative of x^2 is 2x, not x.
+C x^3 + 27 is a sum of two cubes. What can you cancel?
+Y The top is (x + 3) times (x^2 - 3x + 9), so the fraction is just x^2 - 3x + 9. The derivative is 2x - 3. The quotient rule works too, but it takes much longer.
+S $\frac{x^3 + 27}{x + 3} = x^2 - 3x + 9$
+S $2x - 3 \to 2(7) - 3 = 11$
+Z derivative evaluated at x = 7
+
+@ 15.15.2T Derivatives
+W The theorem promises a point between the two ends, not at an end.
+Y That is outside of the interval.
+Z That is outside of the interval.
+C Where does the theorem promise the point: inside the interval, at its ends, or outside?
+Y Somewhere between 4 and 8 the slope of the curve is equal to the slope of the straight line from end to end. Only 7 lies between them. If you drive 60 miles in an hour, at some moment you go exactly 60 miles per hour.
+S $f'(c) = \frac{f(8) - f(4)}{8 - 4}, \quad 4 < c < 8$
+Z guaranteed by the mean value theorem
+F mvt :: Somewhere inside, the tangent has the same slope as the line from end to end.
+
+@ 15.15.2B Series
+N 44/65 {1-(7/5)/(13/3)}
+- 21/65 {(7/5)/(13/3)} :: That is 1 minus r. Take it from 1.
+- -44/65 {-44/65} :: Check the order: r is 1 minus 21/65.
+- 86/65 {1+21/65} :: The sum is the first term over 1 minus r. And a series with r above 1 has no sum.
+- 65/21 {65/21} :: That is the sum over the first term. Turn it over, and take it from 1.
+C The sum is the first term divided by 1 minus r. Find 1 minus r first.
+Y One minus r is the first term over the sum: 7/5 times 3/13, which is 21/65. So r is 44/65. It lies between -1 and 1, as it has to for a sum to exist.
+S $S = \frac{a}{1 - r} \to 1 - r = \frac{7/5}{13/3} = \frac{21}{65}$
+S $r = 1 - \frac{21}{65} = \frac{44}{65}$
+Z common ratio r
+
+@ 16.7.15T Polynomials
+M 1/6 {1/6} ; 10 {10/1}
+- 1, 10 :: The bottom can be any factor of 6. So the smallest is 1 over 6.
+- 1/10, 6 :: Upside down: the top comes from the last number, and the bottom from the first.
+- 1/6, 5/3 :: That is 10 over 6. The largest has the smallest bottom, 1.
+- 1/3, 10 :: The bottom can be as large as 6.
+C The top divides 10, and the bottom divides 6. Which choice makes the fraction as small as possible? And as large as possible?
+Y For the smallest take 1 on top and 6 below. For the largest take 10 on top and 1 below. The theorem gives only a list of what is possible. This equation has no rational root at all.
+S $\frac{p}{q}: \quad p \mid 10, \quad q \mid 6$
+Z smallest and the largest possible positive rational roots
+
+@ 16.7.15B Counting
+N 120 {10*9*8/6} u: ways = way
+- 16384 {4**7} :: That is for marbles that you can tell apart. Here only the number in each bucket counts.
+- 210 {210} :: That is 10 choose 4. There are 3 dividers between 4 buckets.
+- 28 {28} :: That is 4 times 7. Buckets can hold several marbles, or none.
+- 330 {330} :: That is 11 choose 4. There are only 3 dividers between 4 buckets.
+- 20 {20} :: That is 6 choose 3, for buckets that may not be empty. Here they may be.
+- 35 {35} :: That is 7 choose 3. The dividers take places too: there are 10 places in all.
+C Line up the 7 marbles, and put 3 dividers between them to make 4 buckets.
+Y Seven marbles and three dividers fill 10 places in a row. Each choice of the places for the dividers is one way: 10 choose 3.
+S $\binom{7 + 3}{3} = \frac{10 \cdot 9 \cdot 8}{3 \cdot 2 \cdot 1} = 120$
+Z different distinguishable ways
+F starsbars :: One of the ways: 2, 0, 4 and 1.
+
+@ 16.9.7T Absolute value
+M -5 {-5} ; -4 {-4} ; 4 {4} ; 5 {5}
+- 3, 4, 5 :: The absolute value of x has to be 4 or 5. It can never be -3, and x itself can be negative.
+- -3, 4, 5 :: Those are the zeroes of f itself. When is the absolute value of x equal to one of them?
+- 4, 5 :: x can be negative too: the absolute value of -4 is 4.
+- -5, -4, -3, 3, 4, 5 :: The absolute value of x can never be -3.
+C When is the absolute value of x equal to 4? To 5? To -3?
+Y The absolute value of x is 4 for x = 4 and for x = -4, and in the same way for 5. It is never -3, so that zero is lost. The new graph is the right half of the old one and its mirror image.
+S $|x| = 4 \to x = \pm 4 \qquad |x| = 5 \to x = \pm 5$
+Z the absolute value of x
+F absflip :: The right half, and its mirror image.
+
+@ 16.9.7B Integrals
+N 8π/21 {2*Math.PI*(1/3-1/7)} also: 8/21 π = 8/21*π w: 8 pi over 21 = eight pi over twenty-one = 8 21sts pi
+- 4π/21 {2*Math.PI*(1/3-1/7)/2} :: The shell formula has 2 pi in it.
+- 2π/3 {2*Math.PI*(1/2-1/6)} :: The shell has the radius x in it, so integrate x^2 - x^6. Both parts count: 1/3 minus 1/7.
+- π/3 {Math.PI*(1/2-1/6)} :: The shell has the radius x in it, so integrate x^2 - x^6, and not x - x^5.
+- 4/21 {1/3-1/7} :: That is the integral. Multiply it by 2 pi.
+- 20π/21 {2*Math.PI*(1/3+1/7)} :: The second part is taken away.
+C Use shells: 2 pi times the radius times the height. The region goes from x = 0 to x = 1.
+Y Each shell has the radius x and the height x - x^5. Their product is x^2 - x^6, and from 0 to 1 that gives 1/3 minus 1/7.
+S $V = 2\pi\int_0^1 x(x - x^5)\,dx$
+S $V = 2\pi\left(\frac{1}{3} - \frac{1}{7}\right) = 2\pi\left(\frac{4}{21}\right) = \frac{8\pi}{21}$
+Z rotating about the y-axis
+F shells :: One shell: radius x, height x - x^5.
+
+@ 16.10.18T Counting
+N 158 {52*3+2} u: games = game
+- 156 {52*3} :: That is the smallest number. The winner may lose two games as well.
+- 159 {53*3} :: One team is never eliminated, so it cannot lose three games.
+- 157 {52*3+1} :: The winner may lose two games, not just one.
+- 52 {52} :: That is for single elimination. Here each team can lose three times.
+- 105 {52*2+1} :: That is for double elimination.
+C Every game has exactly one loser. So count the losses, not the games.
+Y Each game gives one loss. 52 teams lose three times each, and that makes 156. The winner can lose at most twice. So there are between 156 and 158 games.
+S $52(3) + 2 = 158$
+Z maximum number of games
+
+@ 16.10.18B Number bases
+N 2042 {parseInt((parseInt('56',8)*parseInt('27',8)).toString(8))} also: 2042_8 = 2042_{8} = 2-0-4-2 = 2,0,4,2 w: two zero four two = two oh four two = 2042 base 8 = 2042 base eight = 2042 in base 8 = 2042 base-8
+- 1058 {46*23} :: That is the product in base 10. Now write it in base 8.
+- 1512 {56*27} :: That is as if the numbers were in base 10.
+- 2750 {parseInt((1512).toString(8))} :: You multiplied in base 10 and then changed the product. The numbers themselves are in base 8.
+C In base 10 the two numbers are 46 and 23. Multiply those, and change the product back.
+Y Five-six in base 8 is 5 eights and 6, or 46. Two-seven is 23. The product is 1,058, which is 2 times 512, plus 4 times 8, plus 2.
+S $56_8 = 46 \qquad 27_8 = 23 \qquad 46(23) = 1058$
+S $1058 = 2(512) + 0(64) + 4(8) + 2 = 2042_8$
+Z five-six times two-seven
+
+@ 17.5.1T Derivatives
+E 4x^3y^3
+- 3x^2y^4 :: That is the derivative with respect to x.
+- 12x^2y^3 :: Take only one derivative. The x stays as it is.
+- 4y^3 :: The x^3 is a constant factor, and it stays.
+- x^3y^3 :: The power 4 comes down as a factor.
+- 4x^3y^4 :: The power of y goes down by one.
+C With respect to y means: treat x as if it were a number.
+Y The x^3 is just a constant factor here. The derivative of y^4 is 4y^3, and the number is written first.
+S $\frac{\partial}{\partial y}\left(x^3 y^4\right) = 4x^3 y^3$
+Z partial derivative with respect to y
+
+@ 17.5.1B Probability
+N 11/48 {3*(1/12)*(11/12)}
+- 11/144 {(1/12)*(11/12)} :: That is for one pair of friends. There are three pairs that could match.
+- 1/4 {3/12} :: That leaves out that the third friend has to order something else.
+- 1/12 {1/12} :: That is the chance that two given friends match. There are three pairs, and the third friend must differ.
+- 17/72 {1-(11/12)*(10/12)} :: That is at least two the same. The question asks for exactly two.
+- 1/48 {3/144} :: The third friend has 11 other sandwiches to choose from, not 1.
+C Which two of the three match? What is the chance that they do? And that the third one orders something else?
+Y There are three ways to choose the pair. The second friend of the pair matches the first with a chance of 1/12, and the third orders something else with 11/12.
+S $3 \cdot \frac{1}{12} \cdot \frac{11}{12} = \frac{33}{144} = \frac{11}{48}$
+Z exactly two of them order the same sandwich
+F threefriends :: All of the ways that three friends can order.
+
+@ 16.4.7T Solids
+N 48 {12*2**2}
+- 24 {12*2} :: The radius is squared in the formula, so doubling it gives four times as much.
+- 96 {12*8} :: The height does not change. Only the radius is doubled.
+- 36 {12*3} :: The factor is 2 squared.
+- 12 {12} :: The volume does change: the base gets larger.
+C The volume is a third of pi r^2 h. What happens to r^2 when r is doubled?
+Y Only the radius changes, and it is squared. So the volume grows by a factor of four. If the height were doubled too, it would be eight.
+S $V = \frac{1}{3}\pi r^2 h \to 12(2^2) = 48$
+Z new volume if the height remains constant
+F twocones :: The same height, twice the radius, four times the volume.
+
+@ 16.4.7B Derivatives
+N -19/23 {(6.5+3)/(-2-9.5)}
+- 19/23 {19/23} :: The line goes down from left to right, so the slope is negative.
+- -23/19 {-11.5/9.5} :: Upside down. The slope is the change in y over the change in x.
+- -7/23 {(3-6.5)/11.5} :: From 6.5 to -3 is 9.5 down, not 3.5.
+- -19/15 {-9.5/7.5} :: From -2 to 9.5 is 11.5, not 7.5.
+C The derivative is the slope of the tangent line. You have two points on that line.
+Y From the first point to the second, y falls by 9.5 while x grows by 11.5. Doubling both gives 19 over 23, and the slope is negative.
+S $f'(-2) = \frac{-3 - 6.5}{9.5 - (-2)} = \frac{-9.5}{11.5} = -\frac{19}{23}$
+Z f prime of x
+
+@ 16.9.1T Systems of equations
+N 11 {(10+15+17)/2-10}
+- 6 {21-15} :: That is one of the three, but not the largest.
+- 4 {21-17} :: That is the smallest of the three.
+- 21 {42/2} :: That is the sum of all three. Now take away the smallest pair.
+- 17 {17} :: That is the largest sum of two. The question asks for a single number.
+- 14 {42/3} :: Adding the three sums counts each number twice, not three times.
+C Add the three sums. How many times is each number counted?
+Y The sums add up to 42, and each number is in there twice. So all three make 21. Take away the pair that makes 10, and the largest number is left.
+S $a + b + c = \frac{10 + 15 + 17}{2} = 21$
+S $21 - 10 = 11 \qquad (4, 6, 11)$
+Z largest of these three numbers
+
+@ 16.9.1B Areas
+N 185π {Math.PI*(16**2+22**2)/4} w: 185 pi
+- 740π {Math.PI*(16**2+22**2)} :: The diagonal is the diameter. Use half of it.
+- 370π {Math.PI*740/2} :: The radius is half of the diagonal, and half squared is a quarter.
+- 352 {16*22} :: That is the area of the rectangle.
+- 121π {Math.PI*121} :: The circle goes through the corners. Its diameter is the diagonal, not the longer side.
+- 185 {185} :: The area of a circle has pi in it.
+C The circle goes through all four corners. Which line in the rectangle is its diameter?
+Y The diagonal squared is 256 plus 484, or 740. The radius squared is a quarter of that. You never have to take the root.
+S $r^2 = \frac{16^2 + 22^2}{4} = \frac{740}{4} = 185 \to A = 185\pi$
+Z circumscribes a rectangle
+F rectcircle :: The diagonal is the diameter.
+
+@ 13.4.3T Triangles
+N 95 {39+57-1}
+- 96 {39+57} :: With 96 the two sides would lie flat on the third. That is not a triangle.
+- 18 {57-39} :: That is the lower limit. The question asks for the largest.
+- 19 {19} :: That is the smallest possible length. The question asks for the largest.
+- 69 {Math.sqrt(39**2+57**2)} round :: That is for a right angle. The angle can be larger.
+- 97 {97} :: The third side has to be shorter than the other two together.
+C Open the angle between the two sides wider and wider. How long can the third side get?
+Y Two sides together have to be longer than the third. So the third is less than 96, and the largest whole number below that is 95.
+S $c < 39 + 57 = 96 \to c = 95$
+Z largest possible integer length
+F almostflat :: Almost flat: 95 is just possible, 96 is not.
+
+@ 13.4.3B Lines
+MO 1/3 {1/3} ; -2/3 {-2/3} vars: slope y
+- 1/3, 2/3 :: From x = 3y + 2 take the 2 to the other side first: 3y = x - 2.
+- -3, 2 :: That is a reflection across the y-axis. Here x and y trade places.
+- -1/3, 2 :: That is a perpendicular line. Here x and y trade places.
+- 1/3, -2 :: Divide the -2 by 3 too.
+- 3, -2 :: x and y trade places. Then solve for y.
+C A reflection across y = x trades x and y. Do that in the equation, and solve for y.
+Y With x and y traded the equation is x = 3y + 2. Solving for y gives the inverse function. The point (0, 2) goes to (2, 0).
+S $x = 3y + 2 \to y = \frac{1}{3}x - \frac{2}{3}$
+Z slope and y-intercept of its image
+F reflectline :: The two lines are mirror images across y = x.
+
+@ 16.6.4T Factors
+N 16 {80/5}
+- 5 {5} :: That is the ratio of the least common multiple to k. Use that the two together make 80 times k.
+- 400 {80*5} :: Divide by 5. Do not multiply.
+- 80 {80} :: Then the least common multiple would be k itself.
+- 1 {1} :: Then the least common multiple would be 80k.
+C For any two numbers, the least common multiple times the greatest common divisor is the product of the numbers.
+Y The product is 80k, and the least common multiple is 5k. So the greatest common divisor is 80 over 5. For example, k = 16: the least common multiple of 80 and 16 is 80.
+S $\gcd = \frac{80k}{5k} = 16$
+Z greatest common divisor of 80 and k
+
+@ 16.6.4B Parametric equations
+MO -2/3 {-2/3} ; -11/3 {-7+2*5/3} also: -3 2/3 vars: slope y
+- -3/2, -11/3 :: Upside down. The slope is the change in y over the change in x.
+- -2/3, -7 :: That is y at t = 0. There x is 5, not 0.
+- 2/3, -31/3 :: Check the sign of the slope: y goes down as t grows.
+- -2/3, -31/3 :: At x = 0, t is -5/3, and -2 times that is positive.
+C When t grows by 1, how do x and y change? And which t makes x equal to 0?
+Y Each step of t moves 3 to the right and 2 down, so the slope is -2/3. x is zero at t = -5/3, and there y is 10/3 minus 7.
+S $m = \frac{-2}{3} \qquad t = -\frac{5}{3} \to y = \frac{10}{3} - 7 = -\frac{11}{3}$
+Z slope and the y-intercept of this line
+
+@ 14.11.14T Functions
+N 22 {2**5-10}
+- 42 {2**5+10} :: Go backward: raise to the fifth power, and then take away 10.
+- 32 {2**5} :: That is x + 10. Now take away 10.
+- 1.6 {12**0.2} round 1 :: That is f of 2. The inverse asks which x gives 2.
+- 0 {2*5-10} :: 2 to the fifth power is 32, not 10.
+C Which x makes the fifth root equal to 2? What has to be under the root?
+Y The fifth root is 2 when x + 10 is 32. So x is 22. The inverse undoes the steps in the reverse order.
+S $\sqrt[5]{x + 10} = 2 \to x + 10 = 2^5 = 32 \to x = 22$
+Z f inverse of 2
+
+@ 14.11.14B Algebra
+N 52 {3*(4*5-2)-2}
+- 54 {3*18} :: The first star takes away 2 as well.
+- 18 {4*5-2} :: That is 4 star 5. Now do 3 star 18.
+- 58 {3*20-2} :: The inner star takes away 2 as well: 4 star 5 is 18.
+- 60 {60} :: That is just the product. Each star also takes away 2.
+- 48 {(3*4-2)*5-2} :: Do the part in the parentheses first.
+- 56 {60-4} :: The inner 2 is multiplied by 3. Work from the inside out.
+C Do the part in the parentheses first: 4 times 5, minus 2.
+Y 4 star 5 is 18, and 3 star 18 is 54 minus 2. The order matters here: 3 star 4 first would give 48 in the end.
+S $4 \star 5 = 20 - 2 = 18$
+S $3 \star 18 = 54 - 2 = 52$
+Z define the binary operation
+
+@ 15.7.14T Circles
+E x^2 + y^2 = 256
+- x^2+y^2=1024 :: 32 is the diameter. Use the radius.
+- x^2+y^2=16 :: The right side is the radius squared.
+- x^2+y^2=32 :: 32 is the diameter. The right side is the radius squared.
+- x^2-y^2=256 :: With a minus sign it is a hyperbola.
+C The right side of the equation is the radius squared. What is the radius?
+Y Half of 32 is 16, and 16 squared is 256. The equation says that every point (x, y) is 16 from the origin.
+S $x^2 + y^2 = r^2 = 16^2 = 256$
+Z equation of the circle
+F circle16 :: Every point is 16 from the centre.
+
+@ 15.7.14B Integrals
+N 2/35 {12/(5*6*7)} also: 0.0571 = 0.057
+- 12/5 {12/5} :: That is after one integration. The third derivative needs three.
+- 2/5 {12/30} :: That is after two integrations. One more.
+- 288 {12*4*3*2} :: You took derivatives. Going back to the position means integrating.
+- 1/70 {12/(5*6*7*4)} :: The new powers are 5, 6 and 7. Divide by those only.
+- 12/343 {12/343} :: The power grows each time: divide by 5, then by 6, then by 7.
+- 1/10 {12/(4*5*6)} :: The first integral of t^4 is t^5 over 5. Start with 5.
+C From the third derivative back to the position takes three integrations. What do you divide by each time?
+Y Each integration raises the power by one and divides by the new power. t^4 becomes t^7, and the divisors are 5, 6 and 7. The other terms and the constants stay at lower powers.
+S $\frac{12}{5 \cdot 6 \cdot 7}t^7 = \frac{12}{210}t^7 = \frac{2}{35}t^7$
+Z highest-order term
+
+@ 17.8.5T Factors
+E 16k
+- 15k :: Divide 240 by 15. The product is 240k.
+- 240k :: That is the product of the two. Divide it by the greatest common divisor.
+- 3600k :: Divide by 15. Do not multiply.
+C The least common multiple times the greatest common divisor is the product of the two numbers.
+Y The product is 240k. Dividing by 15 leaves 16k. For example, k = 15: the least common multiple of 240 and 15 is 240.
+S $\text{lcm} = \frac{240k}{15} = 16k$
+Z in terms of k, what is the least common multiple
+
+@ 17.8.5B Sequences
+N 186 {71+(71+44)}
+- 115 {71+44} :: That is the eighth term. One more.
+- 301 {186+115} :: That is the tenth term.
+- 44 {44} :: That is the sixth term.
+- 107 {71+2*18} :: That adds the same amount each time. In a Fibonacci-type sequence each term is the sum of the two before it.
+- 27 {27} :: That is the fifth term.
+C Call the fifth term x. Then the sixth is 17 + x, and the seventh is 17 + 2x.
+Y 17 + 2x = 71 gives 27 for the fifth term. Then the terms go on: 44, 71, 115, 186.
+S $17 + 2x = 71 \to x = 27$
+S $17,\ 27,\ 44,\ 71,\ 115,\ 186$
+Z What is its ninth term
+
+@ 12.12.16T Probability
+N 7/22 {28/(25+35+28)}
+- 28/60 {28/60} :: Divide by the whole class. The juniors are in it too.
+- 1/3 {1/3} :: The three groups are not the same size.
+- 1/28 {1/28} :: That is the chance for one given junior, if only juniors were there.
+- 1/88 {1/88} :: That is the chance for one given student.
+- 15/22 {60/88} :: That is the chance that it is not a junior.
+C How many students are there in all? How many of them are juniors?
+Y There are 88 students, and 28 of them are juniors. Both can be divided by 4.
+S $\frac{28}{25 + 35 + 28} = \frac{28}{88} = \frac{7}{22}$
+Z ringing phone belongs to a junior
+
+@ 12.12.16B Complex numbers
+N 256 {Math.SQRT2**16} also: 256+0i = 2^8
+- 65536 {2**16} :: The size of 1 + i is the square root of 2, not 2.
+- 2 {2} :: You cannot raise each part alone. Square it first: (1 + i)^2 = 2i.
+- -256 {-256} :: i to the eighth power is +1.
+- 16 {16} :: That is the eighth power. Square it once more.
+- 128 {2**7} :: (2i)^8 has 2 eight times.
+C Square it first. What is 1 + 2i + i^2? Then you need only the eighth power of that.
+Y The square of 1 + i is 2i. The eighth power of 2i is 2 to the eighth times i to the eighth, and that is 256 times 1. Each factor turns the number by 45 degrees, so 16 of them make two full turns.
+S $(1 + i)^{16} = (2i)^8 = 2^8 i^8 = 256$
+Z sixteenth power of
+F spiral45 :: Each power turns by 45 degrees and grows by the square root of 2.

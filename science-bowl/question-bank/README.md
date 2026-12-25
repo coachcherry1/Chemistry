@@ -1,6 +1,6 @@
 # Science Bowl question bank
 
-900 high school questions (75 toss-up and bonus pairs in each of the six categories) from the U.S. Department of Energy's National Science Bowl
+1,200 high school questions (100 toss-up and bonus pairs in each of the six categories) from the U.S. Department of Energy's National Science Bowl
 sample questions, 2018 to 2022, with feedback written for the practice activity. The Office of Science says that its site's materials are in the public domain and
 asks to be acknowledged; its logo is not used.
 
@@ -51,7 +51,7 @@ Markup: `CO_2`, `10^{-3}`. No em dashes.
 
 Pick pairs from `raw/`, work each answer yourself before writing its feedback, and add the pair to the category's file. New questions get the next numbers in
 `serials.json`, so students' saves keep working. The validator checks the wording against `raw/`, that every accepted answer is accepted and every expected
-wrong one refused, and that both questions of a pair are there. It also expects 75 pairs in each category: change that number when a batch is added.
+wrong one refused, and that both questions of a pair are there. It also expects 100 pairs in each category: change that number when a batch is added.
 Then run `node build/lookalikes.js`, which finds real words that look like the new answers, and add typed answers with their verdicts to the package's `tools/judge-cases.js`.
 
 **Left out because the official answer is wrong or can be argued** (worked again in December 2026): 12.14.4B, 12.14.10B, 13.4.10B, 13.16.13B, 14.9.12T, 14.11.2B, 14.11.9B, 14.12.6B,
@@ -69,11 +69,20 @@ all of the upper mantle is brittle), 12.8.17T (16 is the official answer, and 8 
 either) and B (a secondary chloride with hydroxide mostly eliminates), 14.12.11B (whether the bonds in a cobalt complex count as covalent), 15.11.12T (functional groups are not measured directly either), 17.5.18T (the most common
 lipids of plants are the galactolipids of their leaves) and 17.8.4B (large areas are easier with perovskites too).
 
+The fourth batch added: 15.14.18B (isobutyl chloride with AlCl₃ rearranges and gives mostly tert-butylbenzene), 16.10.3T (KCl forms with slightly more heat than RbCl), 16.8.10B (ethylene as an elongation hormone),
+17.13.15B (opsins in "all animal species"; sponges have none), 14.14.6B (SDS-PAGE does not need the antioxidant), 13.5.12T (abscisic acid and brassinosteroids act in ripening too), 15.13.13B (whether oxpeckers help
+cattle is debated), 15.15.16T (two choices both describe the lanthanide contraction), 17.4.11T (dispersion is often the larger force between polar molecules), 17.12.13B (a thermodynamic K has no units), 14.10.16B (scanning
+tunnelling microscopy has no electron beam), 15.6.18B (only a brief current, not a direct one), 15.3.18T (how leaves take up infrared) and 15.9.4T (in a parallel RLC circuit the current is smallest at resonance).
+
 In 17.6.12T the script lost a square root (the
 answer is 21√3), so its page has to be read by eye. The other questions of these sets have not been checked.
 
 ## Repairs to the wording
 
-20 small slips, made by the files or by reading them with a script, are repaired in `build/fixes.js`: stray spaces inside a word or a formula (17.3.5T, 12.8.4T, 12.8.16B, 14.12.19B, 15.10.21T, 15.13.11T, 15.14.6T, 16.4.18T,
-17.12.6B, 15.17.16B, 15.4.7T),
-a stray bracket (16.7.9B, 12.10.8T), lost subscripts (15.10.15B), a full stop or semicolon (12.16.2B, 16.3.10B), "Phosphorous" (12.7.4T), "Procession of the equinox" (12.1.8T) and "occurring in inside" (14.7.3T). In 15.5.12B "more than two pairs of each chromosome" is asked as "more than two copies": polyploid cells have more than two sets.
+38 small slips, made by the files or by reading them with a script, are repaired. `build.js` closes stray spaces inside a word or a formula by itself (17.3.5T, 12.8.4T, 12.8.16B, 12.8.23B, 12.1.21B, 12.16.9T,
+14.12.19B, 15.6.9B, 15.10.21T, 15.13.11T, 15.14.6T, 16.4.18T, 17.12.6B, 15.17.16B, 15.4.7T) and drops a stray bracket (16.7.9B, 12.10.8T, 12.5.8T, 12.15.4T, 17.5.1T). The rest are listed in `build/fixes.js`:
+
+- **Misspellings:** "Phosphorous" (12.7.4T), "Procession of the equinox" (12.1.8T), "occurring in inside" (14.7.3T), "Lutenizing" (12.15.13B), "Megazosrodon" (12.6.16B) and "muliplied" (12.10.7B).
+- **Lost subscripts, spaces and punctuation:** 15.10.15B, 12.16.2B, 16.3.10B, 12.15.14B, 16.4.12T, 16.7.4T, 16.9.12T, 17.1.4B and 17.4.16B.
+- **Names printed in syllables to help the moderator:** 15.10.14B (2-cyanohexa-3-ene) and 16.1.13B (photoisomerization).
+- **One change of meaning:** in 15.5.12B "more than two pairs of each chromosome" is asked as "more than two copies": polyploid cells have more than two sets.

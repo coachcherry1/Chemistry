@@ -16,6 +16,9 @@ the save was packed tighter to hold them.
 **Third batch, 2026-12-25 (the teacher: "start on the third question set"):** 300 more, 25 pairs in each category, 900 in all, with 254 more pictures. The player is
 unchanged; the judge learned the new kinds of answer (equations of lines, vectors, exact values with π, √ or e).
 
+**Fourth batch, 2026-12-25 (the teacher: "start on the fourth question set"):** 300 more, 25 pairs in each category, 1,200 in all, with 240 more pictures. The player is
+unchanged.
+
 The rest of this page is the plan as it was approved.
 
 **Folder:** `science-bowl/` at the top of the repository, for Science Bowl only. The package would be

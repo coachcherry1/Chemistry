@@ -1515,3 +1515,501 @@ C Parasympathetic is for rest and digest. Does any of these belong to rest?
 Y All three prepare the body for action, so all three are sympathetic. The parasympathetic division does the reverse: it narrows the bronchi, slows the heart and gets the stomach to work.
 Z parasympathetic division
 F autonomic :: Fight or flight on one side, rest and digest on the other.
+
+@ 15.16.18T Insects
+A spiracles = spiracle
+- tracheae = trachea = tracheal tubes = tracheoles = tracheole = tracheal system = tracheal tube :: Those are the tubes themselves. The question asks for the openings where the air goes in.
+- stomata = stoma = stomates = lenticels :: Those are the openings of a plant. An insect has its own word.
+- gills = book lungs = lungs = nostrils = mouth = nares = blowhole :: An insect does not breathe through those. It has a row of small holes along its sides.
+? pores = holes = openings :: That describes them. What are they called in an insect?
+C They are a row of small holes along the sides of the body. The word comes from the Latin for breathing.
+Y Air goes in through the spiracles and spreads through finer and finer tubes until it reaches every cell. The blood does not carry the oxygen. This works only over short distances, which is one reason why insects are small.
+Z connect to the air via openings
+F spiracles :: The openings are along the sides, and the tubes bring air to every cell.
+
+@ 15.16.18B Cancer genes
+W Entering G0 after a cell has specialized is normal. p53 answers to something that has gone wrong.
+Y That is the opposite. Dividing with damaged DNA is how cancer starts, and p53 stands in the way.
+Z p53 does not cut DNA. It is a transcription factor that switches on other genes, some of which do the repair.
+C It is called the guardian of the genome, and it is broken in about half of all human tumors.
+Y When DNA is damaged, p53 builds up and switches on genes that stop the cell before it copies its DNA. If the damage can be repaired, the cell goes on. If not, the cell destroys itself.
+Z major role of the p53 protein
+F p53 :: Stop first. Then repair, or give the cell up.
+
+@ 12.5.2T Diseases
+A zoonoses = zoonosis = zoonotic = zoonotic diseases = zoonotic disease = zoonotic infections = zoonotic infection
+- epidemic = pandemic = endemic = epidemics = pandemics = outbreak :: That tells how far a disease has spread. This word tells where it came from.
+- vector-borne = vector borne = vectors = vector = vector-borne diseases :: A vector, such as a mosquito, only carries the disease. The question asks about diseases that pass from animals to people.
+- parasitic = parasites = parasitism = contagious = communicable = infectious = transmissible :: That is a wider group. The word asked for has the Greek word for animal in it.
+- cross-species transmission = spillover = host jump = reservoir :: That is the event, or the animal it came from. What are the diseases called?
+C The word begins like the place where you go to see animals.
+Y Rabies, plague, Lyme disease and bird flu all pass from animals to people. More than half of the germs known to infect people can also live in animals, so doctors and veterinarians work together to watch them.
+Z naturally transmissible from vertebrate animals to humans
+F zoonoses :: Three ways from an animal to a person.
+
+@ 12.5.2B Symbiosis
+1 Vanilla is an orchid that climbs trees for support. It has green leaves and makes its own food.
+2 Mistletoe grows special roots into a branch and takes water and minerals from the tree. It still does some photosynthesis.
+3 The flytrap catches insects for their nitrogen. It takes nothing from other plants.
+C Climbing on a plant is not the same as feeding on it. Which one drills into its host?
+Y A parasite takes from its host and harms it. Mistletoe taps the xylem of the branch. Vanilla only uses the tree as a ladder, and the Venus flytrap eats insects because its soil has little nitrogen.
+Z associate parasitically with other plants
+
+@ 13.17.5T Enzymes
+A cytochrome P450 = cytochrome P450s = CYP = CYPs = P450 = cytochromes P450 = CYP450 = cytochrome P-450 = P450s = cytochrome P450 enzymes
+? cytochrome = cytochromes = heme proteins = hemoproteins = oxidases = monooxygenases :: That is a large family. Which cytochrome works on drugs? Its name has a number in it.
+- cytochrome c = cytochrome b = cytochrome oxidase = cytochrome c oxidase :: That one passes electrons in the mitochondria. The one in the liver has a number in its name.
+- hemoglobin = myoglobin = ferritin = transferrin :: That protein carries or stores oxygen or iron. The question asks for enzymes.
+- catalase = peroxidase = alcohol dehydrogenase = transaminase = glutathione = amylase = lipase = ALT :: That one is in the liver too, but it is not the large family that works on most drugs.
+C The number in its name is the wavelength, in nanometers, of the light that it absorbs when carbon monoxide is on its iron.
+Y These enzymes add an oxygen atom to a drug, which makes it easier to dissolve in water and to remove. Grapefruit juice blocks one of them, and then some medicines build up in the blood.
+S $\text{R–H} + \text{O}_2 + 2\text{H}^+ + 2e^- \to \text{R–OH} + \text{H}_2\text{O}$
+Z metabolism of drugs and toxins in the liver
+F cyp450 :: One atom of O_2 goes into the drug. The other becomes water.
+
+@ 13.17.5B Amino acids
+W Tyrosine does have an OH group, but another family of enzymes, the tyrosine kinases, works on it.
+Y Tryptophan has no OH group, so there is no place for a phosphate.
+Z Isoleucine has only carbon and hydrogen in its side chain. A phosphate needs an OH group.
+C A phosphate goes onto an OH group. Which two of the four have one, and which of those is the small one?
+Y Protein kinase A puts a phosphate on serine or threonine. The phosphate brings two negative charges, and they change the shape of the protein, which switches it on or off.
+Z typically phosphorylated
+F phosserine :: The phosphate takes the place of the H of the OH group.
+
+@ 12.15.13T Plant groups
+W Basal means that they branched off early. There are only a few hundred of them, such as water lilies.
+X Magnolias, avocados and black pepper belong here: about 10,000 species.
+Y Grasses, lilies and orchids are monocots: about 70,000 species, or almost a quarter.
+C Most garden flowers and broad-leaved trees belong to it, and so do beans, roses and sunflowers.
+Y About three quarters of all flowering plants are eudicots, more than 200,000 species. Their pollen has three openings, and their seeds have two seed leaves.
+Z Most angiosperm species
+F angioclades :: Species of flowering plants, in thousands.
+
+@ 12.15.13B Hormones
+W Estrogen rises too, and it makes the uterus grow. The one that keeps the lining in place and the muscle quiet is another.
+X Luteinizing hormone sets off ovulation. That comes before pregnancy.
+Z Prostaglandins make the uterus contract. They help to end a pregnancy, at birth.
+C Its name means "for carrying the young".
+Y Progesterone keeps the lining of the uterus thick and stops the muscle from contracting. The corpus luteum in the ovary makes it first, and in humans the placenta takes over after about eight weeks.
+Z responsible for maintaining pregnancy
+F progest :: Progesterone stays high until birth.
+
+@ 12.3.7T Bacteria
+A endospore = endospores = spore = spores = bacterial spore = bacterial endospore
+- cyst = cysts = capsule = biofilm = slime layer = heterocyst = akinete :: Close, but this one forms inside the cell, and it can last for centuries.
+- exospore = exospores :: That kind buds off outside the cell. This one forms inside it.
+- pilus = pili = flagellum = flagella = plasmid = plasmids = vacuole = inclusion body :: That is a part of a living cell. The question asks for a resting form that waits until there is food.
+- colony = fruiting body = conidia = conidium :: The change happens inside a single cell.
+C It forms inside the cell. It has almost no water and can survive boiling.
+Y When food runs out, the cell copies its DNA and wraps one copy in thick coats. The rest of the cell dies. Boiling does not kill an endospore, so hospitals use steam under pressure at 121 degrees Celsius. Anthrax and tetanus spread this way.
+Z limited nutrient conditions
+F endospore :: One copy of the DNA, wrapped and dried.
+
+@ 12.3.7B Viruses
+A temperate = temperate phages = temperate phage = temperate bacteriophage
+- lysogenic = lysogenic phages = lysogenic phage = lysogeny :: That is one of the two cycles. The phage that can do both has its own name.
+- virulent = lytic = lytic phages = lytic phage = virulent phages :: That kind has only the lytic cycle. It always kills its host.
+- prophage = prophages = provirus :: That is the DNA of the phage while it sits in the DNA of the bacterium.
+- pseudolysogenic = lambda = lambda phage = T4 = retrovirus = latent :: Lambda is an example. What is the adjective for all phages of that kind?
+C It is also the word for a climate that is neither hot nor cold.
+Y A temperate phage has a choice. It can make copies at once and burst the cell, or slip its DNA into the bacterium's and wait. Phage lambda in E. coli is the classic one.
+Z using both the lytic and lysogenic cycle
+F lytic :: A temperate phage can take either cycle.
+
+@ 17.4.4T Immune system
+X Neutrophils are the first white blood cells to arrive at a wound. They swallow any bacterium, so they are innate.
+Y The name misleads: natural killer cells need no training. They kill any cell that looks wrong, so they are innate.
+Z Macrophages swallow whatever does not belong. They work without having met the germ before, so they are innate.
+C Innate means that it works against anything, from birth. Which one has to learn a single target and then remembers it?
+Y T cells belong to the adaptive immune system. Each one recognizes a single piece of a single germ, multiplies after meeting it, and leaves memory cells behind. That takes days, and the innate cells hold the line until then.
+Z NOT part of the innate immune system
+F innate :: Innate cells act within hours. T cells take days, and they remember.
+
+@ 17.4.4B Plant groups
+1 Most species: about 300,000 flowering plants, more than all other plants together.
+2 Fewest: only one species is still alive, Ginkgo biloba.
+3 In the middle: about 20,000 mosses, liverworts and hornworts.
+C One of the three is a living fossil, with a single species left.
+Y Ginkgo biloba is alone in its group, and its leaves look like fossils 200 million years old. There are about 20,000 bryophytes and about 300,000 flowering plants, which owe much of that to insects and other animals that carry their pollen and seeds.
+Z increasing number of known extant species
+
+@ 15.16.7T Elements in the body
+A magnesium = Mg = magnesium ion = Mg^{2+} = magnesium 2+ = Mg2+ = magnesium two plus = magnesium(II) = magnesium plus two = magnesium ions
+- iron = Fe = iron ion = Fe2+ :: Without iron leaves turn yellow too, because the plant needs it to make chlorophyll. But the metal inside chlorophyll is another. Iron is the one in hemoglobin.
+- nitrogen = N = phosphorus = sulfur = potassium = K :: The question asks for the metal in the middle of the chlorophyll molecule.
+- calcium = Ca = zinc = Zn = copper = Cu = manganese = Mn = cobalt = molybdenum = sodium :: Plants need that one, but it is not the metal in the middle of chlorophyll.
+C In group 2 of the periodic table, just above calcium.
+Y Four nitrogen atoms hold one magnesium ion in the middle of chlorophyll. Without it there is no green. The plant moves the magnesium that it has to its young leaves, so the old leaves turn yellow first.
+Z chelated by the organic portion of chlorophyll
+F porphyrin :: The metal in the middle of chlorophyll, held by four nitrogen atoms.
+
+@ 15.16.7B Hormones
+1 TRH from the hypothalamus tells the pituitary to release TSH, and TSH drives the thyroid.
+2 TSH from the pituitary acts on the thyroid directly.
+3 T3 is the finished hormone. When there is plenty of it, the hypothalamus and the pituitary send less TRH and TSH.
+4 T4 is a thyroid hormone too, and it holds back TRH and TSH in the same way.
+C Two of them are orders to the thyroid. The other two are what the thyroid makes. What does a system do when there is plenty of its product?
+Y The hypothalamus sends TRH, the pituitary answers with TSH, and the thyroid makes T3 and T4. The product turns the orders down. This negative feedback keeps the level steady, like a thermostat.
+Z net increase in production of thyroid hormones
+F hpt :: Orders go down. The product holds the orders back.
+
+@ 12.11.23T Plant tissues
+W In a monocot stem, such as corn, the bundles are scattered all over.
+X In the stem of a gymnosperm, such as pine, the xylem makes rings of wood.
+Z In a dicot stem the bundles stand in a ring near the outside.
+C In a stem the bundles are spread toward the outside, which resists bending. A root is pulled, not bent. Where would its xylem be?
+Y In a dicot root the xylem fills the middle in the shape of a star, with phloem between its arms. A monocot root has a ring of xylem around a soft centre. One strong core works like a rope when the root is pulled.
+Z star-shaped zone of xylem
+F xylemstar :: Xylem in cross section. Only the dicot root has a star.
+
+@ 12.11.23B DNA replication
+1 The alpha phosphate is the one next to the sugar. It becomes the link between two nucleotides.
+2 The beta phosphate leaves together with the gamma phosphate.
+3 The gamma phosphate is the outermost one. It leaves with the beta phosphate, as pyrophosphate.
+C The building block brings three phosphates, but the backbone has only one between two sugars. Which one stays?
+Y The end of the chain attacks the alpha phosphate, and the outer two leave as pyrophosphate. Breaking the pyrophosphate afterward keeps the reaction from running backward. To label DNA, use phosphorus-32 in the alpha position.
+Z retained in the final DNA molecule
+F dntp :: One phosphate stays in the backbone. Two leave together.
+
+@ 13.2.18T Enzymes
+W An enzyme does not change how stable the products are. The energy difference between start and end stays the same.
+X Making the reactants more stable would make the climb higher and the reaction slower.
+Y An enzyme lowers the activation energy.
+C An enzyme changes the path, not the start or the end. What makes a path easier?
+Y The serine of the enzyme attacks the protein and holds one half of it for a moment. So one high barrier turns into two lower ones, with an intermediate in between. Trypsin and the clotting enzyme thrombin work this way.
+Z catalyzes amide-bond-breaking reactions
+F serprot :: Two low hills in place of one high hill.
+
+@ 13.2.18B Fungi
+W Chytrids are tiny and live mostly in water. One of them is killing frogs around the world.
+X Glomeromycetes live in the roots of plants and do not make mushrooms or truffles.
+Y Most mushrooms with a cap are basidiomycetes. A truffle carries its spores in sacs, not on clubs.
+C Morels and baker's yeast are in the same group. Their spores grow in small sacs.
+Y Truffles are ascomycetes, the sac fungi. They grow underground on the roots of oak and hazel trees. No wind can spread their spores down there, so they smell strongly, and animals dig them up and carry the spores away.
+Z organisms that form truffles
+F asci :: Spores in a sac, or on a club.
+
+@ 14.14.13T Viruses
+X That is baker's yeast, a eukaryote. T2 cannot attach to it.
+Y That is the fruit fly. T2 infects only bacteria.
+Z That is the house mouse. T2 infects only bacteria.
+C T2 is a bacteriophage, a virus that eats bacteria. Only one of the four is a bacterium.
+Y T2 attaches to the wall of E. coli and injects its DNA. Hershey and Chase used it in 1952 to show that genes are made of DNA. The "T" stands for type: seven phages of E. coli were numbered from T1 to T7.
+Z primary infection target of the virus T2
+F phage :: The phage sits on E. coli. Only its DNA goes in.
+
+@ 14.14.13B DNA
+A short tandem repeats = STRs = STR = short tandem repeat = short-tandem repeats = short tandem repeat loci
+- SNPs = SNP = single nucleotide polymorphisms = snips = single nucleotide polymorphism :: Those are places where one letter differs. Microsatellites are short pieces that are repeated.
+- RFLPs = RFLP = restriction fragment length polymorphisms = VNTRs = VNTR = variable number tandem repeats = minisatellites :: That was the older method, with longer pieces. It needed much more DNA.
+- DNA fingerprints = DNA fingerprint = DNA profile = mitochondrial DNA = PCR = gel electrophoresis = telomeres = introns = CODIS :: That is the result, or another method. The question asks for the markers themselves.
+? tandem repeats = repeats = repeated sequences = satellite DNA = simple sequence repeats = SSRs :: Which kind of repeats? The usual name in forensics has three words.
+C The name says that they are short, that they stand one behind the other, and that they repeat.
+Y At these places a piece of four letters, such as GATA, is repeated, and the number of repeats differs from person to person. The FBI looks at 20 of them. The chance that two unrelated people match at all 20 is far below one in a trillion.
+Z forensic scientists typically use for crime scene DNA analysis
+F strs :: The same place in two people. Count the repeats.
+
+@ 14.12.18T Diseases
+W That is SARS, caused by a coronavirus.
+X Shingles comes from the chickenpox virus, which is a herpesvirus.
+Z The mumps virus is a paramyxovirus, a relative of the measles virus.
+C Flavus is a Latin word for a colour.
+Y The whole family is named after yellow fever. Dengue, Zika and West Nile are flaviviruses too, and mosquitoes spread them. The fever is called yellow because it damages the liver, and the skin turns yellow.
+Z associated with flaviviruses
+
+@ 14.12.18B Cell parts
+1 Ribosomes on the rough ER make them, and they enter the ER as they are made.
+2 They work best in acid, at a pH of about 5. A lysosome pumps protons in to keep it that way.
+3 In the Golgi apparatus they get a tag, mannose-6-phosphate, that sends them to the lysosome.
+C Follow the enzyme from the ribosome to the lysosome. And what is the liquid in a lysosome like: a base, or an acid?
+Y The enzymes go from the rough ER to the Golgi apparatus, get a sugar tag, and travel to the lysosome. They need acid. If a lysosome leaks, the neutral cytosol switches them off, so the cell is safe.
+Z true of lysosomal enzymes
+F lysoroute :: Made in the ER, tagged in the Golgi, at work in acid.
+
+@ 17.6.14T Translation
+W The start codon, AUG, is translated. It puts in methionine.
+X Exons are the pieces that stay in the mRNA after splicing. Most of them are translated.
+Y The coding segment is by definition the part that is translated.
+C No tRNA matches it. What does that mean for the ribosome?
+Y UAA, UAG and UGA have no tRNA. A protein called a release factor fits there instead and lets the finished chain go. So a stop codon adds no amino acid.
+Z not translated into protein
+F stopcodon :: Every codon brings an amino acid, except the last one.
+
+@ 17.6.14B Classification
+A Carnivora = Carnivoran = Carnivorans = order Carnivora
+~ carnivores = carnivore :: That word is also used for any animal that eats meat. The official answer is the Latin name of the order.
+- carnivorous = meat eaters :: That is a way of eating. The order has a Latin name.
+- Canidae = canids = canid = canine = canines = Canis = Canis lupus = canis familiaris = Caniformia :: That is a smaller group. Family, genus and species come after the order.
+- Mammalia = Chordata = mammals = Animalia = vertebrates = placentals = Eutheria :: That is a larger group. The order comes after the class.
+- Rodentia = Primates = Artiodactyla = Perissodactyla = Cetacea = Chiroptera = Lagomorpha = Insectivora :: That is another order. Cats, bears and seals are in the same order as dogs.
+C Cats, bears and seals are in it too. It is named for what most of them eat.
+Y The order has the Latin word for flesh in its name. Not every member eats meat: the giant panda belongs to it and lives on bamboo. The order is defined by shared ancestors and by teeth that cut like scissors.
+Z mammalian order
+F dogranks :: From the largest group to the smallest.
+
+@ 12.13.10T Animal phyla
+A Mollusca = mollusks = molluscs = mollusk = mollusc = phylum Mollusca = molluska
+- Cephalopoda = cephalopods = cephalopod = Octopoda = Coleoidea :: That is its class or its order. The phylum is the larger group, with snails and clams in it.
+- Arthropoda = arthropods = Cnidaria = cnidarians = Echinodermata = echinoderms = Annelida = Chordata = Porifera = Nematoda = invertebrates :: That is another group. The octopus is a relative of snails and clams.
+C Snails and clams are in the same phylum. The name means soft.
+Y A mollusk has a soft body, a muscular foot and a mantle. In the octopus the foot has become the arms, and the shell is gone. It has three hearts and the largest brain of any animal without a backbone.
+Z octopus classified
+
+@ 12.13.10B Immune system
+X cAMP is a small signal molecule. It does not glow, so you would see nothing.
+Y That antibody comes from a rabbit and sticks to goat antibodies. The first antibody here is from a rabbit.
+Z That one sticks to mouse antibodies. The first antibody here is from a rabbit.
+C The second antibody has to do two things: hold on to the first one, which is from a rabbit, and glow.
+Y Read the name as "made in a goat, against rabbit antibodies, with a red fluorescent protein". Several of these stick to each first antibody, so the glow is stronger, and one second antibody works for every first antibody from a rabbit.
+Z first probed with a rabbit antibody
+F indirectif :: The second antibody holds the first one, and it glows.
+
+@ 15.13.10T Fermentation
+A NAD+ = NAD = NADH = nicotinamide adenine dinucleotide = NAD plus = NAD^+ = nicotinamide adenine dinucleotide plus
+- ATP = ADP = adenosine triphosphate = GTP :: ATP carries energy. The question asks for a carrier of electrons.
+- FAD = FADH2 = NADP = NADPH = NADP+ = flavin adenine dinucleotide :: That one works in another place: FAD in the citric acid cycle, NADP^+ in photosynthesis. Which one does glycolysis use?
+- pyruvate = lactate = lactic acid = ethanol = acetaldehyde = glucose = oxygen = coenzyme A = acetyl-CoA = ubiquinone = cytochrome c :: That is not the carrier. Glycolysis stops without it, even when there is plenty of glucose.
+C It is made from vitamin B3, niacin. Glycolysis loads it with electrons, and fermentation unloads it.
+Y Glycolysis puts electrons on NAD^+ and makes NADH. Without oxygen all of the NAD^+ would soon be used up, and glycolysis would stop. Fermentation hands the electrons to pyruvate or to acetaldehyde, so the NAD^+ is free again.
+S $\text{pyruvate} + \text{NADH} + \text{H}^+ \to \text{lactate} + \text{NAD}^+$
+Z purpose of fermentation
+F nadcycle :: Fermentation gives the NAD^+ back to glycolysis.
+
+@ 15.13.10B Speciation
+1 The sperm and the egg cannot fuse, so no zygote forms. That is before the zygote.
+2 The two species breed at different times, so they never meet. That is before the zygote.
+3 The hybrids are healthy, but their offspring are weak or sterile. That is long after the zygote.
+C Postzygotic means after the zygote. For each one, ask whether a fertilized egg was ever made.
+Y A barrier before the zygote stops mating or fertilization. A barrier after it lets the hybrid form, and then the hybrid dies, is sterile like a mule, or has weak offspring. Only hybrid breakdown comes after.
+Z postzygotic barriers
+F barriers :: The zygote is the line between the two kinds.
+
+@ 17.12.12T DNA replication
+W That model keeps the old double strand whole. After one round there would be two bands, a heavy one and a light one. They saw a single band in the middle.
+Y That model mixes old and new pieces in every strand. After two rounds there would be one band that moves up. They saw two bands.
+Z That is not one of the three models that they tested.
+C After one round all of the DNA was halfway between heavy and light. What does that say about the two strands?
+Y Each new double strand has one old strand and one new one. After one round every molecule was half heavy. After two rounds half of them were light, and the other half were still in the middle.
+Z prove that DNA replication follows
+F mstahl :: The bands in the tube after each round of copying.
+
+@ 17.12.12B Fungi
+1 They grow through the cell wall, but the plasma membrane only folds around them. They do not break through it.
+2 The thin threads reach far more soil than the root does. They bring back phosphate and water.
+3 The plant pays with sugar and the fungus brings minerals, so both gain.
+C Two of them say that both sides gain. The other one would kill the root cell.
+Y About four out of five kinds of plant live with a fungus on or in their roots. The fungus gets up to a fifth of the plant's sugar. If a thread broke the plasma membrane, the cell would die and the trade would be over.
+Z true of mycorrhizae
+F mycorrhiza :: Threads far thinner than a root reach far more soil.
+
+@ 12.6.16T Heart rhythm
+A sinoatrial node = SA node = SA = sinus node = SAN = sinuatrial node = sinoatrial = sino-atrial node = S-A node
+? pacemaker = natural pacemaker = pacemaker cells = the pacemaker :: That is its job. What is its name?
+- AV node = atrioventricular node = AV :: That one comes second. It holds the signal back for a moment, so the ventricles beat after the atria.
+- bundle of His = Purkinje fibers = Purkinje = bundle branches = His bundle = atrioventricular bundle :: Those pass the signal on to the ventricles. The question asks where it starts.
+- vagus nerve = medulla = medulla oblongata = brain stem = brainstem = ventricles = right atrium = left atrium = septum :: The nerves only speed the heart up or slow it down. The beat starts in a small patch in the heart itself.
+C It sits in the wall of the right atrium, where the large veins enter.
+Y Its cells fire by themselves, about 70 times a minute at rest, and the signal spreads from cell to cell. That is why a heart goes on beating even when all of its nerves are cut, as in a transplant.
+Z sets the rate
+F conduction :: The beat starts at the top right of the heart and runs down.
+
+@ 12.6.16B Evolution
+X Archaeopteryx had feathers and teeth. It stands between dinosaurs and birds.
+Y Megazostrodon was a small animal like a shrew. It stands between reptile-like animals and mammals.
+Z Ambulocetus means walking whale. It stands between land mammals and whales.
+C It had scales and gills like a fish, but also a neck and fins with bones like a wrist. It was found in the Canadian Arctic.
+Y Tiktaalik lived 375 million years ago in shallow water. The scientists chose rocks of the right age and kind and then looked there for such an animal. They found it in 2004.
+Z transition from fish to tetrapods
+F tiktaalik :: Between the fish and the first animals with legs.
+
+@ 14.9.5T Plant movements
+A thigmotropism = thigmotropic = haptotropism = positive thigmotropism = thigmotropic response
+- thigmonasty = thigmonastic = seismonasty = nastic movement :: Close. A nastic movement always goes the same way, like the snap of a flytrap. The question asks for growth toward or away from the touch.
+- gravitropism = geotropism = phototropism = hydrotropism = chemotropism = heliotropism = photoperiodism :: That is a response to something else: gravity, light, water or chemicals. This one is about touch.
+- thigmomorphogenesis = thigmotaxis = mechanoreception :: That is a change of the whole plant, or a movement of an animal. The question asks for growth that bends.
+? tropism = tropisms :: Which one? The first part of the word is Greek for touch.
+C Thigma is Greek for touch. The tendril of a pea or a grape does it.
+Y When a tendril touches a stick, the cells on the far side grow longer than the cells on the touched side, so it curls around. A climbing plant reaches the light this way without building a thick stem.
+Z growth response to touch stimuli
+F tendril :: The far side grows faster, so the tendril curls around the stick.
+
+@ 14.9.5B Hormones
+A adrenal glands = adrenal gland = adrenals = adrenal = suprarenal glands = adrenal cortex = suprarenal gland = suprarenals = adrenal cortices
+- kidneys = kidney :: Close. The organ sits on top of the kidney.
+- pituitary = pituitary gland = hypothalamus = pancreas = thyroid = thyroid gland = parathyroid = pineal gland = thymus :: The hormones of that gland are made from amino acids. Steroids are made from cholesterol.
+- liver = gallbladder = testes = ovaries = testicles = uterus = stomach = heart :: That is a gonad itself, or it does not release steroid hormones. Think of cortisol.
+~ placenta = brain = skin = fat = adipose tissue :: It does make some, but the main source besides the gonads is an organ that everyone has, and that makes cortisol.
+C Cortisol and aldosterone come from there. It sits on top of the kidney.
+Y The outer part of the adrenal gland makes cortisol, aldosterone and some sex hormones, all from cholesterol. The inner part makes adrenaline, which is not a steroid.
+Z Steroid hormones are produced in the gonads
+F adrenalcap :: Steroids from the outside, adrenaline from the inside.
+
+@ 12.8.23T Hormones
+A cytokinins = cytokinin = zeatin = kinetin
+- auxins = auxin = IAA = indoleacetic acid :: Auxin is made mostly at the tips of the shoots, and it makes cells longer. The question asks for the one from the roots that makes them divide.
+- gibberellins = gibberellin = GA = brassinosteroids :: Gibberellins make stems longer. The one asked for is named after cell division itself.
+- ethylene = abscisic acid = ABA = jasmonic acid = salicylic acid = florigen :: That one is for ripening, stress or defense. The question asks for the one that starts cell division.
+- cytokines = cytokine = interleukins :: Close in sound. Cytokines are the signals of the immune system in animals.
+C The name comes from cytokinesis, the last step of cell division.
+Y Cytokinins travel up from the roots in the xylem and tell cells to divide. They work against auxin: much auxin gives roots, and much cytokinin gives shoots. Growers use the two to raise a whole plant from a few cells.
+Z regulate cell division in the shoots and roots
+F auxcyt :: The balance of two hormones decides what a clump of cells becomes.
+
+@ 12.8.23B DNA
+1 Several codons stand for the same amino acid, so a change of one letter can leave the protein as it was.
+2 One new letter can give a codon for another amino acid. Sickle cell anemia comes from such a change.
+3 One new letter can turn a codon into a stop codon.
+4 A frameshift needs a letter added or lost. A substitution keeps the number of letters.
+C A substitution trades one letter for another. Does the number of letters change?
+Y Take UAC, which stands for tyrosine. UAU is still tyrosine, UGC is cysteine, and UAA is a stop. The reading frame moves only when letters are added or lost, and not by a multiple of three.
+Z single-nucleotide substitution
+F mutations :: One codon, three changes of a single letter.
+
+@ 13.16.3T Animal phyla
+A mantle = the mantle = mantle edge = mantle tissue = pallium
+- foot = radula = operculum = visceral mass = gills = siphon = tentacles :: That part has another job. The one that makes the shell lies like a cloak right under it.
+- shell = periostracum = nacre = conch = columella :: That is the shell, or a layer of it. Which part of the soft body makes it?
+~ shell gland = epidermis = skin = epithelium :: That is close. What is the fold of skin that lines the shell called?
+C It lies like a cloak under the shell, and the name says so.
+Y The edge of the mantle lays down a protein and then calcium carbonate on it, so the shell grows at its opening, and the snail keeps the same shell for life. In an oyster the mantle also makes pearls.
+Z secreting its shell
+F snail :: The mantle lines the shell and adds to it at the opening.
+
+@ 13.16.3B Statistics
+N 3 {(0.5/0.5)/(0.25/0.75)} also: 3 to 1 = 3:1 = 3-1 = three to one w: threefold
+- 2 {0.5/0.25} :: That is the ratio of the risks. Odds are different: those with the disease over those without it.
+- 1/3 {(0.25/0.75)/(0.5/0.5)} :: Upside down. The smokers go on top.
+- 1 {0.5/0.5} :: Those are the odds for the smokers. Now divide by the odds for the non-smokers.
+- 1/2 {0.25/0.5} :: That is the ratio of the risks, upside down. Work out the odds first: with cancer over without.
+- 4 {1/0.25} :: The odds for the non-smokers are a quarter over three quarters, which is 1 to 3.
+C Odds are not the same as risk. For each group divide those with cancer by those without it.
+Y Half and half are odds of 1. A quarter and three quarters are odds of one third. One divided by a third is 3. In a study that looks back, the odds ratio is used because the true risk cannot be measured.
+S $\frac{0.50/0.50}{0.25/0.75} = \frac{1}{1/3} = 3$
+Z odds ratio
+F oddsratio :: With cancer over without it, in each group.
+
+@ 12.7.1T Photosynthesis
+A chloroplast = chloroplasts = the chloroplast
+? stroma = plastid = plastids :: That is right as far as it goes. Which organelle is it in?
+- chlorophyll :: That is the green pigment, not an organelle. What holds it?
+- thylakoid = thylakoids = grana = granum = thylakoid membrane = lumen :: The light reactions happen there. The Calvin cycle is in the liquid around the thylakoids. What is the whole organelle?
+- mitochondria = mitochondrion = matrix = mitochondrial matrix :: That is where the citric acid cycle runs. The Calvin cycle builds sugar.
+- cytoplasm = cytosol = nucleus = vacuole = ribosome = peroxisome = leaf = Golgi apparatus :: The Calvin cycle needs ATP and NADPH from the light reactions, so it runs right beside them.
+C It is green, and the light reactions happen in it too.
+Y The light reactions in the thylakoids make ATP and NADPH. The Calvin cycle uses them in the stroma, the liquid around the thylakoids, to turn carbon dioxide into sugar. Both are in the same organelle, so nothing has to travel far.
+Z organelle does the Calvin cycle occur
+F calvinplace :: Light reactions in the stacks, the Calvin cycle in the liquid.
+
+@ 12.7.1B Chromosome disorders
+A Barr body = Barr bodies = barr = bar body = bar bodies
+~ heterochromatin = sex chromatin = facultative heterochromatin :: That is what it is made of. The compact X itself is named after a scientist.
+- centromere = nucleolus = chromatid = nucleosome = telomere = kinetochore = polar body = solenoid = chromatin :: That is another structure. This one is named after the Canadian who saw it in the nerve cells of female cats.
+C It is named after Murray Barr, who saw it in the nerve cells of female cats.
+Y A female has two X chromosomes and needs the genes of only one. Early in development each cell shuts one down at random. In a calico cat this shows on the outside: the patches of orange and black are groups of cells that shut down different X chromosomes.
+Z inactive X chromosome
+F barrbody :: One X works, and one is packed away.
+
+@ 12.16.20T Fungi
+A Basidiomycota = Basidiomycetes = basidiomycete = basidiomycotes = Basidiomycotina
+~ club fungi = club fungus = mushrooms = gilled mushrooms :: That is the everyday name. What is the division called?
+- Ascomycota = ascomycetes = ascomycete = sac fungi :: Those carry their spores in sacs. The mushrooms of a fairy ring carry them on clubs.
+- Zygomycota = zygomycetes = Chytridiomycota = chytrids = Glomeromycota = Deuteromycota = Oomycota = Mucoromycota :: Those do not make mushrooms with caps.
+C Most mushrooms with a cap belong to it. The name comes from the small clubs that carry the spores.
+Y The threads of the fungus grow outward from one point, use up the food in the middle, and push up mushrooms at the edge. The ring gets wider every year. One in France is about 600 meters across and hundreds of years old.
+Z Fairy rings
+F fairyring :: The fungus grows outward, and the mushrooms come up at its edge.
+
+@ 12.16.20B Brain
+A Broca's area = Broca area = Broca's = Broca = Brocas area = Broca's region = area of Broca
+- Wernicke's area = Wernicke area = Wernicke = Wernicke's :: That is the reverse: such a patient speaks easily but does not understand. It is in the temporal lobe.
+- motor cortex = primary motor cortex = prefrontal cortex = premotor cortex = frontal cortex = supplementary motor area :: That is in the frontal lobe too, but there is a small region just for speech, named after a French doctor.
+- hippocampus = temporal lobe = cerebellum = amygdala = angular gyrus = arcuate fasciculus = parietal lobe = auditory cortex = thalamus :: That is not in the left frontal lobe.
+C It is named after the French surgeon whose patient could say only "tan".
+Y In 1861 Paul Broca looked at the brain of a man who understood everything but could say only one syllable. The damage was in the left frontal lobe. It was one of the first proofs that a part of the brain has its own job.
+Z ability to understand language, but the inability to speak
+F broca :: Broca's area makes speech. Wernicke's area understands it.
+
+@ 12.1.21T Cell parts
+A gap junctions = gap junction = communicating junctions = communicating junction = nexus junction
+- plasmodesmata = plasmodesma :: That is the same idea in plants. The question asks about animal cells.
+- tight junctions = tight junction = desmosomes = desmosome = adherens junctions = hemidesmosomes = anchoring junctions = zonula occludens = occluding junctions :: That kind seals cells together or holds them. Nothing passes through it from cell to cell.
+- synapse = synapses = ion channels = aquaporins = connexins = connexin = integrins :: Connexins are the proteins that build it, and a synapse needs a messenger. This is an open pore between two cells.
+C The name comes from the narrow space, about 3 nanometers wide, that is left between the two cells.
+Y Six proteins make half of the channel in one cell, and it lines up with the other half in the next cell. Ions and small molecules pass, but proteins do not. In the heart, the beat spreads this way from cell to cell.
+Z formed by connexons
+F gapjunction :: Two half channels meet across the gap.
+
+@ 12.1.21B Genetics
+N 9/16 {3/4*3/4} also: 0.5625 = 56.25% = 56.25 percent = 9 out of 16 = 9 in 16
+- 3/4 {3/4} :: That is for one trait. Yellow and round have to happen together, so multiply.
+- 3/16 {3/4*1/4} :: That is for one dominant and one recessive trait, such as yellow and wrinkled.
+- 1/16 {1/4*1/4} :: That is for both recessive traits, green and wrinkled.
+- 1/4 {1/4} :: That is the chance of one recessive trait.
+- 1/2 {1/2} :: Take one trait at a time: three quarters are yellow. Then do the same for round.
+- 9 {9} :: Nine out of how many?
+C What fraction is yellow? What fraction is round? The two genes sort independently.
+Y Each trait alone gives three dominant to one recessive. The two are independent, so the fractions are multiplied. Mendel counted 315 yellow and round peas among 556, which is close to nine sixteenths.
+S $\frac{3}{4} \times \frac{3}{4} = \frac{9}{16}$
+Z yellow and round seeds?
+F dihybrid nine :: Nine of the sixteen squares are yellow and round.
+
+@ 16.9.9T RNA processing
+A spliceosome = spliceosomes = snRNP = snRNPs = small nuclear ribonucleoprotein = snurps = small nuclear ribonucleoproteins = snurp
+- ribosome = ribosomes = RNA polymerase = RNA polymerase II = DNA polymerase = helicase = ligase = proteasome = exosome :: That one has another job in the cell. The complex asked for is named after cutting out and joining, as with a film.
+- ribozyme = ribozymes = snRNA = snRNAs = small nuclear RNA = SR proteins :: Some introns do cut themselves out, and there is RNA inside the complex. The question asks for the whole complex.
+? splicing = RNA splicing = splicing complex = splicing machinery :: That is what it does. What is the complex called?
+C Cutting out and joining is called splicing. The Greek word for body is soma.
+Y It is made of five small RNAs and many proteins. It bends the intron into a loop, cuts it out and joins the exons. By joining different exons, one gene can give several proteins, and most human genes do.
+Z removes introns from pre-mRNA
+F lariat :: The intron leaves as a loop, and the exons are joined.
+
+@ 16.9.9B Evolution
+W An inversion turns a piece of DNA around. It does not leave a broken copy next to a working gene.
+X Polyploidy copies every chromosome at once. Pseudogenes are found one by one in genomes that never doubled that way, such as ours.
+Y A deletion takes DNA away. A pseudogene is something extra.
+C A cell can afford to ruin a gene if it still has another one that works. How does it get another one?
+Y When a gene is copied, one copy does the work, and the other is free to collect mutations until it no longer works. We carry thousands of pseudogenes, and hundreds of them were once genes for smell.
+Z Pseudogenes are commonly found
+F pseudogene :: One copy keeps the job. The other collects mutations.
+
+@ 17.4.16T Muscles and bones
+A actin = F-actin = G-actin = actins = filamentous actin = globular actin = actin protein
+- tubulin = tubulins :: Tubulin builds the microtubules. Those are the thick, hollow ones.
+- keratin = vimentin = lamin = lamins = intermediate filaments = desmin :: Those build the intermediate filaments.
+- myosin = tropomyosin = troponin = dynein = kinesin = titin = collagen = elastin = cofilin :: That one works on the filaments or beside them. What are the filaments themselves made of?
+C It is one of the two main proteins of muscle. Myosin pulls on it.
+Y Round molecules of actin join into two strands wound around each other, 7 nanometers thick. They pull a dividing cell in two, push a crawling cell forward, and in muscle myosin pulls on them.
+Z Microfilaments are composed
+F cytofibers :: The three fibers of the cell, at one scale.
+
+@ 17.4.16B Glycolysis
+N 2 {2} u: carbons = carbon atoms = carbon = atoms w: both
+- 1 {1} :: Both labels are still there. Nothing has been cut before fructose 1,6-bisphosphate.
+- 0 {0} :: The first steps only add phosphates and move a double bond. No carbon is lost.
+- 4 {4} :: That needs aldolase to run backward and join two labeled halves. The question rules that out.
+- 6 {6} :: Only two of the six carbons are labeled at the start.
+- 3 {3} :: No carbon is gained or lost on the way from glucose, so count the labels at the start.
+C Which steps come before aldolase? Does any of them make or break a bond between carbons?
+Y From glucose to fructose 1,6-bisphosphate the six carbons stay joined. Only aldolase cuts the chain. If it could run backward, labeled halves could join again in new ways, and that is why the question says that it is irreversible.
+Z radioactive carbon atoms
+F label16 :: The two labels ride along. The cut comes later.
+
+@ 15.3.2T Hearing
+A eardrum = tympanic membrane = tympanum = ear drum = tympanic = the eardrum = the tympanic membrane
+- oval window = round window = basilar membrane = tectorial membrane = Reissner's membrane = cochlear membrane :: That one comes later. The stapes pushes on the oval window, at the other end of the three bones.
+- cochlea = incus = stapes = ear canal = auditory canal = auditory nerve = pinna = inner ear = Eustachian tube :: That is not a membrane next to the malleus. The malleus is the first of the three bones.
+C The malleus is the first of the three small bones. What does the sound hit before them?
+Y Sound makes the eardrum shake. The malleus is fixed to it, and it moves the incus and then the stapes, which pushes on the much smaller oval window. That raises the pressure about 20 times, enough to move the liquid of the inner ear.
+Z malleus bone
+F earbones :: The eardrum, three bones and the oval window.
+
+@ 15.3.2B Respiration
+A carbon dioxide = CO_2 = CO2 = carbon dioxide gas
+- oxygen = O2 = O_2 = low oxygen :: That is what most people think. Oxygen matters only when it falls very low, as on a high mountain.
+- bicarbonate = carbonic acid = hydrogen ions = hydrogen ion = H+ = HCO3- = pH = acid :: That is how the body feels it, but it is not a gas. Which gas makes the blood more acidic?
+- nitrogen = carbon monoxide = nitric oxide = hydrogen = CO = helium :: That is not the gas that your body makes and has to get rid of.
+C Hold your breath. Which gas builds up and makes you want to breathe?
+Y It dissolves in water and makes an acid, and the brain stem measures that acid. A small rise makes you breathe faster at once. That is why it is dangerous to breathe fast before a long dive: the gas is low, and a diver can faint before the urge to breathe comes.
+S $\text{CO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{CO}_3 \rightleftharpoons \text{H}^+ + \text{HCO}_3^-$
+Z regulating respiratory rate
+F breathdrive :: A small rise in CO_2 is enough. Oxygen has to fall a long way.

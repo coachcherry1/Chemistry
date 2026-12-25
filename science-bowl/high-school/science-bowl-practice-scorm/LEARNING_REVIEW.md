@@ -1,5 +1,15 @@
 # Learning review: Science Bowl Practice
 
+## 2026-12-25, v5 (300 more questions, 1,200 in all; the player is unchanged)
+
+- **Written for a novice:** 4,189 lines now answer a particular wrong answer or numbered item (1,016 of them new). As before, every wrong choice has a line of its own
+  and every item of a list a reason. The level is still the DOE's: there is no easier set.
+- **Cognitive science:** 200 questions in a category are twenty sets of 10 before any comes again. The fourth set was chosen on topics the first three left out. 95 of the new 300 are
+  multiple choice, a little more than before (32% against 27%), so slightly fewer answers have to come from memory.
+- **Dual code:** 865 of the 1,200 questions have a picture (240 of the new 300), all looked at in light and in dark. 335 have none, mostly arithmetic and names.
+- **To watch:** as before, the voice in Schoology, own calls, and 15 seconds on a tablet. No student's answers have come back yet, so the wrong answers in the feedback are still a guess
+  at what students will say. The answers that Schoology keeps are now worth more than a fifth set.
+
 ## 2026-12-25, v4 (300 more questions, 900 in all; the player is unchanged)
 
 - **Written for a novice:** 3,173 lines now answer a particular wrong answer or numbered item. In the new set, as before, every wrong choice

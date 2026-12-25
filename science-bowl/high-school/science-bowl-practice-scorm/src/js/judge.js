@@ -430,12 +430,18 @@ var Judge = (function () {
       var p = strip(a.b);
       if (p.t === 'pow' && strip(p.a).t === 'num' && strip(p.a).v === 10) return strip(a.a).t === 'num' && Math.abs(strip(a.a).v) >= 1 && Math.abs(strip(a.a).v) < 10 ? 'sci' : 'messy';
     }
+    /* (8/21)π, 1/3 √2: a fraction in lowest terms in front */
+    if (a.t === 'mul') {
+      var u = strip(a.a), w = strip(a.b);
+      if (u.t === 'neg') u = strip(u.a);
+      if (u.t === 'div') return shape(u) === 'frac' && w.t !== 'mul' && !whole(w) && tidy(w) ? 'exact' : 'messy';
+    }
     return tidy(a) ? 'exact' : 'messy';
   }
-  /* 4√2, 432π, √31, π: at most one plain number in front, and nothing square left under the root */
+  /* 4√2, 432π, √31, π, π²: at most one plain number in front, and nothing square left under the root */
   function tidy(a) {
     a = strip(a);
-    if (a.t === 'pi') return true;
+    if (a.t === 'pi' || (a.t === 'pow' && strip(a.a).t === 'pi' && whole(strip(a.b)))) return true;
     if (a.t === 'sqrt') { var n = strip(a.a); if (!whole(n)) return false; for (var k = 2; k * k <= n.v; k++) if (n.v % (k * k) === 0) return false; return true; }
     if (a.t === 'mul') {
       var x = strip(a.a), y = strip(a.b);
@@ -545,7 +551,9 @@ var Judge = (function () {
     var exact = function (a, b) { return key(a) === key(words(b)); };
     var tight = function (x) { return x.replace(/\s+/g, '').replace(/[−–]/g, '-').toLowerCase(); };
     for (i = 0; spec.w && i < spec.w.length; i++) if (exact(ws, spec.w[i])) return { v: 'right' };
-    for (i = 0; spec.also && i < spec.also.length; i++) if (tight(spec.also[i]) === tight(typed)) return { v: 'right' };
+    /* "ln 2 seconds": the unit after it is optional */
+    var alone = spec.also && spec.u ? typed.replace(new RegExp('\\s+(?:' + spec.u.map(function (u) { return u.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')\\s*$', 'i'), '') : typed;
+    for (i = 0; spec.also && i < spec.also.length; i++) if (tight(spec.also[i]) === tight(typed) || tight(spec.also[i]) === tight(alone)) return { v: 'right' };
     if ((e = list(j.ask, ws, exact))) return { v: 'form', fb: e.fb };
     if ((e = list(j.no, ws, function (a, b) { return !/^[-\d./]+$/.test(b) && exact(a, b); }))) return { v: 'wrong', fb: e.fb };
     if ((e = list(j.near, ws, exact))) return { v: 'close', fb: e.fb };
@@ -629,6 +637,8 @@ var Judge = (function () {
   function multi(j, typed, q, nt) {
     typed = typed.replace(/[αβγδ]/g, function (c) { return GREEK[c]; })
       .replace(/((?:\b[a-z]\s*(?:=|equals\b|is\b)\s*)?)(?:±|\+\/?-|plus or minus|plus and minus)\s*([\d./√]+)/gi, '$1$2, $1-$2');
+    /* a y-intercept given as a point: (0, -11/3) */
+    if (j.vars && j.vars[0] === 'slope') typed = typed.replace(/\(\s*0\s*,([^()]*)\)/g, '$1');
     if (!/[a-z0-9]/i.test(typed)) return { v: 'empty' };
     var n = j.parts.length, isNum = j.parts.some(function (p) { return p.t === 'n'; }), allNum = j.parts.every(function (p) { return p.t === 'n'; });
     /* the parts are equations, x = 4/3 and y = 4/3: the letter belongs to the answer, and "x = 4/3, -4/3" are two of them */
@@ -636,9 +646,9 @@ var Judge = (function () {
     if (isEq) { typed = spellNumbers(typed.replace(/\b(equals|is)\b/gi, '=')).replace(/\s+(?=[a-z]\s*=)/gi, ', '); isNum = allNum = true; }
     var seg = pieces(typed, n, isNum), used = {}, i, k, got = 0, form = null, wrongOrder = 0;
     var none = { };
-    var LABEL = { r: 'radius', radius: 'radius', h: 'x', k: 'y', x: 'x', y: 'y', z: 'z', sine: 'sine', sin: 'sine', tangent: 'tangent', tan: 'tangent', center: '', centre: '' };
+    var LABEL = { r: 'radius', radius: 'radius', h: 'x', k: 'y', x: 'x', y: 'y', z: 'z', sine: 'sine', sin: 'sine', tangent: 'tangent', tan: 'tangent', center: '', centre: '', slope: 'slope', m: 'slope', b: 'y', 'y-intercept': 'y', 'y intercept': 'y', smallest: '', largest: '', smaller: '', larger: '', least: '', greatest: '' };
     var at = seg.map(function (s) {
-      var m = /^(?:the\s+)?(radius|centre|center|sine|sin|tangent|tan|[rhkxyz])\b\s*(?:theta\s*)?(?:=|is|:)?\s*/i.exec(s);
+      var m = /^(?:the\s+)?(radius|centre|center|sine|sin|tangent|tan|slope|y[- ]intercept|smallest|largest|smaller|larger|least|greatest|[rhkxyzmb])\b\s*(?:of\s+(?=[-\d(√]))?(?:theta\s*)?(?:=|is|:)?\s*/i.exec(s);
       return m && (m[1].length > 1 || /=|is|:/.test(m[0])) ? [LABEL[m[1].toLowerCase()], s.slice(m[0].length)] : ['', s];
     }).filter(function (a) { return /[a-z0-9½π√]/i.test(a[1]); });
     if (isEq) {
@@ -691,10 +701,12 @@ var Judge = (function () {
     }
     res.forEach(function (r) { if (r.v === 'right') got++; if (r.v === 'form') form = r; });
     var extra = at.filter(function (a, x) { return !used[x]; });
-    if (got === n) return extra.length && at.length > n ? { v: 'wrong', msg: 'extra', arg: n } : { v: 'right' };
     /* a wrong pair of numbers with a line of its own */
-    var row = function (x) { return (x.replace(/[−–]/g, '-').match(/-?\s*[\d./]+/g) || []).map(function (d) { return d.replace(/\s/g, ''); }).join(' '); };
-    if (j.ord && allNum) for (i = 0; j.no && i < j.no.length; i++) for (k = 0; j.no[i].w && k < j.no[i].w.length; k++) if (/ and |,/.test(j.no[i].w[k]) && row(j.no[i].w[k]) === row(typed)) return { v: 'wrong', fb: j.no[i].fb };
+    var row = function (x) { var d = (x.replace(/[−–]/g, '-').match(/-?\s*[\d./]+/g) || []).map(function (d) { return d.replace(/\s/g, ''); }); return (j.ord ? d : d.sort()).join(' '); };
+    var all = got === n && !(extra.length && at.length > n);
+    if (all) return { v: 'right' };
+    if (allNum) for (i = 0; j.no && i < j.no.length; i++) for (k = 0; j.no[i].w && k < j.no[i].w.length; k++) if (/ and |,/.test(j.no[i].w[k]) && row(j.no[i].w[k]) === row(typed)) return { v: 'wrong', fb: j.no[i].fb };
+    if (got === n) return { v: 'wrong', msg: 'extra', arg: n };
     /* the line for the part that is wrong */
     for (k = 0; k < extra.length; k++) {
       var e = !isEq && isNum && readNumber(extra[k][1]) ? miss(readNumber(extra[k][1]).v, j, 0.006) : null;
@@ -717,19 +729,49 @@ var Judge = (function () {
   /* an expression as a list of its terms, written one way: "9 * sqrt(3)" and "9 sqrt 3", "x²" and "x^2"; 0i is left out, 1i is i */
   function terms(x) {
     return x.toLowerCase().replace(/[\s*]/g, '').replace(/\^\((-?\d+)\)/g, '^$1').replace(/sqrt\((\d+)\)/g, 'sqrt$1').replace(/(^|[^^(])([-+])/g, '$1 $2').trim().split(' ')
-      .map(function (t) { return t.replace(/^\+/, '').replace(/^(-?)1(?=[a-z])/, '$1'); }).filter(function (t) { return t && !/^-?0(?![.\d])/.test(t); });
+      .map(function (t) { return t.replace(/^\+/, '').replace(/^(-?)1(?=[a-z])/, '$1')
+        /* 3y^2x^2 is 3x^2y^2 */
+        .replace(/^(-?[\d.]*)((?:[xy](?:\^\d+)?){2,})$/, function (m, n, v) { return n + v.match(/[xy](?:\^\d+)?/g).sort().join(''); }); }).filter(function (t) { return t && !/^-?0(?![.\d])/.test(t); });
+  }
+
+  function mathWords(s) {
+    return plain(s).replace(/\bsquared\b|\bto the (second|2nd)( power)?\b/gi, '^2').replace(/\bcubed\b|\bto the (third|3rd)( power)?\b/gi, '^3').replace(/\bto the (fourth|4th)( power)?\b/gi, '^4').replace(/\bto the (fifth|5th)( power)?\b/gi, '^5').replace(/\bto the (sixth|6th)( power)?\b/gi, '^6').replace(/\bplus\b/gi, '+').replace(/\bminus\b/gi, '-').replace(/\btimes\b/gi, '*').replace(/\s+/g, ' ').trim();
+  }
+
+  /* an equation in x and y that is not solved for y, such as x^2 + y^2 = 256: the same curve, and written that way */
+  function equation(j, typed) {
+    var names = { x: 1, y: 1 }, AT = [[0.7, 1.9], [2.3, -1.1], [-3.1, 0.4], [5.2, 6.7]];
+    var read = function (s) {
+      var side = s.split('=');
+      if (side.length !== 2) return null;
+      var a = parse(side[0], names, true), b = parse(side[1], names, true);
+      return a && b && !a.rest && !b.rest ? { a: side[0], b: side[1], f: AT.map(function (p) { var e = { x: p[0], y: p[1] }; return val(a.tree, e)[0] - val(b.tree, e)[0]; }) } : null;
+    };
+    var like = function (g, h) { var k = g.f[0] / h.f[0]; return isFinite(k) && k !== 0 && g.f.every(function (v, i) { return Math.abs(v - k * h.f[i]) < 1e-7 * (1 + Math.abs(v)); }); };
+    var got = read(spellNumbers(mathWords(typed).replace(/\b(equals|is equal to|is)\b/gi, '='))), want = read(plain(j.x));
+    if (!got) return { v: 'form', msg: 'eq' };
+    if (like(got, want)) {
+      var side = function (x) { return terms(x).sort().join(' '); }, a = side(got.a), b = side(got.b), c = side(want.a), d = side(want.b);
+      return (a === c && b === d) || (a === d && b === c) ? { v: 'right' } : { v: 'form', msg: 'eqform' };
+    }
+    for (var i = 0; j.no && i < j.no.length; i++) for (var k = 0; k < j.no[i].x.length; k++) { var w = read(plain(j.no[i].x[k])); if (w && like(got, w)) return { v: 'wrong', fb: j.no[i].fb }; }
+    return { v: 'wrong' };
   }
 
   function expression(j, typed) {
     if (!/[a-z0-9]/i.test(typed)) return { v: 'empty' };
+    if (/=/.test(j.x)) return equation(j, typed);
+    /* a number of one letter of the question, such as 16k: the letter is read as x, and a typed x is a times sign */
+    var one1 = /^-?\d*([a-z])$/i.exec(j.x), L = one1 && !/[ijxye]/i.test(one1[1]) ? one1[1] : '';
     /* what may stand in it: a + bi, a vector ai + bj + ck (read with u, v, w), exact numbers with π, √ or e, or x and y */
-    var isV = /[jk]/.test(j.x), isC = !isV && /i/.test(j.x), isK = /[√π]|\de/.test(j.x);
+    var isV = !L && /[jk]/.test(j.x), isC = !isV && /i/.test(j.x), isK = /[√π]|\de/.test(j.x);
     var names = isV ? { u: 1, v: 1, w: 1 } : isC ? { i: 1 } : isK ? { e: 1 } : { x: 1, y: 1 }, shape = isV ? 'ijk' : isC ? 'abi' : isK ? 'simple' : 'poly';
     var turn = function (s) {
+      if (L) return s.replace(/(^|[^a-z])x(?![a-z])/gi, '$1*').replace(new RegExp('(^|[^a-z])' + L + '(?![a-z])', 'gi'), '$1x');
       if (isK) return s.replace(/(\d)\s*e(?![a-z])/gi, '$1*e ');
       return isV ? s.replace(/\b(i|j|k)(?:[- ]?hat)?\b|(\d)(i|j|k)(?:[- ]?hat)?\b/gi, function (m, a, d, b) { return (d || '') + { i: 'u', j: 'v', k: 'w' }[(a || b).toLowerCase()]; }) : s;
     };
-    var tidyUp = function (s) { return turn(plain(s)).replace(/\bsquared\b|\bto the (second|2nd)( power)?\b/gi, '^2').replace(/\bplus\b/gi, '+').replace(/\bminus\b/gi, '-').replace(/\btimes\b/gi, '*').replace(/\s+/g, ' ').trim(); };
+    var tidyUp = function (s) { return turn(mathWords(s)); };
     var s = tidyUp(typed).replace(/\bequals\b/gi, '=');
     if (isC) s = s.replace(/j/gi, 'i');
     /* a minus between single letters is not a hyphen, as it is in twenty-one */
@@ -742,7 +784,13 @@ var Judge = (function () {
       return POINTS.every(function (x) { x = isC || isV ? x : Math.abs(x); var at = { x: x, y: x + 0.37, u: x, v: x * x, w: 1 / x, e: Math.E }, p = val(a, at), r = val(b, at); return Math.abs(p[0] - r[0]) < 1e-7 && Math.abs(p[1] - r[1]) < 1e-7; });
     };
     var side = s.split('='), body = side[side.length - 1];
-    if (side.length === 2 && !/^\s*(y|f\s*\(\s*x\s*\)|z)\s*$/i.test(side[0])) {
+    if (L) {
+      body = body.trim();
+      if (/^\(?-?\d+\)?$/.test(body)) { if (j.bare) body += '*x'; else if (eq(parse(body + '*x', names, true).tree, want)) return { v: 'form', msg: 'letter' }; }
+      /* k times 16 */
+      body = body.replace(/^\(?x\)?\s*\*\s*\(?(-?\d+)\)?$/, '$1x');
+    }
+    if (!L && side.length === 2 && !/^\s*(y|f\s*\(\s*x\s*\)|z)\s*$/i.test(side[0])) {
       /* an equation that is not solved for y: the same line, written another way? */
       var l = parse(side[0], names, true), r = parse(side[1], names, true);
       if (l && r && !l.rest && !r.rest) {
@@ -752,7 +800,7 @@ var Judge = (function () {
       return { v: 'wrong' };
     }
     var t = parse(body, names, true);
-    if (!t || t.rest) return { v: 'form', msg: isK ? 'number' : shape };
+    if (!t || t.rest) return { v: 'form', msg: L ? 'letter' : isK ? 'number' : shape };
     if (eq(t.tree, want)) {
       var got = terms(body), ask = terms(turn(plain(j.x)));
       if (isV || isK) { got.sort(); ask.sort(); }
@@ -801,6 +849,9 @@ var Judge = (function () {
     unit: 'That is the right amount, but the question asks for another unit ({}).',
     poly: 'Write it in standard form: the highest power first, with like terms put together.',
     line: 'Give an equation for each line, such as x = 2.',
+    letter: 'Write it as a number times the letter in the question.',
+    eq: 'Write it as an equation in x and y.',
+    eqform: 'That is the right curve. Write it in standard form, with a single number on the right.',
     solve: 'That is the right line. Solve it for y.',
     ijk: 'Write it with the unit vectors: a number of i, a number of j and a number of k.',
     abi: 'Write it as a + bi: the plain number first, then the part with i.',

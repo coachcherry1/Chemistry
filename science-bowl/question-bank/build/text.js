@@ -20,6 +20,8 @@ const SAID = {
   '3D-printed': '3 D printed', 'n-type': 'N type', 'p-type': 'P type', 'and/or': 'and or', 'O.': 'O.', BaP: 'B A P', LiI: 'L I I',
   AND: 'and', OR: 'or', NAND: 'nand', XOR: 'ex or', TRUE: 'true', DUNE: 'dune', NOvA: 'nova', SOHO: 'so ho', PUREX: 'pure ex', PET: 'pet',
   'COVID-19': 'covid 19', MOPs: 'mops', MOFs: 'moffs', Mu2e: 'mu to E', '1500s': 'fifteen hundreds',
+  ALWAYS: 'always', WIMPs: 'wimps', CUORE: 'kwor ay', SuperCDMS: 'super C D M S', 'C=C': 'C double bond C', 'C=O': 'C double bond O', '[Ar]': 'argon',
+  '1800s': 'eighteen hundreds', 'LGM-1': 'L G M 1', '2-by-2': '2 by 2', 'e^{-t}': 'E to the minus T', 'Fe(IO_{4})_{3}': 'F E, with three I O 4',
   Å: 'angstroms', vs: 'versus', '-ase.': 'A S E.', III: 'three', SLAC: 'slack', 'x-axis': 'X axis', 'y-axis': 'Y axis', 'z-axis': 'Z axis',
 };
 /* capitals that are words, not formulas */

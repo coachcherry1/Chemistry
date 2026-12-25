@@ -1515,3 +1515,476 @@ C Cancer cells take up a lot of it, and so does the brain.
 Y One OH group is replaced with fluorine-18. The cells take it in and put a phosphate on it, but they cannot burn it, so it stays. Tumors burn a lot of sugar, and they light up in the picture. The isotope has a half-life of 110 minutes, so it is made on the same day.
 Z modified with fluorine-18
 F petscan :: The positron meets an electron, and two gamma rays fly off in opposite directions.
+
+@ 15.6.9T Bacteria
+A Streptococcus = genus Streptococcus = Strep = Streptococus
+? Streptococcus pyogenes = group A Streptococcus = group A strep = S. pyogenes = pyogenes :: That is the species, or its group. What is the genus alone?
+- streptococci :: That is the plural, for several cells. What is the name of the genus?
+- Staphylococcus = staph = staphylococci :: That one makes clusters like grapes, and it causes boils and food poisoning. The one asked for makes chains.
+- Streptomyces = Pneumococcus = Enterococcus = Neisseria = Escherichia = Mycobacterium = Clostridium = Bacillus = Corynebacterium = Haemophilus = Lactobacillus = Salmonella :: That is another genus. The short name of the disease is a hint.
+C The short name of the disease comes from it. It is Greek for a twisted chain of berries.
+Y The round cells hang together in chains, because they always divide in the same direction. Without treatment strep throat can lead to rheumatic fever, which harms the valves of the heart. Penicillin still works against it.
+Z caused by what genus of bacteria
+F cocci :: Chains on the left, clusters like grapes on the right.
+
+@ 15.6.9B Making elements
+W Scandium has a mass of 45. That is below the range.
+Y Molybdenum has a mass of about 96. That is just above the range.
+Z Tin has a mass of about 119. That is far above the range.
+C Look at the masses, not the atomic numbers. Which element lies between 60 and 90?
+Y Arsenic has a single stable isotope, with a mass of 75. Zinc, selenium, bromine and krypton lie in the range too. Reactions in stars are hard to measure in a lab, so better numbers can change what the models predict.
+Z between 60 and 90 atomic mass units
+
+@ 16.1.13T Chemical formulas
+A copper(I) oxide = copper (I) oxide = copper one oxide = copper 1 oxide = copper I oxide = copper(1) oxide = dicopper monoxide = dicopper oxide
+? copper oxide :: Copper has more than one charge. Which one is it here?
+? cuprous oxide :: That is the old name, and the rules do not take it here. What is the IUPAC name?
+- copper(II) oxide = cupric oxide = copper II oxide = copper two oxide = copper 2 oxide = copper(III) oxide :: Oxygen has a charge of 2-, and two copper ions share the 2+. So each has 1+.
+- copper(I) peroxide = copper(II) peroxide = copper dioxide = copper(I) hydroxide = copper(IV) oxide :: There is only one oxygen, as an oxide ion with 2-.
+C Oxygen has a charge of 2-. Two copper ions balance it. What is the charge of each one?
+Y Two copper ions balance one oxide ion, so each has a charge of 1+. The Roman numeral tells the charge, not the number of ions. This oxide is red, and copper(II) oxide, CuO, is black.
+S $2x + (-2) = 0 \to x = +1$
+Z IUPAC name
+
+@ 16.1.13B Cell signaling
+1 Light changes the shape of the opsin, and that switches on a G protein inside the cell.
+2 The rods and cones of the retina are packed with them.
+3 The retinal is joined to a lysine of the protein by a covalent bond, before the light comes and also right after.
+C Opsins are the proteins that catch light in the rods and cones. How do they pass the signal on?
+Y Light turns the bent retinal straight within a millionth of a millionth of a second. It is still tied to the protein, so it pushes the protein into a new shape, and that starts the signal to the brain. Only later does the retinal come off.
+Z true of opsins
+F retinalturn :: Light turns the bent retinal straight.
+
+@ 15.13.6T Electromagnetic spectrum
+X Infrared and visible light are right next to each other. Terahertz waves are longer.
+Y That is far too energetic. Terahertz waves are about a thousand times longer than visible light.
+Z That is far too energetic. Terahertz waves are longer than infrared.
+C A terahertz is 10^{12} hertz. Microwave ovens work at about 2.5 times 10^9, and visible light has about 5 times 10^{14}.
+Y One terahertz has a wavelength of 0.3 millimeters. These waves go through clothes and paper, but not through metal or water, so airports use them to look for hidden things. They are hard to make: too fast for electronics, too slow for lasers.
+S $\lambda = \frac{3 \times 10^8}{10^{12}} = 3 \times 10^{-4}\ \text{m} = 0.3\ \text{mm}$
+Z two regions of the electromagnetic spectrum
+F thz :: The terahertz band lies between microwaves and infrared.
+
+@ 15.13.6B Medicine
+A polyketides = polyketide = polyketide family = poly ketides
+- terpenes = terpenoids = alkaloids = flavonoids = phenols = phenolics = nonribosomal peptides = phenylpropanoids = glycosides = isoprenoids = terpenoid = alkaloid :: That is another large group of natural products. The three here are built from units with a C=O group.
+- antibiotics = tetracyclines = macrolides = toxins = antibiotic = mycotoxins = tetracycline = macrolide = penicillins = beta-lactams :: That fits only some of the three. Aflatoxin is a poison from a mold, not an antibiotic. What do they have in common in the way they are made?
+- fatty acids = lipids = polypeptides = steroids = polymers = proteins = ketones :: Close to how they are made: like fatty acids, two carbons at a time. But the C=O groups are left in.
+C The name says that there are many C=O groups in the growing chain.
+Y Bacteria and molds build them like fatty acids, two or three carbons at a time, but they leave many of the C=O groups in. The chain then folds into rings. Lovastatin, which lowers cholesterol, is one too.
+Z part of what group of metabolites
+
+@ 12.1.15T Particle physics
+A RHIC = Relativistic Heavy Ion Collider = Rick = relativistic heavy-ion collider = the RHIC = heavy ion collider = Relativistic Heavy Ion Collidor
+- LHC = Large Hadron Collider = Tevatron = SLAC = LEP = Large Electron-Positron Collider = SPS = Fermilab = CERN = Super Proton Synchrotron = Bevatron = ISABELLE :: That one is somewhere else. The one at Brookhaven, on Long Island, smashes gold nuclei.
+- NSLS = National Synchrotron Light Source = EIC = Electron-Ion Collider = Cosmotron = AGS = NSLS-II = Alternating Gradient Synchrotron = electron ion collider :: That is at Brookhaven too, but it is another machine.
+C Its name says what it smashes together: heavy ions, close to the speed of light.
+Y It smashes gold nuclei together at 99.99% of the speed of light. For a moment the protons and neutrons melt into quarks and gluons at 4 trillion degrees, as in the first millionths of a second of the universe. To everyone's surprise the soup flowed like an almost perfect liquid.
+Z located at Brookhaven National Lab
+F qgp :: Two gold nuclei meet, and their quarks run free for a moment.
+
+@ 12.1.15B Batteries
+A lead sulfate = lead(II) sulfate = PbSO_4 = PbSO4 = lead II sulfate = lead two sulfate = lead 2 sulfate = plumbous sulfate = lead (II) sulfate
+- lead dioxide = lead(IV) oxide = PbO2 = lead oxide = lead(II) oxide = lead IV oxide :: That is the other plate, before the discharge. What do both plates turn into?
+- sulfuric acid = lead sulfide = lead(IV) sulfate = lead hydroxide = lead sulfite = lead(II) sulfide = lead chloride = lead carbonate = lead acetate = water :: The lead meets the sulfate of the acid. What salt do they make?
+C The liquid in the battery is sulfuric acid. Which salt does lead make with it?
+Y Both plates turn into the same white salt while the battery gives current, and the acid gets weaker. Charging reverses it. If the battery stays empty for weeks, the crystals grow large and hard, and it cannot be charged again.
+S $\text{Pb} + \text{SO}_4^{2-} \to \text{PbSO}_4 + 2e^-$
+Z converted to what compound during discharge
+
+@ 17.12.3T Transcription
+A polycistronic = polycistronic mRNA = poly-cistronic = poly cistronic = multicistronic
+- monocistronic = monocistronic mRNA :: That is the usual kind in humans, with a single gene. This one has several.
+- polygenic = polyadenylated = polyploid = polymorphic = pleiotropic = polymeric = multigenic = polyA = multigene = poly-A :: That is another word with a similar start. The word asked for has the old name for a gene, cistron, in it.
+- operon = prokaryotic = bicistronic = bacterial = operons = dicistronic = alternatively spliced :: An operon is the stretch of DNA. What is the adjective for its mRNA?
+C An old word for a gene is cistron. Put the prefix for many in front.
+Y In bacteria the genes for one job often lie in a row and are copied together onto one mRNA. So the cell makes all of the enzymes at once. The three genes that handle milk sugar in E. coli are the classic example.
+Z adjective for this type of mRNA
+F operonmrna :: Three genes on one message.
+
+@ 17.12.3B Quantum rules
+1 The excitation turns one spin over, from up to down. That is a change of 1.
+2 Half a unit is the spin of a single electron. Turning it over changes the total by a whole unit.
+3 Such an excitation is a boson, so its spin is a whole number.
+C The excitation is called a magnon. If one electron flips from +1/2 to -1/2, by how much does the total change?
+Y A spin that flips changes the total by one unit, and the flip travels through the crystal as a wave, a magnon. Since its spin is a whole number, it is a boson, and any number of them can share a state.
+S $\frac{1}{2} - \left(-\frac{1}{2}\right) = 1$
+Z collective excitation of electron spin
+F magnon :: The spins turn one after the other, like a wave.
+
+@ 15.14.11T Quarks
+A charm = charm quark = c = c quark = charmed quark = the charm quark = charmed
+- top = bottom = top quark = bottom quark = truth = beauty = t = b :: That is one of the two heaviest. The question asks for the third.
+- strange = strange quark = s :: That one is fourth. It has about a fourteenth of the mass of the third.
+- up = down = up quark = down quark = u = d = gluon = electron :: That one is in ordinary matter, and it is one of the lightest.
+C Top and bottom are heavier. In its family it is the partner of the strange quark.
+Y From the heaviest to the lightest: top, bottom, charm, strange, down, up. The third has about 1.3 times the mass of a whole proton. In 1974 two teams found a particle made of it and its antiquark in the same month, and that convinced everyone that quarks are real.
+Z third-most-massive quark
+F quarkmass charm :: The masses of the quarks. Each step is a factor of 100.
+
+@ 15.14.11B Computer science
+1 Supervised: every example comes with the right answer, such as a scan and its diagnosis.
+2 Semi-supervised: a few examples have answers, and most do not.
+3 Unsupervised: no answers at all. The network finds groups or patterns by itself.
+C The three differ only in how many of the examples come with an answer. Does a neural network care?
+Y A neural network is a tool that can be trained in all three ways. The answers are the expensive part, because a doctor has to give them, so learning with few or none of them is useful for health records.
+Z types of learning that neural networks can perform
+F labelsets :: The filled dots have an answer, and the empty ones do not.
+
+@ 16.2.10T Diseases
+A beta cells = beta cell = β cells = beta = pancreatic beta cells = β-cells = insulin-producing cells = B cells of the pancreas = beta islet cells
+- alpha cells = delta cells = alpha = alpha cell = delta cell = PP cells = gamma cells = epsilon cells :: Alpha cells make glucagon, which raises the blood sugar. The ones asked for make insulin.
+- T cells = B cells = lymphocytes = acinar cells = islets of Langerhans = islet cells = stem cells = T cell = B cell = red blood cells = neurons = duct cells :: T cells are the attackers here. Which cells in the islets do they kill?
+C They are named with the second letter of the Greek alphabet, and they make insulin.
+Y The body's own T cells kill them by mistake. Without them there is no insulin, so sugar stays in the blood, and the patient needs insulin from outside. In type 2 diabetes the cells are there at first, but the body does not answer well to insulin.
+Z what specific cell type within the pancreatic islets
+F islet :: An islet of the pancreas. Most of its cells make insulin.
+
+@ 16.2.10B Structure of the atom
+W In the Bohr model the positive charge is in a tiny nucleus, with electrons on fixed orbits.
+X Rutherford put all of the positive charge in a tiny nucleus.
+Y In the orbital model the positive charge is in the nucleus too. Only the electrons are spread out.
+C In which model is the positive charge spread out like dough, with the electrons in it?
+Y Thomson thought of the atom as a ball of positive dough with electrons in it like raisins. As a picture of the atom it was wrong, and the gold foil showed that. But for a metal, a smooth positive background is a good first guess, and the jellium model uses it.
+Z most similar to the assumptions
+F plumjelly :: Spread out, or packed into a nucleus.
+
+@ 16.10.5T Seeing atoms
+W A structure that does not change needs no short pulses. X-rays on a crystal do that well.
+X That is what NMR does, with radio waves and a magnet.
+Z That needs particle colliders.
+C A femtosecond is a millionth of a billionth of a second. What happens that fast in a molecule?
+Y Each pulse is like the flash of a camera. Bonds break and form within about 100 femtoseconds, so many pictures one after the other give a movie of the reaction. Slower methods see only the start and the end.
+Z best probed by this type of experiment
+F fsmovie :: A bond breaks, one flash at a time.
+
+@ 16.10.5B Bacteria
+1 It has a thin wall and a second membrane outside. That outer membrane keeps many antibiotics out.
+2 It is a short rod with a single tail that drives it.
+3 Healthy people rarely get sick from it. It harms people with burns, on ventilators, or with cystic fibrosis.
+C It is related to E. coli in its build, and hospitals fear it. Whom does it make sick there?
+Y It lives in soil, water and even in hospital sinks. It forms slimy biofilms and resists many antibiotics, so it is one of the hardest infections to treat in a hospital.
+Z human pathogen Pseudomonas aeruginosa
+
+@ 17.1.4T Organic names
+W Ethanol has two carbons.
+X Propanol has three carbons.
+Z Butanol has four carbons.
+C How many carbons do meth, eth, prop and but stand for?
+Y Methanol is CH_3OH, the smallest alcohol. When a leaf grows, it loosens its cell walls, and enzymes cut methyl groups off the pectin in them. They leave the leaf as methanol, on the scale of the world about 100 million tons a year.
+Z single-carbon alcohol
+F methprefix :: The first part of the name counts the carbons.
+
+@ 17.1.4B Viruses
+W A nanometer is only a few atoms wide. That is far too small for a virus.
+Y Ten microns is larger than a red blood cell. That is a small drop, not a virus.
+Z A millimeter can be seen without a microscope.
+C A coronavirus is much smaller than a bacterium, but much larger than a molecule. A bacterium is about 1,000 nanometers.
+Y The virus is about 100 nanometers across. A mask does not work like a sieve: particles of this size bounce around and stick to the fibers, and an electric charge on the fibers helps. The hardest ones to catch are about 300 nanometers.
+Z particle sizes closest to
+F sizeladder :: Each step is ten times larger.
+
+@ 17.15.4T Computer science
+A evolutionary algorithm = genetic algorithm = evolutionary = genetic = evolutionary algorithms = genetic algorithms = evolutionary computation = genetic programming = evolution algorithm = evolutionary search
+- neural network = neural networks = NEAT = machine learning = deep learning = artificial neural network = neuroevolution of augmenting topologies :: That is modeled on the brain. This one is modeled on evolution.
+- Monte Carlo = simulated annealing = greedy algorithm = ant colony = particle swarm = random search = swarm intelligence = ant colony optimization = gradient descent = random forest :: That has another idea behind it. This one lets the best survive and changes them a little.
+C It lets the best candidates survive, mixes them, and changes them at random. What does that remind you of?
+Y The computer starts with many random alloys, keeps the best, mixes them and changes them a little, and does that again and again. The number of possible mixtures of five metals is far too large to try them all. NASA once designed an antenna this way.
+Z inspired by mutations and natural selection
+F evoloop :: Keep the best, mix, change, and start again.
+
+@ 17.15.4B Particle physics
+W That is a thousand times too large. It is between the size of a nucleus and that of an atom.
+X That is a hundred times too large.
+Y That is the size of a large nucleus, such as uranium.
+C An atom is about 10^{-10} meters. Its nucleus is about 100,000 times smaller.
+Y The radius of the proton is about 0.84 times 10^{-15} meters. That unit, 10^{-15} meters, is called a femtometer. If an atom were as large as a football field, the proton would be thinner than a grain of sand.
+Z typical radius of the proton
+F protonscale :: From the atom to the proton: a factor of 100,000.
+
+@ 16.9.12T Isotopes
+X Fusing two such heavy nuclei takes a large accelerator, and it gives only a few atoms.
+Y No nucleus with twice that mass exists.
+Z The heavier nuclei would have to be made first. An alpha decay only goes down.
+C The lab has a reactor with the strongest neutron beam in the country. What can a nucleus do with a neutron?
+Y A target of curium sits in the reactor for months. The nuclei take in one neutron after the other, and now and then a neutron turns into a proton, so the atomic number climbs. Californium-252 is made this way, and it is one of the most expensive substances on Earth.
+S ${}^{248}_{96}\text{Cm} + \text{n} \to {}^{249}_{96}\text{Cm} \to {}^{249}_{97}\text{Bk} + e^-$
+Z describes how they are produced
+F ncapture :: To the right with each neutron, and up with each beta decay.
+
+@ 16.9.12B Computer science
+A deep learning = deep neural networks = deep neural network = deep neural nets = deep machine learning = deep neural learning
+- machine learning = artificial intelligence = AI = ML = supervised learning = reinforcement learning = unsupervised learning = generative AI :: That is the larger group. What is it called when there are many hidden layers?
+- convolutional neural networks = recurrent neural networks = neural networks = perceptron = multilayer perceptron = transformers = backpropagation = CNN = RNN = convolutional neural network = artificial neural networks :: That is one design, or the network itself. What is the whole family called?
+C Many layers, one below the other. What is another word for that, as with water?
+Y Each layer works with what the one before it found: first edges, then shapes, then faces. With many layers the network finds the useful features by itself. Fast graphics chips made this practical after about 2010.
+Z multiple hidden layers
+F deepnet :: Several hidden layers between the input and the output.
+
+@ 13.5.18T Plant water loss
+W A glut means too much. Trees in a drought have too little sugar.
+Y Trees in the wet tropics have enough light and carbon dioxide to eat, until a drought comes. Too much water is not the problem then.
+Z The first half is right. But the second problem is a lack of water, not too much.
+C In a drought a tree has two bad choices. If it closes its stomata, what does it lack? If it keeps them open, what goes wrong in the xylem?
+Y With closed stomata a tree gets no carbon dioxide and lives on its stores until they are gone. With open ones it loses water until air bubbles break the threads of water in the xylem. Hotter and drier air makes both more likely.
+Z plant mortality in the moist tropics
+F droughtfork :: Two ways for a tree to die in a drought.
+
+@ 13.5.18B Quarks
+X Electron capture is due to the weak force. Quantum chromodynamics is about the strong force.
+Y Beta decay is due to the weak force. Quantum chromodynamics is about the strong force.
+Z Fission involves a whole nucleus with more than 200 particles. That is far too large for this method.
+C Chromo is Greek for colour. The theory describes the force between quarks. Why does nobody ever see a single quark?
+Y Quarks carry a charge that is called colour, but only groups without colour are ever seen. The force does not weaken with distance. Pull two quarks apart, and soon there is enough energy to make a new pair. The lattice method puts space on a grid and lets a supercomputer work it out.
+Z predicts which of the following
+F confine :: Pull two quarks apart, and you get two pairs.
+
+@ 14.13.14T Dark matter
+M gravity = gravitational = gravitational force = gravitation = the gravitational force ; weak = weak nuclear = weak force = weak nuclear force = weak interaction = the weak force
+- strong = strong force = strong nuclear = strong nuclear force = strong interaction :: Then they would have been stopped in rock and found long ago.
+- electromagnetic = electromagnetism = electric = magnetic = electromagnetic force = electricity :: Then they would shine or block light. But dark matter is dark.
+C The letters stand for weakly interacting massive particles. Each of the two words weakly and massive gives away one force.
+Y Weakly interacting gives one force, and massive gives the other. If they exist, billions pass through you every second without a trace. The detector is a very cold crystal deep in a mine, and it waits for a single nucleus to be bumped. So far nobody has found one.
+Z primarily interact with ordinary matter
+F wimpboard :: The four forces, and the two that such a particle would feel.
+
+@ 14.13.14B Soils
+A roots = root = plant roots = root system = the roots = root hairs = root hair
+- leaves = stem = flowers = shoots = seeds = leaf = trunk = bark = fruit = shoot = stomata = flower :: That part is above the ground. Rhiza is a Greek word for a part below.
+- soil = topsoil = mycorrhizae = nodules = rhizobia = rhizome = root nodules = fungi = bacteria :: That is around it or on it. Which part of the plant itself is it?
+C Rhiza is Greek for it. It is the same word as in mycorrhiza and rhizobium.
+Y It is only the few millimeters of soil around the root. The plant gives off up to a fifth of its sugar there, and in return bacteria and fungi bring it nitrogen, phosphate and water. There are far more microbes there than in the soil around it.
+Z what part of the plant
+F rhizo :: A few millimeters of soil, crowded with life.
+
+@ 16.3.5T Magnets
+W In a paramagnet the moments point every way at random until a field comes.
+X In a diamagnet there are no moments at all until a field comes.
+Z In a ferromagnet, such as iron, all of the moments point the same way.
+C Ferro means like iron, all in the same direction. What prefix means against?
+Y Each moment points against its neighbours, so they cancel, and the material does not act like a magnet from the outside. Above a certain temperature the order is lost. The reading heads of hard disks use thin layers of such materials.
+Z describes this type of magnetism
+F spinorders :: Ordered, ordered the other way round, and not ordered.
+
+@ 16.3.5B Organic names
+N 34 {2*16+2} u: hydrogens = hydrogen atoms = hydrogen = atoms = H
+- 32 {2*16} :: That is two for each carbon. The two ends have one more each.
+- 14 {2*6+2} :: That is hexane, with 6 carbons. Hexadecane has 6 and 10.
+- 22 {2*10+2} :: That is decane, with 10 carbons. Hexadecane has 6 and 10.
+- 16 {16} :: That is the number of carbons.
+- 36 {36} :: Only the two ends have an extra hydrogen: twice 16, plus 2.
+- 48 {3*16} :: Only the two ends have three hydrogens. The others have two.
+C Hexa is six, and deca is ten. How many hydrogens does an alkane have for n carbons?
+Y Hexadecane has 16 carbons. Each one has two hydrogens, and each of the two ends has one more. It is an oily liquid like diesel fuel, and it is the standard for how well a diesel engine starts.
+S $\text{C}_n\text{H}_{2n+2}: \quad 2(16) + 2 = 34$
+Z one molecule of hexadecane
+
+@ 15.12.11T Photosynthesis
+A malate = malic acid = malic = L-malate = L-malic acid = malate ion
+- oxaloacetate = oxaloacetic acid :: Close. That comes first, but the plant turns it into another acid before it stores it.
+- carbonic acid = citrate = citric acid = pyruvate = pyruvic acid = aspartate = phosphoenolpyruvate = PEP = lactic acid = 3-phosphoglycerate = carbonate = bicarbonate :: That is another acid. The one stored at night is the one that makes green apples sour.
+- crassulacean acid = maleic acid = malonic acid = malonate = crassulacean = succinate = fumarate = maleate :: Crassulacean is the name of the plant family, and the others only sound alike or are related. Think of the acid of green apples.
+C It is the acid that makes green apples sour. Its name comes from the Latin for apple.
+Y A cactus opens its stomata only at night, when it loses little water. It stores the carbon dioxide as this acid in its vacuoles. By day the stomata are closed, the acid gives the carbon dioxide back, and light turns it into sugar. The leaves are sour in the morning and not in the evening.
+S $\text{CO}_2 \to \text{oxaloacetate} \to \text{malate}\ \text{(at night)}$
+Z storage of carbon dioxide as what acid
+F camday :: Open at night, closed by day.
+
+@ 15.12.11B Plant chemicals
+A isopentenyl pyrophosphate = IPP = isopentenyl diphosphate = IDP = isopentenyl-pyrophosphate = isopentenyl-diphosphate = isopentenyl phosphate = 3-isopentenyl pyrophosphate
+~ isoprene = isoprene unit = isoprenes = isoprene units = dimethylallyl pyrophosphate = DMAPP = prenyl = isopentenyl = dimethylallyl diphosphate = isoprenoid :: That is the pattern of five carbons that chemists see in terpenes. The official answer is the molecule that the cell really uses.
+- acetyl-CoA = mevalonate = pyruvate = glucose = malonyl-CoA = amino acids = geranyl pyrophosphate = mevalonic acid = phenylalanine = farnesyl pyrophosphate = acetyl CoA = squalene = terpinene :: That comes earlier or later on the way. The question asks for the piece with five carbons that is repeated.
+C It has five carbons and two phosphates. It is the active form of isoprene.
+Y All terpenes are made from pieces of five carbons. Cells do not use free isoprene. They use it with two phosphates on it, which leave when the pieces join. Menthol has two pieces, vitamin A has four, and rubber has thousands.
+Z synthesized from what monomer
+F terpeneunits :: Two pieces with five carbons make the scent of oranges.
+
+@ 12.6.1T Fuels
+X Some carbon dioxide forms too, but it does not burn, so nobody wants much of it in syngas.
+Y Methane can be made from syngas afterward. It is not the main part.
+Z Coal has some sulfur, but it is washed out, because it ruins the catalysts.
+C Coal reacts with steam. The steam gives up its hydrogen. Where does its oxygen go?
+Y Hot coal takes the oxygen from the steam, and hydrogen is left. Both gases burn, and with catalysts they can be turned into methanol, gasoline or hydrogen for fertilizer. The name is short for synthesis gas.
+S $\text{C} + \text{H}_2\text{O} \to \text{CO} + \text{H}_2$
+Z primarily a mixture of hydrogen
+F syngas :: Coal and steam make two gases that burn.
+
+@ 12.6.1B DNA replication
+A topoisomerases = topoisomerase = DNA gyrase = gyrase = topoisomerase II = topoisomerase 2 = topoisomerase I = topoisomerase 1 = DNA topoisomerase = DNA topoisomerases = topoisomerase IV = gyrases
+- helicase = helicases :: Helicase pulls the two strands apart, and that makes the DNA ahead of it even more twisted. The enzyme asked for takes the twists out.
+- ligase = DNA polymerase = primase = nuclease = polymerase = single-strand binding protein = telomerase = endonuclease = histones = exonuclease = recombinase = restriction enzymes :: That one joins, copies or cuts. The enzyme asked for cuts, lets the strand turn, and joins it again.
+C The first part of the name comes from the field of math that studies knots.
+Y It cuts the DNA, lets another strand pass or turn through the gap, and closes it again. Without it the DNA would get so twisted that copying would stop. Some antibiotics, such as ciprofloxacin, and some cancer drugs trap the enzyme while the DNA is cut.
+Z changing DNA linking number
+F topo :: Cut, pass through, close: one crossing less.
+
+@ 13.17.9T Electricity from heat
+A Seebeck effect = Seebeck = Peltier-Seebeck effect = Peltier-Seebeck = Seebeck-Peltier effect = Seebeck-Peltier = the Seebeck effect
+- Peltier effect = Peltier = Peltier cooling :: That is the reverse: a current makes one side cold.
+- thermoelectric effect = thermoelectric = thermoelectricity = Thomson effect = thermocouple :: That is the larger group. The part that turns heat into a voltage has the name of its discoverer.
+- photoelectric effect = photovoltaic effect = piezoelectric effect = pyroelectric effect = Joule heating = Hall effect = thermionic emission = photoelectric = piezoelectric = Joule effect :: That one works with light, pressure or something else. This one needs one hot side and one cold side.
+C It is named after a German physicist, and in 1821 he thought that it was magnetism. His name starts with S.
+Y Electrons on the hot side move faster and spread to the cold side, so a voltage appears. There are no moving parts. The Voyager probes have run this way since 1977, with the heat of plutonium.
+S $V = S(T_h - T_c)$
+Z thermal energy to electrical energy
+F seebeck :: One side hot, one side cold, and a voltage between the wires.
+
+@ 13.17.9B Neutrinos
+A neutrinos = neutrino = neutrinoes = Majorana neutrinos = electron neutrinos = antineutrinos = Majorana neutrino
+- electrons = muons = tau = positrons = taus = electron = muon = tauons = positron :: Those are leptons too, but they have a charge and leave clear tracks. The ghostly ones have no charge.
+- neutralinos = WIMPs = axions = photons = gravitons = dark matter = quarks = neutrons = neutron = bosons = gluons = dark photons :: Those are not leptons.
+C They have no charge and almost no mass, and trillions of them pass through you every second.
+Y They hardly ever touch anything, and that is why they are called ghostly. The experiment watches very cold crystals for a rare decay that would show that this particle is its own antiparticle. That could help to explain why there is matter in the universe at all.
+Z attempting to observe what ghostly leptons
+F leptontable :: The six leptons. The lower row has no charge.
+
+@ 15.10.8T Materials
+A plastic flow = plastic deformation = plastic = plastic creep = plastic strain = plasticity = plastic movement = plastically
+~ creep = viscous flow = creeping = internal deformation = ductile deformation = ductile flow = glacial creep = viscoplastic flow :: That is close, and it is a common word for ice. The official answer has the word for a change that stays.
+- elastic deformation = elastic = elastic flow = elasticity = elastic strain :: That is what Hooke's law describes: the solid goes back when you let go. This is the other kind.
+- basal sliding = calving = laminar flow = fracture = surge = slip = glacial flow = basal slip = glacial surge = ablation = brittle failure = ice flow = turbulent flow :: That is another movement of a glacier. The question asks how a solid bends and does not go back.
+C Hooke's law is for elastic changes, which go back. What is the word for a change that stays?
+Y Under the weight of the ice above it, layers of crystals slide over each other, and the ice flows downhill like thick honey. It moves from a few meters a year inland to kilometers a year at the coast. How fast it goes decides how fast the sea will rise.
+Z describe this movement
+F iceflow :: Below the line the ice springs back. Beyond it, it stays bent.
+
+@ 15.10.8B Plants
+W Apples are in the rose family.
+X Tea is in the same family as the camellia.
+Z Spinach is in the same family as beets.
+C Tomatoes, potatoes and eggplants are nightshades too.
+Y The flowers of peppers, tomatoes, potatoes and eggplants look alike: a star with five points. Tobacco belongs to the family too, and so does deadly nightshade. Many of them make bitter or poisonous substances against insects.
+Z example of a nightshade
+F solanflower :: Four relatives with the same star-shaped flower.
+
+@ 16.4.12T Organic names
+A sulfur = S = sulphur = sulfur atom
+- oxygen = nitrogen = carbon = phosphorus = hydrogen = chlorine = O = N = selenium = gold = Au = halogen :: The thio in the name stands for another element, just below oxygen in the periodic table.
+- mercury = mercaptan = SH = thiol group = thiol = sulfhydryl :: That is the group or its old name. Which element is in it?
+C A thiol is like an alcohol, but with the element right below oxygen.
+Y The end of butanethiol is an SH group. This element holds on to gold very well, so the molecules stand on the gold side by side like grass. Skunks use butanethiol's close relatives, and the gas company adds one so that you can smell a leak.
+Z What element is this heteroatom
+F thiolgold :: Each chain holds on to the gold with one atom.
+
+@ 16.4.12B Computer science
+X Not as such. With few dimensions a grid gives a better answer.
+Y That is not the reason. The method is much older than machine learning.
+Z The trouble is the number of points, not the size of the numbers.
+C With 10 points along each direction, how many is that in 20 dimensions?
+Y A grid with 10 points along each of 20 directions has 10^{20} points, too many for any computer. Random points give an error that shrinks with the number of points in the same way for any number of dimensions. The method is named after the casino.
+S $10^2 = 100 \qquad 10^{20} = 100\,000\,000\,000\,000\,000\,000$
+Z advantage of Monte Carlo techniques
+F montecarlo :: A grid fills up fast. Random points work in any dimension.
+
+@ 16.6.15T Human body
+A hippocampus = hippocampi = hippocampal formation = the hippocampus = hippocampal
+- amygdala = thalamus = hypothalamus = cerebellum = temporal lobe = basal ganglia = corpus callosum = prefrontal cortex = frontal lobe = caudate nucleus = cingulate gyrus = cerebral cortex = fornix = limbic system :: That is another part of the brain. The one asked for is named after a sea animal, because of its curved shape.
+C Its name is Greek for seahorse, because of its shape.
+Y It turns new experiences into lasting memories. A patient who lost both of them in an operation in 1953 could never make a new memory again, but he still knew his childhood. It is one of the first places to shrink in Alzheimer's disease.
+Z C-shaped structure
+F hippo :: Deep in the temporal lobe, curved like a seahorse.
+
+@ 16.6.15B Quantum rules
+A Bose gas = ideal Bose gas = Bose gasses = Bose gases = boson gas = a Bose gas = bosonic gas = Bosegas
+- Bose-Einstein condensate = Bose Einstein condensate = BEC = condensate = Bose-Einstein = superfluid = Bose condensate :: That is what it turns into when it gets cold enough. What is the gas itself called?
+- Fermi gas = photon gas = degenerate gas = ideal gas = plasma = electron gas = quantum gas = noble gas = Fermi-Dirac gas = degenerate matter :: That is another kind. This one is made only of bosons, so it has the name of the same physicist.
+C Bosons are named after an Indian physicist. So is the gas.
+Y Bosons do not mind sharing a state. When such a gas gets cold enough, a large part of it falls into the lowest state all at once, and that is the Bose-Einstein condensate. It was first made in 1995 with rubidium atoms, close to absolute zero.
+Z term for this type of gas
+F bosefermi :: Bosons can share a level. Fermions stack up, two to a level.
+
+@ 12.3.1T Carbon
+W Rock gypsum is calcium sulfate. It has no carbon in it.
+Y Coal is carbon from plants, without the oxygen. Carbon dioxide does not turn into coal in two years.
+Z Rock salt is sodium chloride. It has no carbon in it.
+C Which of the four is made of carbonate?
+Y Basalt has calcium, magnesium and iron. Carbon dioxide in water dissolves some of it and then forms carbonates, such as ankerite. As a rock it cannot leak out again. People had expected this to take centuries, and it took two years.
+S $\text{Ca}^{2+} + \text{CO}_2 + \text{H}_2\text{O} \to \text{CaCO}_3 + 2\ \text{H}^+$
+Z what type of sedimentary rock
+F basaltstore :: Carbon dioxide goes into the basalt and turns to rock.
+
+@ 12.3.1B Nuclear reactors
+1 Thermal neutrons are slow ones. Almost all power plants use them.
+2 Natural uranium has only 0.7% of it. For most reactors it is raised to 3 to 5%.
+3 Every power reactor in the United States uses ordinary water. It slows down the neutrons and carries away the heat.
+C A moderator slows down neutrons. What do most power plants have around their fuel?
+Y Slow neutrons split uranium-235 much more easily than fast ones. Water slows them down, because its hydrogen has about the same mass as a neutron and takes over its energy. If the water is lost, the chain reaction stops by itself.
+Z nuclear energy in the United States
+F moderate :: A fast neutron bounces off hydrogen until it is slow.
+
+@ 17.14.17T Isotopes
+X Carbon-14 has a half-life of 5,730 years. In 50 to 1,000 years too little of it is gone.
+Y Hydrogen-3 has a half-life of 12 years. After 50 years very little is left.
+Z Oxygen-18 is stable. It tells about the temperature, not about the age.
+C A good clock has a half-life in the middle of the range. Which one is neither too fast nor too slow?
+Y Argon-39 has a half-life of 268 years, right in the gap between the other two. It is made in the air by cosmic rays, gets into the rain, and stops being added once the water is underground. There are only a few thousand such atoms in a liter of water.
+Z intermediate age radiotracer
+F tracerlines :: How much of each tracer is left. Only argon-39 changes well in this range.
+
+@ 17.14.17B Semiconductors
+N 0 {-1+1} also: 0 e = 0e w: neutral = none = no charge = nothing = uncharged = zero times
+- -1 {-1} :: That is the electron alone. It is bound to a hole.
+- 1 {1} :: The electron alone would give that, or the hole with the other sign. Together they cancel.
+- 2 {2} :: The two parts have opposite charges.
+- -2 {-2} :: The two parts have opposite charges.
+C An exciton is an electron and a hole that hold on to each other. What is the charge of a hole?
+Y Light lifts an electron and leaves a hole with a positive charge. The two attract each other and travel together as a neutral pair. In a solar cell they have to be pulled apart to give a current.
+S $(-e) + (+e) = 0$
+Z electric charge of an exciton
+F excitonpair :: An electron and a hole circle each other.
+
+@ 16.7.2T Organic names
+W Hexane is an open chain. Adding to benzene does not break the ring.
+X That takes six new atoms, one for each carbon.
+Z That takes only two new atoms.
+C Benzene has three double bonds. Each pair of new atoms uses up one of them.
+Y Four deuterium atoms use up two of the three double bonds, so one is left: the "ene" in the name. Deuterium is heavier, so its bonds break more slowly. Some medicines made with it last longer in the body.
+S $\text{C}_6\text{H}_6 + 2\ \text{D}_2 \to \text{C}_6\text{H}_6\text{D}_4$
+Z adds four deuterium
+F benzadd :: Each pair of D atoms uses up one double bond.
+
+@ 16.7.2B Medicine
+W Glycosidases cut sugar chains. Lysozyme in tears does that to the bacterial wall.
+Y Reductases move electrons.
+Z Peroxidases break down peroxides.
+C Penicillin stops bacteria from building their wall. The last step ties short chains of amino acids together. What kind of enzyme would do that?
+Y The enzyme cuts one peptide bond and makes a new one, which ties the strands of the wall together. Penicillin looks like the end of such a chain, sticks to the enzyme and never lets go. The wall gets weak, and the cell bursts. Human cells have no such wall.
+Z what class of enzyme
+F crosslink :: The short bridges tie the strands of the wall together.
+
+@ 12.6.13T Batteries
+A zinc = Zn = zinc metal = zinc powder
+- lithium = nickel = lead = cadmium = iron = copper = aluminum = potassium = silver = mercury = magnesium = cobalt = Li = Ni = steel :: That metal is in other batteries. In an AA cell a grey metal powder is used up in the middle.
+- potassium hydroxide = carbon = graphite = manganese = KOH = hydrogen = brass :: That is in the battery too, but it is not the metal that is used up.
+C It is the metal on galvanized nails, number 30 in the periodic table.
+Y The zinc gives up electrons and becomes zinc oxide, and the manganese dioxide takes them. The battery is called alkaline because the liquid in it is potassium hydroxide, a strong base. A fresh cell gives 1.5 volts.
+S $\text{Zn} + 2\ \text{MnO}_2 \to \text{ZnO} + \text{Mn}_2\text{O}_3$
+Z what other metal
+F alkcell :: The metal powder is in the middle, and the manganese dioxide is around it.
+
+@ 12.6.13B Chemical formulas
+A cyano = cyanide = nitrile = CN = cyano group = cyanide group = cyano radical = nitrile group = C≡N = cyanogen = CN group = cyanyl
+- isocyanate = isocyanide = amine = amide = imine = cyanate = isonitrile = amino = thiocyanate = azide = nitro = isocyano :: What is left has just one carbon and one nitrogen, with a triple bond.
+- carbonyl = carboxyl = hydroxyl = iodide = halide = iodo = iodine = alkyne = nitrogen = alkyl halide = alkyl = methyl :: Take the iodine away from ICN. What is left?
+C Take the I away from ICN. What is left?
+Y Light breaks the weak bond between iodine and carbon, and each side keeps one electron. That leaves an iodine atom and CN. This molecule was the first one in which a breaking bond was filmed, and that work won a Nobel Prize in 1999.
+S $\text{I–C}\equiv\text{N} \to \text{I}\cdot + \cdot\text{C}\equiv\text{N}$
+Z What functional group
+
+@ 14.12.15T Transcription
+A enhancers = enhancer = enhancer elements = enhancer sequences = enhancer regions = enhancer element = enhancer sequence = distal enhancers
+~ silencers = silencer = cis-regulatory elements = regulatory elements = distal control elements = response elements = cis regulatory elements = control elements = distal elements = super-enhancers = upstream activating sequences = cis-acting elements :: That is a relative or a wider word. The official answer is the kind that makes more RNA.
+- promoters = promoter = TATA box = operator = proximal control elements = operators = promoter region = core promoter = initiator :: The promoter is right in front of the gene. These can be thousands of base pairs away.
+- introns = exons = transposons = activators = repressors = insulators = mediators = transcription factors = operons = telomeres = activator = mediator = insulator = terminators :: That is something else on the DNA, or a protein. These are pieces of DNA that raise the amount of RNA.
+C The name says that they raise the amount of RNA that is made.
+Y The DNA bends into a loop, so a place that is far away along the strand touches the start of the gene. Each kind of cell uses its own set of them, and that is one reason why a nerve cell and a liver cell differ, although their DNA is the same.
+Z often thousands of base pairs away
+F enhloop :: The DNA loops, and the far place touches the start of the gene.
+
+@ 14.12.15B Carbon
+A carbon = C = graphite = graphene = carbon atoms
+- silicon = boron = gallium = germanium = boron nitride = nitrogen = gold = copper = titanium = Si = hydrogen = tungsten :: The most famous nanotubes are rolled-up sheets of another element, the one in pencils.
+C It is the element in pencils and diamonds.
+Y A nanotube is a sheet of carbon atoms, one atom thick, that is rolled up. Depending on how it is rolled, it is a metal or a semiconductor. The laboratory works on plasmas, and a hot plasma is one way to grow such tubes.
+Z growing nanotubes made of what element
+F nanoroll :: A sheet of carbon, rolled into a tube.

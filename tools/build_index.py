@@ -213,7 +213,8 @@ SUPS = dict(zip('0123456789+-\u2212', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻'), t
 def plain(t):
     """the Science Bowl bank's HTML (sub and sup only) as plain text; build.js turns an edited line back with unplain()"""
     def small(table, mark):
-        return lambda m: table.get(m.group(1)) or (''.join(table[c] for c in m.group(1)) if all(c in table for c in m.group(1)) else mark + m.group(1))
+        return lambda m: table.get(m.group(1)) or (''.join(table[c] for c in m.group(1)) if all(c in table for c in m.group(1))
+                          else mark + (m.group(1) if re.fullmatch(r'\w+', m.group(1)) else '(' + m.group(1) + ')'))
     t = re.sub(r'<sub>(.*?)</sub>', small(SUBS, '_'), t)
     t = re.sub(r'<sup>(.*?)</sup>', small(SUPS, '^'), t)
     return html.unescape(re.sub(r'<[^>]+>', '', t))

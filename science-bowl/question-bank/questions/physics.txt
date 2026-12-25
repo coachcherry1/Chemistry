@@ -1592,3 +1592,562 @@ C In one second the car goes 30 meters. How much work does the force do on that 
 Y Work is force times distance, so power is force times speed. All of it goes into beating the drag of the air and the tires. The mass of the car does not matter at a constant speed.
 S $P = Fv = (4000\ \text{N})(30\ \text{m/s}) = 120{,}000\ \text{W}$
 Z power that is being exerted
+
+@ 12.4.12T Radiation
+A Wilhelm Roentgen = Roentgen = Wilhelm Röntgen = Röntgen = Wilhelm Conrad Roentgen = Rontgen = Wilhelm Rontgen = Wilhelm Conrad Röntgen
+- Marie Curie = Curie = Pierre Curie = Henri Becquerel = Becquerel = Antoine Becquerel :: Becquerel found radioactivity a few months later, and the Curies found radium. The X-rays came first, in 1895.
+- J.J. Thomson = JJ Thomson = Thomson = William Crookes = Crookes = Philipp Lenard = Lenard :: They worked with the same kind of glass tube, and Thomson found the electron in it. Someone else noticed the new rays.
+- William Bragg = Bragg = Henry Moseley = Moseley = Max von Laue = Laue = Rosalind Franklin = William Henry Bragg = Lawrence Bragg :: They used X-rays to study crystals and atoms, years later.
+- Heinrich Hertz = Hertz = Ernest Rutherford = Rutherford = Nikola Tesla = Tesla = Thomas Edison = Paul Villard = Einstein = Albert Einstein :: Hertz found radio waves, and Rutherford found the nucleus. The X-rays were found by someone else.
+C In some countries an X-ray picture is still called by this German's name. The first famous one shows the hand of his wife.
+Y In 1895 he saw a screen glow across the room while his tube was covered with black paper. He called the rays X because he did not know what they were. In 1901 he got the first Nobel Prize in physics.
+Z discovering X-rays
+F xraytube :: Electrons hit the metal, and X-rays come out.
+
+@ 12.4.12B Motion
+N 6400 {8**2/(2*0.005)} u: km/s^2 = kilometers per second squared = km/s2 = km/s/s = kilometers per second per second
+- 6.4 {8**2/(2*5)} :: Change the units first: 5 meters is 0.005 kilometers.
+- 12800 {8**2/0.005} :: Do not forget the 2: v^2 = 2ad.
+- 1600 {8/0.005} :: Square the speed: v^2 = 2ad.
+- 800 {8/(2*0.005)} :: Square the speed: v^2 = 2ad.
+- 6400000 {8000**2/(2*5)} :: That is in meters per second squared. The question asks for kilometers.
+C You know the speed and the distance, but not the time. Which equation leaves out the time? Then turn 5 meters into kilometers.
+Y The square of the final speed is 2 times the acceleration times the distance. This one is about 650,000 times the acceleration of gravity. Rocks from Mars have come to the Earth this way.
+S $a = \frac{v^2}{2d} = \frac{(8\ \text{km/s})^2}{2(0.005\ \text{km})} = 6400\ \text{km/s}^2$
+Z magnitude of the acceleration
+
+@ 12.12.9T Reflection
+W A single mirror can make a real image only by crossing the rays, and that turns it upside down.
+Y That is what you see when you stand closer than the focus, as with a shaving mirror. Here the object is farther away.
+Z For a single mirror a virtual image is always upright.
+C The focus is at half of the radius. Is the object inside it or outside?
+Y The focal length is 15 centimeters, and the object is at 17, just outside. So the rays cross in front of the mirror and make a real image upside down. It is far away and large, because the object is so close to the focus.
+S $\frac{1}{d_i} = \frac{1}{15} - \frac{1}{17} \to d_i = 128\ \text{cm}$
+Z concave spherical mirror
+F mirror17 :: Outside the focus, the rays cross in front of the mirror.
+
+@ 12.12.9B Impulse
+N 0.54 {0.18*30/10} also: 27/50 u: s = seconds = second = sec
+- 540 {180*30/10} :: The mass has to be in kilograms: 180 grams is 0.18.
+- 5.4 {0.18*30} :: That is the momentum. Divide it by the force.
+- 0.27 {0.18*30/10/2} :: There is no one half in it. That belongs to the distance.
+- 1.85 {10/(0.18*30)} round :: Upside down. The momentum goes on top, and the force below.
+- 0.054 {0.18*30/100} :: Check the force: it is 10 newtons.
+C The force times the time equals the change in momentum.
+Y The ball gains 5.4 kilogram-meters per second, and 10 newtons give 10 of those each second. Pushing longer with the same force gives more speed, and that is why a pitcher follows through.
+S $t = \frac{mv}{F} = \frac{(0.18)(30)}{10} = 0.54\ \text{s}$
+Z how long does she take to throw the ball
+
+@ 15.7.22T Capacitors
+W That would need a steady current. But the current gets smaller as the charge does.
+Y The resistor limits the current, so it takes time.
+Z The two sides are joined through the resistor, so the charge can flow back.
+C The current depends on how much charge is left. When half of it is gone, how fast does the rest go?
+Y The charge that is left pushes the current, so the less there is, the slower it goes. In equal times an equal fraction leaves. After one time constant, RC, about 37% is left.
+S $Q = Q_0 e^{-t/RC}$
+Z charge in the capacitor will change with time
+F rcfall :: The less charge is left, the slower it goes.
+
+@ 15.7.22B Fluids
+1 That holds for a liquid with an open top, if you leave out the air above it. In a gas the density changes with the depth, so it is not a straight line.
+2 Weight is one cause. A gas in a closed box in space has pressure without any weight, because its molecules hit the walls.
+3 This is Pascal's principle. Brakes and car lifts work with it.
+C Always true is a strong claim. Think of the air, and of a tank in space.
+Y Pressure that is put on an enclosed liquid reaches every point of it in full. The first two are true for a lake, but not for every fluid.
+Z always true of fluid pressure
+F pascal :: The same pressure under a piston ten times as large holds ten times the weight.
+
+@ 15.14.15T Electric field
+W The field of a plane does not grow with the distance.
+X That is for a long, straight wire.
+Y That is for a point charge or a ball.
+C From farther away you see each bit of the plane from farther off, but there are more bits that pull straight at you.
+Y The field lines leave the plane straight out and never spread, because there is no edge. Lines that do not spread mean a field that does not weaken. Between the plates of a capacitor it is the same.
+S $E = \frac{\sigma}{2\varepsilon_0}$
+Z infinite plane of electric charge
+F planefield :: Point, line and plane: the less the lines can spread, the slower the field fades.
+
+@ 15.14.15B Quantum numbers
+1 One half is the spin of an electron. The azimuthal quantum number has to be a whole number.
+2 Zero is an s orbital, which is round.
+3 The magnetic quantum number can be negative. The azimuthal one cannot.
+C It is the number that names the subshell: s, p, d and f. What are their numbers?
+Y It goes from 0 up to n - 1: 0 is s, 1 is p, 2 is d and 3 is f. It gives the shape of the orbital. The magnetic quantum number, from minus this number to plus this number, gives the direction.
+S $\ell = 0, 1, 2, \ldots, n - 1$
+Z azimuthal quantum number
+
+@ 15.13.21T Diffraction
+N 1 {2/2} w: one = same = unchanged = no change = it does not change = stays the same = it stays the same = the same = unity
+- 4 {4} :: The wavelength is on top, and the spacing is below. The two changes work against each other.
+- 2 {2} :: That is the wavelength alone. The larger spacing brings the peaks back together.
+- 1/2 {1/2} :: That is the spacing alone. The longer wavelength spreads the peaks again.
+- 0 {0} :: A factor of 0 would put all of the peaks in one place.
+C Longer waves spread the pattern. What does a larger spacing of the slits do?
+Y The separation goes with the wavelength divided by the spacing. Double both, and nothing changes. Only the ratio of the two counts.
+S $\Delta y = \frac{\lambda L}{d} \to \frac{(2\lambda)L}{2d} = \frac{\lambda L}{d}$
+Z doubling both the wavelength of light and the spacing
+F grating :: Twice the wavelength and twice the spacing: the same angle.
+
+@ 15.13.21B Pressure
+N 0.002 {2*300000/3e8} also: 1/500 = 2e-3 = 2×10^-3 u: Pa = pascals = pascal = N/m^2
+- 0.001 {300000/3e8} :: That is for a black surface, which stops the light. A mirror sends it back, and that doubles the push.
+- 0.0005 {300000/3e8/2} :: A mirror doubles the push. It does not halve it.
+- 500 {3e8/(2*300000)} :: Upside down. Light pushes very weakly: divide the intensity by the speed of light.
+- 0.004 {4*300000/3e8} :: The light bounces once, so the factor is 2.
+C Light carries momentum. Divide the intensity by the speed of light. And what does it mean that the light bounces back?
+Y Light with an intensity I brings a momentum of I/c each second to each square meter. A mirror turns it around, so it gets twice as much. The pressure of the air is 50 million times larger, but in space it is enough to push a solar sail.
+S $P = \frac{2I}{c} = \frac{2(3 \times 10^5)}{3 \times 10^8} = 0.002\ \text{Pa}$
+Z radiation pressure on the mirror
+F lightpush :: Bouncing back gives twice the push of being stopped.
+
+@ 15.13.8T Capacitors
+W The energy grows faster and faster. A square root grows slower and slower.
+X The voltage goes up, so the energy goes up.
+Y The charge is linear in time. The energy is charge times voltage, and both of them grow.
+C The voltage is proportional to the time. How does the energy depend on the voltage?
+Y The energy is one half C V squared, and V grows in step with time. So after twice the time there is four times the energy. Each new bit of charge has to be pushed against a higher voltage.
+S $U = \frac{1}{2}CV^2 = \frac{1}{2}C(at)^2 \propto t^2$
+Z voltage that linearly increases with time
+F capenergy :: The voltage is a line, and the energy is a parabola.
+
+@ 15.13.8B Nuclear decay
+N 3 {1+2} u: decays = decay = events = decay events = event
+- 1 {1} :: One alpha decay gives the right mass, but the wrong element: thorium. How does it get back to uranium?
+- 2 {2} :: One alpha decay takes away two protons. Each beta decay gives back only one.
+- 4 {4} :: The mass number drops by 4, and a single alpha particle does that.
+- 5 {5} :: One alpha decay is enough for the mass. Then count the protons that are missing.
+C The mass number falls by 4. Which decay does that? Then the atomic number has to come back to 92.
+Y The alpha decay gives thorium-234, two protons short. Two beta decays put them back, one at a time: protactinium-234, and then uranium-234.
+S ${}^{238}_{92}\text{U} \to {}^{234}_{90}\text{Th} + {}^{4}_{2}\text{He}$
+S ${}^{234}_{90}\text{Th} \to {}^{234}_{91}\text{Pa} \to {}^{234}_{92}\text{U}$
+Z sum of the number of alpha- and beta-decay events
+F u238steps :: Down by two protons, and then up by one, twice.
+
+@ 17.5.8T Oscillations
+W An oscillator swings back and forth. A line does not.
+X That happens only when the damping is so strong that it does not swing at all.
+Y The swings get smaller by the same fraction each time, not by the same amount.
+C It still swings. And each swing is, for example, 90% as high as the one before.
+Y The friction grows with the speed, so a big swing loses more than a small one. In each swing the same fraction is lost, so the peaks lie on an exponential curve. The swinging inside it is a sine wave.
+S $x = A e^{-bt/2m}\cos(\omega t)$
+Z damped harmonic oscillator
+F dampwave :: The peaks lie on an exponential curve.
+
+@ 17.5.8B Photons and matter
+A work function = the work function = photoelectric work function = work function energy = workfunction
+- threshold frequency = cutoff frequency = threshold wavelength = cut-off frequency :: That is the lowest frequency. The question asks for the energy that goes with it.
+- ionization energy = binding energy = electron affinity = ionization potential :: That is for a single atom. For the surface of a metal there is another word.
+- stopping potential = stopping voltage = kinetic energy = band gap = activation energy = Fermi energy = photon energy = Planck's constant :: That is something else. This is the price of getting one electron out of the metal.
+? threshold energy = threshold = minimum energy :: That describes it. What is its name, two words?
+C It is the work that is needed to pull one electron out. The second word is also used in math.
+Y A photon has to pay this price first. What is left over becomes kinetic energy of the electron. For cesium it is only 2.1 electron volts, so even visible light works. For platinum it is about 5.6, and ultraviolet light is needed.
+S $KE_{\text{max}} = hf - \phi$
+Z minimum energy that an incident photon must have
+F photoelectric :: The photon pays the work function first.
+
+@ 16.2.12T Equilibrium of a body
+W Both forces are external, and that alone does not disturb it. They could still balance.
+X The forces are 5 up and 5 down, so the net force is zero.
+Z An object that moves at a constant velocity is in equilibrium. It does not have to stand still.
+C The body is large, and the two forces may act at different places. What would they do to it?
+Y Two equal and opposite forces on different lines turn the body. Such a pair is called a couple. Equilibrium needs both: no net force and no net torque.
+Z not at equilibrium
+F couple :: Equal and opposite, but not on one line: the body turns.
+
+@ 16.2.12B Heat transfer
+N 5000 {1000*1*(20-15)} u: kcal = kilocalories = kilocalorie
+- 5 {1*(20-15)} :: That is for one kilogram. A cubic meter of water has a mass of 1,000 kilograms.
+- 5000000 {1e6*5} :: That is in calories. Divide by 1,000 for kilocalories.
+- 500 {100*5} :: A cubic meter holds 1,000 liters, not 100.
+- 1000 {1000} :: That is for one degree. The water gets 5 degrees warmer.
+- 20900 {5000*4.184} round :: That is in kilojoules. The question asks for kilocalories.
+C A kilocalorie warms one kilogram of water by one degree. How many kilograms are in a cubic meter?
+Y A cubic meter is 1,000 liters, and a liter of water has a mass of 1 kilogram. So it takes 1,000 kilocalories for each degree. That is about what a person eats in two and a half days.
+S $Q = mc\Delta T = (1000)(1)(5) = 5000\ \text{kcal}$
+Z energy is needed to heat a cubic meter of water
+
+@ 17.15.18T Thermodynamics
+N 32 {Math.round(8**(5/3))} also: 32 to 1 = 32:1 = 32/1 = 2^5 u: times = x
+- 8 {8} :: That is for a constant temperature. In an adiabatic compression the gas gets hotter, so the pressure rises more.
+- 4 {8**(2/3)} :: That is the ratio of the temperatures.
+- 18.4 {8**1.4} round :: That uses 7/5, for a gas of two atoms such as nitrogen. This one is monatomic: 5/3.
+- 1/32 {1/32} :: Upside down. The gas is squeezed, so the pressure goes up.
+- 13.3 {8*5/3} round :: The 5/3 is a power, not a factor.
+C PV^{5/3} stays the same. What is 8 to the power 5/3? Take the cube root first.
+Y No heat gets out, so the work of squeezing warms the gas. The volume alone gives a factor of 8, and the temperature gives another 4. A diesel engine lights its fuel this way, without a spark.
+S $\frac{P_2}{P_1} = \left(\frac{V_1}{V_2}\right)^{5/3} = 8^{5/3} = 2^5 = 32$
+Z adiabatically compressed
+F adiabat8 :: The adiabatic curve is steeper than the one at constant temperature.
+
+@ 17.15.18B Magnetic force
+W A faster electron makes a larger circle, but it also travels faster.
+X A faster electron travels faster, but it also has a longer way to go.
+Z The direction of the field only decides which way it goes around.
+C Twice the speed gives a circle twice as large. So how long does one turn take?
+Y The radius grows in step with the speed, so the time for one turn stays the same. The cyclotron is built on this: it can give the particles a push at a steady beat, even while they speed up.
+S $r = \frac{mv}{qB} \to T = \frac{2\pi r}{v} = \frac{2\pi m}{qB}$
+Z orbital period changes
+F cyclotron :: Twice the speed, twice the way, the same time.
+
+@ 16.10.13T Photons and matter
+A momentum = linear momentum = relativistic momentum = p = mv = mass times velocity = its momentum = m v
+- energy = kinetic energy = E = total energy :: Planck's constant over the energy gives a time. For a wavelength divide by something else.
+- mass = velocity = speed = m = v = rest mass :: That is only one half of it. Which quantity has both mass and velocity in it?
+- frequency = wavelength = angular momentum = position = charge = radius = size :: That is not it. The more of this an object has, the shorter its wave.
+C An object has more of it when it is heavier, and also when it is faster.
+Y The more momentum, the shorter the wave. An electron in a microscope has a wavelength much smaller than an atom, so it can show atoms. A thrown baseball has one so short that nobody will ever measure it.
+S $\lambda = \frac{h}{p}$
+Z Planck's constant divided by what property
+F debroglie :: Twice the momentum, half the wavelength.
+
+@ 16.10.13B Magnetic force
+W Then the force points along the wire, against the current. It neither attracts nor repels.
+X Then the force points along the wire, in the direction of the current. It neither attracts nor repels.
+Y Then it acts like a second current in the same direction, and those attract.
+C A moving positive charge is a small current. What do two parallel currents do to each other, and two opposite ones?
+Y Currents in the same direction attract, and opposite currents repel. A positive charge that moves against the current is an opposite current, so it is pushed away. The magnetic force is always at right angles to the velocity.
+S $\vec{F} = q\vec{v} \times \vec{B}$
+Z repelled from the wire
+F wirerepel :: Against the current: pushed away. With the current: pulled in.
+
+@ 15.11.23T Resistors
+N 1/4 {1/2**2} also: 0.25 = one quarter = one fourth
+- 4 {4} :: A thicker wire has less resistance. It is the area that is 4 times as large.
+- 1/2 {1/2} :: That goes with the radius. Resistance goes with the area, which has the radius squared.
+- 2 {2} :: A thicker wire has less resistance, not more.
+- 1/16 {1/2**4} :: That is for a liquid in a pipe. For a current it is the area that counts.
+C A wire twice as wide has how many times the area?
+Y Twice the radius gives four times the area. That is like four wires side by side, so a quarter of the resistance. Cables that carry large currents are thick for this reason.
+S $R = \frac{\rho L}{\pi r^2} \to \frac{1}{2^2} = \frac{1}{4}$
+Z radius of a cylindrical uniform wire is doubled
+F wirearea :: Twice the radius holds four of the first wire.
+
+@ 15.11.23B Circular motion
+N π^2/36 {0.25*(10*2*Math.PI/60)**2} u: m/s^2 = meters per second squared = m/s2 = m/s/s = meter per second squared w: pi squared over 36 = pi squared over thirty-six
+- π^2/18 {0.5*(10*2*Math.PI/60)**2} :: The diameter is 50 centimeters, so the radius is 25.
+- 100π^2 {0.25*(10*2*Math.PI)**2} :: Ten turns a minute is one sixth of a turn a second. You left out the 60 seconds.
+- 25π^2/9 {25*(10*2*Math.PI/60)**2} :: That is in centimeters per second squared. The radius is 0.25 meters.
+- π^2/144 {0.25*(10*Math.PI/60)**2} :: One turn is 2 pi, not pi.
+- 0.0069 {0.25*(10/60)**2} round :: Turns have to be changed to radians: one turn is 2 pi.
+C Find the angular speed in radians per second first. Then use the radius times the angular speed squared.
+Y Ten turns in 60 seconds are 20 pi radians in 60 seconds, or pi over 3 each second. The square of that times a quarter of a meter gives about 0.27, less than 3% of gravity.
+S $\omega = \frac{10(2\pi)}{60} = \frac{\pi}{3}$
+S $a = r\omega^2 = 0.25\left(\frac{\pi}{3}\right)^2 = \frac{\pi^2}{36}$
+Z centripetal acceleration
+
+@ 12.3.9T Particle physics
+A gravity = gravitational force = gravitation = gravitational = the gravitational force = gravitational interaction = force of gravity
+- strong = strong force = strong nuclear force = strong nuclear = strong interaction = weak = weak force = weak nuclear force = weak nuclear = weak interaction :: That one is in. The theory joins the three forces that act between particles through other particles that have been seen.
+- electromagnetism = electromagnetic = electromagnetic force = electroweak = electricity = magnetism = electroweak force :: That one is in. It has already been joined with the weak force, at a lower energy.
+- friction = dark energy = nuclear = tension = inertia = fifth force :: That is not one of the four fundamental forces.
+C It is by far the weakest of the four, and general relativity describes it as the bending of space and time.
+Y The strong, the weak and the electromagnetic force seem to become equally strong at a huge energy, where they may have been one. A theory that also takes in gravity would be a theory of everything. Nobody has one yet that has been tested.
+Z grand unified theory
+F unify :: Three lines nearly meet. Gravity stays outside.
+
+@ 12.3.9B Work
+N 15 {10*3*Math.cos(Math.PI/3)} u: J = joules = joule
+- 30 {10*3} :: Only the part of the force along the ground does work. Multiply by the cosine of 60 degrees.
+- 26 {10*3*Math.sin(Math.PI/3)} round :: You used the sine. That is the part that points up.
+- 3.75 {15/4} :: That is the power. The work does not depend on the 4 seconds.
+- 120 {10*3*4} :: The time does not belong here. Work is force times distance.
+- 60 {60} :: That is the angle. Use its cosine.
+C Which part of the pull points along the ground? And do the 4 seconds matter?
+Y Half of the 10 newtons points forward, because the cosine of 60 degrees is one half. Five newtons over 3 meters is 15 joules. The time is there only to mislead you.
+S $W = Fd\cos\theta = (10)(3)\left(\frac{1}{2}\right) = 15\ \text{J}$
+Z How much work in joules
+F sledwork :: Only the part along the ground does work.
+
+@ 12.12.13T The early universe
+W A Gaussian is a bell curve, the same on both sides. This spectrum is steep on one side and has a long tail on the other.
+X Fermi-Dirac is for electrons and other particles that cannot share a state. Light is not one of them.
+Y That one is for the speeds of the molecules in a gas.
+C It has the spectrum of any warm, dark body. Its temperature is 2.7 kelvins.
+Y The early universe was a hot fog in balance with its own light, so the light had the spectrum of a blackbody. Since then space has stretched, and the waves with it, from a glow at 3,000 kelvins to microwaves at 2.7. In 1990 the measured points lay right on the curve.
+Z cosmic microwave background radiation
+F cmbcurve :: The curve of a blackbody at 2.725 kelvins, with its peak near 1 millimeter.
+
+@ 12.12.13B Friction
+N 0.6 {Math.tan(Math.PI/6)} round 1 w: 1 over root 3 = one over root three = root 3 over 3
+- 1.7 {1/Math.tan(Math.PI/6)} round 1 :: Upside down. It is the tangent of the angle, sine over cosine.
+- 0.5 {0.5} :: That is the sine of 30 degrees. Divide it by the cosine.
+- 0.9 {Math.cos(Math.PI/6)} round 1 :: That is the cosine of 30 degrees. The coefficient is the tangent.
+- 28.3 {5*9.8*Math.tan(Math.PI/6)} round 1 :: The mass cancels. The coefficient has no units.
+C Just before it slips, the friction equals the pull down the slope. The mass and g cancel.
+Y Down the slope pulls mg times the sine, and the friction can hold mu times mg times the cosine. When the two are equal, mu is the tangent of the angle. So you can measure it with a board and a protractor.
+S $mg\sin\theta = \mu mg\cos\theta \to \mu = \tan 30^{\circ} = 0.58 \approx 0.6$
+Z coefficient of static friction
+F slipangle :: Slope and friction in balance.
+
+@ 14.11.20T Units
+W Coulombs measure charge.
+Y Amperes measure current, coulombs per second.
+Z Newtons are for the force. The field is the force on each coulomb.
+C The field is in volts per meter. The path is in meters. Multiply.
+Y Adding up the field along a path gives the difference in potential between its ends. That is what a voltmeter reads.
+S $\frac{\text{V}}{\text{m}} \times \text{m} = \text{V}$
+Z line integral of an electric field
+
+@ 14.11.20B Oscillations
+N ln2 {Math.log(2)} also: ln 2 = ln(2) = 0.693 = 0.69 = loge(2) u: s = seconds = second w: natural log of 2 = natural logarithm of 2 = natural log 2 = log base e of 2 = natural log of two = ln of 2 = the natural log of 2
+- 0.301 {Math.log10(2)} round w: log 2 = log2 = log of 2 = log base 10 of 2 = log(2) :: The common log has base 10. This curve has base e, so take the natural log.
+- 1/2 {1/2} :: That is the fraction that is left. Solve e^{-t} = 1/2 for t.
+- 2 {2} :: Take the natural log of 2.
+- -0.693 {-Math.log(2)} round w: -ln 2 = -ln2 = -ln(2) = negative ln 2 = negative natural log of 2 :: Check the sign: the exponent is -t, so t itself is positive.
+- 1 {1} :: At t = 1 the amplitude is 1/e of the start, about 37%.
+C Set A times e to the -t equal to half of A. The A cancels.
+Y Half is reached when e to the t is 2. It is the same as a half-life: 0.693 divided by the rate, and the rate is 1 here.
+S $Ae^{-t} = \frac{A}{2} \to e^t = 2 \to t = \ln 2 = 0.693$
+Z reach one-half of its original amplitude
+F ehalf :: Half is reached at t = 0.693, whatever A is.
+
+@ 17.6.7T Refraction
+W Refraction bends the light, but if it bent all colours by the same amount, there would be no rainbow.
+X Interference gives the colours of a soap film. A raindrop is far too big for it.
+Z Diffraction is the spreading of light around an edge. It gives the colors on a CD.
+C Red leaves the drop at 42 degrees and violet at 40. What is the word for bending that depends on the colour?
+Y Water bends violet light a little more than red light. That difference is dispersion. The light goes into the drop, bounces off the back, and comes out with each colour at its own angle.
+Z separating the colors in a rainbow
+F raindrop :: Each colour leaves the drop at its own angle.
+
+@ 17.6.7B Orbits
+1 A circle is an ellipse with an eccentricity of 0. The speed is steady, so the areas are equal.
+2 An ellipse is what Kepler wrote the law for.
+3 With 1.5 the path is a hyperbola: the object passes once and never returns. The pull still points at the Sun, so equal areas still hold.
+C What does the law come from? A pull that always points at the Sun cannot change the angular momentum.
+Y The second law says that equal areas are swept in equal times. It is the conservation of angular momentum, and that holds for any pull toward a fixed centre, so also for a comet that comes only once.
+S $\frac{dA}{dt} = \frac{L}{2m}$
+Z Kepler's second law holds
+F equalareas :: Equal areas in equal times.
+
+@ 15.10.22T Magnetic force
+N -2 {2*-1} also: -2F = -2*F = -2 times F = negative 2 times F = negative two times F u: F w: 2F in the opposite direction = 2F repulsive = 2F repulsion = 2F away = twice as strong and repulsive = 2F repelling
+- 2 {2} :: The size is right. But one current now runs the other way. What does that do to the direction?
+- -1 {-1} :: That is only the reversal. The doubled current counts too.
+- 1 {1} :: Both changes matter: one doubles the force, and the other turns it around.
+- -4 {-4} :: Only one current is doubled, so the force is doubled, not squared.
+- -1/2 {-1/2} :: A larger current gives a larger force.
+C The force goes with the product of the two currents. Put a sign on each current.
+Y The product goes from I times I to 2I times -I. So the force is twice as strong, and it changes from attraction to repulsion.
+S $\frac{F}{L} = \frac{\mu_0 I_1 I_2}{2\pi d} \to (2)(-1)F = -2F$
+Z new force between the wires
+F wirepair :: Same direction: they attract. Opposite, and twice the current: they repel, twice as strongly.
+
+@ 15.10.22B Reflection
+1 The rays spread after they bounce, so they only seem to come from behind the mirror.
+2 It is always smaller. That is why a convex mirror shows so much of a road or a shop.
+3 It is always upright.
+C Think of the back of a spoon, or of the mirror on the right side of a car.
+Y A convex mirror always gives the same kind of image: virtual, upright and smaller. The words on a car mirror say that things are closer than they seem, because a small image looks far away.
+Z image formed by the mirror
+F convexmirror :: The rays spread, so the image is behind the mirror and small.
+
+@ 13.17.14T Sound
+N 2 {Math.sqrt(4)} w: twice = double = doubled = it doubles = two times
+- 4 {4} :: The speed goes with the square root of the temperature.
+- 16 {16} :: You squared it. Take the square root.
+- 1 {1} w: same = unchanged :: Sound does not depend on the pressure, but it does depend on the temperature.
+- 1/2 {1/2} :: Hotter molecules move faster, and they pass the sound along faster.
+- 1.4 {Math.SQRT2} round 1 :: That is the root of 2. The temperature is 4 times as high.
+C Sound is carried by molecules that hit each other. How does their speed depend on the temperature?
+Y The kinetic energy goes with the temperature, and the energy has the speed squared in it. So the speed goes with the square root. Sound cannot go faster than the molecules that carry it.
+S $v = \sqrt{\frac{\gamma RT}{M}} \to \sqrt{4} = 2$
+Z temperature of an ideal gas is quadrupled
+F soundtemp :: Four times the temperature, twice the speed.
+
+@ 13.17.14B Motion
+N 38 {6*5+8} u: m/s^2 = meters per second squared = m/s2 = m/s/s = meter per second squared
+- 118 {3*25+8*5+3} :: That is the velocity. Take the derivative once more.
+- 240 {125+4*25+15} :: That is the position. Take the derivative twice.
+- 30 {6*5} :: The second term counts too: the second derivative of 4t^2 is 8.
+- 34 {6*5+4} :: The second derivative of 4t^2 is 8, not 4.
+- 41 {6*5+8+3} :: The 3t gives 3 in the velocity and nothing in the acceleration.
+C Take the derivative twice, and then put in 5.
+Y The first derivative is the velocity and the second is the acceleration. The term 3t is a steady speed, so it adds nothing to the acceleration.
+S $x'(t) = 3t^2 + 8t + 3$
+S $x''(t) = 6t + 8 \to 6(5) + 8 = 38$
+Z acceleration, in meters per second squared, at time
+
+@ 15.17.18T Kinetic theory
+W A line would reach zero at some height, and above it there would be no air at all.
+X A quadratic would reach zero too. The air just gets thinner and thinner.
+Z A logistic curve is for a population that levels off.
+C Each layer carries the air above it. Going up by the same step takes away the same fraction.
+Y The higher a molecule is, the more energy it has, and the Boltzmann factor makes high energies rare in an exponential way. On the Earth the air is about half as dense for each 5.5 kilometers that you go up.
+S $n = n_0 e^{-mgh/kT}$
+Z density of the atmosphere decline with height
+F atmdecay :: Each step up takes away the same fraction.
+
+@ 15.17.18B Capacitors
+N 75 {5*(5*3)} u: microfarads = µF = uF = μF = microfarad
+- 15 {5*3} :: That is the value of each one if they are equal. In parallel you add all five.
+- 3/5 {3/5} :: In series the total is the smallest. In parallel it is much larger than 3.
+- 3 {3} :: That is the value in series. In parallel the capacitors add.
+- 125 {5**3} :: Each capacitor has 15 microfarads. Add five of them.
+- 25 {5*5} :: That is the factor. Multiply it by 3 microfarads.
+C Try five equal ones. How large is each, if five in series make 3? Then add them.
+Y Five equal capacitors in series have a fifth of the value of one, so each has 15. In parallel they add up to 75. If they are not equal, the sum is larger, so the equal case is the minimum.
+S $\frac{C}{5} = 3 \to C = 15 \to 5C = 75\ \mu\text{F}$
+Z minimum equivalent capacitance
+F fivecaps :: Five of 15: 3 in a row, 75 side by side.
+
+@ 16.7.4T Motion
+N 1/4 {2/2**3} also: 0.25 = one fourth = one quarter
+- -1/4 {-2/2**3} :: That is the velocity. A speed has no sign.
+- 1 {2/2} :: The power goes down by one: -2 becomes -3, so t is cubed.
+- 1/2 {2/2**2} :: The power of t is -3 after the derivative, not -2.
+- 1/8 {1/2**3} :: You lost the 2 that comes down from the power.
+- 3/8 {6/2**4} :: That is the acceleration. One derivative is enough.
+C Write 1/t^2 as t to the power -2, and take the derivative. A speed has no sign.
+Y The power comes down and goes down by one, which gives -2 over t cubed. At t = 2 that is -2/8. The minus sign means that the particle moves back toward zero.
+S $x = t^{-2} \to v = -2t^{-3} = -\frac{2}{8} = -\frac{1}{4}$
+Z instantaneous speed
+F invsqslope :: The slope of the curve at t = 2.
+
+@ 16.7.4B Fluids
+W That would need a lake 180 meters deep.
+Y That is the speed from 45 meters.
+Z That is the speed from only 5 meters.
+C The water comes out as fast as if it had fallen from the surface of the lake.
+Y This is Torricelli's law, a case of Bernoulli's equation. The pressure at the bottom turns into speed. It does not matter how large the lake is, only how deep it is at the crack.
+S $v = \sqrt{2gh} = \sqrt{2(9.8)(80)} = 39.6\ \text{m/s}$
+Z water speed through the crack
+F damjet :: As fast as after a fall of 80 meters.
+
+@ 17.12.5T Magnetic force
+X It would need currents in opposite directions to push the turns apart.
+Y Without a current that is right. But the current makes a magnetic force between the turns.
+Z The current is constant, so the force is constant. The spring moves to a new place and stays there.
+C The current goes the same way in each turn. What do two parallel wires do then?
+Y Neighbouring turns are like parallel wires with currents in the same direction, so they attract. All of them do, and the spring gets shorter, until its own push balances the pull.
+Z constant current runs through its wire
+F springcoil :: Each turn pulls on the next one.
+
+@ 17.12.5B Fluids
+1 The area is in the drag equation too, but as a factor of its own beside the coefficient.
+2 The air does not know how heavy the object is. The mass matters for how much the drag slows it down.
+3 A smooth, long tail lets the air close in behind the object. A flat plate leaves a wake that pulls it back.
+C The equation has the density, the speed squared, the area and the coefficient. What is left for the coefficient to describe?
+Y The drag coefficient is a number without units that tells how well a shape slips through the air. A teardrop has about 0.04, a ball about 0.5 and a flat plate about 1.2.
+S $F_D = \frac{1}{2}\rho v^2 C_D A$
+Z determine the drag coefficient
+F dragshapes :: Typical drag coefficients.
+
+@ 15.4.20T Gravity
+N 1/3 {1/3} also: 0.333 = 0.33 = one third
+- 1/9 {1/9} :: That is the force, which has the distance squared. The potential energy has just the distance.
+- 3 {3} :: Farther apart, the energy is closer to zero, so its size gets smaller.
+- 9 {9} :: Farther apart, its size gets smaller.
+- 1/27 {1/27} :: The potential energy goes with one over the distance.
+C The force goes with one over the distance squared. The energy is the force added up over the distance.
+Y The potential energy is GMm over r, with a minus sign. Three times the distance leaves a third. The word absolute is there so that you do not have to worry about the sign.
+S $|U| = \frac{GMm}{r} \to \frac{1}{3}$
+Z absolute gravitational potential energy
+F uandf :: The energy falls to a third, and the force to a ninth.
+
+@ 15.4.20B Satellites
+N 1/4 {1/2**2} also: 0.25 = one fourth = one quarter
+- 4 {4} :: The faster one is closer to the Earth, so its orbit is the smaller one.
+- 1/2 {1/2} :: The radius goes with one over the speed squared.
+- 2 {2} :: The faster one is closer to the Earth. And the speed has to be squared.
+- 1/16 {1/16} :: Square the 2 only once.
+- 1/8 {1/8} :: That is the ratio of the periods. The question asks for the radius.
+C A lower orbit is faster. The square of the speed goes with one over the radius.
+Y Gravity holds the satellite in its circle, so v^2 = GM/r. Twice the speed means a quarter of the radius. The Moon is 60 times as far from the centre as a low satellite, and it is almost 8 times slower.
+S $v = \sqrt{\frac{GM}{r}} \to r \propto \frac{1}{v^2}: \quad \frac{1}{2^2} = \frac{1}{4}$
+Z ratio of their orbital speeds
+F orbitspeed :: A quarter of the radius, twice the speed.
+
+@ 15.11.16T Magnetic fields
+A diamagnetic = diamagnetism = diamagnets = diamagnet = diamagnetic materials = diamagnetic substances = diamagnetic material
+- paramagnetic = paramagnetism = paramagnets = paramagnet :: Those are weakly attracted, because they have unpaired electrons. These are weakly repelled.
+- ferromagnetic = ferromagnetism = ferromagnets = ferrimagnetic = antiferromagnetic = magnets = magnetic :: Those are attracted strongly, or have their own order. These are weakly repelled.
+- superconductors = superconductor = superconducting = insulators = dielectric = dielectrics = nonmagnetic :: A superconductor pushes the field out completely. The question asks for a weak effect in ordinary matter.
+C Para means along with the field. What prefix means across or against it?
+Y Every substance has this effect, because a field changes the motion of the electrons so that they work against it. You notice it only when all of the electrons are paired, as in water, copper and bismuth. A very strong magnet can make a frog float.
+Z weakly repels the external one
+F magkinds :: Weakly pushed away, weakly pulled in, strongly pulled in.
+
+@ 15.11.16B Heat engines
+N 546 {273/(1-2/3)-273} u: °C = degrees Celsius = C = degrees C = Celsius = degrees = degree Celsius
+- 819 {273*3} :: That is in kelvins. Take away 273.
+- 0 {0} :: The temperatures have to be in kelvins. Zero degrees Celsius is 273 K.
+- 136.5 {273/(2/3)-273} round 1 :: The efficiency is 1 minus the ratio of the temperatures. The ratio is one third, not two thirds.
+- 273 {273} :: That is the cold side in kelvins.
+- 182 {273*2/3} :: The efficiency is 1 minus the cold temperature over the hot one. Solve that for the hot one.
+C Change to kelvins first. If two thirds becomes work, one third is left. That is the cold temperature over the hot one.
+Y The cold side is at 273 K, and that has to be a third of the hot side. So the hot side is at 819 K. Then go back to degrees Celsius.
+S $\frac{T_c}{T_h} = 1 - \frac{2}{3} = \frac{1}{3} \to T_h = 3(273) = 819\ \text{K}$
+S $819 - 273 = 546\ ^{\circ}\text{C}$
+Z temperature of the hot reservoir
+F carnotthird :: The cold side is a third of the hot side, in kelvins.
+
+@ 15.9.14T Electromagnetic induction
+A Lenz's law = Lenz = Lenz law = Lenz's = law of Lenz = Lenz' law = Lenzs law = lens law
+- Faraday's law = Faraday = Faraday's law of induction = Faraday's :: That gives the size of the EMF. The minus sign in it has its own name.
+- Ampere's law = Ampere = Ohm's law = Gauss's law = Biot-Savart law = Kirchhoff's law = Coulomb's law = Kirchhoff's voltage law = Lorentz force :: That is about something else. This one explains the minus sign in Faraday's law.
+- right-hand rule = right hand rule = left-hand rule = Fleming's rule = Newton's third law = conservation of energy :: A rule for your hand helps to find it, and it follows from the conservation of energy. But which law says that the current fights the change?
+C It is the reason for the minus sign in Faraday's law. The induced current fights the change.
+Y The induced current makes a field that works against the change. If it helped the change, a small push would grow by itself, and you would get energy from nothing. This is why a magnet falls slowly through a copper pipe.
+S $\text{EMF} = -\frac{d\Phi}{dt}$
+Z direction of the EMF
+F lenz :: The magnet comes closer, and the ring pushes back.
+
+@ 15.9.14B Motion
+N 16 {6*2+4} u: m/s^2 = meters per second squared = m/s2 = m/s/s = meter per second squared
+- 15 {3*4+4*2-5} :: That is the velocity at t = 2. Take the derivative once more.
+- 12 {6*2} :: The second derivative of 2t^2 is 4. Add it. If you put 2 into the position, you get 12 too, but that is where the rabbit is.
+- 14 {6*2+2} :: The second derivative of 2t^2 is 4, not 2.
+- 11 {6*2+4-5} :: The -5t gives -5 in the velocity and nothing in the acceleration.
+C Take the derivative twice, and then put in 2.
+Y The first derivative is the velocity, 3t^2 + 4t - 5. The second is the acceleration, 6t + 4. The last two terms of the position drop out on the way.
+S $x''(t) = 6t + 4 \to 6(2) + 4 = 16$
+Z acceleration of the rabbit
+
+@ 12.10.7T Work
+N 1.1 {0.5*220*0.01} also: 11/10 = 1 1/10 u: J = joules = joule
+- 2.2 {220*0.01} :: The force is not 220 newtons all the way. It grows from zero, so on the average it is half of that.
+- 110 {0.5*220*1} :: One centimeter is 0.01 meters.
+- 220 {220*1} :: One centimeter is 0.01 meters. And the force grows from zero, so use half of it.
+- 22000 {220/0.01} :: That is the spring constant, in newtons per meter.
+- 0.011 {0.5*220*0.0001} :: The distance is 0.01 meters. Square it only if you use the spring constant.
+C At the start the spring pushes back with nothing, and at the end with 220 newtons. What is the average?
+Y The force grows in step with the distance, so the work is the area of a triangle: half of the last force times the distance.
+S $W = \frac{1}{2}Fx = \frac{1}{2}(220)(0.01) = 1.1\ \text{J}$
+Z done in compressing the spring
+F springwork :: The work is the area of the triangle.
+
+@ 12.10.7B Electromagnetic induction
+N 1/4 {1/Math.sqrt(4**2)} also: 0.25 = one fourth = one quarter
+- 1/2 {1/Math.sqrt(4)} :: The inductance goes with the number of turns squared. So it is 16 times as large, not 4 times.
+- 1/16 {1/16} :: That would be right without the square root.
+- 4 {4} :: A larger inductance makes the circuit slower, so the frequency goes down.
+- 2 {2} :: A larger inductance makes the circuit slower. And the inductance goes with the turns squared.
+- 16 {16} :: That is the factor for the inductance. What does it do to the frequency?
+C Two steps: how does the inductance depend on the turns? And how does the frequency depend on the inductance?
+Y Each turn makes more field, and each turn also catches the field of all the others. So the inductance goes with the square of the turns: 16 times. The frequency goes with one over the square root of that.
+S $L \propto N^2: \quad 4^2 = 16$
+S $f = \frac{1}{2\pi\sqrt{LC}} \to \frac{1}{\sqrt{16}} = \frac{1}{4}$
+Z resonant frequency of an LC circuit
+
+@ 12.15.14T Structure of the atom
+W The gold foil showed that there is a tiny nucleus. It did not tell what the nucleus is like inside.
+Y Emission lines come from the electrons, not from the nucleus.
+Z The oil drops gave the charge of the electron.
+C What do a small drop of water and a large one have in common?
+Y A large drop of water has the same density as a small one, because each molecule touches only its neighbours. Nuclei are the same: their volume grows in step with the number of nucleons. The model led to a good formula for binding energies and explained fission: a drop that splits in two.
+Z liquid-drop model of the nucleus
+F nucdrop :: Eight times the nucleons, twice the radius, the same density.
+
+@ 12.15.14B Electric flux
+N 13 {2*3**2*Math.cos(Math.PI/4)} round u: Wb = webers = weber = T m^2 = tesla meters squared
+- 18 {2*3**2} :: That is for field lines straight through the surface. Here it is tilted by 45 degrees.
+- 4 {2*3*Math.cos(Math.PI/4)} round :: The area is 3 squared, 9 square meters.
+- 9 {2*9*0.5} :: The cosine of 45 degrees is 0.707, not 0.5.
+- 25 {2*9/Math.cos(Math.PI/4)} round :: Tilting makes the flux smaller. Multiply by the cosine.
+- 6 {2*3} :: Use the area, 3 squared, and the cosine of the angle.
+C Field times area times the cosine of the angle between the field and the normal.
+Y Only the part of the field along the normal goes through the surface. At 45 degrees that is about 71% of it, so 12.7 of the full 18 webers.
+S $\Phi = BA\cos\theta = (2)(9)(0.707) = 12.7 \approx 13\ \text{Wb}$
+Z magnetic flux through the surface
+F fluxtilt :: Tilted, the square catches fewer field lines.

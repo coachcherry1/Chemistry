@@ -576,7 +576,7 @@ module.exports = `
 17.7.15B|11/14|right
 13.2.10B|pi/6|right
 13.2.10B|pi over 6|right
-13.2.10B|1/6 pi|form
+13.2.10B|1/6 pi|right
 13.2.10B|1/6|wrong
 17.4.2T|(-3,-5)|right
 17.4.2T|(3,5)|wrong
@@ -1207,4 +1207,905 @@ module.exports = `
 17.14.11B|FDG|right
 17.14.11B|sugar|form
 17.14.11B|glucose|right
+15.16.18T|spiracle|right
+15.16.18T|spiricles|right
+15.16.18T|trachea|wrong
+15.16.18T|stomata|wrong
+15.16.18T|spirals|wrong
+12.5.2T|zoonotic|right
+12.5.2T|zoonotic diseases|right
+12.5.2T|zoonosis|right
+12.5.2T|zoonose|right
+12.5.2T|contagious|wrong
+12.5.2T|vectors|wrong
+13.17.5T|cytochrome p 450|right
+13.17.5T|CYP450|right
+13.17.5T|P450|right
+13.17.5T|cytochrome c|wrong
+13.17.5T|cytochrome p540|wrong
+12.3.7T|endospores|right
+12.3.7T|spore|right
+12.3.7T|spores|right
+12.3.7T|exospore|wrong
+12.3.7T|biofilm|wrong
+12.3.7B|temperate phage|right
+12.3.7B|temperate phages|right
+12.3.7B|temporate|right
+12.3.7B|lysogenic|wrong
+12.3.7B|virulent|wrong
+15.16.7T|Mg|right
+15.16.7T|Mg2+|right
+15.16.7T|magnesium ion|right
+15.16.7T|manganese|wrong
+15.16.7T|iron|wrong
+15.16.7T|magnisium|right
+14.14.13B|STR|right
+14.14.13B|STRs|right
+14.14.13B|short tandem repeat|right
+14.14.13B|RFLP|wrong
+14.14.13B|SNP|wrong
+17.6.14B|carnivores|close
+17.6.14B|carnivora|right
+17.6.14B|canidae|wrong
+17.6.14B|canine|wrong
+12.13.10T|mollusk|right
+12.13.10T|molluscs|right
+12.13.10T|mollusks|right
+12.13.10T|molusca|right
+12.13.10T|cephalopod|wrong
+12.13.10T|cephalopoda|wrong
+12.13.10T|cnidaria|wrong
+15.13.10T|NAD|right
+15.13.10T|NAD plus|right
+15.13.10T|nicotinamide adenine dinucleotide|right
+15.13.10T|NADH|right
+15.13.10T|FAD|wrong
+15.13.10T|NADP+|wrong
+12.6.16T|SA node|right
+12.6.16T|sino-atrial node|right
+12.6.16T|sinoatrial|right
+12.6.16T|sinus node|right
+12.6.16T|AV node|wrong
+12.6.16T|atrioventricular node|wrong
+12.6.16T|purkinje fibers|wrong
+12.6.16T|sinoatrail node|right
+14.9.5T|thigmatropism|right
+14.9.5T|thigmotropic|right
+14.9.5T|thigmotaxis|wrong
+14.9.5T|gravitropism|wrong
+14.9.5T|phototropism|wrong
+14.9.5B|adrenal|right
+14.9.5B|adrenal cortex|right
+14.9.5B|adrenals|right
+14.9.5B|pituitary|wrong
+14.9.5B|kidneys|wrong
+14.9.5B|liver|wrong
+12.8.23T|cytokinin|right
+12.8.23T|cytokines|wrong
+12.8.23T|auxin|wrong
+12.8.23T|gibberellins|wrong
+12.8.23T|zeatin|right
+13.16.3T|the mantle|right
+13.16.3T|mantel|right
+13.16.3T|foot|wrong
+13.16.3T|radula|wrong
+13.16.3B|three|right
+13.16.3B|3.0|right
+13.16.3B|1/3|wrong
+13.16.3B|2|wrong
+12.7.1T|chloroplasts|right
+12.7.1T|choloroplast|right
+12.7.1T|chlorophyll|wrong
+12.7.1T|thylakoid|wrong
+12.7.1T|mitochondria|wrong
+12.7.1B|barr bodies|right
+12.7.1B|bar body|right
+12.7.1B|Barr|right
+12.7.1B|heterochromatin|close
+12.7.1B|nucleosome|wrong
+12.16.20T|basidiomycetes|right
+12.16.20T|basidiomycete|right
+12.16.20T|basidomycota|right
+12.16.20T|club fungi|close
+12.16.20T|ascomycota|wrong
+12.16.20B|brocas|right
+12.16.20B|broca|right
+12.16.20B|Brocca's area|right
+12.16.20B|wernicke's area|wrong
+12.16.20B|motor cortex|wrong
+12.1.21T|gap junction|right
+12.1.21T|tight junction|wrong
+12.1.21T|desmosomes|wrong
+12.1.21T|plasmodesmata|wrong
+12.1.21B|9/16|right
+12.1.21B|9 out of 16|right
+12.1.21B|0.5625|right
+12.1.21B|56.25%|right
+12.1.21B|3/4|wrong
+12.1.21B|9:3:3:1|wrong
+12.1.21B|nine sixteenths|right
+12.1.21B|1/16|wrong
+16.9.9T|spliceosomes|right
+16.9.9T|splicosome|right
+16.9.9T|snRNP|right
+16.9.9T|snRNPs|right
+16.9.9T|ribosome|wrong
+17.4.16T|actins|right
+17.4.16T|f-actin|right
+17.4.16T|G actin|right
+17.4.16T|myosin|wrong
+17.4.16T|tubulin|wrong
+17.4.16T|keratin|wrong
+17.4.16B|2|right
+17.4.16B|two|right
+17.4.16B|1|wrong
+17.4.16B|4|wrong
+15.3.2T|tympanic membrane|right
+15.3.2T|tympanum|right
+15.3.2T|ear drum|right
+15.3.2T|oval window|wrong
+15.3.2T|cochlea|wrong
+15.3.2B|CO2|right
+15.3.2B|carbon-dioxide|right
+15.3.2B|oxygen|wrong
+15.3.2B|carbon monoxide|wrong
+15.6.10T|calories|right
+15.6.10T|cal|right
+15.6.10T|calory|right
+15.6.10T|kilocalorie|wrong
+15.6.10T|Calorie|right
+15.6.10T|joule|wrong
+15.6.10T|specific heat|wrong
+13.6.18T|iron 3 periodate|right
+13.6.18T|iron three periodate|right
+13.6.18T|ferric periodate|right
+13.6.18T|iron(III) iodate|wrong
+13.6.18T|iron(II) periodate|wrong
+13.6.18T|iron(III)periodate|right
+13.6.18T|iron (III) periodate|right
+13.6.18T|iron iodate|wrong
+16.7.18B|C2H5NH2|right
+16.7.18B|CH3CH2NH2|right
+16.7.18B|C2H7N|right
+16.7.18B|C2NH7|right
+16.7.18B|c2h7n|right
+16.7.18B|C2H6N|wrong
+16.7.18B|NH3|wrong
+13.4.4T|common ion|right
+13.4.4T|commonion effect|right
+13.4.4T|Le Chatelier's principle|right
+13.4.4T|salting out|wrong
+13.4.4B|first|right
+13.4.4B|first order|right
+13.4.4B|1st|right
+13.4.4B|one|right
+13.4.4B|1st order|right
+13.4.4B|2|wrong
+13.4.4B|zero|wrong
+13.4.4B|second order|wrong
+14.9.3B|ethyl bromide|right
+14.9.3B|1-bromoethane|right
+14.9.3B|bromo ethane|right
+14.9.3B|C2H5Br|right
+14.9.3B|dibromoethane|wrong
+14.9.3B|1,2-dibromoethane|wrong
+14.9.3B|bromoethene|wrong
+14.9.3B|bromomethane|wrong
+12.5.11B|E1 elimination|right
+12.5.11B|E 1|right
+12.5.11B|e-1|right
+12.5.11B|E one|right
+12.5.11B|E2|wrong
+12.5.11B|SN1|wrong
+12.5.11B|unimolecular elimination|right
+16.5.14T|markovnikov|right
+16.5.14T|markovnikovs rule|right
+16.5.14T|Markownikoff's rule|right
+16.5.14T|markonikov|right
+16.5.14T|anti-markovnikov|wrong
+16.5.14T|zaitsev's rule|wrong
+16.5.14T|markovnikov addition|right
+16.4.4T|1/16|right
+16.4.4T|0.0625|right
+16.4.4T|one sixteenth|right
+16.4.4T|16|wrong
+16.4.4T|1/4|wrong
+16.4.4T|1/8|wrong
+17.5.4T|racemisation|right
+17.5.4T|racemizing|right
+17.5.4T|racemic mixture|right
+17.5.4T|racemic|right
+17.5.4T|resolution|wrong
+17.5.4T|inversion|wrong
+17.7.12T|coordinate covalent|right
+17.7.12T|coordinate|right
+17.7.12T|dative covalent bond|right
+17.7.12T|coordinate bond|right
+17.7.12T|coordination|right
+17.7.12T|ionic|wrong
+17.7.12T|covalent|wrong
+17.7.12B|micelle|right
+17.7.12B|micells|right
+17.7.12B|liposome|wrong
+17.7.12B|bilayer|wrong
+17.7.12B|lipid bilayers|wrong
+17.7.12B|vesicle|wrong
+17.2.4T|hydroxide|right
+17.2.4T|OH|right
+17.2.4T|OH-|right
+17.2.4T|hydroxyl|close
+17.2.4T|hydroxide ion|right
+17.2.4T|hydronium|wrong
+17.2.4T|H+|wrong
+13.15.1T|36|right
+13.15.1T|36 g|right
+13.15.1T|36 grams|right
+13.15.1T|18|wrong
+13.15.1T|36 kg|wrong
+13.15.1B|600|right
+13.15.1B|600 J|right
+13.15.1B|0.6 kJ|form
+13.15.1B|6|wrong
+13.15.1B|six hundred|right
+13.5.20T|Down's cell|right
+13.5.20T|Downs|right
+13.5.20T|galvanic cell|wrong
+13.5.20T|voltaic|wrong
+13.5.20B|-1|right
+13.5.20B|negative one|right
+13.5.20B|minus 1|right
+13.5.20B|1-|right
+13.5.20B|-2|wrong
+13.5.20B|1|wrong
+13.5.20B|+1|wrong
+13.4.21T|SHE|right
+13.4.21T|standard hydrogen|right
+13.4.21T|hydrogen electrode|right
+13.4.21T|normal hydrogen electrode|right
+13.4.21T|platinum|wrong
+13.4.21T|silver chloride|wrong
+13.4.21B|12.5|right
+13.4.21B|12.5 mL|right
+13.4.21B|0.0125 L|form
+13.4.21B|12.5 L|wrong
+13.4.21B|125|wrong
+15.5.4B|-1|right
+15.5.4B|0|wrong
+15.5.4B|+1|wrong
+15.10.14T|4|right
+15.10.14T|four|right
+15.10.14T|6|wrong
+15.10.14T|2|wrong
+15.10.14B|3|right
+15.10.14B|three|right
+15.10.14B|2|wrong
+15.10.14B|1|wrong
+15.10.14B|4|wrong
+12.4.12T|roentgen|right
+12.4.12T|Röntgen|right
+12.4.12T|rontgen|right
+12.4.12T|Wilhelm Rontgen|right
+12.4.12T|Wilhelm Conrad Röntgen|right
+12.4.12T|roentgens|right
+12.4.12T|Marie Curie|wrong
+12.4.12T|Becquerel|wrong
+12.4.12T|Wilhelm Wien|wrong
+12.4.12T|Wilhelm|close
+12.4.12B|6400|right
+12.4.12B|6,400|right
+12.4.12B|6400 km/s^2|right
+12.4.12B|6.4 x 10^6|wrong
+12.4.12B|6400000|wrong
+12.4.12B|12800|wrong
+12.12.9B|0.54|right
+12.12.9B|.54|right
+12.12.9B|0.54 seconds|right
+12.12.9B|0.5|wrong
+15.13.21T|1|right
+15.13.21T|one|right
+15.13.21T|2|wrong
+15.13.21T|1/2|wrong
+15.13.21T|it stays the same|right
+15.13.21T|no change|right
+15.13.21B|0.002|right
+15.13.21B|2 x 10^-3|form
+15.13.21B|0.001|wrong
+15.13.21B|2e-3|right
+15.13.8B|3|right
+15.13.8B|1|wrong
+15.13.8B|2|wrong
+17.5.8B|workfunction|right
+17.5.8B|the work function|right
+17.5.8B|ionization energy|wrong
+17.5.8B|threshold frequency|wrong
+17.5.8B|planck's constant|wrong
+17.5.8B|kinetic energy|wrong
+16.2.12B|5000|right
+16.2.12B|5000 kcal|right
+16.2.12B|5,000 kilocalories|right
+16.2.12B|5000 calories|wrong
+16.2.12B|5|wrong
+16.2.12B|5000000|wrong
+17.15.18T|32|right
+17.15.18T|32:1|right
+17.15.18T|32 to 1|right
+17.15.18T|1/32|wrong
+17.15.18T|8|wrong
+17.15.18T|1:32|wrong
+16.10.13T|momentum|right
+16.10.13T|its momentum|right
+16.10.13T|linear momentum|right
+16.10.13T|p|right
+16.10.13T|mv|right
+16.10.13T|velocity|wrong
+16.10.13T|mass|wrong
+16.10.13T|angular momentum|wrong
+15.11.23T|1/4|right
+15.11.23T|0.25|right
+15.11.23T|one fourth|right
+15.11.23T|a quarter|right
+15.11.23T|4|wrong
+15.11.23T|1/2|wrong
+15.11.23B|pi^2/36|right
+15.11.23B|π²/36|right
+15.11.23B|pi squared over 36|right
+15.11.23B|0.274|form
+15.11.23B|pi/36|wrong
+15.11.23B|(1/36) pi^2|right
+12.3.9T|gravitation|right
+12.3.9T|gravitational force|right
+12.3.9T|gravitational|right
+12.3.9T|the gravitational force|right
+12.3.9T|strong force|wrong
+12.3.9T|weak|wrong
+12.3.9T|electromagnetism|wrong
+12.3.9B|15|right
+12.3.9B|15 J|right
+12.3.9B|15 joules|right
+12.3.9B|60|wrong
+12.3.9B|3.75|wrong
+12.12.13B|0.6|right
+12.12.13B|.6|right
+12.12.13B|0.60|right
+12.12.13B|3/5|right
+12.12.13B|0.75|wrong
+14.11.20B|ln 2|right
+14.11.20B|ln2|right
+14.11.20B|ln(2)|right
+14.11.20B|natural log of 2|right
+14.11.20B|natural log 2|right
+14.11.20B|the natural log of two|right
+14.11.20B|0.693|right
+14.11.20B|.69|form
+14.11.20B|1/2|wrong
+14.11.20B|2|wrong
+14.11.20B|log 2|wrong
+14.11.20B|-ln(1/2)|form
+15.10.22T|-2F|right
+15.10.22T|negative 2F|right
+15.10.22T|-2|right
+15.10.22T|2F repulsive|right
+15.10.22T|2F|wrong
+15.10.22T|-2 times F|right
+13.17.14T|2|right
+13.17.14T|two|right
+13.17.14T|4|wrong
+13.17.14T|sqrt 2|wrong
+13.17.14T|sqrt(4)|form
+13.17.14B|38|right
+13.17.14B|38 m/s^2|right
+13.17.14B|38 m/s|wrong
+13.17.14B|40|wrong
+15.17.18B|75|right
+15.17.18B|75 μF|right
+15.17.18B|75 uF|right
+15.17.18B|75 microfarads|right
+15.17.18B|300|wrong
+16.7.4T|1/4|right
+16.7.4T|0.25|right
+16.7.4T|-1/4|wrong
+16.7.4T|2/8|form
+16.7.4T|-0.25|wrong
+15.4.20T|1/3|right
+15.4.20T|one third|right
+15.4.20T|3|wrong
+15.4.20T|1/9|wrong
+15.4.20T|0.33|right
+15.4.20B|1/4|right
+15.4.20B|0.25|right
+15.4.20B|4|wrong
+15.4.20B|1/2|wrong
+15.11.16T|diamagnets|right
+15.11.16T|diamagnet|right
+15.11.16T|diamagnetism|right
+15.11.16T|paramagnetic|wrong
+15.11.16T|ferromagnetic|wrong
+15.11.16T|superconductors|wrong
+15.11.16B|546|right
+15.11.16B|546 C|right
+15.11.16B|546 degrees celsius|right
+15.11.16B|819|wrong
+15.11.16B|819 K|wrong
+15.9.14T|lenz|right
+15.9.14T|lenzs law|right
+15.9.14T|lens law|right
+15.9.14T|Len's law|right
+15.9.14T|Faraday's law|wrong
+15.9.14T|right hand rule|wrong
+15.9.14B|16|right
+15.9.14B|16 m/s^2|right
+15.9.14B|11|wrong
+15.9.14B|22|wrong
+12.10.7T|1.1|right
+12.10.7T|1.1 J|right
+12.10.7T|2.2|wrong
+12.10.7B|1/4|right
+12.10.7B|0.25|right
+12.10.7B|1/2|wrong
+12.10.7B|4|wrong
+12.15.14B|13|right
+12.15.14B|13 Wb|right
+12.15.14B|13 webers|right
+12.15.14B|12.7|form
+12.15.14B|18|wrong
+13.1.20T|6|right
+13.1.20T|0|wrong
+13.1.20B|7|right
+13.1.20B|x = 7|right
+13.1.20B|-7|wrong
+12.5.8B|11, -6, 2|right
+12.5.8B|r = 11, x = -6, y = 2|right
+12.5.8B|radius 11, center (-6, 2)|right
+12.5.8B|11, (-6, 2)|right
+12.5.8B|11, 6, -2|wrong
+12.5.8B|-6, 2, 11|wrong
+12.5.8B|11 and -6 and 2|right
+16.4.13T|3200|right
+16.4.13T|3,200|right
+16.4.13T|32|wrong
+16.4.13T|thirty two hundred|right
+16.4.13T|320|wrong
+16.4.13B|72/25|right
+16.4.13B|2.88|right
+16.4.13B|2 22/25|right
+17.4.8B|y=3x+9|right
+17.4.8B|3x+9|right
+17.4.8B|y = 9 + 3x|form
+17.4.8B|y=3x+7|wrong
+17.4.8B|y=3x|wrong
+15.6.12T|-48|right
+15.6.12T|48|wrong
+15.6.12T|32|wrong
+15.6.12B|-12/13, 12/5|right
+15.6.12B|sin = -12/13, tan = 12/5|right
+15.6.12B|sin -12/13 and tan 12/5|right
+15.6.12B|12/5, -12/13|wrong
+15.6.12B|12/13, 12/5|wrong
+15.6.12B|-12/13 and 5/12|wrong
+15.3.21T|-24|right
+15.3.21T|24|wrong
+15.3.21T|96|wrong
+15.3.21B|25pi|right
+15.3.21B|25 pi|right
+15.3.21B|25π cm^2|right
+15.3.21B|78.5|form
+15.3.21B|25|wrong
+15.14.7B|34|right
+15.14.7B|34 inches|right
+15.14.7B|17|wrong
+12.15.4T|3x^2y^2|right
+12.15.4T|3x^2 y^2|right
+12.15.4T|3 x squared y squared|right
+12.15.4T|3x²y²|right
+12.15.4T|3x^2|wrong
+12.15.4T|2x^3y|wrong
+12.15.4T|3x^2*y^2|right
+12.15.4B|81/125|right
+12.15.4B|0.648|right
+12.15.4B|64.8%|right
+12.15.4B|27/125|wrong
+12.15.4B|eighty-one over one hundred twenty-five|right
+15.12.10T|42|right
+15.12.10T|2*3*7|form
+15.12.10T|168|wrong
+15.13.4B|65+142i|right
+15.13.4B|65 + 142 i|right
+15.13.4B|142i + 65|form
+15.13.4B|21+20i|wrong
+15.13.4B|125+8i|wrong
+15.3.17T|20|right
+15.3.17T|twenty|right
+15.3.17T|2|wrong
+15.3.17B|11|right
+15.3.17B|9|wrong
+15.15.2B|44/65|right
+15.15.2B|0.677|form
+15.15.2B|44 over 65|right
+15.15.2B|21/65|wrong
+16.7.15T|1/6 and 10|right
+16.7.15T|1/6, 10|right
+16.7.15T|10 and 1/6|right
+16.7.15T|10, 1/6|right
+16.7.15T|10|wrong
+16.7.15B|120|right
+16.7.15B|5!|wrong
+16.9.7T|4, 5, -4, -5|right
+16.9.7T|±4, ±5|right
+16.9.7T|+-4 and +-5|right
+16.9.7T|plus or minus 4 and plus or minus 5|right
+16.9.7T|4 and 5|wrong
+16.9.7T|-5,-4,4,5|right
+16.9.7T|+/-4, +/-5|right
+16.9.7B|8pi/21|right
+16.9.7B|8π/21|right
+16.9.7B|(8/21)pi|right
+16.9.7B|8/21 pi|right
+16.9.7B|8/21|wrong
+16.9.7B|1.197|form
+16.10.18T|158|right
+16.10.18T|156|wrong
+16.10.18T|157|wrong
+16.10.18T|159|wrong
+16.10.18B|2042|right
+16.10.18B|2042 base 8|right
+16.10.18B|2042_8|right
+16.10.18B|two zero four two|right
+16.10.18B|2-0-4-2|right
+16.10.18B|1058|wrong
+16.10.18B|1512|wrong
+17.5.1T|4x^3y^3|right
+17.5.1T|4x³y³|right
+17.5.1T|4 x cubed y cubed|right
+17.5.1T|x^3 4y^3|form
+17.5.1T|3x^2y^4|wrong
+17.5.1T|4y^3|wrong
+17.5.1B|11/48|right
+17.5.1B|eleven forty-eighths|right
+17.5.1B|0.229|form
+17.5.1B|11/144|wrong
+16.4.7T|48|right
+16.4.7T|24|wrong
+16.4.7T|96|wrong
+16.4.7B|-19/23|right
+16.4.7B|19/23|wrong
+16.4.7B|-0.826|form
+16.9.1T|11|right
+16.9.1T|4|wrong
+16.9.1B|185pi|right
+16.9.1B|185 pi|right
+16.9.1B|185|wrong
+16.9.1B|740pi|wrong
+13.4.3T|95|right
+13.4.3T|96|wrong
+13.4.3B|1/3, -2/3|right
+13.4.3B|1/3 and -2/3|right
+13.4.3B|m = 1/3, b = -2/3|right
+13.4.3B|slope 1/3, y-intercept -2/3|right
+13.4.3B|-2/3, 1/3|wrong
+13.4.3B|3, 2|wrong
+16.6.4T|16|right
+16.6.4T|5|wrong
+16.6.4T|80|wrong
+16.6.4B|-2/3, -11/3|right
+16.6.4B|slope -2/3, y intercept -11/3|right
+16.6.4B|slope = -2/3, y-intercept = -11/3|right
+16.6.4B|-2/3 and (0, -11/3)|right
+16.6.4B|-3/2, 11/3|wrong
+14.11.14T|22|right
+14.11.14T|x=22|right
+14.11.14T|-8|wrong
+14.11.14B|52|right
+14.11.14B|30|wrong
+15.7.14B|2/35|right
+15.7.14B|2 over 35|right
+15.7.14B|0.057|right
+17.8.5B|186|right
+17.8.5T|16k|right
+17.8.5T|16 times k|right
+17.8.5T|15k|wrong
+17.8.5T|240k|wrong
+17.8.5T|16|form
+15.7.14T|x^2+y^2=256|right
+15.7.14T|x squared plus y squared equals 256|right
+15.7.14T|x^2+y^2=16^2|form
+15.7.14T|x^2+y^2=1024|wrong
+15.7.14T|x^2+y^2=16|wrong
+15.7.14T|256|form
+12.12.16T|7/22|right
+12.12.16T|7 out of 22|right
+12.12.16T|0.318|form
+12.12.16T|14/44|form
+12.12.16B|256|right
+12.12.16B|256 + 0i|right
+12.12.16B|-256|wrong
+12.12.16B|2^8|right
+12.12.16B|16|wrong
+12.12.16B|1+i|wrong
+16.6.14T|west|right
+16.6.14T|W|right
+16.6.14T|westward|right
+16.6.14T|to the west|right
+16.6.14T|east|wrong
+16.6.14T|southwest|wrong
+16.6.14T|north|wrong
+15.16.2B|microbursts|right
+15.16.2B|micro burst|right
+15.16.2B|macroburst|wrong
+15.16.2B|derecho|wrong
+12.13.21T|plagioclase|right
+12.13.21T|plagioclase feldspars|right
+12.13.21T|plageoclase|right
+12.13.21T|orthoclase|wrong
+12.13.21T|potassium feldspar|wrong
+12.13.21T|olivine|wrong
+15.5.7T|aerosol|right
+15.5.7T|airosols|right
+15.5.7T|particulates|close
+15.5.7T|particulate matter|close
+15.5.7T|colloids|wrong
+15.5.7T|greenhouse gases|wrong
+13.5.19T|event-horizon|right
+13.5.19T|the event horizon|right
+13.5.19T|horizon|right
+13.5.19T|singularity|wrong
+13.5.19T|schwarzschild radius|wrong
+13.5.19B|kirkwood|right
+13.5.19B|kirkwood gap|right
+13.5.19B|kirkwoods gaps|right
+13.5.19B|cassini division|wrong
+13.5.19B|lagrange points|wrong
+15.9.15T|weak force|right
+15.9.15T|weak nuclear|right
+15.9.15T|the weak nuclear force|right
+15.9.15T|weak interaction|right
+15.9.15T|strong force|wrong
+15.9.15T|electromagnetic|wrong
+17.11.13T|-K|right
+17.11.13T|-1|right
+17.11.13T|minus K|right
+17.11.13T|K|wrong
+17.11.13T|-2K|wrong
+17.11.13B|white dwarfs|right
+17.11.13B|white dwarves|right
+17.11.13B|dwarf|close
+17.11.13B|red dwarf|wrong
+17.11.13B|neutron star|wrong
+17.11.13B|brown dwarf|wrong
+13.16.22T|Mercury and Mars|right
+13.16.22T|mars, mercury|right
+13.16.22T|mercury & mars|right
+13.16.22T|Mercury|wrong
+13.16.22T|Mercury and Venus|wrong
+13.16.22T|mercury and pluto|wrong
+13.16.22B|3.2|right
+13.16.22B|3.2 ly|right
+13.16.22B|3.2 light years|right
+13.16.22B|5|wrong
+15.16.23T|Caloris Basin|right
+15.16.23T|calorus|right
+15.16.23T|calories|wrong
+15.16.23T|hellas|wrong
+16.5.15T|2.5|right
+16.5.15T|2.5 pc|right
+16.5.15T|5/2|right
+16.5.15T|0.4|wrong
+14.7.13T|cumulonimbus clouds|right
+14.7.13T|cumulo nimbus|right
+14.7.13T|cumulus|wrong
+14.7.13T|nimbostratus|wrong
+14.7.13T|cumulonimbis|right
+14.7.13B|westerly winds|right
+14.7.13B|prevailing westerlies|right
+14.7.13B|the westerlies|right
+14.7.13B|trade winds|wrong
+14.7.13B|easterlies|wrong
+14.7.13B|jet stream|wrong
+17.13.11T|perma frost|right
+17.13.11T|permafrosted|right
+17.13.11T|tundra|wrong
+17.13.11T|glacier|wrong
+17.8.3T|geothermal gradient|right
+17.8.3T|solidus|wrong
+17.8.3T|the geotherm|right
+17.8.3T|moho|wrong
+17.8.3B|springtime|right
+17.8.3B|fall|wrong
+17.8.3B|winter|wrong
+17.8.3B|september|close
+13.4.11T|circumpolar star|right
+13.4.11T|circumpolar stars|right
+13.4.11T|circum polar|right
+13.4.11T|polar|wrong
+13.4.11T|Polaris|wrong
+13.4.11B|basalts|right
+13.4.11B|basaltic|right
+13.4.11B|bassalt|right
+13.4.11B|anorthosite|wrong
+13.4.11B|breccia|wrong
+13.4.11B|granite|wrong
+15.2.18T|modified mercalli intensity scale|right
+15.2.18T|mercalli|right
+15.2.18T|mercali scale|right
+15.2.18T|mercalli intensity|right
+15.2.18T|richter|wrong
+15.2.18T|moment magnitude|wrong
+17.12.8T|zeeman|right
+17.12.8T|Zeeman splitting|right
+17.12.8T|zeman effect|right
+17.12.8T|stark effect|wrong
+17.12.8T|doppler|wrong
+12.17.18B|amphidrome|right
+12.17.18B|amphidromic|right
+12.17.18B|amphidromic node|right
+12.17.18B|amphidramic point|right
+12.17.18B|doldrums|wrong
+17.1.9T|sagitarius|right
+17.1.9T|the archer|right
+17.1.9T|scorpius|wrong
+17.1.9T|orion|wrong
+17.1.9B|pulsars|right
+17.1.9B|a pulsar|right
+17.1.9B|quasar|wrong
+17.1.9B|neutron star|form
+15.10.20T|magnifying power|right
+15.10.20T|angular magnification|right
+15.10.20T|magnifcation|right
+15.10.20T|magnitude|wrong
+15.10.20T|resolution|wrong
+15.10.20T|f-ratio|wrong
+15.10.20T|power|right
+15.10.20B|1|right
+15.10.20B|first|right
+15.10.20B|1st power|right
+15.10.20B|first power|right
+15.10.20B|2|wrong
+15.10.20B|1/2|wrong
+15.10.20B|linear|form
+15.6.9T|strep|right
+15.6.9T|streptococci|wrong
+15.6.9T|streptococcus|right
+15.6.9T|streptocococcus|right
+15.6.9T|staphylococcus|wrong
+15.6.9T|staph|wrong
+16.1.13T|copper 1 oxide|right
+16.1.13T|copper one oxide|right
+16.1.13T|copper (I) oxide|right
+16.1.13T|copper(I)oxide|right
+16.1.13T|copper(II) oxide|wrong
+16.1.13T|copper 2 oxide|wrong
+16.1.13T|cuprous oxide|form
+16.1.13T|dicopper oxide|right
+15.13.6B|polyketide|right
+15.13.6B|poly ketides|right
+15.13.6B|antibiotics|wrong
+15.13.6B|alkaloids|wrong
+15.13.6B|terpenes|wrong
+12.1.15T|Relativistic Heavy Ion Collider|right
+12.1.15T|Relativistic Heavy-Ion Collider|right
+12.1.15T|LHC|wrong
+12.1.15T|large hadron collider|wrong
+12.1.15T|tevatron|wrong
+12.1.15T|rick|right
+12.1.15B|lead(II) sulfate|right
+12.1.15B|PbSO4|right
+12.1.15B|lead sulphate|right
+12.1.15B|lead 2 sulfate|right
+12.1.15B|lead sulfide|wrong
+12.1.15B|lead oxide|wrong
+12.1.15B|lead dioxide|wrong
+12.1.15B|lead(IV) sulfate|wrong
+17.12.3T|polycystronic|right
+17.12.3T|poly cistronic|right
+17.12.3T|monocistronic|wrong
+17.12.3T|polygenic|wrong
+15.14.11T|charm quark|right
+15.14.11T|charmed|right
+15.14.11T|strange|wrong
+15.14.11T|top|wrong
+15.14.11T|bottom|wrong
+16.2.10T|beta|right
+16.2.10T|β cells|right
+16.2.10T|beta islet cells|right
+16.2.10T|B cells|wrong
+16.2.10T|alpha cells|wrong
+16.2.10T|T cells|wrong
+17.15.4T|evolutionary|right
+17.15.4T|genetic algorithm|right
+17.15.4T|genetic algorithms|right
+17.15.4T|genetic|right
+17.15.4T|evolution|right
+17.15.4T|neural network|wrong
+17.15.4T|machine learning|wrong
+16.9.12B|deep neural network|right
+16.9.12B|machine learning|wrong
+16.9.12B|supervised learning|wrong
+16.9.12B|deeplearning|right
+14.13.14T|weak and gravity|right
+14.13.14T|weak force and gravitational force|right
+14.13.14T|gravitational and weak nuclear|right
+14.13.14T|gravity and the weak force|right
+14.13.14T|gravity and strong|wrong
+14.13.14T|electromagnetic and weak|wrong
+14.13.14T|gravity|wrong
+14.13.14B|root|right
+14.13.14B|the roots|right
+14.13.14B|root hairs|right
+14.13.14B|leaves|wrong
+14.13.14B|stem|wrong
+16.3.5B|34|right
+16.3.5B|32|wrong
+16.3.5B|C16H34|form
+15.12.11T|malic acid|right
+15.12.11T|malic|right
+15.12.11T|maleic acid|wrong
+15.12.11T|oxaloacetate|wrong
+15.12.11T|carbonic acid|wrong
+15.12.11B|isoprene|close
+15.12.11B|IPP|right
+15.12.11B|isopentenyl diphosphate|right
+15.12.11B|isoprenoid|close
+15.12.11B|acetyl-CoA|wrong
+15.12.11B|amino acids|wrong
+12.6.1B|topoisomerase|right
+12.6.1B|topo isomerase|right
+12.6.1B|gyrase|right
+12.6.1B|helicase|wrong
+12.6.1B|ligase|wrong
+13.17.9T|seebeck|right
+13.17.9T|seabeck effect|right
+13.17.9T|thermoelectric effect|wrong
+13.17.9T|peltier effect|wrong
+13.17.9T|photoelectric effect|wrong
+13.17.9B|neutrino|right
+13.17.9B|neutrinoes|right
+13.17.9B|neutrons|wrong
+13.17.9B|muons|wrong
+13.17.9B|antineutrinos|right
+15.10.8T|plastic|right
+15.10.8T|plastic deformation|right
+15.10.8T|plasticity|right
+15.10.8T|elastic|wrong
+15.10.8T|yielding|wrong
+16.4.12T|S|right
+16.4.12T|sulphur|right
+16.4.12T|sulfer|right
+16.4.12T|oxygen|wrong
+16.4.12T|gold|wrong
+16.4.12T|phosphorus|wrong
+16.6.15T|hippocampi|right
+16.6.15T|hipocampus|right
+16.6.15T|amygdala|wrong
+16.6.15T|hypothalamus|wrong
+16.6.15B|bose|right
+16.6.15B|ideal Bose gas|right
+16.6.15B|bose-einstein condensate|wrong
+16.6.15B|boson gas|right
+16.6.15B|fermi gas|wrong
+17.14.17B|0|right
+17.14.17B|zero|right
+17.14.17B|neutral|right
+17.14.17B|0e|right
+17.14.17B|1|wrong
+17.14.17B|-1|wrong
+12.6.13T|Zn|right
+12.6.13T|zinc metal|right
+12.6.13T|lithium|wrong
+12.6.13T|lead|wrong
+12.6.13B|nitrile|right
+12.6.13B|cyanide|right
+12.6.13B|cyano group|right
+12.6.13B|CN|right
+12.6.13B|cyanogen|right
+12.6.13B|amine|wrong
+12.6.13B|isocyano|wrong
+14.12.15T|enhancer|right
+14.12.15T|promoter|wrong
+14.12.15T|operators|wrong
+14.12.15B|C|right
+14.12.15B|carbon nanotubes|right
+14.12.15B|silicon|wrong
+14.11.20B|ln 2 seconds|right
+16.6.4B|m=-2/3, b=-11/3|right
+13.4.3B|slope of 1/3 and y-intercept of -2/3|right
+16.7.15T|smallest 1/6 and largest 10|right
 `.trim().split('\n').map((l) => l.split('|'));
