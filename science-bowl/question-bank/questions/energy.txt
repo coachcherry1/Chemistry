@@ -513,3 +513,520 @@ C Ammonia has a pK_b of about 4.7. Trimethylamine is ammonia with three methyl g
 Y Trimethylamine is a weak base with a pK_b of about 4.2, a little stronger than ammonia, because methyl groups push electrons toward the nitrogen. It gives fish its smell.
 S $\text{p}K_b = 14.0 - \text{p}K_a = 14.0 - 9.8 = 4.2$
 Z physical properties of trimethylamine
+
+@ 12.1.9T Fuel cells
+A fuel cell = fuel cells = hydrogen fuel cell = gas battery = gas voltaic battery
+- battery = batteries :: A battery holds its own chemicals and runs out. This device is fed with hydrogen and oxygen from outside.
+- electrolyzer = electrolysis cell = electrolytic cell :: That is the device for the first half: it splits water with electricity. Grove turned it around.
+- galvanic cell = voltaic cell :: It is a kind of galvanic cell. The question asks for the kind that is fed with a gas.
+- engine = generator = combustion engine :: An engine burns the hydrogen. This device makes electricity without a flame.
+C It runs on hydrogen, and all that comes out is water. Spacecraft and some buses use it.
+Y Hydrogen gives up electrons at one electrode, and oxygen takes them at the other. In between they flow through a wire as a current. Grove built the first one in about 1839 and called it a gas battery.
+S $2\ \text{H}_2 + \text{O}_2 \to 2\ \text{H}_2\text{O}$
+Z the opposite reaction should produce electricity
+F fuelcell2 :: Hydrogen in on one side, oxygen on the other, and water comes out.
+
+@ 12.1.9B The early universe
+A cosmic inflation = inflation = inflationary epoch = inflationary period = inflationary era
+~ big bang = the big bang :: Inflation belongs to the first moment of the Big Bang. The official answers do not accept the wider name. Did you mean the sudden growth?
+- recombination = cosmic microwave background = CMB :: That light is what the experiments measured. They looked in it for the marks of something much earlier.
+- dark energy = accelerating expansion = dark matter :: That is about the expansion today. The question asks about the first moment.
+- nucleosynthesis = big bang nucleosynthesis :: That is when the first helium formed, a few minutes later.
+C In the tiniest part of the first second, space grew by an enormous factor. The same word is used when prices go up.
+Y The idea is that the universe grew enormously in far less than a billionth of a second. That would explain why it looks the same in all directions. It should have left faint swirls in the oldest light, and those have not been found so far.
+Z event in the early history of the universe
+
+@ 14.8.3T Bacteria
+A antibiotics = antibiotic = antibiotic drugs = antibacterials = antimicrobials = antibiotic medicines
+? drugs = drug = medicine = medicines = toxins :: Right direction. Which kind of drug is made to kill bacteria?
+- viruses = virus = phages = phage :: Bacteria have other defenses against viruses, such as CRISPR.
+- heat = acid = salt = temperature :: A pump in the membrane throws molecules out. Which molecules are meant to kill the cell?
+- vaccines = antibodies = immune system :: Those act through the body's own defenses. The pump throws out something a doctor prescribes.
+C Efflux means flowing out. The pump throws out a poison for bacteria that people take as a medicine.
+Y An efflux pump sits in the membrane and pushes drug molecules out before they can do harm. One pump can throw out many different drugs. That is one reason why some infections have become so hard to treat.
+Z improve bacteria’s resistance to
+F efflux :: The pump throws the drug out before it can work.
+
+@ 14.8.3B Earthquakes
+A epicenter = epicentre
+- hypocenter = focus = hypocentre :: That is the place deep down where the break starts. The question asks for the point on the surface above it.
+- fault = fault line :: The fault is the crack along which the ground moves.
+- seismic zone = ground zero = plate boundary :: The question asks for one point: straight above where the break began.
+C Epi- is Greek for upon or above.
+Y The break starts at the focus, or hypocenter, deep in the ground. The epicenter is the point right above it, the one that is marked on a map.
+Z directly above an earthquake
+F epicenter :: The focus is where the break starts. The epicenter is straight above it.
+
+@ 16.3.17T Immune system
+A antibody = antibodies = immunoglobulin = immunoglobulins = gammaglobulin = gamma globulin = monoclonal antibody = monoclonal antibodies
+- antigen = antigens :: An antigen is what an antibody holds on to.
+- enzyme = enzymes :: Most enzymes are not built of heavy and light chains. Think of the immune system.
+- hemoglobin = haemoglobin :: Hemoglobin has two alpha and two beta chains. Heavy and light are the names for something else.
+- hormone = insulin = hormones :: Insulin has an A chain and a B chain. Heavy and light are the names for something else.
+- vaccine = vaccines :: A vaccine makes the body build these proteins by itself.
+C They are shaped like the letter Y, and B cells make them.
+Y Two heavy chains make the stem and part of the arms of a Y, and a light chain lies along each arm. The tips of the arms fit one target. Many modern medicines are antibodies, and their names end in -mab.
+Z heavy chains and a pair of light chains
+F antibody :: Two heavy chains and two light chains make a Y.
+
+@ 16.3.17B Quantum rules
+A Born-Oppenheimer approximation = Born-Oppenheimer = BO approximation = Born Oppenheimer = BO
+- Hartree-Fock = Hartree Fock :: Hartree-Fock is about how each electron feels the others on average. This one is about electrons and nuclei.
+- adiabatic approximation = adiabatic :: That is a close relative, and some books use it for the same idea. This one is named after two physicists.
+- Heisenberg uncertainty principle = uncertainty principle :: That is about position and momentum.
+- Bohr model = Bohr approximation :: Bohr's model is about the orbits in hydrogen.
+C It carries the names of two people. The second one later led the laboratory at Los Alamos.
+Y A proton is 1,836 times as heavy as an electron, so nuclei hardly move while the electrons dart around. A computer can hold the nuclei still, find the electrons, and then move the nuclei a little. Without this trick, almost no molecule could be computed.
+Z motion of nuclei is negligible
+
+@ 16.1.7T Materials
+A sp^{2} = sp2 = sp 2 = sp squared
+- sp3 = sp^3 = sp cubed :: That is the carbon of diamond, with four single bonds. Carbon fiber is built like graphite.
+- sp :: That is a carbon with a triple bond, with only two neighbours.
+C Carbon fiber is made of sheets like those in graphite. How many neighbours does each carbon have there?
+Y In the sheets each carbon is bonded to three others, at 120 degrees, so it is sp^2. The fourth electron is shared over the whole sheet. The sheets lie along the fiber, and that makes it very strong when it is pulled.
+Z In carbon fiber
+F graphene :: Each carbon has three neighbours in a flat sheet.
+
+@ 16.1.7B Chemical industry
+A methane = CH_{4} = CH4 = natural gas
+- carbon monoxide = CO = syngas = synthesis gas :: That is how most methanol is made today, but CO is reduced, not oxidized. The question says oxidation.
+- carbon dioxide = CO2 :: Carbon dioxide is fully oxidized already. It would have to be reduced.
+- formaldehyde = formic acid = methanal :: Those are more oxidized than methanol. The question goes the other way.
+- ethane = ethanol = ethylene :: Methanol has one carbon. So does the starting material.
+C Methanol is CH_3OH. Take away its oxygen. Which gas is left?
+Y Methanol is methane with one oxygen put in. It is hard to stop there, because methanol burns more easily than methane does. A good catalyst would turn gas that is now burned off at oil wells into a liquid that is easy to ship.
+S $2\ \text{CH}_4 + \text{O}_2 \to 2\ \text{CH}_3\text{OH}$
+Z via the oxidation of
+
+@ 16.5.10T X-ray diffraction
+W That is a microwave. It is a billion times too long.
+X That is far infrared, a million times the distance between atoms.
+Y That is ultraviolet light, still about a thousand times too long.
+C To see the spacing of atoms, the wave must be about as short as that spacing. How far apart are atoms in a crystal?
+Y Atoms sit a few angstroms apart. Waves of about that length are scattered by the layers of a crystal and add up only at certain angles, and those angles give the spacing. An angstrom is a tenth of a nanometer: an X-ray.
+S $n\lambda = 2d\sin\theta$
+Z powder X-ray diffraction
+F bragg :: The wave has to be about as long as the distance between the layers.
+
+@ 16.5.10B Materials
+A graphene = bilayer graphene = twisted bilayer graphene
+- graphite :: Graphite is a thick stack of these layers. The question asks for the single layer.
+- carbon nanotubes = nanotube = carbon nanotube = nanotubes :: A nanotube is the same sheet rolled up. Here flat sheets are laid on each other.
+- diamond = fullerene = buckyball :: That is not a flat sheet.
+C It is a single layer of graphite, only one atom thick.
+Y Lay one sheet on another and turn it a little, and a large new pattern appears. At the magic angle of 1.1 degrees the electrons slow down, and the material becomes a superconductor when it is very cold.
+Z angle between two layers of a two-dimensional material
+F twist :: Turn one sheet a little, and a much larger pattern appears.
+
+@ 15.16.15T Cosmology
+A cosmological constant = lambda = Λ = the cosmological constant = lambda term
+- Hubble constant = H0 :: The Hubble constant tells how fast the universe expands now. It is measured and does not stand in Einstein's equations.
+- Planck constant = Planck's constant :: That belongs to quantum physics.
+- gravitational constant = G = big G :: G does stand in the equations, but it sets the strength of gravity.
+- stress-energy tensor = energy-momentum tensor :: That is the matter and energy that we know. Dark energy got a term of its own.
+- metric tensor = Ricci tensor = curvature :: That describes the shape of space-time.
+C Einstein put it in to keep the universe from moving. When the universe turned out to expand, he took it out again. Its symbol is a capital Greek L.
+Y The term acts as if empty space itself pushed outward. In 1998 distant supernovae turned out to be fainter than expected: the expansion is speeding up. So the constant came back, now as the simplest way to describe dark energy.
+S $G_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4}T_{\mu\nu}$
+Z describes dark energy
+
+@ 15.16.15B Carbon
+N 10 {4+6} u: carbons = carbon atoms = carbon = atoms = C
+- 6 {6} :: Six is one ring. A cage needs several rings that share their atoms.
+- 8 {8} :: Eight is the corners of a cube, cubane. The angles in diamond are wider.
+- 60 {60} :: Sixty is the buckyball. It has flat carbons like graphite, not carbons like diamond.
+- 4 {4} :: Four is a carbon's number of neighbours. The smallest closed cage is larger.
+- 12 {12} :: Count again: 4 corners that join three ways, and 6 bridges between them.
+C It is called adamantane. Four carbons are corners, and each pair of corners is joined by one more carbon. How many pairs do four corners have?
+Y The four corners make six pairs, and each pair has a bridge of one carbon: 4 + 6 = 10. The formula is C_{10}H_{16}. It is the smallest piece of diamond, with hydrogen on the outside.
+S $4 + \binom{4}{2} = 4 + 6 = 10$
+Z smallest diamondoid
+F adamantane :: Four corners and six bridges: ten carbons.
+
+@ 13.2.9T DNA packing
+A histones = histone = histone proteins = histone H3 = H3
+- nucleosome = nucleosomes :: A nucleosome is the whole bead: DNA wound around the proteins. The question asks for the proteins.
+- chromatin = chromosomes = chromosome :: Chromatin is all of it together, DNA and proteins.
+- RNA polymerase = helicase = topoisomerase :: Those work on DNA, but DNA is not wound around them.
+- transcription factors = repressors = repressor :: Those bind to DNA at certain places. The question asks for the spools.
+C They are the spools. Eight of them make one bead, and their positive charge holds the DNA.
+Y PRC2 adds methyl groups to a histone. That packs the DNA more tightly, and packed genes are not read. It is one way in which a nerve cell and a skin cell use the same DNA differently.
+Z around which DNA is wound
+F nucleosome :: The DNA is wound around eight histones.
+
+@ 13.2.9B Periodic table
+1 Cerium, Ce, is a lanthanoid, element 58. It is the most common of the rare earths.
+2 Cesium, Cs, is an alkali metal in group 1, element 55. Only the name looks similar.
+3 Tellurium, Te, is a metalloid in the group of oxygen, element 52.
+C The rare earths are the lanthanoids, with scandium and yttrium. Which of these three stands in the row below the table?
+Y The rare earths are elements 57 to 71, with scandium and yttrium. They are not so rare: there is more cerium in the crust than lead. They are hard to separate, because they are chemically so much alike.
+Z rare-earth elements
+F rareearth :: Cerium is in the row of the lanthanoids. The other two are not.
+
+@ 13.3.15T Gravitational waves
+N 1 {1} w: one to one = equal = same = they are equal = the same = unity = same speed
+- 0 {0} :: Gravity does not act at once, but it does travel.
+C Einstein said that nothing goes faster than light. How fast do changes in gravity travel?
+Y In 2017 two neutron stars collided 130 million light-years away. The gravitational waves and the gamma rays reached Earth within 2 seconds of each other. After such a long trip that means that their speeds are the same to about one part in a million billion.
+S $\frac{v_{\text{gravity}}}{c} = 1$
+Z ratio of the speed of gravitational waves
+
+@ 13.3.15B Nuclear reactors
+W Helium is an alpha particle that has picked up electrons. It comes from alpha decay, and only a little of it is made in the fuel.
+X Argon, with a mass near 40, is much too light to be half of a uranium nucleus.
+Z Neon, with a mass of about 20, is far too light.
+C Uranium-235 splits into two uneven parts, with masses of about 95 and 140. Which noble gas has a mass in that range?
+Y The heavier part often has a mass between 131 and 137, and xenon is right there. Krypton forms among the lighter ones. One kind of xenon, Xe-135, swallows neutrons so well that it can stop a reactor.
+Z fission gases
+F fissionyield :: Fission makes two groups of nuclei, and xenon is in the heavier one.
+
+@ 13.1.9T Metals and ores
+A iridium = Ir
+- platinum = Pt :: Platinum is a good catalyst too. The metal in the question is known for its high share in meteorites, which gave away the end of the dinosaurs.
+- gold = Au :: Gold resists corrosion, but it is a poor catalyst for this reaction.
+- nickel = Ni = iron = Fe :: Meteorites have a lot of it, but it corrodes easily in acid.
+- osmium = Os = ruthenium = Ru = rhodium = Rh = palladium = Pd :: Close: it is a relative. Another platinum metal is the one that marks the layer at the end of the dinosaurs.
+C A thin layer of clay, 66 million years old, is full of it. That was the sign of an asteroid.
+Y Iridium dissolves in iron, so nearly all of Earth's iridium sank into the core. Meteorites still have theirs. In 1980 a layer rich in it, all around the world, showed that an asteroid had struck at the end of the Cretaceous. It also stands up to the harsh acid in a water splitter.
+Z higher abundance in meteorites
+
+@ 13.1.9B Catalysts
+A heterogeneous = heterogeneous catalyst = hetero-geneous = heterogenous
+- homogeneous = homogeneous catalyst = homogenous :: Homo- means the same. A homogeneous catalyst is in the same phase as the reactants.
+- enzyme = biological = biocatalyst :: An enzyme is a protein. This one is a solid that works on a gas.
+- solid = solid-state = surface :: Solid is its phase. There is a word for being in a different phase.
+- negative = inhibitor :: That would slow the reaction down.
+C The prefix is the opposite of homo-.
+Y Hetero- means different. The gas lands on the solid, reacts there and leaves, and the solid is easy to separate afterward. The converter in a car works this way: the metals are solid and the exhaust is a gas.
+Z not the same phase as the reactants
+F hetero :: The reactants land on the solid, react and leave.
+
+@ 13.15.18T Ocean currents
+A Antarctic Circumpolar Current = ACC = Antarctic Circumpolar = West Wind Drift = Circumpolar Current
+- Gulf Stream :: The Gulf Stream is the famous one, but it carries less water, and it is in the North Atlantic.
+- Humboldt Current = Peru Current :: That one runs north along South America and is known for its fish.
+- Kuroshio = Agulhas = Kuroshio Current = Agulhas Current :: That current runs along the edge of one ocean. The answer goes around a whole continent.
+- thermohaline circulation = global conveyor belt = great ocean conveyor belt :: That is the slow turnover of all the oceans together. The question asks for one current.
+C It is the only current that goes all the way around the globe. No land gets in its way.
+Y South of Cape Horn there is open water all around Antarctica, and strong west winds drive the current around it. It carries more than 100 times as much water as all the rivers of the world together, and it keeps warm water away from the ice.
+Z the largest and strongest in the globe
+F acc :: No land blocks the way, so the current goes all around Antarctica.
+
+@ 13.15.18B Neutrinos
+A potassium = K = potassium-40 = K-40
+- calcium = Ca :: That is two steps up. The neutrino changes one neutron, so go up by one.
+- chlorine = Cl :: That is one step down. An antineutrino could do that. A neutrino turns a neutron into a proton.
+- argon = Ar :: Argon is where you start. One of its neutrons becomes a proton.
+- krypton = neon = helium :: The nucleus changes by one proton only, so look right next to argon.
+C The neutrino turns a neutron into a proton, and an electron flies off. What is argon, element 18, with one more proton?
+Y It is like beta decay with a push. The neutrino is swallowed, a neutron becomes a proton, and an electron comes out. The mass number stays 40, and the atomic number goes from 18 to 19.
+S $\nu_\text{e} + {}^{40}\text{Ar} \to {}^{40}\text{K} + \text{e}^-$
+Z upon interaction with a neutrino
+
+@ 17.12.15T Superconductors
+A Meissner effect = Meissner = Meissner-Ochsenfeld effect = the Meissner effect
+- diamagnetism = perfect diamagnetism = diamagnetic :: That is what it amounts to: a superconductor is a perfect diamagnet. The effect has the name of its discoverer.
+- flux pinning = quantum locking = levitation = magnetic levitation :: Levitation is what you see because of it. Pinning is about field lines that are caught inside.
+- Hall effect = Zeeman effect = Josephson effect = Faraday effect :: That effect has to do with currents or light in a field. This one pushes the field out.
+C A magnet floats above a cold superconductor. The effect is named after a German physicist who found it in 1933.
+Y Cool a superconductor below its critical temperature, and currents start at its surface that cancel the field inside. The field lines have to go around it. A magnet above it is pushed away and floats.
+Z expulsion of magnetic fields
+F meissner :: Below the critical temperature, the field is pushed out.
+
+@ 17.12.15B Nitrogen fixation
+W Citrus trees get their nitrogen from the soil or from fertilizer.
+X A small water fern does house nitrogen-fixing cyanobacteria, but not rhizobia, and not in its roots.
+Y Liverworts have no true roots at all.
+C Farmers plant beans or clover to put nitrogen back into the soil. What family do those belong to?
+Y Peas, beans, clover and peanuts grow small knots on their roots. Rhizobia live there and turn nitrogen from the air into ammonia. The plant gives them sugar in return.
+Z roots of what plants
+F nodules :: The bacteria live in knots on the roots and trade nitrogen for sugar.
+
+@ 17.1.10T Fuel cells
+A platinum = Pt
+- palladium = Pd = rhodium = Rh = iridium = Ir = ruthenium = Ru :: Close: it is a relative. The usual catalyst in a fuel cell is the best-known metal of that family.
+- gold = Au = silver = Ag :: Hydrogen hardly sticks to gold or silver, so they are poor catalysts here.
+- nickel = Ni = cobalt = Co = iron = Fe :: Those are the cheap metals that could take its place. The question asks for the precious one.
+- lithium = Li :: Lithium belongs in batteries.
+C It is a silvery metal, dearer than silver, that is also used in catalytic converters. It has atomic number 78.
+Y Platinum holds hydrogen and oxygen just tightly enough to split them, and not so tightly that they stay. Its price is one of the main reasons why fuel cells are expensive, so researchers mix it with cheaper metals or use very thin layers.
+Z precious metal in fuel cell catalysts
+
+@ 17.1.10B Soils
+W A is the topsoil, dark and full of life.
+X O is the layer on top: leaves and other organic remains.
+Y B is the subsoil, where clay and minerals washed down from above collect.
+C The letters go down from the top: O, A, B, C and one more. Which letter could stand for rock?
+Y R stands for the solid rock at the bottom, the bedrock. Weather breaks it into the loose C horizon, and over thousands of years the C horizon becomes soil.
+Z unweathered bedrock
+F soil :: From the top: O, A, B, C and R.
+
+@ 15.4.13T Diseases
+X Bacteria cause tuberculosis and strep throat. Antibiotics help against them, but not against SARS.
+Y Protists cause malaria and sleeping sickness.
+Z Fungi cause athlete's foot and ringworm.
+C The first SARS broke out in 2002. The disease that spread in 2020 came from a close relative with nearly the same name.
+Y SARS stands for severe acute respiratory syndrome. It is caused by a coronavirus, named for the crown of spikes on its surface. The virus behind COVID-19 is called SARS-CoV-2.
+Z SARS
+F coronavirus :: A coronavirus: RNA in a coat, with a crown of spikes.
+
+@ 15.4.13B Quantum rules
+A Heisenberg uncertainty principle = uncertainty principle = Heisenberg principle = Heisenberg's uncertainty principle = Heisenberg = uncertainty = Heisenberg uncertainty
+- Pauli exclusion principle = Pauli = exclusion principle :: The Pauli principle keeps two electrons out of the same state. This one is about pairs of measurements.
+- wave-particle duality = complementarity = superposition :: That is a wider idea. The question asks for the rule that puts a lower limit on the product of two errors.
+- observer effect = entanglement :: The observer effect is about disturbing what you measure. This rule holds even with perfect tools.
+- conservation of energy = Le Chatelier's principle :: The question is about errors in two linked measurements, such as position and momentum.
+C The more exactly you know where something is, the less you know how fast it is going.
+Y The rule limits only the product of the two errors, not each one alone. So you can squeeze one of them and let the other grow, if you do not need the other. LIGO uses such squeezed light to hear fainter gravitational waves.
+S $\Delta x\,\Delta p \ge \frac{h}{4\pi}$
+Z squeezing all of the error into a conjugate variable
+F squeeze :: The area stays the same: less error one way means more the other way.
+
+@ 13.17.15T Nuclear reactors
+W Slowing neutrons down is the job of the moderator, such as water. The cladding is far too thin for it.
+X Nothing in a reactor speeds neutrons up. They are born fast.
+Y A high cross-section would swallow neutrons and stop the chain reaction, as a control rod does.
+C The cladding is the tube around the fuel. Neutrons have to pass through it to reach the next rod. Should it catch them or let them through?
+Y The cross-section tells how likely a nucleus is to catch a neutron. The cladding must keep the fuel in and let the neutrons out, so it has to be low. The new alloy also stands up better to very hot steam than zirconium does.
+Z fuel rod cladding
+F cladding :: Neutrons have to pass through the cladding to reach the next rod.
+
+@ 13.17.15B Enzymes
+A carbonic anhydrase = human carbonic anhydrase = carbonate dehydratase
+- rubisco :: Rubisco fixes carbon dioxide in plants. This enzyme joins it to water, in your blood.
+- catalase = peroxidase :: Catalase breaks down hydrogen peroxide.
+- carboxylase = pyruvate carboxylase = decarboxylase :: A carboxylase joins carbon dioxide to an organic molecule. Here it is joined to water.
+- hemoglobin = haemoglobin :: Hemoglobin carries some carbon dioxide, but it is not an enzyme.
+- carbonic acid = bicarbonate :: That is what is made. The enzyme is named after it, with a word for one that takes out water.
+C Carbon dioxide and water make carbonic acid. The enzyme's name starts with that and ends with a word for taking out water.
+Y Red blood cells are full of it, and each molecule converts up to a million CO_2 a second. That is how blood carries most of its CO_2 to the lungs. In the eye the same enzyme helps to make fluid, so blocking it lowers the pressure in glaucoma.
+S $\text{CO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{HCO}_3^- + \text{H}^+$
+Z converts carbon dioxide and water to bicarbonate
+
+@ 15.17.10T Immune system
+A T cells = T cell = T lymphocytes = T lymphocyte = T-cells = T-cell = T
+- B cells = B cell = B lymphocytes = B = B lymphocyte :: B cells make antibodies. Helper and cytotoxic are the kinds of the other famous lymphocyte.
+- natural killer cells = NK cells = natural killer = NK :: Natural killer cells kill too, but they do not come in helper and cytotoxic kinds.
+- macrophages = neutrophils = macrophage = phagocytes = monocytes :: Those are not lymphocytes. They swallow their targets.
+- plasma cells = memory cells :: Plasma cells are B cells that make antibodies. Memory cells come in both families.
+C They are named after the gland where they grow up, the thymus.
+Y Helper T cells call the other cells into action, and cytotoxic T cells kill cells that a virus has taken over. HIV attacks the helpers, and without them the whole defense breaks down.
+Z helper and cytotoxic
+F tcells :: Helpers give the alarm, and cytotoxic cells kill infected cells.
+
+@ 15.17.10B Neutrons
+W Nickel takes a small bite out of a neutron beam. Its absorption is about 4.5 barns.
+X Silver absorbs more, about 63 barns, but that is still ten times less than the winner.
+Y Zirconium is almost clear to neutrons, at about 0.2 barns. That is why fuel rods are wrapped in it.
+C Contrast comes from stopping the beam. Which of these is used in control rods because it swallows neutrons?
+Y Boron absorbs slow neutrons strongly, about 770 barns, because boron-10 catches a neutron and splits. So a piece of boron throws a dark shadow. X-rays would show the opposite: they pass easily through light boron.
+S ${}^{10}\text{B} + \text{n} \to {}^{7}\text{Li} + {}^{4}\text{He}$
+Z highest contrast
+F barns :: Boron stops far more neutrons than the other three.
+
+@ 15.14.6T Photosynthesis
+A water = H_{2}O = H2O
+- carbon dioxide = CO2 :: The oxygen that plants give off does not come from CO_2. That is a common belief, and heavy oxygen showed that it is wrong.
+- glucose = sugar = C6H12O6 :: Sugar is made at the end. It is not broken down here.
+- NADPH = NADP+ = ATP = NADP :: Those carry the energy to the Calvin cycle. The oxygen comes from somewhere else.
+- hydrogen peroxide = H2O2 :: No peroxide is let go. The complex goes in four steps from its starting molecule to O_2.
+- chlorophyll = P680 :: Chlorophyll is what takes the electrons. The question asks what gives them.
+C Plants take it up through their roots. Take the hydrogen away, and oxygen is left.
+Y Light pulls electrons out of chlorophyll, and they have to be replaced. The complex, a cluster of four manganese atoms and one calcium, takes them from water: two molecules give one O_2, four protons and four electrons. All the oxygen that you breathe comes from this step.
+S $2\ \text{H}_2\text{O} \to \text{O}_2 + 4\ \text{H}^+ + 4\ \text{e}^-$
+Z creates oxygen gas by oxidizing
+
+@ 15.14.6B Energy units
+W Mass times speed is momentum.
+X Mass times acceleration is force, the newton.
+Z Coulombs per second is current, the ampere. The coulomb is not a base unit either.
+C An electron-volt is an amount of energy, like a joule. Think of kinetic energy: what are the units of mass times speed squared?
+Y Kinetic energy is half of m v squared, so energy has the units kilogram times meter squared per second squared. That is a joule. One electron-volt is a very small one: 1.6 × 10^{-19} joules.
+S $1\ \text{J} = 1\ \text{kg}\cdot\frac{\text{m}^2}{\text{s}^2}$
+Z same quantity as an electron-volt
+
+@ 14.14.15T Particle physics
+A gluons = gluon
+- photons = photon :: Photons carry the electromagnetic force. They do not feel the strong force.
+- leptons = electrons = electron = lepton :: Electrons do not feel the strong force.
+- mesons = hadrons = protons = neutrons = baryons = pions :: Those are made of quarks. In this state they have melted.
+- antiquarks = anti-quarks = antiquark :: Antiquarks are there too, but they count as quarks here. The question asks for the particle that holds quarks together.
+- W bosons = Z bosons = bosons = W and Z bosons :: Those carry the weak force. The question asks for the strong one.
+C They hold quarks together, and their name comes from the word glue.
+Y Smash two gold nuclei together, and for a moment it is over a trillion degrees hot. The protons and neutrons melt into a soup of quarks and gluons. The whole universe was like that in its first millionths of a second.
+Z composed of quarks and
+F qgp :: When it is hot enough, protons and neutrons melt.
+
+@ 14.14.15B Stars
+N 3 {2+1} u: stars = star
+- 2 {2} :: Two bright ones, A and B, look like one star to the eye. A faint red one goes around them far out.
+- 1 {1} :: To the eye it is one star, but a telescope shows more.
+- 4 {4} :: One too many: A, B and Proxima.
+C Alpha Centauri A and B circle each other. The third one is the closest star to the Sun, and its name means nearest.
+Y A and B are like our Sun and go around each other in 80 years. Proxima Centauri is a small red dwarf far from the two, and at 4.24 light-years it is the closest star of all after the Sun.
+Z how many stars
+F alphacen :: Two stars like the Sun, and a small red one far out.
+
+@ 17.6.17T Asteroids
+W Ceres is the largest body in the belt, but it is made of rock and ice.
+Y Pallas is large and rocky.
+Z Vesta has a metal core, but it is still covered with rock.
+C M stands for metal. A NASA spacecraft with the same name as the asteroid is on its way there.
+Y Psyche is about 220 kilometers across and seems to hold a lot of metal. It may be what was left when collisions knocked the rock off a small planet. The spacecraft was launched in 2023 and should arrive in 2029.
+Z largest M-type asteroid
+
+@ 17.6.17B Quarks
+1 Lightest, about 2 MeV. Up quarks make up protons and neutrons.
+2 Heaviest of the three, about 4,200 MeV, more than four protons.
+3 In the middle, about 95 MeV.
+C The light ones make up ordinary matter. The others go up in steps, from one generation to the next. Which generation does each belong to?
+Y Quarks come in three pairs: up and down, charm and strange, top and bottom. Each pair is heavier than the one before. The heavy ones were found last, because it took larger accelerators to make them.
+Z increasing mass
+F sixquarks :: Three generations, each one heavier than the last.
+
+@ 13.16.6T Electromagnetic spectrum
+W Between gamma rays and X-rays the frequency is about 10^{19} hertz.
+X Between X-rays and ultraviolet it is about 10^{16} hertz.
+Y Between ultraviolet and infrared there is visible light, at about 5 × 10^{14} hertz.
+C Tera- means 10^{12}. The microwaves in your oven are at 2.5 × 10^9 hertz, and visible light is at about 5 × 10^{14}. Where does 10^{12} go?
+Y A terahertz wave is about 0.3 millimeters long, between microwaves and infrared. Such waves pass through clothes and paper, but not through metal or water, so some airport scanners use waves close to them.
+S $\lambda = \frac{c}{f} = \frac{3\times 10^8}{10^{12}} = 3\times 10^{-4}\ \text{m}$
+Z terahertz range
+F thz :: One terahertz lies between microwaves and infrared.
+
+@ 13.16.6B Superconductors
+A electrons = electron
+- protons = proton = neutrons = neutron :: In a metal the nuclei stay in their places. What moves in a current?
+- quarks = quark :: Quarks pair up in mesons. In a superconductor the pairs are made of something much lighter.
+- phonons = photons = phonon = photon :: Phonons are the vibrations that hold the pairs together in many superconductors.
+- positrons = holes = electron and hole = electron and positron :: An electron with a hole is an exciton. A Cooper pair has two particles of the same kind.
+C What carries the current in a metal?
+Y Electrons repel each other, but in a cold crystal one of them can pull the positive ions a little together, and that attracts another. The pair moves without losing energy, so the resistance is zero.
+Z Cooper pairs are pairs of
+F cooper :: The first electron pulls the ions together, and the second one follows.
+
+@ 16.3.11T DNA modification
+A methylation = DNA methylation = methylating
+- acetylation = histone acetylation :: Acetylation is a change of histones, and it usually switches genes on.
+- phosphorylation :: Phosphorylation is a change of proteins, by kinases.
+- mutation = editing = CRISPR :: A mutation changes the letters. This change puts a mark on a letter and leaves the text alone.
+- ubiquitination = glycosylation :: That is a change of proteins.
+C A small group with one carbon and three hydrogens is hung on the DNA.
+Y Bacteria mark their own DNA with methyl groups, and their enzymes cut any DNA that lacks the mark. Mammals use the same mark to keep genes silent, such as those of the second X chromosome in females, the Barr body.
+Z type of DNA modification
+F methyl :: The same letter, with a methyl group as a mark.
+
+@ 16.3.11B Particle physics
+A glueball = glueballs = gluonium = gluonball = glue ball = gluon ball
+- meson = mesons :: A meson has a quark and an antiquark. This one has no quarks at all.
+- baryon = baryons = hadron = hadrons :: A baryon has three quarks. This one has no quarks at all.
+- pomeron = pentaquark = tetraquark :: That is made of quarks or stands for an exchange. The question asks for gluons only.
+- quark-gluon plasma = plasma :: The plasma is a hot soup of quarks and gluons, not a single particle.
+C Take the word glue and add the shape of a small round thing.
+Y Photons carry no electric charge, so they do not stick to each other. Gluons do carry the colour charge, so they attract each other and could form a particle with no quarks. It is hard to tell from a meson, so nobody is sure yet that one has been seen.
+Z composed entirely of gluons
+F glueball :: Gluons attract each other, so they could hold together without any quarks.
+
+@ 14.10.10T Radiation from space
+W Neutrinos pass through the whole Earth. Twelve meters of ground do nothing to them.
+Y Top quarks live for less than a trillionth of a trillionth of a second. They never come down from the sky.
+Z Gravitational waves pass through everything.
+C It rains down on us all the time from space, and thick rock or water can stop much of it.
+Y Fast protons from space hit the air and make showers of particles. About one muon passes through your hand every second. Each would look like a signal in a sensitive detector, and the ground above stops many of them. Laboratories that need even less noise go down into deep mines.
+Z reduce background
+F cosmicrays :: The shower from space is weaker below the ground.
+
+@ 14.10.10B Semiconductors
+A excitons = exciton
+- phonons = phonon :: A phonon is a vibration of the crystal.
+- polarons = polaron :: A polaron is an electron with the dent that it makes in the crystal.
+- Cooper pairs = Cooper pair :: A Cooper pair is two electrons, in a superconductor.
+- plasmons = plasmon :: A plasmon is a wave of many electrons together.
+- positronium = holes = hole :: Positronium is an electron with a positron. Here the partner is a missing electron.
+C The name comes from excited: light lifts an electron and leaves a hole, and the two stay together.
+Y Light lifts an electron and leaves a positive hole behind. The two attract each other and move together, like a very light hydrogen atom. A solar cell has to pull them apart before they fall back together, or it makes no current.
+Z bound electron-hole pairs
+F exciton :: Light lifts an electron, and the hole holds on to it.
+
+@ 17.3.14T Earth's atmosphere
+W Nitrogen is the first, at 78%.
+X Neon is only 18 parts in a million.
+Y Xenon is less than one part in ten million. It is a good detector gas too, but it is far more expensive.
+C Nitrogen, oxygen, and then a noble gas. It is far ahead of carbon dioxide.
+Y Dry air is 78% nitrogen, 21% oxygen and 0.93% argon. Carbon dioxide is only about 0.04%. Nearly all of the argon came from potassium-40 that decayed in rocks. Hit by a particle, liquid argon gives a flash of light: it scintillates.
+Z third-most abundant gas in dry air
+F dryair :: Argon is third, far ahead of carbon dioxide.
+
+@ 17.3.14B Oxidation states
+A +4 = 4+ = 4 = four = plus four = positive four = plus 4 = IV
+- +2 = 2 = 2+ = two :: There are two oxygens. Each of them counts minus 2.
+- -4 = negative four = minus 4 :: That is the total for the oxygens. Hafnium has to balance it.
+- +8 = 8 = +6 = 6 :: Two oxygens at minus 2 make minus 4.
+- 0 = zero :: The whole formula adds up to zero, not the hafnium alone.
+C Oxygen is minus 2. The whole formula adds up to zero.
+Y Two oxygens bring minus 4, so hafnium is plus 4. That fits its place in the periodic table: group 4, below titanium and zirconium, with four electrons to give. Hafnia insulates the tiny switches in computer chips.
+S $x + 2(-2) = 0 \to x = +4$
+Z oxidation state of hafnium
+
+@ 15.3.10T Telescopes
+W Chandra is in space and sees X-rays.
+X Hubble sees visible light, with some ultraviolet and near infrared.
+Z Spitzer saw infrared light. It was switched off in 2020.
+C An array is a group of dishes on the ground. Which of the names tells you that?
+Y The Very Large Array is 27 dishes, each 25 meters wide, on rails in the desert of New Mexico. Together they work like one dish up to 36 kilometers wide. The longer the wave, the larger the telescope has to be to see sharply, and radio waves are long.
+Z sensitive to radio waves
+F telescopes :: Each telescope has its own part of the spectrum.
+
+@ 15.3.10B Molecular orbitals
+A sigma orbital = sigma = σ = sigma orbitals = σ orbital = sigma bonding orbital = sigma bond
+- pi = π = pi orbital = pi bond :: A pi orbital has a node on the axis, with one half above and one below. Turn it by half a turn, and its signs change.
+- delta = δ :: A delta orbital has two nodes along the axis.
+- s orbital = s = p orbital :: Those belong to one atom. The question asks for an orbital of a molecule.
+- bonding = antibonding :: Both kinds can have this symmetry. The question asks for the name of the symmetry.
+C Turn it around the line between the nuclei, and it looks the same. It is the Greek letter for s.
+Y A sigma orbital lies along the line between the two nuclei and looks the same from all sides, like a sausage on a skewer. It is the Greek s, for the same roundness as an s orbital. Every single bond is a sigma bond.
+Z symmetric with respect to the inter-nuclear axis
+F sigmapi :: Sigma lies on the axis. Pi lies above and below it.
+
+@ 15.15.6T Weather
+A condensation nuclei = cloud condensation nuclei = CCN = cloud seeds = condensation nucleus = cloud seed = cloud nuclei = cloud condensation nucleus = condensation nuclei particles
+- dust = salt = smoke = soot = pollen :: Those are examples of them. The question asks for the name of the role they play.
+- droplets = water droplets = rain drops = water vapor = water vapour :: That is what forms on them.
+- aerosols = aerosol = particulates = particulate matter :: That is all fine particles in the air. Only some of them start a cloud.
+- ice nuclei = freezing nuclei :: Those start ice crystals. The general name is for water that condenses.
+C Two words: what water vapour does when it turns into a liquid, and the word for a centre or a seed.
+Y Water vapour does not like to start a drop on its own. On a grain of salt, dust or smoke it can settle at once. Without such grains, air could hold several times as much vapour as normal before a cloud would form.
+Z substrates for cloud formation
+F cloudseed :: Water vapour settles on a grain, and a droplet grows.
+
+@ 15.15.6B Particle physics
+A Higgs boson = Higgs = Higgs particle = the Higgs boson = the Higgs
+~ god particle :: That is a nickname from a book title. The official answers do not accept it. What is its real name?
+- W boson = Z boson = W and Z bosons = W bosons :: Those carry the weak force. They get their own mass from the field that the question means.
+- photon = gluon = graviton :: That particle carries a force. The question asks for the one whose field gives mass.
+- top quark :: The top quark is the heaviest particle of all, but its mass comes from this field too.
+- axion = neutralino :: Those have not been found. This one was, in 2012.
+C It was found at CERN in 2012, and it is named after a Scottish-based physicist who had predicted it in 1964.
+Y A field fills all of space, and particles that feel it more have more mass. Shake the field hard enough, and you get a Higgs boson, with a mass of about 125 GeV. Most of the mass of your body, though, is the energy of the gluons and quarks inside its protons and neutrons.
+Z field is thought to give mass
+
+@ 17.2.18T Vitamins
+W Vitamin A becomes retinal, which your eyes need to see.
+Y Vitamin E protects membranes from oxidation.
+Z Vitamin K is needed for blood to clot.
+C Flavo- comes from the Latin for yellow. Riboflavin is the full name of one of these vitamins.
+Y Vitamin B2 is riboflavin. The body turns it into FAD and FMN, which carry electrons for flavoproteins. FAD becomes FADH_2 in the citric acid cycle, so without B2 cells cannot get their energy.
+Z flavoproteins
+
+@ 17.2.18B Hydrogen production
+A hydrogen = H_{2} = H2 = hydrogen gas = dihydrogen = molecular hydrogen
+- oxygen = O2 :: Count the oxygens: CO and H_2O have two, and both are in CO_2.
+- nitrogen = N2 :: There is no nitrogen on the left side.
+- methane = CH4 = methanol :: That is not diatomic. The answer has two equal atoms.
+- hydrogen peroxide = H2O2 = water = H2O :: Water is used up here. What is left of it when its oxygen is gone?
+C CO + H_2O makes CO_2 and what else? Count what is left over.
+Y Carbon monoxide takes the oxygen away from water, and hydrogen is left. Most of the hydrogen that industry uses is made from natural gas, and this reaction is the last step of it.
+S $\text{CO} + \text{H}_2\text{O} \to \text{CO}_2 + \text{H}_2$
+Z what diatomic molecule
+F watergas :: The oxygen moves from water to carbon monoxide.

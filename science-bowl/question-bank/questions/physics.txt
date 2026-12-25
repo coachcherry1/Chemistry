@@ -535,3 +535,527 @@ F beats :: Two notes a little apart: the loudness pulses at the difference of th
 C Geosynchronous is not the same word as geostationary. Which one stays above a single point?
 Y Geosynchronous means only that the period matches one turn of Earth, one sidereal day (23 hours 56 minutes). A geostationary orbit is the special case that also stays above one point.
 Z satellites in geosynchronous orbits
+
+@ 15.14.21T Semiconductors
+W A transistor needs three layers, such as n-p-n, and so it has two junctions.
+X A junction does store a little charge, but a capacitor should block a steady current. A junction lets it through one way.
+Y An inductor is a coil of wire. A junction has no coil.
+C Current can cross the junction from p to n easily, but hardly at all the other way. Which part is a one-way street?
+Y On the p side the current is carried by holes and on the n side by electrons. Push both toward the junction and they meet, so current flows. Pull them apart and nothing is left to carry it. A part that conducts in one direction only is a diode.
+Z p-n junction, by itself
+F diode :: Pushed together, the charges meet and current flows. Pulled apart, the middle is empty.
+
+@ 15.14.21B Dielectrics
+1 Largest, about 33. Methanol is a polar liquid, and its molecules can turn to line up with the field.
+2 Smallest, about 1.0006. A gas is mostly empty space, so it is almost the same as a vacuum.
+3 In the middle, about 4. Sulfur is packed close, but its molecules are nonpolar and cannot turn in a solid.
+C The constant is large when molecules can turn toward the field. Which is mostly empty space? Which has polar molecules that are free to turn?
+Y A dielectric weakens the field inside a capacitor because its charges shift or its molecules turn. A vacuum counts as 1. A thin gas hardly differs from that, and a polar liquid is far above it.
+Z increasing dielectric constant
+
+@ 14.9.10T Light in crystals
+A polarization = polarisation = polarization of light = its polarization = polarization direction
+- frequency = wavelength = color = colour = energy :: An index that changes with the colour is called dispersion. It is how a prism makes a rainbow.
+- speed = velocity :: The speed is what the index tells you. The question asks what the speed depends on.
+- intensity = amplitude = brightness :: In ordinary light the brightness does not change the index.
+- phase :: The phase does not change the index. The two beams do end up out of phase, but that is a result.
+C A calcite crystal shows two images of a line of print. Turn a pair of polarized sunglasses in front of it, and each image vanishes in turn.
+Y In calcite the atoms are arranged differently in different directions. So light whose electric field points one way travels at one speed, and light whose field points the other way travels at another. One ray enters and two come out.
+Z index of refraction is dependent on
+F birefringence :: One ray goes in and two come out, each with its own polarization.
+
+@ 14.9.10B Conservation of momentum
+W Linear momentum and angular momentum are two different quantities. One never turns into the other.
+X The asteroid's velocity now changes direction all the way around its orbit, so its own momentum is not conserved.
+Y Friction would take away energy. Momentum still has to go somewhere.
+C Two skaters grab each other's hands. They swing around, and what else do the two of them do together?
+Y Momentum is conserved for the planet and the asteroid together. The planet gets the asteroid's momentum through gravity, so the whole pair drifts a little faster. The planet is so heavy that nobody notices.
+Z where the linear momentum of the asteroid went
+
+@ 14.13.11T Kinetic theory
+A one = 1 = first = first power = 1st = the first power = power of one = power of 1
+- 2 = two = second = squared :: The kinetic energy goes with the square of the speed, but with the temperature it is a simple proportion.
+- 1/2 = one half = half = 0.5 = square root :: That is the speed: it goes with the square root of the temperature. The energy goes with the temperature itself.
+- 4 = four = fourth :: The fourth power is for the radiation of a hot surface.
+- 0 = zero :: That would mean that heating a gas gives its molecules no more energy.
+C Double the temperature in kelvins, and the average kinetic energy doubles. What power is that?
+Y Temperature is a measure of the average kinetic energy of the particles. The two go up in step, whatever the gas is.
+S $\overline{\text{KE}} = \frac{3}{2}kT$
+Z average translational kinetic energy
+
+@ 14.13.11B Standing waves
+N 141 {Math.sqrt(200/(0.125/0.08))/0.08} round u: Hz = hertz
+- 71 {Math.sqrt(200/(0.125/0.08))/(2*0.08)} :: That is the first mode, the fundamental. The second mode has twice that frequency.
+- 11 {Math.sqrt(200/(0.125/0.08))} :: That is the speed of the wave, 11.3 meters per second. Divide it by the wavelength.
+- 283 {2*Math.sqrt(200/(0.125/0.08))/0.08} :: You doubled once too often. In the second mode exactly one wavelength fits on the string.
+- 500 {Math.sqrt(200/0.125)/0.08} :: The formula needs the mass of each meter of string, 0.125/0.08, not the mass itself.
+C First find the speed of the wave: the square root of the tension divided by the mass per meter. In the second mode one whole wavelength fits on the string.
+Y The speed comes from the tension and from the mass of each meter. In the second mode the string swings in two halves, so one wavelength is exactly the length of the string.
+S $\mu = \frac{0.125\ \text{kg}}{0.08\ \text{m}} = 1.56\ \text{kg/m}$
+S $v = \sqrt{\frac{200}{1.56}} = 11.3\ \text{m/s}$
+S $f_2 = \frac{v}{L} = \frac{11.3}{0.08} = 141\ \text{Hz}$
+Z second mode of a fixed string
+F modes2 :: In the second mode the string holds one whole wavelength.
+
+@ 15.10.9T Electromagnetic induction
+W Gauss's law ties an electric field to the charge that makes it. Here there is no charge.
+X Gauss's law for magnetism says that magnetic field lines never begin or end. It says nothing about a voltage.
+Z Ampere's law finds the magnetic field that a current makes. Here the field is given, and you need the voltage it makes.
+C A magnet moving in a coil lights a lamp. Whose discovery was that?
+Y A changing magnetic field drives a current around a loop. Faraday's law says that the EMF (the voltage around the loop) equals how fast the magnetic flux through it changes. Every generator works this way.
+S $\text{EMF} = -\frac{d\Phi_B}{dt}$
+Z time-varying magnetic field
+F faraday :: The field through the loop changes, and a voltage appears around it.
+
+@ 15.10.9B Photons
+W A million electron-volts is a gamma ray.
+X Ten thousand electron-volts is an X-ray, the kind that goes through skin.
+Y A hundred electron-volts is far in the ultraviolet. It would tear electrons off nearly any atom.
+C Red light just misses knocking an electron out of most metals. That takes a few electron-volts.
+Y Visible light runs from about 1.8 electron-volts (red) to 3.1 (violet). Chemical bonds hold with a few electron-volts too. That is why light can set off chemistry in your eye.
+S $E = \frac{1240\ \text{eV}\cdot\text{nm}}{500\ \text{nm}} = 2.5\ \text{eV}$
+Z photon of visible light
+F spectrum :: Visible light is a narrow band near 2 or 3 electron-volts.
+
+@ 16.9.14T Light in the sky
+X Inverse square is how light from a lamp weakens with distance.
+Y With a positive power, long waves would scatter more, and the sky would be red.
+Z Turn the sign around. Blue has the shorter waves, and blue is scattered more.
+C The sky is blue, so short waves scatter much more than long ones. Is the power positive or negative?
+Y Air molecules scatter light in proportion to one over the fourth power of its wavelength. Blue light has waves about two thirds as long as red, so it scatters about five times as much.
+S $\left(\frac{650}{450}\right)^4 = 4.4$
+Z proportional to what power of wavelength
+F rayleigh :: Blue light scatters far more than red, so the sky is blue.
+
+@ 16.9.14B Nuclear binding energy
+A hydrogen-1 = H-1 = protium = 1H = hydrogen 1 = H 1 = ordinary hydrogen = a proton = proton
+? hydrogen = H :: The element is right. A nuclide needs its mass number too. Which hydrogen?
+- deuterium = hydrogen-2 = H-2 = heavy hydrogen :: Deuterium is low, about 1.1 MeV for each nucleon, but one nuclide has none at all.
+- tritium = hydrogen-3 = H-3 :: Tritium has about 2.8 MeV for each nucleon. One nuclide has none at all.
+- helium-4 = He-4 = helium = helium-3 = He-3 :: Helium-4 is unusually tightly bound for its size.
+- iron-56 = iron = nickel-62 = nickel = Fe-56 = Ni-62 :: Those are at the other end: they are the most tightly bound of all.
+C Binding energy is what holds nucleons to each other. Which nucleus has only one?
+Y The nucleus of hydrogen-1 is a single proton. There is nothing to bind it to, so its binding energy is zero.
+Z lowest average nuclear binding energy
+F bindcurve :: The curve starts at zero, with a single proton, and peaks near iron.
+
+@ 13.3.9T Density
+1 Specific gravity has no units. It is a density divided by the density of water, so the units cancel.
+2 Mass and volume are never negative, so their ratio cannot be either.
+3 Aluminum is 2.7 times as dense as water, so its specific gravity is 2.7.
+C Specific gravity is a density divided by the density of water. What happens to the units?
+Y It only compares: how many times as dense as water? It is above 1 for things that sink and below 1 for things that float, but never below 0.
+Z specific gravity
+
+@ 13.3.9B Work
+N 300 {200*3*Math.cos(Math.PI/3)} u: J = joules = joule = newton-meters = N m
+- 600 {200*3} :: That counts the whole force. Only the part that points along the motion does work.
+- 520 {200*3*Math.sin(Math.PI/3)} :: You used the sine. The angle is measured from the horizontal, so the horizontal part is the cosine.
+- 100 {200*Math.cos(Math.PI/3)} :: That is the horizontal part of the force, in newtons. Multiply it by the distance.
+C Only the part of the force along the motion does work. How much of 200 newtons points horizontally?
+Y The horizontal part of the force is 200 × cos 60° = 100 newtons. The vertical part only presses the box against the floor or lifts it a little.
+S $W = Fd\cos\theta = (200\ \text{N})(3\ \text{m})\cos 60^\circ = 300\ \text{J}$
+Z angle of 60 degrees to the horizontal
+F workangle :: Only the horizontal part of the force does work.
+
+@ 13.1.6T Free fall
+N 19.6 {9.8*2} u: m/s = meters per second = meter per second
+- 98 {5*9.8*2} :: You multiplied by the mass. Without air, all masses fall alike. That product is the momentum.
+- 9.8 {9.8} :: That is the speed after 1 second.
+- 39.2 {9.8*4} :: You squared the time. Time is squared in the distance, not in the speed.
+~ 20 {10*2} :: You used 10 for g. Science Bowl uses 9.8 when the numbers in a problem do not say otherwise.
+C Each second of falling adds 9.8 meters per second, whatever the mass is.
+Y The mass is there to distract you. Gravity pulls harder on a heavier mass, but that mass is also harder to speed up, and the two cancel.
+S $v = gt = (9.8\ \text{m/s}^2)(2\ \text{s}) = 19.6\ \text{m/s}$
+Z dropped from rest
+
+@ 13.1.6B Thermal expansion
+N 0.096 {1200*1e-5*(5+3)} u: m = meters = meter
+- 0.024 {1200*1e-5*(5-3)} :: From minus 3 to 5 is 8 degrees, not 2.
+- 0.012 {1200*1e-5} :: That is the growth for one degree. The temperature rises by 8.
+- 0.06 {1200*1e-5*5} :: The temperature starts at minus 3, not at 0.
+- 96 {1200*1e-5*8*1000} :: That is in millimeters. The question asks for meters.
+C From minus 3 to 5 is how many degrees? Each degree adds one hundred-thousandth of the length.
+Y The growth is the length times the coefficient times the change in temperature. Almost 10 centimeters is a lot for a bridge, so it is built with gaps that can close.
+S $\Delta L = (1200\ \text{m})(10^{-5})(8) = 0.096\ \text{m}$
+Z how much will a 1200-meter bridge expand
+
+@ 15.9.20T Friction
+N 1.7 {Math.tan(Math.PI/3)} round 1 w: root 3 = square root of 3
+- 0.9 {Math.sin(Math.PI/3)} :: That is the sine. The normal force shrinks too as the plank tilts, so divide by the cosine.
+- 0.5 {Math.cos(Math.PI/3)} :: That is the cosine: the part of the weight that presses on the plank. Divide the sine by it.
+- 0.6 {1/Math.tan(Math.PI/3)} :: You turned the fraction over. It is the force down the slope divided by the normal force.
+C At the moment it slips, friction equals the pull down the slope. Divide that by the normal force: the mass cancels.
+Y Down the slope the weight pulls with mg sin 60°. The normal force is mg cos 60°. Their ratio is the tangent of the angle, and the mass drops out.
+S $\mu_s = \frac{mg\sin 60^\circ}{mg\cos 60^\circ} = \tan 60^\circ = 1.7$
+Z reaches a 60-degree incline
+F ramp :: Friction holds until the pull down the ramp is larger than it can match.
+
+@ 15.9.20B Hydrogen energy levels
+N 1/8 {(1/9)/(1-1/9)} also: 0.125
+- 1/9 {1/9} :: That compares with the full ionization energy. To reach n = 3 takes only 8/9 of that.
+- 8 {(1-1/9)/(1/9)} :: You turned the fraction over. Pulling the electron off from n = 3 is the smaller of the two.
+- 1/3 {1/3} :: The energy goes with one over n squared, not with one over n.
+C Energies go as one over n squared. From n = 3 the electron still needs 1/9 to escape. How much did it need to get there from n = 1?
+Y Count in units of 13.6 electron-volts. The electron in n = 3 is 1/9 below freedom. It started a full 1 below, so it climbed 8/9 to get there.
+S $\frac{1/9}{1 - 1/9} = \frac{1/9}{8/9} = \frac{1}{8}$
+Z eject an electron from the n = 3 state
+F hsteps :: Most of the climb is over by n = 3. Only one ninth is left.
+
+@ 16.9.2T Standing waves
+1 150 is a harmonic of the closed pipe (3 × 50). The open pipe has 100, 200, 300 and so on.
+2 250 is 5 × 50, a harmonic of the closed pipe only.
+3 350 is 7 × 50, a harmonic of the closed pipe only.
+C Opening the other end doubles the fundamental, to 100 hertz. Which of these is a multiple of 100?
+Y A pipe closed at one end holds a quarter of a wavelength and has only odd harmonics: 50, 150, 250. Open at both ends, it holds half a wavelength. The fundamental is then 100, and all its multiples sound. The two lists never meet.
+Z both ends of the organ pipe were opened
+F pipes2 :: Closed at one end: odd multiples of 50. Open at both: all multiples of 100.
+
+@ 16.9.2B Pressure
+W Air can hold up much more than a meter of water.
+X Air pressure can hold up about twice that much.
+Z No pump can do that from the top. Once there is a vacuum above the water, there is nothing left to pull with.
+C A pump does not pull. The air presses on the pool and pushes the water up. How tall a column can one atmosphere hold?
+Y The best a vacuum can do is to take away all the air in the tube. Then the atmosphere pushes the water up until the weight of the column matches it, at about 10 meters. Deep wells have their pump at the bottom, where it can push.
+S $h = \frac{P}{\rho g} = \frac{101\,000}{(1000)(9.8)} = 10.3\ \text{m}$
+Z connects a vacuum pump to a long tube
+F suction :: The atmosphere pushes the water up. It can hold about 10 meters.
+
+@ 14.14.4T Circuits
+A one = 1 = 1 time = one time = factor of one = factor of 1 = it stays the same = same = no change = unchanged = stays the same
+- two = 2 = double = doubled :: The other bulb does not take over the lost current. The battery gives less.
+- 1/2 = one half = half = 0.5 :: Each bulb has its own path to the battery. Losing one path does not change the other.
+- 4 = four :: In series, taking one bulb out would give the other twice the current and four times the power. These are in parallel.
+- 0 = zero = it goes out :: That is what happens in series. In parallel each bulb has its own loop.
+C In a house, does the lamp get brighter when you switch off the television?
+Y In parallel each bulb is connected straight across the source, so it always has the full voltage. The brightness stays the same, and the total current drops by half.
+Z connected in parallel
+F parallel2 :: Each bulb has its own path to the battery.
+
+@ 14.14.4B Rotation
+N 20 {200/(0.5*100*1**2)*5} u: rad/s = radians per second = radian per second = rad per s
+- 10 {200/(100*1**2)*5} :: That is for a hoop. A solid disk has only half as much inertia: one half times m r squared.
+- 4 {200/(0.5*100*1**2)} :: That is the angular acceleration. Multiply it by the 5 seconds.
+- 25 {200/(0.4*100*1**2)*5} :: That uses two fifths, which is for a solid sphere. For a disk it is one half.
+C Find the moment of inertia of the disk first. Then torque divided by it gives the angular acceleration.
+Y Torque is to rotation what force is to motion. The moment of inertia takes the place of the mass. For a solid disk it is one half of m r squared.
+S $I = \frac{1}{2}mr^2 = \frac{1}{2}(100)(1)^2 = 50$
+S $\alpha = \frac{\tau}{I} = \frac{200}{50} = 4\ \text{rad/s}^2$
+S $\omega = \alpha t = (4)(5) = 20\ \text{rad/s}$
+Z solid disk of radius one meter
+
+@ 15.2.20T Gravity
+W The force is what drops as one over radius squared outside. The potential drops as one over the radius. Inside, it is not constant.
+X Inside a uniform body the force grows in step with the radius. The potential adds up that force, so it grows with the square.
+Z It is constant only where there is no force, as in a hollow shell.
+C The potential adds up the force along the way. Inside, the force grows in step with r. What do you get when you add that up?
+Y Inside a uniform sphere only the mass below you pulls, so the force grows in step with r, and the potential with r squared. Outside, the whole mass pulls as if it were at the centre, and the potential goes as one over r.
+S $\int r\,dr = \frac{r^2}{2}$
+Z gravitational potential for a uniform spherical body
+F gravpot :: Curved like a bowl inside the body, and like 1/r outside.
+
+@ 15.2.20B Conductivity
+1 Highest. In a metal, cold atoms shake less, so the electrons bump into them less.
+2 In the middle. Hot copper still conducts very well, only less than cold copper.
+3 Lowest by far. Germanium is a semiconductor, and at the freezing point of water few of its electrons are free.
+C First separate the metal from the semiconductor. Then ask what heat does to a metal.
+Y Copper has about one free electron for each atom. Germanium has about one for each billion atoms. Heat makes a metal conduct less, because its atoms shake more. It makes a semiconductor conduct more, because it frees electrons.
+Z increasing electrical conductivity
+
+@ 13.16.21T Particle physics
+A mesons = meson
+- baryons = baryon :: Baryons are made of three quarks, like the proton and the neutron.
+- hadrons = hadron :: Hadron covers everything made of quarks. The question asks for the kind with one quark and one antiquark.
+- leptons = lepton :: Leptons, such as the electron, are not made of quarks at all.
+- bosons = boson :: They do behave as bosons, but that name is about their spin. The question asks for the kind made of a quark and an antiquark.
+- fermions = fermion :: Fermions have half-integer spin. A quark and an antiquark together have a whole-number spin.
+C The word comes from the Greek for middle. The first ones found had a mass between an electron and a proton.
+Y Particles built from quarks are called hadrons. Three quarks make a baryon, and a quark with an antiquark makes a meson. Mesons do not last: a charged pion lives for about 26 billionths of a second.
+Z a quark and an anti-quark
+F hadrons :: Three quarks make a baryon. A quark and an antiquark make a meson.
+
+@ 13.16.21B Rotation
+N 63 {0.4*5*3**2+5*3**2} u: kg m^2 = kilogram meters squared = kg m2 = kg*m^2
+- 18 {0.4*5*3**2} :: That is about an axis through the centre. This axis touches the surface, so add m times d squared.
+- 45 {5*3**2} :: That is only the part you add for moving the axis. Add the moment about the centre too.
+- 67.5 {0.5*5*3**2+5*3**2} :: You used one half, which is for a disk. For a solid sphere it is two fifths.
+- 75 {(2/3)*5*3**2+5*3**2} :: You used two thirds, which is for a hollow sphere. For a solid one it is two fifths.
+C Start with the axis through the centre. Then move it out by one radius, with the parallel axis theorem.
+Y Through the centre a solid sphere has two fifths of m r squared. Moving the axis by a distance d adds m d squared. A tangent is one radius away.
+S $I = \frac{2}{5}mr^2 + mr^2 = \frac{7}{5}(5)(3)^2 = 63\ \text{kg}\cdot\text{m}^2$
+Z tangent to its surface
+F tangentaxis :: The axis touches the surface, one radius from the centre.
+
+@ 14.8.15T Weight
+N 1.96 {9.8*4/20} also: 49/25 = 1 24/25 u: m/s^2 = meters per second squared = m/s2 = m/s/s = meter per second squared
+~ 2 {10*4/20} :: You used 10 for g. Science Bowl uses 9.8 when the numbers in a problem do not say otherwise.
+- 0.2 {4/20} :: That is how many times Earth's gravity it is. Multiply it by 9.8.
+- 49 {9.8*20/4} :: You turned the fraction over. The backpack weighs less there, so g is smaller.
+- 2.45 {9.8/4} :: Divide the two weights by each other: 4 out of 20 is one fifth, not one fourth.
+C The mass stays the same, so weight and g shrink together. What fraction is 4 of 20?
+Y The backpack has the same mass everywhere. Its weight there is one fifth of its weight here, so g is one fifth of 9.8.
+S $g = 9.8\times\frac{4}{20} = 1.96\ \text{m/s}^2$
+Z only 4 newtons on a certain asteroid
+
+@ 14.8.15B Escape velocity
+N 33.6 {11.2*Math.sqrt(90/10)} u: km/s = kilometers per second = kilometer per second
+- 100.8 {11.2*90/10} :: You forgot the square root. The ratio 90 to 10 is 9, and its square root is 3.
+- 11.2 {11.2*Math.sqrt(1)} :: That is the escape velocity of Earth. The mass of Saturn counts for more than its size.
+- 106 {11.2*Math.sqrt(90)} :: You left out the diameter. A larger planet's surface is farther from the centre, so escape is easier.
+- 10.6 {11.2*Math.sqrt(90/100)} :: You divided by the radius squared. That is for the surface gravity. Escape velocity uses the radius itself.
+C Escape velocity goes as the square root of mass divided by radius. What is 90 divided by 10?
+Y Kinetic energy has to match the depth of the well, which goes as mass over radius. Saturn has 90 times the mass and 10 times the radius, so 9 times the depth and 3 times the speed.
+S $v = \sqrt{\frac{2GM}{R}}$
+S $v = 11.2\times\sqrt{\frac{90}{10}} = 33.6\ \text{km/s}$
+Z escape velocity
+
+@ 14.9.6T Particle physics
+A quark = quarks = anti-quark = antiquark = anti-quarks = antiquarks
+- lepton = leptons = neutrino = neutrinos :: Leptons come in six flavors too, but theirs are electron, muon, tau and three neutrinos.
+- gluon = gluons :: Gluons hold these particles together. They carry colour, not flavor.
+- hadron = hadrons = baryon = baryons = meson = mesons :: Hadrons are built from the particles that have these flavors.
+- boson = bosons :: Bosons carry forces. These flavors belong to a particle of matter.
+C Up, down and strange belong to the same list. Protons are made of them.
+Y There are six flavors: up, down, charm, strange, top and bottom. The last two were at first also called truth and beauty. The top is the heaviest, about as heavy as an atom of gold.
+Z flavors of what type of particle
+F sixquarks :: The six flavors. Truth and beauty are old names for top and bottom.
+
+@ 14.9.6B Circuits
+N 2 {8/(2+1/(1/1+1/2))*(1/(1/1+1/2))/1} u: A = amperes = amps = amp = ampere
+- 3 {8/(2+1/(1/1+1/2))} :: That is the total current from the battery. It splits between the two resistors.
+- 1 {8/(2+1/(1/1+1/2))*(1/(1/1+1/2))/2} :: That is the current in the 2-ohm resistor. The easier path gets more.
+- 8 {8/1} :: That leaves out the resistance inside the battery, which uses up most of the 8 volts.
+- 8/3 {8/3} :: That adds two of the resistances. Combine the parallel pair first: it makes 2/3 of an ohm.
+C Combine the pair first, and then add the 2 ohms inside the battery. That gives the total current. How does it split?
+Y The pair makes 2/3 ohm, and with the battery's own 2 ohms that is 8/3 ohms. So 3 amperes flow. The 1-ohm path is twice as easy as the 2-ohm path, so it gets 2 of the 3.
+S $R = \frac{1}{\frac{1}{1}+\frac{1}{2}} + 2 = \frac{8}{3}\ \Omega$
+S $I = \frac{8}{8/3} = 3\ \text{A}$
+S $I_1 = \frac{2}{3}\times 3 = 2\ \text{A}$
+Z internal resistance of 2 ohms
+F internal :: Three amperes leave the battery: 2 through 1 Ω and 1 through 2 Ω.
+
+@ 15.15.4T Photons and matter
+A pair production = electron-positron pair production = pair creation = electron positron pair production = electron-positron pair creation
+- photoelectric effect = photoelectric absorption = photoelectric :: The photoelectric effect wins at low energies. The question asks about very high ones.
+- annihilation = pair annihilation :: Annihilation is the reverse: an electron and a positron meet and turn into photons.
+- fission = photofission = photodisintegration :: A photon can break up a nucleus, but that is rare. The usual process at high energy makes matter out of light.
+- fluorescence = Rayleigh scattering = Raman scattering :: Those happen with photons of low energy.
+C The photon vanishes, and matter and antimatter appear in its place.
+Y Above 1.022 MeV a photon has enough energy to make an electron and a positron, each with a rest energy of 0.511 MeV. It happens near a nucleus, which takes up some of the momentum.
+S $E = 2mc^2 = 2(0.511) = 1.022\ \text{MeV}$
+Z sufficiently high in energy
+F pairprod :: Near a nucleus the photon becomes an electron and a positron.
+
+@ 15.15.4B Standing waves
+N 8/3 {4*2/3} also: 2 2/3 u: m = meters = meter
+- 8 {4*2} :: That is the fundamental: a quarter of a wavelength in the tube. The first overtone is the next one up.
+- 4 {2*2} :: That is the fundamental of a tube open at both ends. This one is closed at one end.
+- 2 {2*2/2} :: That is for a tube open at both ends. A tube with one closed end skips the even harmonics.
+- 8/5 {4*2/5} :: That is the second overtone, with five quarters of a wavelength. The first has three.
+C The closed end is a node and the open end is not. How many quarter waves fit: 1, then what?
+Y With one end closed, the tube holds an odd number of quarter waves: 1, 3, 5. The first overtone has three, so three quarters of the wavelength is 2 meters.
+S $L = \frac{3\lambda}{4} \to \lambda = \frac{4(2)}{3} = \frac{8}{3}\ \text{m}$
+Z first overtone
+F overtone :: Three quarter waves fit in the tube.
+
+@ 14.12.9T Nuclear decay
+W There is no such type. The two are separate events, one just after the other.
+Y Many alpha emitters send out no gamma ray at all, or only now and then.
+Z An alpha particle, a helium nucleus, is stable. It does not decay.
+C A gamma ray carries away energy that a nucleus has left over. Which nucleus had energy left over?
+Y Sometimes the alpha particle leaves with a little less energy than it could have had. The radon nucleus keeps the rest and is excited. A moment later it settles down and gives off that energy as a gamma ray.
+Z it emits an alpha particle as well as a gamma ray
+F alphagamma :: The alpha particle leaves first. The excited radon then settles and sends out a gamma ray.
+
+@ 14.12.9B Oscillations
+N 11.25 {5*1.5**2} also: 45/4 = 11 1/4 u: N/m = newtons per meter = newton per meter
+- 7.5 {5*1.5} :: You forgot to square the 1.5. The spring constant is m times omega squared.
+- 2.25 {1.5**2} :: That is omega squared. Multiply it by the mass.
+- 0.45 {1.5**2/5} :: You divided by the mass. Omega squared is k over m, so k is m times it.
+C The number in front of t is the angular frequency. How is it related to k and m?
+Y In cos(ωt) the number in front of t is ω, so ω is 1.5 radians per second. For a mass on a spring, ω squared is k divided by m.
+S $\omega = \sqrt{\frac{k}{m}} \to k = m\omega^2 = (5)(1.5)^2 = 11.25\ \text{N/m}$
+Z cosine of 1.5t
+
+@ 16.3.7T Gas laws
+N 0 {22.4*0/273} u: L = liters = liter
+- 22.4 {22.4} :: That is its volume at STP, at 273 kelvins. Cool it at the same pressure and it shrinks.
+C In an ideal gas the volume goes in step with the kelvins. How many kelvins are left?
+Y Charles's law is a straight line through zero: no kelvins, no volume. That is only in the model, whose particles have no size. A real gas turns liquid long before.
+S $V = \frac{nRT}{P} = 0$
+Z reduced to 0 kelvins
+F charles0 :: The line for an ideal gas goes straight to zero.
+
+@ 16.3.7B Antimatter
+1 In an electric field they are pushed in opposite directions, because their charges are opposite.
+2 They have the same mass, so gravity acts on them in the same way.
+3 Two electrons repel each other. A positron and an electron destroy each other and leave gamma rays.
+C A positron has the same mass as an electron and the opposite charge. Which of these depends only on mass?
+Y The positron is the electron's antiparticle. Everything about its charge is reversed, and its mass is the same. In 2023 an experiment at CERN showed that antihydrogen falls down, like ordinary matter.
+Z same for a positron and an electron
+F positron :: The same mass and the opposite charge.
+
+@ 17.7.10T Refraction
+X The frequency stays the same. Each crest that arrives at the border has to go on into the new medium.
+Y The amplitude does drop, because some of the wave is reflected, but that does not bend it.
+Z The polarization decides how much is reflected. It does not cause the bending.
+C A car rolls from the road into sand at an angle. One wheel gets there first. What happens to that wheel?
+Y One side of the wave reaches the new medium first and changes speed, while the other side is still going at the old speed. So the wave turns. The frequency stays the same, and the wavelength changes with the speed.
+Z responsible for causing refraction
+F refract :: One side slows down first, so the whole wave turns.
+
+@ 17.7.10B Oscillations
+1 A spring pulls back in proportion to the stretch. That is the definition of simple harmonic motion.
+2 For small angles the pull back is nearly in proportion to the angle, so it counts too.
+3 A falling mass never comes back. The force on it is always the same, and it always points down.
+C Look for a force that pulls back toward the middle and grows in step with the distance.
+Y Simple harmonic motion needs a restoring force that is proportional to the displacement, F = −kx. A spring has it, and so does a pendulum with a small swing. Free fall has a constant force and no middle to return to.
+Z simple harmonic motion
+
+@ 17.2.14T Gravity
+W Gravity follows the inverse square of the distance, but the distance here is from the centre of the Sun, and it has not changed.
+X The size of the Sun is not in the formula. Only its mass and the distance to its centre are.
+Z Nothing about the pull on Earth has changed, so the orbit does not grow.
+C Newton's law uses two masses and the distance between their centres. Which of those has changed?
+Y Outside a sphere, gravity acts as if all the mass were at the centre. The mass is the same and the distance is the same, so Earth's orbit is the same. Even a black hole of one solar mass would not pull Earth in.
+S $F = \frac{GMm}{d^2}$
+Z same mass but one-half its current radius
+F halfsun :: The same mass at the same distance gives the same pull.
+
+@ 17.2.14B Radiation
+A fourth power = 4 = four = fourth = 4th = 4th power = power of four = power of 4 = to the fourth = to the fourth power
+- 2 = two = second = squared = square :: The square is for distance: light spreads out as one over the distance squared. Temperature counts for much more.
+- 1 = one = first :: Doubling the kelvins does far more than double the light.
+- 3 = three = third = cubed :: Close, but one more. Doubling the kelvins gives 16 times the light.
+- -1 = negative one = inverse :: That is Wien's law, for the wavelength of the peak. The question asks for the total.
+C It is the Stefan-Boltzmann law. Doubling the temperature gives 16 times as much.
+Y A hot surface gives off energy in proportion to T to the fourth power. A star at twice the temperature of the Sun sends out 16 times as much from each square meter.
+S $I = \sigma T^4$
+S $2^4 = 16$
+Z proportional to what power of the absolute temperature
+
+@ 14.11.13T Fluids
+A 16P = 16 P = 16 = sixteen = 16 times P = 16 times = sixteen P = 16 times as much = 16*P
+- 2P = 2 P = 2 = two P = two :: Halving the radius does much more than that. The flow goes with the fourth power of the radius.
+- 4P = 4 P = 4 = four P = four :: Four is for the area. The flow also slows because more of the blood is near the wall.
+- 8P = 8 P = 8 = eight P = eight :: That is two cubed. The radius counts to the fourth power.
+- P/16 = 1/16 P = P/2 = 1/2 P :: A narrower artery needs more pressure, not less.
+C The law of Poiseuille has the radius to the fourth power. What is 2 to the fourth?
+Y For the same flow, the pressure goes as one over the radius to the fourth power. Half the radius takes 16 times the pressure. That is why even a little plaque in an artery makes the heart work much harder.
+S $\Delta P = \frac{8\mu LQ}{\pi r^4}$
+S $\left(\frac{1}{1/2}\right)^4 = 16$
+Z half of its original radius
+F artery :: Half the radius takes 16 times the pressure for the same flow.
+
+@ 14.11.13B Diffraction
+1 Longer waves spread more, so the pattern gets wider.
+2 A wider slit spreads the light less, so the maxima move closer together.
+3 The light goes on spreading, so the pattern is larger on a screen that is farther away.
+C Narrow openings spread waves the most. Which of the changes makes the slit look smaller to the wave?
+Y The spacing is the wavelength times the distance to the screen, divided by the width of the slit. The two on top make it larger, and the one below makes it smaller.
+S $\Delta y = \frac{\lambda L}{a}$
+Z increase the distance between intensity maxima
+F slit :: The narrower the slit, the wider the pattern.
+
+@ 17.14.13T Floating
+1 Water has a density of 1 g/cm^3, far less than mercury's 13.6.
+2 Iron has a density of 7.9 g/cm^3. It floats like a cork, with more than 40% above the surface.
+3 Gold has a density of 19.3 g/cm^3, so it sinks. It also dissolves in mercury.
+C Mercury has a density of 13.6 grams per cubic centimeter. Which of these is less dense than that?
+Y A thing floats in a liquid that is denser than it is. Of the common metals only a few beat mercury: gold, tungsten, platinum and uranium sink in it. Iron and lead float.
+Z float in mercury
+F mercury :: Whatever is less dense than 13.6 g/cm³ floats.
+
+@ 17.14.13B Magnetic force
+1 The magnetic force is charge times speed times field. With no speed there is no force.
+2 A moving charge feels a sideways force, unless it moves exactly along the field.
+3 A current is many moving charges, so the wire is pushed. Electric motors use this.
+C The force on a charge is q times v times B. Which of these has no v?
+Y A magnetic field acts only on charge that moves. An electric field acts on all charge, moving or not. A field that changes in time would make an electric field and push even a charge at rest, which is why the question says that it does not vary.
+S $F = qvB\sin\theta$
+Z net magnetic force
+
+@ 16.10.1T Mechanics of arches
+A catenary = inverted catenary = hyperbolic cosine = cosh = upside down catenary = upside-down catenary = catenary curve = catenoid
+- parabola = parabolic = inverted parabola :: A parabola is close. It is right for a bridge deck that hangs from cables, where the load is spread evenly along the horizontal.
+- semicircle = circle = circular = circular arc = half circle :: Roman arches are half circles, but they need thick walls beside them to hold them in.
+- ellipse = hyperbola = cycloid :: That curve does not follow the line of the forces. Think of a hanging chain.
+C Hang a chain from two hooks, and then turn its shape upside down.
+Y A hanging chain takes the shape in which every link is only pulled. Turn it over, and every stone of an arch is only pushed, along the arch. Stone is strong when it is pushed and weak when it is bent. The word comes from the Latin for chain.
+S $y = a\cosh\left(\frac{x}{a}\right)$
+Z supported only by its own strength
+F catenary :: Turn a hanging chain upside down and you have the strongest arch.
+
+@ 16.10.1B Resistors
+N 1/2 {1/(1/(1-1/2))} also: 0.5 u: ohm = ohms = Ω
+- 2 {1/(1-1/2)} :: That is the sum of one over each resistance. Turn it over to get the resistance.
+- 1 {1} :: That is the first resistor alone. More paths beside it make it easier for the current.
+- 0 {0} :: It would be zero if the resistors were all equal. Here each new path is only half as easy as the last.
+C In parallel, add one over each resistance: 1 + 1/2 + 1/4 + 1/8 and so on. What does that add up to?
+Y Each term is half of the one before, so the sum gets closer and closer to 2. The resistance is one over that. It must be less than the smallest resistor, 1 ohm, and it is.
+S $\frac{1}{R} = 1 + \frac{1}{2} + \frac{1}{4} + \ldots = \frac{1}{1 - \frac{1}{2}} = 2$
+S $R = \frac{1}{2}\ \Omega$
+Z infinite number of resistors placed in parallel
+F halves :: 1 + 1/2 + 1/4 and so on fills a bar of length 2.
+
+@ 16.3.13T Levers
+W Halfway would balance only if the two masses were equal.
+X At 4 meters the 8 kg side has 32 and the 20 kg side has 60. The heavy side goes down.
+Y At 4.5 meters the 8 kg side has 36 and the 20 kg side has 50. It needs to go farther still.
+C Mass times distance has to be the same on both sides, and the two distances add up to 7.
+Y The heavier mass sits closer to the fulcrum. At 5 meters both sides have mass times distance equal to 40.
+S $8x = 20(7 - x)$
+S $28x = 140 \to x = 5\ \text{m}$
+Z two masses are balanced
+F lever :: 8 × 5 on one side and 20 × 2 on the other.
+
+@ 16.3.13B Units
+X Mass times velocity squared is energy: kinetic energy is half of it.
+Y Angular momentum is a kilogram times a meter squared, over a second. Divide by time once more, and you have a joule.
+Z Momentum squared divided by mass is energy too: kinetic energy is p squared over 2m.
+C A joule is a kilogram times a meter squared, over a second squared. Work out the units of each choice and look for the one that has too few seconds.
+Y Position times momentum gives a kilogram times a meter squared, over only one second. That is the unit of angular momentum, and also of Planck's constant. It is short one division by time.
+Z does not have units of energy
+
+@ 14.12.22T Antimatter
+A positrons = positron = anti-electrons = anti-electron = antielectrons = antielectron = e+
+- protons = proton :: A proton curves the same way, but it leaves a much thicker track, because it is much heavier and slower.
+- muons = muon :: Anderson found the muon too, in 1936. It is about 200 times as heavy as an electron.
+- antiprotons = antiproton :: The antiproton is negative and was found in 1955.
+- neutrinos = neutrino = neutrons = neutron :: Neutral particles leave no track in a cloud chamber.
+- alpha particles = alpha particle :: Alpha particles are heavy and leave short, thick tracks.
+C The same mass as an electron and the opposite charge. Its name begins with that charge.
+Y A magnetic field bends opposite charges in opposite directions. The tracks were as thin as those of electrons but curved the other way, so the particle had to be light and positive. Dirac's theory had predicted it a few years before.
+Z curving the other way
+F positron :: The same mass and the opposite charge.
+
+@ 14.12.22B Torque
+A 5k = 5 k = +5k = +5 k = 5k hat = 5 k hat = 5 k-hat = <0,0,5> = (0,0,5) = 0i+0j+5k = 5 in the k direction = 5 in the positive k direction = 5z = 5 z hat
+- -5k = -5 k = negative 5k = negative 5 k = minus 5k :: You took the force first. Torque is position cross force, and the order sets the sign.
+- -11k = 11k = -11 k = 11 k :: One sign is off: minus negative 4 times 2 is plus 8, and negative 1 times 3 is minus 3.
+- -14 = 14 = -14k :: That is the dot product, a number. Torque is a cross product.
+? 5 :: The size is right. Torque is a vector. Which way does it point?
+C Torque is position cross force. In a flat problem it is x times F_y minus y times F_x, along k.
+Y Both vectors lie in the xy plane, so their cross product points straight out of it, along k.
+S $\tau = xF_y - yF_x = (-1)(3) - (-4)(2) = -3 + 8 = 5$
+S $\tau = 5\,k$
+Z In vector form
+
+@ 15.10.1T Magnetic fields
+X That is for a current going away from you. Point your right thumb the other way.
+Y That is what an electric field does around a charged wire. A magnetic field goes around the wire instead.
+Z Magnetic field lines never point toward or away from a current. They close into loops around it.
+C Point your right thumb at your face, the way the current goes. Which way do your fingers curl?
+Y The field of a straight wire makes circles around it. With the right thumb along the current, the fingers curl the way the field goes: counter-clockwise when the current comes toward you.
+Z current directly towards you
+F wirefield :: Right thumb toward you, and the fingers curl counter-clockwise.
+
+@ 15.10.1B Fluids
+1 Viscosity is friction inside a fluid: its layers drag on each other as they slide past.
+2 It is the other way around. Viscosity is the shearing stress divided by how fast the layers slide, so the two are proportional.
+3 Friction is never conservative. It turns motion into heat, and the energy does not come back.
+C Think of stirring honey. Is the energy you put in stored, or does it turn into heat?
+Y Viscosity tells how hard it is to make the layers of a fluid slide past each other. It is an internal friction, so it always turns energy of motion into heat.
+S $\eta = \frac{\text{stress}}{\text{shear rate}}$
+Z viscosity of a fluid
+F viscosity :: The layers of a fluid drag on each other.

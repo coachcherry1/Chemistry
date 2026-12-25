@@ -484,3 +484,514 @@ Y Level 1 is at -13.6 electron volts and level 3 at -13.6/9 = -1.5 electron volt
 S $\frac{E_3}{E_1} = \frac{-13.6/3^2}{-13.6/1^2} = \frac{1}{9}$
 Z ratio of the energy of the n = 3 energy level to that of the n = 1
 F hlevels :: The levels of the hydrogen atom crowd together toward zero.
+
+@ 15.5.14T Lab glassware
+W The lines on a beaker are only a rough guide, good to about 5%.
+X A 100 mL graduated cylinder has a line for each milliliter, so 10 mL could be off by half a milliliter or more.
+Y A volumetric flask is very exact, but it has one mark, at 100 mL. It cannot measure 10 mL.
+C Which one has a line for every tenth of a milliliter, and lets the liquid out a drop at a time?
+Y A burette is narrow, so a small volume makes a tall column that is easy to read: to about 0.05 mL here. A volumetric pipet would do as well.
+Z accurately transfer 10 milliliters
+
+@ 15.5.14B Organic reactions
+A dehydrogenation
+- dehydration :: Dehydration takes out water, H and OH, from an alcohol. Here only hydrogen leaves.
+- hydrogenation :: Hydrogenation is the reverse: it adds two hydrogen atoms to an alkene and makes an alkane.
+- dehydrohalogenation :: Dehydrohalogenation takes out H and a halogen, such as HBr. An alkane has no halogen.
+- oxidation :: Losing hydrogen is an oxidation, but the question asks for the name of this elimination.
+- cracking :: Cracking breaks carbon-carbon bonds and makes smaller molecules. Here the carbon chain stays whole.
+C The name says exactly what happens: hydrogen is taken away.
+Y Two hydrogen atoms leave from neighbouring carbons, and a double bond forms between them. Ethane becomes ethylene this way, over a hot catalyst.
+Z removal of two hydrogen atoms
+
+@ 16.6.1T Hydrogenation
+W Plain palladium or platinum would go all the way to the alkane. Lindlar's catalyst is poisoned on purpose so that it stops halfway.
+Y The trans alkene comes from sodium in liquid ammonia. On a metal surface both hydrogens arrive from the same side.
+Z An alkyl halide needs a halogen, and there is none here.
+C The catalyst is partly poisoned, so it adds H_2 once. Both H atoms come from the surface of the metal. Which side do they land on?
+Y Lindlar's catalyst is palladium weakened with lead. It adds one H_2 to the triple bond and stops. Both H atoms are added to the same face (syn addition), so the two groups end up on the same side: cis.
+Z Lindlar's catalyst
+F lindlar :: Both hydrogens come from the metal surface, so they land on the same side.
+
+@ 16.6.1B Orbitals
+1 Two 1s orbitals overlap head-on in H_2. That is a sigma bond.
+2 A 2s orbital overlaps head-on too, as in Li_2 gas.
+3 Two 2p orbitals make a sigma bond when they point at each other, as in F_2. Side by side they make a pi bond.
+C A sigma bond needs overlap on the line between the two nuclei. Which of these orbitals can reach there?
+Y Sigma means that the electrons lie along the line between the nuclei. An s orbital is round, so it always can. A p orbital can when it points at the other atom.
+Z can form sigma bonds
+F sigma :: Each kind of orbital can overlap on the line between the nuclei.
+
+@ 16.5.8T Metals and ores
+A bauxite
+- alumina = aluminum oxide = aluminium oxide = corundum :: Alumina is the pure oxide that is made from the ore. The question asks for the rock.
+- hematite = magnetite :: Those are ores of iron.
+- cryolite :: Cryolite melts the oxide at a lower temperature when the metal is made. It is not the main ore.
+- feldspar = clay = kaolinite :: Those contain aluminum too, but it is locked up with silicon and too costly to get out.
+C It is named after Les Baux, a village in the south of France.
+Y Bauxite forms in warm, wet places where rain washes nearly everything else out of the soil and leaves aluminum hydroxides. It is purified to alumina, and electricity turns that into metal.
+Z primary ore of aluminum
+
+@ 16.5.8B Organic synthesis
+W Oxidizing an alkane is hard to control and tends to burn it to CO_2. It gives nothing to substitute.
+X An alkane already has as much hydrogen as it can hold. It cannot be reduced.
+Y The substitution is a good start, but an alkyl halide is not turned into an alcohol by an oxidizing agent.
+C First put a group on the alkane that can leave. Then let hydroxide take its place.
+Y Light and Br_2 swap a hydrogen for a bromine. Hydroxide then swaps the bromine for OH. Each step replaces one group by another, so both are substitutions.
+Z synthesize an alcohol from an alkane
+F twosubs :: Swap H for Br, then swap Br for OH.
+
+@ 14.8.21T Gas laws
+N 70 {10/4*28} round u: grams = g = gram
+- 35 {10/4*14} :: You used 14 for nitrogen. The gas is N_2, so a mole of it has a mass of 28 grams.
+- 10 {10} :: Equal volumes hold equal numbers of molecules, not equal masses. A nitrogen molecule is heavier.
+- 2.5 {10/4} :: That is the number of moles of helium. The nitrogen balloon holds the same number of moles. Find their mass.
+- 280 {10*28} :: You used 10 moles. Ten grams of helium is 2.5 moles.
+C Same volume, temperature and pressure, so the same number of moles. How many moles is 10 grams of helium?
+Y Equal volumes of gas under the same conditions hold equal numbers of particles, whatever the gas is. That is Avogadro's law.
+S $10\ \text{g}\ \text{He}\times\frac{1\ \text{mol}\ \text{He}}{4.0\ \text{g}\ \text{He}} = 2.5\ \text{mol}$
+S $2.5\ \text{mol}\ \text{N}_2\times\frac{28\ \text{g}\ \text{N}_2}{1\ \text{mol}\ \text{N}_2} = 70\ \text{g}\ \text{N}_2$
+Z inflated to the same volume
+F avogadro :: The same number of particles in each balloon, but heavier ones on the right.
+
+@ 14.8.21B Hybridization
+A sp^{3} = sp3 = sp 3 = sp cubed
+- sp :: Two bonds would be sp only if there were no lone pairs. Oxygen has two lone pairs here.
+- sp2 = sp^2 = sp squared :: Three domains would be sp^2. Count again: two bonds and two lone pairs.
+- sp3d = sp^3d = dsp3 :: Five domains would need that. Oxygen has room for only four.
+C Draw the Lewis structure. How many electron domains are around the oxygen: bonds and lone pairs together?
+Y Oxygen has two bonds to fluorine and two lone pairs. That is four domains, as in water, so it is sp^3 and the molecule is bent.
+Z central atom in oxygen difluoride
+F of2 :: Two bonds and two lone pairs: four domains.
+
+@ 15.13.15T Formulas
+W Elemental analysis gives percents, so it gives only the simplest ratio of the atoms. CH_2O and C_6H_{12}O_6 look the same.
+X NMR shows how the atoms are connected. It does not weigh the molecule.
+Y Retention time tells how long a substance stays in the column. It is used to compare it with a known one.
+C The percents give an empirical formula. What do you need to know to find out how many times it fits?
+Y Divide the mass of the molecule by the mass of the empirical formula. The answer tells you what to multiply the subscripts by. Mass spectrometry gives the mass of the molecule.
+Z in conjunction with an elemental analysis
+F emp :: The percents give the ratio. The mass of the molecule gives the number.
+
+@ 15.13.15B Precipitation
+1 Silver iodide, AgI, is a yellow solid. Silver is one of the ions that chloride, bromide and iodide fall out with.
+2 Calcium iodide and potassium chloride both dissolve.
+3 Lead(II) iodide, PbI_2, is a bright yellow solid.
+4 Barium iodide and potassium nitrate both dissolve. Barium falls out with sulfate, not with iodide.
+C Swap the partners each time. Which metal ions make an insoluble iodide?
+Y Most iodides dissolve. The well-known exceptions are those of silver, lead(II) and mercury(I).
+Z precipitate to form
+F iodides :: Iodide falls out with silver and with lead. It stays dissolved with calcium and barium.
+
+@ 15.9.8T Hydrocarbons
+A unsaturated = unsaturated hydrocarbon = unsaturated hydrocarbons
+- saturated :: Saturated means only single bonds, so the carbons hold as much hydrogen as they can.
+- alkene = alkenes = olefin :: An alkene has a double bond. The question wants one word that covers triple bonds too.
+- alkyne = alkynes :: An alkyne has a triple bond. The question wants one word that covers double bonds too.
+- aromatic = arene :: Aromatic is a special kind, a ring such as benzene.
+- polyunsaturated = conjugated :: That needs more than one double bond. The question says one or more.
+C It could still take up more hydrogen. The same word is used on food labels for some fats.
+Y Every double or triple bond is a place where hydrogen could be added. A molecule that is not yet full of hydrogen is unsaturated.
+Z one or more double or triple bonds
+
+@ 15.9.8B Water
+1 Water splits into H^+ and OH^- a little more as it warms, because the splitting takes in heat.
+2 The hydroxide increases, just as much as H^+ does. Each molecule that splits gives one of each.
+3 Warm water takes up a little more room, so its density falls, from 0.997 to 0.993 g/mL.
+C The splitting of water takes in heat. Warm it, and which way does that equilibrium shift?
+Y Warming pushes H_2O ⇌ H^+ + OH^- to the right, so both ions increase together. The pH drops to about 6.8 at 37 degrees Celsius, but the water is still neutral, because the two are equal.
+Z heated from 25 degrees Celsius to 37 degrees Celsius
+F kw :: Both ions increase together, so the water stays neutral.
+
+@ 15.10.21T Gases
+W Nitrogen, N_2, is 28 g/mol. Neon is lighter.
+Y Oxygen, O_2, is 32 g/mol, so its molecules are slower than those of nitrogen.
+Z Chlorine, Cl_2, is 71 g/mol. It is the slowest of the four.
+C At the same temperature the average kinetic energy is the same. Which particle has the least mass? Remember that three of these come in pairs.
+Y At one temperature all gases have the same average kinetic energy, $\frac{1}{2}mv^2$, so the lightest particles move the fastest. Neon travels as single atoms of 20 g/mol, and the others as pairs.
+Z highest root-mean-square velocity
+F rms :: The lighter the particle, the faster it moves at the same temperature.
+
+@ 15.10.21B Quantum numbers
+N 18 {2*3**2} u: states = state
+- 9 {3**2} :: Nine is the number of orbitals in the third shell. Each one can hold an electron with either spin.
+- 3 {3} :: Three is the number of subshells: 3s, 3p and 3d. Count the orbitals in them, and then the spins.
+- 8 {2+6} :: You counted 3s and 3p. The third shell has 3d too, with five more orbitals.
+- 10 {2*5} :: That is 3d alone. In a hydrogen atom 3s and 3p have the same energy, so they count too.
+C Degenerate means equal in energy. In hydrogen the energy depends only on n. Count the orbitals of 3s, 3p and 3d, then the two spins.
+Y The third shell has 1 + 3 + 5 = 9 orbitals. In a hydrogen atom they all have the same energy, and an electron in each can have either spin.
+S $2n^2 = 2(3)^2 = 18$
+Z degenerate states
+F shell3 :: Nine orbitals at the same energy, with two spins each.
+
+@ 14.9.13T Electron configurations
+N 6 {2+2+2} u: electrons = electron
+- 2 {2} :: That is one s orbital. Sulfur has electrons in 1s, 2s and 3s.
+- 4 {2+2} :: You stopped too soon. Count 1s, 2s and 3s.
+- 10 {6+4} :: That is the number in p orbitals: 6 in 2p and 4 in 3p.
+- 16 {16} :: That is all of its electrons. The question asks only for those in s orbitals.
+C Write out the configuration of sulfur, element 16, and add up the small numbers after each s.
+Y Sulfur is 1s^22s^22p^63s^23p^4. Each s orbital holds 2 electrons, and there are three of them.
+Z located in s-orbitals
+F sulfur :: Three s orbitals, two electrons in each.
+
+@ 14.9.13B Nitrogen compounds
+A hydrazine = N_{2}H_{4} = N2H4
+- nitrogen = N2 :: Nitrogen is what forms if the reaction goes too far. The question asks for a compound with hydrogen.
+- chloramine = NH2Cl = monochloramine :: Chloramine is the first step. It reacts with more ammonia to make the product.
+- ammonia = NH3 :: Ammonia is the gas that you started with.
+- nitrous oxide = N2O = nitric oxide = NO :: The rocket fuel is a compound of nitrogen and hydrogen, with no oxygen in it.
+- hydrazoic acid = HN3 = azide :: That has three nitrogens. The one in rocket fuel has two.
+C It has two nitrogens joined by a single bond and four hydrogens.
+Y Ammonia and hypochlorite make chloramine, NH_2Cl, and then more ammonia takes the place of the chlorine: H_2N–NH_2. It is poisonous, and so are the chloramines. That is why bleach and ammonia must never be mixed.
+Z monomethyl derivative is a component of rocket fuel
+
+@ 15.15.22T Electrochemistry
+X Oxygen comes close, at 1.23 volts in acid, but fluorine pulls harder.
+Y Iodine is a weak oxidizing agent, at 0.54 volts. In the halogens the pull weakens going down.
+Z Sulfur hardly pulls at all, at 0.14 volts.
+C Reduction means gaining electrons. Which element pulls on electrons the most?
+Y Fluorine has the highest standard reduction potential in the table, 2.87 volts. It is small and one electron short of a full shell. That also makes it the strongest oxidizing agent.
+Z reduction half-reaction
+F reduction :: The standard reduction potentials: fluorine is far ahead.
+
+@ 15.15.22B Melting points
+1 In the middle, about 186 degrees Celsius. Its molecules are large and hold on to each other with many hydrogen bonds.
+2 Highest, 801 degrees Celsius. Salt is a lattice of ions, held by strong attractions in every direction.
+3 Lowest, 0 degrees Celsius. Its molecules are small and held by hydrogen bonds.
+C Which one is made of ions? Which one is already a liquid in this room?
+Y To melt salt you must pull ions apart. To melt sugar or ice you only separate molecules, and a big sugar molecule has more hydrogen bonds than a small water molecule.
+Z increasing melting point
+F melts :: Ions hold on far more strongly than molecules do.
+
+@ 12.17.12T Types of reactions
+X In a decomposition one substance breaks into several. Here there are two reactants.
+Y In a synthesis several substances join into one. Here there are two products.
+Z In a redox reaction electrons move. Every ion here keeps its charge.
+C KCl + AgNO_3 makes AgCl + KNO_3. What happened to the partners?
+Y The two salts swap partners. Most textbooks call it a double replacement, and metathesis is another name for the same thing. Silver chloride falls out as a white solid.
+Z precipitation reaction
+F metathesis :: The ions swap partners. No charge changes.
+
+@ 12.17.12B Metal complexes
+W Raising the pH adds hydroxide. That pushes copper hydroxide out of solution, not into it.
+X Ammonia is a base, so the pH goes up, not down.
+Z Ammonia is a base, and so is hydroxide. They do not neutralize each other.
+C The deep blue is new. What could the copper ions be holding on to?
+Y Four ammonia molecules attach to each copper ion and make a complex, [Cu(NH_3)_4]^{2+}, which dissolves and is deep blue. As it takes up copper ions, more copper hydroxide dissolves to replace them.
+Z upon the addition of excess ammonia
+F cuamine :: Ammonia takes hold of the copper ion, and the complex dissolves.
+
+@ 16.2.14T Stoichiometry
+N 3 {3/1} u: atoms = atom = carbon atoms = atoms of carbon
+- 1 {1} :: Each carbon can take only one oxygen here, because the product is CO. Ferric oxide has three.
+- 2 {2} :: That is the number of iron atoms. Count the oxygens that have to be carried away.
+- 1.5 {3/2} :: That would be right if the product were CO_2. It is carbon monoxide, so each carbon takes one oxygen.
+- 6 {6} :: That is right for two formula units, or for the number of electrons. The question asks about one.
+C Ferric is iron(III). Write its oxide, and then give each oxygen a carbon.
+Y Ferric oxide is Fe_2O_3. Every oxygen leaves as CO, so three oxygens need three carbons. A blast furnace works on the same idea.
+S $\text{Fe}_2\text{O}_3 + 3\ \text{C} \to 2\ \text{Fe} + 3\ \text{CO}$
+Z yield carbon monoxide
+
+@ 16.2.14B Neutralization
+N 4/3 {(2*3*10-1*20)/(10+20)} also: 1 1/3 = 1.33 = 1.3 u: N = normal = eq/L = equivalents per liter
+- 1/3 {(3*10-1*20)/(10+20)} :: Each H_2SO_4 gives two H^+. You counted one.
+- 2/3 {(2*3*10-1*20)/2/(10+20)} :: That is the molarity of the acid left over. Normality counts the H^+, and each acid has two.
+- 4 {(2*3*10-1*20)/10} :: You divided by 10 mL. The two solutions together are 30 mL.
+- 2 {(2*3*10)/(10+20)} :: That is the acid diluted, before the base has used some of it up.
+C Normality counts H^+. Each H_2SO_4 gives two. Take away what the base uses, then divide by the total volume.
+Y The acid brings 60 millimoles of H^+ and the base takes 20 of them. The 40 that are left are in 30 mL.
+S $10\ \text{mL}\times 3\ \text{M}\times 2 = 60\ \text{mmol}\ \text{H}^+$
+S $20\ \text{mL}\times 1\ \text{M} = 20\ \text{mmol}\ \text{OH}^-$
+S $\frac{60-20}{30\ \text{mL}} = \frac{4}{3}\ \text{N}$
+Z resulting normality
+
+@ 15.1.1T Units
+A candela = candelas = cd
+- lumen = lumens = lm :: The lumen measures all the light that a lamp gives off. It is built from the base unit.
+- lux = lx :: Lux measures the light that lands on a surface. It is built from the base unit.
+- watt = watts = W :: The watt measures power of any kind. It is not a base unit.
+- candle = candlepower = foot-candle :: That is the old unit that this one replaced. The SI name is close to it, in Latin.
+C It is Latin for candle, and one candle gives off about 1 of it.
+Y The seven SI base units are the second, meter, kilogram, ampere, kelvin, mole and candela. The candela measures how strong a light looks in one direction.
+Z SI base unit for luminous intensity
+
+@ 15.1.1B Carbon
+A allotropes = allotrope = allotropy = allotropic
+- isotopes = isotope :: Isotopes are atoms of one element with different numbers of neutrons. Here the atoms are the same but joined differently.
+- isomers = isomer = structural isomers :: Isomers are molecules with the same formula. A buckyball has 60 carbons, and a sheet of graphite has no fixed number.
+- polymorphs = polymorphism :: Polymorphs are different crystals of the same compound. For an element there is a special word.
+- polymers = polymer :: A polymer is a long chain of repeating units.
+C Diamond belongs to the same set. All of them are pure carbon.
+Y Both are pure carbon, but the atoms are joined in different ways: flat sheets in graphite, and a ball of 60 atoms in buckminsterfullerene. Forms of one element are called allotropes. O_2 and O_3 are allotropes too.
+Z buckminsterfullerene and graphite
+F allotropes :: The same atoms, joined in different ways.
+
+@ 17.10.13T Electron configurations
+A Hund's rule = Hund's = Hund = Hund's rule of maximum multiplicity = rule of maximum multiplicity
+- Pauli exclusion principle = Pauli = exclusion principle :: The Pauli principle says that two electrons in one orbital must have opposite spins. It does not say when to pair them.
+- Aufbau principle = Aufbau :: The Aufbau principle says to fill the lowest energy first. It does not say how to share electrons among orbitals of equal energy.
+- Heisenberg uncertainty principle = uncertainty principle :: That is about knowing position and momentum at once.
+- octet rule :: The octet rule is about bonding, not about filling orbitals.
+C Passengers on a bus take empty seats before they sit next to a stranger. The rule is named after a German physicist.
+Y Electrons repel each other, so in orbitals of the same energy each takes its own first, all with the same spin. Only then do they pair up.
+Z half-fill orbitals before pairing up
+F hund :: One in each orbital first, all with the same spin. Then they pair.
+
+@ 17.10.13B Hybridization
+W Ethane has only single bonds. Its carbons are sp^3, which is 25% s.
+X Ethene has a double bond. Its carbons are sp^2, which is 33% s.
+Z Propane has only single bonds. Its carbons are sp^3, which is 25% s.
+C One s orbital is shared among the hybrids. With fewer hybrids, each one gets more of it. Which molecule has sp carbons?
+Y In ethyne each carbon has two hybrid orbitals, made from one s and one p, so they are half s. That holds the electrons closer to the nucleus and makes the bond short and strong.
+Z most s-character
+F schar :: The more s in the hybrid, the shorter the bond.
+
+@ 13.2.7T Bonding
+1 Phosphorus oxychloride, POCl_3, is made of nonmetals only. All of its bonds are covalent.
+2 Ammonium sulfate has ions, NH_4^+ and SO_4^{2-}, and the atoms inside each ion are joined by covalent bonds.
+3 Potassium chloride is ionic only. K^+ and Cl^- are single atoms.
+C Look for a salt that contains a polyatomic ion.
+Y A polyatomic ion is held together by covalent bonds, and it holds on to other ions by ionic bonds. Any salt with a polyatomic ion has both.
+Z both covalent and ionic bonds
+F amsulf :: Covalent bonds inside each ion, ionic bonds between them.
+
+@ 13.2.7B Weak acids
+N 0.4 {100*Math.sqrt(1.6e-5*1)/1} u: percent = %
+- 0.004 {Math.sqrt(1.6e-5)} :: That is the fraction that splits. Times 100 for a percent.
+- 0.0016 {100*1.6e-5} :: You turned Ka itself into a percent. The amount that splits is its square root here.
+- 40 {1e4*Math.sqrt(1.6e-5)} :: The square root of 1.6 × 10^{-5} is 0.004. As a percent that is 0.4.
+- 4 {1e3*Math.sqrt(1.6e-5)} :: One place too far. 0.004 as a percent is 0.4.
+C Ka is about x squared over 1 M. Find x, then compare it with 1 M.
+Y When little of the acid splits, [H^+] is the square root of Ka times the concentration. Of each 1000 molecules, 4 have split.
+S $x^2 = (1.6\times 10^{-5})(1) \to x = 4.0\times 10^{-3}\ \text{M}$
+S $\frac{4.0\times 10^{-3}}{1}\times 100 = 0.4\%$
+Z percent dissociation
+F weakacid :: Four of every thousand molecules have split.
+
+@ 16.6.7T Organic reductions
+A ethanol = ethyl alcohol = EtOH
+- ethanal = acetaldehyde :: The reaction passes through the aldehyde, but lithium aluminum hydride goes on and reduces it too.
+- ethane :: Lithium aluminum hydride does not take the last oxygen away.
+- methanol :: Methanol has one carbon. Acetic acid has two, and both stay.
+- acetate = lithium acetate = ethanoate :: That forms at once when the acid loses its proton, but then the hydride goes on to reduce it.
+- ethyl acetate = ethyl ethanoate :: An ester would need an alcohol to react with the acid.
+C Acetic acid has two carbons. A strong reducing agent turns a carboxylic acid into which kind of compound?
+Y Lithium aluminum hydride brings hydride, H^-, to the carbon of the C=O, twice. The carboxylic acid becomes a primary alcohol with the same number of carbons.
+Z lithium aluminum hydride
+F redladder :: Each step up the ladder is an oxidation, and each step down is a reduction.
+
+@ 16.6.7B Organic oxidations
+A 2-butanol = butan-2-ol = 2-butyl alcohol = sec-butanol = sec-butyl alcohol = 2 butanol = s-butanol
+- 1-butanol = butan-1-ol = n-butanol = 1 butanol :: 1-Butanol has its OH on the end. Oxidizing it gives butanal and then butanoic acid, not a ketone.
+? butanol = butyl alcohol :: Butanol is right as far as it goes. On which carbon is the OH?
+- butanal = butyraldehyde :: An aldehyde is oxidized to a carboxylic acid, not to a ketone.
+- 2-butene = 1-butene = butene :: An alkene is not turned into this ketone by dichromate alone.
+- butane :: Dichromate does not oxidize an alkane.
+- tert-butanol = tert-butyl alcohol = t-butanol = 2-methyl-2-propanol :: That alcohol has no hydrogen on the carbon with the OH, so it cannot be oxidized to a ketone.
+C Butanone is a ketone with four carbons. Turn its C=O back into C–OH, on the same carbon.
+Y Dichromate takes two hydrogens from a secondary alcohol, one from the O and one from the carbon that holds it. The C–OH becomes a C=O, and the orange solution turns green.
+Z Butanone can be synthesized
+
+@ 12.10.1T Heating curves
+W Boiling spreads the molecules out. The entropy goes up, not down.
+X The enthalpy of the water goes up, because heat keeps going in.
+Y Boiling does not break a water molecule apart. Steam is still H_2O.
+C Steam is still H_2O. So what has to be pulled apart: the molecules, or the atoms inside them?
+Y At 100 degrees Celsius all the energy goes into pulling the molecules away from each other, against their hydrogen bonds. The kinetic energy does not rise, so the temperature stays the same until the liquid is gone.
+Z plateau at 100 degrees Celsius
+F heating2 :: On the flat parts the energy separates molecules. On the slopes it speeds them up.
+
+@ 12.10.1B NMR
+N 5 {6-1} u: signals = signal = peaks = peak
+- 6 {4+2} :: The molecule has six carbons, but the two CH_3 groups on the branch are alike and give one signal.
+- 4 {5-1} :: Count again: CH_3 and CH_2 of the ethyl group, then CH_2, CH and the two matching CH_3 groups.
+- 3 {3} :: The two CH_2 groups are not alike. One belongs to the ethyl group, and the other is next to the CH.
+C Draw CH_3CH_2–O–CH_2CH(CH_3)_2. Six carbons: which of them are alike?
+Y Carbons in the same surroundings give one signal. The two CH_3 groups at the end of the isobutyl group can trade places without any change, so six carbons give five signals.
+Z distinct carbon signals
+F nmrc :: Six carbons, but the two on the branch are alike.
+
+@ 12.12.14T Thermodynamics
+W Q depends on how much of each substance there happens to be. A standard change says nothing about it.
+Y Q can have any value at the start. The standard free energy is tied to K.
+Z K below 1 goes with a positive standard change: the reactants are favored.
+C The equation is $\Delta G^\circ = -RT\ln K$. If the left side is negative, what sign does ln K have?
+Y A negative standard change means that products are favored at equilibrium, so K is greater than 1. In the equation, ln K has to be positive.
+S $\Delta G^\circ = -RT\ln K < 0 \to \ln K > 0 \to K > 1$
+Z standard change in Gibbs free energy
+F dgk :: K above 1 when the standard change is negative.
+
+@ 12.12.14B Functional groups
+1 The sugar is a ring with an oxygen in it: C–O–C, an ether.
+2 The sugar has OH groups: one in DNA and two in RNA.
+3 A thiol is SH. There is no sulfur in a nucleotide.
+C A nucleotide is a phosphate, a sugar and a base. Draw the sugar ring.
+Y Ribose is a five-membered ring of four carbons and one oxygen, with OH groups on it. The ring oxygen is an ether, and the OH groups are alcohols. Nucleotides contain C, H, O, N and P, but no S.
+Z present in nucleotides
+F nucleotide :: The ether is in the ring, and the alcohol is on it.
+
+@ 12.8.2T Shapes of molecules
+A tetrahedral = tetrahedron = tetrahedral geometry
+- trigonal pyramidal = pyramidal :: That is the shape of ammonia, which has a lone pair. Carbon in methane has none.
+- square planar = square = flat :: A flat square looks right on paper, with angles of 90°. In three dimensions the bonds can get farther apart.
+- trigonal planar :: That takes three bonds. Methane has four.
+- bent = linear :: That takes fewer bonds. Methane has four.
+C Four bonds and no lone pairs. How can four bonds get as far from each other as possible in space?
+Y The four pairs of electrons repel each other and end up 109.5° apart. The hydrogens sit at the corners of a tetrahedron.
+Z molecular geometry of methane
+F methane :: Four bonds, each 109.5° from the others.
+
+@ 12.8.2B Precipitation
+M ammonium = NH4+ = NH4 = ammonium ion ; chloride = Cl- = chloride ion
+- calcium = Ca2+ = Ca = calcium ion :: Calcium meets phosphate and falls out as a solid, calcium phosphate. The question asks for the ions that stay.
+- phosphate = PO43- = PO4 = phosphate ion :: Phosphate meets calcium and falls out as a solid, calcium phosphate. The question asks for the ions that stay.
+C Swap the partners. One of the two new salts is not soluble. Take it out.
+Y Calcium phosphate is insoluble, so those two ions leave the solution. Ammonium salts always dissolve and most chlorides do, so ammonium and chloride stay. They are the spectator ions.
+S $3\ \text{Ca}^{2+} + 2\ \text{PO}_4^{3-} \to \text{Ca}_3(\text{PO}_4)_2$
+Z stay in solution
+F caphos :: Calcium and phosphate fall out. The spectators stay.
+
+@ 12.8.16T Periodic table
+A germanium = Ge
+- silicon = Si :: Eka- means one place below. Silicon is where to start.
+- gallium = Ga :: Gallium was eka-aluminum. It was found first, in 1875.
+- scandium = Sc :: Scandium was eka-boron, found in 1879.
+- tin = Sn = lead = Pb :: Tin and lead are in the same column, but both were known in ancient times.
+- arsenic = As :: Arsenic is one place to the right, and it was already known.
+C Eka- is Sanskrit for one: one place below silicon. Its discoverer named it after his own country.
+Y Mendeleev left a gap below silicon and worked out what should fill it from its neighbours. He predicted a density of 5.5 g/cm^3, and germanium has 5.3.
+Z eka-silicon
+F eka :: The gap below silicon was filled in 1886.
+
+@ 12.8.16B Thermodynamics
+1 Breaking a strong C=O bond in CO_2 takes much more energy than making O_2 gives back. Burning CO gives off heat, so the reverse takes it in.
+2 Two molecules of gas become three, so the entropy goes up.
+3 At 300 kelvins the entropy helps too little to pay for the energy. The change is about +514 kJ.
+C 2 CO_2 → 2 CO + O_2 is the burning of carbon monoxide run backwards. Count the moles of gas for the entropy.
+Y The enthalpy is +566 kJ and the entropy is +0.173 kJ/K. At 300 K the entropy term is only 52 kJ, so the free energy stays positive. The reaction becomes favorable only above about 3000 kelvins.
+S $\Delta G = \Delta H - T\Delta S = 566 - (300)(0.173) = +514\ \text{kJ}$
+Z decomposition reaction of carbon dioxide
+
+@ 14.13.20T Organic reactions
+A Diels-Alder reaction = Diels-Alder = Diels Alder = Diels-Alder cycloaddition
+- cycloaddition = [4+2] cycloaddition = 4+2 cycloaddition :: That is the kind of reaction. This one has a name, from the two chemists who found it.
+- Claisen rearrangement = Cope rearrangement = Claisen = Cope :: Those are pericyclic too, but one molecule rearranges itself. Here two molecules join.
+- electrocyclization = electrocyclic reaction :: In that reaction one molecule closes into a ring.
+- Friedel-Crafts = Grignard = aldol = Wittig :: That reaction goes in several steps, with ions or metals. This one goes in a single step.
+C It joins 4 carbons and 2 carbons into a ring of six. It is named after a German professor and his student, who won the 1950 Nobel Prize.
+Y The diene brings four pi electrons and the dienophile brings two. In one step three pi bonds become two new sigma bonds and one new pi bond, and a six-membered ring is made.
+Z di-ene with a dienophile
+F dielsalder :: Four carbons and two carbons close into a ring in one step.
+
+@ 14.13.20B Molecular orbitals
+1 The nucleophile's HOMO holds the electrons that it gives. Lowering it widens the gap to the LUMO, so the reaction is slower.
+2 The electrophile's LUMO is the empty orbital. Lowering it brings it closer to the HOMO, so the reaction is faster.
+3 Less overlap means weaker bonding in the transition state, so the reaction is slower.
+C Electrons go from the HOMO of the nucleophile to the LUMO of the electrophile. Is a small gap or a large gap easier?
+Y The closer in energy the filled orbital and the empty orbital are, the more both sides gain as the new bond starts to form. Lewis acid catalysts work this way: they lower the LUMO.
+Z increase its rate constant
+F homolumo :: Lowering the LUMO makes the gap smaller.
+
+@ 15.9.3T Colligative properties
+1 NaCl gives 2 ions, so its factor can be 2 at the most, never more.
+2 MgCl_2 gives 3 ions, so its factor is close to 3.
+3 Glucose does not split. Its factor is 1.
+4 MgSO_4 gives 2 ions, and many of them stick together in pairs. Its factor is well under 2.
+C The factor counts how many particles one formula unit gives. Write out the ions of each.
+Y The van't Hoff factor is the number of particles for each unit that dissolves. Only MgCl_2 gives three: one Mg^{2+} and two Cl^-.
+Z van't Hoff factor greater than two
+F vanthoff :: Count the particles that one unit gives.
+
+@ 15.9.3B Boiling points
+1 Highest, 184 degrees Celsius. Iodine is a solid at room temperature.
+2 Third, 100 degrees Celsius.
+3 Second, 59 degrees Celsius. Bromine is a liquid that evaporates easily.
+4 Lowest, minus 33 degrees Celsius. Ammonia is a gas at room temperature.
+C At room temperature one is a gas, two are liquids and one is a solid. Which is which?
+Y Iodine has 106 electrons, so its London dispersion forces are strong enough to make it a solid. Water beats bromine because of its hydrogen bonds. Ammonia has hydrogen bonds too, but fewer and weaker ones.
+Z increasing boiling point
+F bp4 :: Many electrons can beat hydrogen bonds: iodine boils last.
+
+@ 16.5.2T Shapes of molecules
+A seesaw = see-saw = see saw
+- tetrahedral :: Four bonds with no lone pair would be tetrahedral. Sulfur has a lone pair as well.
+- square planar :: Four bonds and two lone pairs would be square planar, as in XeF_4. Sulfur has only one.
+- trigonal bipyramidal :: That is how the five electron pairs are arranged. The shape counts only the atoms.
+- trigonal pyramidal = T-shaped = T shaped :: That takes three bonds. Sulfur has four.
+C Count around the sulfur: four bonds, and how many lone pairs? The name comes from a playground.
+Y Sulfur has 6 valence electrons. Four go into bonds, and the other two are a lone pair, so there are five domains. The lone pair takes a place on the middle belt, where it has the most room, and the atoms left over look like a seesaw.
+Z sulfur tetrafluoride
+F seesaw :: The lone pair takes a place on the belt. The four atoms make a seesaw.
+
+@ 16.5.2B Amphoteric oxides
+A Al(OH)_{4}^{-} = Al(OH)4- = Al(OH)4 = Al(OH)4-1 = tetrahydroxoaluminate = tetrahydroxidoaluminate = tetrahydroxyaluminate = aluminate
+- Al(OH)3 = aluminum hydroxide = Al(OH)_3 :: Aluminum hydroxide is neutral. With more hydroxide it takes up one more and becomes an ion.
+- Al3+ = Al+3 = aluminum ion :: That is what an acid makes from the oxide. A base makes a negative ion.
+- AlO2- :: That is the same ion written without its water. The usual formula shows the four hydroxides.
+- Al2O3 = aluminum oxide :: That is the oxide you started with.
+C Aluminum takes up hydroxide ions until it has four of them. Add up the charges: plus 3, and minus 1 four times.
+Y Aluminum oxide is amphoteric: it dissolves in acids and in bases. In a base it becomes Al(OH)_4^-. This is how it is separated from the iron oxide in bauxite.
+S $\text{Al}_2\text{O}_3 + 2\ \text{OH}^- + 3\ \text{H}_2\text{O} \to 2\ \text{Al}(\text{OH})_4^-$
+Z aluminum oxide reacts with hydroxide
+
+@ 15.16.22T Crystals
+A body-centered cubic = BCC = body centered cubic = body-centred cubic = body centered = body-centered
+- face-centered cubic = FCC = face centered cubic = cubic close packed :: That one has an atom in the middle of each face, and none in the middle of the cube.
+- simple cubic = primitive cubic = primitive :: That one has atoms at the corners only.
+- hexagonal close packed = HCP = hexagonal close-packed = hexagonal :: That one is not a cube.
+- diamond cubic = cesium chloride :: Those hold other arrangements or two kinds of atoms.
+C The extra atom sits in the middle of the body of the cube, not on its faces.
+Y The eight corner atoms are each shared by eight cubes, so they count as one. With the atom in the centre, each cube holds two atoms. Iron and sodium crystallize this way.
+Z atom in the center
+F cubes :: Corners only, corners and centre, corners and faces.
+
+@ 15.16.22B Periodic trends
+1 In the middle, about 135 pm: four shells, on the right side of period 4.
+2 Largest, about 220 pm: six shells, on the left side of period 6.
+3 Smallest, about 65 pm: only two shells.
+C Atoms get larger going down and to the left. Find the three on the periodic table.
+Y Oxygen has two shells, gallium four and barium six. Each new shell puts the outer electrons farther out. Barium is also on the left, where the nucleus pulls less.
+Z increasing atomic radius
+F radii :: More shells make a larger atom.
+
+@ 16.2.8T Units
+W Entropy is energy divided by temperature, not multiplied by it.
+Y A watt is a joule per second. Dividing by seconds again does not give energy.
+Z A coulomb-volt is a joule. A joule divided by a joule leaves only one over kelvin.
+C Entropy is energy per degree of temperature. Which of these begins with a unit of energy and divides once by temperature?
+Y A newton-meter is a joule. A degree Celsius is the same size as a kelvin, so a newton-meter per degree Celsius is a joule per kelvin.
+S $\Delta S = \frac{q}{T}$
+Z units to express entropy
+
+@ 16.2.8B Chemical equilibrium
+W A smaller volume raises the pressure of the CO_2, so the reaction shifts to the right, where there is no gas.
+Y An inert gas does not change the pressure of the CO_2 itself, so nothing shifts.
+Z Doubling both rate constants makes everything faster, as a catalyst does. Their ratio, K, stays the same.
+C CaO(s) + CO_2(g) ⇌ CaCO_3(s) + heat. Heat is a product here. What pushes it back?
+Y The reaction gives off heat. Adding heat pushes it back to the left, and the limestone breaks down into lime and CO_2. A lime kiln does this at about 900 degrees Celsius.
+Z shift the equilibrium to the left
+F exoeq :: Heat is on the right side, so adding heat pushes the reaction to the left.
+
+@ 13.1.23T Equilibrium constants
+N 80 {1/1.25e-2}
+- 0.0125 {1.25e-2} :: That is the constant for the forward reaction. Turn the reaction around and the fraction turns over.
+- -0.0125 {-1.25e-2} :: The sign changes for the enthalpy, not for K. For K, take one over it.
+- 8 {0.1/1.25e-2} :: One place off: 1 divided by 0.0125 is 80.
+- 1.25 {1.25} :: Reversing the reaction does more than drop the power of ten. Take one over the whole number.
+C K is products over reactants. What happens to that fraction when the two change places?
+Y The products of the reverse reaction are the reactants of the forward one, so its constant is one over the forward constant.
+S $K_{\text{reverse}} = \frac{1}{1.25\times 10^{-2}} = 80$
+Z equilibrium constant for the reverse reaction
+
+@ 13.1.23B Naming ions
+A sodium hypochlorite
+- sodium chlorite :: Chlorite is ClO_2^-, with two oxygens. This one has a single oxygen.
+- sodium chlorate :: Chlorate is ClO_3^-, with three oxygens.
+- sodium perchlorate :: Perchlorate is ClO_4^-, with four oxygens.
+- sodium chloride = sodium oxychloride = sodium chlorine oxide :: Chloride is chlorine alone, Cl^-. This ion has an oxygen in it.
+- bleach :: Bleach is a solution of it in water. The question asks for the systematic name.
+C Chlorite has two oxygens. Which prefix means one below that?
+Y Going down in oxygen the names are perchlorate (4), chlorate (3), chlorite (2) and hypochlorite (1). Hypo- means under. This salt is what makes laundry bleach work.
+Z compound NaOCl
+F oxyions :: Four oxygens, three, two, one: the name tells you how many.

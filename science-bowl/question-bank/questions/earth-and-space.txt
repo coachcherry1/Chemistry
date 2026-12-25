@@ -511,3 +511,498 @@ C Fishermen in Peru named it in Spanish, because it came around Christmas.
 Y The trade winds weaken, and the warm water that they had piled up in the west flows back toward South America. Off Peru, cold water full of nutrients stops rising, so the anchovies leave. California gets more storms.
 Z poor Peruvian anchovy fishing
 F elnino :: When the trade winds weaken, the warm water moves east.
+
+@ 15.8.21T Igneous rocks
+W Granite is rich in silica and starts to melt first, at about 650 to 900 degrees Celsius.
+X Diorite is between granite and gabbro, both in silica and in melting temperature.
+Z Gabbro melts at about 1,000 to 1,200 degrees Celsius. One of the choices has even less silica.
+C The less silica a rock has, the hotter it must be to melt. Which one is made mostly of olivine?
+Y Peridotite is the rock of the upper mantle, mostly olivine with some pyroxene. It has the least silica of the four and melts last, above about 1,200 degrees Celsius even at the surface.
+Z highest melting temperature
+F bowen :: Olivine is at the hot end. Quartz and potassium feldspar are at the cool end.
+
+@ 15.8.21B Earth's layers
+M crust = the crust = Earth's crust ; mantle = the mantle = upper mantle
+- outer core and inner core = outer core = inner core = core :: That border is deep inside. It is named after Inge Lehmann, who found it in 1936.
+- lithosphere and asthenosphere = lithosphere = asthenosphere :: Those are named for how stiff they are, not for what they are made of. The Moho lies inside the lithosphere.
+C It is the shallowest of the great borders: about 7 km under the oceans and about 35 km under the continents.
+Y The Moho is named after Andrija Mohorovičić, who noticed in 1909 that earthquake waves suddenly speed up at that depth. The rock changes there from crust to denser peridotite.
+Z two compositional layers
+F earthlayers :: The Moho is the bottom of the crust.
+
+@ 15.4.14T Plate tectonics
+X Greenland has some of the oldest rock on Earth, almost 4 billion years old.
+Y Most of Canada sits on the Canadian Shield, which is billions of years old.
+Z Western Australia has grains of zircon that are 4.4 billion years old.
+C New lithosphere forms where plates move apart. Which of these sits on top of such a place?
+Y Iceland lies on the Mid-Atlantic Ridge, where two plates move apart and magma fills the gap. Its oldest rocks at the surface are only about 16 million years old.
+Z lithospheres is the youngest
+F ridge :: New rock forms at the ridge and moves away on both sides.
+
+@ 15.4.14B Dating rocks
+1 Potassium-40 has a half-life of 1.25 billion years, so plenty of it is left.
+2 Carbon-14 has a half-life of 5,730 years. After about 50,000 years there is too little left to measure.
+3 Uranium-238 has a half-life of 4.5 billion years, about the age of Earth.
+C A clock for a billion years has to run slowly. Which one has a half-life of only thousands of years?
+Y To date a rock, you need an isotope that is still partly there. After ten half-lives only one part in a thousand is left. For carbon-14 that is 57,000 years.
+Z older than 1 billion years
+F datinghalf :: Three half-lives on one scale. Carbon-14 is far too short.
+
+@ 17.1.3T Hurricanes
+X A tropical storm is the next stage. It has winds from 62 to 118 kilometers per hour and gets a name.
+Y A monsoon is a wind that changes with the seasons. It is not a storm.
+Z A typhoon is a hurricane in the western Pacific.
+C It is the first stage, with a number and no name yet. The word also means a dip, here in the air pressure.
+Y The stages go by wind speed: a tropical depression, then a tropical storm at 62 kilometers per hour, then a hurricane at 119.
+Z wind speeds of less than 61 kilometers per hour
+F hurricane :: Three stages, sorted by wind speed.
+
+@ 17.1.3B Streams
+A laminar = laminar flow
+- turbulent = turbulent flow :: In turbulent flow the water swirls and mixes. The question says that all lines are parallel.
+- sheet flow = sheetwash = sheet wash :: Sheet flow is a thin layer of water running over the land, not in a channel.
+- steady flow = uniform flow = streamline flow :: That says that the flow stays the same. The question asks for the word for flow in parallel layers.
+- straight = braided = meandering :: That is the shape of a channel, not the way the water moves in it.
+C The word comes from the Latin for a thin layer. Honey flows this way.
+Y In laminar flow the layers slide over each other without mixing. It needs slow, shallow or thick fluid. Most rivers are turbulent, except in a thin layer at the bed.
+Z streamlines flow parallel
+F laminar :: Parallel layers, or swirls that mix.
+
+@ 12.2.16T Igneous rocks
+X Plagioclase makes up about half of a gabbro.
+Y Augite is a pyroxene, one of the two main minerals of gabbro.
+Z Hornblende often comes in small amounts in a gabbro.
+C Gabbro is dark, with much iron and magnesium. Which of these is a pale mica, found in granite?
+Y Muscovite is a light mica with much potassium and aluminum. It crystallizes late, from cool magma rich in silica. Gabbro comes from hot magma with little of either.
+Z least abundance in a typical gabbro
+F bowen :: Gabbro takes the minerals near the top. Muscovite is near the bottom.
+
+@ 12.2.16B Karst
+1 A stream can vanish into a hole and go on underground.
+2 Stalagmites grow up from the floors of caves, from dripping water that carries dissolved limestone.
+3 A sinkhole opens when the roof of a cave falls in, or where the rock dissolves away from above.
+C Karst is a land of limestone that water has dissolved. Which of these would you find above the caves, and which inside?
+Y Rain takes up carbon dioxide and becomes a weak acid, which dissolves limestone. It widens the cracks into caves. Streams drain into them, roofs fall in, and the dissolved stone comes out again as stalactites and stalagmites.
+Z karst landscapes
+F karst :: Water dissolves limestone: a stream sinks, a roof falls in, and dripstone grows.
+
+@ 16.8.6T The Moon
+W There has never been flowing water on the surface of the Moon. It has no air to hold it there.
+X Impacts make round craters and rays, not winding channels.
+Y Tectonic rilles are straight or gently curved. These wind like a river.
+C Sinuous means winding, like a snake. Something liquid flowed there. What could it be, without any water?
+Y Runny lava cut channels through the lunar plains, more than 3 billion years ago. Some were tunnels of lava whose roofs fell in later. Apollo 15 landed next to one of them, Hadley Rille.
+Z Sinuous rilles on the Moon
+
+@ 16.8.6B Magnitudes
+N 21 {6+2.5*Math.log10(1000**2)}
+- 13.5 {6+2.5*Math.log10(1000)} :: The light collected goes with the area, so with the square of the diameter: a million times, not a thousand.
+- 15 {2.5*Math.log10(1000**2)} :: That is how much the telescope adds. Your eye already gets to 6.
+- -9 {6-2.5*Math.log10(1000**2)} :: Faint objects have large magnitudes. Add, do not subtract.
+- 12 {6+Math.log10(1000**2)} :: Each factor of 10 in brightness is 2.5 magnitudes, not 1.
+C How many times the area does the telescope have? Every factor of 100 in light is 5 magnitudes.
+Y A thousand times the diameter is a million times the area, so it catches a million times the light. A million is 100 × 100 × 100, which is three steps of 5 magnitudes. The scale goes up as things get fainter.
+S $(1000)^2 = 10^6 = 100^3$
+S $6 + 3(5) = 21$
+Z faintest object
+F magnitudes :: Each step of 5 magnitudes is 100 times fainter.
+
+@ 12.12.20T Moon phases
+A first quarter = first quarter moon = 1st quarter = first-quarter
+- third quarter = last quarter = 3rd quarter :: The third quarter moon rises around midnight and sets around noon.
+- full = full moon :: A full moon is across from the Sun, so it sets at sunrise.
+- new = new moon :: A new moon is near the Sun, so it sets at sunset.
+- half moon = half = quarter :: Half lit is right, but there are two of those. Which one sets at midnight?
+- waxing crescent = waxing gibbous :: Close. A waxing crescent sets in the evening and a waxing gibbous after midnight. Halfway between them is the answer.
+C A new moon sets with the Sun, at about 6 in the evening. After a week the Moon has fallen a quarter turn behind. When does it set then?
+Y The Moon is up for about 12 hours. If it sets at midnight, it rose around noon and stood highest at sunset. So it is a quarter turn behind the Sun.
+Z setting around midnight
+F moonrise :: The first quarter moon is up from noon to midnight.
+
+@ 12.12.20B Moons
+N 1/2 {0.5} also: 0.5
+- 2 {2} :: That is the ratio from Io outward. The question starts with Ganymede and goes inward.
+- 1/4 {1/4} :: That is from Ganymede straight to Io. The common ratio takes one step.
+- 1/3 {1/3} :: The periods are about 7.2, 3.6 and 1.8 days. Divide each one by the one before.
+C The periods are about 7.2, 3.6 and 1.8 days. What do you multiply by each time?
+Y Each time Ganymede goes around once, Europa goes around twice and Io four times. This is an orbital resonance: the moons keep pulling on each other at the same places. It keeps the orbit of Io stretched, and that heats it.
+Z common ratio of the sequence
+F galilean :: Io, Europa and Ganymede. The nearer the moon, the shorter its period.
+
+@ 13.16.4T Asteroids
+A Trojans = Trojan = Trojan asteroids = Trojan asteroid = Trojan objects
+- Greeks = Greek camp :: The group ahead of Jupiter is called the Greek camp, but the name for both groups together is another one from the same war.
+- near-Earth asteroids = Apollos = Atens = Amors :: Those cross or come near Earth's orbit. The ones in the question stay with a planet.
+- centaurs = centaur :: Centaurs move among the giant planets on unstable orbits.
+- Kuiper belt objects = plutinos :: Those are out beyond Neptune.
+- moons = quasi-moons = satellites :: They go around the Sun, not around the planet.
+C They are named after the people in a war with a famous wooden horse.
+Y Sixty degrees ahead of a planet and 60 degrees behind it are two stable places, the Lagrange points L4 and L5. Jupiter has more than ten thousand known asteroids there. The Lucy spacecraft was launched in 2021 to visit some.
+Z lead or trail the planet by 60 degrees
+F trojans :: Two swarms share Jupiter's orbit, 60° ahead and 60° behind.
+
+@ 13.16.4B The Sun
+A sunspots = sunspot = sun spots = sun spot
+- solar flares = flares = flare = prominences = prominence :: Flares last only minutes. You need something that lasts for days and moves across the disk.
+- granules = granulation :: Granules last only a few minutes.
+- solar wind = corona = coronal mass ejections :: Those are outside the visible surface. The first observers saw something on the disk itself.
+- planets = moons :: To see the Sun turn, you need a mark on the Sun.
+C Galileo drew them day after day. They are dark because they are cooler than what is around them.
+Y Dark spots cross the face of the Sun in about two weeks, so it turns once in about four. Spots near the equator go around in 25 days, and those near the poles take longer. So the Sun does not turn like a solid ball.
+Z observing the movement of what features
+F sunspots :: The same spots, day after day: the Sun is turning.
+
+@ 12.3.23T Groundwater
+A flowing artesian = flowing artesian well = flowing
+? artesian = artesian well :: Artesian is right. In every artesian well the water rises. In this one it does something more. Which kind is it?
+- spring = springs :: A spring is a natural outlet. The question asks for a well.
+- geyser :: A geyser erupts because of heat. This water flows because of pressure.
+- pumped well = pump :: The question says that the water comes out freely, so no pump is needed.
+- water table well = unconfined :: In that kind of well the water stands at the water table, below the ground.
+C In any artesian well the water rises above its aquifer. Here it goes all the way up and out. Add the word for what it does at the top.
+Y The aquifer is squeezed between two layers that water cannot cross, and it is filled from higher ground. The weight of the water up there pushes it up the well. If it would rise above the ground, it flows out without a pump.
+Z pressure surface is above ground level
+F artesian :: The aquifer is filled from the hills, so the water rises above the ground.
+
+@ 12.3.23B Rock layers
+A disconformity
+- angular unconformity = angular :: In an angular unconformity the older layers are tilted. The question says horizontal and undeformed.
+- nonconformity = non-conformity :: In a nonconformity the older rock is igneous or metamorphic, not layered.
+- paraconformity :: A paraconformity has parallel layers but no visible erosion surface. The question names an erosional surface.
+- fault = intrusion :: Those cut across rocks. An unconformity is a gap in time.
+C The layers above and below are parallel, and only the time between them is missing. The prefix is dis-.
+Y An unconformity is a gap in the record. Layers were laid down, some were worn away, and new ones came on top. If the older layers stayed flat, it is hard to see: fossils may be the only sign of the missing time.
+Z horizontal, undeformed rock
+F unconform :: Three kinds of gap. In a disconformity all the layers are parallel.
+
+@ 13.15.19T Minerals
+A magnesium = Mg
+- calcium = Ca :: Calcium is in both.
+- carbon = C = oxygen = O :: Both are carbonates, so both have carbon and oxygen.
+- iron = Fe :: Iron can sneak into dolomite, but it is not in the formula.
+- silicon = Si = sulfur = S :: Neither mineral has that. Both are carbonates.
+C Calcite is CaCO_3. In dolomite another metal of the same group takes every second place of calcium.
+Y Calcite is CaCO_3 and dolomite is CaMg(CO_3)_2. Magnesium is just above calcium in the periodic table. A drop of cold, weak acid tells them apart: calcite fizzes, and dolomite hardly does until it is powdered.
+Z not that for calcite
+
+@ 13.15.19B Glaciers
+A glacier = ice = ice sheet = glaciers = a glacier = ice sheets = glacial ice = continental glacier
+- river = water = flood = stream = rivers :: A river can roll boulders, but Big Rock weighs about 16,500 tonnes.
+- volcano = lava = eruption :: Lava does not carry such a block for hundreds of kilometers.
+- wind :: Wind carries sand and dust, not boulders.
+- landslide = gravity = avalanche :: A landslide did drop it on top of the thing that carried it. For hundreds of kilometers something else did the work.
+- plate tectonics = earthquake :: Plates carry whole landscapes. An erratic was carried over the land.
+C It covered most of Canada 20,000 years ago, and it can carry a house.
+Y Big Rock fell onto the ice near Jasper, in the Rocky Mountains, and rode about 400 kilometers south to Okotoks. When the ice melted, it was left on the prairie. Lines of erratics show which way the old ice flowed.
+Z What carried this erratic
+F erratic :: The ice carries the boulder, melts, and leaves it behind.
+
+@ 16.3.4T Igneous rocks
+N 6 {360/(180-120)} u: sides = side w: hexagon = hexagonal
+- 5 {5} :: Five is the runner-up. Many columns have five sides, but one more is the most common.
+- 4 {4} :: Squares do cover a surface, but their cracks would meet at 90 degrees. Here they meet at about 120.
+- 3 {3} :: Triangles need more crack for the same area.
+- 8 {8} :: Eight-sided tiles do not cover a surface without gaps.
+C Bees use the same shape. The cracks meet three at a time, at about 120 degrees.
+Y Lava shrinks as it cools, and it cracks. Three cracks that meet at 120 degrees let go of the most stress with the least crack, and that makes hexagons. You can see it at the Giant's Causeway and at Devils Tower.
+Z most common polygon
+F columns :: Three cracks meet at 120°, and hexagons fill the surface.
+
+@ 16.3.4B Glaciers
+1 A lateral moraine runs along the side of the glacier, parallel to the flow.
+2 An end moraine is piled up across the front of the ice, at right angles to the flow.
+3 A medial moraine is a dark stripe down the middle, where two glaciers have joined. It runs with the flow.
+C Lateral means at the side and medial means in the middle. Which one lies across the front?
+Y A glacier works like a conveyor belt. Rubble from its sides rides along in stripes, and rubble that reaches the front drops there in a ridge across the valley.
+Z perpendicular to the direction of glacial flow
+F moraines :: The stripes go with the flow. The end moraine lies across it.
+
+@ 15.17.2T Light from hydrogen
+A radio = radio wave = radio waves = radiowave = radio wave region
+- microwave = microwaves :: Close. Microwaves run from about a millimeter to tens of centimeters, and many people count 21 cm among them. Astronomers call it radio.
+- infrared = IR :: Infrared waves are shorter than a millimeter.
+- visible = visible light = ultraviolet = UV :: Visible light has waves of less than a thousandth of a millimeter.
+- X-ray = gamma = gamma ray = X-rays = gamma rays :: Those are the shortest waves of all.
+C A wave as long as your hand is wide. Is that at the long end of the spectrum or at the short end?
+Y A hydrogen atom sends out this wave when its electron flips its spin. The wave is 21 centimeters long, so it passes through the dust that blocks visible light. That is how the arms of our galaxy were mapped.
+Z 21-centimeter line
+F spinflip :: The electron flips over, and a wave 21 cm long goes out.
+
+@ 15.17.2B Planets
+1 Hydrogen is about 90% on Jupiter and about 96% on Saturn.
+2 Helium is about 10% on Jupiter and only about 3% on Saturn.
+3 Methane is about 0.3% on Jupiter and about 0.45% on Saturn.
+C On Saturn, helium has been raining down into the deep for billions of years. What does that do to the air at the top?
+Y Saturn is colder inside, so helium forms drops there and sinks. This leaves less of it in the upper atmosphere, and the share of everything else goes up. The falling drops also warm the planet.
+Z Jupiter than of Saturn
+
+@ 13.16.9T Oceans
+W Rivers flow into the sea at all latitudes. They change the salt only near the coast.
+X Freezing does leave salt behind, but that happens near the poles, not at 30 degrees.
+Z Deep water does rise at the equator, but it is about as salty as other sea water. It is the rain that thins it.
+C Where are the rain forests, and where are the deserts? Rain thins the sea, and evaporation leaves the salt behind.
+Y Warm, moist air rises at the equator and drops its rain there. The dry air comes down at about 30 degrees, where the great deserts are, and there more water evaporates than falls.
+Z higher salt content than water at the equator
+F saltlat :: Rain wins at the equator, and evaporation wins at 30°.
+
+@ 13.16.9B Oceans
+1 It is rich in oxygen, because waves mix in air and algae make more.
+2 It is shallow, so light reaches most or all of it.
+3 It lies over the continental shelf, from the low-tide line to a depth of about 200 meters.
+C The neritic zone is the water over the continental shelf. Is it shallow or deep? What does that mean for light and oxygen?
+Y Light, nutrients from the land and plenty of oxygen make this narrow band the richest part of the sea. Coral reefs, kelp forests and most fisheries are there.
+Z typical neritic zone
+F neritic :: The shallow water over the shelf, with light all the way down.
+
+@ 15.7.13T Fossils
+X Regression is the sea drawing back from the land. It is not an evolutionary event.
+Y Convergence makes different groups alike. It does not make many new species.
+Z Extinction would leave fewer kinds of fossils in the younger layer, not more.
+C Younger layers lie on top. So did the number of species go up or down with time?
+Y The layer with few fossils is older. Then many new species appeared: an evolutionary radiation. The Cambrian explosion and the spread of mammals after the dinosaurs are examples.
+Z evolutionary events
+F radiation :: Few kinds below, many kinds above: life branched out.
+
+@ 15.7.13B Weathering
+W Frost wedging works in small cracks and makes sharp, broken blocks, not a smooth dome.
+Y Growing salt breaks off grains, mostly in deserts and by the sea.
+Z Water erosion carries rock away. It is not a kind of mechanical weathering.
+C Exfoliation means peeling, like an onion. The granite formed deep down, under a great load. What happened when the load was gone?
+Y Granite forms under kilometers of rock. When that rock wears away, the pressure drops and the granite expands. It cracks in curved sheets that lie one on top of the other, and these fall off one by one. The dome is left.
+Z exfoliation dome
+F exfoliate :: The load is gone, the granite expands, and sheets peel off.
+
+@ 17.13.5T Folds
+W A basin is a bowl. Its layers dip inward from all sides.
+Y A dome is an arch in all directions. Its layers dip outward on all sides.
+Z A mountain range can hold many of these, but a monocline is one bend in the rock.
+C Anticline, syncline, monocline. What do the three have in common?
+Y A monocline is a single step: flat layers bend down and then run flat again. Often a fault lies deep below, and the soft layers drape over it. Anticlines bend up, synclines bend down, and all three are folds.
+Z monocline
+F folds :: Three kinds of fold.
+
+@ 17.13.5B Tsunamis
+W Sixty is about right near the shore, where the water is shallow.
+X A hundred is too slow for the deep ocean.
+Z That is faster than sound in air. The deepest sea would have to be about 20 km deep.
+C In the open ocean it crosses the Pacific in less than a day, about as fast as a jet plane.
+Y A tsunami's speed is the square root of g times the depth. In 5 km of water that is 220 meters per second, about 500 miles per hour, and more over the deepest parts. As the water gets shallow, the wave slows down and piles up.
+S $v = \sqrt{gd} = \sqrt{(9.8)(5000)} = 221\ \text{m/s} \approx 500\ \text{mi/h}$
+Z top speed
+F tsunami :: Fast and low over deep water, slow and high near the shore.
+
+@ 17.10.2T Moons
+A Neptune
+- Uranus :: The moons of Uranus are named after characters of Shakespeare and Pope: Titania, Oberon, Miranda.
+- Saturn :: Saturn's moons include Titan, Rhea and Enceladus, named mostly after titans and giants.
+- Jupiter :: Jupiter's moons are named after companions of the god, such as Io and Europa.
+- Pluto = Mars :: Mars has Phobos and Deimos, and Pluto has Charon and four small ones.
+C Proteus and the Nereids are gods of the sea in Greek myth. Which planet is named after the Roman god of the sea?
+Y Moons are often named to match their planet. Neptune's largest moon, Triton, is a sea god too. Triton goes around backward, so it was probably captured, and that may be why the orbit of Nereid is so stretched.
+Z Proteus and Nereid
+
+@ 17.10.2B Telescopes
+A chromatic aberration = chromatic = colour aberration = color aberration = achromatism = chromatic aberrations
+- spherical aberration = spherical :: Spherical aberration comes from the shape of a lens or mirror: its edge focuses at a different place from its middle, for every colour.
+- dispersion :: Dispersion is the cause: glass bends each colour by a different amount. The question asks for the blur that it makes in a telescope.
+- diffraction = diffraction limit :: Diffraction spreads light because of the size of the opening.
+- astigmatism = coma = aberration :: That is a flaw of shape. The question is about colours. Put the Greek word for colour in front of aberration.
+C Chroma is Greek for colour. The second word means a flaw in an image.
+Y Glass bends blue light more than red, so blue comes to a focus first, and the image gets coloured edges. A mirror reflects all colours alike. That is one reason why Newton built a telescope with a mirror, and why all large telescopes have one.
+Z light rays of different colors
+F chromatic :: Blue light is bent more, so it focuses closer to the lens.
+
+@ 17.2.11T Exoplanets
+A Doppler effect = Doppler shift = Doppler = Doppler shifting = the Doppler effect
+- red shift = redshift = blue shift = blueshift :: That is what you see, first to the red and then to the blue. The question asks for the name of the phenomenon behind both.
+- transit = eclipse :: In a transit the planet blocks some of the light. The brightness changes, not the frequency.
+- gravitational lensing = microlensing :: Lensing makes a star behind it look brighter. It does not come from the motion of the star.
+- parallax :: Parallax comes from the motion of Earth. It is used to find distances.
+- wobble = gravity :: The wobble is the motion itself. The question asks what the motion does to the light.
+C An ambulance siren sounds higher as it comes and lower as it goes away. The same happens to light.
+Y A planet and its star both go around their centre of mass, so the star moves a little toward us and away again. Its light shifts to the blue and then to the red. This method found the first planet around a star like the Sun, in 1995.
+Z changes in the frequencies of emitted starlight
+F wobble :: The star comes toward us and moves away, and its light shifts with it.
+
+@ 17.2.11B The early universe
+W Stars have been making helium for 13 billion years, but most of that is still locked inside them, and it adds only a little.
+X Supernovae make heavier elements, from oxygen to iron.
+Z Merging neutron stars make very heavy elements, such as gold.
+C About a quarter of all ordinary matter is helium, even in gas that has never been in a star. When could it have been made?
+Y In the first few minutes the whole universe was as hot as the core of a star. Protons and neutrons fused into helium until it had cooled too much. That left about 75% hydrogen and 25% helium by mass, just as measured.
+Z primary source of the helium-4
+
+@ 12.11.16T Weather
+X A tornado that spins the other way is called anticyclonic.
+Y Lightning high above the storm clouds is called a sprite or a blue jet.
+Z A hurricane can form out of season, but it has no special name.
+C It is white and rough, and it grows on trees and fences on the windy side. You also find it in an old freezer.
+Y Tiny drops of fog can stay liquid below 0 degrees Celsius. When they touch something, they freeze at once and trap air. That makes rime white and rough. Frost is different: it forms from water vapour, without any drops.
+Z weather phenomenon rime
+
+@ 12.11.16B Fossils
+W Iceland is made of young volcanic rock, at most about 16 million years old.
+X The Canary Islands are volcanoes of the last 70 million years or so.
+Y The rocks at the surface of southern Florida are only a few million years old.
+C Trilobites died out 252 million years ago. Which of these places has rocks older than that?
+Y Trilobites lived in the seas of the Paleozoic Era. Manitoba was under a shallow sea then, and its limestone holds the largest whole trilobite ever found, 72 centimeters long. The other three places are too young.
+Z trilobites
+F eras :: Trilobites lived in the Paleozoic Era and died out at its end.
+
+@ 13.6.8T Orbits
+W A circle is a closed orbit. The comet would stay forever.
+X An ellipse is a closed orbit too, however long it is.
+Z On a hyperbola the comet has energy to spare and still has some speed left far away. The question says the minimum.
+C An ellipse always comes back. A hyperbola escapes with energy to spare. Which curve is right on the border?
+Y With just enough energy to escape, the comet slows down all the way and comes to rest only infinitely far away. Its total energy is zero, and the path is a parabola.
+Z minimum amount of energy needed to escape
+F orbitshapes :: Less energy: closed orbits. Just enough: a parabola. More: a hyperbola.
+
+@ 13.6.8B Earth's atmosphere
+A thermosphere
+- ionosphere :: The ionosphere is the electrically charged part. It is named for its charge and lies mostly inside the layer that is asked for.
+- mesosphere :: The mesosphere is just below. Meteors burn up there.
+- stratosphere :: The stratosphere holds the ozone layer. Auroras are much higher.
+- troposphere :: The troposphere is where the weather is.
+- exosphere = magnetosphere :: That is higher still, where there is almost no gas left to glow.
+C It is the layer above the mesosphere, and its name means heat.
+Y Electrons from space hit atoms of oxygen and nitrogen at a height of about 100 to 300 kilometers, and the atoms glow. The International Space Station flies through the same layer.
+Z auroras primarily occur
+F airlayers :: Auroras glow in the thermosphere, far above the weather.
+
+@ 16.8.12T Tides
+M new = new moon ; full = full moon
+- first quarter = third quarter = last quarter = quarter = first quarter and third quarter = quarter moons :: At the quarters the Sun and the Moon pull at right angles, and the tides are weak: neap tides.
+- crescent = gibbous = waxing = waning :: The Sun, Earth and Moon have to be in one line.
+C The Sun and the Moon have to pull along the same line. When are the Sun, Earth and Moon in a row?
+Y The Moon raises the larger tide and the Sun a smaller one, about half as large. When the three are in line, the two tides add up, and the high tides are the highest. It has nothing to do with the season: they come about every two weeks.
+Z Spring tides
+F springtide :: In line, the two pulls add up. At right angles, they partly cancel.
+
+@ 16.8.12B Oceanic crust
+1 Deepest. Magma that stays in the chamber cools slowly into gabbro, and crystals settle in layers.
+2 Shallowest. Lava that comes out into cold sea water freezes in rounded lumps, like pillows.
+3 In the middle. The cracks that feed the lava fill with rock, one beside the other, like a deck of cards on edge.
+C Follow the magma on its way up: from the chamber, through the cracks, out onto the sea floor.
+Y The ocean floor is built in this order at every mid-ocean ridge. Pieces of it, called ophiolites, have been pushed up onto land, for example in Cyprus and Oman, so you can walk from the pillows down to the mantle.
+Z deepest to shallowest
+F oceancrust :: From the magma chamber, through the dikes, to the pillows on top.
+
+@ 14.7.2T Faults
+W At a strike-slip fault the blocks slide sideways past each other. Nothing goes up or down.
+X A reverse fault forms when the crust is squeezed. A graben needs it to be stretched.
+Y A thrust fault is a flat reverse fault, from squeezing.
+C A graben is a block that has dropped down. Does the crust have to be stretched for that, or squeezed?
+Y When the crust is pulled apart, it breaks along sloping cracks. Some blocks drop, and those are grabens. The ones left standing are horsts. Death Valley and the Rhine Valley are grabens.
+Z Horsts and grabens
+F horst :: The crust is stretched, and the graben drops between two normal faults.
+
+@ 14.7.2B Plate boundaries
+1 The plate boundary is far out in the middle of the Atlantic, so this coast is quiet. It is passive.
+2 The Pacific side has the San Andreas Fault and the volcanoes of the Cascades. It is active.
+3 This coast faces the Atlantic too, with no plate boundary near it. It is passive.
+C A passive margin has no plate boundary along the coast. Which of these has earthquakes and volcanoes?
+Y North America and Africa were once joined, and the Atlantic opened between them. Both coasts now sit in the middle of their plates, with wide shelves and few earthquakes.
+Z passive margins
+F margins :: The plate boundary is in the middle of the Atlantic, not at its coasts.
+
+@ 12.16.4T Meteorites
+W Stony meteorites are mostly silicate minerals. The pattern grows in metal.
+Y Moon rocks are basalt and other rock, with hardly any metal.
+Z Carbonaceous chondrites are dark, crumbly stone with water and carbon in it. They never melted.
+C The pattern is made of long crystals of two alloys of iron and nickel. Which object is made of metal?
+Y Inside a small body that melted, the iron and nickel sank to the core and cooled by only a few degrees in a thousand years or more. The slow cooling let the two alloys grow as crossing bands. Nobody can copy that in a laboratory, so the pattern proves that a stone came from space.
+Z Widmanstatten patterns
+
+@ 12.16.4B Planets
+X Mercury has a single shell with no moving plates.
+Y Volcanoes did cover the plains of Mercury, but they do not make long cliffs.
+Z The Sun does raise tides in Mercury's crust, but they are far too weak to explain cliffs over 1,000 meters high.
+C An old apple gets wrinkles. What happens to the size of a hot metal ball as it loses its heat?
+Y Mercury's iron core has been cooling and shrinking for billions of years. The crust became too large for it and broke, with one side pushed over the other. The planet's radius has shrunk by about 7 kilometers.
+Z Lobate scarps
+F scarps :: The planet shrinks, and one block is pushed up over the next.
+
+@ 12.3.17T Planets
+W Two of the terrestrial planets, Mercury and Venus, show all phases. Mars does not.
+X The jovian planets are far away and always look nearly full.
+Z Superior planets are farther from the Sun than we are. We always see most of their bright side.
+C To look new, a planet has to come between us and the Sun. Which planets can do that?
+Y Inferior means closer to the Sun than Earth is: Mercury and Venus. On the near side of the Sun they turn their dark side to us, and on the far side they look full. Galileo saw this in Venus and knew that it goes around the Sun.
+Z full range of phases
+F venusphases :: Venus is new when it is on our side of the Sun, and full when it is behind it.
+
+@ 12.3.17B Fusion in stars
+A CNO cycle = CNO = carbon-nitrogen-oxygen cycle = carbon nitrogen oxygen cycle = carbon-nitrogen-oxygen = CNO-cycle = carbon nitrogen oxygen = C-N-O cycle
+- proton-proton chain = pp chain = proton proton chain = p-p chain :: The proton-proton chain needs no carbon. It is the main one in the Sun and in smaller stars.
+- triple alpha = triple-alpha process = triple alpha process :: The triple-alpha process makes carbon out of helium. Here hydrogen becomes helium.
+- carbon cycle = carbon burning :: That is not the name. Two more elements take part, and all three are in the name.
+- Krebs cycle = Calvin cycle :: That cycle belongs to living cells.
+C The name is three letters: the symbols of three neighbours in the periodic table. Carbon is the first.
+Y A carbon nucleus takes up four protons, one after the other, turns into nitrogen and oxygen on the way, and at the end gives off a helium nucleus. The carbon comes back unchanged, so it is a catalyst. The cycle needs a hotter core than the Sun's to be the main one.
+Z carbon as a catalyst
+F cno :: Four protons go in, helium comes out, and the carbon is back.
+
+@ 17.9.12T Groundwater
+A water table = the water table = groundwater table
+- aquifer = aquifers :: An aquifer is a whole body of rock that holds water. The question asks for the top surface of the water in the ground.
+- groundwater = ground water :: The stream does lose its water to the groundwater. The question asks for the level: the top of it.
+- floodplain = river bed = streambed = bedrock :: Those are parts of the land. The question asks for a surface of water under it.
+- vadose zone = zone of aeration = unsaturated zone :: That is the dry zone that the water sinks through.
+- aquiclude = aquitard :: That is a layer that water cannot cross.
+C Below it, every hole in the ground is full of water. It is the level at which water stands in a well.
+Y Water runs downhill. If the stream is higher than the water table, its water sinks through the bed into the ground, so it loses water. If the water table is higher, groundwater seeps into the stream, and the stream gains.
+Z Losing streams
+F losing :: A losing stream sits above the water table. A gaining stream sits in it.
+
+@ 17.9.12B Earthquakes
+1 At a convergent boundary a plate can sink, and earthquakes follow it down to about 700 kilometers. They are shallow, middle and deep.
+2 At a divergent boundary the crust is thin and hot below, so only the top few kilometers can break.
+3 Inside a plate, breaks happen in the cold upper crust, so these are shallow too.
+C Rock has to be cold to break. Where does cold rock go down deep?
+Y Warm rock bends and flows instead of breaking, so most earthquakes are less than 70 kilometers deep. Only a sinking plate stays cold enough to break at greater depths.
+Z primarily shallow-focus earthquakes
+F quakedepth :: Only a sinking plate carries earthquakes down deep.
+
+@ 13.17.18T Moons
+A Io
+- Europa :: Europa is next out. Tidal heating keeps an ocean liquid under its ice, but it has no such volcanoes.
+- Enceladus :: Enceladus shoots out water, not lava. It is a moon of Saturn.
+- Triton = Titan = Ganymede = Callisto :: That moon is icy. The answer is a rocky moon close to its planet.
+- Earth :: Earth has about 1,500 active volcanoes, but another body gives off far more lava for its size. Earth's heat does not come from tides.
+- Venus = Mars :: Its volcanoes run on heat from inside, not on tides.
+C It is the innermost of the four large moons of Jupiter, with a two-letter name.
+Y Jupiter pulls hard on Io, and Europa and Ganymede keep its orbit from becoming a circle. So Io is squeezed and let go again every 42 hours, and the friction melts its inside. It has about 400 active volcanoes.
+Z result of tidal heating
+F galilean :: Io is the closest of the four, so it is squeezed the most.
+
+@ 13.17.18B Doppler effect
+W The shift is a fraction of the wavelength, not a fixed number of nanometers.
+Y Beta (486 nm) and gamma (434 nm) are shorter than alpha, so their shifts are smaller, not larger.
+Z The galaxy is moving away, so all the lines move to longer waves.
+C Every wavelength is stretched by the same factor. Are the beta and gamma lines longer or shorter than the alpha line?
+Y The redshift stretches all waves by the same fraction, here about 0.1%. The shorter the wave, the fewer nanometers that is.
+S $z = \frac{0.7}{656.3} = 0.00107$
+S $0.00107\times 486.1 = 0.52\ \text{nm}$
+Z changes in the beta and gamma lines
+F balmer :: The same fraction of a shorter wave is a smaller shift.
+
+@ 12.5.15T Earth's layers
+A mantle = the mantle = Earth's mantle
+- core = outer core = inner core :: The core is dense, but it is small: about 32% of the mass.
+- crust = the crust :: The crust is less than 1% of the mass. It is as thin as the skin of an apple.
+- lower mantle = upper mantle :: That is part of the right layer. Name the whole layer.
+- lithosphere = asthenosphere :: Those are thin shells near the top.
+C It is not the densest layer, but it is by far the largest: about 84% of the volume.
+Y The mantle has about 67% of Earth's mass, the core about 32%, and the crust less than 1%. The core is more than twice as dense, but it takes up only about 15% of the space.
+Z largest percentage of the Earth's total mass
+F massshare :: The mantle holds two thirds of the mass.
+
+@ 12.5.15B Continents
+X Around 458 million years ago the continents were scattered. Gondwana was in the south.
+Y Around 650 million years ago an older supercontinent, Rodinia, had broken up.
+Z Around 750 million years ago Rodinia was starting to break up.
+C Pangaea was there when the first dinosaurs appeared. When was that?
+Y Pangaea came together about 335 million years ago and began to break up about 200 million years ago, in the time of the early dinosaurs. The opening Atlantic split it.
+Z Pangaea intact
+F pangaea :: Pangaea lasted from about 335 to 200 million years ago.

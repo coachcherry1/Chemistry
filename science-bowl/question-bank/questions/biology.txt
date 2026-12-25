@@ -496,3 +496,509 @@ C Progesterone comes from the corpus luteum, which forms after ovulation.
 Y After ovulation the empty follicle becomes the corpus luteum, which makes progesterone. The peak is about a week later, in the secretory phase, and it keeps the lining of the uterus ready.
 Z Progesterone levels reach a peak
 F cycle :: Progesterone rises only after ovulation.
+
+@ 17.10.6T Body temperature
+A hypothalamus = the hypothalamus
+- thalamus :: The thalamus passes sensory signals on to the cortex. The thermostat sits just under it, and hypo- means under.
+- pituitary = pituitary gland = hypophysis :: The pituitary releases hormones, but it takes its orders from the part of the brain just above it.
+- medulla = medulla oblongata = brainstem = brain stem :: The medulla runs breathing and heart rate. Temperature is set higher up.
+- cerebellum :: The cerebellum handles balance and smooth movement.
+- cerebrum = cerebral cortex = cortex :: The cortex lets you decide to put on a coat. Shivering and sweating are started without it.
+C It is the size of an almond, and it also controls hunger, thirst and the pituitary gland.
+Y The hypothalamus compares the temperature of the blood with a set point near 37 degrees Celsius. Too warm, and it starts sweating and widens the vessels of the skin. Too cold, and it starts shivering.
+Z Thermoregulation in mammals
+F thermostat :: The hypothalamus works like a thermostat: whatever the change, the response pushes the other way.
+
+@ 17.10.6B Embryo development
+A ectoderm = surface ectoderm = the ectoderm
+- mesoderm :: The mesoderm makes muscle, bone, blood and the heart. The lens comes from the outside of the embryo.
+- endoderm :: The endoderm lines the gut and the lungs. The lens comes from the outside of the embryo.
+- neural crest = neural tube = neuroectoderm :: The retina grows from the neural tube, but the lens forms from the skin side. Name the germ layer that both belong to.
+C The lens starts as a patch of skin that thickens and sinks in. Which germ layer makes skin?
+Y The outer layer makes the skin and the nervous system. Where the growing eye touches the embryo's surface, that surface folds in and pinches off as the lens.
+Z the lens of the mammalian eye
+F gastrula :: The outer layer makes the skin, the nerves and the lens of the eye.
+
+@ 12.3.18T Classification
+1 Carnivora is the order of the leopard. Cats, dogs, bears and seals all belong to it.
+2 Chordata is its phylum. Every animal with a backbone is a chordate.
+3 Canidae is the dog family: dogs, wolves and foxes. A leopard is a cat, family Felidae.
+C A leopard is a cat. Which of the names means dogs?
+Y The leopard is phylum Chordata, class Mammalia, order Carnivora, family Felidae, genus Panthera. Family names of animals end in -idae, and canis is Latin for dog.
+Z apply to the leopard
+
+@ 12.3.18B Plant groups
+1 A sequoia is a conifer: it carries its seeds in cones and has needle-like leaves.
+2 An orchid has flowers, and its seeds form inside a fruit. It is an angiosperm.
+3 The Douglas fir is a conifer. It is not a true fir, but it is in the pine family.
+C Coniferophyta means the cone-bearing plants. Which of the three has a flower?
+Y Conifers are gymnosperms: their seeds sit open on the scales of a cone. Flowering plants, such as orchids, enclose their seeds in a fruit.
+Z phylum Coniferophyta
+
+@ 12.10.2T Heart
+N 2 {1+1} u: chambers = chamber
+- 3 {2+1} :: Three chambers, two atria and one ventricle, is the heart of a frog and of most reptiles.
+- 4 {2+2} :: Four chambers is the heart of a bird or a mammal, which pumps blood to the lungs and to the body separately.
+- 1 {1} :: One chamber could not both collect the blood and push it. A fish has one for each job.
+C Blood goes around a fish in a single loop: heart, gills, body, heart. It needs one chamber to receive and one to pump.
+Y A fish has one atrium and one ventricle. The blood passes through the heart once per trip, because the gills lie on the way to the body.
+Z chambers are in a fish heart
+F fishheart :: A fish has one loop and two chambers. A mammal has two loops and four.
+
+@ 12.10.2B Plant life cycles
+1 The green, leafy moss is the gametophyte. The sporophyte is only a stalk with a capsule that grows on it.
+2 The large fern with fronds is the sporophyte. Its gametophyte is a flat green heart smaller than a fingernail.
+3 In a gymnosperm the tree is the sporophyte. The gametophytes are a few cells inside the pollen and the ovule.
+C The gametophyte is the haploid stage. In which plant is the part that you notice haploid?
+Y The simpler the land plant, the larger its haploid stage. Mosses are mostly gametophyte. In ferns the diploid plant takes over, and in seed plants the gametophyte is almost invisible.
+Z gametophyte is the dominant stage
+
+@ 12.5.22T DNA cloning
+A plasmids = plasmid
+- vectors = vector = cloning vector :: Vector is the word for anything that carries a gene into a cell. A virus can be one too. The question asks for the small loop.
+- chromosomes = chromosome :: The chromosome of a bacterium is a loop too, but a large one with thousands of genes.
+- phages = bacteriophage = bacteriophages :: A phage is a virus. It can also carry genes into bacteria, but it is not a loop of bare DNA.
+- operons = operon :: An operon is a group of genes with one switch. It is not a separate loop.
+C Bacteria trade these small circles, and they often carry genes for antibiotic resistance.
+Y A plasmid is a small circle of DNA that copies itself apart from the chromosome. Put a gene into it, put it into E. coli, and every new bacterium makes copies of the gene.
+Z small loop of DNA
+F plasmid :: The loop is cut, the gene is joined in, and the bacteria copy it.
+
+@ 12.5.22B Hormones of the pancreas
+A islets of Langerhans = beta cells of the islets of Langerhans = pancreatic islets = beta cells = islets = islet cells = Langerhans islets = islet of Langerhans
+- alpha cells :: Alpha cells sit in the same clusters, but they release glucagon, which raises the glucose in the blood.
+- acinar cells = acini = acinus = exocrine cells :: Those cells make digestive enzymes and send them down a duct. Hormones go into the blood.
+- pancreatic duct = duct = ducts :: The duct carries digestive juice to the intestine. Insulin goes straight into the blood.
+- delta cells :: Delta cells release somatostatin, which slows down the other cells.
+C They look like small islands among the enzyme-making cells, and they are named after a German doctor.
+Y About a million small clusters of hormone cells are scattered through the pancreas. The beta cells in them release insulin when blood glucose rises.
+Z Insulin is secreted
+F glucose :: Beta cells answer high glucose with insulin. Alpha cells answer low glucose with glucagon.
+
+@ 16.4.9T Cell division
+A microtubules = microtubule
+- microfilaments = microfilament = actin = actin filaments = actin filament :: Microfilaments are made of actin. They pinch the cell in two at the end, but they do not pull the chromosomes.
+- intermediate filaments = intermediate filament = keratin :: Intermediate filaments give a cell strength, like ropes. They do not build the spindle.
+- tubulin :: Tubulin is the protein. The question asks for the fiber that is built from it.
+- centrosomes = centrosome = centrioles = centriole :: Centrosomes are where the fibers start. The question asks what the fibers are.
+- kinetochore = kinetochores :: Kinetochores are the plates on the chromosomes that the fibers hold on to.
+C Of the three kinds of fiber in the cytoskeleton, it is the widest, and it is hollow.
+Y Microtubules are hollow tubes built from tubulin. In mitosis they grow from the two centrosomes, attach to the chromosomes, and shorten to pull the copies apart.
+Z mitotic spindle apparatus
+F spindle :: Microtubules reach from the two poles to the chromosomes.
+
+@ 16.4.9B Reproduction
+1 Budding is another kind of asexual reproduction: a new animal grows out of the side of its parent, as in a hydra.
+2 Partheno- means virgin. The egg develops without a sperm.
+3 If the egg keeps all of the mother's chromosomes, the offspring is her clone. Aphids do this in summer.
+C Take the word apart: parthenos is Greek for virgin, and genesis means origin.
+Y In parthenogenesis an egg develops without being fertilized. Aphids, some lizards and some sharks do it. When meiosis is skipped, the young are genetic copies of the mother.
+Z true of parthenogenesis
+
+@ 15.9.22T Animal phyla
+A Nematoda = nematodes = nematode = roundworms = roundworm
+- Annelida = annelids = annelid = segmented worms :: Annelids are the segmented worms, such as the earthworm. C. elegans has a smooth body with no segments.
+- Platyhelminthes = flatworms = flatworm :: Flatworms, such as planarians and tapeworms, are flat and have no body cavity. C. elegans is round.
+- Arthropoda = arthropods = arthropod :: Arthropods have jointed legs. The fruit fly is the famous model organism of that phylum.
+- Cnidaria = cnidarians :: Cnidarians are jellyfish, corals and hydras.
+C It is a clear worm about 1 millimeter long. Its body is smooth and round, not flat and not segmented.
+Y C. elegans is a roundworm. Every adult hermaphrodite has exactly 959 body cells, and biologists have traced each one back to the egg. That is what an exact development means.
+Z C. elegans is a model organism
+
+@ 15.9.22B Glycolysis
+1 Glycolysis has no 5-carbon step. Five-carbon sugars belong to the pentose phosphate pathway.
+2 Four-carbon molecules turn up later, in the citric acid cycle.
+3 Fructose 1,6-bisphosphate is split into two 3-carbon molecules, and everything after that has 3 carbons.
+C Start with 6 carbons and split the molecule exactly in half.
+Y Glycolysis goes from one 6-carbon glucose to two 3-carbon pyruvates. No carbon is lost on the way, so there is nothing with 5 or 4 carbons.
+Z intermediates in glycolysis
+F carbons :: Glycolysis: 6 carbons, then two times 3.
+
+@ 17.13.9T Plant movements
+A gravitropism = geotropism = negative gravitropism = negative geotropism
+- phototropism = positive phototropism :: Phototropism is growing toward light. A stem in a dark closet still grows up, because it senses gravity.
+- thigmotropism :: Thigmotropism is growing in response to touch, as when a vine curls around a wire.
+- hydrotropism :: Hydrotropism is growing toward water.
+- positive gravitropism = positive geotropism :: Positive means with the pull of gravity. That is what a root does.
+C The ending -tropism means growing in response to something. Put the thing that pulls down in front of it.
+Y Auxin collects on the lower side of a stem that lies flat. There it makes the cells grow longer, so the stem bends up. In a root the same hormone slows growth, so the root bends down.
+Z against the pull of gravity
+F tropism :: Auxin sinks to the lower side. It speeds up a stem and slows down a root.
+
+@ 17.13.9B Digestion
+A trypsin
+- trypsinogen :: Trypsinogen is what enterokinase works on. The question asks for the active protein that comes out.
+- pepsin :: Pepsin works in the stomach, and acid switches it on.
+- chymotrypsin :: Chymotrypsin is switched on by trypsin, one step later.
+- lipase = amylase :: Those enzymes are released already active. Enterokinase switches on an enzyme that cuts proteins.
+- enteropeptidase :: That is another name for enterokinase itself.
+C The pancreas sends out an inactive form whose name ends in -ogen. Enterokinase cuts a piece off, and the name loses that ending.
+Y Enterokinase sits on the wall of the small intestine and cuts trypsinogen into trypsin. Trypsin then switches on the other protein-cutting enzymes. Keeping them inactive until then stops the pancreas from digesting itself.
+Z activity of enterokinase
+F zymogens :: Enterokinase starts trypsin, and trypsin starts the rest.
+
+@ 15.5.17T Neurotransmitters
+A dopamine
+- L-dopa = levodopa = L dopa :: L-dopa is the drug. The brain turns it into the neurotransmitter that is missing.
+- serotonin :: Serotonin affects mood, sleep and appetite. Many antidepressants raise it. Parkinson's disease starts with the loss of a different one.
+- acetylcholine :: Acetylcholine is too strong in Parkinson's disease, compared with its partner. It falls in Alzheimer's disease.
+- GABA = gamma-aminobutyric acid :: GABA is the main neurotransmitter that quiets neurons. Its loss is linked to Huntington's disease.
+- norepinephrine = noradrenaline = adrenaline = epinephrine :: Those are made from the missing neurotransmitter, and they drive the fight or flight response.
+C It is also the messenger of the brain's reward system.
+Y In Parkinson's disease the neurons of the substantia nigra die. They make dopamine, which the brain needs to start smooth movements. Dopamine cannot cross into the brain from the blood, so patients take L-dopa, which can.
+Z Parkinson's disease
+
+@ 15.5.17B Genetics
+N 3/16 {3/4*1/4}
+- 9/16 {3/4*3/4} :: That is the fraction with both dominant traits: yellow and round.
+- 1/16 {1/4*1/4} :: That is the fraction with both recessive traits: green and wrinkled.
+- 3/4 {3/4} :: That is the fraction with yellow seeds, whatever their shape. The seeds must be wrinkled too.
+- 1/4 {1/4} :: That is the fraction with wrinkled seeds, whatever their colour. The seeds must be yellow too.
+- 3 {3} :: Three parts of a 9 : 3 : 3 : 1 ratio. Turn it into a fraction of all the offspring.
+C Take the two genes one at a time. What fraction is yellow? What fraction is wrinkled? Then multiply.
+Y A dihybrid cross gives 9 : 3 : 3 : 1. The two genes are inherited separately, so the chances multiply: 3 of 4 are yellow, and 1 of 4 is wrinkled.
+S $\frac{3}{4}\times\frac{1}{4} = \frac{3}{16}$
+Z yellow, wrinkled seeds
+F dihybrid :: Three of the sixteen boxes are yellow and wrinkled.
+
+@ 15.5.8T Diseases
+A African trypanosomiasis = sleeping sickness = African sleeping sickness = trypanosomiasis = human African trypanosomiasis
+- malaria :: Malaria is caused by a protist too, but a mosquito carries it.
+- Chagas disease = Chagas = American trypanosomiasis :: Chagas disease comes from a close relative of this protist, in the Americas. The kissing bug carries it.
+- leishmaniasis :: Leishmaniasis is spread by sand flies.
+- river blindness = onchocerciasis :: River blindness is caused by a worm and spread by black flies.
+- dengue = dengue fever = yellow fever :: Those are caused by viruses and carried by mosquitoes.
+C In its last stage the parasite enters the brain, and patients can hardly stay awake by day.
+Y The protist is Trypanosoma brucei, which swims with a flagellum in the blood. It keeps changing its coat proteins, so the immune system never catches up.
+Z tsetse fly
+
+@ 15.5.8B Gene transfer
+1 In transformation a bacterium picks up loose DNA from its surroundings. The donor may be long dead.
+2 In transduction a virus carries the DNA from one bacterium to the next.
+3 In conjugation the donor holds on to the recipient with a pilus and passes a plasmid across.
+C One of the three needs a bridge between two living cells.
+Y Conjugation needs contact: a tube called a pilus draws the two cells together. Transformation uses loose DNA, and transduction uses a phage, so the donor and recipient never have to meet.
+Z require cell-to-cell contact
+F transfer :: Three ways to move a gene between bacteria. Only one needs contact.
+
+@ 15.13.23T Muscle contraction
+A calcium = Ca^{2+} = Ca2+ = Ca+2 = calcium ion = calcium ions = Ca
+- sodium = Na+ = Na :: Sodium carries the electrical signal along the outside membrane. A different ion acts on troponin.
+- potassium = K+ = K :: Potassium leaving the cell resets the membrane. It does not bind to troponin.
+- magnesium = Mg2+ = Mg+2 = Mg :: Magnesium goes with ATP. The ion that binds to troponin has the same charge.
+- ATP :: ATP is not a single ion, and it binds to myosin. It lets myosin go and gives it energy.
+C It is stored in the sarcoplasmic reticulum and floods out when the nerve signal comes.
+Y At rest, tropomyosin covers the places on actin where myosin would hold on. Calcium binds to troponin, troponin changes shape and pulls tropomyosin aside, and the muscle can contract.
+Z binds to troponin
+F muscle :: Calcium comes out of its store and binds to troponin on the actin.
+
+@ 15.13.23B Evolution
+W Carnivora gave rise to the other sea mammals that you may think of: seals, sea lions and walruses.
+X Manatees live in the water too, but their closest relatives are elephants. Whales and manatees took to the water separately.
+Z Odd-toed ungulates are horses, rhinos and tapirs. The other group of hoofed animals is closer.
+C Their closest living relative is the hippopotamus. How many toes does a hippo have on each foot?
+Y Whales came from land animals with an even number of toes. Fossil whales have the ankle bone that is found only in that group, and DNA shows that hippos are their closest living relatives.
+Z Whales and dolphins are most closely related
+
+@ 12.8.6T Griffith's experiment
+W Toxins could make a mouse sick, but they would not be passed on. The changed bacteria stayed deadly for generations.
+X Many biologists guessed protein at the time. In 1944 Avery and his team destroyed the proteins, and the change still happened.
+Y Avery and his team also destroyed the RNA, and the change still happened.
+C The harmless bacteria changed for good, and so did all their descendants. Which substance is inherited?
+Y Heat killed the deadly bacteria but left pieces of their DNA whole. The harmless ones took up the gene for a protective coat and became deadly. Griffith called this transformation.
+Z substances caused this transformation
+F griffith :: Neither kills the mouse alone. Together they do, because DNA passes from the dead to the living.
+
+@ 12.8.6B The eye
+A fovea = fovea centralis = the fovea
+- macula = macula lutea :: The macula is the yellowish area around it. The question asks for the tiny pit at its centre.
+- optic disc = optic disk = blind spot :: That is where the optic nerve leaves the eye. It has no photoreceptors at all.
+- cornea = lens = pupil = iris :: That is part of the front of the eye. The question asks for a region of the retina.
+- rods = cones = cone cells :: Those are the photoreceptors themselves. The question asks for the place where they are packed most tightly.
+C It is a small pit in the retina, straight behind the lens. You are pointing it at these words now.
+Y The fovea is packed with cones, about 150,000 or more in each square millimeter, so it gives the sharpest vision. It has no rods. That is why a faint star is easier to see when you look slightly to one side.
+Z highest density of photoreceptors
+F retina :: Cones crowd into the fovea. The blind spot has none.
+
+@ 13.1.7T Fishes
+A cartilage = cartilaginous tissue
+- bone = bones :: Bony fishes are the other large group. Sharks and rays have a lighter, more flexible skeleton.
+- chitin :: Chitin is the skeleton of insects and crabs, on the outside of the body.
+- collagen :: Collagen is a protein in this tissue, but the question asks for the tissue.
+- calcium carbonate :: That is the material of shells and corals.
+C Your ears and the tip of your nose have it too. Sharks and rays are the best-known members of the group.
+Y Chondros is Greek for cartilage, and ichthys means fish. Sharks, rays and skates have skeletons of cartilage, which is lighter than bone and helps an animal that has no swim bladder.
+Z skeletons of Chondrichthyans
+
+@ 13.1.7B Plant water loss
+A xylem = the xylem
+- phloem :: Phloem carries sugar from the leaves. Its flow is explained by pressure, not by a pull.
+- stomata = stoma = guard cells :: Water leaves the plant through the stomata. The question asks for the tubes it climbs in.
+- roots = root = root hairs :: Water comes in through the roots. The question asks for the tubes it climbs in.
+- cambium = vascular cambium :: The cambium makes the new tubes. It does not carry water.
+C It carries water up from the roots, in tubes made of dead cells.
+Y Water evaporates from the leaves and pulls on the water behind it. Hydrogen bonds hold the molecules together (cohesion), so the whole column in the xylem is pulled up (tension), even in a tall tree.
+Z cohesion-tension hypothesis
+F xylem :: Evaporation pulls at the top, and hydrogen bonds hold the column together.
+
+@ 12.8.11T Glycolysis
+W The committed step comes later: phosphofructokinase adds the second phosphate. Glucose-6-phosphate can still become glycogen or a pentose.
+X That split is the fourth step. The question asks about the first.
+Y The first step spends an ATP. Nothing is gained until the second half of glycolysis.
+C The first step puts a charged phosphate group on glucose. Can something charged slip out through the membrane?
+Y Hexokinase moves a phosphate from ATP to glucose. The transporters in the membrane do not carry glucose-6-phosphate, and its charge keeps it from crossing the oily membrane. So the sugar is trapped in the cell.
+Z result of the first step
+
+@ 12.8.11B Citric acid cycle
+A decarboxylation = oxidative decarboxylation = decarboxylation reaction
+- carboxylation :: Carboxylation adds a carbon dioxide. Here the number of carbons goes down.
+- dehydrogenation :: Dehydrogenation takes away hydrogen. That is the oxidation itself. The question asks how carbon is lost.
+- phosphorylation :: Phosphorylation adds a phosphate group. It does not change the number of carbons.
+- hydrolysis = dehydration :: Those reactions add or remove water, not carbon.
+- reduction = redox :: Reduction is the gain of electrons, by NAD^+ here. The question asks how carbon is lost.
+C The carbon leaves as CO_2. The name begins with de- and has the carboxyl group in it.
+Y In two steps of the cycle a carboxyl group leaves as CO_2 while NAD^+ takes up electrons: 6 carbons to 5, then 5 to 4. The CO_2 you breathe out comes from steps like these.
+Z reduces the number of carbons
+F krebs :: Each lost carbon leaves as carbon dioxide.
+
+@ 15.4.16T Proteins
+A denaturation = denature = denaturing = denatured
+- hydrolysis = proteolysis = digestion = degradation :: That cuts the chain into pieces. Here the chain stays whole and only loses its shape.
+- renaturation = refolding = folding :: That is the way back: the protein regains its shape.
+- mutation :: A mutation changes the gene. Here the protein was made correctly and then lost its shape.
+- coagulation :: Coagulation is what may follow, when unfolded proteins clump together, as in a boiled egg.
+- inactivation = deactivation :: The protein does stop working, but the question asks for the name of losing its shape.
+C It is what heat does to the white of an egg. The word means taking away its nature.
+Y Heat, acid or salt breaks the weak bonds that hold a protein folded: hydrogen bonds, ionic bonds and nonpolar contacts. The peptide bonds stay whole. A protein without its shape does not work.
+Z change shape or unfold entirely
+F denature :: The weak bonds break and the shape is lost. The chain itself stays whole.
+
+@ 15.4.16B Mimicry
+A Batesian = Batesian mimicry
+- Mullerian = Müllerian = Muellerian = Mullerian mimicry :: In Müllerian mimicry both species are dangerous or taste bad, and they share one warning. The kingsnake is harmless.
+- aggressive = aggressive mimicry = Peckhamian :: In aggressive mimicry the hunter looks harmless, like the lure of an anglerfish. Here the harmless one looks dangerous.
+- camouflage = cryptic coloration = crypsis :: Camouflage hides an animal. These bright bands are meant to be seen.
+- aposematism = warning coloration = aposematic coloration :: That is the coral snake's own honest warning. The question asks about the copy.
+C One snake is dangerous and the other is bluffing. The name comes from Henry Bates, who studied butterflies in the Amazon.
+Y A harmless species copies a dangerous one, and predators avoid both. It works only while the real thing is common enough for predators to learn the lesson.
+Z is not venomous
+
+@ 15.8.22T Blood cells
+W Fibroblasts make the collagen of connective tissue. They come from a different line of cells, not from the blood.
+X Erythrocytes are red blood cells. They have their own line and stay in the blood.
+Z Endothelial cells line the blood vessels. They are not made from white blood cells.
+C A monocyte is a large white blood cell. When it moves into a tissue it grows and becomes a big eater.
+Y Monocytes travel in the blood for a day or two, squeeze out into a tissue, and grow into macrophages. The word means big eaters: they swallow bacteria and dead cells.
+Z precursors to which of the following
+
+@ 15.8.22B Viruses
+1 A virulent phage always takes over the cell, makes copies and bursts it. That is the lytic cycle.
+2 The lysogenic cycle hides the phage's DNA in the bacterium. Only temperate phages, such as lambda, can do that.
+3 A prophage is phage DNA that sits inside the bacterium's chromosome. It is part of the lysogenic cycle, so it goes with statement 2.
+C Virulent means that it always kills. Which of these is the way of killing at once?
+Y Virulent phages, such as T4, know only one way: infect, multiply, burst. Temperate phages can also wait as a prophage, copied along with the cell for generations.
+Z virulent phages
+F lytic :: A virulent phage can only burst the cell. A temperate phage can also hide in its DNA.
+
+@ 15.10.6T Population growth
+A carrying capacity = the carrying capacity
+- limiting factor = limiting factors :: A limiting factor, such as food or space, is what causes the limit. The question asks for the largest population it allows.
+- equilibrium = steady state :: The population does level off there, but the threshold itself has its own name.
+- biotic potential = r = intrinsic growth rate :: That is how fast a population could grow with no limits. It is the r of the model, and the question asks for K.
+- population density :: Density is the number of individuals in an area. It does not say where growth stops.
+C It is the largest number that the food and space of a place can support.
+Y At first the curve climbs as fast as an exponential one. As the population nears K, food and space run short, and growth slows to nothing.
+S $\frac{dN}{dt} = rN\left(\frac{K-N}{K}\right)$
+Z threshold K
+F logistic :: The exponential curve never stops. The logistic one levels off at K.
+
+@ 15.10.6B Chordates
+1 Vertebrae come later, and only in vertebrates. Sea squirts and lancelets are chordates with no backbone.
+2 The notochord is a stiff rod along the back. It gives the phylum its name.
+3 Pharyngeal slits appear in every chordate embryo. In fish they become gills. In you they become parts of the ear and throat.
+C Lancelets are chordates but have no backbone. What rod do they have in its place?
+Y Four things mark every chordate embryo: a notochord, a hollow nerve cord along the back, pharyngeal slits and a tail behind the anus. A backbone is found only in vertebrates.
+Z all chordates
+F chordate :: The four marks of every chordate embryo.
+
+@ 12.17.13T RNA processing
+A guanine = G = 7-methylguanine = methylguanosine = 7-methylguanosine = guanosine
+- adenine = A = adenosine :: Adenine makes up the tail at the other end, the three-prime end.
+- cytosine = C :: Cytosine is not used for the cap. Its partner in the double helix is.
+- uracil = U :: Uracil is an ordinary letter of RNA. It is not used for the cap.
+- thymine = T :: Thymine is found in DNA, not in mRNA.
+C In DNA it pairs with cytosine.
+Y The cap is a guanine with an extra methyl group, joined to the RNA back to front. It protects the end from enzymes and helps the ribosome find the place to start.
+Z five-prime cap
+F mrna :: The finished mRNA: a guanine cap at one end and a tail of adenines at the other.
+
+@ 12.17.13B Neurons
+1 At rest the voltage-gated sodium channels are shut. They open when the membrane reaches the threshold.
+2 The voltage-gated potassium channels are shut too. The resting voltage comes from other channels that are always open and leak potassium.
+3 The pump never stops. For each ATP it moves 3 sodium ions out and 2 potassium ions in.
+C Voltage-gated means that a change in voltage opens them. At rest, has the voltage changed?
+Y A neuron at rest sits near minus 70 millivolts with its voltage-gated channels shut. The sodium-potassium pump keeps working to hold sodium outside and potassium inside, and it uses ATP to do it.
+Z a neuron at rest
+F restpump :: At rest the gates are shut and the pump keeps running.
+
+@ 15.13.5T Cell cycle control
+A G_{0} = G0 = G zero = G naught = G-zero = G-naught = G nought = G0 phase = quiescence
+- S = S phase = synthesis :: S phase is where a cell goes when it passes the checkpoint. There it copies its DNA.
+- G2 = G two = G2 phase :: G2 comes after the DNA has been copied. This cell has not got that far.
+- apoptosis = programmed cell death :: A badly damaged cell may be sent to die, but the question asks for a resting state.
+- interphase :: Interphase is G1, S and G2 together. The question asks for a state outside the cycle.
+- mitosis = M = M phase :: Mitosis is the end of the cycle. This cell has not even started to copy its DNA.
+C It is written with the letter G and a number, and the number is lower than 1.
+Y G_{0} is a rest outside the cycle. Most nerve and muscle cells stay in it for life. Liver cells can leave it and divide again when the liver is hurt.
+Z fails to pass the G1 checkpoint
+F gzero :: A cell that does not pass the G1 checkpoint leaves the cycle.
+
+@ 15.13.5B Meiosis
+A chiasma = chiasmata
+- synapse = synapsis :: Synapsis is the pairing of the two chromosomes. The X appears later, where they have swapped pieces.
+- centromere :: The centromere holds two sister copies together, and it also makes an X shape. The question is about the place where crossing over happened.
+- tetrad = bivalent :: A tetrad is the whole group of four strands. The question asks for the X-shaped point in it.
+- synaptonemal complex = synaptonemal :: That protein zipper holds the pair side by side. It is gone by the time the X can be seen.
+- recombination = crossover = crossing over :: That is the event. The question asks for the structure that you can see.
+C It is named after the Greek letter that looks like an X: chi.
+Y A chiasma is where two matching chromosomes have broken and rejoined with each other. It holds the pair together until they are pulled apart in anaphase I.
+Z X-shaped structure
+F crossing :: Where the two chromosomes swapped pieces, they still hang together: that point is a chiasma.
+
+@ 14.8.14T Inheritance
+N 50 {100*(1/4+1/4)} u: percent = % also: 0.5 = 1/2
+- 25 {100*1/4} :: That counts one kind only. Both AA and aa breed true.
+- 75 {100*3/4} :: That is how many show the dominant colour. Two thirds of those are Aa, and Aa does not breed true.
+- 100 {100} :: That would need a true-breeding parent. This plant carries two different alleles.
+- 0 {0} :: Self-pollination of Aa gives AA and aa as well as Aa.
+C Draw the square for Aa times Aa. Which boxes have two copies of the same allele?
+Y True-breeding means homozygous: the offspring are all like the parent. Aa times Aa gives 1 AA, 2 Aa and 1 aa, so half of them are homozygous.
+S $\frac{1}{4} + \frac{1}{4} = \frac{1}{2} = 50\%$
+Z true-breeding
+F monohybrid :: AA and aa breed true. The two Aa boxes do not.
+
+@ 14.8.14B Mitosis
+1 In prophase the chromosomes condense and the spindle starts to grow between the two centrosomes.
+2 Anaphase takes only a few minutes. Prophase takes the longest.
+3 The microtubules between the two centrosomes grow and push them to opposite ends of the cell.
+C Watch one cell: the spindle grows as the chromosomes thicken, and the pulling apart is over in minutes.
+Y Prophase builds the spindle, metaphase lines the chromosomes up, anaphase pulls the copies apart, and telophase makes two nuclei. Under a microscope few cells are ever seen in anaphase, because it is so short.
+Z true of mitosis
+F spindle :: The spindle grows between the two centrosomes and pushes them apart.
+
+@ 12.12.12T Cellular respiration
+A protons = proton = H^+ = H+ = hydrogen ions = hydrogen ion = hydrogen
+- electrons = electron :: Electrons move along the chain in the membrane. Their energy pumps something else across.
+- oxygen = O2 :: Oxygen waits at the end of the chain and takes the electrons. It is not pumped.
+- sodium = Na+ = sodium ions :: Sodium gradients drive nerves and some transporters. Mitochondria use a smaller ion.
+- ADP = ATP = phosphate :: ATP is what is made. The question asks what piles up and drives the making of it.
+- NADH = NAD+ = FADH2 :: NADH brings in the electrons. The question asks what is pumped across the membrane.
+C ATP synthase turns like a water wheel. The smallest ion there is flows through it.
+Y The electron transport chain pumps protons out of the matrix. They can flow back only through ATP synthase, and that flow drives it to join ADP and phosphate.
+Z chemiosmotic gradient
+F chemiosmosis :: Protons are pumped out, and they flow back through ATP synthase.
+
+@ 12.12.12B Nervous system
+A microglia = microglial cells = microglial cell = microglial
+- astrocytes = astrocyte = astroglia :: Astrocytes feed neurons and help to form the blood-brain barrier. They are not the defenders.
+- oligodendrocytes = oligodendrocyte :: Oligodendrocytes wrap axons of the brain and spinal cord in myelin.
+- Schwann cells = Schwann cell :: Schwann cells wrap axons outside the brain and spinal cord.
+- ependymal cells = ependymal cell = ependymal :: Ependymal cells line the spaces in the brain and move the fluid there.
+- macrophages = macrophage = lymphocytes = T cells = B cells :: Those defend the rest of the body. The blood-brain barrier keeps most of them out, so the brain has its own.
+C They are the smallest of the glial cells, and the name says so.
+Y Microglia are the macrophages of the brain. They wander through the tissue and swallow dead cells and invaders.
+Z immune response in the central nervous system
+
+@ 12.9.8T Fungi
+A chitin
+- cellulose :: Cellulose makes the cell walls of plants. Fungi use a similar chain with nitrogen in it.
+- peptidoglycan = murein :: Peptidoglycan makes the cell walls of bacteria.
+- lignin :: Lignin stiffens wood. Some fungi digest it, but none build with it.
+- glucan = beta-glucan = glucans :: Fungal walls do contain glucans. The compound that they are known for has nitrogen in it.
+- keratin :: Keratin is the protein of hair and nails.
+C The shells of insects and crabs are made of it too.
+Y Chitin is a chain of glucose units that each carry a nitrogen group. It is strong and light. Your own cells do not make it, so drugs against fungi can aim at the wall.
+Z Fungal cell walls
+
+@ 12.9.8B Digestion
+X The reticulum works together with the rumen and catches heavy things that were swallowed. Most of the fermenting happens in its much larger neighbour.
+Y The omasum squeezes water out of the food after it has been fermented.
+Z The abomasum is the true stomach. It has acid and enzymes, like yours.
+C The animals are named after it, and it is by far the largest of the four.
+Y The rumen of a cow holds about 150 liters. Microbes in it break down cellulose, which the cow cannot do alone, and make fatty acids that feed the cow.
+Z fermentation primarily occur
+F rumen :: The largest of the four chambers is a tank full of microbes.
+
+@ 12.1.16T Digestive enzymes
+1 Amylase is an enzyme. It cuts starch into sugars, in the mouth and in the small intestine.
+2 Bile acids break fat into small drops, like soap. They do not cut any bonds, so they are not catalysts.
+3 Insulin is a hormone. It tells cells to take up glucose, after digestion is over.
+C To catalyze is the work of an enzyme. Which name has the ending of an enzyme?
+Y Only amylase is an enzyme, and most enzymes end in -ase. Bile acids help by spreading the fat out, so that lipase can reach it. That is mechanical, not chemical.
+Z catalyze the chemical digestion
+
+@ 12.1.16B Embryo development
+1 A jellyfish has only two germ layers and radial symmetry. It is neither a deuterostome nor a protostome.
+2 Humans are chordates, and all chordates are deuterostomes.
+3 Sea cucumbers are echinoderms, like sea stars. Echinoderms are deuterostomes.
+C Deuterostome means second mouth. Echinoderms and chordates share it.
+Y In a deuterostome the first opening of the embryo becomes the anus, and the mouth forms second. This is why a sea cucumber is a closer relative of yours than an insect or a snail is.
+Z organisms that are deuterostomes
+
+@ 16.10.14T Blood
+A bilirubin = indirect bilirubin = unconjugated bilirubin
+- biliverdin :: Biliverdin is the green step before it. An enzyme quickly turns it into the yellow compound that builds up.
+- heme = haem = iron :: Heme is the part of hemoglobin that is being broken down. The question asks what it becomes.
+- bile :: Bile is the fluid from the liver. This pigment is what gives it its colour.
+- melanin :: Melanin is the brown pigment of skin and hair. It does not come from blood.
+- hemoglobin = haemoglobin :: Hemoglobin is where it starts. The question asks what is left after it is broken down.
+C It is yellow. When too much of it stays in the body, the skin and eyes turn yellow, which is called jaundice.
+Y Old red blood cells are broken down every day, and their heme becomes bilirubin. The liver sends it out in the bile. A liver with hepatitis cannot keep up, so it builds up in the blood. The yellow of an old bruise is bilirubin too.
+Z hemoglobin degradation
+
+@ 16.10.14B Separating proteins
+W Cation exchange sorts proteins by their positive charge. A large clump and a single protein can carry a similar charge.
+X Anion exchange sorts proteins by their negative charge. The difference here is size.
+Y Reverse phase sorts molecules by how nonpolar they are, and its solvents often unfold proteins.
+C Large clumps, smaller complexes: what is the difference between them? Pick the method that sorts by that.
+Y Gel filtration sorts by size. The beads have pores: small proteins wander into them and are held up, and large ones go around and come out first.
+Z large protein aggregates from smaller protein complexes
+F gelfilt :: Small proteins take the long way, through the pores. Large ones come out first.
+
+@ 12.14.9T Gene editing
+A CRISPR = CRISPR/Cas = CRISPR/Cas9 = CRISPR-Cas9 = CRISPR Cas9 = CRISPR Cas = Cas9
+- TALEN = TALENs = zinc finger nucleases = zinc finger nuclease :: Those older methods use a protein to find the place in the DNA. The question says guide RNA.
+- PCR = polymerase chain reaction :: PCR copies a piece of DNA. It does not edit a genome.
+- RNAi = RNA interference :: RNA interference blocks the mRNA. The gene itself stays as it was.
+- restriction enzymes = restriction enzyme :: Restriction enzymes cut at a short fixed sequence, and no RNA guides them.
+C It began as the immune system of bacteria. Its name is an acronym, and it won the 2020 Nobel Prize in Chemistry.
+Y Bacteria keep snippets of viral DNA, make RNA from them, and use it to guide a Cas nuclease to the same virus next time. With a guide RNA of your own, the nuclease cuts where you choose.
+Z synthetic guide RNAs
+F crispr :: The guide RNA finds the place, and Cas9 cuts both strands.
+
+@ 12.14.9B Tissues
+X Simple columnar cells are tall. They line the intestine and the stomach.
+Y Simple squamous cells are flat. They line places where things only have to pass through, such as capillaries, air sacs and Bowman's capsule.
+Z Stratified columnar means tall cells in several layers. It is rare in the body.
+C The cells of a tubule work hard and pump salts, but one layer is enough. Think of dice standing in a ring.
+Y Simple means one layer, and cuboidal means as tall as wide. That shape has room for the mitochondria that power the pumps, and one layer keeps the way short.
+Z lining kidney tubules
+F epithelia :: Flat, cube or column: the shape tells you what the cells do.
+
+@ 17.11.17T Immune system
+W In neutralization the antibodies cover a toxin or a virus so that it cannot attach to a cell. Nothing has to be eaten.
+X The MAC is the membrane attack complex. It punches holes in the bacterium instead of helping a cell eat it.
+Z Complementation belongs to genetics: two mutants make up for each other. The complement system is something else.
+C The antibody marks the bacterium as food. The word comes from the Greek for a tasty side dish.
+Y The antibodies hold the bacterium at one end, and their other end fits receptors on macrophages and neutrophils. A coated bacterium is much easier to grab and swallow.
+Z promotes phagocytosis
+F opsonin :: The antibodies are handles that a phagocyte can hold.
+
+@ 17.11.17B Enzymes
+X That is true: a regulator can switch a protein up or down. The question asks for the statement that is not true.
+Y That is true: the change of shape is how a site far away can affect the active site.
+Z That is true: when one oxygen binds to hemoglobin, the other three sites hold oxygen better.
+C Allo- means other. So where does an allosteric regulator bind?
+Y Allosteric means other place. The regulator binds away from the catalytic site, and it usually binds loosely, without a covalent bond. It works by changing the shape of the protein.
+Z NOT accurately describe allosteric regulation
+F allosteric :: The regulator binds at another place and changes the shape of the active site.

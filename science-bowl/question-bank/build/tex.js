@@ -5,7 +5,7 @@
  *
  * A copy of the AP midterm review's tex.js, extended with what the Science Bowl steps need:
  *   {} as an empty base (nuclear prescripts), \sqrt[3]{}, \hat{}, \bar{}, \int, \ell, | |, \sin \cos \tan \arctan,
- *   \pi \Omega \lambda \theta \mu \nu \varepsilon \Phi
+ *   \pi \Omega \lambda \theta \mu \nu \varepsilon \Phi \Lambda \tau \omega \eta \rho \sigma, \binom{}{}, \overline{}, \cosh, \ldots
  * Anything unknown throws, so the build stops on a typo.
  */
 'use strict';
@@ -13,12 +13,13 @@
 function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
 const OPS = { '=': '=', '+': '+', '-': '−', '(': '(', ')': ')', '[': '[', ']': ']', ':': ':', ',': ',', '/': '/', ';': ';',
-  '<': '<', '>': '>', '?': '?', '|': '|' };
+  '<': '<', '>': '>', '?': '?', '|': '|', "'": '′', '!': '!' };
 const CMDS = { times: '×', approx: '≈', rightarrow: '→', to: '→', leftarrow: '←', div: '÷', cdot: '·',
-  rightleftharpoons: '⇌', propto: '∝', neq: '≠', le: '≤', ge: '≥', lt: '<', gt: '>', uparrow: '↑', downarrow: '↓', pm: '±', int: '∫' };
+  rightleftharpoons: '⇌', propto: '∝', neq: '≠', le: '≤', ge: '≥', lt: '<', gt: '>', uparrow: '↑', downarrow: '↓', pm: '±', int: '∫', ldots: '…' };
 const GREEK = { alpha: 'α', beta: 'β', chi: 'χ', Delta: 'Δ', Sigma: 'Σ', pi: 'π', Omega: 'Ω', lambda: 'λ', theta: 'θ', mu: 'μ',
-  nu: 'ν', varepsilon: 'ε', Phi: 'Φ', gamma: 'γ', ell: 'ℓ' };
-const FUNCS = { log: 'log', ln: 'ln', sin: 'sin', cos: 'cos', tan: 'tan', arctan: 'arctan' };
+  nu: 'ν', varepsilon: 'ε', Phi: 'Φ', gamma: 'γ', ell: 'ℓ', Lambda: 'Λ',
+  tau: 'τ', omega: 'ω', eta: 'η', rho: 'ρ', sigma: 'σ' };
+const FUNCS = { log: 'log', ln: 'ln', sin: 'sin', cos: 'cos', tan: 'tan', arctan: 'arctan', cosh: 'cosh' };
 const ACCENTS = { hat: '^', bar: '¯' };
 
 function toMathML(src, display) {
@@ -60,6 +61,11 @@ function toMathML(src, display) {
         return '<mo stretchy="true" fence="true">' + d + '</mo>';
       }
       if (name === 'frac') { const a = group(), b = group(); return '<mfrac>' + a + b + '</mfrac>'; }
+      if (name === 'binom') {
+        const a = group(), b = group();
+        return '<mrow><mo stretchy="true" fence="true">(</mo><mfrac linethickness="0">' + a + b + '</mfrac><mo stretchy="true" fence="true">)</mo></mrow>';
+      }
+      if (name === 'overline') return '<mover>' + group() + '<mo stretchy="true">¯</mo></mover>';
       if (name === 'sqrt') {
         const n = /^\[(\d+)\]/.exec(src.slice(i));
         if (!n) return '<msqrt>' + group() + '</msqrt>';

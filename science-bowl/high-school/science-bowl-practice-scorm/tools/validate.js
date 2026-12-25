@@ -1,7 +1,7 @@
 /* node tools/validate.js: checks the activity without a browser, in a few seconds. Must pass before every commit.
  *
  * - house rules: no em dashes, relative paths, a manifest that lists every file, SCORM identifiers and a save key of its own
- * - the questions: data.js is what the bank builds; 25 toss-up and bonus pairs in each of the six categories, 2018 to 2022;
+ * - the questions: data.js is what the bank builds; 50 toss-up and bonus pairs in each of the six categories, 2018 to 2022;
  *   the wording is the Department of Energy's, letter for letter, apart from the repairs in question-bank/build/fixes.js
  * - the feedback: a line for every wrong choice and for every item of a list, a clue that does not give the answer away, a
  *   reason, a buzz phrase, a picture that exists with a caption; nothing read aloud holds markup or a sign that a voice drops
@@ -58,7 +58,7 @@ DATA.items.forEach((it) => {
   const got = it.w.map(strip).join(' ') + ' ' + (it.o || []).map((o) => o.map(strip).join(' ')).join(' ');
   if (bare(want) !== bare(got)) fail(it.id + ': the wording differs from the official one\n    ' + bare(want) + '\n    ' + bare(got));
 });
-DATA.cats.forEach(([c, name]) => { const l = DATA.items.filter((i) => i.cat === c), T = l.filter((i) => /T$/.test(i.id)); if (l.length !== 50 || T.length !== 25 || T.some((t) => !seen[t.id.replace(/T$/, 'B')])) fail(name + ': not 25 pairs (' + l.length + ' questions)'); });
+DATA.cats.forEach(([c, name]) => { const l = DATA.items.filter((i) => i.cat === c), T = l.filter((i) => /T$/.test(i.id)); if (l.length !== 100 || T.length !== 50 || T.some((t) => !seen[t.id.replace(/T$/, 'B')])) fail(name + ': not 50 pairs (' + l.length + ' questions)'); });
 
 /* -------------------------------------------------------------------------------------------------- feedback */
 const BANNED = [/spontaneous/i, /Graham/, /van der Waals/i, /diagonal rule/i, /6\.022/, /\bobviously\b|\bsimply\b|\bof course\b|\bjust remember\b/i, /[\u2014]/, /  /, /\?\?|!!/, /\bincorrect\b/i];
@@ -105,7 +105,7 @@ sa.forEach((it) => {
   (j.ask || []).forEach((e) => e.w.forEach((x) => verdict(it, x, ['form'], e.fb)));
   if (j.t === 'w' && j.ok[0].split(' ').length === 1) (j.nt || []).forEach((w) => { checks++; const r = Judge.check(it, w); if (r.v === 'right') fail(it.id + ': the real word "' + w + '" passes for ' + j.ok[0]); });
   /* the official answer as it is printed */
-  const off = B.RAW[it.id].a.replace(/’/g, "'"), main = off.replace(/\s*\((?!4, |–4, ).*$/, '');
+  const off = B.RAW[it.id].a.replace(/’/g, "'").replace(/\s*\[[^\]]*[a-z]-[^\]]*\]/gi, ''), main = off.replace(/(?:^|\s+)\((?![–-]?\d+, ).*$/, '');
   if (!/IN ANY ORDER|RADIUS|SINE/.test(off)) verdict(it, main, ['right']);
   const dn = /do not accept: (.*?)\)$/i.exec(off);
   if (dn) dn[1].split(', ').forEach((a) => verdict(it, a, ['wrong', 'close', 'form']));

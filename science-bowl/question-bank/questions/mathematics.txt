@@ -544,3 +544,574 @@ Y Solving the two cases gives -4 and 10/11. An absolute value is never negative,
 S $6x - 3 = 5x - 7$ gives $x = -4$, which fails the check
 S $6x - 3 = -(5x - 7)$ gives $11x = 10$, so $x = \frac{10}{11}$
 Z equals the absolute value
+
+@ 15.12.5T Logic
+W With both A and B true, neither "not A" nor "not B" holds. This is the exact opposite of the statement.
+X If A and B are both true, "if and only if" holds, but the statement is false.
+Z If A is false and B is true, the statement holds, but this one fails.
+C The statement fails in one case only. When are "not A" and "not B" both false? Find the choice that fails there too.
+Y "Not A or not B" is false only when A and B are both true. "A implies not B" also fails only then: A happens and B happens anyway. The same truth table means the same statement.
+Z not A or not B
+F truth :: Both are false in one case only: A and B true together.
+
+@ 15.12.5B Sequences
+N 1705 {[0,1,2,3,4].reduce((s, k) => s + 5*4**k, 0)}
+- 425 {[0,1,2,3].reduce((s, k) => s + 5*4**k, 0)} :: That is the sum of the first 4 terms. Add the fifth, 1280.
+- 1280 {5*4**4} :: That is the fifth term alone. The question asks for the sum of all five.
+- 212.5 {5*(5+80)/2} :: That treats the sequence as arithmetic. In a geometric sequence you multiply each time.
+- 6825 {[0,1,2,3,4,5].reduce((s, k) => s + 5*4**k, 0)} :: That is one term too many: the sum of the first 6.
+C From the first term to the third you multiply by the ratio twice. What number squared is 80/5?
+Y The ratio squared is 80/5 = 16. The sequence increases, so the ratio is 4 and not -4. The terms are 5, 20, 80, 320 and 1280.
+S $r^2 = \frac{80}{5} = 16 \to r = 4$
+S $S_5 = \frac{5(4^5 - 1)}{4 - 1} = \frac{5(1023)}{3} = 1705$
+Z first term 5 and third term 80
+
+@ 17.2.1T Lines
+N -1/3 {(4-3)/(8-11)}
+- -3 {(8-11)/(4-3)} :: You put the x's on the top. Slope is the change in y over the change in x.
+- 1/3 {(4-3)/(11-8)} :: Subtract in the same order on the top and on the bottom: 4 - 3 goes with 8 - 11.
+- 7/19 {(3+4)/(11+8)} :: Slope uses differences, not sums.
+C Change in y over change in x. Take the points in the same order both times.
+Y Going from (11, 3) to (8, 4), y goes up 1 while x goes back 3. So the line falls gently to the right.
+S $m = \frac{4 - 3}{8 - 11} = -\frac{1}{3}$
+Z slope of the line
+
+@ 17.2.1B Triangles
+N 86 {180-2*(180-133)} u: degrees = degree = °
+- 47 {180-133} :: That is one base angle. There are two of them. What is left for the third angle?
+- 133 {133} :: That is the angle outside the triangle.
+- 94 {2*(180-133)} :: That is both base angles together. Take it from 180.
+- 66.5 {133/2} :: The outside angle equals the vertex angle plus the other base angle, and those two are not equal.
+C An exterior angle and the angle beside it make a straight line. That gives you one base angle.
+Y The base angle is 180 - 133 = 47 degrees, and the other base angle is the same. The three angles add up to 180.
+S $180 - 2(47) = 86^\circ$
+Z exterior angle adjacent to a base angle
+F exterior :: 133 and 47 make a straight line. The two base angles are equal.
+
+@ 13.3.19T Transformations
+MO -7 {-7} ; 4 {6-2} vars: x y
+- 7 :: Reflecting across the y-axis changes the sign of x.
+- -4 = -8 :: That reflects across the x-axis. The y-axis is the vertical one, so y stays 6 and x changes sign.
+- 8 :: Down makes y smaller: 6 - 2.
+- 5 = -9 :: Down changes y, not x.
+C The y-axis is the mirror, so left and right change places. Which coordinate changes sign?
+Y The mirror stands upright, so the height stays the same and x changes sign: (-7, 6). Moving down 2 takes 2 from y.
+S $(7, 6) \to (-7, 6) \to (-7, 4)$
+Z reflected across the y-axis
+F reflect :: Across the y-axis, then 2 down.
+
+@ 13.3.19B Rational functions
+N 5/2 {5/2} also: 2.5 = 2 1/2
+- -7 {-7} :: At -7 the top is zero too. The factor x + 7 cancels and leaves a hole, not an asymptote.
+- 7 {7} :: At 7 only the top is zero. That is where the graph crosses the x-axis.
+- -5/2 {-5/2} :: Check the sign: 2x - 5 is zero when x is positive.
+- 1/2 {1/2} :: That is the horizontal asymptote, the ratio of the leading terms.
+C Factor the top and the bottom. What cancels? What is still zero in the bottom after that?
+Y The bottom is (2x - 5)(x + 7) and the top is (x - 7)(x + 7). The x + 7 cancels, so at x = -7 there is only a hole. Only 2x - 5 is left to make the bottom zero.
+S $\frac{(x-7)(x+7)}{(2x-5)(x+7)} = \frac{x-7}{2x-5}$
+S $2x - 5 = 0 \to x = \frac{5}{2}$
+Z vertical asymptote
+F holeasym :: An asymptote at 5/2, and only a hole at -7.
+
+@ 15.16.11T Integrals
+N 4 {Math.cbrt(216)-Math.cbrt(8)}
+- 208 {216-8} :: You took x itself. The function is the cube root of x: put 216 and 8 into it.
+- 6 {Math.cbrt(216)} :: That is the value at the top. Take away the value at the bottom.
+- 8 {Math.cbrt(216)+Math.cbrt(8)} :: You added. An integral is the value at the top minus the value at the bottom.
+C An integral undoes a derivative. What is the function, before the derivative was taken?
+Y The integral of a derivative is the change in the function itself. That is the fundamental theorem of calculus. There is no need to find the derivative at all.
+S $\sqrt[3]{216} - \sqrt[3]{8} = 6 - 2 = 4$
+Z derivative of the cube root of x
+
+@ 15.16.11B Sequences
+N 7805 {70*(2*8+69*3)/2}
+- 7910 {70*(2*8+70*3)/2} :: You added the step 70 times. From the first term to the 70th there are only 69 steps.
+- 215 {8+69*3} :: That is the 70th term. Now average it with the first one, and multiply by 70.
+- 15610 {70*(2*8+69*3)} :: That is twice too much. Each term would be paired with another one, so divide by 2.
+C Find the 70th term. Then the sum is the average of the first and the last, times the number of terms.
+Y The step is 3, and the 70th term is 69 steps after the first: 8 + 207 = 215. The average term is halfway between 8 and 215.
+S $a_{70} = 8 + 69(3) = 215$
+S $S = 70\times\frac{8 + 215}{2} = 35(223) = 7805$
+Z sum of the first 70 terms
+
+@ 16.5.11T Polynomials
+N 15 {2*2**4-7*2-3}
+- 43 {2*(-2)**4-7*(-2)-3} :: You put in -2. For x - 2, use the number that makes it zero: positive 2.
+- 1 {2*2**3-7*2-3+2} :: Check the power: the first term is x to the fourth, and 2 to the fourth is 16.
+- 21 {2*2**4-7*2+3} :: Check the last sign: it is minus 3.
+- 29 {2*2**4-3} :: You left out the middle term, -7x.
+C You do not need to divide. What is the value of the polynomial at x = 2?
+Y The remainder theorem says that dividing by x - 2 leaves the value of the polynomial at 2. The quotient times x - 2 is zero there, so only the remainder is left.
+S $2(2)^4 - 7(2) - 3 = 32 - 14 - 3 = 15$
+Z remainder when
+
+@ 16.5.11B Statistics
+N √14 {Math.sqrt(((9-13)**2+(11-13)**2+(13-13)**2+(19-13)**2)/4)}
+- 14 {((9-13)**2+(11-13)**2+(13-13)**2+(19-13)**2)/4} :: That is the variance. The standard deviation is its square root.
+- 2√14 {Math.sqrt((9-13)**2+(11-13)**2+(13-13)**2+(19-13)**2)} :: You forgot to divide the sum of the squares by 4.
+- 3 {((13-9)+(13-11)+0+(19-13))/4} :: That is the average distance from the mean. For the standard deviation, square the distances first.
+- 13 {(9+11+13+19)/4} :: That is the mean. Now find how far each number is from it.
+- 10 {19-9} :: That is the range.
+C Find the mean. Then square each distance from it, average the squares, and take the root.
+Y The mean is 13, and the distances are 4, 2, 0 and 6. Dividing by 4 treats the list as the whole group. For a sample taken from a larger group you would divide by 3.
+S $\frac{16 + 4 + 0 + 36}{4} = \frac{56}{4} = 14$
+S $\sigma = \sqrt{14}$
+Z standard deviation
+F deviations :: The mean is 13. Square each distance, then average.
+
+@ 15.16.19T Probability
+N 13 {(12+2)*12/12-1}
+- 12 {12} :: There are 11 ways to make 12 and 12 ways to make one other sum.
+- 7 {7} :: Seven is for ordinary dice, with 6 sides. These have 12.
+- 6.5 {(1+12)/2} :: That is the average of one die. There are two.
+- 24 {24} :: There is only one way to make 24: both dice show 12.
+C For ordinary dice it is 7: every number on the first die has a partner on the second. Which sum works that way here?
+Y Whatever the first die shows, exactly one number on the second makes 13: 1 with 12, 2 with 11, and so on. That gives 12 ways, more than for any other sum.
+Z most probable sum
+F dice12 :: The number of ways climbs to 12 at a sum of 13.
+
+@ 15.16.19B Divisibility
+N 636 {(l => l[l.length - 1] - l[0])([...Array(900).keys()].map(i => i + 100).filter(n => n % 12 === 0 && String(n) === [...String(n)].reverse().join('')))}
+- 888 {888} :: That is the largest one. Take away the smallest.
+- 252 {252} :: That is the smallest one. Take it from the largest.
+- 444 {888-444} :: 444 works, but there is a smaller one that starts with 2.
+- 666 {888-222} :: 222 is not divisible by 4: look at its last two digits, 22.
+- 737 {999-262} :: 999 is odd, so it is not divisible by 12.
+C Divisible by 12 means by 3 and by 4. The number is even, so it begins with an even digit too. Find the smallest and the largest.
+Y The last digit is even, and it is also the first. Starting with 2, the last two digits must be 12, 32, 52, 72 or 92, and the digits must add up to a multiple of 3: 252. At the top, 888 works.
+S $888 - 252 = 636$
+Z 3-digit palindromes each divisible by 12
+
+@ 16.5.17T Counting
+N 91 {14*13/2}
+- 182 {14*13} :: That counts each pair twice, once in each order. Drawn at the same time, the order does not matter.
+- 196 {14*14} :: One marble cannot be drawn twice.
+- 28 {14*2} :: Each marble can be paired with 13 others, not with 2.
+- 27 {14+13} :: Multiply the choices. Adding is for either one or the other.
+C How many choices for one marble, and then for the other? Does it matter which came first?
+Y There are 14 choices for one and 13 for the other. Red with blue is the same pair as blue with red, so divide by 2.
+S $\binom{14}{2} = \frac{14\times 13}{2} = 91$
+Z drawn simultaneously
+
+@ 16.5.17B Derivatives
+N 18 {Math.ceil(9+(9-4)/(5-2)*(11-5))-1}
+- 19 {9+(9-4)/(5-2)*(11-5)} :: That is on the straight line through the two points. The curve bends down, so it has to be below the line.
+- 20 {Math.ceil(9+(9-4)/(5-2)*(11-5))+1} :: A curve that bends down cannot rise above the line through two of its points, once it is past them.
+- 9 {9} :: The function may go on rising, only less and less steeply.
+C Draw the line through the two points and carry it on to x = 11. Is the curve above it or below it there?
+Y The slope between the points is 5/3, so the line reaches 9 + 10 = 19 at x = 11. A negative second derivative means that the slope keeps getting smaller. So the curve ends below 19, and the largest whole number below 19 is 18.
+S $9 + \frac{5}{3}(11 - 5) = 19$
+S $f(11) < 19$
+Z negative second derivative for all x
+F concave :: Past the two points, the curve stays below the line.
+
+@ 14.10.8T Averages
+N 16/5 {16/(8-3)} also: 3 1/5 = 3.2
+- 2 {16/8} :: Divide by the width of the interval, 8 - 3, not by 8.
+- 8/3 {16/(8-2)} :: From 3 to 8 the width is 5. Subtract the ends; do not count the whole numbers.
+- 80 {16*(8-3)} :: You multiplied by the width. An average is the area divided by the width.
+- 16 {16} :: That is the area under the curve. Spread it evenly over the width.
+C Think of the area as sand. Rake it flat over the whole interval. How high is it?
+Y The average value is the height of the rectangle that has the same area and the same width.
+S $\frac{1}{8 - 3}\int_3^8 f(x)\,dx = \frac{16}{5}$
+Z average value of f
+F avgvalue :: The rectangle has the same area as the curve.
+
+@ 14.10.8B Probability
+N 5/27 {3*(2/9)**2+3*(1/9)**2}
+- 1/6 {1/6} :: That is for fair dice. Here some doubles are more likely than others.
+- 15/36 {(3*4+3*1)/36} :: The weights of one die add up to 9, not 6: 2 + 1 + 2 + 1 + 2 + 1.
+- 1/9 {1/9} :: That is the chance of one even number on one die.
+- 5/9 {5/9} :: Check the weights: each die has 9 parts, so two dice have 81.
+C Give each odd number 2 parts and each even number 1 part. How many parts in all? Then square and add.
+Y The parts add up to 9, so an odd number has a chance of 2/9 and an even number 1/9. A double needs the same number twice, and there are six doubles to add.
+S $3\left(\frac{2}{9}\right)^2 + 3\left(\frac{1}{9}\right)^2 = \frac{12 + 3}{81} = \frac{5}{27}$
+Z each odd number is twice as likely
+
+@ 12.8.1T Logarithms
+N 100 {100}
+- 10 {10} :: Log base 10 of 10 is 1, so nothing would change. The bottom needs the old base.
+- 2 {2} :: That is the value of the bottom: log base 10 of 100 is 2. The question asks for the number inside.
+- 50 {50} :: That is inside the log on the top. The bottom needs the old base.
+- 5 {5} :: That is not needed. The bottom takes the old base.
+C This is the change of base rule: the log of the number over the log of the old base.
+Y To change the base, divide by the log of the old base. Here the bottom is log 100 = 2. So log base 100 of 50 is half of log 50, about 0.85.
+S $\log_{100} 50 = \frac{\log_{10} 50}{\log_{10} 100}$
+Z Log base 100 of 50
+
+@ 12.8.1B Counting
+N 16 {6+8+2} u: socks = sock
+- 4 {3+1} :: Four socks make sure of a pair of some colour. The question asks for a blue pair.
+- 14 {6+8} :: Those could all be red and white. You still need two blue ones.
+- 15 {6+8+1} :: That makes sure of one blue sock. A pair needs two.
+- 10 {8+2} :: The red ones could come out too, before any blue.
+- 3 {3} :: Three would be enough for two colours and any pair.
+C Think of the worst luck there is. Which socks could all come out before the first blue one?
+Y In the worst case you draw all 6 red and all 8 white socks first. Only then must the next two be blue.
+S $6 + 8 + 2 = 16$
+Z to be certain
+F socks :: The worst luck: all the red and white ones come first.
+
+@ 13.2.13T Rates
+N 12 {10/(20+30)*60} u: minutes = min = minute
+- 60 {10/(30-20)*60} :: You subtracted the speeds. That is for cars going the same way. These go in opposite directions.
+- 5 {(20+30)/10} :: You turned the fraction over. Time is distance divided by speed.
+- 24 {10/((20+30)/2)*60} :: That uses the average of the speeds. The gap grows by both speeds together.
+- 0.2 {10/(20+30)} :: That is in hours. Turn it into minutes.
+C How fast does the gap between them grow?
+Y They drive apart, so the gap grows by 20 + 30 = 50 miles each hour. Ten miles is one fifth of that.
+S $\frac{10\ \text{mi}}{50\ \text{mi/h}} = 0.2\ \text{h} = 12\ \text{min}$
+Z driving directly away from each other
+
+@ 13.2.13B Derivatives
+N -√3 {-Math.tan(Math.PI/3)}
+- √3 {Math.tan(Math.PI/3)} :: The size is right. The derivative of cosine is minus sine.
+- 2 {1/Math.cos(Math.PI/3)} :: That is one over cosine. The chain rule also needs the derivative of the cosine.
+- -√3/3 {-1/Math.tan(Math.PI/3)} :: That is the cotangent. Sine goes on the top.
+- -√3/2 {-Math.sin(Math.PI/3)} :: That is only the derivative of the inside. Divide it by the cosine.
+C The derivative of ln(u) is u' divided by u. Here u is cos x.
+Y The chain rule gives minus sine over cosine, which is minus the tangent. The tangent of π/3 is √3.
+S $f'(x) = \frac{-\sin x}{\cos x} = -\tan x$
+S $f'\left(\frac{\pi}{3}\right) = -\sqrt{3}$
+Z natural log of cosine x
+
+@ 17.9.2T Factorials
+N 462 {22*21}
+- 1.1 {22/20} :: The factorials do not cancel like that. Write out 22! as 22 × 21 × 20!.
+- 2 {2} :: 2 is the difference of 22 and 20. Dividing factorials leaves 22 × 21.
+- 9240 {22*21*20} :: One factor too many. The 20 belongs to 20!, which cancels.
+- 43 {22+21} :: Multiply the two that are left. Do not add them.
+- 484 {22*22} :: The factors go down by one: 22, then 21.
+C Write out 22! until you get to 20!. What is left after canceling?
+Y 22! is 22 × 21 × 20!, so the 20! cancels.
+S $\frac{22!}{20!} = 22\times 21 = 462$
+Z 22 factorial divided by 20 factorial
+
+@ 17.9.2B Probability
+N 0.028 {3*0.1**2*0.9+0.1**3} also: 7/250 = 2.8% = 2.8 percent
+- 0.01 {0.1**2} :: That is winning the first two games. Team A can also lose one of the first two and win the third.
+- 0.027 {3*0.1**2*0.9} :: You counted three games with exactly 2 wins. Winning all three also wins the series.
+- 0.019 {0.1**2+0.1**2*0.9} :: You counted one order with a loss. The loss can be in game 1 or in game 2.
+- 0.1 {0.1} :: That is one game. An underdog has a smaller chance over a series.
+- 0.001 {0.1**3} :: That is winning three in a row. Two are enough.
+C List the ways to win: WW, WLW and LWW. Add up their chances.
+Y Winning in two games has a chance of 0.01. Winning in three takes a loss in game 1 or in game 2, each with a chance of 0.009.
+S $(0.1)^2 + 2(0.1)^2(0.9) = 0.01 + 0.018 = 0.028$
+Z best-of-three series
+
+@ 17.6.6T Derivatives
+N 9 {3**2}
+- 3 {3} :: That is after one derivative. Each one brings out another 3.
+- 1 {1} :: The chain rule brings out a 3 each time you take the derivative.
+- 6 {3*2} :: The two 3s are multiplied, not added.
+- 27 {3**3} :: That is after three derivatives.
+~ -9 {-9} :: The second derivative is -9 cos 3x. The amplitude is a size, so it is not negative.
+C Each derivative brings out a 3 from the inside. Two derivatives: what is in front?
+Y The first derivative is -3 sin 3x and the second is -9 cos 3x. The amplitude is how far the wave goes from its middle line, so the minus sign does not count.
+S $y = -9\cos 3x$
+Z amplitude
+
+@ 17.6.6B Counting
+N 84 {14*13/2-(3-1)-(6-1)}
+- 91 {14*13/2} :: That counts the line through the 3 points three times, and the line through the 4 points six times.
+- 82 {14*13/2-3-6} :: You took those two lines out completely. Put one back for each.
+- 86 {14*13/2-3-4+2} :: Four points on a line make 6 pairs, not 4.
+- 182 {14*13} :: Each pair of points makes one line, whichever point you start from. Divide by 2.
+C Count all pairs of points first. Then ask how many times you counted the two special lines.
+Y There are 91 pairs. The three points on one line make 3 pairs but only 1 line, so take away 2. The four points make 6 pairs but only 1 line, so take away 5.
+S $\binom{14}{2} - \left(\binom{3}{2} - 1\right) - \left(\binom{4}{2} - 1\right) = 91 - 2 - 5 = 84$
+Z lines contain at least two of the 14 points
+F collinear :: Three pairs lie on one line, and six pairs on the other.
+
+@ 16.2.17T Solids
+N 19 {36/2+1} u: vertices = vertex
+- 18 {36/2} :: That is the number of corners of the base. Add the point at the top.
+- 37 {36+1} :: Only half of the edges are around the base. The others go up to the top.
+- 13 {36/3+1} :: A pyramid has two kinds of edges: around the base and up to the top. A prism has three.
+- 24 {36*2/3} :: That is for a prism, with a base at both ends.
+C Each corner of the base has two edges to call its own: one along the base, one up to the top.
+Y A pyramid on an n-sided base has n edges around the base and n edges up to the top. With 36 edges, n is 18. The vertices are the 18 corners and the top.
+S $2n = 36 \to n = 18$
+S $18 + 1 = 19$
+Z pyramid with 36 edges
+F pyramid :: A small one: 4 edges around, 4 up, and 4 + 1 vertices.
+
+@ 16.2.17B Sequences
+N 17/52 {1-(5/4)/(13/7)}
+- 35/52 {(5/4)/(13/7)} :: That is 1 minus r. Take it from 1.
+- 52/35 {(13/7)/(5/4)} :: You turned the fraction over. 1 - r is the first term divided by the sum.
+- -17/35 {1-(13/7)/(5/4)} :: Divide the first term by the sum, not the sum by the first term.
+- 87/52 {1+(5/4)/(13/7)} :: Check the sign: the sum is a over 1 minus r.
+C The sum is the first term divided by 1 - r. Solve that for r.
+Y An infinite geometric series adds up to a over 1 - r. So 1 - r is the first term divided by the sum.
+S $\frac{13}{7} = \frac{5/4}{1 - r}$
+S $1 - r = \frac{5}{4}\times\frac{7}{13} = \frac{35}{52} \to r = \frac{17}{52}$
+Z infinite geometric series
+
+@ 16.3.18T Functions
+W 2 is the smallest x, not a value of the function.
+X 4 is the smallest value. A function that always falls gets there at the end, at x = 6.
+Y 6 is the largest x, not a value of the function.
+C The slope is always negative. Is the graph highest at its left end or at its right end?
+Y A negative derivative means that the function always falls. So it starts at its largest value and ends at its smallest: f(2) is 8 and f(6) is 4.
+Z less than 0 for all x in the domain
+F falling :: It falls all the way, so it starts at the top.
+
+@ 16.3.18B Solids
+N 16 {Math.sqrt(7**2+14**2)} round
+- 21 {7+14} :: The slant height is the long side of a right triangle. Use the Pythagorean theorem.
+- 245 {7**2+14**2} :: That is the slant height squared. Take the square root.
+- 12 {Math.sqrt(14**2-7**2)} :: You subtracted the squares. The slant side is the hypotenuse, so add them.
+- 15 {15} :: Very close. √245 is 15.65, which rounds up.
+C Cut the cone straight down through its tip. The height, the radius and the slant height make a right triangle.
+Y The height and the radius meet at a right angle, and the slant height is the hypotenuse.
+S $\sqrt{7^2 + 14^2} = \sqrt{245} = 15.65 \approx 16$
+Z slant height
+F slant :: The slant height is the hypotenuse.
+
+@ 17.7.15T Solids
+W The tetrahedron has 4 vertices.
+X The cube has 8 vertices.
+Y The icosahedron has 12 vertices.
+C There are only five: the tetrahedron, cube, octahedron, dodecahedron and icosahedron. Count the vertices of each.
+Y The five have 4, 8, 6, 20 and 12 vertices. None has 16. There are only five, because at least three equal faces must meet at a corner and still leave it pointed.
+Z Platonic solid
+F platonic :: The five Platonic solids and their vertices.
+
+@ 17.7.15B Triangles
+N 11/14 {(7**2+8**2-5**2)/(2*7*8)}
+- 1/7 {(5**2+7**2-8**2)/(2*5*7)} :: That is the largest angle, across from 8. The smallest angle is across from the shortest side.
+- 1/2 {(5**2+8**2-7**2)/(2*5*8)} :: That is the middle angle, 60 degrees, across from 7. The smallest is across from 5.
+- 11/7 {(7**2+8**2-5**2)/(7*8)} :: A cosine cannot be more than 1. You left out the 2 in the bottom.
+- 5/8 {5/8} :: Side over side works only in a right triangle. Use the law of cosines.
+C The smallest angle is across from the shortest side, 5. Put that side alone in the law of cosines.
+Y The law of cosines finds the angle from the three sides. The side across from the angle is the one you subtract.
+S $\cos A = \frac{7^2 + 8^2 - 5^2}{2(7)(8)} = \frac{88}{112} = \frac{11}{14}$
+Z cosine of the smallest angle
+F lawcos :: The smallest angle is across from the shortest side.
+
+@ 13.2.10T Transformations
+W Dividing the zeroes by 2 is a horizontal squeeze. This stretch goes up and down.
+Y A shift to the right would add 2. A stretch does not shift anything.
+Z Doubling the zeroes is a horizontal stretch. This one goes up and down.
+C Every height is multiplied by 2. What happens to a height of 0?
+Y A vertical stretch multiplies each y by 2 and leaves each x alone. At a zero the height is 0, and 2 times 0 is still 0. So the zeroes stay at 4 and 12.
+Z vertically stretched
+F vstretch :: The points on the x-axis stay where they are.
+
+@ 13.2.10B Solids
+N π/6 {(4/3*Math.PI*(Math.PI/2)**3)/Math.PI**3}
+- 4π/3 {4/3*Math.PI} :: You used π as the radius. It is the diameter, so the radius is half of it.
+- 6/π {6/Math.PI} :: You turned the ratio over. The sphere goes on the top.
+- 1/6 {1/6} :: The π in the diameter cancels with the π in the edge, but the formula has another π of its own.
+- π/4 {Math.PI/4} :: That is a circle in a square. In three dimensions it is less.
+C The sphere just fits inside the cube. The size does not matter, so call the edge 2 and the radius 1.
+Y The sphere and the cube have the same width, so their size cancels. A sphere fills about 52% of the box that it just fits in.
+S $\frac{\frac{4}{3}\pi\left(\frac{\pi}{2}\right)^3}{\pi^3} = \frac{4\pi}{3\cdot 8} = \frac{\pi}{6}$
+Z ratio of the volume of a sphere
+F spherebox :: The sphere just fits in the cube.
+
+@ 17.4.2T Circles
+MO -3 {-6/2} ; -5 {-10/2} vars: x y
+- 3 = 5 :: The equation becomes (x + 3)^2 and (y + 5)^2. Each is zero at a negative number.
+- 6 = 10 = -6 = -10 :: Take half of 6 and half of 10 when you complete the squares.
+- √7 = 7 :: That belongs to the radius. The question asks for the centre.
+C Complete the squares: half of 6, and half of 10. Then watch the signs.
+Y Completing the squares gives the standard form. The centre is where both brackets are zero.
+S $(x + 3)^2 + (y + 5)^2 = -27 + 9 + 25 = 7$
+Z coordinates of the center
+
+@ 17.4.2B Integrals
+N 49/12 {((2*14-3)**1.5-(2*6-3)**1.5)/3/(14-6)} also: 4 1/12
+- 98/3 {((2*14-3)**1.5-(2*6-3)**1.5)/3} :: That is the integral. For the average, divide it by the width, 8.
+- 4 {(Math.sqrt(9)+Math.sqrt(25))/2} :: That is the average of the two ends. The curve bows up between them, so the true average is a little more.
+- 49/6 {((2*14-3)**1.5-(2*6-3)**1.5)/3/(14-6)*2} :: Check the chain rule: the 2 inside the root adds a factor of one half.
+C The average value is the integral divided by the width, 14 - 6. At the two ends 2x - 3 is 9 and 25.
+Y The integral of √(2x - 3) is one third of (2x - 3)^{3/2}. The ends were chosen so that the roots come out even: 27 and 125.
+S $\int_6^{14}\sqrt{2x-3}\,dx = \frac{(2x-3)^{3/2}}{3} = \frac{125 - 27}{3} = \frac{98}{3}$
+S $\frac{98}{3}\div 8 = \frac{49}{12}$
+Z average value
+
+@ 13.5.17T Logarithms
+N 27 {2**5-5}
+- 20 {5**2-5} :: You took 5 squared. The base is 2, so it is 2 to the fifth.
+- 32 {2**5} :: That is x + 5. Take away 5.
+- 5 {2*5-5} :: You multiplied 2 by 5. A log turns into a power: 2 to the fifth.
+- 37 {2**5+5} :: Move the 5 to the other side by subtracting.
+C Write it as a power: 2 to the what equals x + 5?
+Y A log is an exponent. The equation says that 2 raised to the 5 is x + 5.
+S $x + 5 = 2^5 = 32 \to x = 27$
+Z log base 2
+
+@ 13.5.17B Triangles
+N 9 {(40-24)/2+1}
+- 8 {(40-24)/2} :: With legs of 8, the trapezoid would be squashed flat. The leg has to be longer than 8.
+- 16 {40-24} :: The difference of the bases is shared by the two sides, 8 for each.
+- 24 {24} :: The legs can be shorter than the bases.
+- 1 {1} :: Legs of 1 could not reach from the ends of 40 to the ends of 24.
+- 10 {10} :: That works, with a height of 6. A shorter leg is possible: the height does not have to be a whole number.
+C The longer base sticks out by the same amount on each side. By how much? The leg is the slanted side of that little triangle.
+Y The base of 40 sticks out by 8 at each end. The leg is the hypotenuse of a right triangle with a side of 8, so it is longer than 8. The next whole number is 9.
+S $\frac{40 - 24}{2} = 8 < \text{leg}$
+Z integer side lengths
+F trapezoid :: The leg is the hypotenuse, so it must be longer than 8.
+
+@ 15.11.8T Derivatives
+N 64 {4**3}
+- 4 {4} :: That is after one derivative. Each one brings down another 4.
+- 12 {4*3} :: The 4s are multiplied, not added.
+- 16 {4**2} :: That is the second derivative. Triple prime means three.
+- 1 {1} :: That is f(0). The chain rule brings down a 4 each time.
+- 256 {4**4} :: That is one derivative too many.
+C Each derivative of e to the 4x brings down a 4. Do it three times, and then put in zero.
+Y Three derivatives bring down 4 × 4 × 4. At x = 0 the exponential is 1.
+S $f'''(x) = 4^3 e^{4x}$
+S $f'''(0) = 64\,e^0 = 64$
+Z triple prime
+
+@ 15.11.8B Complex numbers
+N -64 {-(2**6)}
+- 64 {2**6} :: Check the sign: i to the sixth is i squared, which is -1.
+- 0 {1-1} :: You took 1 to the twelfth minus i to the twelfth. A power does not go to each part of a sum.
+- 4096 {2**12} :: You used 2 to the twelfth. Squaring gives -2i, and that is raised to the sixth.
+- -12 {-12} :: You multiplied by 12. This is a power.
+C Square it first. What is (1 - i) squared? Then raise that to the sixth.
+Y (1 - i)^2 is 1 - 2i - 1 = -2i. The twelfth power is the sixth power of that.
+S $(1 - i)^{12} = (-2i)^6 = 64\,i^6 = -64$
+Z 12th power of the complex number
+F ipowers :: Each time you multiply by 1 - i, you turn 45° and grow by √2.
+
+@ 14.13.22T Lines
+E y = -2x-7
+- 2x-7 :: That is the line you started with. A reflection has to change something.
+- -2x+7 :: That is a reflection across the x-axis. The y-axis is the vertical one, and the point where the line crosses it stays.
+- 2x+7 :: Across the y-axis the slope changes its sign, and the crossing point stays at -7.
+- x/2-7 = -x/2-7 :: That would be a turn, not a reflection. Put -x in place of x.
+C Left and right change places. Put -x in place of x. What happens to the point on the y-axis?
+Y Reflecting across the y-axis turns each x into -x. The slope changes its sign, and the y-intercept is on the mirror, so it stays.
+S $y = 2(-x) - 7 = -2x - 7$
+Z reflected across the y-axis
+F mirrorline :: The crossing point on the mirror stays. The slope changes its sign.
+
+@ 14.13.22B Counting
+N 36 {[1,2,3,4,5,6,7,8].reduce((s, t) => s + 9 - t, 0)} u: integers = numbers
+- 45 {10*9/2} :: That includes a tens digit of 0, but then the number has only one digit.
+- 72 {9*8} :: That counts each pair of digits twice. Only one order works.
+- 81 {9*9} :: That includes numbers with equal digits, and those that go down.
+- 28 {8*7/2} :: The ones digit can be 9 too. Choose two different digits from 1 to 9.
+C Choose any two different digits from 1 to 9. In how many ways can you write them so that they go up?
+Y Any two different digits from 1 to 9 make exactly one such number: the smaller goes first. Zero cannot be used, because it would have to come first.
+S $\binom{9}{2} = \frac{9\times 8}{2} = 36$
+Z strictly less than
+
+@ 13.6.17T Percentages
+N 1800 {6/(1/3/100)}
+- 18 {6/(1/3)} :: You divided by one third. It is one third of a percent, which is a hundred times smaller.
+- 2 {6/3} :: That is one third of 6. Here 6 is the small part, and you need the whole.
+- 0.02 {6/300} :: That is one third percent of 6. Here 6 is the part, not the whole.
+- 600 {6*100} :: That is for one percent. It is only a third of a percent, so the number is three times as large.
+C If 6 is one third of a percent, what is one whole percent? Then what is 100 percent?
+Y One third of a percent is 6, so one percent is 18, and 100 percent is 1800.
+S $\frac{6}{\frac{1}{3}\times\frac{1}{100}} = 6\times 300 = 1800$
+Z one-third percent of what number
+
+@ 13.6.17B Averages
+N 46 {[...Array(200).keys()].map(i => i + 1).find(n => Math.round(683/n*10) === 148)} u: members = member = people = students
+- 46.1 {683/14.8} :: The number of members has to be whole.
+- 47 {47} :: 683/47 is 14.5. That does not round to 14.8.
+- 45 {45} :: 683/45 is 15.2. That does not round to 14.8.
+C Divide 683 by 14.8. The number of members has to be whole, so check the nearest one.
+Y 683 divided by 14.8 is 46.1. There is no 0.1 of a member, and with 46 the average is 14.85, which really is 14.848 and rounds to 14.8.
+S $\frac{683}{14.8} = 46.1$
+S $\frac{683}{46} = 14.848 \approx 14.8$
+Z How many members
+
+@ 15.16.6T Conic sections
+N 3/2 {Math.sqrt(9/4)} also: 1 1/2 = 1.5
+- 2/3 {Math.sqrt(4/9)} :: You turned it over. When x comes first, the slope is b over a: the number under y over the number under x.
+- 9/4 {9/4} :: Take the square root. The slopes come from 9x^2 = 4y^2.
+- -3/2 {-Math.sqrt(9/4)} :: That is the other asymptote. The question asks for the one that goes up.
+C Far from the centre only the squares matter. Solve 9x^2 = 4y^2 for y.
+Y Completing the squares moves the centre to (4, -3), but it does not change the slopes. Far away the curve comes close to the two lines 3x = 2y and 3x = -2y, moved to the centre.
+S $\frac{(x-4)^2}{4} - \frac{(y+3)^2}{9} = 1$
+S $\text{slope} = \pm\frac{b}{a} = \pm\frac{3}{2}$
+Z positively-sloped asymptote
+F hyperb :: The curve comes closer and closer to the two lines.
+
+@ 15.16.6B Series
+N 19/3 {1+2+2**2/2+2**3/6} also: 6 1/3
+- 5 {1+2+2**2/2} :: That is three terms: 1 + 2 + 2. The first term is the 1.
+- 7 {1+2+2**2/2+2**3/6+2**4/24} :: That is five terms.
+- 16/3 {2+2**2/2+2**3/6} :: You left out the first term, 1.
+- 15 {1+2+4+8} :: You forgot the factorials in the bottoms: 1, 1, 2, 6.
+C The series is 1 + x + x^2/2! + x^3/3!. Put in 2.
+Y The four terms are 1, 2, 2 and 4/3. The true value of e squared is about 7.39, so four terms get you to within about 1.
+S $1 + 2 + \frac{2^2}{2} + \frac{2^3}{6} = 1 + 2 + 2 + \frac{4}{3} = \frac{19}{3}$
+Z first four nonzero terms
+F taylor :: Each term brings the sum closer to 7.39.
+
+@ 12.12.10T Derivatives
+W A minimum needs a positive second derivative, so that the curve bends up.
+Y At an inflection point the bending changes, so the second derivative is zero there. Here it is -6.
+Z Concave up needs a positive second derivative.
+C The slope is zero, so the graph is flat there. Does it bend up or down?
+Y A first derivative of zero means a flat spot. A negative second derivative means that the curve bends down, like a hill. So the point is the top of a hill.
+Z f double prime of 4 is –6
+F secondder :: Flat and bending down: the top of a hill.
+
+@ 12.12.10B Solids
+N 125 {(45/9)**3} u: cubic units
+- 5 {45/9} :: That is the edge of the cube. The question asks for its volume.
+- 80 {(45/9)**3-45} :: That is the volume of the new solid.
+- 15 {45/3} :: Multiply out: (s + 3)(s - 3) is s squared minus 9, so the volume drops by 9s.
+- 27 {3**3} :: Call the edge s, and write the new volume as s(s + 3)(s - 3).
+C Call the edge s. The new volume is s(s + 3)(s - 3). Multiply it out and compare it with s cubed.
+Y The new volume is s cubed minus 9s. So the drop of 45 is 9s, and the edge is 5.
+S $s(s+3)(s-3) = s^3 - 9s$
+S $9s = 45 \to s = 5 \to s^3 = 125$
+Z volume 45 less than that of the original cube
+
+@ 14.9.1T Trigonometry
+N 1/6 {2*Math.PI/(12*Math.PI)}
+- 6 {6} :: You turned it over. That is how many waves fit in one unit of x. The period is the length of one wave.
+- 12π {12*Math.PI} :: That is the number in front of x. Divide 2π by it.
+- 1/12 {Math.PI/(12*Math.PI)} :: You divided π by it. A full sine wave takes 2π.
+- 3 {3} :: That is the amplitude, the height of the wave.
+- 24 {24} :: Divide 2π by the number in front of x. Do not multiply.
+C One wave is over when the inside of the sine has grown by 2π. How far does x have to go for that?
+Y The 3, the 4 and the -7 stretch and shift the wave, but they do not change how often it repeats. Only the number in front of x does.
+S $T = \frac{2\pi}{12\pi} = \frac{1}{6}$
+Z period of the function
+
+@ 14.9.1B Logarithms
+N 2 {(Math.log(3)+Math.log(12))/Math.log(6)}
+- 36 {3*12} :: You are nearly there. It is log base 6 of 36. What power of 6 is 36?
+- 6 {6} :: That is the base. The sum is log base 6 of 36.
+- 1/2 {Math.log(6)/(Math.log(3)+Math.log(12))} :: You turned it over at the end. Each fraction flips on its own first.
+C One over log base 3 of 6 is log base 6 of 3. Turn both around, and then add the logs.
+Y Swapping the base and the number turns a log upside down. With the same base, adding logs multiplies the numbers.
+S $\log_6 3 + \log_6 12 = \log_6 36 = 2$
+Z sum of two fractions
+
+@ 14.10.5T Polynomials
+X 1/3 is allowed: 1 divides 25, and 3 divides 6.
+Y 5/6 is allowed: 5 divides 25, and 6 divides 6.
+Z 5/3 is allowed: 5 divides 25, and 3 divides 6.
+C The top of a rational root divides the last number, 25. The bottom divides the first one, 6. Write -3 as a fraction and check it.
+Y -3 is 3/1, and 3 does not divide 25. The possible tops are 1, 5 and 25, and the possible bottoms are 1, 2, 3 and 6. The theorem only lists candidates. It does not say that any of them works.
+S $6x^3 - 24x + 25 = 0$
+S $x = \pm\frac{1,\ 5,\ 25}{1,\ 2,\ 3,\ 6}$
+Z rational root theorem
+
+@ 14.10.5B Triangles
+M 13 {Math.sqrt(15**2-7**2)} round ; 17 {Math.sqrt(15**2+7**2)} round
+- 22 {15+7} :: The sides of a triangle do not add up like that. Use squares.
+- 8 {15-7} :: Subtract the squares, not the sides.
+- 176 {15**2-7**2} :: Take the square root of that.
+- 274 {15**2+7**2} :: Take the square root of that.
+C You do not know which side is the longest. It could be the 15, or it could be the missing one.
+Y If the missing side is the hypotenuse, add the squares. If 15 is the hypotenuse, subtract them. The question does not say which, so both are possible.
+S $\sqrt{15^2 + 7^2} = \sqrt{274} = 16.6 \approx 17$
+S $\sqrt{15^2 - 7^2} = \sqrt{176} = 13.3 \approx 13$
+Z possible lengths of the third side
+F twotri :: Fifteen can be the hypotenuse, or it can be a leg.

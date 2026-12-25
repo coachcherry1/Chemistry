@@ -29,7 +29,7 @@ var Judge = (function () {
 
   function set(s) { var o = {}; s.split(' ').forEach(function (w) { o[w] = 1; }); return o; }
 
-  var GREEK = { 'α': 'alpha', 'β': 'beta', 'γ': 'gamma', 'δ': 'delta', 'Δ': 'delta', 'λ': 'lambda', 'π': 'pi', 'σ': 'sigma', 'Ω': 'ohm', 'ω': 'omega', 'µ': 'mu', 'μ': 'mu' };
+  var GREEK = { 'α': 'alpha', 'β': 'beta', 'γ': 'gamma', 'δ': 'delta', 'Δ': 'delta', 'λ': 'lambda', 'Λ': 'lambda', 'π': 'pi', 'σ': 'sigma', 'Ω': 'ohm', 'ω': 'omega', 'µ': 'mu', 'μ': 'mu' };
   /* British spellings, and a few letters that change nothing */
   var SPELL = [[/sulph/g, 'sulf'], [/our\b/g, 'or'], [/grey/g, 'gray'], [/centre/g, 'center'], [/metre/g, 'meter'], [/litre/g, 'liter'],
     [/aluminium/g, 'aluminum'], [/haem/g, 'hem'], [/oestr/g, 'estr'], [/oeso/g, 'eso'], [/foet/g, 'fet'], [/isation/g, 'ization'],
@@ -40,7 +40,8 @@ var Judge = (function () {
     moose: 'moose', lens: 'lens', lenses: 'lens', species: 'species', gas: 'gas', gases: 'gas', series: 'series', does: 'does' };
 
   function fold(s) {
-    return String(s).replace(/[αβγδΔλπσΩωµμ]/g, function (c) { return ' ' + GREEK[c] + ' '; })
+    /* a minus sign in front of a number is part of the answer: -5k is not 5k */
+    return String(s).replace(/(^|[\s(<,=])[-−–]\s*(?=\d)/g, '$1 negative ').replace(/[αβγδΔλΛπσΩωµμ]/g, function (c) { return ' ' + GREEK[c] + ' '; })
       .replace(/[ªº]/g, '').normalize('NFKD').replace(/[̀-ͯ]/g, '')
       .replace(/[_^{}]/g, '').replace(/['’‘`]/g, '').toLowerCase();
   }
