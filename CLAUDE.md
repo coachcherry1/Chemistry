@@ -293,7 +293,7 @@ index's AP Chemistry tab. Long questions start at difficulty 4, short ones at 3.
 source PDFs, their raw text, `frq-text/` (clean hand-checked wording of every question), two multiple-choice practice exams (60 questions each, no keys) and `REFERENCE.md`, which is where to look when
 writing new AP questions. These are College Board materials, published as released.
 
-## Science Bowl (`science-bowl/`; package zip v5, SCHEMA 1; 1,200 questions)
+## Science Bowl (`science-bowl/`; package zip v6, SCHEMA 1; 1,200 questions)
 
 - **Folder for Science Bowl only** (the teacher). `PLAN.md` is the approved plan with the teacher's answers at its top: DOE sample questions of 2018 to 2022
   only, in batches of 300 (25 toss-up and bonus pairs per category; four are built, 100 pairs per category) as the teacher asks for them, the student decides a close call (marked "own call"),
@@ -311,7 +311,9 @@ writing new AP questions. These are College Board materials, published as releas
   It works on the teacher's phone (Dec 2026), but **not with the ringer off** (an iPhone's silent mode silences it), so the opening screen says so on a touch screen. `voice.js` is proven on a real phone: do not change how it starts without a real one to test on.
 - **The choices come one at a time** (zip v2, the teacher), box and letter too, each when its first word is read (`tell()` and `reveal_words()` in `app.js`), with every clock and way of hearing it. After an early buzz all are shown, to be chosen.
   In Learn, covered choices are not read until they are uncovered, and **Show it all now** skips the wait. The walkthrough's `coming` student checks it.
-- **Saves:** the questions waiting for review are packed one character each (`packRev` in `sched.js`), at most about 2,300 of 4,096 characters for all 1,200; saves of zips v1 to v4 still open (the validator checks both).
+- **Questions that ask for the odd one out** (zip v6, the teacher found the feedback contradictory): a check on a false statement and a strike through a true one need words. Each has an `O` line in the source (what is asked for ::
+  why the right choice is it), shown above the choices and under the right one once an answer is in; its true statements begin "True, so this is not the one." and are not struck through. The validator and `tools/layout.js` check it.
+- **Saves:** the questions waiting for review are packed one character each (`packRev` in `sched.js`), at most about 2,300 of 4,096 characters for all 1,200; saves of zips v1 to v5 still open (the validator checks both).
   `serials.json` numbers never change.
 - **Pictures:** `Figs` names are shared by all categories; a picture used by two questions with different points takes an argument (`F eras trilobites :: ...`). On a fixed light fill (rock, water, ice) use fixed colours, not `c1`, or dark mode hides them;
   on the page itself never use a fixed dark colour, and never name in a caption a colour that changes in dark mode.

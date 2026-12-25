@@ -103,7 +103,10 @@ function edit(e) {
   Object.keys(ch).forEach((f) => {
     const m = /^(no|near|ask)(\d+)$/.exec(f), one = { clue: 'C', explanation: 'Y', why: 'Y' }[f] || (/^fb([WXYZ1-9])$/.exec(f) || [])[1];
     const txt = unplain(ch[f]);
-    if (m) {
+    if (f === 'fit') {
+      const line = e.lines.find((l) => l[0] === 'O') || fail(e.at + ' ' + e.key + ': the edit "fit" has no line');
+      line[1] = line[1].replace(/ :: .+$/, () => ' :: ' + txt);
+    } else if (m) {
       const line = e.lines.filter((l) => l[0] === { no: '-', near: '~', ask: '?' }[m[1]])[m[2] - 1] || fail(e.at + ' ' + e.key + ': the edit "' + f + '" has no line');
       line[1] = line[1].replace(/ :: .+$/, () => ' :: ' + txt);
       /* in a multiple choice question a Y line before the clue is about choice Y, and one after it is the explanation */
@@ -186,10 +189,11 @@ function compile(e) {
     if (k === '?') { ask.push([v, at]); return; }
     if (k === 'C') clue = true;
     if (L[k]) fail(at + ' second ' + k + ' line');
-    if (!/^(A|N|M|MO|E|C|Y|Z|F)$/.test(k)) fail(at + ' unknown line ' + k);
+    if (!/^(A|N|M|MO|E|O|C|Y|Z|F)$/.test(k)) fail(at + ' unknown line ' + k);
     L[k] = v;
   });
   ['C', 'Y', 'Z'].forEach((k) => { if (!L[k]) fail(e.at + ' ' + e.key + ' has no ' + k + ' line'); });
+  if (L.O && !isMC) fail(e.at + ' ' + e.key + ': an O line is for multiple choice only');
   const pair = ([v, at]) => {
     const m = /^(.*?) :: (.+)$/.exec(v) || fail(at + ' has no " :: feedback"');
     return [m[1].trim(), m[2].trim(), at];
@@ -202,6 +206,8 @@ function compile(e) {
     [0, 1, 2, 3].forEach((i) => { if ((i === it.a) === !!no[i]) fail(e.at + ' ' + e.key + ': feedback belongs to the three wrong choices only (' + 'WXYZ'[i] + ')'); });
     it.no = no.map((x) => (x ? T.html(x) : 0));
     it.noSrc = no.slice();
+    /* the question asks for the odd one out: what is asked for, and why the right choice is it */
+    if (L.O) { it.oddSrc = pair([L.O, e.at]).slice(0, 2); it.odd = it.oddSrc.map(T.html); }
     /* can it be answered before the choices are shown? */
     if (/which of the following|\bfollowing\b/i.test(stem)) it.open = 1;
     it.ans = T.html(choices[it.a]);
@@ -322,6 +328,7 @@ function slim(it) {
   if (it.a !== undefined) o.a = it.a;
   o.ans = strip(it.ans) === it.ansSay ? it.ans : [it.ans, it.ansSay];
   if (it.no && it.k === 'mc') o.no = it.no.map((h, i) => (h ? spoken(h, it.noSrc[i]) : 0));
+  if (it.odd) o.x = it.odd.map((h, i) => spoken(h, it.oddSrc[i]));
   if (it.why) o.why = it.why.map((h, i) => spoken(h, it.whySrc[i]));
   if (it.fb && it.fb.length) o.fb = it.fb.map((h, i) => spoken(h, it.fbSrc[i]));
   if (it.j) {
@@ -356,6 +363,7 @@ function files() {
     stem: it.w.map((t) => t[0]).join(' '), options: it.o ? it.o.map((o) => o.map((t) => t[0]).join(' ')) : undefined,
     key: it.k === 'mc' ? 'WXYZ'[it.a] : it.a, answer: it.ans, official: it.src.a.replace(/ Before we leave,.*$/, ''),
     accepted: it.j && it.j.ok ? shown(it.j.ok.slice(1)) : it.j && it.j.also ? it.j.also : undefined,
+    asks: it.odd && it.odd[0], fits: it.odd && it.odd[1],
     wrong: it.k === 'mc' ? it.no : pairs(it, 'no'),
     near: pairs(it, 'near'), ask: pairs(it, 'ask'), reasons: it.why, clue: it.c, why: it.y, steps: it.s, buzz: T.html(it.zSrc), figure: it.f ? it.f.join('-') : undefined, caption: it.fc }));
   return { items, js, bank: '[\n' + bank.map((b) => JSON.stringify(b)).join(',\n') + '\n]\n', serials: '[\n' + serials.map((s) => JSON.stringify(s)).join(',\n') + '\n]\n' };
@@ -377,7 +385,7 @@ if (require.main === module) {
     const add = (ts, id) => ts.forEach(([h, s]) => { const k = strip(h); if (k.replace(/[()]/g, '') !== s) (seen[k + '  =>  ' + s] = seen[k + '  =>  ' + s] || []).push(id); });
     items.forEach((it) => {
       add(it.w, it.id); (it.o || []).forEach((o) => add(o, it.id));
-      [it.cSrc, it.ySrc].concat(it.fbSrc || [], it.whySrc || [], (it.noSrc || []).filter(Boolean)).forEach((s) => add(T.tokens(s), it.id));
+      [it.cSrc, it.ySrc].concat(it.fbSrc || [], it.whySrc || [], (it.noSrc || []).filter(Boolean), it.oddSrc || []).forEach((s) => add(T.tokens(s), it.id));
     });
     Object.keys(seen).sort().forEach((k) => console.log(k + '   [' + seen[k][0] + (seen[k].length > 1 ? ' and ' + (seen[k].length - 1) + ' more' : '') + ']'));
     process.exit(0);

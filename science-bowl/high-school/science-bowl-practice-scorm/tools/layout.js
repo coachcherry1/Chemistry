@@ -23,6 +23,13 @@ function measure(args) {
   };
   const pic = (q, state) => { const s = document.querySelector('#pic svg'); if (!q.f) return; if (!s) { out.push(q.id + ' ' + state + ': no picture'); return; } if (document.getElementById('pic').hidden) { if (state === 'answer given') out.push(q.id + ' ' + state + ': no room for the picture'); else stat.later++; return; } const r = s.getBoundingClientRect(); stat.pics++; stat.sum += r.height; stat.low = Math.min(stat.low, r.height); if (s.closest('#side')) stat.beside++; if (r.height < lowest) out.push(q.id + ' ' + state + ': the picture is ' + Math.round(r.height) + ' px high'); const cap = document.querySelector('#pic figcaption').getBoundingClientRect(); if (cap.bottom > H + 1) out.push(q.id + ' ' + state + ': the picture ends ' + Math.round(cap.bottom - H) + ' px below the window'); };
   const click = (sel) => document.querySelector(sel).click();
+  /* a question that asks for the odd one out: what is asked for is in view, the choice has its line, and no true statement is struck through */
+  const odd = (q, when, k) => {
+    const li = document.querySelector('#choices li[data-k="' + k + '"]'), ask = document.getElementById('askline');
+    if (!ask || !ask.offsetParent || !ask.textContent.includes(q.x[0].replace ? q.x[0] : q.x[0][0])) out.push(q.id + ' ' + when + ': what is asked for is not in view');
+    if (!li.lastChild.offsetParent || !li.lastChild.textContent) out.push(q.id + ' ' + when + ': choice ' + 'WXYZ'[k] + ' has no line');
+    if (/line-through/.test(getComputedStyle(li.querySelector('.ctext')).textDecorationLine)) out.push(q.id + ' ' + when + ': a choice is struck through');
+  };
   const type = (v) => { const t = document.getElementById('typed'); t.value = v; t.dispatchEvent(new Event('input', { bubbles: true })); };
   for (let i = from; i < items.length; i += step) {
     const q = items[i];
@@ -34,10 +41,11 @@ function measure(args) {
     const now = document.getElementById('allnow'); if (now && now.offsetParent) { inside(q, 'answer', '#allnow'); click('#allnow'); }
     /* wrong answers */
     if (q.k === 'mc') {
-      for (let k = 0, n = 0; k < 4; k++) if (k !== q.a) { click('.choice[data-k="' + k + '"]'); click('#submit'); n++; if (n < 3) { inside(q, 'after ' + n + ' wrong', '#qpanel'); inside(q, 'after ' + n + ' wrong', '#submit'); wide(q, 'after ' + n + ' wrong'); } }
+      for (let k = 0, n = 0; k < 4; k++) if (k !== q.a) { click('.choice[data-k="' + k + '"]'); click('#submit'); n++; if (n < 3) { inside(q, 'after ' + n + ' wrong', '#qpanel'); inside(q, 'after ' + n + ' wrong', '#submit'); wide(q, 'after ' + n + ' wrong'); if (q.x) odd(q, 'after ' + n + ' wrong', k); } }
       inside(q, 'after 3 wrong', '#submit');
       click('.choice[data-k="' + q.a + '"]'); click('#submit');
       inside(q, 'right at last', '#next'); wide(q, 'right at last');
+      if (q.x) odd(q, 'right at last', q.a);
     } else {
       if (q.k === 'sa') type('zzqx'); else if (q.k === 'rank') q.a.slice().reverse().forEach((n) => click('.choice[data-k="' + (n - 1) + '"]')); else { const only = q.a.length === 1 ? q.a[0] % q.o.length : q.a.length ? q.a[0] - 1 : 0; click('.choice[data-k="' + only + '"]'); }
       click('#submit');

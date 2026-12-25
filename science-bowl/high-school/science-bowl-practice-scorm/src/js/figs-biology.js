@@ -677,9 +677,9 @@
   F.allosteric = function () {
     /* the active site is the notch on top, the second site the notch below */
     var e = function (x, top) { return pa('M' + (x + 12) + ' 56H' + (x + 38) + top + 'H' + (x + 118) + 'q12 0 12 12v52q0 12 -12 12H' + (x + 108) + 'v-20h-22v20H' + (x + 12) + 'q-12 0 -12 -12v-52q0 -12 12 -12z', 'c1', 2.2, 'l1'); };
-    var s = e(16, 'v24h28v-24') + bx(56, 34, 24, 44, 'c3', null, 0, 1) + tx(68, 26, 'the substrate fits', { a: 'm', c: 'c3', b: 1 }) + tx(74, 100, 'active', { a: 'm', b: 1 }) + tx(113, 152, 'a second site, empty', { a: 'm', c: S }) ;
+    var s = e(16, 'v24h28v-24') + bx(56, 34, 24, 44, 'c3', null, 0, 1) + tx(68, 26, 'the substrate fits', { a: 'm', c: 'c3', b: 1 }) + tx(68, 98, 'the catalytic site', { a: 'm', z: 12 }) + tx(113, 152, 'a second site, empty', { a: 'm', c: S }) ;
     s += ar(166, 94, 236, 94, 'ink', 2.4) + tx(201, 70, 'a regulator', M) + tx(201, 85, 'binds', M);
-    s += e(256, 'l14 24l14 -24') + bx(296, 8, 24, 44, 'c3', null, 0, 1) + pa('M328 24l12 12m0 -12l-12 12', 'c2', 3) + tx(348, 35, 'no longer fits', { c: 'c3', b: 1 }) + tx(314, 104, 'changed', { a: 'm', b: 1 });
+    s += e(256, 'l14 24l14 -24') + bx(296, 8, 24, 44, 'c3', null, 0, 1) + pa('M328 24l12 12m0 -12l-12 12', 'c2', 3) + tx(348, 35, 'no longer fits', { c: 'c3', b: 1 }) + tx(300, 98, 'a new shape', { a: 'm', z: 12 });
     s += bx(344, 113, 18, 34, 'c2', null, 0, 2) + tx(353, 162, 'the regulator, at its own site', { a: 'm', c: 'c2', b: 1, z: 12 });
     return [440, 170, s];
   };

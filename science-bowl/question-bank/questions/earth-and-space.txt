@@ -1382,11 +1382,12 @@ Z between 0 degrees and 30 degrees North latitude
 F windbelts :: Winds near the ground, north and south of the equator.
 
 @ 14.8.5T Earth's core
-W That is true. S waves do not pass through the outer core, so it is liquid.
-X That is true. It gets hotter all the way to the centre, to about 5,500 degrees Celsius.
-Z That is true. The inner core is solid and has fewer light elements in it.
+O the statement that is NOT true :: Not true, so this is the one. The field comes from the liquid outer core.
+W True, so this is not the one. S waves do not pass through the outer core, so it is liquid.
+X True, so this is not the one. It gets hotter all the way to the centre, to about 5,500 degrees Celsius.
+Z True, so this is not the one. The inner core is solid and has fewer light elements in it.
 C You are looking for the false one. A magnetic field needs metal that flows.
-Y The field comes from the liquid iron of the outer core, which flows in great rolls and carries electric currents. The inner core is solid. It helps only by giving off heat as it grows.
+Y Statement Y is the false one. The field comes from the liquid iron of the outer core, which flows in great rolls and carries electric currents. The inner core is solid. It helps only by giving off heat as it grows.
 Z statements regarding Earth's core
 F geodynamo :: The liquid iron of the outer core flows, and that makes the field.
 
@@ -1456,6 +1457,7 @@ Z distinguish gold from pyrite
 F foolsgold :: The same colour, but everything else is different.
 
 @ 13.3.10T Geologic time
+O the one that is NOT a period :: The Cenozoic is an era, which is longer. It holds three periods.
 W The Devonian is a period, the age of fishes, in the Paleozoic.
 X The Jurassic is a period, in the middle of the time of the dinosaurs.
 Y The Paleogene is a period, the first one after the dinosaurs.

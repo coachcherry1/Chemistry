@@ -505,7 +505,9 @@ var App = (function () {
     var box = h('section', { 'class': 'panel qpanel', id: 'qpanel' }, [tags,
       h('div', { 'class': 'listen', id: 'listen', hidden: true }, [h('span', { 'class': 'bars', 'aria-hidden': 'true' }, [h('i'), h('i'), h('i'), h('i')]), h('span', { id: 'listentext' })]), text]);
     if (it.o) {
-      var list = h('ul', { 'class': 'choices ' + it.k, id: 'choices' });
+      /* a question that asks for the odd one out: a true statement is never struck through, and what is asked for stays in view */
+      if (it.x) box.appendChild(h('p', { 'class': 'askline', id: 'askline', hidden: true }, [h('b', { text: 'Asked for: ' }), rich('span', '', T(it.x[0]) + '.')]));
+      var list = h('ul', { 'class': 'choices ' + it.k + (it.x ? ' odd' : ''), id: 'choices' });
       it.o.forEach(function (o, k) {
         var btn = h('button', { type: 'button', 'class': 'choice', 'data-k': k, onclick: function () { choose(k); } }, [h('b', { 'class': 'key', text: it.k === 'mc' ? 'WXYZ'[k] : String(k + 1) }), h('span', { 'class': 'ctext' }, [run(o)]), h('span', { 'class': 'mark', 'aria-hidden': 'true' })]);
         list.appendChild(h('li', { 'data-k': k }, [btn, h('p', { 'class': 'line' })]));
@@ -600,13 +602,14 @@ var App = (function () {
       $('coverline').hidden = !Q.covered;
       list.classList.toggle('blind', hidden);
       var fold = shown && it.f && it.k === 'mc' && !Q.unfold;
+      if (it.x) { $('askline').hidden = !(shown || Object.keys(Q.struck).length); lines = lines.slice(); lines[it.a] = it.x[1]; }
       it.o.forEach(function (o, k) {
         var li = list.children[k], btn = li.firstChild, line = li.lastChild, mark = btn.lastChild, on, right, cls = '';
         if (it.k === 'mc') {
           on = Q.sel === k; right = shown && k === it.a;
           if (Q.struck[k]) cls = 'struck'; else if (right) cls = 'right'; else if (on) cls = 'selected';
           mark.textContent = Q.struck[k] ? '✗' : right ? '✓' : '';
-          line.hidden = !(lines[k] && (Q.struck[k] || (shown && Q.unfold)));
+          line.hidden = !(lines[k] && (Q.struck[k] || (shown && (Q.unfold || right))));
           li.hidden = !!fold && !Q.struck[k] && k !== it.a;
         } else {
           var at = Q.picks.indexOf(k + 1);
@@ -813,13 +816,13 @@ var App = (function () {
     else if (Q.phase === 'fix' && Q.first === 'time' && !Q.clue) { cls = 'warn'; head = 'Time.'; body = 'No clock now. If you know it, answer it.'; }
     else if (Q.why === 'stall' && !Q.tries) { head = 'That counts as a wrong answer.'; body = 'You buzzed but did not begin an answer in ' + Q.clock.start + ' seconds. Buzz when you have the words ready.'; }
     else if (Q.first === 'pass' && !Q.tries && !Q.twice) { cls = 'warn'; head = Q.phase === 'fix' ? 'Here is a clue.' : 'Here is the answer.'; }
-    else if (Q.phase === 'fix' || Q.twice) { head = Q.it.k === 'mc' ? 'Not ' + (Q.said || '')[0] + '.' : 'Not that one.'; body = Q.it.k === 'mc' ? 'The line under it says why.' : Q.line ? T(Q.line) : null; }
+    else if (Q.phase === 'fix' || Q.twice) { head = Q.it.k === 'mc' ? 'Not ' + (Q.said || '')[0] + '.' : 'Not that one.'; body = Q.it.x ? 'Look for ' + T(Q.it.x[0]) + '. The line under ' + (Q.said || '')[0] + ' says why it is not the one.' : Q.it.k === 'mc' ? 'The line under it says why.' : Q.line ? T(Q.line) : null; }
     else head = 'Here is the answer.';
     var v = h('div', { 'class': 'verdict ' + cls }, [rich('b', 'vhead', head)]);
     if (Q.it.k !== 'mc' && cls === 'bad' && Q.said && !Q.reopened && (Q.phase === 'fix' || Q.twice)) v.appendChild(h('span', { 'class': 'yours', text: 'You said: ' + Q.said }));
     if (body) v.appendChild(rich('p', 'vbody', body));
     box.appendChild(v);
-    return head + ' ' + (Q.line && Q.phase === 'fix' ? spoken(Q.line) : '');
+    return head + ' ' + (Q.line && Q.phase === 'fix' ? (Q.it.x ? 'Look for ' + spoken(Q.it.x[0]) + '. ' : '') + spoken(Q.line) : '');
   }
 
   function fixing(box) {
@@ -859,7 +862,7 @@ var App = (function () {
     var it = Q.it, a = (it.k === 'mc' ? 'WXYZ'[it.a] + ') ' : '') + T(it.ans);
     var names = it.k === 'rank' ? it.a.map(function (n) { return option(it, n - 1); }).join(', ') : '';
     if (names && names.replace(/<[^>]+>/g, '').length < 62) a += ' <span class="names">(' + names + ')</span>';
-    var n = h('div', { 'class': 'answer', id: 'answer', tabindex: '-1' }, [h('span', { 'class': 'lab', text: 'Answer' }), rich('b', 'atext', a), h('button', { type: 'button', 'class': 'mini look', text: 'Look again', onclick: function () { cover(false); } })]);
+    var n = h('div', { 'class': 'answer', id: 'answer', tabindex: '-1' }, [rich('span', 'lab', 'Answer' + (it.x ? ': ' + T(it.x[0]) : '')), rich('b', 'atext', a), h('button', { type: 'button', 'class': 'mini look', text: 'Look again', onclick: function () { cover(false); } })]);
     return n;
   }
 
@@ -871,7 +874,7 @@ var App = (function () {
     if (it.say) box.appendChild(h('p', { 'class': 'sayit' }, [h('b', { text: 'Say it: ' }), it.say.map(function (s) { return s[0] + ' (' + s[1] + ')'; }).join(', ')]));
   }
 
-  function whole() { return 'The answer: ' + spoken(Q.it.ans) + '. ' + spoken(Q.it.y); }
+  function whole() { return 'The answer' + (Q.it.x ? ', ' + spoken(Q.it.x[0]) : '') + ': ' + spoken(Q.it.ans) + '. ' + spoken(Q.it.y); }
 
   function revealing(box) {
     if (Q.first !== 'pass' || Q.twice || Q.reopened) verdict(box);

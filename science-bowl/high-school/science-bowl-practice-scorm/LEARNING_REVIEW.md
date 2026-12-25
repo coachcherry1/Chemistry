@@ -1,5 +1,15 @@
 # Learning review: Science Bowl Practice
 
+## 2026-12-25, v6 (the teacher: the feedback on a NOT question "seems contradictory")
+
+- **Written for a novice:** 22 multiple choice questions ask for the odd one out (NOT, LEAST, false, cannot). The page put a green check on a false statement and a red line through a true one,
+  with "That is true" under it, and never said that the right choice was the false one. Now, after an answer, **Asked for** stays above the choices ("the statement that is NOT true"),
+  the right choice has a line of its own ("Not true, so this is the one ..."), a true statement is no longer struck through, and the answer is headed with what was asked for.
+  A student who missed the word NOT, a common slip, is told what to look for before the second try.
+- **Dual code:** the picture of the allosteric enzyme names the catalytic site, and its caption says that other regulators turn an enzyme on.
+- **Science:** the 22 answers were read again and all stand. The allosteric explanation said that a regulator "binds loosely"; some bind tightly, so it now says that weak bonds usually hold it.
+- **To watch:** whether the line under a right choice helps in other questions too. The other multiple choice questions have none.
+
 ## 2026-12-25, v5 (300 more questions, 1,200 in all; the player is unchanged)
 
 - **Written for a novice:** 4,189 lines now answer a particular wrong answer or numbered item (1,016 of them new). As before, every wrong choice has a line of its own

@@ -43,7 +43,8 @@ F codon :: caption                                        the picture (src/js/fi
 
 A number is computed, never typed: `N 1440 {0.8*30*60} u: m = meters`, and so is a wrong one: `- 24 {0.8*30} :: You multiplied by 30 ...`. Options: `round`, `sci`,
 `tol 0.02`, `also:` and `alt:`. A multiple choice question has a line for each wrong letter (`W`, `X`, `Y`, `Z`), written before the clue. A
-numbered list has a reason for each item (`1`, `2`, ...). `M` is an answer in several parts (`MO` when the order counts; a part may be an equation, `x=4/3`) and `E` an
+question that asks for the odd one out (NOT, LEAST, false, cannot) also has `O the statement that is NOT true :: Not true, so this is the one. ...`: what is asked for, and why the
+right choice is it. The validator fails without it. A numbered list has a reason for each item (`1`, `2`, ...). `M` is an answer in several parts (`MO` when the order counts; a part may be an equation, `x=4/3`) and `E` an
 expression: in x and y, with π, √ or e, a + bi, or a vector in i, j and k. In an answer line, braces are a calculation.
 Markup: `CO_2`, `10^{-3}`. No em dashes.
 

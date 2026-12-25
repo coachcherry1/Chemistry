@@ -16,6 +16,6 @@ let cat = '';
 bank.forEach((q) => {
   if (q.category !== cat) { cat = q.category; out.push('', '## ' + cat, '', '| Question | Topic | | Answer |', '| --- | --- | --- | --- |'); }
   const opts = q.options ? '<br>' + q.options.map((o, i) => (q.kind === 'mc' ? 'WXYZ'[i] : i + 1) + ') ' + o).join('<br>') : '';
-  out.push('| ' + [q.id, md(q.topic), md(q.stem + opts), '**' + (q.kind === 'mc' ? q.key + ') ' : '') + md(q.answer) + '**' + (q.accepted ? ' or ' + md(q.accepted.join('; ')) : '')].join(' | ') + ' |');
+  out.push('| ' + [q.id, md(q.topic), md(q.stem + opts), '**' + (q.kind === 'mc' ? q.key + ') ' : '') + md(q.answer) + '**' + (q.accepted ? ' or ' + md(q.accepted.join('; ')) : '') + (q.asks ? '<br>Asked for: ' + md(q.asks) : '')].join(' | ') + ' |');
 });
 console.log(out.join('\n'));

@@ -49,6 +49,8 @@ def lines(q):
         out.append(("i", None, "%s) %s" % ("WXYZ"[i] if mc else i + 1, o)))
     out.append(("p", "Answer", ("%s) " % q["key"] if mc else "") + q["answer"]
                 + (" (also accepted: %s)" % "; ".join(q["accepted"]) if q.get("accepted") else "")))
+    if q.get("asks"):
+        out.append(("p", "Asked for", q["asks"] + ". " + q["fits"]))
     if mc:
         rows = [("WXYZ"[i] + ")", w) for i, w in enumerate(q["wrong"]) if w]
     elif q.get("reasons"):

@@ -366,6 +366,7 @@ Y Plenty of nitrogen and phosphorus feeds a thick growth of algae, so the water 
 Z green and highly-productive lake
 
 @ 17.3.5B Cellular respiration
+O the reaction that does NOT happen in the mitochondrion :: Glycolysis happens outside it, in the cytosol.
 W The citric acid cycle runs in the matrix, inside the mitochondrion.
 Y Pyruvate is decarboxylated after it enters the mitochondrion, in the matrix.
 Z Oxidative phosphorylation runs on the inner membrane of the mitochondrion.
@@ -995,13 +996,14 @@ Z promotes phagocytosis
 F opsonin :: The antibodies are handles that a phagocyte can hold.
 
 @ 17.11.17B Enzymes
-X That is true: a regulator can switch a protein up or down. The question asks for the statement that is not true.
-Y That is true: the change of shape is how a site far away can affect the active site.
-Z That is true: when one oxygen binds to hemoglobin, the other three sites hold oxygen better.
+O the statement that is NOT true :: Not true, so this is the one. The regulator binds away from the catalytic site, and usually without a covalent bond.
+X True, so this is not the one. A regulator can switch a protein up or down.
+Y True, so this is not the one. The change of shape is how a site far away can affect the catalytic site.
+Z True, so this is not the one. When one oxygen binds to hemoglobin, the other three sites hold oxygen better.
 C Allo- means other. So where does an allosteric regulator bind?
-Y Allosteric means other place. The regulator binds away from the catalytic site, and it usually binds loosely, without a covalent bond. It works by changing the shape of the protein.
+Y Statement W is the false one. Allosteric means other place: the regulator binds away from the catalytic site, and weak bonds usually hold it, not a covalent bond. It changes the shape of the protein, which can turn the activity down or up.
 Z NOT accurately describe allosteric regulation
-F allosteric :: The regulator binds at another place and changes the shape of the active site.
+F allosteric :: This regulator turns the enzyme off. Others turn one on. Both bind at a site of their own, not at the catalytic site.
 
 @ 12.9.22T Reflexes
 A dive = diving = dive reflex = diving reflex = mammalian dive reflex = mammalian diving reflex = diving response
@@ -1160,6 +1162,7 @@ Z without the fusion of their nuclei
 F dikaryon :: The cells fuse first. The nuclei wait.
 
 @ 16.7.5B Viruses
+O the virus that the drug is LEAST likely to stop :: HIV has no RNA-dependent RNA polymerase for the drug to block.
 W Poliovirus carries RNA and copies it into RNA, with an RNA-dependent RNA polymerase.
 X Ebola carries RNA and copies it into RNA. The drug was tried on patients with Ebola before COVID-19 came.
 Y Influenza carries RNA and copies it with an RNA-dependent RNA polymerase of its own.
@@ -1396,6 +1399,7 @@ Z most important substrate of hexokinase
 F hexokinase :: ATP gives a phosphate, and the glucose can no longer leave the cell.
 
 @ 14.11.10T Mammals
+O what echidnas do not have :: Echidnas have no nipples. Their milk seeps out through patches of skin.
 W Echidnas have hair, and spines, which are stiff hairs.
 X Echidnas do make milk, and feed it to their young.
 Z Echidnas have the opening in the skull behind the eye that marks all synapsids, mammals among them.
@@ -1425,11 +1429,12 @@ Z spindle fibers attach
 F kinetochore :: The fibers from the poles catch a plate of protein on each sister.
 
 @ 16.10.8B Vertebrates
-W True. Even snakes are tetrapods, because their ancestors had four legs.
-X True. Gnathostomes are the animals with jaws, and all of them have a backbone or its remains.
-Z True. The vertebrates are one group within the chordates.
+O the statement that is false :: False, so this is the one. A frog has four legs, but it is not an amniote.
+W True, so this is not the one. Even snakes are tetrapods, because their ancestors had four legs.
+X True, so this is not the one. Gnathostomes are the animals with jaws, and all of them have a backbone or its remains.
+Z True, so this is not the one. The vertebrates are one group within the chordates.
 C Look for the false one. Think of a frog: four legs, but where does it lay its eggs?
-Y Frogs and salamanders have four limbs but no amnion. Their eggs have no shell and must stay wet. Amniotes, which are the reptiles, birds and mammals, are one branch of the tetrapods.
+Y Statement Y is the false one. Frogs and salamanders have four limbs but no amnion. Their eggs have no shell and must stay wet. Amniotes, which are the reptiles, birds and mammals, are one branch of the tetrapods.
 Z is false
 F nestedvert :: Each group sits inside the next. Frogs are inside tetrapods but outside amniotes.
 
@@ -1617,6 +1622,7 @@ Z using both the lytic and lysogenic cycle
 F lytic :: A temperate phage can take either cycle.
 
 @ 17.4.4T Immune system
+O the cell that is NOT part of the innate system :: A T cell has to learn its target first, so it belongs to the adaptive system.
 X Neutrophils are the first white blood cells to arrive at a wound. They swallow any bacterium, so they are innate.
 Y The name misleads: natural killer cells need no training. They kill any cell that looks wrong, so they are innate.
 Z Macrophages swallow whatever does not belong. They work without having met the germ before, so they are innate.
@@ -1727,6 +1733,7 @@ Z true of lysosomal enzymes
 F lysoroute :: Made in the ER, tagged in the Golgi, at work in acid.
 
 @ 17.6.14T Translation
+O the segment that is not translated :: A stop codon adds no amino acid.
 W The start codon, AUG, is translated. It puts in methionine.
 X Exons are the pieces that stay in the mRNA after splicing. Most of them are translated.
 Y The coding segment is by definition the part that is translated.

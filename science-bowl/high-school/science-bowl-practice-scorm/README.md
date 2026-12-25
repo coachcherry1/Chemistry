@@ -7,9 +7,9 @@ Department of Energy's sample questions of 2018 to 2022 (public domain); the fee
 **Web version (GitHub Pages):**
 https://coachcherry1.github.io/Chemistry/science-bowl/high-school/science-bowl-practice-scorm/src/index.html
 
-**Schoology:** upload `dist/science-bowl-practice-v5.zip` as a SCORM package. It is marked completed after the first full set and reports the
+**Schoology:** upload `dist/science-bowl-practice-v6.zip` as a SCORM package. It is marked completed after the first full set and reports the
 best set's first-try percent (0 to 100, no mastery score). Students can come back for as many sets as they like; 1,200 questions are 120 sets of 10.
-A package already posted can be replaced by this one: the saves of v1 to v4 still open, and the new questions join the old ones.
+A package already posted can be replaced by this one: the saves of v1 to v5 still open, and the new questions join the old ones.
 
 **Check the voice first.** The reading uses the voice built into the browser, so nothing is sent anywhere. It has not been heard on a
 school Chromebook inside Schoology yet: play one question there before assigning it. With no voice the words appear at reading pace
@@ -27,6 +27,7 @@ and the clocks still work. On an iPhone, silent mode (the ringer off) silences t
 5. **Answer:** buzz (space bar), say the answer, then type or choose it. With a clock, 15 seconds to begin the answer (30 with extra time).
 6. **After a miss:** what that answer really is, a clue, a second try with no clock and no credit, then the answer, why, the worked steps, a picture
    and the marked words that settle the question. The student gives the right answer once before going on.
+   When a question asks for the odd one out (NOT, LEAST, false), the page says so again above the marked choices, and says why the right choice is the odd one.
 7. **Results:** first-try percent, a table by category (wrong, clock ran out, did not know, early buzzes, buzz speed, own calls), one or two
    pieces of advice, and every question to open again.
 

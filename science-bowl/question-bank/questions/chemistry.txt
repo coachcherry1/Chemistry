@@ -146,6 +146,7 @@ Z most stable complex
 F chelate :: Each line is one atom of the ligand holding the metal ion.
 
 @ 12.7.4T Octet rule
+O the element that is LEAST likely to break the octet rule :: Carbon has room for eight valence electrons and no more, so it keeps to the rule.
 X Sulfur is in period 3 and can hold more than eight electrons, as in SF_6.
 Y Phosphorus is in period 3 and can hold more than eight electrons, as in PCl_5.
 Z Xenon is in period 5 and can hold more than eight electrons, as in XeF_4.
@@ -1268,6 +1269,7 @@ Z contain a carbon double-bonded to an oxygen
 F carbonyls :: Three have the C=O. The ether has only single bonds.
 
 @ 12.8.21T Acids and bases
+O the one that is not a Lewis acid :: Ammonia gives a pair of electrons, so it is a Lewis base.
 W Aluminum in aluminum chloride has only six electrons. It wants a pair, so it is a Lewis acid.
 Y Carbon dioxide takes a pair from water or hydroxide at its carbon.
 Z A magnesium ion has empty orbitals and a charge of 2+. It pulls in lone pairs.
@@ -1637,6 +1639,7 @@ Z reaction of ethylene and hydrogen bromide
 F hbradd :: H goes to one carbon, and Br to the other.
 
 @ 17.3.18T Separating mixtures
+O the one that is NOT the same all through :: Smoke has bits of solid in it, so it is not the same all through.
 W Gasoline is a mix of hydrocarbons that is the same all through.
 X Clean air is a mix of gases that is the same all through.
 Z Vinegar is acetic acid in water, the same all through.
@@ -1646,9 +1649,10 @@ Z NOT a homogeneous mixture
 F smokemix :: Single molecules, or clumps of thousands.
 
 @ 17.3.18B Net ionic equations
-W That is true. Nitrate floats around before and after, so it is left out.
-Y That is true. Silver chloride is a white solid.
-Z That is true. Each nitrate that came with a silver ion is left with one sodium ion.
+O the statement that is NOT true :: Not true, so this is the one. Silver ends up in the solid, so it is not a spectator.
+W True, so this is not the one. Nitrate floats around before and after, so it is left out.
+Y True, so this is not the one. Silver chloride is a white solid.
+Z True, so this is not the one. Each nitrate that came with a silver ion is left with one sodium ion.
 C A spectator ion is the same before and after. Which ions end up in the solid?
 Y Silver and chloride make the solid, so they take part. Sodium and nitrate only watch. So the statement that silver is a spectator is the false one.
 S $\text{Ag}^+(aq) + \text{Cl}^-(aq) \to \text{AgCl}(s)$
@@ -1937,6 +1941,7 @@ Z correct for the aqueous iron 2+ ion
 F feboxes :: The two electrons of 4s leave.
 
 @ 13.16.18B Catalysts
+O the step that would not happen :: On this catalyst, hydrogen and ethylene join on the surface, not in the gas.
 W Hydrogen does split on the surface. That is the hardest part of the reaction, and the metal does it.
 Y Ethylene does stick to the surface, with its pi electrons.
 Z The two meet on the surface and join there. That is how the product forms.

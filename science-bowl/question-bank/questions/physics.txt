@@ -1010,6 +1010,7 @@ Z two masses are balanced
 F lever :: 8 × 5 on one side and 20 × 2 on the other.
 
 @ 16.3.13B Units
+O the expression that is not an energy :: This one comes out in kilograms times meters squared per second, not per second squared. That is not a joule.
 X Mass times velocity squared is energy: kinetic energy is half of it.
 Y Angular momentum is a kilogram times a meter squared, over a second. Divide by time once more, and you have a joule.
 Z Momentum squared divided by mass is energy too: kinetic energy is p squared over 2m.

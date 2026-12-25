@@ -234,6 +234,8 @@ def science_bowl():
         opts = [plain(o) for o in q.get('options') or []]
         if mc:
             lines = [('fb' + 'WXYZ'[i], 'WXYZ'[i] + ') ' + opts[i], w) for i, w in enumerate(q['wrong']) if w]
+            if q.get('asks'):                                     # a question that asks for the odd one out
+                lines.insert(0, ('fit', 'the answer, ' + plain(q['asks']), q['fits']))
         elif opts:
             ed['question'] += '\n' + '\n'.join(f'{i}) {o}' for i, o in enumerate(opts, 1))
             lines = [(f'fb{i}', f'{i}) {opts[i - 1]}', w) for i, w in enumerate(q['reasons'], 1)]

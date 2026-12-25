@@ -65,8 +65,11 @@ const BANNED = [/spontaneous/i, /Graham/, /van der Waals/i, /diagonal rule/i, /6
 /* the official choices may use words that the feedback may not */
 const every = DATA.items.concat(DATA.demo);
 let figs = 0;
+/* "not" in these questions belongs to the setting, not to what is asked for */
+const PLAIN = ['15.16.23B', '16.2.12T', '16.7.18T', '17.12.11T'];
 every.forEach((it) => {
   const lines = [['clue', it.c], ['why', it.y]].concat((it.no || []).filter(Boolean).map((x) => ['choice', x]), (it.why || []).map((x) => ['item', x]), (it.fb || []).map((x) => ['answer', x]), it.fc ? [['caption', it.fc]] : []);
+  if (it.x) lines.push(['odd one', it.x[1]]);
   lines.forEach(([k, x]) => {
     const t = strip(x);
     BANNED.forEach((re) => { if (re.test(t) && !(re.source === 'spontaneous' && it.w.concat(...(it.o || [])).some((w) => re.test(strip(w))))) fail(it.id + ' ' + k + ': ' + re + ' in "' + t + '"'); });
@@ -74,6 +77,13 @@ every.forEach((it) => {
     if (k !== 'caption' && !/[.?!)"]$/.test(t)) fail(it.id + ' ' + k + ' does not end as a sentence: ' + t);
   });
   if (it.k === 'mc') { it.no.forEach((x, i) => { if ((i === it.a) !== !x) fail(it.id + ': choice ' + 'WXYZ'[i] + ' has no line, or the right one has'); }); if (it.o.length !== 4) fail(it.id + ': ' + it.o.length + ' choices'); }
+  /* a question that asks for the odd one out says so again beside the marks: else a check sits on a false statement with no word about it */
+  if (it.k === 'mc') {
+    const odd = /\bNOT\b|\bLEAST likely\b|\bEXCEPT\b|\bfalse\?|\b(is|does|do|are|would) not\b|\bcannot\b|\black\?/.test(it.w.map(strip).join(' ')) && !PLAIN.includes(it.id);
+    if (odd !== !!it.x) fail(it.id + (odd ? ' asks for the odd one out and has no O line' : ' has an O line and does not ask for the odd one out'));
+    if (it.x && it.no.some((x) => x && /^That is true/.test(strip(x)))) fail(it.id + ': "That is true" beside a cross');
+    if (it.x && /[.?!]$/.test(strip(it.x[0]))) fail(it.id + ': what is asked for is no sentence');
+  }
   if (it.k === 'all' || it.k === 'rank') { if (it.why.length !== it.o.length) fail(it.id + ': a line for every item'); if (it.a.some((n) => n < 1 || n > it.o.length) || new Set(it.a).size !== it.a.length || (it.k === 'rank' && it.a.length !== it.o.length)) fail(it.id + ': the key'); }
   if (it.z[0] < 0 || it.z[1] >= it.w.length || it.z[0] > it.z[1] || it.z[1] - it.z[0] > 17) fail(it.id + ': the buzz phrase ' + it.z);
   if (it.k === 'sa' && it.j.t === 'w') it.j.ok.forEach((o) => { if (o.length > 4 && strip(it.c).toLowerCase().includes(o.toLowerCase()) && !it.w.map(strip).join(' ').toLowerCase().includes(o.toLowerCase())) fail(it.id + ': the clue holds the answer "' + o + '"'); });

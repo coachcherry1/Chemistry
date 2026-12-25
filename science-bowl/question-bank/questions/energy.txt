@@ -1127,6 +1127,7 @@ Z neutrinoless decay
 F mu2e :: Every known decay gives neutrinos. The one they look for does not.
 
 @ 17.9.1T Corrosion
+O the metal that magnesium could NOT protect :: Cesium gives up its electron more easily than magnesium does, so magnesium cannot protect it.
 W Magnesium gives up electrons more easily than aluminum, so it can protect it.
 X Magnesium gives up electrons much more easily than iron. It protects steel ships and pipes.
 Y Magnesium gives up electrons much more easily than copper, so it can protect it.
@@ -1361,6 +1362,7 @@ Z magnetic field generation
 F dynamoloop :: The flow makes current, the current makes the field, and the field makes more current.
 
 @ 15.4.1T Gene therapy
+O the disease that gene therapy is LEAST likely to help :: Tuberculosis is an infection. It does not come from a faulty gene.
 X Cystic fibrosis comes from one broken gene, for a channel that lets chloride through.
 Y Sickle cell anemia comes from one changed letter in one gene. It is already treated this way.
 Z Hemophilia A comes from one broken gene, for a protein that makes blood clot. It is already treated this way.
@@ -1456,6 +1458,7 @@ Z 85% of the mass in the universe
 F darkpie :: Of all matter, most is dark.
 
 @ 15.5.12T Rare earth elements
+O the element that is NOT a rare earth :: Protactinium is an actinide, one row lower.
 W Terbium is number 65, one of the lanthanides. It makes the green in screens.
 X Gadolinium is number 64, one of the lanthanides. It is used to make MRI pictures clearer.
 Y Lutetium is number 71, the last of the lanthanides.
