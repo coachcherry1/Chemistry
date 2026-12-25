@@ -1,0 +1,11 @@
+@ 17.6.16T Planet days
+A Jupiter
+- Saturn :: Very close. Saturn turns once in about 10.7 hours, the second shortest day. One planet is faster still.
+- Mercury :: Mercury has the shortest year, 88 days. Its day is very long. The question is about spinning, not about going around the Sun.
+- Venus :: Venus spins the slowest of all, once in 243 days.
+- Earth = Mars :: Earth turns once in 24 hours and Mars takes a little longer. The giant planets spin much faster.
+- Uranus = Neptune :: Uranus and Neptune take 16 to 17 hours. One planet is faster.
+C The rotational period is the time for one spin, not for one trip around the Sun. The largest planet has the shortest one.
+Y Jupiter turns once in about 10 hours, although it is the largest planet. The fast spin pulls its clouds into bands and makes it bulge at the equator.
+Z shortest rotational period
+F spin :: Hours for one turn. Jupiter is the largest planet and also the fastest.

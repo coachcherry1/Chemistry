@@ -448,7 +448,7 @@ F suntemp :: The temperature is lowest at the bottom of the chromosphere.
 C The larger the drop in energy, the shorter the wavelength. Which drop is the largest?
 Y The levels crowd together toward the top, so the step from 2 to 1 is the largest. Flipping the spin changes the energy by almost nothing. Astronomers map the gas of the Milky Way with that 21-centimeter line.
 Z in order of increasing wavelength
-F hlevels :: The largest step makes the shortest wavelength.
+F hlevels jumps :: The largest step makes the shortest wavelength.
 
 @ 15.13.12T Magma
 W The rock is not heated as it rises. It even cools a little.

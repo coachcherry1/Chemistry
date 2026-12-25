@@ -1,0 +1,988 @@
+/* app.js: the screens. Home (category, clock, how to hear it, length), the question, the results.
+ *
+ * One question goes through these phases:
+ *
+ *   read    the question is being read; the buzzer works (a clock was chosen)
+ *   think   the reading is over and the clock runs
+ *   answer  the student has buzzed: say it, then type or choose it. With no clock (Learn) a question starts here
+ *   own     a close call: the student compares the two answers
+ *   fix     the first answer was not right: what that answer really is, a clue, another try with no clock
+ *   reveal  the answer, why, the working, the picture; the student gives the right answer once
+ *   done    Next
+ *
+ * The first answer is recorded and saved the moment it is judged. Everything after it is for learning only.
+ */
+var App = (function () {
+  'use strict';
+
+  var h = UI.h;
+  var S = null, Q = null, view = '', rand = Math.random, timer = null, solo = false, notice = '';
+  var CAT = {};
+  DATA.cats.forEach(function (c) { CAT[c[0]] = c[1]; });
+  var KIND = { mc: 'Multiple choice', sa: 'Short answer', all: 'Short answer', rank: 'Short answer' };
+  var DEMO = 'demo';
+
+  function $(id) { return document.getElementById(id); }
+  /* a line is html, or [html, how it is spoken] */
+  function T(x) { return typeof x === 'string' ? x : x[0]; }
+  function spoken(x) { return typeof x === 'string' ? x.replace(/<[^>]+>/g, '').replace(/&amp;/g, 'and').replace(/&lt;/g, 'less than').replace(/&gt;/g, 'greater than') : x[1]; }
+  function rich(tag, cls, html) { var n = h(tag, { 'class': cls }); n.innerHTML = html; return n; }
+  function say(text) { $('live').textContent = ''; setTimeout(function () { $('live').textContent = text; }, 30); }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  function isToss(it) { return /T$/.test(it.id); }
+
+  function save() { if (!solo) SCORM.saveState(Sched.pack(S)); }
+
+  /* ------------------------------------------------------------------ home */
+
+  function opts() { return S.opt; }
+
+  function home() {
+    halt(); view = 'home'; Q = null;
+    var o = opts(), stage = $('stage');
+    stage.innerHTML = '';
+    top();
+
+    if (S.cur) stage.appendChild(resumeCard());
+    if (Sched.rut(S)) stage.appendChild(h('div', { 'class': 'note rut' }, [
+      h('span', { text: 'Two sets in a row from one category. A round mixes all six, and choosing the method yourself is part of the skill.' }),
+      h('button', { type: 'button', 'class': 'mini', id: 'mixnow', text: 'Pick all six', onclick: function () { o.cats = Sched.CATS.slice(); save(); home(); } })
+    ]));
+
+    var tiles = h('div', { 'class': 'tiles' });
+    DATA.cats.forEach(function (c) {
+      var n = Sched.counts(S, c[0]), t = S.tot[c[0]], on = o.cats.indexOf(c[0]) >= 0;
+      tiles.appendChild(h('button', { type: 'button', 'class': 'tile' + (on ? ' on' : ''), 'data-cat': c[0], 'aria-pressed': String(on), onclick: function () {
+        var k = o.cats.indexOf(c[0]);
+        if (k >= 0) o.cats.splice(k, 1); else o.cats.push(c[0]);
+        o.cats = Sched.CATS.filter(function (x) { return o.cats.indexOf(x) >= 0; });
+        save(); home(); focusOn('.tile[data-cat="' + c[0] + '"]');
+      } }, [
+        h('b', { text: c[1] }),
+        h('span', { 'class': 'tleft', text: n.left === n.all ? n.all + ' questions' : n.left ? n.left + ' of ' + n.all + ' new' : 'all ' + n.all + ' seen' }),
+        n.due ? h('span', { 'class': 'due', text: n.due + ' to review' }) : null,
+        t[0] ? h('span', { 'class': 'tpct', text: Math.round(100 * t[1] / t[0]) + '% right first time' }) : null
+      ]));
+    });
+    var allOn = o.cats.length === Sched.CATS.length;
+    tiles.appendChild(h('button', { type: 'button', 'class': 'tile all' + (allOn ? ' on' : ''), id: 'allsix', 'aria-pressed': String(allOn), onclick: function () {
+      o.cats = allOn ? [] : Sched.CATS.slice(); save(); home(); focusOn('#allsix');
+    } }, [h('b', { text: 'All six, mixed' }), h('span', { 'class': 'tleft', text: 'As in a real round' })]));
+
+    var left = h('section', { 'class': 'panel' }, [
+      h('h2', {}, [num(1), 'Pick a category, or several']), tiles,
+      h('p', { 'class': 'src', text: 'Questions: U.S. Department of Energy, National Science Bowl sample questions, 2018 to 2022. The feedback was written for this activity.' })
+    ]);
+
+    var right = h('section', { 'class': 'panel setup' }, [
+      h('h2', {}, [num(2), 'Pick a clock']), radios('clock', CONFIG.clocks),
+      h('h2', {}, [num(3), 'Pick how to hear it']), radios('hear', CONFIG.hear), voiceRow(),
+      h('h2', {}, [num(4), 'How many?']),
+      h('div', { 'class': 'startrow' }, [
+        h('div', { 'class': 'seg', role: 'group', 'aria-label': 'Number of questions' }, CONFIG.lengths.map(function (n) {
+          return h('button', { type: 'button', 'class': 'segb' + (o.len === n ? ' on' : ''), 'data-len': n, 'aria-pressed': String(o.len === n), text: String(n), onclick: function () { o.len = n; save(); home(); focusOn('[data-len="' + n + '"]'); } });
+        })),
+        h('span', { 'class': 'hint', text: 'Toss-up and bonus in turn' }),
+        h('button', { type: 'button', id: 'start', 'class': 'primary big', disabled: !o.cats.length, text: o.cats.length ? 'Start' : 'Pick a category first', onclick: start })
+      ])
+    ]);
+    stage.appendChild(h('div', { 'class': 'home' }, [left, right]));
+  }
+
+  function num(n) { return h('span', { 'class': 'num', text: String(n) }); }
+  function focusOn(sel) { var n = document.querySelector(sel); if (n) n.focus(); }
+
+  function radios(key, set) {
+    return h('div', { 'class': 'cards', role: 'radiogroup' }, Object.keys(set).map(function (k) {
+      var on = opts()[key] === k;
+      return h('label', { 'class': 'card' + (on ? ' on' : '') }, [
+        h('input', { type: 'radio', name: key, value: k, checked: on, onchange: function () { opts()[key] = k; save(); home(); focusOn('input[name=' + key + '][value=' + k + ']'); } }),
+        h('b', { text: set[k].name }), h('span', { text: set[k].line })
+      ]);
+    }));
+  }
+
+  function voiceRow() {
+    var o = opts();
+    if (o.hear === 'eye') return h('p', { 'class': 'hint voice', text: o.clock === 'learn' ? 'No sound. The whole question is on screen from the start.' : 'No sound. The words appear at reading pace, so you can still buzz early.' });
+    if (!Voice.ok()) return h('p', { 'class': 'hint voice', id: 'novoice', text: 'This browser has no English voice yet. The words will appear at reading pace instead, and the clocks still work.' });
+    var pick = h('select', { id: 'voice', 'aria-label': 'Voice', onchange: function () { o.voice = this.value; Voice.use(o.voice); save(); } }, Voice.list().map(function (v) {
+      return h('option', { value: v.name, selected: v.name === Voice.current(), text: v.name.replace(/ \(.*\)$/, '').replace(/^Microsoft /, '') + (/en[-_]US/i.test(v.lang) ? '' : ' (' + v.lang + ')') });
+    }));
+    var speed = h('select', { id: 'speed', 'aria-label': 'Speed', onchange: function () { o.rate = +this.value; Voice.rate(o.rate); save(); } }, [[0.8, 'Slower'], [1, 'Normal speed'], [1.2, 'Faster']].map(function (r) {
+      return h('option', { value: r[0], selected: r[0] === o.rate, text: r[1] });
+    }));
+    return h('div', { 'class': 'voice' }, [pick, speed, h('button', { type: 'button', 'class': 'mini', id: 'testvoice', text: 'Test the voice', onclick: function () { Voice.say('Toss-up. Chemistry. Short answer. Can you hear this clearly?'); } })]);
+  }
+
+  function resumeCard() {
+    var C = S.cur, done = C.res.filter(Boolean).length;
+    return h('div', { 'class': 'note resume' }, [
+      h('span', { text: 'You have a set open: ' + names(C.cats) + ', ' + CONFIG.clocks[C.clock].name + ', ' + (done ? plural(done, 'question', 'questions') + ' answered.' : 'not started.') }),
+      h('button', { type: 'button', 'class': 'primary', id: 'resume', text: 'Go on with it', onclick: function () { go(); } })
+    ]);
+  }
+
+  function names(cats) {
+    if (cats.length === Sched.CATS.length) return 'All six categories';
+    return cats.map(function (c) { return CAT[c]; }).join(', ');
+  }
+
+  /* ---------------------------------------------------------------- a set */
+
+  function start() {
+    if (!opts().cats.length) return;
+    /* a set left open counts with what was answered in it */
+    if (S.cur) { if (S.cur.res.some(Boolean)) Sched.finish(S); S.cur = null; }
+    S.cur = Sched.build(S, opts(), rand);
+    notice = S.cur.again.length ? 'You have seen every question in ' + S.cur.again.map(function (c) { return CAT[c]; }).join(' and ') + ', so ' + (S.cur.again.length > 1 ? 'those start' : 'it starts') + ' again.' : '';
+    delete S.cur.again;
+    save();
+    if (!S.demo) ask(DATA.demo, DEMO); else go();
+  }
+
+  function go() {
+    var C = S.cur;
+    if (!C) { home(); return; }
+    if (C.i >= C.seq.length) { results(); return; }
+    var q = C.seq[C.i];
+    ask(Sched.BY[q[0]], q[1]);
+  }
+
+  function next() {
+    if (!Q || Q.phase !== 'done') return;
+    if (Q.kind === DEMO) { S.demo = 1; save(); go(); return; }
+    if (solo) { ask(Q.it, 0); return; }
+    S.cur.i++;
+    save();
+    go();
+  }
+
+  /* ----------------------------------------------------------- the top bar */
+
+  function top() {
+    var on = view === 'set' && !solo;
+    $('leave').hidden = !on;
+    var t = $('track');
+    t.innerHTML = '';
+    if (!on || !S.cur || Q.kind === DEMO) return;
+    var C = S.cur, n = 0, total = C.seq.filter(function (q) { return q[1] !== 2; }).length, here = 0;
+    var dots = h('span', { 'class': 'dots', 'aria-hidden': 'true' });
+    C.seq.forEach(function (q, k) {
+      if (q[1] !== 2) n++;
+      if (k === C.i) here = n;
+      var r = C.res[k];
+      dots.appendChild(h('i', { 'class': 'dot' + (q[1] === 2 ? ' ret' : '') + (r ? r.v === 'right' ? ' ok' : ' no' : '') + (k === C.i ? ' cur' : '') }));
+    });
+    t.appendChild(h('span', { 'class': 'where', text: C.seq[C.i] && C.seq[C.i][1] === 2 ? 'Back again' : 'Question ' + here + ' of ' + total }));
+    t.appendChild(dots);
+  }
+
+  /* --------------------------------------------------------- one question */
+
+  function script(it) {
+    var out = [], i = 0, buf = '', marks = [];
+    out.push({ text: (isToss(it) ? 'Toss-up. ' : 'Bonus. ') + CAT[it.cat] + '. ' + KIND[it.k] + '.', marks: [], intro: true });
+    function flush() { if (buf) out.push({ text: buf, marks: marks }); buf = ''; marks = []; }
+    function word(t, lead) {
+      var s = (lead || '') + spoken(t);
+      if (buf) buf += ' ';
+      marks.push([buf.length, i++]);
+      buf += s;
+      if ((/[.?!:;]["”)]*$/.test(s) && buf.length > 40) || (/,$/.test(s) && buf.length > 130) || buf.length > 200) flush();
+    }
+    it.w.forEach(function (t) { word(t); });
+    flush();
+    (it.o || []).forEach(function (o, k) {
+      o.forEach(function (t, x) { word(t, x ? '' : (it.k === 'mc' ? 'WXYZ'[k] : k + 1) + ': '); });
+      if (buf && !/[.?!:;,]$/.test(buf)) buf += '.';
+      flush();
+    });
+    return out;
+  }
+
+  function ask(it, kind) {
+    halt();
+    view = 'set';
+    var set = kind === DEMO || solo ? { clock: solo ? 'learn' : opts().clock, hear: solo ? 'eye' : opts().hear } : S.cur;
+    var clock = CONFIG.clocks[set.clock], hear = set.hear;
+    if (hear === 'ear' && !Voice.ok()) hear = 'both';
+    Q = { it: it, kind: kind, clock: clock, clockId: set.clock, hear: hear, timed: !!clock.tossup, phase: '', word: -1, buzz: null, buzzWord: null,
+      sel: null, picks: [], struck: {}, said: '', asked: 0, clue: false, tries: 0, first: null, why: '', line: null, covered: it.k === 'mc' && !it.open && !clock.tossup, own: 0, t0: 0, limit: 0, called: false };
+    var words = it.w.length + (it.o || []).reduce(function (a, o) { return a + o.length; }, 0);
+    Q.words = words;
+
+    var stage = $('stage');
+    stage.innerHTML = '';
+    top();
+    if (kind === DEMO) stage.appendChild(h('div', { 'class': 'note coach', id: 'coach' }));
+    else if (notice) { stage.appendChild(h('div', { 'class': 'note', text: notice })); notice = ''; }
+    stage.appendChild(h('div', { 'class': 'play' }, [question(), h('section', { 'class': 'panel side', id: 'side' })]));
+
+    var old = kind !== DEMO && !solo && S.cur.res[S.cur.i];
+    if (old) {
+      /* the page was closed after this one was answered: show the answer, and go on */
+      Q.first = old.v; Q.own = old.own; Q.buzz = old.b; Q.reopened = true;
+      reveal();
+      return;
+    }
+    if (Q.timed) phase('read'); else phase('answer');
+    var parts = script(it);
+    if (hear === 'eye' && !Q.timed) { Q.word = words; Q.read = true; }
+    else {
+      Voice.read(parts, { silent: hear === 'eye', onword: heard, onend: function () { heard(words); readDone(); } });
+    }
+    paint();
+  }
+
+  function heard(w) {
+    if (!Q || w <= Q.word) return;
+    Q.word = w;
+    /* the voice failed while the words were hidden: show them */
+    if (Q.hear === 'ear' && !Voice.ok()) { Q.hear = 'both'; paint(); }
+    else reveal_words();
+  }
+
+  function readDone() {
+    Q.read = true;
+    if (Q.phase !== 'read') return;
+    Q.t0 = Date.now();
+    Q.limit = isToss(Q.it) ? Q.clock.tossup : Q.clock.bonus;
+    phase('think');
+    tick();
+  }
+
+  function halt() { Voice.stop(); clearInterval(timer); timer = null; }
+
+  /* the clocks: the thinking clock, and the time to begin an answer after a buzz */
+  function tick() {
+    clearInterval(timer);
+    timer = setInterval(run, 100);
+    run();
+  }
+  function run() {
+    if (!Q || !Q.limit) { clearInterval(timer); return; }
+    var left = Q.limit - (Date.now() - Q.t0) / 1000;
+    var ring = $('ring'), sec = $('sec');
+    if (ring) ring.style.strokeDashoffset = String((1 - Math.max(0, left) / Q.limit) * 339.3);
+    if (sec) sec.textContent = String(Math.max(0, Math.ceil(left)));
+    if (Q.phase === 'think' && !isToss(Q.it) && left <= 5 && !Q.called) {
+      Q.called = true;
+      $('side').classList.add('hurry');
+      var c = $('clockline'); if (c) c.textContent = '5 seconds!';
+      if (Q.hear !== 'eye') Voice.say('5 seconds');
+    }
+    if (left > 0) return;
+    clearInterval(timer);
+    Q.limit = 0;
+    if (Q.phase === 'think') { if (Q.hear !== 'eye') Voice.say('Time.'); miss('time'); }
+    else if (Q.phase === 'answer') { Q.why = 'stall'; miss('wrong'); }
+  }
+
+  function buzz() {
+    if (!Q || (Q.phase !== 'read' && Q.phase !== 'think')) return;
+    clearInterval(timer);
+    Q.buzz = Q.phase === 'read' ? -1 : Math.round((Date.now() - Q.t0) / 100) / 10;
+    Q.buzzWord = Q.phase === 'read' ? Q.word : Q.words;
+    Voice.stop();
+    if (Q.hear !== 'eye') Voice.buzz();
+    Q.t0 = Date.now(); Q.limit = Q.clock.start;
+    phase('answer');
+    tick();
+  }
+
+  /* the first key or click of an answer stops the last clock */
+  function begun() {
+    if (!Q || Q.phase !== 'answer' || !Q.limit) return;
+    Q.limit = 0; clearInterval(timer);
+    var b = $('beginline'); if (b) b.textContent = 'Take the time you need to type it.';
+  }
+
+  /* ------------------------------------------------------------- answering */
+
+  function submit() {
+    if (!Q || (Q.phase !== 'answer' && Q.phase !== 'fix')) return;
+    var it = Q.it, r;
+    Q.msg = '';
+    if (it.k === 'mc') {
+      if (Q.sel === null) return;
+      Q.said = 'WXYZ'[Q.sel] + ') ' + strip(option(it, Q.sel));
+      r = Q.sel === it.a ? { v: 'right' } : { v: 'wrong', line: it.no[Q.sel] };
+    } else if (it.k === 'sa') {
+      Q.said = ($('typed').value || '').trim();
+      r = Judge.check(it, Q.said);
+      if (r.fb !== undefined) r.line = it.fb[r.fb]; else if (r.msg) r.line = Judge.say(r);
+      if (r.first && r.v === 'wrong' && !r.line) r.line = Judge.SAY.first;
+    } else {
+      r = Judge.pick(it, Q.picks);
+      if (it.k === 'all' && !Q.picks.length) r = Q.none ? (it.a.length ? { v: 'wrong', msg: 'none' } : { v: 'right' }) : { v: 'empty' };
+      Q.said = Q.none ? 'none of them' : Q.picks.join(', ');
+      if (r.msg) r.line = r.msg === 'none' ? 'At least one of them belongs.' : Judge.say(r);
+    }
+    if (r.v === 'empty') { Q.msg = it.k === 'sa' ? 'Type an answer first.' : 'Choose an answer first.'; message(); focusAnswer(); return; }
+    begun();
+    if (r.v === 'form') {
+      /* the right idea in the wrong form is asked for again once; a second time it counts as a wrong answer */
+      if (Q.phase === 'fix' || !Q.asked) { Q.asked++; Q.msg = r.line || 'Say it another way.'; message(); focusAnswer(true); return; }
+      r = { v: 'wrong', line: r.line };
+    }
+    Q.line = r.line || null;
+    Q.spell = r.spell;
+    if (it.k === 'all' || it.k === 'rank') Q.tried = Q.picks.slice();
+    if (r.v === 'close') { closeCall(); return; }
+    if (Q.phase === 'answer') { if (r.v === 'right') hit(); else miss('wrong'); }
+    else second(r.v === 'right');
+  }
+
+  function hit() {
+    record('right');
+    Q.first = 'right';
+    done();
+  }
+
+  /* the first answer was wrong, or there was none */
+  function miss(v) {
+    record(v);
+    Q.first = v;
+    Voice.stop();
+    if (Q.it.k === 'mc' && v === 'wrong' && Q.sel !== null) Q.struck[Q.sel] = 1;
+    Q.sel = null; Q.covered = false;
+    Q.clue = v !== 'time';
+    phase('fix');
+    say(v === 'time' ? 'Time.' : v === 'pass' ? 'Here is a clue.' : 'Not that one. ' + (Q.line ? spoken(Q.line) : ''));
+  }
+
+  function second(right) {
+    Q.tries++;
+    if (right) { Q.late = true; done(); return; }
+    if (Q.it.k === 'mc') { Q.struck[Q.sel] = 1; Q.sel = null; Q.clue = true; phase('fix'); return; }
+    if (!Q.clue) { Q.clue = true; phase('fix'); return; }
+    Q.twice = true;
+    reveal();
+  }
+
+  function closeCall() {
+    Q.from = Q.phase;
+    /* recorded as a miss until the student has decided, so that closing the page gains nothing */
+    if (Q.phase === 'answer') record('wrong', true);
+    phase('own');
+  }
+
+  function decide(same) {
+    var first = Q.from === 'answer';
+    if (same) {
+      if (first) { if (Q.kind !== DEMO && !solo) { Sched.overrule(S); save(); report(true); } Q.first = 'right'; Q.own = 1; }
+      else Q.late = true;
+      done();
+      return;
+    }
+    Q.line = null;
+    if (first) { Q.first = 'wrong'; if (Q.kind !== DEMO && !solo) { Sched.comeBack(S.cur); save(); report(false); top(); } }
+    reveal();
+  }
+
+  /* the student is sure that the computer misread a first answer */
+  function claim() {
+    if (Q.kind !== DEMO && !solo) { Sched.overrule(S); Sched.stay(S.cur); save(); report(true); }
+    Q.first = 'right'; Q.own = 1; Q.claimed = true;
+    done();
+  }
+  function canClaim() { return Q.it.k === 'sa' && Q.first === 'wrong' && !Q.reopened && !Q.why && !Q.claimed && Q.firstLine === null && !!Q.firstSaid; }
+
+  function record(v, quiet) {
+    Q.firstSaid = v === 'wrong' ? Q.said : ''; Q.firstLine = Q.line;
+    if (Q.kind === DEMO || solo) return;
+    var C = S.cur, graded = C.seq[C.i][1] !== 2;
+    Sched.record(S, { v: v, own: 0, b: Q.timed ? Q.buzz : null });
+    if (v !== 'right' && !quiet && graded) Sched.comeBack(C);
+    save();
+    if (!quiet) report(v === 'right', v);
+    top();
+  }
+
+  function report(right, v) {
+    var C = S.cur;
+    if (C.seq[C.i][1] === 2) return;
+    var it = Q.it, ans = it.k === 'mc' ? 'WXYZ'[it.a] : strip(T(it.ans));
+    var said = v === 'time' ? 'no answer: time' : v === 'pass' ? 'no answer: did not know' : it.k === 'mc' && Q.said ? Q.said[0] : Q.said || 'no answer';
+    SCORM.recordAnswer('SB-' + it.id.replace(/\./g, '-') + '-set' + (S.sets + 1), said, ans, right, it.k === 'mc' ? 'choice' : 'fill-in');
+  }
+
+  function strip(html) { return html.replace(/<sup>/g, '^').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>'); }
+  function option(it, k) { return it.o[k].map(T).join(' '); }
+
+  function reveal() {
+    Voice.stop();
+    clearInterval(timer);
+    Q.limit = 0; Q.sel = null; Q.picks = []; Q.none = false; Q.once = 0; Q.covered = false; Q.word = Q.words; Q.msg = '';
+    phase('reveal');
+  }
+
+  function done() {
+    Voice.stop();
+    clearInterval(timer);
+    Q.limit = 0; Q.covered = false; Q.word = Q.words; Q.msg = '';
+    if (Q.it.k === 'mc') Q.sel = Q.it.a;
+    if (Q.it.k === 'all' || Q.it.k === 'rank') Q.picks = Q.it.a.slice();
+    phase('done');
+  }
+
+  /* the right answer, given once by the student before going on */
+  function once() {
+    var it = Q.it, ok = false;
+    if (it.k === 'mc') ok = Q.sel === it.a;
+    else if (it.k === 'sa') {
+      var r = Judge.check(it, $('typed').value);
+      if (r.v === 'empty') return;
+      ok = r.v === 'right' || r.v === 'close';
+      Q.msg = r.v === 'form' ? Judge.say(r) : '';
+    } else ok = it.k === 'all' && !it.a.length ? !!Q.none : Judge.pick(it, Q.picks).v === 'right';
+    if (ok) { Q.given = true; done(); return; }
+    Q.once++;
+    if (Q.once >= 2) { done(); return; }
+    Q.msg = Q.msg || 'Not quite. Look at the answer once more, then try again.';
+    cover(false);
+    message();
+    if (it.k === 'sa') { var t = $('typed'); t.value = ''; }
+  }
+
+  /* cover, copy, compare: the answer is hidden while it is being typed */
+  function cover(on) { var a = $('answer'); if (a && Q.phase === 'reveal') a.classList.toggle('cov', on); }
+
+  /* ------------------------------------------------------------- the left */
+
+  function question() {
+    var it = Q.it, i = 0;
+    function token(t) { return rich('span', 'w', T(t)); }
+    function run(ts) {
+      var n = h('span', { 'class': 'run' });
+      ts.forEach(function (t, k) { if (k) n.appendChild(document.createTextNode(' ')); var w = token(t); w.setAttribute('data-i', i++); n.appendChild(w); });
+      return n;
+    }
+    var tags = h('div', { 'class': 'tags' }, [
+      h('span', { 'class': 'tag ' + (isToss(it) ? 'toss' : 'bonus'), text: isToss(it) ? 'Toss-up' : 'Bonus' }),
+      h('span', { 'class': 'tag', text: CAT[it.cat] }), h('span', { 'class': 'tag', text: KIND[it.k] }),
+      Q.kind === DEMO ? h('span', { 'class': 'tag back', text: 'Try one first: not counted' }) : Q.kind === 2 ? h('span', { 'class': 'tag back', text: 'Back again: not counted' }) : Q.kind === 1 ? h('span', { 'class': 'tag back', text: 'Review' }) : null
+    ]);
+    var text = h('p', { 'class': 'qtext', id: 'qtext' }, [run(it.w)]);
+    var box = h('section', { 'class': 'panel qpanel', id: 'qpanel' }, [tags,
+      h('div', { 'class': 'listen', id: 'listen', hidden: true }, [h('span', { 'class': 'bars', 'aria-hidden': 'true' }, [h('i'), h('i'), h('i'), h('i')]), h('span', { id: 'listentext' })]), text]);
+    if (it.o) {
+      var list = h('ul', { 'class': 'choices ' + it.k, id: 'choices' });
+      it.o.forEach(function (o, k) {
+        var btn = h('button', { type: 'button', 'class': 'choice', 'data-k': k, onclick: function () { choose(k); } }, [h('b', { 'class': 'key', text: it.k === 'mc' ? 'WXYZ'[k] : String(k + 1) }), h('span', { 'class': 'ctext' }, [run(o)]), h('span', { 'class': 'mark', 'aria-hidden': 'true' })]);
+        list.appendChild(h('li', { 'data-k': k }, [btn, h('p', { 'class': 'line' })]));
+      });
+      box.appendChild(list);
+      box.appendChild(h('p', { 'class': 'coverline', id: 'coverline', hidden: true }, [
+        h('span', { text: 'Four choices are covered. Think of an answer first. ' }),
+        h('button', { type: 'button', 'class': 'mini', id: 'uncover', text: 'Show the choices', onclick: function () { Q.covered = false; paint(); } })
+      ]));
+    }
+    box.appendChild(h('p', { 'class': 'buzzline', id: 'buzzline', hidden: true }));
+    box.appendChild(h('div', { id: 'pic' }));
+    return box;
+  }
+
+  function choose(k) {
+    var it = Q.it;
+    if (Q.phase === 'answer') begun();
+    else if (Q.phase !== 'fix' && Q.phase !== 'reveal') return;
+    if (it.k === 'mc') { if (Q.struck[k]) return; Q.sel = k; }
+    else {
+      Q.none = false;
+      var at = Q.picks.indexOf(k + 1);
+      if (at >= 0) Q.picks.splice(at, 1); else Q.picks.push(k + 1);
+    }
+    Q.msg = '';
+    /* the right choice, given once: the click is enough */
+    if (Q.phase === 'reveal' && it.k === 'mc') { once(); return; }
+    paint();
+  }
+
+  /* where the student buzzed, and whether that was the place to do it */
+  function buzzNote() {
+    var it = Q.it, end = it.z[1], early = Q.buzz !== null && Q.buzz < 0, last = end >= it.w.length - 1 && !(it.o && it.o.length);
+    var key = 'The marked words settle it';
+    if (!Q.timed || Q.reopened || Q.kind === 2 && Q.buzz === null) return key + (last ? ', and they come last.' : '.');
+    if (Q.first === 'time') return key + '. Have an answer ready when you hear them.';
+    if (Q.first === 'pass') return key + '.';
+    if (Q.first === 'right') {
+      if (early && Q.buzzWord >= end) return 'You buzzed as soon as the question was settled. Good buzz.';
+      if (early) return 'You buzzed before the marked words, and it paid off this time. They are what settles it.';
+      return last ? key + ', and they come last: this one has to be heard to the end.' : key + '. You could have buzzed there' + (Q.buzz > 0.5 ? ', and you took ' + Q.buzz.toFixed(1) + ' s after the end.' : '.');
+    }
+    if (early) return (Q.buzzWord < end ? 'You buzzed before the marked words. They settle it, so wait for them.' : key + ', and you had heard them.') + (isToss(it) ? ' In a round, a wrong interrupt gives the other team 4 points.' : '');
+    return key + '.';
+  }
+
+  function reveal_words() {
+    var show = Q.word, hide = Q.timed && (Q.phase === 'read' || Q.phase === 'think' || Q.phase === 'answer');
+    var ws = $('qpanel').querySelectorAll('.w');
+    /* after a buzz the rest stays unread, except that a choice has to be seen to be chosen */
+    var from = Q.phase === 'answer' && Q.it.o ? Q.it.w.length : 1e9;
+    for (var k = 0; k < ws.length; k++) ws[k].classList.toggle('off', hide && k > show && k < from);
+  }
+
+  function paint() {
+    if (!Q) return;
+    var it = Q.it, P = Q.phase, box = $('qpanel'), judged = P === 'fix' || P === 'own' || P === 'reveal' || P === 'done', shown = P === 'reveal' || P === 'done';
+    var hidden = Q.hear === 'ear' && !judged && !Q.peek;
+    $('qtext').hidden = hidden;
+    $('listen').hidden = !hidden;
+    if (hidden) {
+      $('listentext').textContent = P === 'read' || (P === 'answer' && !Q.read && !Q.timed) ? 'Listen. The words stay hidden until you answer.' : 'The words appear after your answer.';
+      $('listen').classList.toggle('on', P === 'read' || (!Q.timed && !Q.read));
+    }
+    reveal_words();
+    var ws = box.querySelectorAll('.w');
+    for (var k = 0; k < ws.length; k++) {
+      ws[k].classList.toggle('key', shown && k >= it.z[0] && k <= it.z[1]);
+      ws[k].classList.toggle('unheard', judged && Q.timed && Q.buzz === -1 && !Q.reopened && k > Q.buzzWord);
+      ws[k].classList.toggle('stop', shown && Q.timed && Q.buzz === -1 && !Q.reopened && k === Q.buzzWord);
+    }
+    var b = $('buzzline');
+    b.hidden = !shown;
+    if (shown) b.textContent = buzzNote();
+
+    if (it.o) {
+      var list = $('choices'), active = P === 'answer' || P === 'fix' || P === 'reveal', lines = it.k === 'mc' ? it.no : it.why;
+      var waiting = Q.timed && (P === 'read' || P === 'think');
+      list.hidden = Q.covered;
+      $('coverline').hidden = !Q.covered;
+      list.classList.toggle('blind', hidden);
+      var fold = shown && it.f && it.k === 'mc' && !Q.unfold;
+      it.o.forEach(function (o, k) {
+        var li = list.children[k], btn = li.firstChild, line = li.lastChild, mark = btn.lastChild, on, right, cls = '';
+        if (it.k === 'mc') {
+          on = Q.sel === k; right = shown && k === it.a;
+          if (Q.struck[k]) cls = 'struck'; else if (right) cls = 'right'; else if (on) cls = 'selected';
+          mark.textContent = Q.struck[k] ? '✗' : right ? '✓' : '';
+          line.hidden = !(lines[k] && (Q.struck[k] || (shown && Q.unfold)));
+          li.hidden = !!fold && !Q.struck[k] && k !== it.a;
+        } else {
+          var at = Q.picks.indexOf(k + 1);
+          on = at >= 0; right = it.a.indexOf(k + 1) >= 0;
+          cls = shown ? (it.k === 'rank' || right ? 'right' : 'plainout') : on ? 'selected' : '';
+          mark.textContent = it.k === 'rank' ? (shown && P === 'done' ? ord(it.a.indexOf(k + 1)) : on ? ord(at) : '') : shown && P === 'done' ? (right ? '✓' : '✗') : on ? '✓' : '';
+          if (P === 'reveal') { mark.textContent = it.k === 'rank' ? on ? ord(at) : '' : on ? '✓' : ''; cls = on ? 'selected' : ''; }
+          line.hidden = !shown;
+        }
+        if (lines[k] && !line.hidden && !line.innerHTML) line.innerHTML = T(lines[k]);
+        btn.className = 'choice' + (cls ? ' ' + cls : '') + (P === 'reveal' && it.k === 'mc' && k === it.a ? ' pulse' : '');
+        btn.disabled = !active || !!Q.struck[k] || waiting;
+        btn.setAttribute('aria-pressed', String(!!on));
+        /* a number or letter not yet read is not on screen either */
+        var first = +btn.querySelector('.w').getAttribute('data-i');
+        li.classList.toggle('off', waiting && !hidden && first > Q.word);
+      });
+    }
+    picture(shown && (Q.first !== 'right' || Q.late || Q.more || Q.own));
+    side();
+    coach();
+    fit();
+  }
+
+  function ord(n) { return ['1st', '2nd', '3rd', '4th', '5th', '6th'][n] || ''; }
+
+  function picture(show) {
+    var box = $('pic'), f = Q.it.f;
+    if (!show || !f || !Figs.has(f[0])) { box.innerHTML = ''; return; }
+    if (box.firstChild) return;
+    var fig = h('figure', { 'class': 'fig' });
+    fig.innerHTML = Figs.draw(f[0], f[1]);
+    fig.appendChild(rich('figcaption', '', T(Q.it.fc)));
+    box.appendChild(fig);
+  }
+
+  /* the picture takes the room that is left under the question, so that nothing has to be scrolled to */
+  function fit() {
+    var svg = document.querySelector('#pic svg');
+    if (!svg) return;
+    svg.style.height = '';
+    if (window.innerWidth < 900) return;
+    var vb = svg.viewBox.baseVal, box = $('pic').clientWidth, full = Math.min(box * vb.height / vb.width, vb.height * 1.45);
+    var over = $('qpanel').getBoundingClientRect().bottom + window.scrollY - window.innerHeight + 8;
+    var cur = Math.min(svg.getBoundingClientRect().height, full);
+    svg.style.height = Math.round(Math.max(Math.min(full, cur - over), Math.min(150, full))) + 'px';
+  }
+
+  /* ------------------------------------------------------------ the right */
+
+  function phase(p) { Q.phase = p; Q.typed = ''; if (view === 'set') paint(); }
+
+  function side() {
+    var box = $('side'), P = Q.phase;
+    if (box.getAttribute('data-phase') === P + Q.tries + (Q.clue ? 'c' : '') && P !== 'done') { refresh(); return; }
+    box.setAttribute('data-phase', P + Q.tries + (Q.clue ? 'c' : ''));
+    box.className = 'panel side ' + P;
+    box.innerHTML = '';
+    ({ read: buzzer, think: buzzer, answer: answering, own: owning, fix: fixing, reveal: revealing, done: finished })[P](box);
+    if (P === 'read') { var bz = $('buzz'); if (bz) bz.focus({ preventScroll: true }); }
+    if (P === 'answer' || P === 'fix') focusAnswer();
+    if (P === 'reveal' && Q.it.k === 'sa') { /* the answer is read first; the box is one Tab or click away */ focusOn('#answer'); }
+    if (P === 'done') focusOn('#next');
+  }
+
+  function refresh() {
+    var s = $('submit');
+    if (s) s.disabled = Q.it.k === 'mc' ? Q.sel === null : Q.it.k === 'sa' ? false : Q.it.k === 'rank' ? Q.picks.length < Q.it.o.length : !Q.picks.length && !Q.none;
+    var p = $('picked');
+    if (p) p.textContent = pickedText();
+    var n = $('none');
+    if (n) n.setAttribute('aria-pressed', String(!!Q.none));
+    message();
+    if (Q.phase === 'think' || Q.phase === 'read') clockText();
+  }
+
+  function pickedText() {
+    var it = Q.it;
+    if (it.k === 'mc') return Q.sel === null ? 'No choice yet.' : 'Your choice: ' + 'WXYZ'[Q.sel];
+    if (Q.none) return 'Your answer: none of them';
+    return Q.picks.length ? (it.k === 'rank' ? 'Your order: ' : 'Your answer: ') + (it.k === 'rank' ? Q.picks : Q.picks.slice().sort()).join(', ') : 'Nothing chosen yet.';
+  }
+
+  function message() { var m = $('msg'); if (m) { m.innerHTML = Q.msg ? T(Q.msg) : ''; m.hidden = !Q.msg; if (Q.msg) say(spoken(Q.msg)); } }
+
+  function buzzer(box) {
+    var it = Q.it, toss = isToss(it);
+    var b = h('button', { type: 'button', id: 'buzz', 'class': 'buzzer', 'aria-label': toss ? 'Buzz' : 'Answer', onclick: buzz });
+    b.innerHTML = '<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rail" cx="60" cy="60" r="54"/><circle class="ring" id="ring" cx="60" cy="60" r="54" stroke-dasharray="339.3" stroke-dashoffset="0"/></svg>' +
+      '<span class="bword">' + (toss ? 'Buzz' : 'Answer') + '</span><span class="bkey">space bar</span>';
+    box.appendChild(h('div', { 'class': 'buzzbox' }, [b, h('div', { 'class': 'clock' }, [h('span', { id: 'sec', 'class': 'sec' }), h('span', { id: 'clockline', 'class': 'clockline' })]),
+      h('button', { type: 'button', 'class': 'ghostbtn', id: 'pass', text: 'I do not know', onclick: pass })]));
+    clockText();
+  }
+
+  function clockText() {
+    var c = $('clockline'), s = $('sec'), lim = isToss(Q.it) ? Q.clock.tossup : Q.clock.bonus;
+    if (!c) return;
+    if (Q.phase === 'read') { s.textContent = String(lim); c.textContent = 'seconds, from the end of the reading'; }
+    else if (!Q.called) c.textContent = 'seconds left';
+  }
+
+  function pass() {
+    if (!Q) return;
+    if (Q.phase === 'answer') Q.line = null;
+    else if (Q.phase !== 'read' && Q.phase !== 'think') return;
+    clearInterval(timer); Q.limit = 0; Q.said = '';
+    miss('pass');
+  }
+
+  /* the box to type in, with a few keys that a keyboard does not have */
+  function entry(label) {
+    var it = Q.it, out = [];
+    if (it.k === 'sa') {
+      var input = h('input', { id: 'typed', type: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', maxlength: '120', 'aria-label': 'Your answer', oninput: function () { begun(); preview(); if (Q.msg) { Q.msg = ''; message(); } },
+        onfocus: function () { cover(true); } });
+      out.push(h('div', { 'class': 'typerow' }, [input, h('button', { type: 'button', id: 'submit', 'class': 'primary submit-answer', text: label, onclick: function () { if (Q.phase === 'reveal') once(); else submit(); } })]));
+      if (it.cat === 'math' || it.cat === 'phys') out.push(h('div', { 'class': 'keys' }, ['√', 'π', '²', '³', '^', '/', '−'].map(function (c) {
+        return h('button', { type: 'button', 'class': 'kbd', text: c, 'aria-label': { '√': 'square root', 'π': 'pi', '²': 'squared', '³': 'cubed', '^': 'to the power', '/': 'divided by', '−': 'minus' }[c], onclick: function () { insert(input, c); } });
+      }).concat([h('span', { id: 'preview', 'class': 'preview', 'aria-hidden': 'true' })])));
+    } else {
+      out.push(h('p', { 'class': 'picked', id: 'picked', text: pickedText() }));
+      out.push(h('div', { 'class': 'btnrow' }, [
+        h('button', { type: 'button', id: 'submit', 'class': 'primary submit-answer', text: label, onclick: function () { if (Q.phase === 'reveal') once(); else submit(); } }),
+        it.k === 'all' ? h('button', { type: 'button', id: 'none', 'class': 'ghostbtn', 'aria-pressed': String(!!Q.none), text: 'None of them', onclick: function () { begun(); Q.none = !Q.none; Q.picks = []; paint(); } }) : null,
+        it.k === 'rank' ? h('button', { type: 'button', 'class': 'ghostbtn', id: 'clear', text: 'Clear', onclick: function () { Q.picks = []; paint(); } }) : null
+      ]));
+    }
+    out.push(h('p', { id: 'msg', 'class': 'msg', hidden: true, role: 'status' }));
+    return out;
+  }
+
+  function insert(input, c) {
+    var a = input.selectionStart, b = input.selectionEnd, v = input.value;
+    if (a === null) a = b = v.length;
+    input.value = v.slice(0, a) + c + v.slice(b);
+    input.focus();
+    input.setSelectionRange(a + c.length, a + c.length);
+    begun(); preview();
+  }
+
+  /* what was typed, as it is read: x^2 becomes a power, sqrt(3) a root */
+  function preview() {
+    var p = $('preview'), t = $('typed');
+    if (!p || !t) return;
+    var s = t.value.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    var out = s.replace(/sqrt/gi, '√').replace(/\bpi\b/gi, 'π').replace(/\^\(([^()]*)\)/g, '<sup>$1</sup>').replace(/\^([-−]?[\w.]+)/g, '<sup>$1</sup>').replace(/\*/g, '×').replace(/-/g, '−');
+    p.innerHTML = out !== s ? 'Reads as: <b>' + out + '</b>' : '';
+  }
+
+  function focusAnswer(keep) {
+    if (Q.it.k === 'sa') { var t = $('typed'); if (t) { t.focus({ preventScroll: true }); if (keep) t.select(); } }
+    else { var b = document.querySelector('.choice:not(:disabled)'); if (b && !Q.covered) b.focus({ preventScroll: true }); }
+  }
+
+  function howTo() {
+    var it = Q.it;
+    if (it.k === 'mc') return 'Say your choice out loud. Then click it, and submit.';
+    if (it.k === 'all') return 'Say the numbers out loud. Then click every one that belongs, and submit.';
+    if (it.k === 'rank') return 'Say the order out loud. Then click them in that order, and submit.';
+    return 'Say it out loud. Then type it.';
+  }
+  var HELP = 'Spelling does not count. Units are optional. For an answer with several parts, use commas.';
+
+  function answering(box) {
+    var it = Q.it;
+    box.appendChild(h('h2', { 'class': 'lead', text: howTo() }));
+    if (Q.limit) box.appendChild(h('p', { 'class': 'begin', id: 'beginline' }, [h('b', { id: 'sec', text: String(Q.clock.start) }), ' seconds to begin']));
+    entry('Submit answer').forEach(function (n) { box.appendChild(n); });
+    if (it.k === 'sa') box.appendChild(h('p', { 'class': 'hint', text: HELP }));
+    if (!Q.timed) box.appendChild(h('div', { 'class': 'btnrow low' }, [
+      h('button', { type: 'button', 'class': 'ghostbtn', id: 'pass', text: 'I do not know', onclick: pass }),
+      Q.hear !== 'eye' ? h('button', { type: 'button', 'class': 'ghostbtn', id: 'again', text: 'Read it again', onclick: function () { Voice.read(script(Q.it).slice(1), { onword: heard }); } }) : null,
+      Q.hear === 'ear' ? h('button', { type: 'button', 'class': 'ghostbtn', id: 'peek', text: 'Show the words', onclick: function () { Q.peek = true; this.hidden = true; paint(); } }) : null
+    ]));
+    refresh();
+  }
+
+  /* what the student answered, and what that answer really is */
+  function verdict(box) {
+    var head, body = null, cls = 'bad';
+    if (Q.first === 'right') {
+      cls = 'good';
+      head = Q.own ? 'Right, by your own call.' : 'Right.';
+      if (Q.spell && !Q.own) body = 'Spelled: ' + T(Q.it.ans) + '.';
+    } else if (Q.late) { cls = 'good'; head = Q.first === 'time' ? 'Right. You knew it, and the clock ran out. Next time, trust it and buzz.' : 'Right this time.'; if (Q.spell) body = 'Spelled: ' + T(Q.it.ans) + '.'; }
+    else if (Q.reopened) { head = Q.first === 'time' ? 'The clock ran out on this one.' : Q.first === 'pass' ? 'You passed on this one.' : 'Your first answer here was not right.'; }
+    else if (Q.phase === 'fix' && Q.first === 'time' && !Q.clue) { cls = 'warn'; head = 'Time.'; body = 'No clock now. If you know it, answer it.'; }
+    else if (Q.why === 'stall' && !Q.tries) { head = 'That counts as a wrong answer.'; body = 'You buzzed but did not begin an answer in ' + Q.clock.start + ' seconds. Buzz when you have the words ready.'; }
+    else if (Q.first === 'pass' && !Q.tries && !Q.twice) { cls = 'warn'; head = Q.phase === 'fix' ? 'Here is a clue.' : 'Here is the answer.'; }
+    else if (Q.phase === 'fix' || Q.twice) { head = Q.it.k === 'mc' ? 'Not ' + (Q.said || '')[0] + '.' : 'Not that one.'; body = Q.it.k === 'mc' ? 'The line under it says why.' : Q.line ? T(Q.line) : null; }
+    else head = 'Here is the answer.';
+    var v = h('div', { 'class': 'verdict ' + cls }, [rich('b', 'vhead', head)]);
+    if (Q.it.k !== 'mc' && cls === 'bad' && Q.said && !Q.reopened && (Q.phase === 'fix' || Q.twice)) v.appendChild(h('span', { 'class': 'yours', text: 'You said: ' + Q.said }));
+    if (body) v.appendChild(rich('p', 'vbody', body));
+    box.appendChild(v);
+    return head + ' ' + (Q.line && Q.phase === 'fix' ? spoken(Q.line) : '');
+  }
+
+  function fixing(box) {
+    var heard = verdict(box), it = Q.it;
+    if (Q.clue) box.appendChild(h('div', { 'class': 'clue' }, [h('b', { text: 'Clue ' }), rich('span', '', T(it.c))]));
+    entry('Submit answer').forEach(function (n) { box.appendChild(n); });
+    box.appendChild(h('div', { 'class': 'btnrow low' }, [
+      Q.clue ? null : h('button', { type: 'button', 'class': 'ghostbtn', id: 'giveclue', text: 'Give me a clue', onclick: function () { Q.clue = true; Q.said = ''; phase('fix'); } }),
+      h('button', { type: 'button', 'class': 'ghostbtn', id: 'showme', text: 'Show me the answer', onclick: reveal }),
+      listen(function () { return heard + ' ' + (Q.clue ? spoken(it.c) : ''); }),
+      h('span', { 'class': 'hint', text: 'No clock, and no credit: this try is for learning.' })
+    ]));
+    refresh();
+  }
+
+  function listen(text) {
+    if (!Voice.ok()) return null;
+    return h('button', { type: 'button', 'class': 'ghostbtn hear', text: 'Read it to me', onclick: function () { Voice.say(text()); } });
+  }
+
+  function owning(box) {
+    box.appendChild(h('h2', { 'class': 'lead', text: 'Close. You decide.' }));
+    box.appendChild(h('div', { 'class': 'compare' }, [
+      h('div', {}, [h('span', { 'class': 'lab', text: 'You said' }), h('b', { text: Q.said })]),
+      h('div', {}, [h('span', { 'class': 'lab', text: 'Official answer' }), rich('b', '', T(Q.it.ans))])
+    ]));
+    if (Q.line) box.appendChild(rich('p', 'ownline', T(Q.line)));
+    box.appendChild(h('p', { text: 'Do these mean the same thing?' }));
+    box.appendChild(h('div', { 'class': 'btnrow' }, [
+      h('button', { type: 'button', 'class': 'ghostbtn', id: 'ownyes', text: 'Yes, the same', onclick: function () { decide(true); } }),
+      h('button', { type: 'button', 'class': 'ghostbtn', id: 'ownno', text: 'No, not the same', onclick: function () { decide(false); } })
+    ]));
+    box.appendChild(h('p', { 'class': 'hint', text: 'Be as strict as a judge would be. Your coach can see which answers were your own call.' }));
+  }
+
+  function answerLine() {
+    var it = Q.it, a = (it.k === 'mc' ? 'WXYZ'[it.a] + ') ' : '') + T(it.ans);
+    if (it.k === 'rank') a += ' <span class="names">(' + it.a.map(function (n) { return option(it, n - 1); }).join(', ') + ')</span>';
+    var n = h('div', { 'class': 'answer', id: 'answer', tabindex: '-1' }, [h('span', { 'class': 'lab', text: 'Answer' }), rich('b', 'atext', a), h('button', { type: 'button', 'class': 'mini look', text: 'Look again', onclick: function () { cover(false); } })]);
+    return n;
+  }
+
+  function explain(box, brief) {
+    var it = Q.it;
+    box.appendChild(rich('p', 'why', T(it.y)));
+    if (brief) return;
+    if (it.s) box.appendChild(h('div', { 'class': 'steps' }, it.s.map(function (s) { return rich('div', 'step', s); })));
+    if (it.say) box.appendChild(h('p', { 'class': 'sayit' }, [h('b', { text: 'Say it: ' }), it.say.map(function (s) { return s[0] + ' (' + s[1] + ')'; }).join(', ')]));
+  }
+
+  function whole() { return 'The answer: ' + spoken(Q.it.ans) + '. ' + spoken(Q.it.y); }
+
+  function revealing(box) {
+    verdict(box);
+    box.appendChild(answerLine());
+    explain(box);
+    var it = Q.it, sa = it.k === 'sa';
+    box.appendChild(h('div', { 'class': 'once' }, [h('b', { text: it.k === 'mc' ? 'Click the right choice to go on.' : sa ? 'Say it, then type it once to go on.' : it.k === 'rank' ? 'Now put them in the right order once.' : 'Now choose the right ones once.' }),
+      sa ? h('span', { 'class': 'hint', text: ' The answer is covered while you type.' }) : null].concat(it.k === 'mc' ? [] : entry('Check'))));
+    box.appendChild(h('div', { 'class': 'btnrow low' }, [listen(whole), others(), claimer()]));
+    refresh();
+  }
+
+  function claimer() {
+    return canClaim() ? h('button', { type: 'button', 'class': 'ghostbtn', id: 'claim', text: 'My first answer means the same', onclick: claim }) : null;
+  }
+
+  function others() {
+    if (Q.it.k !== 'mc' || Q.unfold) return null;
+    return h('button', { type: 'button', 'class': 'ghostbtn', id: 'others', text: 'Why not the others?', onclick: function () { Q.unfold = true; this.hidden = true; paint(); } });
+  }
+
+  function finished(box) {
+    var it = Q.it, brief = Q.first === 'right' && !Q.more && !Q.own;
+    verdict(box);
+    box.appendChild(answerLine());
+    explain(box, brief);
+    box.appendChild(h('div', { 'class': 'btnrow' }, [
+      h('button', { type: 'button', 'class': 'primary', id: 'next', text: Q.kind === DEMO ? 'Start the set' : solo ? 'Again' : S.cur.i + 1 >= S.cur.seq.length ? 'See the results' : 'Next question', onclick: next }),
+      brief && (it.s || it.f || it.say) ? h('button', { type: 'button', 'class': 'ghostbtn', id: 'more', text: it.s && it.f ? 'Show the working and the picture' : it.s ? 'Show the working' : it.f ? 'Show the picture' : 'How to say it', onclick: function () { Q.more = true; paint(); } }) : null,
+      others(), listen(whole), Q.first === 'wrong' ? claimer() : null
+    ]));
+  }
+
+  /* the guide beside the first question */
+  function coach() {
+    var c = $('coach');
+    if (!c) return;
+    var P = Q.phase, toss = 'the space bar';
+    c.textContent = P === 'read' ? 'Buzz with ' + toss + ' or the button as soon as you know the answer, even before the question ends. The clock starts when the reading is over.' :
+      P === 'think' ? 'The clock is running. Buzz if you know it. If you do not, let it run out or say so.' :
+      P === 'answer' ? (Q.timed ? 'Buzzing is a promise that you know it. ' : '') + 'Say the answer first, as you would in a round, then type it. Only the first answer counts.' :
+      P === 'own' ? 'The computer is not sure about this one. Compare the two answers yourself.' :
+      P === 'fix' ? 'A miss is where the learning is: read what your answer really is, use the clue, and try once more.' :
+      P === 'reveal' ? 'Read why, look at the picture and the marked words, then give the answer once yourself.' :
+      'The marked words are where the question is settled. A question you miss comes back later in the set, and again in the next one.';
+  }
+
+  /* --------------------------------------------------------------- results */
+
+  function results() {
+    halt();
+    var C = S.cur, seq = C.seq.slice(), res = C.res.slice(), clock = C.clock, cats = C.cats;
+    var before = S.done, R = Sched.finish(S), t = R.t;
+    save();
+    if (R.full) {
+      SCORM.setScore(S.best);
+      if (!before) SCORM.markComplete();
+    }
+    view = 'results'; Q = null; top();
+    var stage = $('stage'); stage.innerHTML = '';
+    var timed = !!CONFIG.clocks[clock].tossup;
+
+    var tips = [];
+    if (t.right === t.asked) tips.push('Every one right the first time. ' + (clock === 'learn' ? 'Try the next set with a clock.' : clock === 'extra' ? 'Try the next set by the regional rules.' : 'Try a mixed set, or one without the words on screen.'));
+    if (timed && t.early >= 2) tips.push(plural(t.early, 'miss was', 'misses were') + ' a buzz before the end of the question. Wait for the words that settle it.');
+    else if (timed && t.wrong > t.time + 1) tips.push('Most misses were wrong answers, not the clock. Give yourself one more second before you buzz.');
+    if (timed && t.time > t.wrong && t.time > 1) tips.push('The clock ran out ' + t.time + ' times. If you have an idea, buzz: no answer never scores.');
+    if (t.right / Math.max(1, t.asked) < 0.5 && clock !== 'learn') tips.push('Less than half right the first time. The Learn clock gives you time to work with the clues.');
+    var back = Object.keys(S.rev).filter(function (n) { return S.rev[n][1] <= S.sets + 1; }).length;
+    if (back) tips.push(plural(back, 'question comes', 'questions come') + ' back in your next set. That is on purpose: a second try after a gap is what makes it stick.');
+
+    var rows = Sched.CATS.filter(function (c) { return t.cats[c]; }).map(function (c) {
+      var x = t.cats[c];
+      return h('tr', {}, [h('th', { scope: 'row', text: CAT[c] }), td(x.right + ' of ' + x.asked), td(x.wrong), timed ? td(x.time) : null, td(x.pass), timed ? td(x.early || '') : null, timed ? td(x.n ? (x.sum / x.n).toFixed(1) + ' s' : '') : null, td(x.own || '')]);
+    });
+    function td(v) { return h('td', { text: String(v) }); }
+    var table = h('table', { 'class': 'rtable' }, [
+      h('thead', {}, [h('tr', {}, ['Category', 'Right first time', 'Wrong', timed ? 'Clock ran out' : null, 'Did not know', timed ? 'Early buzzes' : null, timed ? 'Buzz after the end' : null, 'Own calls'].filter(Boolean).map(function (x) { return h('th', { scope: 'col', text: x }); }))]),
+      h('tbody', {}, rows)
+    ]);
+
+    var list = h('div', { 'class': 'rlist' });
+    seq.forEach(function (q, k) {
+      if (q[1] === 2 || !res[k]) return;
+      var it = Sched.BY[q[0]], r = res[k];
+      var d = h('details', { 'class': 'ritem ' + (r.v === 'right' ? 'ok' : 'no') }, [
+        h('summary', {}, [h('span', { 'class': 'rmark', text: r.v === 'right' ? '✓' : '✗' }), h('span', { 'class': 'rtopic', text: CAT[it.cat] + ': ' + it.t }), rich('span', 'rans', T(it.ans)),
+          h('span', { 'class': 'rwhy', text: r.own ? 'own call' : r.v === 'time' ? 'clock ran out' : r.v === 'pass' ? 'did not know' : '' })]),
+        rich('p', 'rq', it.w.map(T).join(' ') + (it.o ? ' ' + it.o.map(function (o, x) { return '<b>' + (it.k === 'mc' ? 'WXYZ'[x] : x + 1) + ')</b> ' + o.map(T).join(' '); }).join('; ') : '')),
+        rich('p', 'ry', T(it.y))
+      ]);
+      list.appendChild(d);
+    });
+
+    stage.appendChild(h('div', { 'class': 'results' }, [
+      h('section', { 'class': 'panel' }, [
+        h('div', { 'class': 'bigrow' }, [h('span', { 'class': 'bigpct', id: 'pct', text: R.pct + '%' }), h('div', {}, [
+          h('h2', { text: t.right + ' of ' + t.asked + ' right the first time' }),
+          h('p', { 'class': 'hint', text: 'Set ' + S.sets + ', ' + names(cats) + ', ' + CONFIG.clocks[clock].name + '. Best finished set so far: ' + S.best + '%.' })
+        ])]),
+        tips.length ? h('ul', { 'class': 'tips' }, tips.map(function (x) { return h('li', { text: x }); })) : null,
+        h('div', { 'class': 'tablewrap' }, [table]),
+        h('p', { 'class': 'hint points', text: 'In a round this would be ' + t.points + ' of ' + t.possible + ' points. A bonus counts there only after a right toss-up.' }),
+        h('div', { 'class': 'btnrow' }, [
+          h('button', { type: 'button', 'class': 'primary', id: 'another', text: 'Another set like this', onclick: function () { opts().cats = cats.slice(); start(); } }),
+          cats.length < 6 ? h('button', { type: 'button', 'class': Sched.rut(S) ? 'primary' : 'ghostbtn', id: 'mix', text: 'Mix all six categories', onclick: function () { opts().cats = Sched.CATS.slice(); start(); } }) : null,
+          h('button', { type: 'button', 'class': 'ghostbtn', id: 'home', text: 'Change the settings', onclick: home })
+        ])
+      ]),
+      h('section', { 'class': 'panel' }, [h('h2', { text: 'The questions in this set' }), h('p', { 'class': 'hint', text: 'Open one to read it again. Before you do, try to say the answer.' }), list])
+    ]));
+    focusOn('#another');
+  }
+
+  /* ----------------------------------------------------------------- rules */
+
+  function rules() {
+    var p = $('rulesPanel');
+    p.innerHTML = '';
+    var col = function (title, items) { return h('div', {}, [h('h3', { text: title }), h('ul', {}, items.map(function (x) { return rich('li', '', x); }))]); };
+    p.appendChild(h('div', { 'class': 'rulecols' }, [
+      col('In a round', ['A <b>toss-up</b> is worth 4 points. After it is read, both teams have 5 seconds to buzz.', 'You may buzz before the end. If that answer is wrong, the other team gets 4 points.', 'A right toss-up earns a <b>bonus</b>, worth 10 points. The team has 20 seconds to begin its answer, with a call at 5 seconds left.', 'A question is read once, and only the first answer counts.']),
+      col('Short answers', ['Numbers are exact and in simplest form: 3/4, not 6/8; 2√3, not 3.46; 9π, not 28.3.', 'No square root stays under a fraction line: √2/2, not 1/√2.', 'A unit is optional. If you give one, it has to be right.', 'Say which law or effect it is by name. A description is not enough.', 'For a list, give the numbers, "all" or "none".']),
+      col('In this activity', ['Spelling does not count, because in a round you speak. A word that is really another word is still wrong.', 'If your answer is close, you compare it with the official one and decide. Your coach sees that it was your own call.', 'The right idea in the wrong form is asked for once more.', 'A missed question comes back later in the set, in the next set, and once more after that.'])
+    ]));
+    p.appendChild(h('p', { 'class': 'hint', text: 'From the 2027 National Science Bowl rules. This is a practice activity and is not run or endorsed by the Department of Energy.' }));
+  }
+
+  /* -------------------------------------------------------------- keyboard */
+
+  function keys(e) {
+    if (view !== 'set' || !Q || e.ctrlKey || e.metaKey || e.altKey) return;
+    var typing = /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName), P = Q.phase, k = e.key;
+    if ((k === ' ' || k === 'Spacebar') && (P === 'read' || P === 'think')) { e.preventDefault(); if (!e.repeat) { if (e.target.id === 'pass') pass(); else buzz(); } return; }
+    if (k === 'Enter' && e.target.id === 'typed') { e.preventDefault(); if (e.repeat) return; if (P === 'reveal') once(); else submit(); return; }
+    if (typing) return;
+    if (Q.it.o && !Q.covered && (P === 'answer' || P === 'fix' || P === 'reveal')) {
+      var n = Q.it.k === 'mc' ? 'wxyz'.indexOf(k.toLowerCase()) : '123456789'.indexOf(k);
+      if (k.length === 1 && n >= 0 && n < Q.it.o.length) { e.preventDefault(); choose(n); return; }
+      if (k === 'Enter' && !e.repeat && e.target.tagName !== 'BUTTON') { if (P === 'reveal') once(); else submit(); return; }
+      /* Enter on a choice that is already selected submits it */
+      if (k === 'Enter' && !e.repeat && e.target.classList.contains('choice') && e.target.getAttribute('aria-pressed') === 'true' && Q.it.k === 'mc' && P !== 'reveal') { e.preventDefault(); submit(); return; }
+    }
+    if (k === 'Enter' && P === 'done' && e.target.tagName !== 'BUTTON') next();
+  }
+
+  /* ------------------------------------------------------------------ start */
+
+  function query(k) { var m = new RegExp('[?&]' + k + '(?:=([^&]*))?(?:&|$)').exec(location.search); return m ? decodeURIComponent(m[1] || '1') : ''; }
+
+  function init() {
+    var on = SCORM.init();
+    var badge = $('lms');
+    badge.textContent = on ? 'Schoology: connected' : 'Saved on this computer';
+    badge.className = 'lms ' + (on ? 'on' : 'off');
+    S = Sched.unpack(SCORM.loadState());
+    if (query('seed')) rand = UI.rng(+query('seed') || 1);
+    Voice.use(S.opt.voice); Voice.rate(S.opt.rate);
+    Voice.onchange(function () { if (view === 'home') { var v = document.querySelector('.setup .voice'); if (v) v.parentNode.replaceChild(voiceRow(), v); } });
+    rules();
+    $('rules').onclick = function () { var p = $('rulesPanel'); p.hidden = !p.hidden; this.setAttribute('aria-expanded', String(!p.hidden)); };
+    $('leave').onclick = function () { home(); };
+    document.addEventListener('keydown', keys);
+    window.addEventListener('resize', function () { if (view === 'set') fit(); });
+    /* a teacher's link to one question, with nothing saved: ?q=17.1.1T, and &show for the answer at once */
+    var q = query('q'), it = q && (q === 'first' ? DATA.demo : DATA.items.filter(function (x) { return x.id.toLowerCase() === q.toLowerCase(); })[0]);
+    if (it) {
+      solo = true;
+      ask(it, 0);
+      if (query('show')) { Q.first = 'pass'; if (query('show') === 'all') { Q.unfold = true; done(); } else reveal(); }
+      return;
+    }
+    home();
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+
+  return { state: function () { return S; }, q: function () { return Q; }, view: function () { return view; }, home: home, buzz: buzz, script: script, next: next };
+})();

@@ -6,6 +6,7 @@
  *
  * raw/doe-2018-2022.json   every question of DOE Sample Sets 12 to 17, as extracted from the PDF files
  * questions/<category>.txt the questions that are used, with the feedback written for them (the format is in the README)
+ * questions/first-try.txt  one more, for the guided first question of the package: never counted and not in questions.json
  * build/serials.json       a number for each question that never changes, because students' saves use it
  *
  * The wording of a question, its choices and its official answer always come from the raw file by its key, so nothing is
@@ -22,7 +23,7 @@ const LOOK = fs.existsSync(path.join(__dirname, 'lookalikes.json')) ? JSON.parse
 const BANK = path.join(__dirname, '..');
 const PKG = path.join(BANK, '..', 'high-school', 'science-bowl-practice-scorm');
 const CATS = [['bio', 'Biology', 'biology'], ['chem', 'Chemistry', 'chemistry'], ['phys', 'Physics', 'physics'],
-  ['math', 'Mathematics', 'mathematics'], ['es', 'Earth and Space', 'earth-and-space'], ['en', 'Energy', 'energy']];
+  ['math', 'Mathematics', 'mathematics'], ['es', 'Earth and Space Science', 'earth-and-space'], ['en', 'Energy', 'energy']];
 
 const RAW = {};
 JSON.parse(fs.readFileSync(path.join(BANK, 'raw', 'doe-2018-2022.json'), 'utf8')).forEach((r) => { RAW[r.set + '.' + r.round + '.' + r.n + r.tb] = r; });
@@ -203,8 +204,10 @@ function compile(e) {
     if (j.t === 'n') { const s = label(j) + unit(j); it.ans = T.html(s); it.ansSay = T.say(label(j)) + (j.u && !/^(percent|times)$/.test(j.u[0]) ? ' ' + unitSay(j.u) : ''); }
     if (j.t === 'm') {
       const parts = j.parts.map((p, i) => (j.vars ? j.vars[i] + ' = ' : '') + (p.t === 'n' ? label(p) + unit(p) : p.ok[0]));
-      it.ans = parts.map(T.html).join(j.ord && !j.vars ? ', ' : ' and ');
-      it.ansSay = parts.map(T.say).join(' and ');
+      /* "carbon, hydrogen and oxygen", but "x = 4, y = −9": a list whose order counts, or whose parts are named, has commas only */
+      const join = (a) => (j.ord ? a.join(', ') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+      it.ans = join(parts.map(T.html));
+      it.ansSay = join(parts.map(T.say));
     }
     it.fb = [];
     const push = (txt) => { it.fb.push(T.html(txt)); (it.fbSrc = it.fbSrc || []).push(txt); return it.fb.length - 1; };
@@ -252,6 +255,13 @@ function unitSay(u) {
   return u.slice().sort((a, b) => (/^[a-z]+$/i.test(b) ? b.length : 0) - (/^[a-z]+$/i.test(a) ? a.length : 0))[0].replace('/', ' per ');
 }
 
+/* the guided first question */
+function demo() {
+  const e = parse('first-try', '')[0];
+  e.cat = RAW[e.key].cat;
+  return Object.assign(compile(e), { n: -1 });
+}
+
 function all() {
   const items = [];
   CATS.forEach(([k, , file]) => parse(file, k).forEach((e) => items.push(compile(e))));
@@ -289,7 +299,7 @@ function slim(it) {
   return o;
 }
 
-module.exports = { all, CATS, BANK, PKG, RAW, FIXES, slim, number, forms };
+module.exports = { all, demo, CATS, BANK, PKG, RAW, FIXES, slim, number, forms };
 
 if (require.main === module) {
   const { items, serials } = all();
@@ -310,12 +320,12 @@ if (require.main === module) {
     ' * science-bowl/question-bank/questions/ and build again. Questions: U.S. Department of Energy, National Science Bowl\n' +
     ' * sample questions, 2018 to 2022 (public domain). The feedback is written for this activity. */\n';
   fs.mkdirSync(path.join(PKG, 'src', 'js'), { recursive: true });
-  const js = head + 'var DATA = {\n  cats: ' + JSON.stringify(CATS.map(([k, n]) => [k, n])) + ',\n  items: [\n' + slimmed.map((o) => JSON.stringify(o)).join(',\n') + '\n  ]\n};\n';
+  const js = head + 'var DATA = {\n  cats: ' + JSON.stringify(CATS.map(([k, n]) => [k, n])) + ',\n  demo: ' + JSON.stringify(slim(demo())) + ',\n  items: [\n' + slimmed.map((o) => JSON.stringify(o)).join(',\n') + '\n  ]\n};\n';
   fs.writeFileSync(path.join(PKG, 'src', 'js', 'data.js'), js);
   const bank = items.map((it) => ({ id: it.id, category: CATS.find((c) => c[0] === it.cat)[1], topic: it.t, type: it.tb === 'T' ? 'toss-up' : 'bonus',
     format: it.k === 'mc' ? 'Multiple choice' : 'Short answer', year: it.yr, set: it.set, round: it.rd, number: it.no, kind: it.k,
     stem: it.w.map((t) => t[0]).join(' '), options: it.o ? it.o.map((o) => o.map((t) => t[0]).join(' ')) : undefined,
-    key: it.k === 'mc' ? 'WXYZ'[it.a] : it.a, answer: it.ans, official: it.src.a,
+    key: it.k === 'mc' ? 'WXYZ'[it.a] : it.a, answer: it.ans, official: it.src.a.replace(/ Before we leave,.*$/, ''),
     accepted: it.j && it.j.ok ? it.j.ok.slice(1) : it.j && it.j.also ? it.j.also : undefined,
     wrong: it.k === 'mc' ? it.no : it.j && it.j.no ? it.j.no.map((x) => [x.w ? x.w.map(T.html).join(', ') : x.x ? x.x.map(T.html).join(', ') : T.html(x.l), it.fb[x.fb]]) : undefined,
     reasons: it.why, clue: it.c, why: it.y, steps: it.s, buzz: T.html(it.zSrc), figure: it.f ? it.f.join('-') : undefined, caption: it.fc }));
