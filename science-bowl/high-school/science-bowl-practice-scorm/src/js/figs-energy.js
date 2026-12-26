@@ -220,11 +220,12 @@
 
   function clip(x, y, w, h, s) { return '<svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" viewBox="' + x + ' ' + y + ' ' + w + ' ' + h + '" style="overflow:hidden">' + s + '</svg>'; }
 
-  F.fuelcell2 = function () {
+  F.fuelcell2 = function (arg) {
     var s = bx(130, 52, 34, 92, 'l1', 'c1', 1.8) + bx(164, 52, 60, 92, 'fill', S, 1.4) + bx(224, 52, 34, 92, 'l2', 'c2', 1.8);
     s += pa('M147 52V22H180M208 22H241V52', 'ink', 2) + lamp(194, 22) + ar(156, 22, 176, 22, 'c1', 2) + tx(140, 16, 'electrons', { a: 'e', c: 'c1', b: 1 });
     s += ar(66, 74, 126, 74, 'c1', 2.6) + tx(60, 79, 'H_2 in', { a: 'e', b: 1, c: 'c1' }) + ar(322, 74, 262, 74, 'c2', 2.6) + tx(328, 79, 'O_2 in', { b: 1, c: 'c2' }) + ar(262, 126, 322, 126, 'c3', 2.6) + tx(328, 131, 'H_2O out', { b: 1, c: 'c3' });
-    s += [72, 98, 124].map(function (y) { return ar(172, y, 216, y, 'c5', 2) ; }).join('') + tx(194, 92, 'H^+', { a: 'm', b: 1, c: 'c5', h: 'fill' }) + tx(194, 162, 'only H^+ can cross', { a: 'm', c: S });
+    s += [72, 98, 124].map(function (y) { return ar(172, y, 216, y, 'c5', 2) ; }).join('') + tx(194, 92, 'H^+', { a: 'm', b: 1, c: 'c5', h: 'fill' }) + (arg === 'anode' ? tx(147, 162, 'anode', { a: 'm', b: 1, c: 'c1' }) + tx(147, 178, 'H_2 → 2 H^+ + 2 e^-', { a: 'm', c: 'c1', z: 12 }) + tx(241, 162, 'cathode', { a: 'm', b: 1, c: 'c2' }) : tx(194, 162, 'only H^+ can cross', { a: 'm', c: S }));
+    if (arg === 'anode') return [420, 184, s];
     return [420, 170, s];
   };
 

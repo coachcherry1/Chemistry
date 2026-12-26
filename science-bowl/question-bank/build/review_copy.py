@@ -1,4 +1,4 @@
-"""The teacher's review copies: one Word file and one PDF for each category, in review-copy/.
+"""The teacher's review copies: one Word file and one PDF for each category, and one of each with the question families, in review-copy/.
 
     python3 build/review_copy.py
 
@@ -37,6 +37,15 @@ INTRO = [
     "thing. \u201cWhere to buzz\u201d is the part of the question that settles it.",
     "Send corrections by question number (17.1.1T is set 17, round 1, question 1, the toss-up).",
 ]
+FAMILIES = "Question Families"
+FAM_INTRO = [
+    "The %d question families of the Science Bowl practice activity. When a student misses a question of a family, it comes back as one of the "
+    "variations below: a different question on the same idea, one later in the set, another in the next set and a third a few sets later.",
+    "%d variations are Department of Energy questions of 2018 to 2022 that were not in the activity. The other %d were written for it, and "
+    "students see them marked \u201cVariation\u201d. Each has its own clue, feedback, explanation and picture.",
+    "Each family starts with the questions it belongs to and their answers. Everything about those is in the copy for their category.",
+    "Send corrections by the name at the start of each variation (common-ion.1T, or 13.1.21T for a Department of Energy question).",
+]
 
 
 # ---------------------------------------------------------------- one question as a list of (style, html)
@@ -68,6 +77,8 @@ def lines(q):
     if q.get("figure"):
         out.append(("img", q["caption"], os.path.join(IMG, q["figure"] + ".png")))
     out.append(("p", "Where to buzz", "\u201c" + q["buzz"] + "\u201d"))
+    if q.get("others"):
+        out.append(("p", "Comes back as", "%s (%s)" % (q["family"], ", ".join(q["others"]))))
     return out
 
 
@@ -76,6 +87,8 @@ def colon(label, x):
 
 
 def head(n, q):
+    if q.get("variation"):
+        return "%s. %s (%s, %s)" % (q["id"], q["topic"], q["type"], q["year"] if q["variation"] == "DOE" else "written for this activity")
     return "%d. %s (%s, %s, %d)" % (n, q["topic"], q["id"], q["type"], q["year"])
 
 
@@ -162,10 +175,10 @@ def text_run(par, txt, mode, size=None):
 
 def write(par, html, bold=False, size=None):
     mode = {"b": bold}
-    for tok in re.split(r"(<math[\s\S]*?</math>|</?sub>|</?sup>)", html):
+    for tok in re.split(r"(<math[\s\S]*?</math>|</?sub>|</?sup>|</?b>)", html):
         if tok.startswith("<math"):
             par._p.append(wrap("m:oMath", omml(ET.fromstring(tok))))
-        elif re.fullmatch(r"</?su[bp]>", tok):
+        elif re.fullmatch(r"</?(su[bp]|b)>", tok):
             mode[tok.strip("</>")] = tok[1] != "/"
         else:
             text_run(par, tok, mode, size)
@@ -177,7 +190,7 @@ def word(cat, qs):
     st.font.name, st.font.size = FONT, Pt(11)
     st.element.rPr.rFonts.set(qn("w:eastAsia"), FONT)
     st.paragraph_format.space_after = Pt(3)
-    for s in ("Title", "Heading 2"):
+    for s in ("Title", "Heading 1", "Heading 2"):
         doc.styles[s].font.name = FONT
         doc.styles[s].font.color.rgb = RGBColor(0, 0, 0)
         rf = doc.styles[s].element.rPr.rFonts
@@ -195,6 +208,16 @@ def word(cat, qs):
     for x in intro(cat, qs):
         write(doc.add_paragraph(), htmllib.escape(x, quote=False))
     for n, q in enumerate(qs, 1):
+        if q.get("opens"):
+            if q["opens"][0]:
+                doc.add_heading(q["opens"][0], level=1)
+            p = doc.add_paragraph()
+            p.paragraph_format.space_before, p.paragraph_format.keep_with_next = Pt(12), True
+            write(p, "Family: " + q["opens"][1], bold=True, size=13)
+            for x in q["opens"][2]:
+                p = doc.add_paragraph()
+                p.paragraph_format.left_indent = Inches(0.3)
+                write(p, x)
         doc.add_heading(head(n, q), level=2)
         for style, label, x in lines(q):
             p = doc.add_paragraph()
@@ -222,6 +245,7 @@ def word(cat, qs):
 CSS = """
 body { font-family: "Times New Roman", "Liberation Serif", Times, serif; font-size: 11pt; line-height: 1.3; color: #000; margin: 0; }
 h1 { font-size: 19pt; margin: 0 0 8px; } h2 { font-size: 13pt; margin: 14px 0 3px; break-after: avoid; }
+h1.cat { margin-top: 26px; break-after: avoid; } p.fam { font-size: 13pt; margin-top: 18px; break-after: avoid; }
 p { margin: 0 0 3px; } p.i { margin-left: 0.3in; } p.lab { break-after: avoid; } figure { margin: 4px 0 3px; break-inside: avoid; }
 img { display: block; } figcaption { font-size: 10pt; }
 math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Noto Sans Math", serif; }
@@ -251,6 +275,11 @@ def page(cat, qs):
     out = ["<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>%s</title><style>%s</style></head><body><h1>%s</h1>" % (title(cat), CSS, title(cat))]
     out += ["<p>%s</p>" % htmllib.escape(x, quote=False) for x in intro(cat, qs)]
     for n, q in enumerate(qs, 1):
+        if q.get("opens"):
+            if q["opens"][0]:
+                out.append("<h1 class='cat'>%s</h1>" % q["opens"][0])
+            out.append("<p class='fam'><b>Family: %s</b></p>" % htmllib.escape(q["opens"][1], quote=False))
+            out += ["<p class='i'>%s</p>" % x for x in q["opens"][2]]
         out.append("<h2>%s</h2>" % htmllib.escape(head(n, q), quote=False))
         for style, label, x in lines(q):
             if style == "img":
@@ -262,21 +291,39 @@ def page(cat, qs):
 
 
 def title(cat):
-    return "Science Bowl Practice: %s (teacher copy)" % cat
+    return "Science Bowl Practice: %s (teacher copy)" % cat.lower().capitalize() if cat == FAMILIES else "Science Bowl Practice: %s (teacher copy)" % cat
 
 
 def intro(cat, qs):
+    if cat == FAMILIES:
+        doe = sum(q["variation"] == "DOE" for q in qs)
+        return [FAM_INTRO[0] % len({q["family"] for q in qs}), FAM_INTRO[1] % (doe, len(qs) - doe)] + FAM_INTRO[2:]
     return [INTRO[0] % (len(qs), cat)] + INTRO[1:]
 
 
 def main():
     bank = json.load(open(os.path.join(BANK, "questions.json"), encoding="utf-8"))
     os.makedirs(OUT, exist_ok=True)
-    by = {c: [q for q in bank if q["category"] == c] for c in CATS}
+    by = {c: [q for q in bank if q["category"] == c and not q.get("variation")] for c in CATS}
+    vary = {}
+    for q in bank:
+        if q.get("variation"):
+            vary.setdefault(q["family"], []).append(q)
+    for c in CATS:
+        for q in by[c]:
+            if q.get("family"):
+                q["others"] = [v["id"] for v in vary[q["family"]]]
+    by[FAMILIES], last = [], None
+    for c in CATS:
+        for name in dict.fromkeys(q["family"] for q in bank if q.get("variation") and q["category"] == c):
+            own = ["%s: %s <b>%s</b>" % (q["id"], q["stem"], q["answer"]) for q in by[c] if q.get("family") == name]
+            vary[name][0]["opens"] = (c if c != last else "", name, own)
+            by[FAMILIES] += vary[name]
+            last = c
     with ProcessPoolExecutor() as ex, tempfile.TemporaryDirectory() as tmp:
-        done = [ex.submit(word, c, by[c]) for c in CATS]
+        done = [ex.submit(word, c, by[c]) for c in by]
         jobs = []
-        for c in CATS:
+        for c in by:
             f = os.path.join(tmp, c.replace(" ", "-") + ".html")
             with open(f, "w", encoding="utf-8") as fh:
                 fh.write(page(c, by[c]))

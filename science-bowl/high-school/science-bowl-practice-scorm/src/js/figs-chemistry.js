@@ -110,14 +110,14 @@
     return [420, 170, s];
   };
 
-  F.orders = function () {
-    /* one second-order reaction, [A] = 1/(1 + kt), graphed three ways */
-    var s = '', A = function (t) { return 1 / (1 + 0.9 * t); };
-    [['[A]', function (t) { return A(t); }, [0, 1.05], 'curved'], ['ln [A]', function (t) { return Math.log(A(t)); }, [-1.75, 0.08], 'curved'], ['1/[A]', function (t) { return 1 / A(t); }, [0, 5.7], 'straight: second order']].forEach(function (q, k) {
-      var g = plot({ at: [14 + k * 140, 30, 112, 86], x: [0, 5], y: q[2], grid: false }), last = k === 2;
-      s += g.s + tx(14 + k * 140 + 56, 18, q[0] + ' and time', { a: 'm', b: 1 }) + g.f(q[1], 0, 5, last ? 'c2' : 'c1', last ? 3.2 : 2.4);
-      for (var t = 0.4; t < 5; t += 0.9) s += g.dot(t, q[1](t), last ? 'c2' : 'c1', 3.6);
-      s += tx(14 + k * 140 + 56, 134, q[3], { a: 'm', b: last, c: last ? 'c2' : 'ink' }) + tx(14 + k * 140 + 56, 150, last ? 'slope = k' : 'not ' + (k ? 'first' : 'zero') + ' order', { a: 'm', c: last ? 'c2' : S });
+  F.orders = function (arg) {
+    /* one reaction graphed three ways: first order, [A] = e^(-kt), or second order, [A] = 1/(1 + kt) */
+    var one = arg === 'first', s = '', A = function (t) { return one ? Math.exp(-0.42 * t) : 1 / (1 + 0.9 * t); }, win = one ? 1 : 2;
+    [['[A]', function (t) { return A(t); }, [0, 1.05]], ['ln [A]', function (t) { return Math.log(A(t)); }, one ? [-2.3, 0.1] : [-1.75, 0.08]], ['1/[A]', function (t) { return 1 / A(t); }, [0, one ? 8.6 : 5.7]]].forEach(function (q, k) {
+      var g = plot({ at: [14 + k * 140, 30, 112, 86], x: [0, 5], y: q[2], grid: false }), hit = k === win;
+      s += g.s + tx(14 + k * 140 + 56, 18, q[0] + ' and time', { a: 'm', b: 1 }) + g.f(q[1], 0, 5, hit ? 'c2' : 'c1', hit ? 3.2 : 2.4);
+      for (var t = 0.4; t < 5; t += 0.9) s += g.dot(t, q[1](t), hit ? 'c2' : 'c1', 3.6);
+      s += tx(14 + k * 140 + 56, 134, hit ? 'straight: ' + (one ? 'first' : 'second') + ' order' : 'curved', { a: 'm', b: hit, c: hit ? 'c2' : 'ink' }) + tx(14 + k * 140 + 56, 150, hit ? 'slope = ' + (one ? '−k' : 'k') : 'not ' + ['zero', 'first', 'second'][k] + ' order', { a: 'm', c: hit ? 'c2' : S });
     });
     return [420, 158, s];
   };

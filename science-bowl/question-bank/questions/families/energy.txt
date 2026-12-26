@@ -1,0 +1,350 @@
+= liquid-crystals Phases of liquid crystals :: 17.8.10T
+
+@ liquid-crystals.1T Liquid crystals
+Q Scientists supported by the Department of Energy are studying liquid crystals that are in a phase in which the rod-shaped molecules line up in one direction but do not form layers. What is the term for this liquid crystal phase?
+A nematic = nematic phase = the nematic phase = nematics
+- smectic = smectic phase = smectic A = smectic C :: The smectic phase has layers. These molecules point the same way, but there are no layers.
+- cholesteric = chiral nematic = cholesteric phase :: In that phase the direction turns from level to level, like a spiral staircase. Here it is the same everywhere.
+- isotropic = isotropic liquid = liquid :: In an ordinary liquid the molecules point in all directions.
+- columnar = columnar phase = discotic = crystalline = crystal :: The molecules here are rods, and they are not stacked.
+C The name comes from the Greek word for thread, because of the thin lines seen under the microscope. Which phase has direction but no layers?
+Y In a nematic the rods all point about the same way, and otherwise they move around as in a liquid. A smectic has that and layers too. Most flat screens use a nematic.
+Z do not form layers
+F mesophases nematic :: Four stages of order in a liquid crystal.
+
+@ liquid-crystals.2T Liquid crystals
+Q Scientists supported by the Department of Energy are studying liquid crystals in which the direction of the molecules turns a little from one level to the next, like the steps of a spiral staircase. What is the term for this liquid crystal phase?
+A cholesteric = chiral nematic = cholesteric phase = twisted nematic = chiral-nematic = the cholesteric phase
+? nematic = nematic phase :: Close: it is a nematic with a twist. What is its own name?
+- smectic = smectic phase = smectic C :: The smectic phase is known for its layers that slide. This one is known for its twist.
+- isotropic = columnar = discotic = blue phase :: In this phase the molecules have a direction, and it turns.
+C It was first seen in a compound made from cholesterol. What is its name?
+Y Molecules with a handedness do not lie quite parallel to their neighbours, so the direction turns from level to level. When the pitch of the spiral is as long as a wave of light, it reflects that colour. Strips that show your temperature by colour work in this way.
+Z like the steps of a spiral staircase
+F mesophases cholesteric :: Four stages of order in a liquid crystal.
+
+@ liquid-crystals.3B Liquid crystals
+Q A liquid crystal is heated until its molecules point in all directions, and it becomes an ordinary clear liquid. What adjective describes a material whose properties are the same in every direction?
+A isotropic = isotropic liquid = isotropic phase
+- anisotropic :: That is the opposite. A liquid crystal is that, before it is heated.
+- nematic = smectic = cholesteric :: Those are the phases before this one. In them the molecules still have a direction.
+- homogeneous = uniform = amorphous = homogenous :: That means the same in every place. The question asks for the same in every direction.
+C "Iso" means the same. What comes after it, to say "direction"?
+Y When the rods point in all directions, no direction is special any more, and light goes through in the same way from every side. The cloudy liquid crystal turns clear at that temperature.
+Z the same in every direction
+F mesophases isotropic :: Four stages of order in a liquid crystal.
+
+= superconductors Superconductors :: 14.10.4T 17.12.15T 13.16.6B
+
+@ superconductors.1T Superconductors
+Q When a superconductor is cooled below its critical temperature, what is its electrical resistance, in ohms?
+N 0 {0} w: zero = none = no resistance u: ohms = Ω = ohm
+- 1 {1} :: No energy at all is lost. What does that say about the resistance?
+- -273 {-273} :: That is a temperature. The question asks for the resistance.
+C A current in a ring of this material goes on for years without a battery. How much resistance is there?
+Y Below the critical temperature the electrons move in pairs that are not scattered, so no energy is lost as heat. The resistance is not just small: it is gone.
+Z what is its electrical resistance
+F supercurve :: The resistance of mercury near 4 kelvins, and of a normal metal.
+
+@ 12.16.6B Superconductors
+W A steady current in a superconductor flows near its surface, but the London depth is defined by something from the outside.
+Y Alternating current has a depth of its own in any metal, the skin depth.
+Z Electric fields hardly get into any metal, superconducting or not.
+C A superconductor pushes something out of its inside. What is it that still gets a little way in at the surface?
+Y A superconductor pushes a magnetic field out. But the field does not stop right at the surface. It fades out over a thin layer, and the London depth says how thin: often about 100 nanometers.
+Z London Penetration Depth best measures
+F londondepth :: Outside the full field, and inside it fades away.
+
+@ superconductors.3B Superconductors
+Q A small magnet floats above a superconducting disk that is cooled with liquid nitrogen. What happens when the disk warms up past its critical temperature?
+P The magnet floats higher | The magnet comes down onto the disk | The magnet loses its magnetism | The disk becomes a permanent magnet
+K X
+W The disk can push the magnet up only while it is superconducting. That ends here.
+Y Liquid nitrogen and room temperature do nothing to the magnet. It is the disk that changes.
+Z It is the other way around: the currents in the disk stop.
+C Why does the magnet float? What does the disk lose when it gets too warm?
+Y Below the critical temperature, currents in the disk keep the magnet's field out, and that holds the magnet up. Above it the disk is an ordinary material with resistance. The currents die, the field goes through, and the magnet comes down.
+Z warms up past its critical temperature
+F floatmagnet :: Cold: the field is kept out. Warm: it goes through.
+
+= reactors Neutrons in a reactor :: 17.5.12B 16.4.18B 12.2.9B
+
+@ reactors.1T Nuclear reactors
+Q To make a nuclear fission reactor produce less power, are its control rods pushed farther into the core or pulled farther out?
+A pushed in = in = farther in = further in = pushed further in = pushed farther in = pushed into the core = into the core = pushed = pushed farther into the core = inserted = lowered
+- pulled out = out = pulled = pulled farther out = withdrawn = removed = raised :: Fewer rods in the core means more neutrons left for fission, so the power goes up.
+C What do control rods do with neutrons? Do you want more of that, or less?
+Y Control rods are made of materials that swallow neutrons, such as boron or cadmium. Farther in, they take more neutrons away, fewer nuclei split, and the power falls.
+Z To make a nuclear fission reactor produce less power
+F neutronpaths rods :: What can happen to the neutrons of one fission.
+
+@ reactors.2T Nuclear reactors
+Q Which of the following would be the best moderator for a nuclear fission reactor?
+P Lead | Boron | Heavy water | Uranium-238
+K Y
+W A lead nucleus is far too heavy. A neutron bounces off it with almost all of its speed.
+X Boron swallows the neutrons. It is used in control rods.
+Z It is far too heavy, and it swallows neutrons as well.
+C A moderator has to slow neutrons down without swallowing them. What does a ball have to hit, to lose the most speed?
+Y A neutron loses the most speed when it hits something about as heavy as itself. The deuterium in heavy water is light, and it hardly ever swallows a neutron. Ordinary water and graphite are used too.
+Z best moderator
+F neutronpaths moderator :: What can happen to the neutrons of one fission.
+
+@ reactors.3B Nuclear reactors
+Q In a nuclear reactor that runs at a steady power, exactly one neutron from each fission, on average, causes another fission. What adjective describes a reactor in this state?
+A critical = in a critical state = criticality = it is critical
+- supercritical = super critical :: Then more than one neutron goes on, and the power rises.
+- subcritical = sub critical = sub-critical :: Then less than one neutron goes on, and the power falls.
+- stable = steady = balanced = self-sustaining = equilibrium :: That describes it, but the word used for reactors sounds like an emergency.
+C It sounds like an emergency, but it is the normal state of a reactor. What is the word?
+Y Each fission gives two or three neutrons. If exactly one of them goes on to split another nucleus, the chain goes on at the same rate. That is critical, and it is how a reactor is meant to run.
+Z causes another fission
+F neutronpaths critical :: What can happen to the neutrons of one fission.
+
+= fusion Fusion :: 13.6.13B 17.3.2B 14.7.3T
+
+@ 15.2.5T Fusion
+A fusion = nuclear fusion = fusion reaction = thermonuclear = thermonuclear fusion
+- fission = nuclear fission :: Fission splits heavy nuclei, and it works with solid fuel. A plasma is held together for the other one.
+- decay = radioactive decay = spallation = neutron capture :: That needs no plasma.
+C Hydrogen is so hot here that it is a plasma. What are its nuclei meant to do?
+Y Nuclei join only when they are pushed very close together, and that takes a temperature above 100 million kelvins. At that heat everything is a plasma, and magnetic fields have to hold it, because no wall could.
+Z plasma-confinement techniques
+F tokamak :: The plasma is held away from the walls by magnetic fields.
+
+@ fusion.2T Fusion
+Q When a nucleus of deuterium and a nucleus of tritium fuse, they form a nucleus of helium-4 and what other particle?
+A neutron = a neutron = one neutron = free neutron
+- proton = a proton :: Count the protons: 1 and 1 make the 2 of helium. None is left over.
+- electron = positron = neutrino = gamma ray = photon :: Count protons and neutrons: 2 and 3 make 5, and helium-4 has only 4 of them.
+- alpha particle = helium = helium-3 = tritium :: The alpha particle is the helium-4 nucleus. One more particle is left over.
+C Deuterium has 2 particles in its nucleus and tritium has 3. How many are left over after helium-4?
+Y Together there are 2 protons and 3 neutrons. Helium-4 takes 2 and 2, so one neutron is left. It flies off with most of the energy, and it is not held by the magnetic fields.
+S ${}^{2}_{1}\text{H} + {}^{3}_{1}\text{H} \to {}^{4}_{2}\text{He} + {}^{1}_{0}\text{n}$
+Z helium-4 and what other particle
+F dtfusion :: Two protons and three neutrons before, and the same after.
+
+@ fusion.3B Fusion
+Q Why must the fuel of a fusion reactor be heated to more than 100 million kelvins?
+P To melt the walls of the reactor | To make the nuclei move fast enough to get past their repulsion | To turn neutrons into protons | To make the fuel dense enough to become a solid
+K X
+W The walls are kept as cool as possible, and magnetic fields keep the fuel away from them.
+Y Heat does not turn neutrons into protons. The neutrons and protons only have to be brought together.
+Z Heat makes a gas spread out. The fuel here is thinner than air.
+C Both nuclei have a positive charge. What has to happen before they can touch?
+Y Both nuclei are positive, so they push each other away, and harder the closer they get. Only very fast ones come close enough for the strong force to take over, and high speed means a high temperature.
+Z heated to more than 100 million kelvins
+F coulombhill :: Too slow: turned back. Fast enough: the strong force pulls them together.
+
+= batteries Batteries during discharge :: 14.7.18T 12.1.15B
+
+@ batteries.1T Batteries
+Q While a battery is delivering current, does oxidation or reduction take place at its anode?
+A oxidation = oxidizes = oxidized = oxidation takes place
+- reduction = reduced :: That is at the cathode, where electrons arrive.
+- both = neither = redox :: One half of the reaction takes place at each electrode.
+C Electrons leave the battery from its anode. What is it called when a substance gives electrons away?
+Y At the anode a substance gives electrons to the wire, and losing electrons is oxidation. In a lithium-ion battery the lithium in the graphite does this, and in a car battery the lead does.
+Z take place at its anode
+F liionflow anode :: While it is used: electrons go through the wire, and ions through the inside.
+
+@ 15.3.18B Batteries
+A graphite = graphite anode = carbon graphite = graphitic carbon
+? carbon :: Which form of carbon?
+- lithium = lithium metal :: Lithium metal is used in batteries that cannot be recharged. Here the lithium sits between layers of something else.
+- lithium cobalt oxide = cobalt = lithium iron phosphate = nickel :: That is the cathode.
+- silicon = graphene = titanate :: That one is being tried, but it is not the common one.
+C The lithium sits between its layers, and it is also in your pencil. What is it?
+Y Graphite is made of flat layers of carbon, and lithium fits between them, one for every six carbon atoms. When the battery is used the lithium comes out again, and the layers stay as they were.
+Z most common anode
+F liionflow graphite :: While it is used: electrons go through the wire, and ions through the inside.
+
+@ batteries.3B Batteries
+Q While a lithium-ion battery is being used, do the lithium ions inside it move toward the anode or toward the cathode?
+A cathode = toward the cathode = the cathode = to the cathode = towards the cathode
+- anode = toward the anode = the anode = to the anode :: That is what they do while the battery is being charged.
+- both = neither = they do not move :: The ions have to follow the electrons, or charge would pile up.
+C Positive ions follow the electrons, so that no charge piles up. Where do the electrons arrive?
+Y Electrons leave the anode through the wire and arrive at the cathode. The positive lithium ions go the same way through the inside, so that no charge piles up. Charging sends both of them back.
+Z do the lithium ions inside it move
+F liionflow cathode :: While it is used: electrons go through the wire, and ions through the inside.
+
+= doping Doped semiconductors :: 17.9.7B
+
+@ doping.1T Semiconductors
+Q Which of the following silicon dopants is a p-type dopant?
+P Phosphorus | Boron | Arsenic | Germanium
+K X
+W Phosphorus has five valence electrons, one more than silicon, so it is an n-type dopant.
+Y Arsenic has five valence electrons, one more than silicon, so it is an n-type dopant.
+Z Germanium has four valence electrons, just as silicon does. It adds nothing and takes nothing.
+C Silicon has four valence electrons. A p-type dopant leaves one missing. How many does it have?
+Y Boron has three valence electrons, one fewer than silicon. A bond is left with a missing electron, a hole, and the hole can move and carry a positive charge. The p stands for positive.
+Z p-type dopant
+F dopes boron :: One electron too few makes a hole. One too many is free to move.
+
+@ doping.2T Semiconductors
+Q In silicon that is doped with phosphorus, what carries most of the current?
+A electrons = electron = free electrons = conduction electrons = negative charges
+- holes = hole = electron holes = positive charges :: That is for a p-type dopant, such as boron. Phosphorus brings an electron too many.
+- phosphorus = phosphorus ions = protons = ions = silicon :: The atoms stay in their places. Only something much lighter moves.
+C Phosphorus is in group 15 and silicon is in group 14. What does each phosphorus atom have too many of?
+Y Four of the electrons of phosphorus go into bonds. The fifth is held only loosely, and it moves through the crystal. So this is n-type silicon, and the n stands for negative.
+Z doped with phosphorus
+F dopes phosphorus :: One electron too few makes a hole. One too many is free to move.
+
+@ doping.3B Semiconductors
+Q To make a current flow through a diode, should the positive end of the battery be connected to its p-type side or to its n-type side?
+A p-type = p = p side = p-type side = the p-type side = P type = p type side
+- n-type = n = n side = n-type side = the n-type side = n type :: Then the battery pulls the electrons and the holes away from the junction, and nothing flows.
+- either = both = neither = it does not matter :: A diode lets the current through in one direction only.
+C Like charges push each other away. Which side holds the positive charges that this end has to push?
+Y The positive end pushes the holes toward the junction, and the negative end pushes the electrons toward it from the other side. They meet there, and current flows. The other way around, the junction is left empty.
+Z positive end of the battery
+F diode :: Pushed together, the charges meet and current flows. Pulled apart, the middle is empty.
+
+= quarks Quarks and hadrons :: 15.1.16T 17.7.8T
+
+@ quarks.1T Particle physics
+Q What common particle is composed of two up quarks and one down quark?
+A proton = a proton = protons = hydrogen nucleus
+- neutron = a neutron :: That has two down quarks and one up quark, and its charges add up to zero.
+- electron = pion = meson = kaon = positron :: Three quarks make a baryon. Which common one has these?
+? baryon = nucleon = hadron :: Yes, it is one of those. Which one?
+C Add up the charges: plus 2/3, plus 2/3 and minus 1/3. Which particle has that charge?
+Y Two up quarks and one down quark have a charge of 2/3 + 2/3 - 1/3, which is +1. That is the proton. The neutron has one up and two down, and a charge of zero.
+S $\frac{2}{3} + \frac{2}{3} - \frac{1}{3} = +1$
+Z two up quarks and one down quark
+F quarkbags proton :: Add the charges of the quarks.
+
+@ quarks.2T Particle physics
+Q In total, how many quarks and antiquarks are in a meson, such as a pion?
+N 2 {1+1} w: two u: quarks = quark
+- 3 {3} :: That is a baryon, such as a proton.
+- 4 {4} :: That is a tetraquark, which is rare. A pion is an ordinary meson.
+- 1 {1} :: A quark is never found alone.
+- 0 {0} w: none = zero :: That is right for an electron, but a meson is held together by the strong force.
+C A meson is made of a particle and something like its mirror image. How many is that?
+Y A meson is one quark and one antiquark. Their colour charges cancel, so the pair can exist by itself. It does not last long, because the two can destroy each other or decay.
+Z are in a meson
+F hadrons :: Three quarks make a baryon. A quark and an antiquark make a meson.
+
+@ quarks.3B Particle physics
+Q The up quark has a charge of +2/3, and the strange quark has a charge of −1/3. As a multiple of the charge of a proton, what is the charge of a particle made of two up quarks and one strange quark?
+N 1 {2/3+2/3-1/3} w: one = positive one = plus one also: +1
+- 5/3 {2/3+2/3+1/3} :: The strange quark is negative. Take its third away.
+- 1/3 {2/3-1/3} :: There are two up quarks. Count both.
+- 0 {2/3-1/3-1/3} w: zero = none = neutral :: That is for one up quark and two strange quarks.
+- 4/3 {4/3} :: Those are the two up quarks. Add the strange one.
+C Add up the three charges, each with its sign.
+Y Two up quarks bring 4/3, and the strange quark takes 1/3 away. This particle is the sigma plus. It is like a proton in which a strange quark has taken the place of the down quark.
+S $2\left(+\frac{2}{3}\right) - \frac{1}{3} = +1$
+Z two up quarks and one strange quark
+F quarkbags sigma :: Add the charges of the quarks.
+
+= spectrum The electromagnetic spectrum :: 13.6.1B 13.16.6T 15.13.6T 15.1.4B
+
+@ spectrum.1T Light and radiation
+Q Ultraviolet radiation lies between what two regions of the electromagnetic spectrum?
+P Microwaves and infrared | Infrared and visible light | Visible light and X-rays | X-rays and gamma rays
+K Y
+W That is where terahertz radiation is, far from ultraviolet.
+X Nothing lies there: red light goes straight over into infrared.
+Z Ultraviolet has longer waves than X-rays do.
+C "Ultra" means beyond. Beyond which colour is it, and what comes next as the waves get shorter?
+Y Ultraviolet begins just beyond violet, the visible light with the shortest waves. Going on to shorter waves, X-rays come next, and then gamma rays.
+Z Ultraviolet radiation lies between
+F specline uv :: From long waves to short ones. The energy of a photon grows to the right.
+
+@ spectrum.2T Light and radiation
+Q Rank the following three types of radiation in order of increasing wavelength: 1) Microwaves; 2) X-rays; 3) Infrared light.
+K 2, 3, 1
+1 Longest, from about a millimeter to a meter.
+2 Shortest, about as long as an atom is wide.
+3 In the middle, from about a thousandth of a millimeter to a millimeter.
+C Which of them has the most energy in each photon? That one has the shortest waves.
+Y Increasing wavelength means that the energy of each photon goes down. X-rays have the most, infrared has less than visible light, and microwaves have even less.
+Z increasing wavelength
+F specline rank :: From long waves to short ones. The energy of a photon grows to the right.
+
+@ spectrum.3B Light and radiation
+Q A single photon of which of the following has the most energy?
+P Green light | Radio waves | Infrared light | Ultraviolet light
+K Z
+W Green is in the middle of visible light. One of the others has shorter waves.
+X Radio waves are the longest of all, so their photons have the least energy.
+Y Infrared has longer waves than visible light, so its photons have less energy.
+C The energy of a photon goes with its frequency. Which of these has the shortest waves?
+Y Short waves mean a high frequency, and the energy of a photon is Planck's constant times the frequency. Ultraviolet is beyond violet, so it has more than any visible light. That is why it can burn your skin.
+S $E = hf = \frac{hc}{\lambda}$
+Z single photon
+F specline photon :: From long waves to short ones. The energy of a photon grows to the right.
+
+= fuel-cells Fuel cells :: 12.2.3B 12.1.9T
+
+@ 17.1.16T Fuel cells
+W Oxygen goes in. It is taken from the air.
+X Hydrogen goes in. It is the fuel.
+Z Ozone is not made here. No bond in it is stronger than in oxygen gas.
+C Hydrogen and oxygen go in. What do they make together?
+Y Hydrogen gives up electrons on one side, and oxygen takes them on the other. The hydrogen ions meet the oxygen there and make water. No carbon goes in, so no carbon dioxide comes out.
+S $2\,\text{H}_2 + \text{O}_2 \to 2\,\text{H}_2\text{O}$
+Z what chemical byproduct as exhaust
+F fuelcell2 :: Hydrogen in on one side, oxygen on the other, and water comes out.
+
+@ fuel-cells.2T Fuel cells
+Q At which electrode of a hydrogen fuel cell does the hydrogen give up its electrons, the anode or the cathode?
+A anode = the anode = at the anode = negative electrode
+- cathode = the cathode = at the cathode = positive electrode :: That is where oxygen takes the electrons.
+- both = neither :: Each gas has an electrode of its own.
+C Giving up electrons is oxidation. At which electrode does oxidation take place, in any cell?
+Y Giving up electrons is oxidation, and that always takes place at the anode. The electrons go through the wire and do work. The hydrogen ions go through the membrane, and both meet oxygen at the cathode.
+S $\text{H}_2 \to 2\,\text{H}^+ + 2\,\text{e}^-$
+Z does the hydrogen give up its electrons
+F fuelcell2 anode :: Hydrogen loses its electrons at the anode, and oxygen takes them at the cathode.
+
+@ fuel-cells.3B Fuel cells
+Q Which of the following is true of a fuel cell but not of an ordinary battery?
+P It turns chemical energy into electrical energy | It has an anode and a cathode | It runs as long as fuel is fed in from outside | It needs an electrolyte
+K Y
+W Both of them do that.
+X Both of them have the two electrodes.
+Z Both of them need something that lets ions through.
+C A battery is sealed. What does that mean for how long it can run?
+Y A battery holds all of its chemicals inside, and it is empty when they are used up. A fuel cell gets its fuel and its oxygen from outside, so it runs as long as they keep coming.
+Z true of a fuel cell but not of an ordinary battery
+F battvscell :: A battery is sealed. A fuel cell is fed while it runs.
+
+= light-reactions The light reactions of photosynthesis :: 16.4.6T 15.14.6T
+
+@ 13.3.1B Photosynthesis
+A oxygen = O2 = oxygen gas = dioxygen
+- carbon dioxide = CO2 :: Both kinds of photosynthesis take that in.
+- hydrogen = H2 = hydrogen sulfide = H2S = methane = nitrogen :: Hydrogen sulfide goes in, in place of water. Which gas comes from water?
+- sulfur = sulphur = water = glucose :: These bacteria do make sulfur, but it is not a gas. What do plants give off?
+C Plants split water and give off a gas. These bacteria split hydrogen sulfide. What is missing?
+Y Plants take electrons from water, and oxygen is left over. These bacteria take them from hydrogen sulfide, H_2S, and sulfur is left over. No water is split, so there is no oxygen.
+S $\text{CO}_2 + 2\,\text{H}_2\text{S} \to (\text{CH}_2\text{O}) + \text{H}_2\text{O} + 2\,\text{S}$
+Z does not produce what gas
+F sulfurphoto :: The electrons come from water, or from hydrogen sulfide.
+
+@ light-reactions.2T Photosynthesis
+Q The light reactions of photosynthesis make two energy carriers that the Calvin cycle uses. One of them is NADPH. What is the other one?
+A ATP = adenosine triphosphate = adenosine 5'-triphosphate
+- NADH = FADH2 = NADP+ = NAD+ = FAD :: That is a carrier of electrons, like NADPH. The other one carries energy in a phosphate bond.
+- ADP = adenosine diphosphate :: That is what is left after the energy has been used.
+- glucose = oxygen = G3P = sugar :: Oxygen is a waste product, and the sugar is made later, in the Calvin cycle.
+C Protons flow back through an enzyme in the thylakoid membrane. What does that enzyme make?
+Y Light pumps protons into the thylakoid. They flow back through ATP synthase, and it makes ATP. The Calvin cycle uses three ATP and two NADPH for each carbon dioxide.
+Z two energy carriers that the Calvin cycle uses
+F lightdark :: What goes from the light reactions to the Calvin cycle, and what comes back.
+
+@ light-reactions.3B Photosynthesis
+Q A plant is given ordinary water, and carbon dioxide that contains the heavy isotope oxygen-18. Will the oxygen gas that the plant gives off contain more oxygen-18 than usual, yes or no?
+A no = it will not = no it will not = nope
+- yes = it will = yes it will :: That would mean that the oxygen gas comes from the carbon dioxide. Which molecule is split in photosystem II?
+C From which molecule does the oxygen gas come: from the water or from the carbon dioxide?
+Y The oxygen gas comes from water, which is split in the light reactions. The oxygen atoms of the carbon dioxide end up in the sugar and in new water. It was tested in 1941 with oxygen-18, once in the water and once in the carbon dioxide.
+S $2\,\text{H}_2\text{O} \to \text{O}_2 + 4\,\text{H}^+ + 4\,\text{e}^-$
+Z carbon dioxide that contains the heavy isotope oxygen-18
+F lightdark :: What goes from the light reactions to the Calvin cycle, and what comes back.

@@ -1,0 +1,361 @@
+= common-ion Common ion effect :: 13.4.4T 12.11.15T
+
+@ common-ion.1T Acids and bases
+Q If solid sodium acetate is dissolved in a solution of acetic acid, does the percent ionization of the acetic acid increase, decrease, or stay the same?
+A decrease = decreases = decreased = lower = goes down = less = smaller = it decreases
+- increase = increases = higher = goes up = more = larger :: The added acetate pushes H^+ and acetate back together, so fewer acid molecules are split.
+- stay the same = same = stays the same = no change = unchanged = it stays the same = constant :: Sodium does nothing here, but the acetate is one of the two ions that the acid makes.
+C Which ion do the acid and the salt have in common? Which way does that push the ionization?
+Y Acetic acid is in equilibrium with H^+ and acetate. The salt adds acetate, so the reaction shifts back toward whole acid molecules, and a smaller share of them is ionized. The pH goes up.
+S $\text{CH}_3\text{COOH} \rightleftharpoons \text{H}^+ + \text{CH}_3\text{COO}^-$
+Z sodium acetate is dissolved in a solution of acetic acid
+F commonshift acetate :: The salt adds an ion from the right side, so the reaction runs back to the left.
+
+@ common-ion.2T Solubility equilibrium
+Q Is calcium fluoride more soluble or less soluble in 0.1-molar sodium fluoride than it is in pure water?
+A less soluble = less = lower = it is less soluble = less soluble in sodium fluoride = not as soluble
+- more soluble = more = higher = it is more soluble :: That would need something that takes ions away. Sodium fluoride brings in more F^-.
+- the same = same = equally soluble = no difference = neither :: Sodium does nothing here, but the fluoride is one of the two ions that calcium fluoride makes.
+C Calcium fluoride gives Ca^{2+} and F^-. Which of them is in the solution already?
+Y The solution starts out with a lot of F^-. That holds the equilibrium on the side of the solid, so much less of it dissolves: about 4 × 10^{-9} mol/L, in place of about 2 × 10^{-4} mol/L in pure water.
+S $\text{CaF}_2(s) \rightleftharpoons \text{Ca}^{2+} + 2\,\text{F}^-$
+Z 0.1-molar sodium fluoride
+F commonshift caf2 :: Fluoride is there from the start, so the reaction stays on the side of the solid.
+
+@ common-ion.3B Acids and bases
+Q A small amount of one salt is dissolved in a solution of hydrofluoric acid. Which of the following salts would change the pH the least?
+P Sodium fluoride | Potassium fluoride | Sodium acetate | Sodium chloride
+K Z
+W It brings F^-, which is an ion of the equilibrium. The pH goes up.
+X The metal makes no difference. It brings F^-, just as sodium fluoride does.
+Y Acetate shares no ion with HF, but it is a base. It takes up H^+, and the pH goes up.
+C Look at the two ions of each salt. Which salt has no ion that is in the equilibrium of HF and none that takes up H^+?
+Y Sodium ions do nothing to H^+, and chloride is the conjugate base of a strong acid, so it does not take up H^+ either. The two fluorides bring a common ion, and acetate takes H^+ away.
+S $\text{HF} \rightleftharpoons \text{H}^+ + \text{F}^-$
+Z salts would change the pH the least
+F hfsalts :: Only one of the four salts leaves the equilibrium alone.
+
+= salts Acidic and basic salts :: 17.14.9T
+
+@ salts.1T Acids and bases
+Q Is a solution of ammonium chloride in water acidic, basic, or neutral?
+A acidic = acid = slightly acidic = weakly acidic = it is acidic
+- basic = base = alkaline = slightly basic :: Ammonia is a base. The ammonium ion is its conjugate acid.
+- neutral = pH 7 = 7 :: Chloride does nothing to water, but the ammonium ion gives up H^+.
+C Which strong or weak acid and base make this salt? Look at what the weak one leaves behind.
+Y The ammonium ion is the conjugate acid of ammonia, a weak base, so it gives a little H^+ to the water. Chloride comes from a strong acid and takes no H^+ back. A 0.1-molar solution has a pH of about 5.
+S $\text{NH}_4^+ \rightleftharpoons \text{NH}_3 + \text{H}^+$
+Z ammonium chloride
+F saltph :: Salts in water, at 0.1 mol/L. The ion from the weak partner decides the side.
+
+@ salts.2B Acids and bases
+Q Which of the following salts produces a basic solution when it is dissolved in water?
+P Potassium nitrate | Ammonium bromide | Sodium fluoride | Iron(III) chloride
+K Y
+W Both ions come from strong partners, potassium hydroxide and nitric acid. The solution is neutral.
+X The ammonium ion gives up H^+, so this solution is acidic.
+Z The small 3+ ion pulls so hard on its water that H^+ comes off. This solution is acidic.
+C Look for the ion that is the conjugate base of a weak acid.
+Y Fluoride is the conjugate base of hydrofluoric acid, a weak acid, so it takes some H^+ from water and leaves OH^- behind. Sodium does nothing.
+S $\text{F}^- + \text{H}_2\text{O} \rightleftharpoons \text{HF} + \text{OH}^-$
+Z produces a basic solution
+F saltph :: Salts in water, at 0.1 mol/L. The ion from the weak partner decides the side.
+
+@ salts.3B Acids and bases
+Q Rank the following three 0.1-molar solutions in order of increasing pH: 1) Sodium acetate; 2) Sodium chloride; 3) Ammonium chloride.
+K 3, 2, 1
+1 Highest. Acetate is the conjugate base of a weak acid, so it takes H^+ from water: pH 8.9.
+2 In the middle. Neither ion does anything to water: pH 7.
+3 Lowest. The ammonium ion gives up H^+: pH 5.1.
+C Sort them first: which one is acidic, which one is neutral, and which one is basic?
+Y Increasing pH goes from acidic to basic. The ion that comes from a weak acid or a weak base decides, and an ion from a strong one does nothing.
+Z order of increasing pH
+F saltph :: Salts in water, at 0.1 mol/L. The ion from the weak partner decides the side.
+
+= le-chatelier Shifting an equilibrium :: 15.12.2T 16.2.8B 12.13.12B
+
+@ le-chatelier.1T Equilibrium
+Q Nitrogen gas and hydrogen gas are at equilibrium with ammonia gas in a cylinder. If the volume of the cylinder is halved at constant temperature, does the equilibrium shift toward ammonia, shift away from ammonia, or not shift?
+A toward ammonia = towards ammonia = ammonia = right = to the right = shift toward ammonia = products = toward the products = it shifts toward ammonia = to the ammonia side = ammonia side
+- away from ammonia = away = left = to the left = shift away from ammonia = reactants = nitrogen and hydrogen :: Count the molecules of gas. Four of them become two when ammonia is made.
+- not shift = no shift = does not shift = no change = it does not shift = neither :: That happens when both sides have the same number of gas molecules. Here one side has four, and the other has two.
+C Write the balanced equation, and count the molecules of gas on each side.
+Y Less room raises the pressure. The mixture answers by making fewer molecules of gas, and four molecules become two when ammonia forms.
+S $\text{N}_2(g) + 3\,\text{H}_2(g) \rightleftharpoons 2\,\text{NH}_3(g)$
+Z volume of the cylinder is halved
+F nh3squeeze :: Less room, fewer molecules: four of gas turn into two.
+
+@ le-chatelier.2B Equilibrium
+Q Dinitrogen tetroxide is colourless, and nitrogen dioxide is brown. A sealed tube that holds both gases at equilibrium turns darker brown when it is heated. Which of the following is true of the reaction that turns dinitrogen tetroxide into nitrogen dioxide?
+P It is exothermic | It is endothermic | Its equilibrium constant falls as it is heated | Its equilibrium constant does not depend on temperature
+K X
+W If it gave off heat, heating would push it back, and the tube would become paler.
+Y More brown gas and less of the colourless one means that the constant has grown.
+Z Temperature is the one change that does change an equilibrium constant.
+C Heating made more of the brown gas. On which side of the equation does the heat stand?
+Y Added heat is used up by the side that takes it in. Heating made more NO_2, so the forward reaction takes heat in. It breaks an N-N bond, which always costs energy.
+S $\text{heat} + \text{N}_2\text{O}_4(g) \rightleftharpoons 2\,\text{NO}_2(g)$
+Z turns darker brown when it is heated
+F n2o4tubes :: Cold and hot: heating makes more of the brown gas.
+
+@ 17.13.4B Equilibrium
+1 True. Heat is a product here, so heating pushes the reaction back, and K gets smaller.
+2 True. Heat is a reactant here, so more of it makes more product.
+3 True. Taking heat away pulls an exothermic reaction toward its products, where the heat is made.
+C Write heat into the equation, on the side where it belongs. Then treat it as a reactant or a product.
+Y In an exothermic reaction heat is a product, and in an endothermic one it is a reactant. The reaction shifts to use up added heat, or to replace heat that is taken away. Temperature is also the only change that alters K itself.
+Z true of equilibrium
+F heatside :: Write the heat into the equation, and the direction follows.
+
+= half-life Reaction order :: 16.4.4T 12.13.12T 14.10.12T
+
+@ 13.4.7T Kinetics
+X The concentration itself falls in a straight line only in a zero-order reaction.
+Y The square of the concentration is not a line for any of the common orders.
+Z That one is straight for a second-order reaction.
+C Which graph is straight for zero, for first and for second order?
+Y In a first-order reaction the concentration falls by the same fraction in equal times. The logarithm of the concentration then falls by the same amount, and that is a straight line. Its slope is -k.
+S $\ln[\text{A}] = -kt + \ln[\text{A}]_0$
+Z first-order decomposition
+F orders first :: The graph that comes out straight tells you the order.
+
+@ 15.12.18T Kinetics
+N 2 {2**1} also: two times = twice = double = doubled = 2x
+- 4 {2**2} :: That is for second order, where the rate follows the square of the concentration.
+- 1 {2**0} :: That is for zero order, where the concentration makes no difference.
+- 1/2 {1/2} :: More reactant makes the reaction faster, not slower.
+- 8 {2**3} :: That is for third order.
+C First order means that the rate follows the concentration to the first power.
+Y The rate is the rate constant times the concentration. Twice the concentration gives twice the rate, because twice as many molecules are there to fall apart.
+S $\text{rate} = k[\text{N}_2\text{O}_5], \quad 2^1 = 2$
+Z first order with respect to dinitrogen pentoxide
+F ratecurves :: Double the concentration, and read off the rate for each order.
+
+@ 12.13.17B Kinetics
+N 15 {(1-0.25)/(0.5/10)} u: s = seconds = second = sec
+- 20 {2*10} :: That is two half-lives of a first-order reaction. In zero order the second half-life is shorter.
+- 5 {(0.5-0.25)/(0.5/10)} :: That is the time from 0.5 to 0.25 molar. Add the first 10 seconds.
+- 25 {10+15} :: The concentration has to fall by 0.75 in all. How long does that take at 0.05 a second?
+- 7.5 {0.75*10} :: It takes 10 seconds to fall by half, not by all of it.
+C In a zero-order reaction the concentration falls at a steady rate. How much does it lose each second?
+Y It loses 0.5 molar in 10 seconds, so 0.05 molar each second, all the way. To reach 0.25 molar it has to lose 0.75 molar.
+S $k = \frac{0.50}{10\ \text{s}} = 0.050\ \text{M/s}, \quad t = \frac{1 - 0.25}{0.050} = 15\ \text{s}$
+Z half-life at this time is 10 seconds
+F zeroline :: A straight line down: 10 seconds for the first half, and only 5 for the next.
+
+= gas-laws Gas laws :: 13.5.14T 12.4.16T 14.8.21T
+
+@ 15.6.2T Gas laws
+A Gay-Lussac's law = Gay-Lussac = Gay-Lussac law = Gay Lussac's law = Gay Lussac = Amontons's law = Amontons' law = Amontons law = Amontons = law of Gay-Lussac
+- Charles's law = Charles = Charles' law = Charles law :: Charles's law has the pressure constant, and it is about volume and temperature.
+- Boyle's law = Boyle = Boyle law :: Boyle's law has the temperature constant, and it is about pressure and volume.
+- ideal gas law = combined gas law = PV=nRT = general gas law :: That one covers all of these cases together. The question asks for the law of this one alone.
+- Avogadro's law = Avogadro = Dalton's law = Henry's law = Graham's law = Raoult's law :: Here the amount of gas stays the same. Only pressure and temperature change.
+C Boyle has P and V, and Charles has V and T. Who has P and T?
+Y In a closed, rigid container the particles hit the walls harder and more often when the gas is hotter, so the pressure rises in step with the temperature in kelvins.
+S $\frac{P_1}{T_1} = \frac{P_2}{T_2}$
+Z at constant volume, the pressure of an ideal gas is directly proportional
+F pvst :: Every line for an ideal gas points to -273 degrees Celsius.
+
+@ 17.11.6T Gas laws
+W Avogadro's law says that the kind of gas does not matter, light or heavy.
+Y The density follows from the mass and the volume. It is a result and not what sets the slope.
+Z An ideal gas does not deviate at all.
+C Solve PV = nRT for V. What stands in front of T?
+Y The volume is nR/P times the temperature, so the slope is nR/P. R never changes. At a given pressure, only the number of moles is left to change the slope.
+S $V = \frac{nR}{P}\,T, \quad \text{slope} = \frac{nR}{P}$
+Z slope of the line
+F vslopes :: Twice the gas, twice the slope, and the same zero.
+
+@ gas-laws.3B Gas laws
+Q A sealed, rigid tank holds a gas at 27 degrees Celsius and 2.0 atmospheres. At what temperature, in degrees Celsius, will the pressure be 3.0 atmospheres?
+N 177 {300*3/2-273} u: °C = degrees Celsius = C = degrees C = Celsius = degrees = degree Celsius
+- 40.5 {27*3/2} :: That used degrees Celsius. Change to kelvins first, and change back at the end.
+- 41 {27*3/2} round :: That used degrees Celsius. Change to kelvins first, and change back at the end.
+- 450 {300*3/2} :: That is the temperature in kelvins. Take away 273.
+- -73 {300*2/3-273} :: A higher pressure needs a hotter gas. Multiply by 3/2, not by 2/3.
+C The volume stays the same, so the pressure follows the temperature in kelvins.
+Y The pressure goes up by a factor of 3/2, so the temperature in kelvins does too. Hotter particles hit the walls harder and more often.
+S $300\ \text{K} \times \frac{3.0\ \text{atm}}{2.0\ \text{atm}} = 450\ \text{K}$
+S $450 - 273 = 177\ ^{\circ}\text{C}$
+Z sealed, rigid tank
+F pvst :: Every line for an ideal gas points to -273 degrees Celsius.
+
+= colligative Colligative properties :: 13.2.1B 15.9.3T 12.12.21B
+
+@ colligative.1T Solutions
+Q Rank the following three solutions in water in order of increasing freezing point: 1) 0.1-molal calcium chloride; 2) 0.1-molal glucose; 3) 0.1-molal sodium chloride.
+K 1, 3, 2
+1 Lowest. One unit gives three ions, so it has the most particles.
+2 Highest. Glucose stays whole, so it has the fewest particles.
+3 In the middle. One unit gives two ions.
+C Count the particles that one unit of each solute gives. More particles mean a lower freezing point.
+Y The freezing point falls with the number of dissolved particles, whatever they are. Three for calcium chloride, two for sodium chloride and one for glucose give about -0.56, -0.37 and -0.19 °C.
+S $\Delta T_f = i K_f m$
+Z increasing freezing point
+F freezedrop :: More particles in the water, a lower freezing point.
+
+@ 15.2.22B Solutions
+N 2.9 {0.5/(0.5*2)*0.1*58.44} round 1 u: g = grams = gram
+- 5.8 {0.5/0.5*0.1*58.44} round 1 :: Sodium chloride gives two ions, so half as much is enough.
+- 29.2 {0.5*58.44} round 1 :: That is for a whole kilogram of water. Here there are 100 grams.
+- 1.5 {0.5/(0.5*2)*0.1*58.44/2} round 1 :: The two ions are counted already. Do not halve it a second time.
+- 58.4 {58.44} round 1 :: That is one mole. How many moles are needed for 100 grams of water?
+C The boiling point has to rise by 0.5 degrees. Solve for the molality, and then use 0.1 kilogram of water.
+Y Each mole of sodium chloride in a kilogram of water counts twice, as Na^+ and as Cl^-. So 0.5 molal is enough, and in 0.1 kilogram that is 0.05 moles.
+S $m = \frac{\Delta T}{i K_b} = \frac{0.5}{2 \times 0.5} = 0.5\ \text{mol/kg}$
+S $0.5\ \frac{\text{mol}}{\text{kg}} \times 0.1\ \text{kg} \times \frac{58.4\ \text{g}}{1\ \text{mol}} = 2.9\ \text{g}$
+Z boiling point elevation constant
+F vanthoff :: Count the particles that one unit gives.
+
+@ 14.9.21B Solutions
+N 80 {Number((3*1*0.08206*333).toPrecision(1))} u: atm = atmospheres = atmosphere
+- 30 {Number((1*0.08206*333).toPrecision(1))} :: That counts whole units. Calcium chloride gives three ions.
+- 50 {Number((2*0.08206*333).toPrecision(1))} :: Count the ions again: one Ca^{2+} and two Cl^-.
+- 10 {Number((3*0.08206*60).toPrecision(1))} :: The temperature has to be in kelvins: 333 K.
+- 82 {3*0.08206*333} round :: Right so far. The question asks for one significant figure.
+C Osmotic pressure works like the ideal gas law: iMRT, with the temperature in kelvins.
+Y One mole of calcium chloride gives three moles of ions, and 60 degrees Celsius is 333 K. The result, 82 atmospheres, is 80 to one significant figure. Water would have to be pushed that hard to keep more of it from coming in.
+S $\Pi = iMRT = 3(1)(0.0821)(333) \approx 82\ \text{atm} \to 80\ \text{atm}$
+Z osmotic pressure
+F osmosis :: Water moves to the side with more solute until the column pushes back.
+
+= shapes Molecular geometry :: 12.8.2T 16.5.2T 12.3.4B
+
+@ 16.9.16T Molecular geometry
+A trigonal planar = triangular planar = planar triangular = trigonal-planar = flat triangle
+- trigonal pyramidal = pyramidal = trigonal pyramid :: That needs a lone pair on the nitrogen. All of its valence electrons are in the bonds here.
+- tetrahedral = tetrahedron :: That is for four groups around the centre. Here there are three.
+- bent = angular = V-shaped :: That is the nitrite ion, NO_2^-, which has one oxygen fewer and a lone pair.
+- T-shaped = T shaped = linear = square planar :: Three groups with no lone pair spread out evenly, 120 degrees apart.
+C How many atoms are around the nitrogen, and does it have a lone pair?
+Y Nitrogen has three oxygens around it and no lone pair. Three groups are farthest apart in a flat triangle, at 120 degrees. The double bond is shared by all three, so the angles are equal.
+Z nitrate ion
+F vshape nitrate :: Three groups and no lone pair: a flat triangle.
+
+@ 12.12.4T Molecular geometry
+A trigonal bipyramidal = trigonal bipyramid = trigonal bi-pyramidal = triangular bipyramidal = tbp
+- octahedral = square bipyramidal = octahedron :: That is for six groups. Phosphorus has five here.
+- square pyramidal = square pyramid :: That is for six electron domains with one lone pair. Phosphorus has five domains and no lone pair.
+- trigonal pyramidal = pyramidal = trigonal pyramid :: That is phosphorus trichloride, which has a lone pair.
+- trigonal planar = tetrahedral = seesaw = see-saw = pentagonal planar = T-shaped :: Count the chlorine atoms: five of them have to fit around the phosphorus.
+C Five groups and no lone pair. How do five groups get as far apart as they can?
+Y Three chlorine atoms sit around the middle, 120 degrees apart, and one stands above and one below. That puts two pyramids with a triangular base together.
+Z phosphorus pentachloride
+F vshape pcl5 :: Five groups and no lone pair: three around the middle, one above and one below.
+
+@ shapes.3B Molecular geometry
+Q What is the molecular geometry of chlorine trifluoride?
+A T-shaped = T shaped = T shape = T-shape = T = tee-shaped = distorted T
+- trigonal planar = triangular planar = planar :: That needs three domains. Chlorine has five here: three bonds and two lone pairs.
+- trigonal pyramidal = pyramidal = trigonal pyramid :: That is for one lone pair. Chlorine has two left here.
+- trigonal bipyramidal = trigonal bipyramid :: That is where the five electron pairs point. The name of the shape counts the atoms only.
+- seesaw = see-saw = bent = linear = tetrahedral = square planar :: Count again: seven valence electrons, three of them in bonds. How many lone pairs are left?
+C Count the electron domains on chlorine: three bonds, and how many lone pairs?
+Y Chlorine has three bonds and two lone pairs, five domains in all. The lone pairs need the most room, so they take two of the three places around the middle. The three fluorine atoms are left in the shape of a T.
+Z chlorine trifluoride
+F vshape clf3 :: Two lone pairs around the middle leave the three atoms in a T.
+
+= hybridization Hybridization :: 17.2.10B 14.8.21B
+
+@ 12.2.17T Hybridization
+A sp^3 = sp3 = s p 3 = sp cubed = sp three
+- sp^2 = sp2 = sp squared :: Ethylene has sp^2 carbons, but its double bond opens up when the chain is made.
+- sp :: That is for a triple bond or two double bonds. Each carbon in the chain has four single bonds.
+- sp^3d = sp3d = dsp3 :: Carbon has no d orbitals in its valence shell.
+C Look at one carbon in the finished chain. How many groups are around it?
+Y Each carbon in the chain has four single bonds, two to carbon and two to hydrogen. Four groups mean four hybrid orbitals, made of one s and three p. The name still says ethylene, the molecule that it was made from.
+S $n\,\text{CH}_2{=}\text{CH}_2 \to {-}(\text{CH}_2{-}\text{CH}_2)_n{-}$
+Z polyethylene
+F groupcount pe :: Count the groups around the carbon: four in the chain.
+
+@ hybridization.2T Hybridization
+Q What is the hybridization of the carbon atom in carbon dioxide?
+A sp = s p = sp1 = sp^1
+- sp^2 = sp2 = sp squared :: That is for three groups around the atom. This carbon has two.
+- sp^3 = sp3 = sp cubed :: That is for four groups. A double bond counts as one group.
+C A double bond counts as one group. How many groups are around the carbon?
+Y The carbon has two groups around it, one oxygen on each side, and no lone pair. Two groups mean two hybrid orbitals, made of one s and one p. The other two p orbitals make the two pi bonds.
+Z carbon atom in carbon dioxide
+F groupcount co2 :: A double bond is one group, so this carbon has two.
+
+@ hybridization.3B Hybridization
+Q How many of the carbon atoms in a molecule of propene are sp^{2} hybridized?
+N 2 {2} u: carbons = carbon atoms = atoms = carbon
+- 1 {1} :: A double bond has two ends, and both carbons count.
+- 3 {3} :: The third carbon has four single bonds, so it is sp^3.
+- 0 {0} w: none = zero :: The double bond needs a p orbital on each of its carbons.
+C Draw propene. Which carbons take part in the double bond?
+Y The two carbons of the double bond each have three groups around them, so they are sp^2. The CH_3 carbon has four groups and is sp^3.
+S $\text{CH}_2{=}\text{CH}{-}\text{CH}_3$
+Z carbon atoms in a molecule of propene
+F groupcount propene :: Three groups, three groups and four groups.
+
+= trends Periodic trends :: 17.1.2B 12.1.18B 15.16.22B 12.4.16B
+
+@ 12.2.7B Periodic trends
+1 Lowest, 738 kJ/mol. It is the farthest left of the three, so its nucleus pulls the least on the outer shell.
+2 In the middle, 1012 kJ/mol.
+3 Highest, 1251 kJ/mol. It is the farthest right, with the strongest pull.
+C All three are in the third period. How does the pull of the nucleus change from left to right?
+Y Across a period the nuclear charge grows and the shell stays the same, so the outer electrons are held more tightly. Magnesium is in group 2, phosphorus in group 15 and chlorine in group 17.
+Z increasing order of first ionization energy
+F trendmap ie :: Third period: first ionization energies in kilojoules per mole.
+
+@ 12.2.1B Periodic trends
+1 Largest, 197 picometers. Its outer electrons are in the fourth shell.
+2 Smallest, about 100 picometers. Its nucleus has the strongest pull on the third shell.
+3 In the middle, 160 picometers. It has the same shells as chlorine, but five protons fewer.
+C Look at the shell first, and then at the place in the period.
+Y Calcium has one shell more than the other two, so it is the largest. Magnesium and chlorine are both in the third period, and atoms get smaller from left to right.
+Z increasing order of atomic radius
+F trendmap radius :: Atomic radii in picometers. One more shell beats everything else here.
+
+@ trends.3T Periodic trends
+Q Which one of these four ions is the smallest?
+P Oxide | Fluoride | Sodium | Magnesium
+K Z
+W It has ten electrons and only 8 protons, so it is the largest of the four.
+X It has ten electrons and 9 protons. Two of the others have more.
+Y It has ten electrons and 11 protons. One of the others has more.
+C All four ions have the same number of electrons. What is different?
+Y Each of the four has ten electrons, arranged like neon. The more protons there are, the closer they pull those ten: 8 in oxide, 9 in fluoride, 11 in sodium and 12 in magnesium.
+Z one of these four ions is the smallest
+F isoions :: Ten electrons in each. The more protons, the smaller the ion.
+
+= gibbs Enthalpy, entropy and free energy :: 13.4.16T 12.8.16B
+
+@ 15.5.11B Thermodynamics
+A both are positive = both positive = positive and positive = positive, positive = positive positive = plus and plus = positive
+- both negative = negative and negative = negative, negative = both are negative = negative = minus and minus :: That reaction works at low temperatures. Heat makes T times delta S larger, so delta S has to help.
+- positive and negative = positive, negative = enthalpy positive entropy negative :: Then delta G is positive at every temperature.
+- negative and positive = negative, positive = enthalpy negative entropy positive :: Then delta G is negative at every temperature, not only when it is hot.
+C In delta G = delta H - T delta S, which term grows with the temperature? Which sign must it have to bring delta G below zero?
+Y At high temperatures T times delta S is the larger term, and it lowers delta G only if delta S is positive. If delta H were negative as well, the reaction would go at every temperature. So delta H is positive too. Melting is an example.
+S $\Delta G = \Delta H - T\Delta S$
+Z only at high temperatures
+F gtlines pp :: Both positive: the line falls, and it crosses zero as it gets hotter.
+
+@ 17.8.14B Thermodynamics
+N -22 {-6007/273.15} round u: J/(mol K) = J/mol K = J/mol/K = joules per mole kelvin = joules per mole per kelvin = J/K mol = J/molK
+- 22 {6007/273.15} round :: The sign counts. Water loses entropy when it freezes.
+- 0 {0} :: That is the change of delta G at the freezing point, not of the entropy.
+- -6007 {-6007} :: That is the enthalpy change. Divide it by the temperature in kelvins.
+C At the freezing point ice and water are in balance, so delta G is zero. Then delta S is delta H over T.
+Y At 0 °C, which is 273 K, neither ice nor water is favored, so delta G is zero and delta H equals T times delta S. The entropy falls, because the molecules are held in place in the ice.
+S $\Delta S = \frac{\Delta H}{T} = \frac{-6007\ \text{J/mol}}{273\ \text{K}} = -22\ \text{J/(mol·K)}$
+Z enthalpy change of water freezing at 0 degrees Celsius
+F gtlines freeze :: Freezing water: delta G is zero at 273 kelvins.
+
+@ gibbs.3T Thermodynamics
+Q A reaction gives off heat, and it lowers the entropy of the system. When is this reaction thermodynamically favorable?
+P At every temperature | At no temperature | Only at low temperatures | Only at high temperatures
+K Y
+W That needs both terms to help. The loss of entropy works against this one.
+X Giving off heat helps, and at low temperatures it is enough.
+Z Heat makes T times delta S larger, and here that term works against the reaction.
+C Delta H and delta S are both negative. Which one of them counts for more when it is hot?
+Y Delta H is negative, which helps, and delta S is negative, which does not. The entropy term is multiplied by the temperature, so it wins when it is hot and loses when it is cold. Freezing is an example.
+S $\Delta G = \Delta H - T\Delta S$
+Z gives off heat, and it lowers the entropy of the system
+F gtlines nn :: Both negative: the line rises, so the reaction is favorable only when it is cold.

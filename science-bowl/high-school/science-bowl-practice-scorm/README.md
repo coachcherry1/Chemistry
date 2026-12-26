@@ -3,13 +3,14 @@
 Toss-ups and bonuses for the National Science Bowl's six categories, read aloud, with feedback on wrong answers: what the answer the
 student gave really is, a clue, a second try, and why the right answer is right. 1,200 questions, 200 in each category, from the U.S.
 Department of Energy's sample questions of 2018 to 2022 (public domain); the feedback and the pictures were written for this activity.
+60 ideas are a **family**: a missed question on one of them comes back as a different question on the same idea (180 variations, 3 in each family).
 
 **Web version (GitHub Pages):**
 https://coachcherry1.github.io/Chemistry/science-bowl/high-school/science-bowl-practice-scorm/src/index.html
 
-**Schoology:** upload `dist/science-bowl-practice-v6.zip` as a SCORM package. It is marked completed after the first full set and reports the
+**Schoology:** upload `dist/science-bowl-practice-v7.zip` as a SCORM package. It is marked completed after the first full set and reports the
 best set's first-try percent (0 to 100, no mastery score). Students can come back for as many sets as they like; 1,200 questions are 120 sets of 10.
-A package already posted can be replaced by this one: the saves of v1 to v5 still open, and the new questions join the old ones.
+A package already posted can be replaced by this one: the saves of v1 to v6 still open. The buzzer report starts fresh with v7, because earlier versions kept toss-up and bonus times together.
 
 **Check the voice first.** The reading uses the voice built into the browser, so nothing is sent anywhere. It has not been heard on a
 school Chromebook inside Schoology yet: play one question there before assigning it. With no voice the words appear at reading pace
@@ -24,12 +25,21 @@ and the clocks still work. On an iPhone, silent mode (the ringer off) silences t
    silent. The voice and its speed can be changed. The choices come one at a time, each as it is read (at reading pace in silence). In Learn,
    **Show it all now** brings the rest at once, and choices that are covered are not read until the student uncovers them.
 4. **Pick 10 or 20 questions,** toss-up and bonus in turn. The first time, one guided question shows how it works.
-5. **Answer:** buzz (space bar), say the answer, then type or choose it. With a clock, 15 seconds to begin the answer (30 with extra time).
+5. **Answer a toss-up:** buzz (space bar), wait about a second to be recognized ("A 1"), then begin: say the answer out loud and tap **I am answering** within 2 seconds
+   (4 with extra time). After that, typing or choosing has no limit. Not beginning in time is a stall and counts as wrong, as in rule 5-3. The activity cannot hear the
+   student: the tap stands in for the first word. **A bonus** has no buzz and no recognition: tapping **Answer** inside the 20 seconds is the beginning. With the Learn clock there is no wait.
 6. **After a miss:** what that answer really is, a clue, a second try with no clock and no credit, then the answer, why, the worked steps, a picture
-   and the marked words that settle the question. The student gives the right answer once before going on.
+   and the marked words that settle the question. Nothing has to be copied or typed again: the test is the question's return, and the page says when that is.
    When a question asks for the odd one out (NOT, LEAST, false), the page says so again above the marked choices, and says why the right choice is the odd one.
-7. **Results:** first-try percent, a table by category (wrong, clock ran out, did not know, early buzzes, buzz speed, own calls), one or two
-   pieces of advice, and every question to open again.
+7. **Results:** first-try percent, how many missed questions come back, from which category and when, one or two pieces of advice, the buzzer report (below), a table by category, and every question to open again.
+
+## Buzzer report
+
+After every set with a clock, and on the opening screen for all sets so far (Regional rules and Extra time apart). Toss-ups and bonuses are never mixed:
+
+- **Toss-ups:** right, right before the end of the question, wrong interruptions, no buzz, stalls, buzzes before the deciding words, the average time to buzz after the reading, points earned
+  and points given away. A wrong interruption gives the other team 4 points, and they can earn 14 more: 4 for the toss-up and 10 for its bonus.
+- **Bonuses:** right, wrong, no answer, the average time to begin, and points earned (a bonus earns its 10 only after a right toss-up, as in a round).
 
 ## Short answers
 
@@ -46,15 +56,20 @@ and the clocks still work. On an iPhone, silent mode (the ringer off) silences t
 
 ## What comes back
 
-A missed question comes back four questions later (not counted), in the next set, and three sets after it is right. Questions waiting for
-review fill at most half of a set. New questions are not repeated until a category is used up. The save holds this in at most about
-2,300 of Schoology's 4,096 characters, even with every question waiting for review.
+A missed question comes back four questions later (not counted), in the next set, and three sets after it is right. **Every miss comes back:** when an odd number wait, the set is one
+question longer, and when more wait than half a set holds, the rest come in the set after. The results name the number and the category, and the validator proves the promise for 1 to 20 misses.
+
+- **As a different question, where the idea has a family.** Three variations each: one later in the set, another in the next set, a third three sets after that. Variations written for this activity are
+  marked **Variation**. Sets draw from the families first. The 60 families hold 143 of the 1,200 questions, so in a student's first sets about 4 in 10 returns are in new words; the others come back in their own.
+- **Remembered is not learned.** A question that comes back in its own words and is answered right before the deciding words are read does not count as learned: the page says so, and it comes back again.
+
+New questions are not repeated until a category is used up. The whole save takes at most about 3,400 of Schoology's 4,096 characters, even with every question waiting for review.
 
 Schoology records one interaction per counted question: its number (SB-17-1-1T-set3), what the student answered, the official answer, right or wrong.
 
 ## Teacher links
 
-- `src/index.html?q=17.1.1T` opens one question (`?q=first` the guided one); add `&show` for the answer and explanation, `&show=all` for every feedback
+- `src/index.html?q=17.1.1T` opens one question, `?q=common-ion.1T` a variation (`?q=first` the guided one); add `&show` for the answer and explanation, `&show=all` for every feedback
   line as well. Nothing is saved from these links.
 - `src/index.html?seed=<n>` fixes the order of the sets.
 - The index page's Science Bowl tab lists every question with its feedback, a Try it button and Edit wording.

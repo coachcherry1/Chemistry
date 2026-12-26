@@ -1,0 +1,354 @@
+= star-deaths What is left of a star :: 17.11.13B 12.8.8B
+
+@ 15.16.10T Stars
+A white dwarf = white dwarfs = white dwarf star = a white dwarf = carbon-oxygen white dwarf
+- neutron star = pulsar = black hole :: Those are left over after a supernova. This is what blows up.
+- red giant = supergiant = red supergiant = giant :: A star that is still burning is not a remnant yet. The giant is often the neighbour that feeds it.
+- brown dwarf = red dwarf = black dwarf :: Those never get heavy enough to explode.
+- core-collapse = massive star :: That is type two. In type one-A it is a small, dead star.
+C It is the small, dead core of a star like the Sun, and it takes matter from a neighbour. What is it?
+Y A white dwarf in a pair can pull gas from the other star. When it nears 1.4 solar masses, its carbon catches fire everywhere at once, and nothing is left of it.
+Z type One-A supernova is caused by the destruction
+F typeia :: Matter from a neighbour feeds the white dwarf until the carbon catches fire.
+
+@ star-deaths.2T Stars
+Q What will be left of the Sun after it has been a red giant and has blown off its outer layers?
+A white dwarf = a white dwarf = white dwarf star
+- neutron star = pulsar :: The Sun is too light for that. Its core will stay below 1.4 solar masses.
+- black hole :: The Sun is far too light for that.
+- nothing = planetary nebula = nebula :: The nebula is the gas that is blown off, and it fades away. Something stays in the middle.
+- black dwarf = brown dwarf = red dwarf :: It takes far longer than the age of the universe for the remnant to turn dark.
+C The core of the Sun will have about half of its mass today. Is that above or below 1.4 solar masses?
+Y The core that is left will be below the limit of 1.4 solar masses, so the pressure of its electrons can hold it up. It will be a white dwarf, about as large as Earth, and it will slowly cool.
+Z has blown off its outer layers
+F remnants sun :: What is left depends on the mass of the core.
+
+@ star-deaths.3B Stars
+Q After a supernova, the core that is left of a star has 1.8 times the mass of the Sun. What type of object will it be?
+A neutron star = a neutron star = neutron stars = pulsar
+- white dwarf :: The core is above 1.4 solar masses, so the pressure of its electrons cannot hold it up.
+- black hole :: The core would have to be heavier, above roughly 2 to 3 solar masses.
+- red giant = supernova = quasar = magnetar :: The star has burned out. What does its heavy core become?
+C Compare the core with the Chandrasekhar limit. What happens to a core above it?
+Y Above 1.4 solar masses the electrons are pressed into the protons, and neutrons are left. The pressure of the neutrons stops the fall, up to about 2 to 3 solar masses. A core heavier than that becomes a black hole.
+Z 1.8 times the mass of the Sun
+F remnants core :: What is left depends on the mass of the core.
+
+= moon-phases When the Moon rises and sets :: 17.7.13B 12.12.20T
+
+@ 16.1.18T The Moon
+A first quarter = first quarter moon = 1st quarter = first-quarter = the first quarter
+- third quarter = last quarter = third quarter moon = 3rd quarter :: That one rises at midnight and sets at noon.
+- full = full moon :: The full Moon is opposite the Sun, so it rises at sunset.
+- new = new moon :: The new Moon stands with the Sun, so it rises at sunrise.
+- waxing crescent = waxing gibbous = waning crescent = waning gibbous = crescent = gibbous :: Noon is just six hours after sunrise. Which phase is a quarter of a day behind the Sun?
+C The new Moon rises with the Sun. How many hours later does this one rise?
+Y The new Moon rises together with the Sun, at about 6 in the morning. The Moon rises later every day, and after a quarter of its trip it is 6 hours behind the Sun, so it rises at noon.
+Z when moonrise occurs at noon
+F moonrise :: The later the phase, the later the Moon rises.
+
+@ moon-phases.2T The Moon
+Q At about what time of day does a full moon rise?
+P Midnight | Sunrise | Noon | Sunset
+K Z
+W The third quarter Moon rises at midnight.
+X The new Moon rises at sunrise, together with the Sun.
+Y The first quarter Moon rises at noon.
+C At full moon the Moon is on the other side of the sky from the Sun. Where is the Sun when this Moon comes up?
+Y The full Moon is opposite the Sun. When the Sun goes down in the west, the Moon comes up in the east. It stays up the whole night and sets at sunrise.
+Z full moon rise
+F moonrise full :: The later the phase, the later the Moon rises.
+
+@ moon-phases.3B The Moon
+Q At sunrise you see the Moon at its highest point in the sky. In what phase is it?
+A third quarter = last quarter = third quarter moon = 3rd quarter = the third quarter = third-quarter
+- first quarter = 1st quarter = first quarter moon :: That one is highest at sunset. At sunrise it is not in the sky.
+- full = full moon :: The full Moon is highest at midnight, and it sets at sunrise.
+- new = new moon :: The new Moon rises at sunrise, and nobody can see it.
+- waning gibbous = waning crescent = waxing gibbous = waxing crescent :: Close, but at just 6 hours ahead of the Sun it is one of the quarters.
+C The Moon is highest about 6 hours after it rises. When did this one rise?
+Y It is highest at about 6 in the morning, so it came up at about midnight. That is the third quarter Moon. It is ahead of the Sun by a quarter of the sky, and its lit half points to the east, where the Sun is coming up.
+Z At sunrise you see the Moon at its highest point
+F moonclockday :: When each Moon rises, stands highest and sets.
+
+= tides Spring tides and neap tides :: 16.8.12T 17.2.17T
+
+@ 12.5.9T Tides
+A neap = neap tide = neap tides = a neap tide
+- spring = spring tide = spring tides :: That comes at new moon and full moon, when the Sun and the Moon pull along one line.
+- low = low tide = high = high tide = ebb = ebb tide :: That comes every day. The question asks for the name of the weak tides at the quarters.
+- diurnal = semidiurnal = mixed :: Those words count the high tides in a day.
+C At a quarter moon the Sun and the Moon are at right angles. Do their pulls add up?
+Y The Sun, the Earth and the Moon make a right angle. The Sun raises the water where the Moon lowers it, so high tide is not very high and low tide is not very low.
+Z first or third quarter
+F neaptide :: At a quarter moon the two pulls work against each other.
+
+@ tides.2T Tides
+Q About how many days pass between a spring tide and the next neap tide?
+P 3 | 7 | 14 | 28
+K X
+W The Moon needs about a week to go from new to first quarter.
+Y That is from one spring tide to the next, from new moon to full moon.
+Z That is a whole trip through the phases, with two spring tides and two neap tides in it.
+C At which phases do the two kinds of tide come? How long does the Moon need from one to the next?
+Y Spring tides come at new moon and full moon, and neap tides at the two quarters. The Moon goes through its four main phases in about 29.5 days, so each step takes a little more than 7.
+S $\frac{29.5\ \text{days}}{4} \approx 7\ \text{days}$
+Z between a spring tide and the next neap tide
+F tidemonth :: How high the tide rises through one month of the Moon.
+
+@ tides.3B Tides
+Q On the day of a solar eclipse, is the tide closer to a spring tide or to a neap tide?
+A spring = spring tide = a spring tide = closer to a spring tide
+- neap = neap tide = a neap tide :: That needs a quarter moon, with the Sun and the Moon at right angles.
+- neither = both = in between :: Think of where the Moon is in a solar eclipse.
+C Where does the Moon stand in a solar eclipse? In which phase is it?
+Y In a solar eclipse the Moon is between the Sun and the Earth, so it is a new moon. All three are in one line, the two pulls work together, and that makes a spring tide.
+Z day of a solar eclipse
+F springtide :: In line, the two pulls add up. At right angles, they partly cancel.
+
+= faults Kinds of faults :: 14.7.2T
+
+@ faults.1T Faults
+Q What type of fault slips mostly sideways, with little movement up or down, as the San Andreas Fault does?
+A strike-slip = strike slip = strike-slip fault = transform = transform fault = lateral = lateral fault
+- normal = normal fault :: There the crust is pulled apart, and one side slides down.
+- reverse = reverse fault = thrust = thrust fault :: There the crust is pushed together, and one side slides up.
+- dip-slip = dip slip = oblique = oblique slip :: Dip-slip means up and down along the slope. This one goes sideways.
+C Two plates slide past each other. In which direction along the fault do they move: along its dip or along its strike?
+Y The strike is the direction in which a fault runs along the ground. The two sides slip along it, past each other. Rock layers do not get longer or shorter there.
+Z slips mostly sideways
+F faultkinds strike :: Pulled apart, pushed together, or sliding past.
+
+@ faults.2T Faults
+Q In what type of fault has the hanging wall moved up relative to the footwall?
+A reverse = reverse fault = thrust = thrust fault = reverse or thrust = a reverse fault
+- normal = normal fault :: There the hanging wall slides down. It happens where the crust is pulled apart.
+- strike-slip = strike slip = transform = lateral :: There the two sides move sideways, not up or down.
+- dip-slip = dip slip :: That covers both kinds, up and down. Which one goes up?
+C The hanging wall lies above the fault. What must push it uphill: a pull or a squeeze?
+Y The crust is squeezed, and the block above the fault is pushed up its slope. That makes the crust shorter and thicker. When the slope is gentle it is called a thrust fault.
+Z hanging wall moved up
+F faultkinds reverse :: Pulled apart, pushed together, or sliding past.
+
+@ 13.1.13B Faults
+1 False. They form where the crust is squeezed. Where it is stretched, normal faults form.
+2 False. It is the hanging wall that moves up. In a normal fault it slides down.
+3 False. They are common where plates come together. Plates that move apart make normal faults.
+C In a reverse fault, is the crust pulled or pushed? Which block goes up?
+Y Reverse faults come from squeezing, so they are found where plates collide. The block above the fault is pushed up. All three statements describe the opposite kind, a normal fault.
+Z true of reverse faults
+F faultkinds reverse :: Pulled apart, pushed together, or sliding past.
+
+= parallax Parallax and distance :: 16.5.15T 12.6.14B
+
+@ parallax.1T Distances in space
+Q A star is 20 parsecs away from Earth. In arcseconds, what is its parallax?
+N 0.05 {1/20} u: arcseconds = arcsecond = arc seconds = " also: 1/20
+- 20 {20} :: The parallax gets smaller as the distance grows. Turn the number over.
+- 0.5 {0.5} :: Check the division: 1 divided by 20.
+- 0.2 {0.2} :: Check the division: 1 divided by 20.
+- 6.5 {6.5} round 1 :: Leave out the light years. A parsec goes straight with an arcsecond.
+C A star at 1 parsec has a parallax of 1 arcsecond. What does a star show that is 20 times as far?
+Y The distance in parsecs is one over the parallax in arcseconds, and it works in both directions. 20 times as far means a shift that is 20 times as small.
+S $p = \frac{1}{d} = \frac{1}{20} = 0.05\ \text{arcseconds}$
+Z what is its parallax
+F parallaxpair twenty :: The farther the star, the smaller the angle.
+
+@ parallax.2T Distances in space
+Q Star A has a parallax of 0.6 arcseconds, and star B has a parallax of 0.2 arcseconds. How many times as far away as star A is star B?
+N 3 {0.6/0.2} u: times = times as far
+- 1/3 {0.2/0.6} also: 0.33 = 0.333 :: The star with the smaller parallax is the farther one.
+- 9 {(0.6/0.2)**2} :: The parallax is one over the distance, with no square.
+- 0.4 {0.6-0.2} round 1 :: Compare the two by dividing.
+- 5 {1/0.2} :: That is the distance of star B in parsecs. Divide it by the distance of star A.
+C Which of the two stars is farther? By what factor do the two angles differ?
+Y A third of the parallax means three times the distance. Star A is at 1.7 parsecs and star B at 5.
+S $\frac{d_B}{d_A} = \frac{p_A}{p_B} = \frac{0.6}{0.2} = 3$
+Z How many times as far away
+F parallaxpair stars :: The farther the star, the smaller the angle.
+
+@ parallax.3B Distances in space
+Q A star has a parallax of 0.1 arcseconds. To the nearest whole number of light years, how far away is it?
+N 33 {1/0.1*3.26} round u: light years = light year = light-years = ly
+- 10 {1/0.1} :: That is in parsecs. One parsec is 3.26 light years.
+- 3 {10/3.26} round :: Multiply by 3.26. A parsec is longer than a light year.
+- 0.3 {0.1*3.26} round 1 :: Turn the parallax over first: 1 divided by 0.1.
+- 30 {30} :: The question asks for the nearest whole number. Use 3.26 light years for a parsec.
+C Find the distance in parsecs first. How many light years are in one parsec?
+Y One over 0.1 is 10 parsecs. Each parsec is 3.26 light years, the distance at which the Earth's orbit makes an angle of one arcsecond.
+S $d = \frac{1}{0.1} = 10\ \text{parsecs}, \quad 10 \times 3.26 = 33\ \text{light years}$
+Z nearest whole number of light years
+F parallaxpair ten :: The farther the star, the smaller the angle.
+
+= starlight Colour and temperature of stars :: 17.10.8B 13.1.19B 12.9.7T
+
+@ starlight.1T Star light
+Q One star looks blue, and another star looks red. Which of them has the hotter surface?
+A blue = the blue star = the blue one = blue star
+- red = the red star = the red one = red star :: On a tap red means hot. In the sky it is the other way around.
+- the same = same = neither = both :: The colour of a star is set by the temperature of its surface.
+C Think of a piece of iron in a fire. Which colour comes first as it heats up?
+Y A hotter surface gives off light with shorter waves, and blue light is shorter than red light. A red star has a surface of about 3,500 kelvins, and a blue one has more than 10,000.
+Z Which of them has the hotter surface
+F spectral two :: From blue and hot to red and cool.
+
+@ starlight.2T Star light
+Q The surface of the Sun has a temperature of 5,800 kelvins, and its light is strongest at a wavelength of about 500 nanometers. At about what wavelength, in nanometers, is the light of a star with a surface of 11,600 kelvins strongest?
+N 250 {500*5800/11600} u: nm = nanometers = nanometer = nanometres
+- 1000 {500*2} :: A hotter star has a shorter wavelength at its peak, not a longer one.
+- 500 {500} :: The peak moves when the temperature changes.
+- 125 {500/4} :: The peak goes with one over the temperature, with no square.
+- 31 {500/16} round :: The fourth power is for the total energy. The peak goes with one over the temperature.
+C The temperature is doubled. Which way does the peak move, and by what factor?
+Y The wavelength at the peak times the temperature is always the same number. Twice the temperature means half the wavelength. 250 nanometers is ultraviolet, so this star looks blue.
+S $\lambda_{\text{max}} T = \text{constant}: \quad 500 \times \frac{5800}{11{,}600} = 250\ \text{nm}$
+Z a star with a surface of 11,600 kelvins
+F wientwo :: Twice as hot: the peak is at half the wavelength.
+
+@ starlight.3B Star light
+Q Two stars have the same surface temperature, but one has three times the diameter of the other. How many times as much light does the larger star give off?
+N 9 {3**2} u: times = times as much
+- 3 {3} :: Light comes from the surface, and the surface grows with the square of the diameter.
+- 27 {3**3} :: That is the volume. Light leaves from the surface.
+- 81 {3**4} :: The fourth power is for the temperature, and that is the same here.
+- 1 {1} :: Each square meter gives off the same light, but the larger star has more of them.
+C Each square meter gives off the same amount. How many times as many square meters does the larger star have?
+Y At the same temperature, each piece of the surface gives off the same light. The surface of a ball grows with the square of its diameter, and 3 squared is 9.
+S $L = 4\pi R^2 \sigma T^4: \quad 3^2 \times 1^4 = 9$
+Z three times the diameter
+F starsurface :: Three times as wide, nine times the surface.
+
+= igneous Mafic and felsic rocks :: 16.6.14B 15.2.18B 12.15.3T 12.2.16T
+
+@ 13.6.14T Igneous rocks
+X It is found there, so this is not the one. Plagioclase rich in sodium is one of the main minerals of granite.
+Y It is found there, so this is not the one. Quartz makes up at least a fifth of a granite.
+Z It is found there, so this is not the one. Hornblende makes many of the dark spots in a granite.
+O the mineral that is not typical of granite :: Olivine belongs to rocks with little silica, and granite has plenty.
+C Granite is full of silica. Which of these minerals is the first to form, out of a magma with little silica?
+Y Olivine belongs to mafic and ultramafic rocks, with little silica. In a magma with a lot of silica it does not last: it reacts to other minerals. So quartz and olivine are almost never found together.
+Z not typically found in granite
+F bowen :: As the magma cools, the minerals come out from the top down.
+
+@ igneous.2T Igneous rocks
+Q Basalt and gabbro are made of the same minerals. Which of the two cooled slowly, deep in the crust?
+A gabbro = the gabbro = gabro
+- basalt = the basalt :: Basalt is lava that cooled fast at the surface, so its crystals are too small to see.
+- both = neither = same :: They differ in the size of their crystals, and that comes from the speed of cooling.
+C Slow cooling gives crystals time to grow. In which of the two can you see the crystals?
+Y Gabbro cooled slowly under the ground, so its crystals grew large enough to see. Basalt has the same minerals, but it cooled quickly as lava. The mafic rocks come in this pair, and the felsic ones do too: granite and rhyolite.
+Z Which of the two cooled slowly
+F rockpairs :: Across: what it is made of. Down: how fast it cooled.
+
+@ igneous.3B Igneous rocks
+Q Is a magma that is rich in silica more viscous or less viscous than a magma that is poor in silica?
+A more viscous = more = higher = thicker = stickier = it is more viscous = more viscosity
+- less viscous = less = lower = thinner = runnier = more fluid :: Mafic lava, with little silica, is the runny one, as in Hawaii.
+- the same = same = equal = no difference :: Silica makes a large difference: it builds chains in the melt.
+C Silica joins up in chains in the melt. Does that make it flow more easily?
+Y Silica links up into chains and nets, even in the melt, and they get in each other's way. So felsic magma is thick and holds its gas, and its volcanoes explode. Mafic lava is hot and runny.
+Z more viscous or less viscous
+F shieldvol :: Runny lava makes a wide, low mountain. Sticky lava makes a steep one.
+
+= strata Which rock is older :: 16.2.3T 16.5.9T
+
+@ strata.1T Relative age
+Q A dike of basalt cuts across three layers of sandstone. Is the dike older or younger than the sandstone?
+A younger = the dike is younger = it is younger = newer
+- older = it is older = the dike is older :: The sandstone had to be there first. How else could something cut it?
+- the same age = same = same age = cannot be determined = unknown :: You cannot cut a cake before it is baked.
+C Can you cut something that is not there yet?
+Y The magma could only push through layers that were there already. This is the principle of cross-cutting relationships: what cuts is younger than what is cut.
+Z cuts across three layers of sandstone
+F crosscut dike :: What cuts is younger than what is cut.
+
+@ strata.2T Relative age
+Q A layer of conglomerate contains pebbles of granite. Which of the two rocks is older, the conglomerate or the granite?
+A granite = the granite = granite pebbles = pebbles
+- conglomerate = the conglomerate :: The pebbles had to exist before they could be laid down in it.
+- the same = same = same age = neither :: The pebbles were broken off from a rock that was already there.
+C A conglomerate is made of broken pieces. When did the rock that they came from have to be there?
+Y The granite had to form, come to the surface and break into pebbles before the pebbles could end up in the conglomerate. This is the principle of inclusions: the pieces are older than the rock around them.
+Z pebbles of granite
+F crosscut pebbles :: The pieces are older than the rock around them.
+
+@ strata.3B Relative age
+Q Rank the following three events from oldest to youngest: 1) A fault cuts through tilted layers of shale; 2) A flat layer of sandstone, not cut by the fault, is laid down on top; 3) The layers of shale are laid down.
+K 3, 1, 2
+1 In the middle. It cuts the shale, so it is younger than the shale. It does not cut the sandstone, so it is older than that.
+2 Youngest. It covers the fault and is not cut by it.
+3 Oldest. The shale had to be there before anything could cut it.
+C What has to be there before it can be cut? And what would the fault have cut, if it had been there?
+Y What cuts is younger than what is cut, and what covers is younger than what is covered. The shale came first, then it was tilted and broken, then it was worn flat, and the sandstone came last.
+Z from oldest to youngest
+F crosscut fault :: The fault stops at the flat layer, so that layer came later.
+
+= telescopes What a wider telescope can do :: 17.3.13B 16.3.16T
+
+@ 13.5.9B Telescopes
+N √2 {Math.SQRT2} also: √2 to 1 = √2:1
+- 2 {2} :: Twice the diameter would give four times the light.
+- 4 {4} :: That goes the other way: the light grows with the square of the diameter.
+- 1/2 {1/2} :: Telescope A gathers more light, so it is the wider one.
+- √2/2 {Math.SQRT1_2} also: 1/√2 :: That is B over A. The question asks for A over B.
+C How does the light depend on the diameter? What do you have to square to get 2?
+Y The light that comes in depends on the area of the opening, and the area grows with the square of the diameter. To get twice the light you need √2 times the diameter, about 1.4 times.
+S $\frac{A_A}{A_B} = \left(\frac{D_A}{D_B}\right)^2 = 2 \to \frac{D_A}{D_B} = \sqrt{2}$
+Z ratio of the diameter
+F aperturepair light :: Twice the area is not twice the width.
+
+@ telescopes.2T Telescopes
+Q Telescope A has three times the diameter of telescope B. By what number is the smallest angle that telescope A can resolve multiplied, compared with telescope B, for light of the same wavelength?
+N 1/3 {1/3} also: 0.33 = 0.333 = one third = a third
+- 3 {3} :: A wider telescope sees finer details, so its smallest angle is smaller.
+- 1/9 {1/9} :: The square is for the light it gathers. The angle goes with one over the diameter.
+- 9 {9} :: That is how many times as much light it gathers.
+C Does a wider telescope see finer or coarser details? Is there a square in it?
+Y Light spreads a little when it goes through an opening, and it spreads less in a wider one. The smallest angle is the wavelength divided by the diameter, times 1.22.
+S $\theta = 1.22\,\frac{\lambda}{D}: \quad \frac{1}{3}$
+Z smallest angle that telescope A can resolve
+F aperturepair angle :: Two close stars, seen through a narrow and a wide telescope.
+
+@ telescopes.3B Telescopes
+Q Two stars are so close together in the sky that they look like one star in a small telescope. Which of the following would most help to see them as two?
+P A telescope with a wider mirror | An eyepiece that magnifies more | A longer exposure | A camera for infrared light
+K W
+X That makes the blur larger, but it stays one blur.
+Y That gathers more light. The blur gets brighter, and it stays one blur.
+Z Longer waves spread more, so the blur would be worse.
+C What sets the smallest detail that a telescope can show: its magnification or its width?
+Y Light spreads out when it goes through the opening, and that turns each star into a small disk. A wider mirror makes the disks smaller, so the two come apart. No eyepiece can bring back what the mirror has blurred.
+S $\theta = 1.22\,\frac{\lambda}{D}$
+Z most help to see them as two
+F twostars :: The same two stars, seen through a small telescope and a large one.
+
+= seismic What earthquake waves tell us :: 12.8.19B 14.8.5T 12.2.11B
+
+@ 16.7.7T Seismic waves
+1 Last. Surface waves are the slowest, and they do the most damage.
+2 First. The P stands for primary. They push and pull, and they are the fastest.
+3 Second. The S stands for secondary. They shake the rock from side to side, at about 60 percent of the speed of the first ones.
+C What do the letters P and S stand for?
+Y P waves are the fastest, then come S waves, and surface waves are the slowest. The time between the first two tells how far away the earthquake was.
+Z chronological order of their detection
+F seismogram :: The needle of a seismograph, from left to right.
+
+@ seismic.2T Seismic waves
+Q S waves do not pass through Earth's outer core. What does this show about the state of matter of the outer core?
+A it is liquid = liquid = molten = it is a liquid = melted = fluid
+- solid = it is solid :: S waves go through solids. The inner core is solid, but the outer one stops them.
+- gas = it is a gas = plasma :: The pressure down there is far too high for a gas.
+- hot = very hot = dense :: The state of matter is the question. S waves shake sideways: where can they not do that?
+C An S wave shakes from side to side. In which state of matter does nothing pull back when you push it sideways?
+Y S waves need a material that springs back when it is pushed sideways. A liquid does not do that, so S waves stop at it. P waves push and pull, and they go through liquids too.
+Z state of matter of the outer core
+F shadowzone s :: S waves stop at the liquid. P waves go through and are bent.
+
+@ 12.15.19B Seismic waves
+1 False. P waves do travel through the liquid. They are bent when they enter it, and that leaves a ring where none arrive.
+2 True. The P waves are missing only in a ring, from about 104 to 140 degrees. The S waves are missing from 104 degrees all the way to the far side.
+3 True. S waves cannot go through a liquid, so none arrive behind the outer core.
+C Which of the two waves can go through a liquid? What happens to the one that can?
+Y S waves are stopped by the liquid outer core, and everything behind it is in their shadow. P waves go through, but they bend, so only a ring stays empty.
+Z true of earthquake waves
+F shadowzone both :: S waves stop at the liquid. P waves go through and are bent.

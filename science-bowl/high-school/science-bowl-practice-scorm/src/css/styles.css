@@ -161,7 +161,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .choice.struck .mark { color: var(--bad); }
 .choice.plainout { opacity: 0.8; }
 .choice.plainout .mark { color: var(--muted); }
-.choice.pulse { box-shadow: 0 0 0 3px var(--good); }
 .choices.blind .ctext { visibility: hidden; }
 .choices .line { font-size: 0.93rem; line-height: 1.36; margin: 3px 4px 3px 48px; color: var(--ink); }
 .coverline { margin-top: 12px; font-size: 0.95rem; color: var(--muted); }
@@ -185,6 +184,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .buzzer span { position: relative; display: block; }
 .bword { font-size: 2.1rem; font-weight: 700; line-height: 1.1; }
 .bkey { font-size: 0.95rem; opacity: 0.9; }
+.buzzer.go .bword { font-size: 1.7rem; }
+.buzzer.go .rail { fill: var(--good); }
+.buzzer:disabled { cursor: default; }
+.buzzer:disabled .rail { fill: var(--muted); }
 .clock { display: flex; align-items: baseline; gap: 8px; min-height: 40px; }
 .sec { font-size: 1.9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .clockline { font-size: 0.95rem; color: var(--muted); }
@@ -195,7 +198,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 
 .lead { font-size: 1.12rem; }
 .begin { font-size: 0.92rem; color: var(--muted); }
-.begin b { font-size: 1.15rem; color: var(--warn); font-variant-numeric: tabular-nums; }
 .typerow { display: flex; gap: 8px; }
 #typed { font: inherit; font-size: 1.18rem; flex: 1 1 auto; min-width: 0; padding: 7px 11px; border: 2px solid var(--tile-line); border-radius: 7px; background: var(--paper); color: var(--ink); }
 #typed:focus { border-color: var(--accent); outline: none; }
@@ -218,17 +220,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .lab { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
 .atext { font-size: 1.3rem; line-height: 1.25; }
 .atext .names { font-size: 0.8em; font-weight: 500; }
-.look { display: none; }
-.answer.cov .atext { background: var(--tile-line); color: transparent; border-radius: 5px; user-select: none; }
-.answer.cov .atext * { visibility: hidden; }
-.answer.cov .look { display: inline-block; }
 .why { font-size: 1.02rem; }
 .steps { display: flex; flex-direction: column; gap: 4px; padding: 6px 12px; background: var(--box); border-radius: 6px; font-size: 1.04rem; overflow-x: auto; }
 .step math { font-size: 1.06em; }
 .sayit { font-size: 0.92rem; color: var(--muted); }
-.once { border: 1.5px solid var(--accent); border-radius: 8px; padding: 7px 11px 9px; display: flex; flex-direction: column; gap: 6px; }
+.backline { font-size: 0.93rem; border-left: 4px solid var(--c5); padding: 1px 0 1px 10px; }
 .pickrow .picked { margin-right: 6px; }
-.once .picked { font-size: 1rem; min-height: 0; }
 .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .compare > div { background: var(--box); border: 1px solid var(--line); border-radius: 7px; padding: 8px 12px; }
 .compare b { display: block; font-size: 1.2rem; overflow-wrap: anywhere; }
@@ -246,6 +243,24 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .rtable thead th { font-size: 0.76rem; color: var(--muted); font-weight: 600; line-height: 1.2; }
 .rtable td { font-variant-numeric: tabular-nums; }
 .points { margin-top: 6px; }
+.results .backline { margin-top: 8px; }
+.results .btnrow { margin-top: 10px; }
+.sub { margin-top: 12px; }
+.buzcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; margin-top: 6px; }
+.buzcard { border: 1px solid var(--line); border-radius: 8px; background: var(--box); padding: 8px 12px 10px; min-width: 0; }
+.buzcard .big { font-size: 1.25rem; font-weight: 700; }
+.mix { display: flex; gap: 2px; height: 24px; margin: 4px 0; }
+.mix span { flex: 1 1 0; min-width: 18px; display: grid; place-items: center; font-size: 0.84rem; font-weight: 700; color: var(--on-accent); border-radius: 3px; }
+.m1 { background: var(--c3); } .m2 { background: var(--c1); } .m3 { background: var(--c5); } .m4 { background: var(--c2); } .m5 { background: var(--muted); }
+.mixkey { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1px 12px; font-size: 0.86rem; }
+.mixkey li { display: flex; align-items: center; gap: 6px; }
+.mixkey i { width: 11px; height: 11px; border-radius: 2px; flex: 0 0 auto; }
+.facts { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin: 7px 0 0; font-size: 0.9rem; border-top: 1px solid var(--line); padding-top: 5px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.buzcard .hint { margin-top: 5px; }
+.buzall summary { cursor: pointer; }
+.buzclock { margin-top: 10px; }
 .rlist { margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
 .ritem { border: 1px solid var(--line); border-radius: 6px; background: var(--box); padding: 4px 10px; }
 .ritem summary { cursor: pointer; display: flex; gap: 9px; align-items: baseline; flex-wrap: wrap; list-style: none; }
@@ -261,6 +276,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 
 /* ------------------------------------------------------------ small screens */
 
+.rtable td { white-space: nowrap; }
+.rtable th[scope=row] { min-width: 8.4em; }
+.facts dd { text-align: right; }
 @media (max-width: 899px) {
   .home, .play, .results { grid-template-columns: minmax(0, 1fr); }
   .rulecols { grid-template-columns: minmax(0, 1fr); }
@@ -281,6 +299,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
   .src { margin-top: 7px; }
   .buzzer { width: 214px; height: 214px; }
   .choice { min-height: 38px; padding: 4px 12px; }
+  /* with the feedback on screen, the choices make room for it */
+  .told .choices { gap: 4px; margin-top: 8px; }
+  .told .choice { min-height: 33px; padding: 2px 12px; }
+  .told .choice .key { height: 23px; }
+  .told .choices .line { margin-top: 2px; margin-bottom: 1px; line-height: 1.32; }
+  .told .buzzline { margin-top: 5px; }
+  .told .side { padding-bottom: 7px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .listen.on .bars i { animation: none; height: 18px; }

@@ -6,6 +6,8 @@
  *
  * raw/doe-2018-2022.json   every question of DOE Sample Sets 12 to 17, as extracted from the PDF files
  * questions/<category>.txt the questions that are used, with the feedback written for them (the format is in the README)
+ * questions/families/       the families: which questions share an idea, and the variations that a missed one comes back as.
+ *                          A variation is a question of the DOE that is not asked otherwise, or one written here
  * questions/first-try.txt  one more, for the guided first question of the package: never counted and not in questions.json
  * build/serials.json       a number for each question that never changes, because students' saves use it
  *
@@ -81,6 +83,41 @@ function parse(file, cat) {
   return out;
 }
 
+/* questions/families/<category>.txt. A family: "= id Name :: its questions", then its variations, each like a question of the
+ * bank. One that was written here has an id of its own, "@ id.1T Topic", its wording on a Q line, choices on a P line
+ * ("a | b | c | d") and, for choices and lists, the key on a K line */
+function families(file, cat) {
+  const out = [], vars = [];
+  let fam = null, cur = null;
+  const f = path.join(BANK, 'questions', 'families', file + '.txt');
+  if (!fs.existsSync(f)) return { out, vars };
+  fs.readFileSync(f, 'utf8').split('\n').forEach((ln, i) => {
+    const at = 'families/' + file + ':' + (i + 1);
+    if (!ln.trim()) return;
+    let m = /^= ([a-z][a-z-]*) (.+?) :: (.+)$/.exec(ln);
+    if (m) { fam = { id: m[1], name: m[2], cat, main: m[3].trim().split(/\s+/), vars: [], at }; out.push(fam); cur = null; return; }
+    m = /^@ (\S+) (.+)$/.exec(ln);
+    if (m) {
+      if (!fam) fail(at + ' has no family');
+      const own = /^([a-z][a-z-]*)\.[1-9][TB]$/.exec(m[1]);
+      if (own ? own[1] !== fam.id : !RAW[m[1]]) fail(at + ' ' + m[1] + ' does not belong here');
+      cur = { key: m[1], topic: m[2].trim(), cat, lines: [], at, fam: fam.id, va: own ? 2 : 1 };
+      fam.vars.push(m[1]); vars.push(cur); return;
+    }
+    const c = /^(\S+) (.*\S)\s*$/.exec(ln);
+    if (!cur || !c) fail(at + ' cannot be read: ' + ln);
+    if (cur.va === 2 && /^[QPK]$/.test(c[1])) { cur[c[1]] = c[2]; return; }
+    cur.lines.push([c[1], c[2], at]);
+  });
+  vars.filter((e) => e.va === 2).forEach((e) => {
+    if (!e.Q) fail(e.at + ' ' + e.key + ' has no Q line');
+    const o = e.P && e.P.split(' | ');
+    if (o && o.length !== 4) fail(e.at + ' ' + e.key + ' has ' + o.length + ' choices');
+    e.raw = { cat, tb: e.key.slice(-1), fmt: o ? 'MC' : 'SA', q: e.Q, o: o && { W: o[0], X: o[1], Y: o[2], Z: o[3] }, a: e.K || '' };
+  });
+  return { out, vars };
+}
+
 /* Wording changed on the index page (content/overrides.json): the clue, the explanation and any feedback line. The index
  * page shows CO₂ and 10⁻³ where these files have CO_2 and 10^{-3}, so the edited text is turned back first. */
 let EDITS = (() => {
@@ -148,9 +185,10 @@ function number(src, at) {
 }
 
 function compile(e) {
-  const r = RAW[e.key] || fail(e.at + ' no such question: ' + e.key);
+  const r = e.raw || RAW[e.key] || fail(e.at + ' no such question: ' + e.key);
   if (r.cat !== e.cat) fail(e.at + ' is a ' + r.cat + ' question');
-  const it = { id: e.key, cat: e.cat, t: e.topic, tb: r.tb, yr: r.year, set: r.set, rd: r.round, no: r.n };
+  const it = { id: e.key, cat: e.cat, t: e.topic, tb: r.tb, yr: r.year, set: r.set, rd: r.round, num: r.n };
+  if (e.va) { it.va = e.va; it.g = e.fam; }
   const src = { q: r.q, o: r.o, a: r.a };
   const log = [];
   let q = r.q;
@@ -310,11 +348,26 @@ function demo() {
 function all() {
   const items = [];
   CATS.forEach(([k, , file]) => parse(file, k).forEach((e) => items.push(compile(edit(e)))));
+  const by = {}, fams = [];
+  items.forEach((it) => { by[it.id] = it; });
+  CATS.forEach(([k, , file]) => {
+    const F = families(file, k);
+    F.out.forEach((f) => {
+      f.main.forEach((id) => {
+        if (!by[id] || by[id].cat !== k) fail(f.at + ' ' + id + ' is not a ' + k + ' question of the bank');
+        if (by[id].g) fail(f.at + ' ' + id + ' has a family already: ' + by[id].g);
+        by[id].g = f.id;
+      });
+      if (fams.some((x) => x.id === f.id)) fail(f.at + ' second family ' + f.id);
+      fams.push(f);
+    });
+    F.vars.forEach((e) => { if (by[e.key]) fail(e.at + ' ' + e.key + ' is in the bank already'); const it = compile(edit(e)); by[e.key] = it; items.push(it); });
+  });
   const sf = path.join(__dirname, 'serials.json');
   const ser = fs.existsSync(sf) ? JSON.parse(fs.readFileSync(sf, 'utf8')) : [];
   items.forEach((it) => { if (!ser.includes(it.id)) ser.push(it.id); });
   items.forEach((it) => { it.n = ser.indexOf(it.id); });
-  return { items, serials: ser };
+  return { items, serials: ser, fams };
 }
 
 /* what the package needs, and nothing else: [html] alone where the spoken form is the same as the text */
@@ -323,6 +376,8 @@ function slim(it) {
   const tok = (ts) => ts.map(([h, s]) => (strip(h) === s ? h : [h, s]));
   const spoken = (h, src) => { const s = T.say(src); return strip(h) === s ? h : [h, s]; };
   const o = { id: it.id, n: it.n, cat: it.cat, t: it.t, yr: it.yr, k: it.k, w: tok(it.w) };
+  if (it.g) o.g = it.g;
+  if (it.va) o.va = it.va;
   if (it.o) o.o = it.o.map(tok);
   if (it.open) o.open = 1;
   if (it.a !== undefined) o.a = it.a;
@@ -352,21 +407,22 @@ function pairs(it, kind) {
 
 /* the text of every file that this script writes */
 function files() {
-  const { items, serials } = all();
+  const { items, serials, fams } = all();
   const slimmed = items.slice().sort((a, b) => a.n - b.n).map(slim);
   const head = '/* data.js: written by science-bowl/question-bank/build/build.js. Do not edit: change the files in\n' +
     ' * science-bowl/question-bank/questions/ and build again. Questions: U.S. Department of Energy, National Science Bowl\n' +
-    ' * sample questions, 2018 to 2022 (public domain). The feedback is written for this activity. */\n';
+    ' * sample questions, 2018 to 2022 (public domain). The feedback, and the questions with va: 2, are written for this activity. */\n';
   const js = head + 'var DATA = {\n  cats: ' + JSON.stringify(CATS.map(([k, n]) => [k, n])) + ',\n  demo: ' + JSON.stringify(slim(demo())) + ',\n  items: [\n' + slimmed.map((o) => JSON.stringify(o)).join(',\n') + '\n  ]\n};\n';
   const bank = items.map((it) => ({ id: it.id, category: CATS.find((c) => c[0] === it.cat)[1], topic: it.t, type: it.tb === 'T' ? 'toss-up' : 'bonus',
-    format: it.k === 'mc' ? 'Multiple choice' : 'Short answer', year: it.yr, set: it.set, round: it.rd, number: +it.id.split('.')[2].slice(0, -1), kind: it.k,
+    format: it.k === 'mc' ? 'Multiple choice' : 'Short answer', year: it.yr, set: it.set, round: it.rd, number: it.num, kind: it.k,
+    family: it.g && fams.find((f) => f.id === it.g).name, variation: it.va ? (it.va === 2 ? 'written' : 'DOE') : undefined,
     stem: it.w.map((t) => t[0]).join(' '), options: it.o ? it.o.map((o) => o.map((t) => t[0]).join(' ')) : undefined,
-    key: it.k === 'mc' ? 'WXYZ'[it.a] : it.a, answer: it.ans, official: it.src.a.replace(/ Before we leave,.*$/, ''),
+    key: it.k === 'mc' ? 'WXYZ'[it.a] : it.a, answer: it.ans, official: it.va === 2 ? undefined : it.src.a.replace(/ Before we leave,.*$/, ''),
     accepted: it.j && it.j.ok ? shown(it.j.ok.slice(1)) : it.j && it.j.also ? it.j.also : undefined,
     asks: it.odd && it.odd[0], fits: it.odd && it.odd[1],
     wrong: it.k === 'mc' ? it.no : pairs(it, 'no'),
     near: pairs(it, 'near'), ask: pairs(it, 'ask'), reasons: it.why, clue: it.c, why: it.y, steps: it.s, buzz: T.html(it.zSrc), figure: it.f ? it.f.join('-') : undefined, caption: it.fc }));
-  return { items, js, bank: '[\n' + bank.map((b) => JSON.stringify(b)).join(',\n') + '\n]\n', serials: '[\n' + serials.map((s) => JSON.stringify(s)).join(',\n') + '\n]\n' };
+  return { items, fams, js, bank: '[\n' + bank.map((b) => JSON.stringify(b)).join(',\n') + '\n]\n', serials: '[\n' + serials.map((s) => JSON.stringify(s)).join(',\n') + '\n]\n' };
 }
 
 /* the accepted forms as a person reads them: H2O with its subscript, and not a second time without it */
@@ -395,8 +451,9 @@ if (require.main === module) {
   fs.writeFileSync(path.join(PKG, 'src', 'js', 'data.js'), js);
   fs.writeFileSync(path.join(BANK, 'questions.json'), bank);
   const by = {};
-  items.forEach((it) => { by[it.cat] = by[it.cat] || { mc: 0, sa: 0, all: 0, rank: 0, fig: 0 }; by[it.cat][it.k]++; if (it.f) by[it.cat].fig++; });
-  console.log(items.length + ' questions, data.js ' + Math.round(js.length / 1024) + ' KB');
+  items.filter((it) => !it.va).forEach((it) => { by[it.cat] = by[it.cat] || { mc: 0, sa: 0, all: 0, rank: 0, fig: 0 }; by[it.cat][it.k]++; if (it.f) by[it.cat].fig++; });
+  const va = items.filter((it) => it.va);
+  console.log((items.length - va.length) + ' questions and ' + va.length + ' variations (' + va.filter((it) => it.va === 2).length + ' written here), data.js ' + Math.round(js.length / 1024) + ' KB');
   console.log(by);
   const fixed = [].concat(...items.map((it) => it.log));
   console.log('repairs to the wording: ' + fixed.length);

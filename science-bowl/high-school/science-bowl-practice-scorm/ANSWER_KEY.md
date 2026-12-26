@@ -1,6 +1,7 @@
 # Science Bowl Practice: answer key
 
 1200 questions in toss-up and bonus pairs, as numbered in the DOE's files (17.1.1T is set 17, round 1, question 1, the toss-up).
+After them, for each category, the 180 variations in all: the other questions on the same idea that a missed question comes back as. Those with a name (common-ion.1T) were written for this activity.
 For a short answer the computer also accepts the forms after "or", capitals, plurals, small misspellings and, for a number, any way of writing the same value.
 Years: set 12 is 2018, set 13 is 2019, set 14 is 2019, set 15 is 2020, set 16 is 2021, set 17 is 2022.
 
@@ -209,6 +210,41 @@ Years: set 12 is 2018, set 13 is 2019, set 14 is 2019, set 15 is 2020, set 16 is
 | 15.3.2T | Hearing | The malleus bone receives sensory information from what membrane? | **eardrum** or tympanic membrane; tympanum; ear drum; tympanic; the eardrum; the tympanic membrane |
 | 15.3.2B | Respiration | Levels of what gas in the blood are most responsible for regulating respiratory rate in humans? | **carbon dioxide** or CO_2; CO2; carbon dioxide gas |
 
+## Biology: variations
+
+| Question | Family | | Answer |
+| --- | --- | --- | --- |
+| 13.1.21T | Enzyme inhibitors | What is the adjective for the type of enzyme inhibition that involves an inhibitor that mimics the shape of the substrate, thereby blocking the active site? | **competitive** or competitive inhibition; competitive inhibitor; competitively |
+| inhibitors.2T | Enzyme inhibitors | An inhibitor lowers the V-max of an enzyme but does not change its Michaelis constant. What type of inhibition is this? | **noncompetitive** or non-competitive; non competitive; noncompetitive inhibition; pure noncompetitive |
+| inhibitors.3B | Enzyme inhibitors | An inhibitor slows an enzyme down, but adding a very large amount of substrate brings the rate back to V-max. To what does this inhibitor most likely bind?<br>W) The active site<br>X) An allosteric site<br>Y) The substrate<br>Z) Only the complex of enzyme and substrate | **W) The active site** |
+| 14.7.8B | Mendelian crosses | In peas, tall is dominant to short, and green is dominant to yellow. If two plants that are each heterozygous for both traits are bred, what is the probability that a given offspring is both tall and yellow? | **3/16** |
+| dihybrid.2T | Mendelian crosses | A plant that is heterozygous for two unlinked genes is crossed with a plant that is homozygous recessive for both genes. What fraction of the offspring is expected to show both dominant traits? | **1/4** |
+| dihybrid.3B | Mendelian crosses | Two parents are both heterozygous for three unlinked genes. What fraction of their offspring is expected to show the recessive trait for all three genes? | **1/64** |
+| 15.14.12B | Insulin and glucagon | Identify all of the following three responses that would occur in the human body after eating a carbohydrate-rich meal:<br>1) Formation of glycogen<br>2) Increase in glucagon secretion<br>3) Increase in insulin secretion | **1 and 3** |
+| glucose-hormones.2T | Insulin and glucagon | In type 1 diabetes, the immune system destroys what type of cell in the pancreas? | **beta cells** or beta; beta cell; β cells; β-cells; b cells; beta islet cells; pancreatic beta cells; islet beta cells |
+| glucose-hormones.3B | Insulin and glucagon | A person with diabetes injects too much insulin and becomes unconscious. An emergency injection of what hormone will make the liver release glucose into the blood? | **glucagon** or  |
+| glycolysis.1T | Following the carbons of glucose | How many carbon atoms are in one molecule of pyruvate, the end product of glycolysis? | **3 carbons** |
+| 12.15.10B | Following the carbons of glucose | In ethanol fermentation, what molecule is formed via the decarboxylation of pyruvate? | **acetaldehyde** or ethanal; ethyl aldehyde; acetyl aldehyde; CH3CHO |
+| glycolysis.3B | Following the carbons of glucose | A yeast cell turns one molecule of glucose into ethanol. Of the six carbon atoms in the glucose, how many leave as carbon dioxide? | **2 carbons** |
+| 16.1.16T | Sex chromosomes and Barr bodies | What chromosome are Barr bodies derived from? | **X** or X chromosome; the X chromosome; x chromosomes; an X; inactive X |
+| barr.2T | Sex chromosomes and Barr bodies | A person with Klinefelter syndrome has the sex chromosomes XXY. How many Barr bodies are usually found in each of this person’s body cells? | **1 Barr body** |
+| barr.3B | Sex chromosomes and Barr bodies | Which of the following people would have no Barr body in their body cells?<br>W) A woman with three X chromosomes<br>X) A typical woman<br>Y) A person with Klinefelter syndrome<br>Z) A person with Turner syndrome | **Z) A person with Turner syndrome** |
+| 14.11.3T | What keeps species apart | Two groups of the same species of monkey develop different mating rituals and eventually become reproductively incompatible. If this occurs while they occupy the same geographic region, what is the adjective for the type of speciation that has occurred? | **sympatric** or sympatric speciation |
+| 16.3.8T | What keeps species apart | What type of reproductive isolation is demonstrated by the mule, which is a cross between a horse and a donkey? | **hybrid sterility** or sterility; sterile hybrid; hybrid infertility; reduced hybrid fertility; hybrid is sterile; infertility |
+| speciation.3B | What keeps species apart | Two species of frog live in the same pond, but one breeds in March and the other breeds in June. What type of reproductive isolation keeps them apart? | **temporal** or temporal isolation; time isolation; temporal barrier; seasonal isolation; seasonal |
+| 13.1.21B | Plant hormones | Indole-acetic acid is an example of what class of plant hormones? | **auxins** or auxin; an auxin; IAA is an auxin |
+| 14.9.8T | Plant hormones | What gaseous hormone promotes ripening of fruit in many plants? | **ethylene** or ethene; C2H4; ethylene gas |
+| plant-hormones.3B | Plant hormones | A seedling on a windowsill bends toward the light. On which side of its stem does more auxin collect, the lit side or the shaded side? | **shaded** or shaded side; the shaded side; shade; dark side; dark; the dark side; side away from the light; away from the light |
+| 14.8.11T | Start and stop codons | How many different human codons code for methionine? | **1 codon** |
+| 15.10.12T | Start and stop codons | As read from 5 prime to 3 prime, which of the following codons could a release factor bind to?<br>W) UGG<br>X) UAA<br>Y) AUG<br>Z) GAG | **X) UAA** |
+| 12.14.6B | Start and stop codons | Which of the following codons could NOT result in a nonsense mutation following a single-nucleotide substitution?<br>W) GGA<br>X) UCG<br>Y) CAA<br>Z) AGG | **Z) AGG**<br>Asked for: the codon that could NOT |
+| 14.12.12T | Germ layers | In coelomates, the body cavity is lined with tissue from what germ layer? | **mesoderm** or mesodermal; the mesoderm |
+| germ-layers.2T | Germ layers | From what germ layer does the brain of a vertebrate develop? | **ectoderm** or the ectoderm; neuroectoderm; neural ectoderm; ectodermal |
+| germ-layers.3B | Germ layers | Which of the following develops mainly from the endoderm?<br>W) The muscle of the heart<br>X) The lining of the small intestine<br>Y) The bones of the arm<br>Z) The spinal cord | **X) The lining of the small intestine** |
+| 17.12.18B | The lagging strand | Which of the following properties of double-stranded DNA makes DNA ligase necessary for successful replication?<br>W) Only complementary bases bond to each other<br>X) A complementary RNA primer can bind to DNA<br>Y) It can only be synthesized in the 5-prime-to-3-prime direction<br>Z) The double helix must be untwisted for replication | **Y) It can only be synthesized in the 5-prime-to-3-prime direction** |
+| replication.2T | The lagging strand | What is the name of the new strand of DNA that is made in short pieces during replication? | **lagging** or lagging strand; the lagging strand |
+| replication.3B | The lagging strand | Which enzyme works only once on the leading strand, but again and again on the lagging strand, because it makes the short piece of RNA where each new piece of DNA begins? | **primase** or RNA primase; DNA primase |
+
 ## Chemistry
 
 | Question | Topic | | Answer |
@@ -413,6 +449,41 @@ Years: set 12 is 2018, set 13 is 2019, set 14 is 2019, set 15 is 2020, set 16 is
 | 15.5.4B | Octet rule | What is the formal charge on the carbon atom in the cyanide ion? | **−1** or 1- |
 | 15.10.14T | Electron configurations | How many of sulfur’s valence electrons are in p orbitals in the ground state? | **4 electrons** |
 | 15.10.14B | Bonding in organic molecules | How many pi bonds are there in 2-cyanohexa-3-ene? | **3 pi bonds** |
+
+## Chemistry: variations
+
+| Question | Family | | Answer |
+| --- | --- | --- | --- |
+| common-ion.1T | Common ion effect | If solid sodium acetate is dissolved in a solution of acetic acid, does the percent ionization of the acetic acid increase, decrease, or stay the same? | **decrease** or decreases; decreased; lower; goes down; less; smaller; it decreases |
+| common-ion.2T | Common ion effect | Is calcium fluoride more soluble or less soluble in 0.1-molar sodium fluoride than it is in pure water? | **less soluble** or less; lower; it is less soluble; less soluble in sodium fluoride; not as soluble |
+| common-ion.3B | Common ion effect | A small amount of one salt is dissolved in a solution of hydrofluoric acid. Which of the following salts would change the pH the least?<br>W) Sodium fluoride<br>X) Potassium fluoride<br>Y) Sodium acetate<br>Z) Sodium chloride | **Z) Sodium chloride** |
+| salts.1T | Acidic and basic salts | Is a solution of ammonium chloride in water acidic, basic, or neutral? | **acidic** or acid; slightly acidic; weakly acidic; it is acidic |
+| salts.2B | Acidic and basic salts | Which of the following salts produces a basic solution when it is dissolved in water?<br>W) Potassium nitrate<br>X) Ammonium bromide<br>Y) Sodium fluoride<br>Z) Iron(III) chloride | **Y) Sodium fluoride** |
+| salts.3B | Acidic and basic salts | Rank the following three 0.1-molar solutions in order of increasing pH:<br>1) Sodium acetate<br>2) Sodium chloride<br>3) Ammonium chloride | **3, 2, 1** |
+| le-chatelier.1T | Shifting an equilibrium | Nitrogen gas and hydrogen gas are at equilibrium with ammonia gas in a cylinder. If the volume of the cylinder is halved at constant temperature, does the equilibrium shift toward ammonia, shift away from ammonia, or not shift? | **toward ammonia** or towards ammonia; ammonia; right; to the right; shift toward ammonia; products; toward the products; it shifts toward ammonia; to the ammonia side; ammonia side |
+| le-chatelier.2B | Shifting an equilibrium | Dinitrogen tetroxide is colourless, and nitrogen dioxide is brown. A sealed tube that holds both gases at equilibrium turns darker brown when it is heated. Which of the following is true of the reaction that turns dinitrogen tetroxide into nitrogen dioxide?<br>W) It is exothermic<br>X) It is endothermic<br>Y) Its equilibrium constant falls as it is heated<br>Z) Its equilibrium constant does not depend on temperature | **X) It is endothermic** |
+| 17.13.4B | Shifting an equilibrium | Identify all of the following three statements that are true of equilibrium:<br>1) Increasing the temperature of an exothermic reaction will decrease K<br>2) Increasing the temperature of an endothermic reaction will favor product formation<br>3) Decreasing the temperature of an exothermic reaction will shift the equilibrium position toward products | **All** |
+| 13.4.7T | Reaction order | Consider the first-order decomposition of N<sub>2</sub>O<sub>5</sub> into nitrogen dioxide and oxygen. In order to get a linear fit, which of the following parameters should be graphed against time?<br>W) Natural log of the concentration of N<sub>2</sub>O<sub>5</sub><br>X) Concentration of N<sub>2</sub>O<sub>5</sub><br>Y) Concentration of N<sub>2</sub>O<sub>5</sub> squared<br>Z) One over the concentration of N<sub>2</sub>O<sub>5</sub> | **W) Natural log of the concentration of N<sub>2</sub>O<sub>5</sub>** |
+| 15.12.18T | Reaction order | Dinitrogen pentoxide decomposes to form oxygen gas and nitrogen dioxide. If this reaction is first order with respect to dinitrogen pentoxide, by what number would the rate of the reaction be multiplied if the concentration of dinitrogen pentoxide is doubled? | **2** or two times; twice; double; doubled; 2x |
+| 12.13.17B | Reaction order | Consider a zero-order reaction with a single aqueous reactant A. If the initial concentration of A is 1 molar and the half-life at this time is 10 seconds, how many seconds will elapse before the concentration of A is 0.25 molar? | **15 s** |
+| 15.6.2T | Gas laws | What gas law exclusively states that, at constant volume, the pressure of an ideal gas is directly proportional to its absolute temperature? | **Gay-Lussac’s law** or Gay-Lussac; Gay-Lussac law; Gay Lussac's law; Gay Lussac; Amontons's law; Amontons' law; Amontons law; Amontons; law of Gay-Lussac |
+| 17.11.6T | Gas laws | When plotting the temperature dependence of volume for a sample of an ideal gas on a graph, the slope of the line is most dependent on what aspect of the sample?<br>W) Molecular weight<br>X) Amount of gas<br>Y) Density<br>Z) The deviation from ideality | **X) Amount of gas** |
+| gas-laws.3B | Gas laws | A sealed, rigid tank holds a gas at 27 degrees Celsius and 2.0 atmospheres. At what temperature, in degrees Celsius, will the pressure be 3.0 atmospheres? | **177 °C** |
+| colligative.1T | Colligative properties | Rank the following three solutions in water in order of increasing freezing point:<br>1) 0.1-molal calcium chloride<br>2) 0.1-molal glucose<br>3) 0.1-molal sodium chloride | **1, 3, 2** |
+| 15.2.22B | Colligative properties | Water has a boiling point elevation constant of 0.5 degrees Celsius per molal. Assuming a van’t Hoff factor of 2, then, to the nearest tenth of a gram, how much sodium chloride would have to be added to 100 milliliters of water to create a solution with a boiling point of 100.5 degrees Celsius? | **2.9 g** |
+| 14.9.21B | Colligative properties | Consider a solution of one-molar calcium chloride. At a temperature of 60 degrees Celsius and in atmospheres to one significant figure, what is the osmotic pressure of this solution? | **80 atm** |
+| 16.9.16T | Molecular geometry | According to VSEPR theory, what is the predicted molecular geometry of the nitrate ion? | **trigonal planar** or triangular planar; planar triangular; trigonal-planar; flat triangle |
+| 12.12.4T | Molecular geometry | What is the molecular geometry of phosphorus pentachloride? | **trigonal bipyramidal** or trigonal bipyramid; trigonal bi-pyramidal; triangular bipyramidal; tbp |
+| shapes.3B | Molecular geometry | What is the molecular geometry of chlorine trifluoride? | **T-shaped** or T shaped; T shape; T-shape; T; tee-shaped; distorted T |
+| 12.2.17T | Hybridization | What is the hybridization of the carbon atoms in polyethylene? | **sp<sup>3</sup>** or sp3; s p 3; sp cubed; sp three |
+| hybridization.2T | Hybridization | What is the hybridization of the carbon atom in carbon dioxide? | **sp** or s p; sp1; sp^1 |
+| hybridization.3B | Hybridization | How many of the carbon atoms in a molecule of propene are sp<sup>2</sup> hybridized? | **2 carbons** |
+| 12.2.7B | Periodic trends | Rank the following three elements in increasing order of first ionization energy:<br>1) Magnesium<br>2) Phosphorus<br>3) Chlorine | **1, 2, 3** |
+| 12.2.1B | Periodic trends | Rank the following three elements in increasing order of atomic radius:<br>1) Calcium<br>2) Chlorine<br>3) Magnesium | **2, 3, 1** |
+| trends.3T | Periodic trends | Which one of these four ions is the smallest?<br>W) Oxide<br>X) Fluoride<br>Y) Sodium<br>Z) Magnesium | **Z) Magnesium** |
+| 15.5.11B | Enthalpy, entropy and free energy | If a reaction is spontaneous only at high temperatures, then what are the signs of its changes in enthalpy and entropy, respectively? | **both are positive** or both positive; positive and positive; positive, positive; positive positive; plus and plus; positive |
+| 17.8.14B | Enthalpy, entropy and free energy | Given that the enthalpy change of water freezing at 0 degrees Celsius and standard pressure is −6007 joules per mole, then, to two significant figures and in joules per mole kelvin, what is the entropy change of this process? | **−22 J/(mol K)** |
+| gibbs.3T | Enthalpy, entropy and free energy | A reaction gives off heat, and it lowers the entropy of the system. When is this reaction thermodynamically favorable?<br>W) At every temperature<br>X) At no temperature<br>Y) Only at low temperatures<br>Z) Only at high temperatures | **Y) Only at low temperatures** |
 
 ## Physics
 
@@ -619,6 +690,41 @@ Years: set 12 is 2018, set 13 is 2019, set 14 is 2019, set 15 is 2020, set 16 is
 | 12.15.14T | Structure of the atom | The liquid-drop model of the nucleus was originally proposed based on what observation?<br>W) Rutherford gold-foil experiment<br>X) All nuclei have similar densities<br>Y) Emission lines vary between elements<br>Z) Millikan oil-drop experiment | **X) All nuclei have similar densities** |
 | 12.15.14B | Electric flux | A square surface with side length 3 meters is placed in a constant magnetic field of 2 teslas such that the normal to the surface forms a 45-degree angle with the field lines. In webers to the nearest whole number, what is the magnetic flux through the surface? | **13 Wb** |
 
+## Physics: variations
+
+| Question | Family | | Answer |
+| --- | --- | --- | --- |
+| gravity.1T | The law of gravitation | The distance between two stars is doubled, and the mass of one of them is doubled too. By what number is the gravitational force between them multiplied? | **1/2** or half; one half |
+| gravity.2T | The law of gravitation | A planet has twice the mass of Earth and twice the radius of Earth. Expressed as a percentage of g, what is the acceleration due to gravity at its surface? | **50** or half of g |
+| 14.8.20B | The law of gravitation | The Sun is approximately 400 times further away from the Moon than the Earth is. The Sun is also approximately 300,000 times more massive than the Earth. Given these values, and expressing your answer as a decimal to two significant figures, what is the ratio of the Sun’s gravitational force on the Moon to Earth’s gravitational force on the Moon? | **1.9** |
+| 15.6.7B | Capacitors in series and in parallel | A section of a circuit consists of a three micro-farad capacitor followed in series by a parallel combination of two capacitors of two and four micro-farads, respectively. What is the equivalent capacitance, in micro-farads, for these three capacitors? | **2 μF** |
+| 14.13.16T | Capacitors in series and in parallel | Which of the following capacitor configurations for four identical capacitors would yield the largest stored charge for a given voltage?<br>W) All four capacitors connected in series<br>X) Two parallel branches of two series capacitors<br>Y) Three capacitors in parallel, in series to a fourth<br>Z) All four capacitors connected in parallel | **Z) All four capacitors connected in parallel** |
+| capacitors.3B | Capacitors in series and in parallel | Two 8-microfarad capacitors are connected in series to a 10-volt battery. In microcoulombs, how much charge is stored on each capacitor? | **40 μC** |
+| 12.9.14T | Resistors in parallel | What is the eqivalent resistance, in ohms, of a circuit composed of a 2-ohm resistor connected in parallel to a series branch with two 3-ohm resistors? | **3/2 Ω** |
+| 17.3.16T | Resistors in parallel | Which of the following is true regarding resistors connected in parallel to a battery?<br>W) The resistances are added<br>X) Each resistor has the same current through it<br>Y) Each resistor has the same voltage across it<br>Z) There will be a short circuit unless the resistances are equal | **Y) Each resistor has the same voltage across it** |
+| resistors.3B | Resistors in parallel | A 3-ohm resistor and a 6-ohm resistor are connected in parallel to a 12-volt battery. In amperes, how much current does the battery deliver? | **6 A** |
+| 16.6.17T | What sets the period | If two simple pendulums have the same oscillation frequency but pendulum A has twice the mass of pendulum B, what is the length of pendulum B?<br>W) Half that of pendulum A<br>X) The same as pendulum A<br>Y) Twice that of pendulum A<br>Z) Four times that of pendulum A | **X) The same as pendulum A** |
+| oscillators.2T | What sets the period | A block on a spring bounces with a period of 2 seconds. It is replaced by a block with four times the mass. In seconds, what is the new period? | **4 s** |
+| oscillators.3B | What sets the period | On Earth, a pendulum and a block on a spring both have a period of 1 second. They are taken to the Moon. Which of them still has a period of 1 second there? | **block on a spring** or the block on a spring; block; the block; spring; the spring; spring-mass; block on the spring; mass on a spring; the block on the spring |
+| 14.10.15B | The photoelectric effect | In an experiment of the photoelectric effect, a metal is found to emit electrons when exposed to strong blue light, but not to weak yellow light. Identify all of the following four forms of light that will eject electrons from the metal:<br>1) Weak red light<br>2) Strong red light<br>3) Weak violet light<br>4) Strong violet light | **3 and 4** |
+| photoelectric.2T | The photoelectric effect | Light shines on a metal and ejects electrons. If the light is made brighter but its colour stays the same, does the maximum kinetic energy of the electrons increase, decrease, or stay the same? | **stay the same** or same; stays the same; the same; no change; unchanged; constant; it stays the same; does not change |
+| photoelectric.3B | The photoelectric effect | The work function of a metal is 2.0 electron volts. If photons with an energy of 3.5 electron volts strike the metal, what is the maximum kinetic energy, in electron volts, of the ejected electrons? | **1.5 eV** |
+| standing-waves.1T | Standing waves | A string that is fixed at both ends vibrates in a standing wave with four loops. Counting the ends, how many nodes does it have? | **5 nodes** |
+| standing-waves.2T | Standing waves | A 1.5-meter string is fixed at both ends and vibrates in a standing wave with three loops. In meters, what is the wavelength? | **1 m** |
+| standing-waves.3B | Standing waves | A pipe that is closed at one end has a fundamental frequency of 100 hertz. In hertz, what is the next higher frequency at which it resonates? | **300 Hz** |
+| 12.5.13T | Efficiency of heat engines | What is the thermodynamic efficiency of a Carnot engine whose hot source is at 2000 kelvins and whose cold sink is at 250 kelvins? | **7/8** or 87.5%; 87.5; 87 1/2; 87.5 percent |
+| engines.2T | Efficiency of heat engines | In each cycle, a heat engine takes in 500 joules of heat and gives off 300 joules of heat to its cold reservoir. As a percentage, what is its efficiency? | **40** or 2/5; 0.4 |
+| engines.3B | Efficiency of heat engines | A Carnot engine runs between reservoirs at 500 kelvins and 300 kelvins. Which of the following changes would raise its efficiency the most?<br>W) Making the hot reservoir 100 kelvins hotter<br>X) Making the cold reservoir 100 kelvins colder<br>Y) Making both reservoirs 100 kelvins hotter<br>Z) Making both reservoirs 100 kelvins colder | **X) Making the cold reservoir 100 kelvins colder** |
+| 14.10.3T | Alpha and beta decay | When beryllium-8 emits an alpha particle, what isotope is formed? | **helium-4** or helium 4; He-4; 4He; helium; an alpha particle; alpha particle; helium-4 nucleus; another alpha particle |
+| decay.2T | Alpha and beta decay | Thorium-234 decays by giving off a beta particle, an electron. What isotope is formed? | **protactinium-234** or protactinium 234; Pa-234; 234Pa; Pa 234; protactinium-234m |
+| decay.3B | Alpha and beta decay | Lead-210 turns into lead-206 in several steps. In one of them, it gives off an alpha particle. How many beta particles are given off along the way? | **2 beta particles** |
+| 17.15.12B | Buoyancy | A solid, spherical object is floating in equilibrium in water with two-thirds of the object’s volume submerged. The object is then pushed down until it is completely submerged. What is the ratio of the magnitude of the buoyant force on the object to the magnitude of the force of gravity on the object while it is submerged?<br>W) 1/3<br>X) 2/3<br>Y) 1<br>Z) 3/2 | **Z) 3/2** |
+| 12.3.5T | Buoyancy | A 1,000-kilogram block of density 800 kilograms per cubic meter is placed in a fluid of density 1,000 kilograms per cubic meter. What percentage of the block’s total volume floats above the surface of the fluid? | **20** or 1/5; 0.2 |
+| 17.15.12T | Buoyancy | A student in a boat floating in a pool takes a steel anchor from within the boat, releases it into the water, and waits until it rests at the bottom of a pool. Which of the following happens to the water level in the pool?<br>W) It goes up<br>X) It goes down<br>Y) It remains the same<br>Z) It depends on the material that the boat is made out of | **X) It goes down** |
+| impulse.1T | Impulse and momentum | A 0.5-kilogram ball moving at 4 meters per second is caught and stopped in 0.1 seconds. In newtons, what is the magnitude of the average force on the ball? | **20 N** or -20 |
+| impulse.2T | Impulse and momentum | A 2-kilogram ball hits a wall at 3 meters per second and bounces straight back at 3 meters per second. In kilogram meters per second, what is the magnitude of its change in momentum? | **12 kg m/s** or -12 |
+| impulse.3B | Impulse and momentum | In a car crash, an air bag makes the time in which a driver comes to a stop 10 times longer. By what number is the average force on the driver multiplied? | **1/10** or one tenth; a tenth |
+
 ## Mathematics
 
 | Question | Topic | | Answer |
@@ -823,6 +929,41 @@ Years: set 12 is 2018, set 13 is 2019, set 14 is 2019, set 15 is 2020, set 16 is
 | 17.8.5B | Sequences | A Fibonacci-type sequence has fourth term 17 and seventh term 71. What is its ninth term? | **186** |
 | 12.12.16T | Probability | A college class contains 25 freshmen, 35 sophomores, and 28 juniors. One of the students receives a phone call during the middle of the class. What is the probability that the ringing phone belongs to a junior? | **7/22** |
 | 12.12.16B | Complex numbers | What is the sixteenth power of 1 + i ? | **256** or 256+0i; 2^8 |
+
+## Mathematics: variations
+
+| Question | Family | | Answer |
+| --- | --- | --- | --- |
+| pigeonhole.1T | Being certain | A drawer holds 10 black socks, 8 brown socks, and 4 white socks. If you take socks out in the dark, how many must you take to be certain of having two socks of the same colour? | **4 socks** |
+| pigeonhole.2T | Being certain | How many people must be in a room to be certain that at least two of them were born in the same month? | **13 people** |
+| pigeonhole.3B | Being certain | A bag contains 5 red marbles, 5 blue marbles, and 5 green marbles. How many must you take out to be certain of having at least one marble of each colour? | **11 marbles** |
+| committees.1T | Combinations and permutations | How many different committees of three people can be chosen from a group of eight people? | **56 committees** or 8 choose 3; 8C3 |
+| 12.9.11T | Combinations and permutations | A bag contains six uniquely marked marbles. One marble is drawn, and then a second, without replacement. How many different permutations are possible? | **30 permutations** |
+| committees.3B | Combinations and permutations | A club has 5 juniors and 4 seniors. How many different committees can be made of 2 juniors and 1 senior? | **40 committees** |
+| 12.13.18B | Conditional probability | If the probability of event A is 0.4, the probability of event B is 0.6, and the probability of both A and B occurring is 0.3, what is the probability of event A given that B has already occurred? | **1/2** or 0.5; 50%; 50; 50 percent; half |
+| conditional.2T | Conditional probability | Two fair coins are flipped. If at least one of them came up heads, what is the probability that both of them did? | **1/3** or 33%; 33.3%; 0.33; 0.333 |
+| conditional.3B | Conditional probability | A jar contains 2 fair coins and 1 coin with heads on both sides. One coin is taken at random and flipped twice, and it comes up heads both times. What is the probability that it is the two-headed coin? | **2/3** or 67%; 66.7%; 0.67; 0.667 |
+| rational-roots.1T | Rational root theorem | Consider the polynomial equation 4x<sup>3</sup> + 9x − 10 = 0. According to the rational root theorem, which of the following is NOT a possible rational root of this equation?<br>W) −10<br>X) 1/4<br>Y) 4/5<br>Z) 5/2 | **Y) 4/5**<br>Asked for: the number that is NOT a possible root |
+| rational-roots.2T | Rational root theorem | According to the rational root theorem, how many different positive numbers are possible rational roots of the equation 3x<sup>3</sup> + 5x − 7 = 0? | **4 numbers** |
+| rational-roots.3B | Rational root theorem | One root of the equation 2x<sup>3</sup> − 9x<sup>2</sup> + 7x + 6 = 0 is 2. What are the other two roots? | **3 and −1/2** |
+| circles.1T | Equations of circles | What is the radius of the circle with equation x<sup>2</sup> + y<sup>2</sup> − 6x + 8y = 0? | **5** |
+| circles.2T | Equations of circles | A circle with its centre at (2, −1) passes through the point (7, 11). What is its radius? | **13** |
+| circles.3B | Equations of circles | What is the shortest distance from the origin to a point on the circle with equation (x − 6)<sup>2</sup> + (y − 8)<sup>2</sup> = 9? | **7 units** |
+| 14.8.12T | Inscribed angles | If angle ABC is inscribed in a circle and measures 65 degrees, what is the degree measure of arc ABC? | **230 degrees** |
+| arcs.2T | Inscribed angles | Segment AC is a diameter of a circle, and B is another point on the circle. If angle BAC measures 28 degrees, what is the degree measure of angle BCA? | **62 degrees** |
+| arcs.3B | Inscribed angles | Quadrilateral ABCD is inscribed in a circle. If angle A measures 75 degrees, what is the degree measure of angle C? | **105 degrees** |
+| 12.10.20T | Rules of logarithms | Evaluate the following expression: log base 4 of 64 + log base 5 of 125. | **6** |
+| 12.11.14B | Rules of logarithms | Given that log base 10 of 2 is 0.301 and log base 10 of 3 is 0.477. Giving your answer to three decimal places, what is log base 10 of 45? | **1.653** |
+| logs.3B | Rules of logarithms | What is the value of the product of log base 2 of 3 and log base 3 of 8? | **3** |
+| 13.17.17T | Pyramids, prisms and other solids | If a pyramid has 8 vertices, how many edges does it have? | **14 edges** |
+| 15.11.18T | Pyramids, prisms and other solids | A polyhedron has 12 vertices and 30 edges. How many faces does it have? | **20 faces** |
+| polyhedra.3B | Pyramids, prisms and other solids | A prism has 15 faces. How many vertices does it have? | **26 vertices** |
+| trig-signs.1T | Signs of the trigonometric functions | The terminal side of an angle in standard position passes through the point (−7, 24). What is the cosine of the angle? | **−7/25** or -0.28; -.28 |
+| trig-signs.2T | Signs of the trigonometric functions | The sine of an angle is 3/5, and its cosine is negative. What is the tangent of the angle? | **−3/4** or -0.75; -.75 |
+| trig-signs.3B | Signs of the trigonometric functions | In which quadrant does the terminal side of an angle lie if its tangent is positive and its cosine is negative? | **3** or III; third; third quadrant; quadrant 3; quadrant III; 3rd; the third quadrant; Q3 |
+| 12.1.14B | Slant asymptotes | What is the slope-intercept form of the equation of the oblique asymptote of the function f of x equals the fraction with numerator x<sup>2</sup> + 7x and denominator x + 2? | **y = x + 5** |
+| 16.4.1B | Slant asymptotes | What is the slope-intercept form of the equation of the slant asymptote of the function f of x equals the fraction with numerator 4x<sup>2</sup> − 10x and denominator 2x + 1? | **y = 2x − 6** |
+| slant.3B | Slant asymptotes | The graph of which of the following functions has a slant asymptote?<br>W) (x<sup>2</sup> + 1)/(x<sup>2</sup> − 4)<br>X) (x + 1)/(x<sup>2</sup> − 4)<br>Y) (x<sup>2</sup> + 1)/(x − 4)<br>Z) (x − 4)/(x + 1) | **Y) (x<sup>2</sup> + 1)/(x − 4)** |
 
 ## Earth and Space Science
 
@@ -1029,6 +1170,41 @@ Years: set 12 is 2018, set 13 is 2019, set 14 is 2019, set 15 is 2020, set 16 is
 | 15.10.20T | Telescopes | In a telescope, the ratio of the focal length of the objective lens to that of the eyepiece quantifies what property of the telescope? | **magnification** or magnifying power; angular magnification; magnifying; magnification power; power |
 | 15.10.20B | Planets | The lifetime of a planet’s surface evolution is proportional to the total amount of energy available divided by the rate of energy loss. This means that the lifetime is directly proportional to what power of the planet’s radius? | **1** |
 
+## Earth and Space Science: variations
+
+| Question | Family | | Answer |
+| --- | --- | --- | --- |
+| 15.16.10T | What is left of a star | A type One-A supernova is caused by the destruction of what stellar remnant? | **white dwarf** or white dwarfs; white dwarf star; a white dwarf; carbon-oxygen white dwarf |
+| star-deaths.2T | What is left of a star | What will be left of the Sun after it has been a red giant and has blown off its outer layers? | **white dwarf** or a white dwarf; white dwarf star |
+| star-deaths.3B | What is left of a star | After a supernova, the core that is left of a star has 1.8 times the mass of the Sun. What type of object will it be? | **neutron star** or a neutron star; neutron stars; pulsar |
+| 16.1.18T | When the Moon rises and sets | In what phase is the Moon when moonrise occurs at noon? | **first quarter** or first quarter moon; 1st quarter; first-quarter; the first quarter |
+| moon-phases.2T | When the Moon rises and sets | At about what time of day does a full moon rise?<br>W) Midnight<br>X) Sunrise<br>Y) Noon<br>Z) Sunset | **Z) Sunset** |
+| moon-phases.3B | When the Moon rises and sets | At sunrise you see the Moon at its highest point in the sky. In what phase is it? | **third quarter** or last quarter; third quarter moon; 3rd quarter; the third quarter; third-quarter |
+| 12.5.9T | Spring tides and neap tides | What type of tide occurs when the Moon is at first or third quarter? | **neap** or neap tide; neap tides; a neap tide |
+| tides.2T | Spring tides and neap tides | About how many days pass between a spring tide and the next neap tide?<br>W) 3<br>X) 7<br>Y) 14<br>Z) 28 | **X) 7** |
+| tides.3B | Spring tides and neap tides | On the day of a solar eclipse, is the tide closer to a spring tide or to a neap tide? | **spring** or spring tide; a spring tide; closer to a spring tide |
+| faults.1T | Kinds of faults | What type of fault slips mostly sideways, with little movement up or down, as the San Andreas Fault does? | **strike-slip** or strike slip; strike-slip fault; transform; transform fault; lateral; lateral fault |
+| faults.2T | Kinds of faults | In what type of fault has the hanging wall moved up relative to the footwall? | **reverse** or reverse fault; thrust; thrust fault; reverse or thrust; a reverse fault |
+| 13.1.13B | Kinds of faults | Identify all of the following three statements that are true of reverse faults:<br>1) They form in extensional environments<br>2) The footwall moves up relative to the hanging wall<br>3) They are common at divergent plate boundaries | **None of them** |
+| parallax.1T | Parallax and distance | A star is 20 parsecs away from Earth. In arcseconds, what is its parallax? | **0.05 arcseconds** or 1/20 |
+| parallax.2T | Parallax and distance | Star A has a parallax of 0.6 arcseconds, and star B has a parallax of 0.2 arcseconds. How many times as far away as star A is star B? | **3** |
+| parallax.3B | Parallax and distance | A star has a parallax of 0.1 arcseconds. To the nearest whole number of light years, how far away is it? | **33 light years** |
+| starlight.1T | Colour and temperature of stars | One star looks blue, and another star looks red. Which of them has the hotter surface? | **blue** or the blue star; the blue one; blue star |
+| starlight.2T | Colour and temperature of stars | The surface of the Sun has a temperature of 5,800 kelvins, and its light is strongest at a wavelength of about 500 nanometers. At about what wavelength, in nanometers, is the light of a star with a surface of 11,600 kelvins strongest? | **250 nm** |
+| starlight.3B | Colour and temperature of stars | Two stars have the same surface temperature, but one has three times the diameter of the other. How many times as much light does the larger star give off? | **9** |
+| 13.6.14T | Mafic and felsic rocks | Which of the following minerals is not typically found in granite?<br>W) Olivine<br>X) Plagioclase<br>Y) Quartz<br>Z) Hornblende | **W) Olivine**<br>Asked for: the mineral that is not typical of granite |
+| igneous.2T | Mafic and felsic rocks | Basalt and gabbro are made of the same minerals. Which of the two cooled slowly, deep in the crust? | **gabbro** or the gabbro; gabro |
+| igneous.3B | Mafic and felsic rocks | Is a magma that is rich in silica more viscous or less viscous than a magma that is poor in silica? | **more viscous** or more; higher; thicker; stickier; it is more viscous; more viscosity |
+| strata.1T | Which rock is older | A dike of basalt cuts across three layers of sandstone. Is the dike older or younger than the sandstone? | **younger** or the dike is younger; it is younger; newer |
+| strata.2T | Which rock is older | A layer of conglomerate contains pebbles of granite. Which of the two rocks is older, the conglomerate or the granite? | **granite** or the granite; granite pebbles; pebbles |
+| strata.3B | Which rock is older | Rank the following three events from oldest to youngest:<br>1) A fault cuts through tilted layers of shale<br>2) A flat layer of sandstone, not cut by the fault, is laid down on top<br>3) The layers of shale are laid down | **3, 1, 2** |
+| 13.5.9B | What a wider telescope can do | Telescope A has 2 times the light gathering power of telescope B. If telescopes A and B are of the same type of telescope, what is the ratio of the diameter of telescope A to that of telescope B? | **√2** or √2 to 1; √2:1 |
+| telescopes.2T | What a wider telescope can do | Telescope A has three times the diameter of telescope B. By what number is the smallest angle that telescope A can resolve multiplied, compared with telescope B, for light of the same wavelength? | **1/3** or 0.33; 0.333; one third; a third |
+| telescopes.3B | What a wider telescope can do | Two stars are so close together in the sky that they look like one star in a small telescope. Which of the following would most help to see them as two?<br>W) A telescope with a wider mirror<br>X) An eyepiece that magnifies more<br>Y) A longer exposure<br>Z) A camera for infrared light | **W) A telescope with a wider mirror** |
+| 16.7.7T | What earthquake waves tell us | For a seismometer placed 100 miles from the focus of an earthquake, place the following three wave types in chronological order of their detection:<br>1) Surface waves<br>2) P waves<br>3) S waves | **2, 3, 1** |
+| seismic.2T | What earthquake waves tell us | S waves do not pass through Earth’s outer core. What does this show about the state of matter of the outer core? | **it is liquid** or liquid; molten; it is a liquid; melted; fluid |
+| 12.15.19B | What earthquake waves tell us | Identify all of the following three statements that are true of earthquake waves:<br>1) A P-wave shadow zone exists because P waves cannot travel through the liquid outer core<br>2) The P-wave shadow zone is smaller in area than the S-wave shadow zone<br>3) An S-wave shadow zone exists because S waves cannot travel through the liquid outer core | **2 and 3** |
+
 ## Energy
 
 | Question | Topic | | Answer |
@@ -1233,3 +1409,38 @@ Years: set 12 is 2018, set 13 is 2019, set 14 is 2019, set 15 is 2020, set 16 is
 | 12.6.13B | Chemical formulas | Scientists studying photoredox chemistry at Brookhaven National Lab have turned their attention to the molecule ICN. When this molecule absorbs light, it breaks up into two radicals, one of them a halide. What functional group does the other radical resemble? | **cyano** or cyanide; nitrile; CN; cyano group; cyanide group; cyano radical; nitrile group; C≡N; cyanogen; CN group; cyanyl |
 | 14.12.15T | Transcription | Scientists at Lawrence Berkeley National Lab are studying elements in eukaryotic DNA that bind to transcription factors, but are often thousands of base pairs away from the gene they control. What is the term for these elements? | **enhancers** or enhancer; enhancer elements; enhancer sequences; enhancer regions; enhancer element; enhancer sequence; distal enhancers |
 | 14.12.15B | Carbon | Scientists at Princeton Plasma Physics Lab are growing nanotubes made of what element as potential transistor components? | **carbon** or C; graphite; graphene; carbon atoms |
+
+## Energy: variations
+
+| Question | Family | | Answer |
+| --- | --- | --- | --- |
+| liquid-crystals.1T | Phases of liquid crystals | Scientists supported by the Department of Energy are studying liquid crystals that are in a phase in which the rod-shaped molecules line up in one direction but do not form layers. What is the term for this liquid crystal phase? | **nematic** or nematic phase; the nematic phase; nematics |
+| liquid-crystals.2T | Phases of liquid crystals | Scientists supported by the Department of Energy are studying liquid crystals in which the direction of the molecules turns a little from one level to the next, like the steps of a spiral staircase. What is the term for this liquid crystal phase? | **cholesteric** or chiral nematic; cholesteric phase; twisted nematic; chiral-nematic; the cholesteric phase |
+| liquid-crystals.3B | Phases of liquid crystals | A liquid crystal is heated until its molecules point in all directions, and it becomes an ordinary clear liquid. What adjective describes a material whose properties are the same in every direction? | **isotropic** or isotropic liquid; isotropic phase |
+| superconductors.1T | Superconductors | When a superconductor is cooled below its critical temperature, what is its electrical resistance, in ohms? | **0 ohms** |
+| 12.16.6B | Superconductors | Scientists at Ames Lab have recently released a study of the various parameters of superconductors, including the superconducting transition temperature and the London Penetration Depth. The London Penetration Depth best measures the penetration of which of the following quantities?<br>W) Current<br>X) External magnetic field<br>Y) Alternating current<br>Z) An external electric field | **X) External magnetic field** |
+| superconductors.3B | Superconductors | A small magnet floats above a superconducting disk that is cooled with liquid nitrogen. What happens when the disk warms up past its critical temperature?<br>W) The magnet floats higher<br>X) The magnet comes down onto the disk<br>Y) The magnet loses its magnetism<br>Z) The disk becomes a permanent magnet | **X) The magnet comes down onto the disk** |
+| reactors.1T | Neutrons in a reactor | To make a nuclear fission reactor produce less power, are its control rods pushed farther into the core or pulled farther out? | **pushed in** or in; farther in; further in; pushed further in; pushed farther in; pushed into the core; into the core; pushed; pushed farther into the core; inserted; lowered |
+| reactors.2T | Neutrons in a reactor | Which of the following would be the best moderator for a nuclear fission reactor?<br>W) Lead<br>X) Boron<br>Y) Heavy water<br>Z) Uranium-238 | **Y) Heavy water** |
+| reactors.3B | Neutrons in a reactor | In a nuclear reactor that runs at a steady power, exactly one neutron from each fission, on average, causes another fission. What adjective describes a reactor in this state? | **critical** or in a critical state; criticality; it is critical |
+| 15.2.5T | Fusion | Princeton Plasma Physics Lab researchers are developing plasma-confinement techniques to perform what type of nuclear reaction? | **fusion** or nuclear fusion; fusion reaction; thermonuclear; thermonuclear fusion |
+| fusion.2T | Fusion | When a nucleus of deuterium and a nucleus of tritium fuse, they form a nucleus of helium-4 and what other particle? | **neutron** or a neutron; one neutron; free neutron |
+| fusion.3B | Fusion | Why must the fuel of a fusion reactor be heated to more than 100 million kelvins?<br>W) To melt the walls of the reactor<br>X) To make the nuclei move fast enough to get past their repulsion<br>Y) To turn neutrons into protons<br>Z) To make the fuel dense enough to become a solid | **X) To make the nuclei move fast enough to get past their repulsion** |
+| batteries.1T | Batteries during discharge | While a battery is delivering current, does oxidation or reduction take place at its anode? | **oxidation** or oxidizes; oxidized; oxidation takes place |
+| 15.3.18B | Batteries during discharge | Researchers at the National Renewable Energy Lab are using microscopy to improve the recycling rate of lithium-ion batteries. What is the most common anode used in lithium-ion batteries? | **graphite** or graphite anode; carbon graphite; graphitic carbon |
+| batteries.3B | Batteries during discharge | While a lithium-ion battery is being used, do the lithium ions inside it move toward the anode or toward the cathode? | **cathode** or toward the cathode; the cathode; to the cathode; towards the cathode |
+| doping.1T | Doped semiconductors | Which of the following silicon dopants is a p-type dopant?<br>W) Phosphorus<br>X) Boron<br>Y) Arsenic<br>Z) Germanium | **X) Boron** |
+| doping.2T | Doped semiconductors | In silicon that is doped with phosphorus, what carries most of the current? | **electrons** or electron; free electrons; conduction electrons; negative charges |
+| doping.3B | Doped semiconductors | To make a current flow through a diode, should the positive end of the battery be connected to its p-type side or to its n-type side? | **p-type** or p; p side; p-type side; the p-type side; P type; p type side |
+| quarks.1T | Quarks and hadrons | What common particle is composed of two up quarks and one down quark? | **proton** or a proton; protons; hydrogen nucleus |
+| quarks.2T | Quarks and hadrons | In total, how many quarks and antiquarks are in a meson, such as a pion? | **2 quarks** |
+| quarks.3B | Quarks and hadrons | The up quark has a charge of +2/3, and the strange quark has a charge of −1/3. As a multiple of the charge of a proton, what is the charge of a particle made of two up quarks and one strange quark? | **1** or +1 |
+| spectrum.1T | The electromagnetic spectrum | Ultraviolet radiation lies between what two regions of the electromagnetic spectrum?<br>W) Microwaves and infrared<br>X) Infrared and visible light<br>Y) Visible light and X-rays<br>Z) X-rays and gamma rays | **Y) Visible light and X-rays** |
+| spectrum.2T | The electromagnetic spectrum | Rank the following three types of radiation in order of increasing wavelength:<br>1) Microwaves<br>2) X-rays<br>3) Infrared light | **2, 3, 1** |
+| spectrum.3B | The electromagnetic spectrum | A single photon of which of the following has the most energy?<br>W) Green light<br>X) Radio waves<br>Y) Infrared light<br>Z) Ultraviolet light | **Z) Ultraviolet light** |
+| 17.1.16T | Fuel cells | A consortium of Department of Energy labs is working to create carbon-free hydrogen fuel cells for heavy-duty vehicles. These fuel cells produce what chemical byproduct as exhaust?<br>W) O<sub>2</sub><br>X) H<sub>2</sub><br>Y) H<sub>2</sub>O<br>Z) O<sub>3</sub> | **Y) H<sub>2</sub>O** |
+| fuel-cells.2T | Fuel cells | At which electrode of a hydrogen fuel cell does the hydrogen give up its electrons, the anode or the cathode? | **anode** or the anode; at the anode; negative electrode |
+| fuel-cells.3B | Fuel cells | Which of the following is true of a fuel cell but not of an ordinary battery?<br>W) It turns chemical energy into electrical energy<br>X) It has an anode and a cathode<br>Y) It runs as long as fuel is fed in from outside<br>Z) It needs an electrolyte | **Y) It runs as long as fuel is fed in from outside** |
+| 13.3.1B | The light reactions of photosynthesis | Researchers at Pacific Northwest National Lab are studying purple sulfur bacteria, which perform photosynthesis. Unlike in plants, however, their photosynthesis overall reaction does not produce what gas? | **oxygen** or O2; oxygen gas; dioxygen |
+| light-reactions.2T | The light reactions of photosynthesis | The light reactions of photosynthesis make two energy carriers that the Calvin cycle uses. One of them is NADPH. What is the other one? | **ATP** or adenosine triphosphate; adenosine 5'-triphosphate |
+| light-reactions.3B | The light reactions of photosynthesis | A plant is given ordinary water, and carbon dioxide that contains the heavy isotope oxygen-18. Will the oxygen gas that the plant gives off contain more oxygen-18 than usual, yes or no? | **no** or it will not; no it will not; nope |

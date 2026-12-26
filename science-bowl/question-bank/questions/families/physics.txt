@@ -1,0 +1,382 @@
+= gravity The law of gravitation :: 17.10.17T 17.7.4B 13.1.17B
+
+@ gravity.1T Gravity
+Q The distance between two stars is doubled, and the mass of one of them is doubled too. By what number is the gravitational force between them multiplied?
+N 1/2 {2/2**2} also: half = one half
+- 1 {2/2} :: The distance counts squared, so its effect is stronger than that of the mass.
+- 1/4 {1/2**2} :: That is the distance alone. The mass brings a factor of 2.
+- 2 {2} :: That is the mass alone. The distance makes the force smaller.
+- 4 {4} :: More distance makes the force smaller.
+- 1/8 {1/8} :: A larger mass makes the force larger, not smaller.
+C Take the two changes one at a time. What does each of them do to the force?
+Y The force follows each mass, so twice the mass gives a factor of 2. It falls with the square of the distance, so twice the distance gives a factor of 1/4. Together that makes 1/2.
+S $F = \frac{G m_1 m_2}{r^2}: \quad 2 \times \frac{1}{2^2} = \frac{1}{2}$
+Z the mass of one of them is doubled too
+F gravpair stars :: One factor for the mass, and the distance twice.
+
+@ gravity.2T Gravity
+Q A planet has twice the mass of Earth and twice the radius of Earth. Expressed as a percentage of g, what is the acceleration due to gravity at its surface?
+N 50 {100*2/2**2} u: percent = % = percent of g = % of g also: half of g
+? 1/2 = 0.5 = half :: That is right as a fraction. The question asks for a percentage.
+- 100 {100*2/2} :: The radius counts squared.
+- 200 {100*2} :: That is the mass alone. The surface is also farther from the centre.
+- 25 {100/2**2} :: That is the radius alone. The mass brings a factor of 2.
+- 400 {400} :: A larger radius makes the pull at the surface weaker.
+C The pull at the surface is GM over R squared. What does each change do?
+Y Twice the mass makes the pull twice as strong. But the surface is twice as far from the centre, and that divides the pull by four.
+S $g = \frac{GM}{R^2}: \quad \frac{2}{2^2} = \frac{1}{2} = 50\%$
+Z twice the mass of Earth and twice the radius of Earth
+F gravpair planet :: Twice the mass pulls more, but the surface is twice as far from the centre.
+
+@ 14.8.20B Gravity
+N 1.9 {300000/400**2} round 1
+- 750 {300000/400} :: The distance counts squared: divide by 400 two times.
+- 0.53 {400**2/300000} round 2 :: That is the Earth's pull over the Sun's. The question asks for the other way around.
+- 2.2 {2.2} :: That is the ratio with exact values. The question gives rounded ones to use.
+C How much stronger is the pull because of the mass? How much weaker because of the distance?
+Y The Sun has 300,000 times the mass, but it is 400 times as far away, and 400 squared is 160,000. So the Sun pulls on the Moon about twice as hard as the Earth does. The Earth and the Moon go around the Sun together.
+S $\frac{300{,}000}{400^2} = \frac{300{,}000}{160{,}000} = 1.9$
+Z ratio of the Sun's gravitational force on the Moon to Earth's
+F gravpair sun :: The mass wins over the distance, but not by much.
+
+= capacitors Capacitors in series and in parallel :: 12.1.17T 12.8.7B 15.17.18B
+
+@ 15.6.7B Circuits
+N 2 {1/(1/3+1/(2+4))} u: μF = uF = microfarads = microfarad = micro-farads = micro farads = mF
+- 9 {3+2+4} :: That is for all three in parallel.
+- 6 {2+4} :: That is the parallel pair. The first capacitor is in series with it.
+- 12/13 {1/(1/2+1/3+1/4)} :: That is for all three in series.
+- 1/2 {1/3+1/6} :: That is one over the answer. Turn it over.
+- 13/3 {3+1/(1/2+1/4)} :: Capacitors in parallel add, and those in series add as one over C. It is the other way around from resistors.
+C Start with the two in parallel. For capacitors, do you add those?
+Y The parallel pair adds up to 6 microfarads, because it works like one wider capacitor. That is in series with 3, and in series the capacitance gets smaller than either one.
+S $2 + 4 = 6\ \mu\text{F}, \quad \frac{1}{C} = \frac{1}{3} + \frac{1}{6} = \frac{1}{2}, \quad C = 2\ \mu\text{F}$
+Z followed in series by a parallel combination
+F capcircuit mixed :: First the pair side by side, and then the two in a row.
+
+@ 14.13.16T Circuits
+W In series they work like one capacitor with a wide gap. Together they have only a quarter of one capacitance.
+X Two in series make a half, and two halves side by side make one capacitance.
+Y Three side by side make three, but the fourth one in series brings that down to three quarters.
+C The charge is C times V, so the largest capacitance stores the most. When does capacitance add up?
+Y Side by side, the plates add up to one large pair of plates, so four in parallel make four times the capacitance. Every one of them has the full voltage across it.
+S $Q = CV, \quad C_{\text{parallel}} = 4C$
+Z largest stored charge for a given voltage
+F capfour :: Capacitance of the four circuits, compared with a single capacitor.
+
+@ capacitors.3B Circuits
+Q Two 8-microfarad capacitors are connected in series to a 10-volt battery. In microcoulombs, how much charge is stored on each capacitor?
+N 40 {1/(1/8+1/8)*10} u: μC = uC = microcoulombs = microcoulomb = micro coulombs
+- 160 {(8+8)*10} :: That is for the two in parallel, both together.
+- 80 {8*10} :: Each capacitor has only half of the 10 volts across it.
+- 20 {1/(1/8+1/8)*10/2} :: In series the charge is not shared. Each one has all of it.
+- 4 {1/(1/8+1/8)} :: That is the capacitance of the pair. Multiply by the voltage.
+C Find the capacitance of the pair first. How does the charge compare on two capacitors in a row?
+Y In series the two make 4 microfarads, and the battery puts 40 microcoulombs on that. In a row, both capacitors hold the same charge, and they share the voltage: 5 volts each.
+S $C = 4\ \mu\text{F}, \quad Q = CV = 4 \times 10 = 40\ \mu\text{C}$
+Z how much charge is stored on each capacitor
+F capcircuit two :: In a row: the same charge on each, and half of the voltage.
+
+= resistors Resistors in parallel :: 13.1.12B 16.10.1B 14.9.14B
+
+@ 12.9.14T Circuits
+N 3/2 {1/(1/2+1/(3+3))} u: Ω = ohm = ohms
+- 8 {2+3+3} :: That is for all three in a row. The 2-ohm resistor has a path of its own.
+- 2/3 {1/2+1/6} :: That is one over the answer. Turn it over.
+- 6 {3+3} :: That is one of the two paths.
+- 6/7 {1/(1/2+1/3+1/3)} :: That is for three separate paths. The two 3-ohm resistors share one.
+- 7/2 {2+1/(1/3+1/3)} :: The two 3-ohm resistors are in a row, and the 2-ohm one is beside them.
+C Add the two in a row first. Then combine the two paths.
+Y The path with two 3-ohm resistors has 6 ohms. Beside it is a path with 2 ohms. The two paths together let more current through than either one, so the answer has to be less than 2.
+S $\frac{1}{R} = \frac{1}{2} + \frac{1}{6} = \frac{2}{3}, \quad R = \frac{3}{2}\ \Omega$
+Z connected in parallel to a series branch
+F rescircuit branch :: Two paths: 2 ohms, and 3 + 3 ohms.
+
+@ 17.3.16T Circuits
+W They are added when the resistors are in a row. In parallel, the total is smaller than the smallest one.
+X That is true in series. In parallel, the current splits, and a smaller resistor gets more of it.
+Z A path without resistance would be a short circuit. Unequal resistors only share the current unequally.
+C Both ends of each resistor are joined to the battery. What does that make equal?
+Y In parallel, each resistor is joined straight to the two ends of the battery, so each one has the full voltage across it. The current then depends on its own resistance.
+S $V_1 = V_2 = V_{\text{battery}}, \quad I = \frac{V}{R}$
+Z resistors connected in parallel to a battery
+F rescircuit volts :: Each path goes from one end of the battery to the other.
+
+@ resistors.3B Circuits
+Q A 3-ohm resistor and a 6-ohm resistor are connected in parallel to a 12-volt battery. In amperes, how much current does the battery deliver?
+N 6 {12/3+12/6} u: A = ampere = amperes = amp = amps
+- 4/3 {12/(3+6)} :: That is for the two resistors in a row.
+- 4 {12/3} :: That is the current in the 3-ohm resistor. The other one takes some too.
+- 2 {12/6} :: That is the current in the 6-ohm resistor, and it is also the total resistance in ohms.
+- 24 {12*2} :: The current is the voltage divided by the resistance.
+- 8/3 {12/4.5} :: Two resistors in parallel have less resistance than either one. Do not take the average.
+C Each resistor has the full 12 volts across it. How much current goes through each?
+Y The full 12 volts are across both resistors. The first one takes 4 amperes and the second one takes 2, and the battery has to deliver both.
+S $I = \frac{12}{3} + \frac{12}{6} = 4 + 2 = 6\ \text{A}$
+Z connected in parallel to a 12-volt battery
+F rescircuit amps :: The current splits, and the two parts add up to 6 amperes.
+
+= oscillators What sets the period :: 15.6.20T 12.8.4T 12.1.6B
+
+@ 16.6.17T Oscillations
+W The mass makes no difference to a pendulum. The same frequency means the same length.
+Y The mass makes no difference to a pendulum. A longer one would swing more slowly.
+Z Four times the length would give twice the period. The two swing at the same rate.
+C What sets the frequency of a simple pendulum? Is the mass part of it?
+Y The period depends only on the length and on g. A heavier bob is pulled harder, but it is also harder to move, and the two cancel. The same frequency means the same length.
+S $T = 2\pi\sqrt{\frac{L}{g}}$
+Z pendulum A has twice the mass
+F twopend :: Twice the mass, the same length and the same swing.
+
+@ oscillators.2T Oscillations
+Q A block on a spring bounces with a period of 2 seconds. It is replaced by a block with four times the mass. In seconds, what is the new period?
+N 4 {2*Math.sqrt(4)} u: s = seconds = second = sec
+- 8 {2*4} :: The period follows the square root of the mass, not the mass itself.
+- 2 {2} :: That would be right for a pendulum. For a spring the mass does count.
+- 1 {2/Math.sqrt(4)} :: A heavier block is harder to turn around, so it bounces more slowly.
+- 1/2 {2/4} :: A heavier block is harder to turn around, so it bounces more slowly.
+C The period of a block on a spring goes with the square root of what?
+Y The spring pulls just as hard as before, but the block is harder to speed up and to slow down. The period follows the square root of the mass, and the square root of 4 is 2.
+S $T = 2\pi\sqrt{\frac{m}{k}}, \quad 2\ \text{s} \times \sqrt{4} = 4\ \text{s}$
+Z replaced by a block with four times the mass
+F springmass :: Four times the mass, twice the period.
+
+@ oscillators.3B Oscillations
+Q On Earth, a pendulum and a block on a spring both have a period of 1 second. They are taken to the Moon. Which of them still has a period of 1 second there?
+A block on a spring = the block on a spring = block = the block = spring = the spring = spring-mass = block on the spring = mass on a spring = the block on the spring
+- pendulum = the pendulum :: Gravity is what pulls a pendulum back. On the Moon that pull is weaker.
+- both = both of them :: One of them needs gravity to be pulled back.
+- neither = none = neither of them :: One of them does not need gravity at all.
+C What pulls each of them back to the middle? Which of those two forces is weaker on the Moon?
+Y A spring pulls just as hard on the Moon, and the mass of the block is the same, so its period does not change. A pendulum is pulled back by gravity, which is a sixth as strong there, so it swings about 2.4 times as slowly.
+S $T_{\text{spring}} = 2\pi\sqrt{\frac{m}{k}}, \quad T_{\text{pendulum}} = 2\pi\sqrt{\frac{L}{g}}$
+Z They are taken to the Moon
+F moonclock :: Position against time. On the Moon only the pendulum slows down.
+
+= photoelectric The photoelectric effect :: 16.8.9T 17.5.8B
+
+@ 14.10.15B Modern physics
+1 False. A photon of red light has even less energy than one of yellow light.
+2 False. Strong light means more photons, but each of them is still too weak.
+3 True. A photon of violet light has more energy than one of blue light. Weak light only means fewer electrons.
+4 True. A photon of violet light has more energy than one of blue light.
+C Put the colours in order of photon energy. Does the brightness change the energy of one photon?
+Y One photon frees one electron, so each photon alone needs enough energy. Blue is enough and yellow is not. Violet is above blue, and red is below yellow. Brighter light only brings more photons.
+S $E = hf$
+Z forms of light that will eject electrons
+F photocolors :: The colour decides, and not the brightness.
+
+@ photoelectric.2T Modern physics
+Q Light shines on a metal and ejects electrons. If the light is made brighter but its colour stays the same, does the maximum kinetic energy of the electrons increase, decrease, or stay the same?
+A stay the same = same = stays the same = the same = no change = unchanged = constant = it stays the same = does not change
+- increase = increases = higher = more = goes up :: Brighter light brings more photons, not stronger ones. More electrons come out.
+- decrease = decreases = lower = less = goes down :: Each photon still brings the same energy.
+C One photon gives its energy to one electron. What does brighter light change: the number of photons, or the energy of each?
+Y The energy of a photon is set by its frequency, that is, by the colour. Brighter light has more photons of the same energy, so more electrons come out each second, but none of them is faster.
+S $K_{\text{max}} = hf - \phi$
+Z brighter but its colour stays the same
+F photobright :: Twice the light: twice the electrons, and the same speed.
+
+@ photoelectric.3B Modern physics
+Q The work function of a metal is 2.0 electron volts. If photons with an energy of 3.5 electron volts strike the metal, what is the maximum kinetic energy, in electron volts, of the ejected electrons?
+N 1.5 {3.5-2} u: eV = electron volts = electron volt = electronvolts = ev
+- 5.5 {3.5+2} :: The metal takes energy away from the electron. It does not add any.
+- 3.5 {3.5} :: That is the whole photon. Getting out of the metal costs some of it.
+- 2 {2} :: That is the price of getting out. The question asks for what is left.
+- 7 {3.5*2} :: Subtract the work function from the energy of the photon.
+C The electron gets the energy of one photon. How much of it does it pay to get out?
+Y The photon gives the electron 3.5 electron volts. At least 2.0 of them are needed to leave the metal, and the rest is the energy of motion.
+S $K_{\text{max}} = hf - \phi = 3.5 - 2.0 = 1.5\ \text{eV}$
+Z what is the maximum kinetic energy
+F photobudget :: What the photon brings, what the metal takes, and what is left.
+
+= standing-waves Standing waves :: 15.7.17B 15.15.4B 16.9.2T
+
+@ standing-waves.1T Waves
+Q A string that is fixed at both ends vibrates in a standing wave with four loops. Counting the ends, how many nodes does it have?
+N 5 {4+1} u: nodes = node
+- 4 {4} :: That is the number of loops. Each loop has a node on both sides.
+- 3 {4-1} :: Those are the nodes between the loops. Add the two ends.
+- 8 {2*4} :: Two loops that are side by side share a node.
+C Draw four loops, one after the other. Where does the string stand still?
+Y A node is a place that never moves. The two ends are nodes, and there is one more between each loop and the next: 2 + 3.
+S $4\ \text{loops} + 1 = 5\ \text{nodes}$
+Z Counting the ends, how many nodes
+F loops 4 :: Four loops, five places that stand still.
+
+@ standing-waves.2T Waves
+Q A 1.5-meter string is fixed at both ends and vibrates in a standing wave with three loops. In meters, what is the wavelength?
+N 1 {2*1.5/3} u: m = meter = meters = metre = metres
+- 0.5 {1.5/3} :: That is one loop. A whole wave has two loops, one up and one down.
+- 1.5 {1.5} :: That is the length of the string, with three loops in it.
+- 4.5 {1.5*3} :: Three loops share the string, so each is shorter than it.
+- 3 {2*1.5} :: That is the wavelength with one loop only.
+C How long is one loop? How many loops make a whole wavelength?
+Y Each loop is 0.5 meters long, and one loop is half a wavelength. So a whole wave is two loops.
+S $\lambda = \frac{2L}{n} = \frac{2(1.5)}{3} = 1.0\ \text{m}$
+Z three loops
+F loops 3 :: Two loops make one wavelength.
+
+@ standing-waves.3B Waves
+Q A pipe that is closed at one end has a fundamental frequency of 100 hertz. In hertz, what is the next higher frequency at which it resonates?
+N 300 {100*3} u: Hz = hertz
+- 200 {100*2} :: That would be right for a pipe that is open at both ends. This one skips it.
+- 400 {100*4} :: A pipe with one closed end has only the odd multiples.
+- 150 {100*1.5} :: The higher frequencies are whole multiples of the lowest one.
+- 100 {100} :: That is the lowest one. The question asks for the next.
+C The closed end is a node and the open end is an antinode. How many quarter waves can fit?
+Y A quarter wave fits into the pipe first, and then three quarters. The next wave is three times shorter, so its frequency is three times higher. Only odd multiples fit into a pipe with one closed end.
+S $f = \frac{nv}{4L}, \quad n = 1, 3, 5, \ldots \quad 3 \times 100 = 300\ \text{Hz}$
+Z what is the next higher frequency
+F quarters :: One quarter wave, then three quarters: only odd numbers fit.
+
+= engines Efficiency of heat engines :: 14.10.7B 15.11.16B
+
+@ 12.5.13T Thermodynamics
+N 7/8 {1-250/2000} u: percent = % also: 87.5% = 87.5 = 87 1/2 = 87.5 percent
+- 1/8 {250/2000} also: 12.5% = 12.5 :: That is the part that is wasted. Take it away from 1.
+- 8 {2000/250} :: No engine gives more work than the heat it takes in. Use 1 minus the cold over the hot temperature.
+- 1750 {2000-250} :: That is the difference in kelvins. Divide it by the hot temperature.
+- 7 {1750/250} :: Divide by the hot temperature, not by the cold one.
+C The best efficiency is 1 minus the cold temperature over the hot one, in kelvins.
+Y At least 250 parts of every 2000 have to go to the cold side. The rest, 1750 parts, can become work. The temperatures are in kelvins already.
+S $e = 1 - \frac{T_c}{T_h} = 1 - \frac{250}{2000} = 87.5\%$
+Z Carnot engine
+F enginesplit carnot :: Of every 8 joules of heat taken in, 1 goes to the cold side.
+
+@ engines.2T Thermodynamics
+Q In each cycle, a heat engine takes in 500 joules of heat and gives off 300 joules of heat to its cold reservoir. As a percentage, what is its efficiency?
+N 40 {100*(500-300)/500} u: percent = % also: 2/5 = 0.4
+- 60 {100*300/500} also: 3/5 = 0.6 :: That is the part that is wasted.
+- 200 {500-300} :: That is the work in joules. Divide it by the heat taken in.
+- 66.7 {100*(500-300)/300} round 1 also: 67 = 2/3 :: Divide by the heat taken in, not by the heat given off.
+- 167 {100*500/300} round :: No engine has an efficiency above 100 percent.
+C How much work does the engine do in each cycle? What part of the heat is that?
+Y What does not go to the cold side becomes work: 500 minus 300 is 200 joules. That is 2/5 of the heat that was taken in.
+S $e = \frac{W}{Q_h} = \frac{500 - 300}{500} = 40\%$
+Z gives off 300 joules of heat to its cold reservoir
+F enginesplit joules :: What goes in must come out: 200 joules of work and 300 of heat.
+
+@ engines.3B Thermodynamics
+Q A Carnot engine runs between reservoirs at 500 kelvins and 300 kelvins. Which of the following changes would raise its efficiency the most?
+P Making the hot reservoir 100 kelvins hotter | Making the cold reservoir 100 kelvins colder | Making both reservoirs 100 kelvins hotter | Making both reservoirs 100 kelvins colder
+K X
+W That helps: 300 over 600 leaves an efficiency of 50 percent. One of the others does better.
+Y That lowers it. 400 over 600 leaves only 33 percent.
+Z That helps: 200 over 400 leaves an efficiency of 50 percent. One of the others does better.
+C Work out the cold temperature over the hot one for each change. The smallest fraction wins.
+Y The part that is wasted is the cold temperature over the hot one. It starts at 3/5. Cooling the cold side brings it down to 200 over 500, which is 2/5, so 60 percent can become work.
+S $e = 1 - \frac{T_c}{T_h} = 1 - \frac{200}{500} = 60\%$
+Z raise its efficiency the most
+F carnotbars :: Efficiency now, and after each of the four changes.
+
+= decay Alpha and beta decay :: 15.13.8B 12.5.4T 12.6.20T
+
+@ 14.10.3T Nuclear physics
+A helium-4 = helium 4 = He-4 = 4He = helium = an alpha particle = alpha particle = helium-4 nucleus = another alpha particle
+- lithium-4 = lithium = lithium 4 = Li-4 = boron = boron-8 :: Take 2 protons away from 4. Which element is left?
+- beryllium-4 = beryllium 4 = Be-4 = beryllium :: The alpha particle also takes 2 protons with it, so the element changes.
+- helium-6 = helium 6 = helium-3 = hydrogen-4 = hydrogen :: Take 4 away from the mass of 8, and 2 away from the 4 protons.
+C Beryllium-8 has 4 protons and 4 neutrons. What is left after 2 and 2 are gone?
+Y An alpha particle is 2 protons and 2 neutrons, just half of beryllium-8. What is left is the same thing again. The nucleus splits into two alpha particles almost as soon as it is made.
+S ${}^{8}_{4}\text{Be} \to\ {}^{4}_{2}\text{He} +\ {}^{4}_{2}\text{He}$
+Z beryllium-8 emits an alpha particle
+F be8split :: Half of the nucleus leaves, and the other half is the same.
+
+@ decay.2T Nuclear physics
+Q Thorium-234 decays by giving off a beta particle, an electron. What isotope is formed?
+A protactinium-234 = protactinium 234 = Pa-234 = 234Pa = Pa 234 = protactinium-234m
+? protactinium = Pa :: That is the element. The question asks for the isotope, with its mass number.
+- radium-230 = radium 230 = Ra-230 = radium = radium-226 :: That is for an alpha particle. A beta particle takes no protons or neutrons away.
+- actinium-234 = actinium 234 = Ac-234 = actinium :: The number of protons goes up. A neutron turns into a proton.
+- thorium-233 = thorium 233 = thorium-235 = uranium-234 = uranium 234 = U-234 :: In beta decay the mass number stays the same, and the atomic number goes up by one.
+C In beta decay a neutron turns into a proton. What does that do to the atomic number, and to the mass number?
+Y One neutron becomes a proton, and an electron leaves. The nucleus now has 91 protons in place of 90, so it is protactinium. It still has 234 protons and neutrons.
+S ${}^{234}_{90}\text{Th} \to\ {}^{234}_{91}\text{Pa} +\ {}^{0}_{-1}\text{e}$
+Z What isotope is formed
+F decaychart th :: A beta decay moves one step to the right, on the same level.
+
+@ decay.3B Nuclear physics
+Q Lead-210 turns into lead-206 in several steps. In one of them, it gives off an alpha particle. How many beta particles are given off along the way?
+N 2 {2*1} w: two u: beta particles = betas = beta = electrons = beta particle
+- 1 {1} :: After one beta decay it is bismuth. Lead has to be reached again.
+- 4 {210-206} :: Beta decay does not change the mass number. The alpha particle takes all four.
+- 0 {0} w: none = zero :: The alpha particle takes 2 protons away. Something has to bring them back.
+- 3 {3} :: Count the steps again. One of them is the alpha particle.
+C The alpha particle takes 4 off the mass and 2 off the protons. How does the nucleus get back to being lead?
+Y The alpha particle accounts for the whole change of mass, 210 to 206. It also takes 2 protons away, but the end is lead again, with 82 protons. Two beta decays add those two protons.
+S $82 + 2(1) - 2 = 82$
+Z turns into lead-206
+F decaychart pb :: Two steps to the right and one down to the left, back to lead.
+
+= floating Buoyancy :: 17.14.13T 17.2.2T
+
+@ 17.15.12B Fluids
+W That is the part that was above the water while it floated.
+X That is the part that was under water while it floated, and also gravity over buoyancy. Turn it over.
+Y The two forces are equal only while it floats. Pushed down, it takes the place of more water.
+C While it floats, two-thirds of the ball are enough to carry it. How much water does it push aside when all of it is under?
+Y Afloat, two-thirds of the ball push aside enough water to hold up its weight. With all of it under water, it pushes aside 3/2 times as much, so the buoyant force is 3/2 of the weight. That is why the ball jumps up when you let go.
+S $\frac{F_b}{F_g} = \frac{V}{\frac{2}{3}V} = \frac{3}{2}$
+Z pushed down until it is completely submerged
+F pushunder :: Afloat the two forces are equal. Pushed under, the water pushes harder.
+
+@ 12.3.5T Fluids
+N 20 {100*(1-800/1000)} u: percent = % also: 1/5 = 0.2
+- 80 {100*800/1000} also: 4/5 = 0.8 :: That is the part under the surface. The question asks for the part above.
+- 25 {100*(1000/800-1)} :: Compare with the density of the fluid, 1000.
+- 200 {1000-800} :: That is the difference of the two densities. Which part of 1000 is it?
+C A floating block sinks in until it has pushed its own weight of fluid aside. Which part of it has to be under?
+Y The block has 80 percent of the density of the fluid. So the fluid that 80 percent of the block pushes aside weighs as much as the whole block. The rest stays above. The mass of the block makes no difference.
+S $\frac{V_{\text{under}}}{V} = \frac{800}{1000} = 80\%, \quad 100\% - 80\% = 20\%$
+Z What percentage of the block
+F floatpart :: 80 percent of the density, 80 percent under the surface.
+
+@ 17.15.12T Fluids
+W In the boat, the anchor made the boat push aside a lot of water. On the bottom, it pushes aside only its own size.
+Y It would stay the same if the anchor floated. Steel sinks.
+Z The boat stays the same. What matters is that steel is denser than water.
+C How much water does the anchor push aside in the boat? How much on the bottom?
+Y In the boat, the anchor makes the boat push aside water that weighs as much as the anchor. On the bottom, it pushes aside only its own volume. Steel is almost 8 times as dense as water, so that is much less, and the level goes down.
+Z happens to the water level in the pool
+F anchorpool :: The water that the anchor pushes aside, in the boat and on the bottom.
+
+= impulse Impulse and momentum :: 15.6.20B 15.8.8B 12.12.9B
+
+@ impulse.1T Momentum
+Q A 0.5-kilogram ball moving at 4 meters per second is caught and stopped in 0.1 seconds. In newtons, what is the magnitude of the average force on the ball?
+N 20 {0.5*4/0.1} u: N = newton = newtons also: -20
+- 2 {0.5*4} :: That is the momentum. Divide it by the time.
+- 0.2 {0.5*4*0.1} :: Divide by the time. A quicker stop needs a larger force.
+- 40 {4/0.1} :: That is the acceleration. Multiply it by the mass.
+- 80 {4/(0.5*0.1)} :: The momentum is mass times speed: 0.5 times 4.
+C How much momentum does the ball lose, and in how much time?
+Y The ball loses all of its momentum, 2 kilogram meters per second, in a tenth of a second. Force is the change in momentum divided by the time.
+S $F = \frac{\Delta p}{\Delta t} = \frac{0.5 \times 4}{0.1} = 20\ \text{N}$
+Z average force on the ball
+F impulsebox catch :: The area is the change in momentum: 20 newtons times 0.1 seconds.
+
+@ impulse.2T Momentum
+Q A 2-kilogram ball hits a wall at 3 meters per second and bounces straight back at 3 meters per second. In kilogram meters per second, what is the magnitude of its change in momentum?
+N 12 {2*(3+3)} u: kg m/s = kg·m/s = kgm/s = kilogram meters per second = N s = newton seconds also: -12
+- 0 {2*(3-3)} w: zero = none :: The speed is the same, but the direction has turned around. Momentum has a direction.
+- 6 {2*3} :: That is only enough to stop the ball. The wall also sends it back.
+- 18 {2*3**2} :: Momentum is mass times velocity, with no square.
+- 9 {0.5*2*3**2} :: That is the kinetic energy in joules.
+C Give one direction a plus sign and the other a minus sign. What is the momentum before and after?
+Y The momentum goes from +6 to -6. The wall first has to stop the ball, which takes 6, and then has to send it back, which takes 6 more.
+S $\Delta p = m(v_2 - v_1) = 2(-3 - 3) = -12\ \text{kg·m/s}$
+Z change in momentum
+F bounceback :: From plus 6 to minus 6: the change is 12.
+
+@ impulse.3B Momentum
+Q In a car crash, an air bag makes the time in which a driver comes to a stop 10 times longer. By what number is the average force on the driver multiplied?
+N 1/10 {1/10} also: one tenth = a tenth
+- 10 {10} :: More time makes the force smaller, not larger.
+- 1/100 {1/10**2} :: There is no square here. Force times time stays the same.
+- 1 {1} :: The change in momentum stays the same. The force does not.
+C The driver has to lose the same momentum with or without the bag. What does more time do to the force?
+Y The driver loses the same momentum either way. Force times time gives that change, so with 10 times the time the force is only a tenth as large.
+S $F\,\Delta t = \Delta p: \quad \frac{F}{10} \times 10\,\Delta t = \Delta p$
+Z average force on the driver
+F impulsebox bag :: The same area: high and short, or low and long.

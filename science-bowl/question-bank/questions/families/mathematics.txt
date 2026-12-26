@@ -1,0 +1,413 @@
+= pigeonhole Being certain :: 12.8.1B 15.3.17T
+
+@ pigeonhole.1T Counting
+Q A drawer holds 10 black socks, 8 brown socks, and 4 white socks. If you take socks out in the dark, how many must you take to be certain of having two socks of the same colour?
+N 4 {3+1} u: socks = sock
+- 2 {2} :: Two socks can have two different colours.
+- 3 {3} :: The worst luck gives one of each colour, and still no pair.
+- 23 {10+8+4+1} :: There are only 22 socks. Any pair will do here, not a pair of one certain colour.
+- 20 {10+8+2} :: That is for a pair of white socks. Here any colour will do.
+C What is the worst luck you can have before you get any pair?
+Y The worst luck is one sock of each colour. That is three socks and no pair. The fourth sock has to match one of them, whatever it is. The numbers of socks make no difference.
+S $3\ \text{colours} + 1 = 4$
+Z two socks of the same colour
+F worstluck pair :: The worst luck: one of each colour. The next sock makes a pair.
+
+@ pigeonhole.2T Counting
+Q How many people must be in a room to be certain that at least two of them were born in the same month?
+N 13 {12+1} u: people = persons = person
+- 12 {12} :: Twelve people could fill the twelve months, one in each.
+- 24 {2*12} :: That is two for every month. The question asks for just one pair, in any month.
+- 366 {366} :: That is close to the number for the same birthday. Here only the month counts.
+- 2 {2} :: Two people can have two different months.
+C What is the worst case: how many people can be there with no month used twice?
+Y At worst the first twelve people take the twelve months, one each. The thirteenth person has to share a month with someone.
+S $12 + 1 = 13$
+Z at least two of them were born in the same month
+F worstluck months :: Twelve months, twelve people. The next one has to share.
+
+@ pigeonhole.3B Counting
+Q A bag contains 5 red marbles, 5 blue marbles, and 5 green marbles. How many must you take out to be certain of having at least one marble of each colour?
+N 11 {5+5+1} u: marbles = marble
+- 3 {3} :: That is the best luck. The question asks when you can be certain.
+- 6 {5+1} :: Six marbles are certain to have two colours. The third one can still be missing.
+- 4 {3+1} :: That is for two marbles of the same colour.
+- 10 {5+5} :: Those ten could be all of the red and all of the blue ones.
+- 15 {15} :: You can be certain before the bag is empty.
+C What is the worst luck: how many can you take and still have one colour missing?
+Y The worst luck is to take all of two colours first. That is 10 marbles, and the third colour is still missing. Only that colour is left in the bag, so the next marble brings it.
+S $5 + 5 + 1 = 11$
+Z at least one marble of each colour
+F worstluck each :: The worst luck: two colours come out first, all of them.
+
+= committees Combinations and permutations :: 16.5.17T 15.3.8T 14.13.22B
+
+@ committees.1T Combinatorics
+Q How many different committees of three people can be chosen from a group of eight people?
+N 56 {8*7*6/6} u: committees = committee = ways also: 8 choose 3 = 8C3
+- 336 {8*7*6} :: That counts every order. The same three people make the same committee in 6 orders.
+- 24 {8*3} :: Multiply the choices: 8, then 7, then 6. Then divide by the orders.
+- 512 {8**3} :: That lets one person be chosen three times.
+- 28 {8*7/2} :: That is for committees of two.
+- 168 {8*7*6/2} :: Three people can stand in 6 orders, not in 2.
+C Count the ways to pick three people one after another. How often do you count the same committee?
+Y You can pick the first person in 8 ways, the second in 7 and the third in 6. Each committee is counted once for every order of its three people, and that is 6 times.
+S $\binom{8}{3} = \frac{8 \times 7 \times 6}{3 \times 2 \times 1} = 56$
+Z committees of three people
+F combislots three :: Choices for each place, divided by the orders of the three.
+
+@ 12.9.11T Combinatorics
+N 30 {6*5} u: permutations = permutation = ways
+- 15 {6*5/2} :: That is for combinations, where the order makes no difference. In a permutation it does.
+- 36 {6*6} :: That is with replacement. Here the first marble stays out, so only five are left.
+- 720 {720} :: That is the number of orders for all six marbles.
+- 11 {6+5} :: The choices multiply: for each first marble there are five second ones.
+C How many choices are there for the first marble, and how many are left for the second?
+Y There are 6 choices for the first marble and 5 for the second. Red and then blue is another permutation than blue and then red, so nothing is divided.
+S $6 \times 5 = 30$
+Z How many different permutations
+F combislots two :: Choices for each place. The order counts, so nothing is divided.
+
+@ committees.3B Combinatorics
+Q A club has 5 juniors and 4 seniors. How many different committees can be made of 2 juniors and 1 senior?
+N 40 {5*4/2*4} u: committees = committee = ways
+- 80 {5*4*4} :: That counts each pair of juniors twice, once in each order.
+- 84 {9*8*7/6} :: That is any three of the nine people. Here the numbers of juniors and seniors are fixed.
+- 14 {10+4} :: Multiply the two. Every pair of juniors can go with every senior.
+- 10 {10} :: Those are the pairs of juniors. Each pair can go with any of the seniors.
+- 20 {5*4} :: That multiplies the juniors and the seniors. First find how many pairs of juniors there are.
+C How many pairs of juniors are there? How many seniors can go with each pair?
+Y Two of five juniors make 10 pairs. Each pair can go with any of the 4 seniors, so the two numbers multiply.
+S $\binom{5}{2} \times \binom{4}{1} = 10 \times 4 = 40$
+Z 2 juniors and 1 senior
+F clubgrid :: Ten pairs of juniors, and four seniors for each of them.
+
+= conditional Conditional probability :: 14.11.5B 15.11.22B
+
+@ 12.13.18B Probability
+N 1/2 {0.3/0.6} u: percent = % also: 0.5 = 50% = 50 = 50 percent = half
+- 3/4 {0.3/0.4} also: 0.75 = 75% :: That is B given A. Divide by the probability of what has already happened.
+- 0.3 {0.3} also: 3/10 = 30% :: That is the probability of both. It is a part of B, so divide by B.
+- 0.24 {0.4*0.6} :: That would be the probability of both if the two had nothing to do with each other.
+- 0.18 {0.3*0.6} :: Divide, do not multiply. B has happened already.
+- 0.4 {0.4} also: 40% :: That is A when nothing is known. Knowing B changes it.
+C B has happened. Which part of B also has A in it?
+Y Only the cases inside B are left, and they have a probability of 0.6. Of those, 0.3 also have A, and that is half.
+S $P(A \mid B) = \frac{P(A\ \text{and}\ B)}{P(B)} = \frac{0.3}{0.6} = 0.5$
+Z given that B has already occurred
+F givenboth :: Look only inside B: 0.3 out of 0.6.
+
+@ conditional.2T Probability
+Q Two fair coins are flipped. If at least one of them came up heads, what is the probability that both of them did?
+N 1/3 {1/3} also: 33% = 33.3% = 0.33 = 0.333
+- 1/4 {1/4} also: 25% = 0.25 :: That is before you know anything. Now two tails can be ruled out.
+- 1/2 {1/2} also: 50% = 0.5 :: That would be right if you knew that the first coin came up heads. Here it could be either one.
+- 3/4 {3/4} also: 75% = 0.75 :: That is the probability of at least one head.
+- 2/3 {2/3} :: That is the probability that just one of them came up heads.
+C Write down the four equally likely results. Which of them are still possible?
+Y The four results are HH, HT, TH and TT. At least one head rules out TT, and three results are left. Only one of them is HH.
+S $P = \frac{P(\text{HH})}{P(\text{at least one H})} = \frac{1/4}{3/4} = \frac{1}{3}$
+Z at least one of them came up heads
+F fourflips :: Three results are left, and one of them is two heads.
+
+@ conditional.3B Probability
+Q A jar contains 2 fair coins and 1 coin with heads on both sides. One coin is taken at random and flipped twice, and it comes up heads both times. What is the probability that it is the two-headed coin?
+N 2/3 {(1/3)/(1/3+2/3/4)} also: 67% = 66.7% = 0.67 = 0.667
+- 1/3 {1/3} also: 33% = 0.33 :: That is before the flips. The two heads tell you something.
+- 1/2 {(1/3)/(1/3+2/3/2)} also: 50% = 0.5 :: That is after one flip. The second head makes the two-headed coin more likely.
+- 1 {1} :: A fair coin can come up heads twice as well.
+- 4/5 {4/5} :: That is for one fair coin. There are two of them in the jar.
+- 1/4 {1/4} :: That is the chance that a fair coin gives two heads.
+C Think of 12 tries. How many of them start with each kind of coin, and how many give two heads?
+Y Take 12 tries, 4 with each coin. The two-headed coin gives two heads in all 4 of its tries. Each fair coin gives them in 1 of its 4, so 2 in all. That is 4 of 6.
+S $P = \frac{\frac{1}{3} \times 1}{\frac{1}{3} \times 1 + \frac{2}{3} \times \frac{1}{4}} = \frac{2}{3}$
+Z it comes up heads both times
+F twelvetries :: Twelve tries, four with each coin. The ones with two heads are coloured.
+
+= rational-roots Rational root theorem :: 14.10.5T 15.14.7T
+
+@ rational-roots.1T Polynomials
+Q Consider the polynomial equation 4x^{3} + 9x − 10 = 0. According to the rational root theorem, which of the following is NOT a possible rational root of this equation?
+P −10 | 1/4 | 4/5 | 5/2
+K Y
+W This one is possible. 10 divides the last number, and 1 divides the first one.
+X This one is possible. 1 divides the last number, and 4 divides the first one.
+Z This one is possible. 5 divides the last number, and 2 divides the first one.
+O the number that is NOT a possible root :: 4/5 is not on the list, because 4 does not divide 10 and 5 does not divide 4.
+C The top has to divide the last number, and the bottom has to divide the first one. Which choice is upside down?
+Y A possible root has a factor of 10 on top and a factor of 4 below. In 4/5 they have changed places: 4 is not a factor of 10, and 5 is not a factor of 4.
+S $\frac{p}{q}: \quad p \mid 10, \quad q \mid 4$
+Z rational root theorem
+F rootlist four :: Every possible root: a factor of 10 over a factor of 4, plus or minus.
+
+@ rational-roots.2T Polynomials
+Q According to the rational root theorem, how many different positive numbers are possible rational roots of the equation 3x^{3} + 5x − 7 = 0?
+N 4 {2*2} u: numbers = roots = number
+- 2 {2} :: Take each factor of 7 over each factor of 3.
+- 8 {2*2*2} :: That counts the negative ones too. The question asks for the positive ones.
+- 3 {3} :: The degree tells you how many roots there are. The theorem lists the ones to try.
+- 1 {1} :: Take each factor of 7 over each factor of 3.
+C Which numbers divide 7, and which divide 3? How many fractions can you make?
+Y The top can be 1 or 7, and the bottom can be 1 or 3. That gives 1, 7, 1/3 and 7/3, all of them different.
+S $\frac{p}{q}: \quad 1, \quad 7, \quad \frac{1}{3}, \quad \frac{7}{3}$
+Z how many different positive numbers are possible rational roots
+F rootlist three :: Every possible root: a factor of 7 over a factor of 3, plus or minus.
+
+@ rational-roots.3B Polynomials
+Q One root of the equation 2x^{3} − 9x^{2} + 7x + 6 = 0 is 2. What are the other two roots?
+M 3 {3} ; -1/2 {-1/2} also: 3 and -0.5 = -0.5 and 3
+- -3 = 1/2 = -3 and 1/2 :: Check the signs. 2x + 1 is zero at -1/2, and x - 3 is zero at 3.
+- 3 and 1/2 = 1/2 and 3 :: Check the sign of the fraction: 2x + 1 is zero at -1/2.
+C Divide by x - 2. What quadratic is left, and how does it factor?
+Y Because 2 is a root, x - 2 is a factor. What is left is a quadratic, and it factors. Both roots are on the list of the rational root theorem: 3 over 1, and 1 over 2 with a minus sign.
+S $\frac{2x^3 - 9x^2 + 7x + 6}{x - 2} = 2x^2 - 5x - 3 = (2x + 1)(x - 3)$
+Z What are the other two roots
+F cubicthree :: The curve crosses the x-axis at each root.
+
+= circles Equations of circles :: 15.6.17B 17.4.2T 12.5.8B
+
+@ circles.1T Conic sections
+Q What is the radius of the circle with equation x^{2} + y^{2} − 6x + 8y = 0?
+N 5 {Math.sqrt(9+16)}
+- 25 {9+16} :: That is the radius squared. Take the square root.
+- 7 {3+4} :: Add the squares, 9 and 16, and then take the root.
+- 10 {2*5} :: That is the diameter.
+- 0 {0} w: zero :: Complete the squares first. That puts a number on the right side.
+C Complete the square for x and for y. What do you add to both sides?
+Y Half of -6 is -3, and half of 8 is 4. Their squares, 9 and 16, are added to both sides, so the radius squared is 25.
+S $(x - 3)^2 + (y + 4)^2 = 9 + 16 = 25 \to r = 5$
+Z What is the radius of the circle
+F circleplot origin :: The centre is at (3, -4), and the circle goes through the origin.
+
+@ circles.2T Conic sections
+Q A circle with its centre at (2, −1) passes through the point (7, 11). What is its radius?
+N 13 {Math.hypot(7-2,11+1)}
+- 169 {5**2+12**2} :: That is the radius squared. Take the square root.
+- 17 {5+12} :: The two steps are at right angles. Use the Pythagorean theorem.
+- 11.2 {Math.hypot(5,10)} round 1 :: Check the step in y: from -1 up to 11 is 12.
+- 26 {2*13} :: That is the diameter.
+C The radius is the distance from the centre to any point of the circle. How far across is it, and how far up?
+Y From the centre to the point it is 5 to the right and 12 up. The radius is the hypotenuse of that right triangle.
+S $r = \sqrt{(7 - 2)^2 + (11 + 1)^2} = \sqrt{25 + 144} = 13$
+Z passes through the point
+F circleplot point :: 5 across and 12 up, so the radius is 13.
+
+@ circles.3B Conic sections
+Q What is the shortest distance from the origin to a point on the circle with equation (x − 6)^{2} + (y − 8)^{2} = 9?
+N 7 {Math.hypot(6,8)-3} u: units = unit
+- 10 {Math.hypot(6,8)} :: That is the distance to the centre. The circle is closer than that.
+- 13 {Math.hypot(6,8)+3} :: That is the farthest point of the circle, on the other side.
+- 1 {Math.hypot(6,8)-9} :: The right side is the radius squared. The radius is 3.
+- 3 {3} :: That is the radius. How far is the centre from the origin?
+C Find the centre and the radius. Then go from the origin straight toward the centre.
+Y The centre is at (6, 8), and that is 10 from the origin. The radius is 3. On the way to the centre you meet the circle 3 before you get there.
+S $\sqrt{6^2 + 8^2} - \sqrt{9} = 10 - 3 = 7$
+Z shortest distance from the origin
+F circleplot near :: Straight toward the centre: 10, less the radius of 3.
+
+= arcs Inscribed angles :: 16.3.6T 15.11.22T
+
+@ 14.8.12T Geometry
+N 230 {360-2*65} u: degrees = degree = °
+- 130 {2*65} :: That is the arc that the angle looks at, from A to C the short way. Arc ABC goes through B.
+- 65 {65} :: The arc is measured from the centre, and it is twice the inscribed angle.
+- 295 {360-65} :: Double the angle first. Then take it away from 360.
+- 50 {180-130} :: The whole circle has 360 degrees.
+C An inscribed angle is half of the arc it looks at. On which side of the circle is arc ABC?
+Y The angle at B looks at the arc from A to C that does not have B on it, and that arc is 130 degrees. Arc ABC is the rest of the circle, the part that goes through B.
+S $360^{\circ} - 2(65^{\circ}) = 230^{\circ}$
+Z degree measure of arc ABC
+F inscribed :: The arc named ABC goes through B.
+
+@ arcs.2T Geometry
+Q Segment AC is a diameter of a circle, and B is another point on the circle. If angle BAC measures 28 degrees, what is the degree measure of angle BCA?
+N 62 {90-28} u: degrees = degree = °
+- 56 {2*28} :: That is the arc BC. The question asks for the angle at C.
+- 152 {180-28} :: One more angle in this triangle is fixed. How large is the angle at B?
+- 28 {28} :: The two angles are equal only if AB and BC are equally long.
+- 90 {90} :: That is the angle at B, across from the diameter.
+- 124 {2*62} :: That is the arc AB. The inscribed angle is half of it.
+C How large is an angle that looks at a whole diameter?
+Y The angle at B looks at half of the circle, 180 degrees, so it is 90 degrees. The three angles of the triangle add up to 180, and 62 are left for C.
+S $180^{\circ} - 90^{\circ} - 28^{\circ} = 62^{\circ}$
+Z Segment AC is a diameter of a circle
+F circleangle half :: Across from a diameter there is always a right angle.
+
+@ arcs.3B Geometry
+Q Quadrilateral ABCD is inscribed in a circle. If angle A measures 75 degrees, what is the degree measure of angle C?
+N 105 {180-75} u: degrees = degree = °
+- 75 {75} :: Opposite angles are equal in a parallelogram. In a circle they add up to something.
+- 285 {360-75} :: The two arcs add up to 360. The angles are half as large.
+- 150 {2*75} :: That is the arc that angle A looks at.
+- 210 {2*105} :: That is the arc that angle C looks at. The angle is half of it.
+- 15 {90-75} :: The two arcs make a whole circle, so the two angles make half of that.
+C Angles A and C look at the same two points, B and D, from opposite sides. What do their arcs add up to?
+Y Angle A looks at the arc from B to D on one side, and angle C looks at the arc on the other side. Together the two arcs are the whole circle, 360 degrees, so the two angles add up to 180.
+S $\angle A + \angle C = \frac{360^{\circ}}{2} = 180^{\circ}, \quad 180^{\circ} - 75^{\circ} = 105^{\circ}$
+Z inscribed in a circle
+F circleangle quad :: The two angles look at the two parts of the circle.
+
+= logs Rules of logarithms :: 12.8.1T 14.9.1B
+
+@ 12.10.20T Logarithms
+N 6 {Math.round(Math.log(64)/Math.log(4))+Math.round(Math.log(125)/Math.log(5))}
+- 41 {64/4+125/5} :: A logarithm is an exponent. It asks: 4 to what power is 64?
+- 9 {3*3} :: The two are added, not multiplied.
+- 5 {5} :: Count again: 4 times 4 times 4 is 64, and 5 times 5 times 5 is 125.
+- 7 {4+3} :: Count again: 4 times 4 times 4 is 64.
+C 4 to what power is 64? And 5 to what power is 125?
+Y A logarithm asks for the exponent. 4 cubed is 64, and 5 cubed is 125, so each one is 3. The bases are different, so the two cannot be put into one logarithm first.
+S $4^3 = 64, \quad 5^3 = 125, \quad 3 + 3 = 6$
+Z log base 4 of 64
+F powertiles :: How often do you multiply by the base?
+
+@ 12.11.14B Logarithms
+N 1.653 {2*0.477+(1-0.301)} round 3
+- 1.176 {0.477+(1-0.301)} round 3 :: That is the logarithm of 15. There is one more factor of 3.
+- 1.255 {0.301+2*0.477} round 3 :: That is the logarithm of 18, 2 times 9. You need 5 times 9.
+- 2.352 {2*0.477*(2-0.301)} round 3 :: The logarithm of a product is a sum, not a product.
+- 0.653 {2*0.477-0.301} round 3 :: That is the logarithm of 9/2. Multiply by 10 to get 45, which adds 1.
+- 0.667 {2*0.477*(1-0.301)} round 3 :: The logarithm of a product is a sum, not a product.
+C Write 45 with 3s and a 5. How do you get log 5 from log 2?
+Y 45 is 90 divided by 2. So its logarithm is that of 9, plus that of 10, minus that of 2. The logarithm of 9 is twice the logarithm of 3.
+S $\log 45 = \log\frac{9 \times 10}{2} = 2(0.477) + 1 - 0.301 = 1.653$
+Z what is log base 10 of 45
+F logsum :: Multiplying numbers adds their logarithms, and dividing takes away.
+
+@ logs.3B Logarithms
+Q What is the value of the product of log base 2 of 3 and log base 3 of 8?
+N 3 {Math.round(Math.log(3)/Math.log(2)*Math.log(8)/Math.log(3))}
+- 24 {3*8} :: That multiplies the two numbers. Change both logarithms to the same base.
+- 8 {8} :: That is one step short: the product is log base 2 of 8.
+- 4 {4} :: 2 to what power is 8?
+- 1 {1} :: That would be right for log base 3 of 2. Here it is log base 3 of 8.
+- 5/2 {5/2} :: Change both of them to one base, such as 10. What cancels?
+C Write each one as a fraction of two logarithms with the same base. What cancels?
+Y With the change of base rule, log 3 is on top in the first fraction and below in the second one. It cancels, and log base 2 of 8 is left. 2 cubed is 8.
+S $\frac{\log 3}{\log 2} \times \frac{\log 8}{\log 3} = \frac{\log 8}{\log 2} = 3$
+Z product of log base 2 of 3 and log base 3 of 8
+F logchain :: From 2 to 3 to 8: two steps that make three factors of 2.
+
+= polyhedra Pyramids, prisms and other solids :: 16.2.17T 14.14.19T
+
+@ 13.17.17T Solids
+N 14 {2*(8-1)} u: edges = edge
+- 16 {2*8} :: One of the 8 vertices is the tip. The base has only 7.
+- 7 {7} :: That is the base alone. Just as many edges go up to the tip.
+- 21 {3*7} :: That is for a prism on a base with 7 sides.
+- 12 {12} :: Take the tip away first. How many vertices does the base have?
+- 8 {8} :: That is the number of vertices, and of faces too.
+C One vertex is the tip. How many are around the base, and how many edges come from each?
+Y Without the tip, 7 vertices are left around the base. The base has 7 edges, and 7 more go up to the tip.
+S $n + 1 = 8 \to n = 7, \quad 2n = 14$
+Z a pyramid has 8 vertices
+F solidtop pyramid :: Seen from above: 7 edges around, and 7 to the tip.
+
+@ 15.11.18T Solids
+N 20 {2-12+30} u: faces = face
+- 18 {30-12} :: Euler's formula has a 2 in it: V - E + F = 2.
+- 40 {12+30-2} :: The edges are taken away: V - E + F = 2.
+- 16 {30-12-2} :: The 2 has the other sign. Solve V - E + F = 2 for F.
+- 12 {12} :: That is a dodecahedron, with 20 vertices. This solid has them the other way around.
+C Which formula joins the vertices, the edges and the faces of a polyhedron?
+Y For every polyhedron without holes, the vertices minus the edges plus the faces make 2. One solid with these numbers is the icosahedron, with 20 triangles.
+S $V - E + F = 2: \quad 12 - 30 + 20 = 2$
+Z has 12 vertices and 30 edges
+F solidtop icosa :: The icosahedron: 12 vertices, 30 edges and 20 faces.
+
+@ polyhedra.3B Solids
+Q A prism has 15 faces. How many vertices does it have?
+N 26 {2*(15-2)} u: vertices = vertex
+- 30 {2*15} :: Two of the faces are the top and the bottom. Only the others go around.
+- 13 {15-2} :: That is one base. The prism has two.
+- 16 {15+1} :: That is one more than the faces. How many of the 15 faces are bases?
+- 39 {3*13} :: That is the number of edges.
+- 28 {2*14} :: That is for a base with 14 sides. How many of the faces are bases?
+C Take away the top and the bottom. How many faces go around, and how many corners does the base have?
+Y Two of the 15 faces are the bases, so 13 go around. The base has 13 corners, and there are two bases.
+S $n + 2 = 15 \to n = 13, \quad 2n = 26$
+Z prism has 15 faces
+F solidtop prism :: A base with 13 corners, twice.
+
+= trig-signs Signs of the trigonometric functions :: 12.10.8B 15.6.12B
+
+@ trig-signs.1T Trigonometry
+Q The terminal side of an angle in standard position passes through the point (−7, 24). What is the cosine of the angle?
+N -7/25 {-7/Math.hypot(7,24)} also: -0.28 = -.28
+- 7/25 {7/25} :: The point is to the left of the y-axis, so x is negative, and so is the cosine.
+- 24/25 {24/25} :: That is the sine, y over r.
+- -24/7 {-24/7} :: That is the tangent, y over x.
+- -7/24 {-7/24} :: Divide by the distance from the origin, not by y.
+- -24/25 {-24/25} :: Cosine is x over r, and x is -7.
+C How far is the point from the origin? Which coordinate goes with the cosine?
+Y The point is 25 from the origin, and the cosine is x over that distance. The point is in the second quadrant, where x is negative and y is positive.
+S $r = \sqrt{(-7)^2 + 24^2} = 25, \quad \cos = \frac{x}{r} = -\frac{7}{25}$
+Z What is the cosine of the angle
+F quadpoint second :: To the left and up: only x is negative.
+
+@ trig-signs.2T Trigonometry
+Q The sine of an angle is 3/5, and its cosine is negative. What is the tangent of the angle?
+N -3/4 {-3/4} also: -0.75 = -.75
+- 3/4 {3/4} :: A positive sine over a negative cosine is negative.
+- -4/3 {-4/3} :: That is upside down. Tangent is sine over cosine.
+- 4/3 {4/3} :: That is upside down. Tangent is sine over cosine.
+- -4/5 {-4/5} :: That is the cosine. One step is left: divide the sine by it.
+- -5/4 {-5/4} :: That is one over the cosine. Tangent is sine over cosine.
+C Find the cosine from the 3-4-5 triangle, with its sign. Then divide.
+Y With a sine of 3/5, the cosine is 4/5 or -4/5, and here it is the negative one. The angle is in the second quadrant. Sine over cosine gives a negative tangent.
+S $\cos = -\frac{4}{5}, \quad \tan = \frac{\sin}{\cos} = \frac{3/5}{-4/5} = -\frac{3}{4}$
+Z its cosine is negative
+F quadpoint sine :: Up 3 and left 4: the tangent is 3 over -4.
+
+@ trig-signs.3B Trigonometry
+Q In which quadrant does the terminal side of an angle lie if its tangent is positive and its cosine is negative?
+N 3 {3} also: III = third = third quadrant = quadrant 3 = quadrant III = 3rd = the third quadrant = Q3
+- 1 {1} also: I = first = first quadrant = quadrant 1 = quadrant I = 1st :: There the tangent is positive, but the cosine is positive too.
+- 2 {2} also: II = second = second quadrant = quadrant 2 = quadrant II = 2nd :: There the cosine is negative, but the sine is positive, so the tangent is negative.
+- 4 {4} also: IV = fourth = fourth quadrant = quadrant 4 = quadrant IV = 4th :: There the cosine is positive.
+C Tangent is sine over cosine. If it is positive and the cosine is negative, what is the sine?
+Y The tangent is positive only when the sine and the cosine have the same sign. The cosine is negative, so the sine is negative too. Left and down is the third quadrant.
+S $\tan = \frac{\sin}{\cos} = \frac{-}{-} = +$
+Z tangent is positive and its cosine is negative
+F quadsigns :: The signs in the four quadrants.
+
+= slant Slant asymptotes :: 17.4.8B 14.13.18B
+
+@ 12.1.14B Asymptotes
+E y = x + 5
+- y=x+7 :: That is the top divided by x alone. The 2 below changes the next step: 7x minus 2x is 5x.
+- y=x :: That is the first step. Go on dividing: 5x over x is 5.
+- y=x+9 :: Check the sign in the division: 7x minus 2x is 5x.
+- x=-2 = y=-2 :: That is the vertical asymptote. The question asks for the slanted one.
+- y=x-5 :: Check the sign: 5x over x is plus 5.
+C Divide the polynomials, and leave out the remainder.
+Y x^2 over x is x. Taking away x times (x + 2) leaves 5x, and 5x over x is 5. The remainder over x + 2 goes to zero far out, so the graph gets as close to the line as you like.
+S $\frac{x^2 + 7x}{x + 2} = x + 5 - \frac{10}{x + 2}$
+Z oblique asymptote
+F slantgraph a :: Far out, the curve hugs the line y = x + 5.
+
+@ 16.4.1B Asymptotes
+E y = 2x - 6
+- y=2x-5 :: That is the top divided by 2x alone. The 1 below changes the next step: -10x minus 2x is -12x.
+- y=2x :: That is the first step. Go on dividing: -12x over 2x is -6.
+- y=2x-4 :: Check the sign in the division: -10x minus 2x is -12x.
+- y=2x+6 :: Check the sign: -12x over 2x is -6.
+- x=-1/2 = y=-1/2 :: That is the vertical asymptote. The question asks for the slanted one.
+C Divide the polynomials, and leave out the remainder.
+Y 4x^2 over 2x is 2x. Taking away 2x times (2x + 1) leaves -12x, and -12x over 2x is -6. The remainder over 2x + 1 goes to zero far out.
+S $\frac{4x^2 - 10x}{2x + 1} = 2x - 6 + \frac{6}{2x + 1}$
+Z slant asymptote
+F slantgraph b :: Far out, the curve hugs the line y = 2x - 6.
+
+@ slant.3B Asymptotes
+Q The graph of which of the following functions has a slant asymptote?
+P (x^{2} + 1)/(x^{2} − 4) | (x + 1)/(x^{2} − 4) | (x^{2} + 1)/(x − 4) | (x − 4)/(x + 1)
+K Y
+W The two powers are the same, so the asymptote is flat: y = 1.
+X The bottom has the higher power, so the asymptote is flat: y = 0.
+Z The two powers are the same, so the asymptote is flat: y = 1.
+C Compare the highest power on the top with the highest power below. What must the difference be?
+Y A slant asymptote needs the top to be just one degree higher than the bottom. Then the division gives a line, here y = x + 4, and a remainder that fades away.
+S $\frac{x^2 + 1}{x - 4} = x + 4 + \frac{17}{x - 4}$
+Z slant asymptote
+F slantgraph c :: One degree more on top: the curve hugs a slanted line.

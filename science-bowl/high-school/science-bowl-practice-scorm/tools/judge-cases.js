@@ -2108,4 +2108,340 @@ module.exports = `
 16.6.4B|m=-2/3, b=-11/3|right
 13.4.3B|slope of 1/3 and y-intercept of -2/3|right
 16.7.15T|smallest 1/6 and largest 10|right
+13.1.21T|competitve inhibition|right
+13.1.21T|noncompetitive|wrong
+13.1.21T|allosteric|wrong
+inhibitors.2T|non competitive|right
+inhibitors.2T|noncompetetive inhibition|right
+inhibitors.2T|competitive|wrong
+14.7.8B|3/16|right
+14.7.8B|3 out of 16|right
+14.7.8B|9/16|wrong
+14.7.8B|1/16|wrong
+dihybrid.2T|1/4|right
+dihybrid.2T|a quarter|right
+dihybrid.2T|25%|right
+dihybrid.2T|9/16|wrong
+dihybrid.3B|1/64|right
+dihybrid.3B|1 in 64|right
+dihybrid.3B|one in sixty four|right
+dihybrid.3B|1 in 16|wrong
+dihybrid.3B|1/16|wrong
+conditional.2T|1 in 3|right
+circles.1T|1 in 5|wrong
+glucose-hormones.2T|beta|right
+glucose-hormones.2T|the beta cells|right
+glucose-hormones.2T|islet beta cells|right
+glucose-hormones.2T|alpha cells|wrong
+glucose-hormones.3B|glucogon|right
+glucose-hormones.3B|insulin|wrong
+glucose-hormones.3B|glycogen|wrong
+glycolysis.1T|3|right
+glycolysis.1T|three|right
+glycolysis.1T|6|wrong
+12.15.10B|acetaldehyde|right
+12.15.10B|acetaldahyde|right
+12.15.10B|ethanal|right
+12.15.10B|ethanol|wrong
+12.15.10B|acetyl coa|wrong
+glycolysis.3B|2|right
+glycolysis.3B|two carbons|right
+16.1.16T|the x chromosome|right
+16.1.16T|y|wrong
+barr.2T|one|right
+barr.2T|2|wrong
+14.11.3T|sympatric|right
+14.11.3T|simpatric|right
+14.11.3T|allopatric|wrong
+16.3.8T|sterility|right
+16.3.8T|hybrid infertility|right
+16.3.8T|hybrid breakdown|wrong
+speciation.3B|temporal isolation|right
+speciation.3B|behavioral|wrong
+13.1.21B|auxin|right
+13.1.21B|cytokinins|wrong
+14.9.8T|ethelyne|right
+14.9.8T|ethene|right
+14.9.8T|ethane|wrong
+plant-hormones.3B|the shaded side|right
+plant-hormones.3B|lit|wrong
+14.8.11T|1|right
+14.8.11T|one|right
+14.8.11T|3|wrong
+14.12.12T|mesoderm|right
+14.12.12T|endoderm|wrong
+germ-layers.2T|ectoderm|right
+germ-layers.2T|mesoderm|wrong
+replication.2T|lagging strand|right
+replication.2T|leading strand|wrong
+replication.3B|primase|right
+replication.3B|ligase|wrong
+replication.3B|helicase|wrong
+common-ion.1T|decreases|right
+common-ion.1T|goes down|right
+common-ion.1T|it goes down|right
+common-ion.1T|increase|wrong
+common-ion.1T|stay the same|wrong
+common-ion.2T|less soluble|right
+common-ion.2T|less|right
+common-ion.2T|more|wrong
+salts.1T|acidic|right
+salts.1T|acid|right
+salts.1T|basic|wrong
+salts.1T|neutral|wrong
+le-chatelier.1T|toward ammonia|right
+le-chatelier.1T|to the right|right
+le-chatelier.1T|to the ammonia side|right
+le-chatelier.1T|toward the reactants|wrong
+15.12.18T|2|right
+15.12.18T|double|right
+15.12.18T|4|wrong
+12.13.17B|15 seconds|right
+12.13.17B|20 s|wrong
+15.6.2T|gay lussacs law|right
+15.6.2T|charles law|wrong
+15.6.2T|amontons law|right
+gas-laws.3B|177|right
+gas-laws.3B|177 celsius|right
+gas-laws.3B|450 K|wrong
+gas-laws.3B|40.5|wrong
+15.2.22B|2.9 grams|right
+14.9.21B|80|right
+14.9.21B|80 atm|right
+16.9.16T|trigonal planer|right
+16.9.16T|trigonal pyramidal|wrong
+16.9.16T|bent|wrong
+12.12.4T|trigonal bipyrimidal|right
+12.12.4T|octahedral|wrong
+shapes.3B|t shape|right
+shapes.3B|trigonal planar|wrong
+shapes.3B|trigonal bipyramidal|wrong
+12.2.17T|sp3|right
+12.2.17T|sp^3|right
+12.2.17T|sp2|wrong
+hybridization.2T|sp|right
+hybridization.2T|sp2|wrong
+hybridization.3B|2|right
+hybridization.3B|3|wrong
+15.5.11B|+, +|right
+15.5.11B|+ and +|right
+15.5.11B|positive positive|right
+15.5.11B|both +|right
+15.5.11B|- and -|wrong
+15.5.11B|+, -|wrong
+15.5.11B|negative, positive|wrong
+17.8.14B|-22|right
+17.8.14B|22|wrong
+gravity.1T|1/2|right
+gravity.1T|half|right
+gravity.1T|1/4|wrong
+gravity.2T|50%|right
+gravity.2T|50|right
+gravity.2T|200|wrong
+14.8.20B|1.9|right
+15.6.7B|2|right
+15.6.7B|2 microfarads|right
+15.6.7B|9|wrong
+capacitors.3B|40|right
+capacitors.3B|80|wrong
+12.9.14T|3/2|right
+12.9.14T|1.5 ohms|right
+12.9.14T|8|wrong
+resistors.3B|6 amps|right
+resistors.3B|4|wrong
+oscillators.2T|4|right
+oscillators.2T|8|wrong
+oscillators.3B|the block|right
+oscillators.3B|the spring|right
+oscillators.3B|pendulum|wrong
+photoelectric.2T|stays the same|right
+photoelectric.2T|no change|right
+photoelectric.2T|increases|wrong
+photoelectric.3B|1.5 eV|right
+photoelectric.3B|5.5|wrong
+standing-waves.1T|5|right
+standing-waves.1T|4|wrong
+standing-waves.2T|1 m|right
+standing-waves.2T|0.5|wrong
+standing-waves.3B|300|right
+standing-waves.3B|200|wrong
+12.5.13T|7/8|right
+12.5.13T|87.5%|right
+12.5.13T|1/8|wrong
+engines.2T|40%|right
+engines.2T|60|wrong
+14.10.3T|helium-4|right
+14.10.3T|he-4|right
+14.10.3T|lithium-4|wrong
+decay.2T|protactinium 234|right
+decay.2T|pa-234|right
+decay.2T|protactinium|form
+decay.2T|thorium-230|wrong
+decay.2T|uranium-234|wrong
+decay.3B|2|right
+decay.3B|1|wrong
+12.3.5T|20%|right
+12.3.5T|80|wrong
+impulse.1T|20 newtons|right
+impulse.1T|2|wrong
+impulse.2T|12|right
+impulse.2T|0|wrong
+impulse.3B|1/10|right
+impulse.3B|0.1|right
+impulse.3B|10|wrong
+pigeonhole.1T|4|right
+pigeonhole.1T|3|wrong
+pigeonhole.2T|13 people|right
+pigeonhole.2T|24|wrong
+pigeonhole.3B|11|right
+pigeonhole.3B|3|wrong
+committees.1T|56|right
+committees.1T|336|wrong
+12.9.11T|30|right
+12.9.11T|15|wrong
+committees.3B|40|right
+12.13.18B|1/2|right
+12.13.18B|0.5|right
+12.13.18B|3/4|wrong
+conditional.2T|1/3|right
+conditional.2T|1/2|wrong
+conditional.3B|2/3|right
+conditional.3B|1/3|wrong
+rational-roots.2T|4|right
+rational-roots.2T|8|wrong
+rational-roots.3B|3 and -1/2|right
+rational-roots.3B|-1/2, 3|right
+rational-roots.3B|3, 1/2|wrong
+rational-roots.3B|x = 3, x = -1/2|right
+circles.1T|5|right
+circles.1T|25|wrong
+circles.2T|13|right
+circles.3B|7|right
+circles.3B|10|wrong
+14.8.12T|230|right
+14.8.12T|230 degrees|right
+14.8.12T|130|wrong
+arcs.2T|62|right
+arcs.3B|105|right
+arcs.3B|75|wrong
+12.10.20T|6|right
+12.11.14B|1.653|right
+logs.3B|3|right
+13.17.17T|14|right
+15.11.18T|20|right
+polyhedra.3B|26|right
+polyhedra.3B|13|wrong
+trig-signs.1T|-7/25|right
+trig-signs.1T|7/25|wrong
+trig-signs.2T|-3/4|right
+trig-signs.2T|3/4|wrong
+trig-signs.2T|-0.75|right
+trig-signs.3B|3|right
+trig-signs.3B|III|right
+trig-signs.3B|third|right
+trig-signs.3B|2|wrong
+12.1.14B|y=x+5|right
+12.1.14B|x + 5|right
+12.1.14B|x = -2|wrong
+16.4.1B|y = 2x-6|right
+16.4.1B|x = -0.5|wrong
+15.16.10T|a white dwarf|right
+15.16.10T|neutron star|wrong
+star-deaths.2T|white dwarf|right
+star-deaths.2T|black hole|wrong
+star-deaths.3B|neutron star|right
+star-deaths.3B|white dwarf|wrong
+16.1.18T|first quarter|right
+16.1.18T|1st quarter|right
+16.1.18T|third quarter|wrong
+moon-phases.3B|last quarter|right
+moon-phases.3B|third quarter|right
+moon-phases.3B|full moon|wrong
+12.5.9T|neap tide|right
+12.5.9T|spring tide|wrong
+tides.3B|spring|right
+tides.3B|neap|wrong
+faults.1T|strike slip|right
+faults.1T|normal|wrong
+faults.2T|reverse|right
+faults.2T|normal|wrong
+parallax.1T|0.05|right
+parallax.1T|1/20|right
+parallax.1T|20|wrong
+parallax.2T|3|right
+parallax.3B|33|right
+parallax.3B|10|wrong
+starlight.1T|the blue one|right
+starlight.1T|red|wrong
+starlight.2T|250 nm|right
+starlight.2T|1000|wrong
+starlight.3B|9|right
+starlight.3B|3|wrong
+igneous.2T|gabbro|right
+igneous.2T|gabro|right
+igneous.2T|basalt|wrong
+igneous.3B|more|right
+igneous.3B|less viscous|wrong
+strata.1T|younger|right
+strata.1T|older|wrong
+strata.2T|the pebbles|right
+strata.2T|granite|right
+strata.2T|the conglomerate|wrong
+13.5.9B|square root of 2|right
+13.5.9B|sqrt 2|right
+13.5.9B|2|wrong
+13.5.9B|1.41|form
+telescopes.2T|1/3|right
+telescopes.2T|3|wrong
+seismic.2T|liquid|right
+seismic.2T|it's liquid|right
+seismic.2T|solid|wrong
+liquid-crystals.1T|nematic|right
+liquid-crystals.1T|smectic|wrong
+liquid-crystals.2T|cholesteric|right
+liquid-crystals.2T|cholesterik|right
+liquid-crystals.2T|nematic|form
+liquid-crystals.3B|isotropic|right
+liquid-crystals.3B|anisotropic|wrong
+superconductors.1T|0|right
+superconductors.1T|zero|right
+superconductors.1T|none|right
+reactors.1T|in|right
+reactors.1T|further in|right
+reactors.1T|pushed farther into the core|right
+reactors.1T|out|wrong
+reactors.3B|critical|right
+reactors.3B|supercritical|wrong
+reactors.3B|subcritical|wrong
+15.2.5T|nuclear fusion|right
+15.2.5T|fission|wrong
+fusion.2T|a neutron|right
+fusion.2T|proton|wrong
+batteries.1T|oxidation|right
+batteries.1T|reduction|wrong
+15.3.18B|graphite|right
+15.3.18B|lithium|wrong
+batteries.3B|cathode|right
+batteries.3B|to the cathode|right
+batteries.3B|anode|wrong
+doping.2T|electrons|right
+doping.2T|holes|wrong
+doping.3B|p|right
+doping.3B|p type|right
+doping.3B|n-type|wrong
+quarks.1T|proton|right
+quarks.1T|neutron|wrong
+quarks.2T|2|right
+quarks.2T|3|wrong
+quarks.3B|1|right
+quarks.3B|+1|right
+quarks.3B|0|wrong
+fuel-cells.2T|anode|right
+fuel-cells.2T|cathode|wrong
+13.3.1B|o2|right
+13.3.1B|carbon dioxide|wrong
+light-reactions.2T|atp|right
+light-reactions.2T|adp|wrong
+light-reactions.3B|no|right
+light-reactions.3B|yes|wrong
 `.trim().split('\n').map((l) => l.split('|'));

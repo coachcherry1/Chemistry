@@ -79,7 +79,7 @@ for checking each AP activity against how the exam asks; it is not an activity a
 
 | Folder | Activity |
 | --- | --- |
-| `science-bowl/high-school/science-bowl-practice-scorm/` | Science Bowl practice: pick a category, a clock (none, extra time, regional rules) and how to hear it, then answer toss-ups and bonuses read aloud; typed short answers judged like a moderator; feedback on the answer given, a clue, a second try, why and a picture; missed questions come back (sets of 10 or 20 from 1,200 DOE questions, 2018 to 2022) |
+| `science-bowl/high-school/science-bowl-practice-scorm/` | Science Bowl practice: pick a category, a clock (none, extra time, regional rules) and how to hear it, then answer toss-ups and bonuses read aloud; typed short answers judged like a moderator; feedback on the answer given, a clue, a second try, why and a picture; missed questions come back, on 60 ideas as a different question; a buzzer report with toss-ups and bonuses apart (sets of 10 or 20 from 1,200 DOE questions, 2018 to 2022, and 180 variations) |
 
 **Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, the addition-reactions packages, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages, the AP midterm review, AP electron configurations, NMR and IR + NMR contains em
 dashes (the Lewis, resonance and drawing-tool validators allow them). The mass spec, naming, acids and ionization energy packages still load a browser save inside an LMS when
@@ -293,7 +293,7 @@ index's AP Chemistry tab. Long questions start at difficulty 4, short ones at 3.
 source PDFs, their raw text, `frq-text/` (clean hand-checked wording of every question), two multiple-choice practice exams (60 questions each, no keys) and `REFERENCE.md`, which is where to look when
 writing new AP questions. These are College Board materials, published as released.
 
-## Science Bowl (`science-bowl/`; package zip v6, SCHEMA 1; 1,200 questions)
+## Science Bowl (`science-bowl/`; package zip v7, SCHEMA 1; 1,200 questions and 180 variations)
 
 - **Folder for Science Bowl only** (the teacher). `PLAN.md` is the approved plan with the teacher's answers at its top: DOE sample questions of 2018 to 2022
   only, in batches of 300 (25 toss-up and bonus pairs per category; four are built, 100 pairs per category) as the teacher asks for them, the student decides a close call (marked "own call"),
@@ -306,14 +306,22 @@ writing new AP questions. These are College Board materials, published as releas
   they are listed in the bank's README. Numbers, right and wrong, are computed in the source, never typed.
 - **No picture with a question,** unlike the house rule: a round has none and it could give the answer away. It comes with the explanation, drawn in `figs-*.js` from the numbers beside it.
 - **Rules followed:** the 2027 National Science Bowl rules (5 s and 20 s after the reading, the call at 5 s, only the first answer counts, exact and simplest form, units optional but right if given).
-- **Judge (`judge.js`):** right, wrong (with its line), close (own call), or right in the wrong form (asked again, not counted). `tools/judge-cases.js` holds 2,106 typed answers with their verdicts: add one for every misjudged answer a student reports.
+- **No retyping after the answer is shown (zip v7, the teacher):** with the answer or its explanation in view it was copying, not retrieval. The test is the question's return, and **every miss returns** (v6 dropped the last of an
+  odd number): the validator proves it for 1 to 20 misses, and what the results promise is computed (`Sched.coming`), never estimated.
+- **Rule 5-3 (zip v7, the teacher):** after a buzz on a toss-up, `recog` (1.2 s), then `begin` (2 s, or 4 with extra time: say it, tap "I am answering"), then typing with no limit; not beginning is a stall and wrong. A bonus is begun by
+  tapping Answer inside its own clock. Never put a clock on typing.
+- **Buzzer report (zip v7):** toss-ups and bonuses are never averaged together (`NONE` in `sched.js` lists what is counted); a wrong interruption costs 4 points and a chance at 14 more.
+- **Families (zip v7, the teacher answered "smectic" from the opening words):** `question-bank/questions/families/*.txt`, 60 families of 3 variations (63 unused DOE questions, 117 written here, marked "Variation"). A missed question of a family
+  returns as another question on the idea, never one already used while one is left. A question without a family returns in its own words, and right before its deciding words does not count (`Q.memory`). The families hold 143 of the 1,200
+  questions, about 4 in 10 returns at first: say that, never "most". Sets draw from the families first. The teacher copy is `review-copy/Science Bowl Question Families - Teacher Copy`.
+- **Judge (`judge.js`):** right, wrong (with its line), close (own call), or right in the wrong form (asked again, not counted). `tools/judge-cases.js` holds 2,442 typed answers with their verdicts: add one for every misjudged answer a student reports.
 - **Voice:** the browser's `speechSynthesis`; every word that would be misread has a spoken form (`text.js`, `node build/build.js --say`). No microphone. There is no voice in a cloud session, so the sound is checked by the teacher.
   It works on the teacher's phone (Dec 2026), but **not with the ringer off** (an iPhone's silent mode silences it), so the opening screen says so on a touch screen. `voice.js` is proven on a real phone: do not change how it starts without a real one to test on.
 - **The choices come one at a time** (zip v2, the teacher), box and letter too, each when its first word is read (`tell()` and `reveal_words()` in `app.js`), with every clock and way of hearing it. After an early buzz all are shown, to be chosen.
   In Learn, covered choices are not read until they are uncovered, and **Show it all now** skips the wait. The walkthrough's `coming` student checks it.
 - **Questions that ask for the odd one out** (zip v6, the teacher found the feedback contradictory): a check on a false statement and a strike through a true one need words. Each has an `O` line in the source (what is asked for ::
   why the right choice is it), shown above the choices and under the right one once an answer is in; its true statements begin "True, so this is not the one." and are not struck through. The validator and `tools/layout.js` check it.
-- **Saves:** the questions waiting for review are packed one character each (`packRev` in `sched.js`), at most about 2,300 of 4,096 characters for all 1,200; saves of zips v1 to v5 still open (the validator checks both).
+- **Saves:** the questions waiting for review are packed one character each (`packRev` in `sched.js`), the whole save at most about 3,400 of 4,096 characters with all 1,200 waiting; saves of zips v1 to v6 still open (the validator checks both).
   `serials.json` numbers never change.
 - **Pictures:** `Figs` names are shared by all categories; a picture used by two questions with different points takes an argument (`F eras trilobites :: ...`). On a fixed light fill (rock, water, ice) use fixed colours, not `c1`, or dark mode hides them;
   on the page itself never use a fixed dark colour, and never name in a caption a colour that changes in dark mode.

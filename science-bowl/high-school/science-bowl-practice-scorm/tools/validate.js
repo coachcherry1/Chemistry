@@ -3,13 +3,17 @@
  * - house rules: no em dashes, relative paths, a manifest that lists every file, SCORM identifiers and a save key of its own
  * - the questions: data.js is what the bank builds; 100 toss-up and bonus pairs in each of the six categories, 2018 to 2022;
  *   the wording is the Department of Energy's, letter for letter, apart from the repairs in question-bank/build/fixes.js
+ * - the families: 10 in each category with 3 variations each; a variation written here is marked as such and is not the wording
+ *   of any question of the Department of Energy
  * - the feedback: a line for every wrong choice and for every item of a list, a clue that does not give the answer away, a
  *   reason, a buzz phrase, a picture that exists with a caption; nothing read aloud holds markup or a sign that a voice drops
  * - the judge: every accepted form is right, every expected wrong answer gets its own line, the official answers pass, real
- *   words that look like an answer do not, 1,200 answers typed by hand get the verdict they should, and typing errors pass
+ *   words that look like an answer do not, 2,442 answers typed by hand get the verdict they should, and typing errors pass
  * - the sets: 300 simulated students: no question twice before a category is used up, no neighbours of one topic, missed
  *   questions back in the set, in the next one and after three more, at most half a set of reviews, the save under 4000
- *   characters and the same after it is read back
+ *   characters and the same after it is read back; no variation twice while a family has one that was not asked
+ * - the promise of the results screen: from 1 to 10 missed questions, sets of 10 and 20, one category and all six: every one
+ *   comes back in the set that was named for it. And a question that was remembered, not worked out, stays on the list
  */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..'), SRC = path.join(ROOT, 'src'), BANK = path.join(ROOT, '..', '..', 'question-bank'), REPO = path.join(ROOT, '..', '..', '..');
@@ -37,7 +41,7 @@ const built = B.files();
 if (read(path.join(SRC, 'js', 'data.js')) !== built.js) fail('data.js is not what the bank builds: run node build/build.js in question-bank/');
 if (read(path.join(BANK, 'questions.json')) !== built.bank) fail('questions.json is not what the bank builds');
 JSON.parse(built.bank).forEach((q) => {
-  if (q.id !== q.set + '.' + q.round + '.' + q.number + (q.type === 'toss-up' ? 'T' : 'B')) fail(q.id + ' has the wrong set, round or number in questions.json');
+  if (q.variation !== 'written' && q.id !== q.set + '.' + q.round + '.' + q.number + (q.type === 'toss-up' ? 'T' : 'B')) fail(q.id + ' has the wrong set, round or number in questions.json');
   if (q.figure && !fs.existsSync(path.join(BANK, 'images', q.figure + '.png'))) fail(q.id + ' has no picture file: run node build/images.js in question-bank/');
 });
 if (read(path.join(BANK, 'build', 'serials.json')) !== built.serials) fail('serials.json is not what the bank builds');
@@ -45,9 +49,10 @@ if (read(path.join(BANK, 'build', 'serials.json')) !== built.serials) fail('seri
 /* ------------------------------------------------------------------------------------------------- questions */
 const strip = (h) => (typeof h === 'string' ? h : h[0]).replace(/<sup>/g, '^').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/’/g, "'").replace(/[“”]/g, '"');
 const bare = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\[[^\]]*\](?=[ ,.;:?!)-]|$)/g, (m) => (/^\[(?:[A-Z][a-z]?|[A-Z][a-z])\]$|[A-Z][a-z]?\(/.test(m) ? m : '')).replace(/[^A-Za-z0-9+=√π×½<>%°]/g, '').toLowerCase();
-const seen = {};
+const seen = {}, DOE = new Map(Object.keys(B.RAW).map((k) => [bare(B.RAW[k].q), k]));
 DATA.items.forEach((it) => {
   if (seen[it.id]) fail(it.id + ' is there twice'); seen[it.id] = it;
+  if (it.va === 2) { const k = DOE.get(bare(it.w.map(strip).join(' '))); if (k) fail(it.id + ' is said to be written here, but it is the question ' + k); return; }
   const r = B.RAW[it.id];
   if (!r) { fail(it.id + ' is not a question of the Department of Energy sets'); return; }
   if (it.yr < 2018 || it.yr > 2022 || it.yr !== r.year) fail(it.id + ': year ' + it.yr);
@@ -58,7 +63,18 @@ DATA.items.forEach((it) => {
   const got = it.w.map(strip).join(' ') + ' ' + (it.o || []).map((o) => o.map(strip).join(' ')).join(' ');
   if (bare(want) !== bare(got)) fail(it.id + ': the wording differs from the official one\n    ' + bare(want) + '\n    ' + bare(got));
 });
-DATA.cats.forEach(([c, name]) => { const l = DATA.items.filter((i) => i.cat === c), T = l.filter((i) => /T$/.test(i.id)); if (l.length !== 200 || T.length !== 100 || T.some((t) => !seen[t.id.replace(/T$/, 'B')])) fail(name + ': not 100 pairs (' + l.length + ' questions)'); });
+DATA.cats.forEach(([c, name]) => { const l = DATA.items.filter((i) => i.cat === c && !i.va), T = l.filter((i) => /T$/.test(i.id)); if (l.length !== 200 || T.length !== 100 || T.some((t) => !seen[t.id.replace(/T$/, 'B')])) fail(name + ': not 100 pairs (' + l.length + ' questions)'); });
+
+/* ------------------------------------------------------------------------------------------------- families */
+built.fams.forEach((f) => {
+  const all = DATA.items.filter((i) => i.g === f.id), va = all.filter((i) => i.va), of = all.filter((i) => !i.va);
+  if (va.length !== 3) fail('family ' + f.id + ': ' + va.length + ' variations'); if (!of.length) fail('family ' + f.id + ': no question of its own');
+  if (new Set(all.map((i) => i.cat)).size !== 1) fail('family ' + f.id + ': two categories');
+  if (new Set(all.map((i) => i.w.map(strip).join(' '))).size !== all.length) fail('family ' + f.id + ': two questions with the same words');
+  if (va.some((i) => i.id !== (i.va === 2 ? f.id + i.id.slice(f.id.length) : i.id) || !/[TB]$/.test(i.id))) fail('family ' + f.id + ': a name');
+  if (va.some((i) => i.va === 1 && DATA.items.some((x) => !x.va && x.id === i.id))) fail('family ' + f.id + ': a variation is also in the sets');
+});
+DATA.cats.forEach(([c, name]) => { const n = built.fams.filter((f) => DATA.items.some((i) => i.g === f.id && i.cat === c)).length; if (n !== 10) fail(name + ': ' + n + ' families'); });
 
 /* -------------------------------------------------------------------------------------------------- feedback */
 const BANNED = [/spontaneous/i, /Graham/, /van der Waals/i, /diagonal rule/i, /6\.022/, /\bobviously\b|\bsimply\b|\bof course\b|\bjust remember\b/i, /[\u2014]/, /  /, /\?\?|!!/, /\bincorrect\b/i];
@@ -114,6 +130,7 @@ sa.forEach((it) => {
   (j.near || []).forEach((e) => e.w.forEach((x) => verdict(it, x, ['close'], e.fb)));
   (j.ask || []).forEach((e) => e.w.forEach((x) => verdict(it, x, ['form'], e.fb)));
   if (j.t === 'w' && j.ok[0].split(' ').length === 1) (j.nt || []).forEach((w) => { checks++; const r = Judge.check(it, w); if (r.v === 'right') fail(it.id + ': the real word "' + w + '" passes for ' + j.ok[0]); });
+  if (it.va === 2) return;
   /* the official answer as it is printed */
   const off = B.RAW[it.id].a.replace(/’/g, "'").replace(/\s*\[(?:[^\]]*[a-z]-[^\]]*|must [^\]]*|two)\]/gi, ''), main = off.replace(/\}\(/, '} (').replace(/ \(I\) /, '(I) ').replace(/(?:^|\s+)\((?!II\)|[–-]?\d+, ).*$/, '');
   if (!/IN ANY ORDER|RADIUS|SINE/.test(off)) verdict(it, main, ['right']);
@@ -129,38 +146,47 @@ const typed = sum.right + sum.close + sum.wrong + sum.form;
 if ((sum.right + sum.close) / typed < 0.98 || sum.right / typed < 0.85) fail('typing errors in a long answer: ' + JSON.stringify(sum));
 
 /* ------------------------------------------------------------------------------------------------------ sets */
-let longest = 0, sets = 0, close = 0, pairsBroken = 0;
+let longest = 0, sets = 0, close = 0, pairsBroken = 0, reviews = 0, sameWords = 0;
 for (let s = 1; s <= 300; s++) {
   const rand = UI.rng(s), S = Sched.blank(), skill = 0.2 + 0.7 * rand(), all = Sched.CATS;
   const cats = s % 3 === 0 ? all.slice() : UI.shuffle(all, rand).slice(0, 1 + Math.floor(rand() * 3)), opt = { cats, clock: s % 2 ? 'learn' : 'regional', hear: 'both', len: s % 4 ? 10 : 20 };
   S.opt = Object.assign(S.opt, opt);
-  const asked = {}, missedAt = {};
+  const asked = {}, missedAt = {}, met = {}; let promise = null;
+  /* a missed question with a family comes as a variation, and as one that was not asked yet while there is one */
+  const variant = (at, q) => { const p = Sched.BY[q[2]], it = Sched.BY[q[0]]; if (!p.g) { if (q[0] !== q[2]) fail(at + it.id + ' stands for ' + p.id); return; } /* four of one family in one set: there are only three variations */
+    if (q[0] === q[2] && DATA.items.every((x) => x.g !== p.g || !x.va || S.cur.seq.some((y) => y[0] === x.n))) return;
+    if (it.g !== p.g || !it.va) fail(at + it.id + ' is no variation of ' + p.id); if (met[q[0]] && DATA.items.some((x) => x.g === p.g && x.va && !met[x.n] && !S.cur.seq.some((y) => y[0] === x.n))) fail(at + it.id + ' was asked before, and its family has one that was not'); };
   for (let k = 0; k < 14; k++) {
     S.cur = Sched.build(S, opt, rand); const C = S.cur, again = C.again; delete C.again; sets++;
     const at = 's' + s + ' set ' + (k + 1) + ': ', first = C.seq.slice(), counted = first.length;
-    if (counted !== opt.len) fail(at + counted + ' questions');
+    const odd = first.filter((q) => q[1] === 1).length % 2;
+    if (counted !== opt.len + odd) fail(at + counted + ' questions');
     if (new Set(first.map((q) => q[0])).size !== counted) fail(at + 'a question twice');
     if (first.filter((q) => q[1] === 1).length > opt.len / 2) fail(at + 'more than half is review');
+    if (first.some((q) => q[1] === 0 && (q[2] !== q[0] || Sched.BY[q[0]].va))) fail(at + 'a variation is asked as a new question');
+    const told = promise; if (told && first.filter((q) => q[1] === 1).length !== told.now) fail(at + first.filter((q) => q[1] === 1).length + ' reviews, and ' + told.now + ' were announced');
     first.forEach((q, i) => {
       const it = Sched.BY[q[0]];
       if (!cats.includes(it.cat)) fail(at + 'a question of another category');
       if (q[1] === 0 && asked[q[0]] && !again.includes(it.cat)) fail(at + it.id + ' came back as new although the category is not used up');
-      if (q[1] === 1 && !(missedAt[q[0]] < k)) fail(at + it.id + ' is reviewed but was never missed');
+      if (q[1] === 1 && !(missedAt[q[2]] < k)) fail(at + Sched.BY[q[2]].id + ' is reviewed but was never missed');
+      if (q[1] === 1) { variant(at, q); reviews++; if (met[q[0]]) sameWords++; }
       const last = i && Sched.BY[first[i - 1][0]];
       /* a toss-up and its own bonus stay together, whatever they are about */
-      if (last && it.t === last.t && last.id.slice(0, -1) !== it.id.slice(0, -1)) close++;
+      if (last && it.t === last.t && !(q[1] === 0 && last.id.slice(0, -1) === it.id.slice(0, -1))) close++;
       if (/T$/.test(it.id) && q[1] === 0 && (!first[i + 1] || Sched.BY[first[i + 1][0]].id !== it.id.replace(/T$/, 'B'))) pairsBroken++;
     });
     again.forEach((c) => Object.keys(asked).forEach((x) => { if (Sched.BY[x].cat === c) delete asked[x]; }));
     let guard = 0;
     while (C.i < C.seq.length && guard++ < 99) {
       const q = C.seq[C.i], right = rand() < skill, v = right ? 'right' : ['wrong', 'wrong', 'time', 'pass'][Math.floor(rand() * 4)];
-      Sched.record(S, { v, own: 0, b: opt.clock === 'learn' ? null : rand() < 0.3 ? -1 : Math.round(rand() * 50) / 10 });
+      Sched.record(S, { v, own: 0, b: opt.clock === 'learn' ? null : rand() < 0.3 ? -1 - Math.floor(rand() * 3) : Math.round(rand() * 50) / 10, stall: v === 'wrong' && rand() < 0.2 ? 1 : 0 });
+      met[q[0]] = 1;
       if (q[1] === 0) asked[q[0]] = 1;
       if (!right && q[1] !== 2) {
-        missedAt[q[0]] = k; const here = C.i;
-        if (Sched.comeBack(C)) { const back = C.seq.findIndex((x, i) => i > here && x[0] === q[0]); if (C.seq[back][1] !== 2 || back - here < 3) fail(at + 'a missed question comes back after ' + (back - here)); }
-        if (S.rev[q[0]][1] !== S.sets + 2) fail(at + 'a missed question is not due in the next set');
+        missedAt[q[2]] = k; const here = C.i;
+        if (Sched.comeBack(S, rand)) { const back = C.seq.findIndex((x, i) => i > here && x[2] === q[2]); if (C.seq[back][1] !== 2 || back - here < 3) fail(at + 'a missed question comes back after ' + (back - here)); variant(at, C.seq[back]); }
+        if (S.rev[q[2]][1] !== S.sets + 2) fail(at + 'a missed question is not due in the next set');
       }
       const text = JSON.stringify(Sched.pack(S)); longest = Math.max(longest, text.length);
       if (JSON.stringify(Sched.pack(Sched.unpack(JSON.parse(text)))) !== text) fail(at + 'the save changes when it is read back');
@@ -169,13 +195,46 @@ for (let s = 1; s <= 300; s++) {
     if (C.seq.filter((q) => q[1] !== 2).length !== counted) fail(at + 'the number of counted questions changed');
     const right = C.seq.filter((q, i) => q[1] !== 2 && C.res[i].v === 'right').length, f = Sched.finish(S);
     if (!f.full || f.pct !== Math.round(100 * right / counted) || S.best < f.pct) fail(at + 'the score ' + f.pct);
+    promise = Sched.coming(S, cats, opt.len);
   }
 }
 if (longest > 4000) fail('the save is up to ' + longest + ' characters');
 if (close > sets * 0.005) fail(close + ' neighbours of one topic in ' + sets + ' sets');
 if (pairsBroken) fail(pairsBroken + ' new toss-ups without their bonus next');
+/* every missed question comes back, and in the set that the results screen names */
+let returned = 0;
+for (const len of CONFIG.lengths) for (const cats of [['chem'], Sched.CATS]) for (let miss = 1; miss <= len; miss++) {
+  const rand = UI.rng(100 * len + miss), S = Sched.blank(), opt = Object.assign(S.opt, { cats: cats.slice(), clock: 'regional', hear: 'both', len });
+  const at = miss + ' missed of ' + len + ' (' + cats.length + '): ', set = (right) => { S.cur = Sched.build(S, opt, rand); delete S.cur.again; const C = S.cur, had = C.seq.filter((q) => q[1] === 1).map((q) => q[2]); let n = 0; for (; C.i < C.seq.length; C.i++) { const q = C.seq[C.i], ok = q[1] === 2 || right(n++); Sched.record(S, { v: ok ? 'right' : 'wrong', own: 0, b: 1 }); if (!ok) Sched.comeBack(S, rand); } Sched.finish(S); return had; };
+  set((n) => n >= miss);
+  const want = Object.keys(S.rev).map(Number), told = Sched.coming(S, cats, len);
+  if (want.length !== miss || told.now + told.later !== miss) fail(at + want.length + ' wait and ' + (told.now + told.later) + ' are announced');
+  if (Object.values(told.by).reduce((a, b) => a + b, 0) !== miss) fail(at + 'the categories do not add up');
+  const one = set(() => true); if (one.length !== told.now) fail(at + one.length + ' came back in the next set, and ' + told.now + ' were announced');
+  const two = told.later ? set(() => true) : []; if (two.length !== told.later) fail(at + two.length + ' came back in the set after, and ' + told.later + ' were announced');
+  want.forEach((n) => { if (!one.includes(n) && !two.includes(n)) fail(at + Sched.BY[n].id + ' did not come back'); }); returned += one.length + two.length;
+}
+{ /* learned only when it was worked out: right ahead of the deciding words, on a question met before, keeps it for the next set */
+  const lone = DATA.items.find((i) => !i.g && !i.va && i.cat === 'chem'), kin = DATA.items.find((i) => i.g && !i.va && i.cat === 'chem');
+  for (const it of [lone, kin]) {
+    const S = Sched.blank(), put = (q) => { S.cur = { cats: ['chem'], clock: 'regional', hear: 'both', seq: [q], i: 0, res: [] }; return q; };
+    put([it.n, 0, it.n]); if (Sched.known(S, S.cur.seq[0])) fail(it.id + ': a new question is said to be known'); Sched.record(S, { v: 'wrong', own: 0, b: 0 }); Sched.finish(S);
+    const due = S.rev[it.n].slice(); S.opt.cats = ['chem']; const C = Sched.build(S, S.opt, UI.rng(5)), q = C.seq.find((x) => x[1] === 1);
+    if (!q || q[2] !== it.n) fail(it.id + ' is not due'); if (Sched.known(S, q) !== !it.g) fail(it.id + ': known is ' + Sched.known(S, q));
+    put(q); Sched.record(S, { v: 'right', own: 0, b: -3, memory: true }); if (S.rev[it.n][0] !== due[0] || S.rev[it.n][1] !== S.sets + 2) fail(it.id + ': remembered, but it counts as learned'); if (Sched.tally(S.cur).right !== 1) fail(it.id + ': remembered, but not right'); Sched.finish(S);
+    put(q); if (!Sched.known(S, q)) fail(it.id + ': asked twice and not known'); Sched.record(S, { v: 'right', own: 0, b: 1 }); if (S.rev[it.n][0] !== 1 || S.rev[it.n][1] !== S.sets + 1 + CONFIG.wait[1]) fail(it.id + ': worked out, but not learned'); if (Object.keys(Sched.tally(S.cur).buz).length) fail(it.id + ': known words are in the buzzer report'); Sched.finish(S);
+    put(q); Sched.record(S, { v: 'right', own: 0, b: 1 }); if (S.rev[it.n]) fail(it.id + ' never retires');
+  }
+}
+{ /* the buzzer report: a toss-up and a bonus are never added together, and nothing is lost in the save */
+  const S = Sched.blank(), P = Object.values(Sched.PAIR).filter((p) => p.T.cat === 'bio').slice(0, 4), seq = P.flatMap((p) => [[p.T.n, 0, p.T.n], [p.B.n, 0, p.B.n]]);
+  S.cur = { cats: ['bio'], clock: 'regional', hear: 'both', seq, i: 0, res: [] };
+  [['right', -1], ['right', 6.5], ['wrong', -3], ['right', 3], ['wrong', 1.5, 1], ['time', null], ['time', null], ['wrong', 12.2]].forEach(([v, b, stall]) => { Sched.record(S, { v, own: 0, b, stall: stall || 0 }); S.cur.i++; });
+  const t = Sched.tally(S.cur), want = [4, 1, 1, 1, 1, 1, 1.5, 1, 1, 4, 2, 1, 3, 21.7, 1]; if (JSON.stringify(Sched.sum(t.buz).map((x) => Math.round(10 * x) / 10)) !== JSON.stringify(want)) fail('the buzzer report counts ' + Sched.sum(t.buz) + ', not ' + want);
+  Sched.finish(S); if (JSON.stringify(Sched.unpack(JSON.parse(JSON.stringify(Sched.pack(S)))).buz) !== JSON.stringify(S.buz)) fail('the buzzer report changes in the save');
+}
 /* the worst save: every question seen and waiting, a long voice name, a set in progress */
-const W = Sched.blank(); DATA.items.forEach((i) => { W.seen[i.n] = 1; W.rev[i.n] = [1, 99]; }); W.sets = 98; W.opt.voice = 'x'.repeat(60); W.opt.cats = Sched.CATS.slice(); W.cur = Sched.build(W, Object.assign({}, W.opt, { len: 20 }), UI.rng(1)); W.cur.seq.forEach((q, i) => { W.cur.res[i] = { v: 'wrong', own: 1, b: 19.9 }; }); W.cur.seq = W.cur.seq.concat(W.cur.seq); W.cur.res = W.cur.res.concat(W.cur.res); W.hist = Array(8).fill([63, 2, 20, 20]); Sched.CATS.forEach((c) => { W.tot[c] = [999, 999, 999, 999, 99, 999, 9999.9]; });
+const W = Sched.blank(); DATA.items.forEach((i) => { W.seen[i.n] = 1; W.rev[i.n] = [1, 99]; }); W.sets = 98; W.opt.voice = 'x'.repeat(60); W.opt.cats = Sched.CATS.slice(); W.cur = Sched.build(W, Object.assign({}, W.opt, { len: 20 }), UI.rng(1)); W.cur.seq.forEach((q, i) => { W.cur.res[i] = { v: 'wrong', own: 1, stall: 1, known: 1, b: 19.9 }; q[2] = DATA.items[1190].n; }); W.cur.seq = W.cur.seq.concat(W.cur.seq); W.cur.res = W.cur.res.concat(W.cur.res); W.hist = Array(8).fill([63, 2, 20, 20]); Sched.CATS.forEach((c) => { W.tot[c] = [999, 999, 999, 999, 99]; ['extra', 'regional'].forEach((k) => { (W.buz[k] = W.buz[k] || {})[c] = [499, 399, 99, 99, 99, 399, 1999.9, 99, 99, 499, 399, 399, 399, 7999.9, 99]; }); });
 const worst = JSON.stringify(Sched.pack(W)).length; if (worst > 4000) fail('the longest possible save is ' + worst + ' characters');
 { /* saves: the whole bank waiting comes back as it was; one question or many; and a save of zips v1 and v2 still opens */
   const same = (a, b, what) => { if (JSON.stringify(a) !== JSON.stringify(b)) fail('save: ' + what); }, ns = DATA.items.map((i) => i.n).sort((a, b) => a - b);
@@ -186,10 +245,14 @@ const worst = JSON.stringify(Sched.pack(W)).length; if (worst > 4000) fail('the 
   }
   const old = { v: 1, n: 3, s: '_-A', b: 70, d: 1, m: 0, r: ns.slice(0, 3).map((n, i) => n.toString(36) + '.' + (i % 2) + '.' + (4 + i).toString(36)).join(','), t: Sched.CATS.map(() => '10.7.2.1.0.5.123'), h: [[1, 0, 7, 10]], o: [3, 1, 0, 20, 1, 'x'] };
   const O = Sched.unpack(old); same(O.rev, { [ns[0]]: [0, 4], [ns[1]]: [1, 5], [ns[2]]: [0, 6] }, 'an old save loses its reviews');
-  if (O.best !== 70 || O.done !== 1 || O.sets !== 3 || O.opt.len !== 20 || O.tot[Sched.CATS[0]][6] !== 12.3 || !Object.keys(O.seen).length) fail('save: an old save is not read right');
+  if (O.best !== 70 || O.done !== 1 || O.sets !== 3 || O.opt.len !== 20 || O.tot[Sched.CATS[0]].join() !== '10,7,2,1,0' || Object.keys(O.buz).length || !Object.keys(O.seen).length) fail('save: an old save is not read right');
   same(Sched.unpack(JSON.parse(JSON.stringify(Sched.pack(O)))), O, 'an old save changes when it is saved again');
+  /* a set left open in zip v6 goes on: its questions stand for themselves */
+  const six = Object.assign({}, old, { r: undefined, q: '', c: [1, 2, 0, 1, ns.slice(0, 4).map((n) => n.toString(36) + '.0').join(','), 'w-1'] }), X = Sched.unpack(six);
+  if (!X.cur || X.cur.seq.length !== 4 || X.cur.seq.some((q) => q[2] !== q[0]) || X.cur.res[0].v !== 'wrong' || X.cur.res[0].b !== -1 || X.cur.res[0].stall) fail('save: a set left open in zip v6 is lost');
 }
 
-console.log(DATA.items.length + ' questions, ' + figs + ' with a picture, ' + checks + ' judged answers, typing errors ' + JSON.stringify(sum) + ', ' + sets + ' sets, longest save ' + longest + ' (at worst ' + worst + ') characters');
-if (errors.length) { console.log(errors.slice(0, 60).join('\n')); console.log('VALIDATE: ' + errors.length + ' PROBLEMS'); process.exit(1); }
+const extra = DATA.items.filter((i) => i.va).length;
+console.log((DATA.items.length - extra) + ' questions and ' + extra + ' variations, ' + figs + ' with a picture, ' + checks + ' judged answers, typing errors ' + JSON.stringify(sum) + ', ' + sets + ' sets with ' + reviews + ' reviews (' + Math.round(100 * sameWords / reviews) + '% in words met before), ' + returned + ' announced returns, longest save ' + longest + ' (at worst ' + worst + ') characters');
+if (errors.length) { console.log(errors.slice(0, 90).join('\n')); console.log('VALIDATE: ' + errors.length + ' PROBLEMS'); process.exit(1); }
 console.log('VALIDATE: OK');

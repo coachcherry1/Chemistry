@@ -1,0 +1,361 @@
+= inhibitors Enzyme inhibitors :: 17.11.17B 16.8.4B
+
+@ 13.1.21T Enzyme kinetics
+A competitive = competitive inhibition = competitive inhibitor = competitively
+- noncompetitive = non-competitive = non competitive :: That kind binds somewhere else on the enzyme, and it does not look like the substrate.
+- allosteric = allosteric inhibition :: That kind has a site of its own. The one in the question sits in the active site.
+- uncompetitive = un-competitive :: That kind binds only after the substrate is on the enzyme.
+- irreversible = suicide = covalent = reversible :: That says how firmly it holds on. The question asks for the word for a fight over one place.
+C Two molecules want the same place on the enzyme. What do you call that?
+Y The inhibitor has the shape of the substrate, so both fit the active site, and they compete for it. More substrate wins the site back, so V-max stays the same.
+Z mimics the shape of the substrate, thereby blocking the active site
+F inhibitor :: Same top, but half of the top is reached later.
+
+@ inhibitors.2T Enzyme kinetics
+Q An inhibitor lowers the V-max of an enzyme but does not change its Michaelis constant. What type of inhibition is this?
+A noncompetitive = non-competitive = non competitive = noncompetitive inhibition = pure noncompetitive
+- competitive = competitive inhibition :: That is the other way around: V-max stays the same, and the Michaelis constant goes up.
+- uncompetitive = un-competitive :: That kind lowers both of them, V-max and the Michaelis constant.
+- mixed = mixed inhibition :: In mixed inhibition the Michaelis constant changes too.
+? allosteric = allosteric inhibition :: That says where the inhibitor binds. The question asks for the type that these two numbers show.
+C More substrate does not help against this inhibitor. Is it fighting for the active site?
+Y It binds away from the active site, so the substrate can still bind just as well, and the Michaelis constant does not change. But the enzymes that hold an inhibitor do not work, and no amount of substrate pushes it out, so V-max falls.
+Z lowers the V-max of an enzyme but does not change its Michaelis constant
+F inhibitnon :: A lower top, and half of it is reached at the same place.
+
+@ inhibitors.3B Enzyme kinetics
+Q An inhibitor slows an enzyme down, but adding a very large amount of substrate brings the rate back to V-max. To what does this inhibitor most likely bind?
+P The active site | An allosteric site | The substrate | Only the complex of enzyme and substrate
+K W
+X An inhibitor at a site of its own is not pushed out by the substrate, so V-max would stay lower.
+Y Inhibitors act on the enzyme. The substrate is what beats this one.
+Z That is uncompetitive inhibition. More substrate makes more of that complex, so it would not help.
+C The substrate pushes the inhibitor out. From where could it do that?
+Y Only an inhibitor that sits in the active site can be pushed out by the substrate. With enough substrate nearly every active site holds a substrate, and the enzyme runs at full speed.
+Z adding a very large amount of substrate brings the rate back to V-max
+F inhibitor :: Same top, but half of the top is reached later.
+
+= dihybrid Mendelian crosses :: 15.5.17B 12.1.21B 14.10.22T 14.8.14T
+
+@ 14.7.8B Genetics
+N 3/16 {3/4*1/4}
+- 1/16 {1/16} :: That is short and yellow, the two recessive traits together.
+- 9/16 {9/16} :: That is tall and green, the two dominant traits together.
+- 3/4 {3/4} :: That is the chance of tall alone. Yellow has to happen too.
+- 1/4 {1/4} :: That is the chance of yellow alone. Tall has to happen too.
+- 3/8 {3/8} :: Check the chance of yellow. It is recessive, so it is 1 in 4.
+C Take the two traits one at a time. What is the chance of tall, and what is the chance of yellow?
+Y Tall is dominant, so 3 in 4 are tall. Yellow is recessive here, so 1 in 4 is yellow. The two genes are passed on separately, so the chances multiply.
+S $\frac{3}{4}\,(\text{tall}) \times \frac{1}{4}\,(\text{yellow}) = \frac{3}{16}$
+Z both tall and yellow
+F dihybrid tall :: Three of the sixteen boxes are tall and yellow.
+
+@ dihybrid.2T Genetics
+Q A plant that is heterozygous for two unlinked genes is crossed with a plant that is homozygous recessive for both genes. What fraction of the offspring is expected to show both dominant traits?
+N 1/4 {1/2*1/2}
+- 9/16 {9/16} :: That is for two heterozygous parents. Here the second parent gives only recessive alleles.
+- 1/2 {1/2} :: That is the chance for one gene. There are two.
+- 1/16 {1/16} :: Only the first parent has a choice of alleles. The second one always gives the recessive ones.
+- 3/4 {3/4} :: That is one gene with two heterozygous parents.
+- 1 {1} :: The first parent gives the dominant allele only half of the time.
+C The second parent can only give recessive alleles. So everything depends on which alleles the first one gives.
+Y This is a test cross. The heterozygous parent gives the dominant allele of each gene half of the time, and the other parent never hides anything. The four kinds of offspring are equally common.
+S $\text{AaBb} \times \text{aabb}: \frac{1}{2} \times \frac{1}{2} = \frac{1}{4}$
+Z homozygous recessive for both genes
+F testcross :: A test cross: four kinds of offspring, all equally common.
+
+@ dihybrid.3B Genetics
+Q Two parents are both heterozygous for three unlinked genes. What fraction of their offspring is expected to show the recessive trait for all three genes?
+N 1/64 {(1/4)**3}
+- 1/16 {(1/4)**2} :: That is for two genes. There is a third one.
+- 1/8 {(1/2)**3} :: For one gene the chance of the recessive trait is 1 in 4, not 1 in 2.
+- 3/4 {3/4} :: The chances for separate genes multiply. They do not add.
+- 27/64 {(3/4)**3} :: That is all three dominant traits.
+- 1/12 {1/12} :: The chances for separate genes multiply: 4 times 4 times 4.
+C What is the chance of the recessive trait for one gene? Then do it three times.
+Y Two heterozygous parents give the recessive trait 1 time in 4. The three genes are passed on separately, so the chances multiply. A Punnett square for this would need 64 boxes.
+S $\frac{1}{4} \times \frac{1}{4} \times \frac{1}{4} = \frac{1}{64}$
+Z recessive trait for all three genes
+F threegenes :: One gene after another: each time, only a quarter is left.
+
+= glucose-hormones Insulin and glucagon :: 15.8.12T 12.5.22B
+
+@ 15.14.12B Endocrine system
+1 True. The liver and the muscles store the extra glucose as glycogen.
+2 False. Glucagon is for low blood glucose. After this meal it is high.
+3 True. High blood glucose makes the beta cells release insulin.
+C What happens to the blood glucose after this meal? Which hormone answers that?
+Y The meal raises the blood glucose. Insulin goes up, and it sends glucose into the cells and into glycogen. Glucagon does the opposite, so it goes down.
+Z after eating a carbohydrate-rich meal
+F glucose :: Two hormones pull the blood glucose back from both sides.
+
+@ glucose-hormones.2T Endocrine system
+Q In type 1 diabetes, the immune system destroys what type of cell in the pancreas?
+A beta cells = beta = beta cell = β cells = β-cells = b cells = beta islet cells = pancreatic beta cells = islet beta cells
+- alpha cells = alpha = alpha cell :: Alpha cells make glucagon. People with type 1 diabetes are missing the other hormone.
+- delta cells = delta = acinar cells = acinar = exocrine cells :: Those cells do not make insulin.
+? islet cells = islets of Langerhans = islet of Langerhans = islets = islet = insulin cells = insulin-producing cells :: The islets hold several types of cell. Which type makes insulin?
+C People with type 1 diabetes have to inject insulin. Which cells would have made it?
+Y Beta cells make insulin. Without them glucose stays in the blood, because the cells do not get the signal to take it in. The alpha cells are left, so glucagon is still made.
+Z type 1 diabetes, the immune system destroys
+F glucose :: Beta cells answer high glucose with insulin. Alpha cells answer low glucose with glucagon.
+
+@ glucose-hormones.3B Endocrine system
+Q A person with diabetes injects too much insulin and becomes unconscious. An emergency injection of what hormone will make the liver release glucose into the blood?
+A glucagon
+- insulin = more insulin :: Insulin is what caused this. It takes glucose out of the blood.
+- glycogen :: That is the store in the liver. The question asks for the hormone that opens it.
+- cortisol = growth hormone = somatostatin = thyroxine :: That one works slowly. The question asks for the direct opposite of insulin.
+- glucose = sugar = dextrose :: Glucose would help, but it is not a hormone.
+~ epinephrine = adrenaline = adrenalin :: It does make the liver release some glucose. But the injection made for this case is the direct opposite of insulin.
+C Too much insulin means that the blood glucose is too low. Which hormone works against insulin?
+Y Glucagon is the opposite of insulin. It tells the liver to break its glycogen down and to send the glucose into the blood. Emergency kits for people with diabetes contain it.
+Z make the liver release glucose into the blood
+F glucose :: Two hormones pull the blood glucose back from both sides.
+
+= glycolysis Following the carbons of glucose :: 15.9.22B 17.4.16B
+
+@ glycolysis.1T Cellular respiration
+Q How many carbon atoms are in one molecule of pyruvate, the end product of glycolysis?
+N 3 {6/2} u: carbons = carbon atoms = carbon = atoms = C
+- 6 {6} :: That is glucose, at the start. Glycolysis cuts it in half.
+- 2 {2} :: That is the acetyl group, one step later, after a carbon dioxide has left.
+- 4 {4} :: That is oxaloacetate, in the citric acid cycle.
+- 1 {1} :: Glucose is cut one time only.
+C Glucose has six carbons, and glycolysis cuts it into two equal parts.
+Y Glycolysis turns one glucose with six carbons into two pyruvates with three each. No carbon dioxide leaves in glycolysis, so every carbon is still there.
+S $\text{C}_6 \to 2\,\text{C}_3$
+Z one molecule of pyruvate
+F carbons :: Glycolysis: 6 carbons, then two times 3.
+
+@ 12.15.10B Cellular respiration
+A acetaldehyde = ethanal = ethyl aldehyde = acetyl aldehyde = CH3CHO
+- ethanol = ethyl alcohol = alcohol :: One step more. First the carbon dioxide leaves, and then NADH turns what is left into ethanol.
+- acetyl CoA = acetyl-CoA = acetyl coenzyme A = acetate = acetic acid :: That is where pyruvate goes when there is oxygen.
+- lactate = lactic acid :: That is the other fermentation. It loses no carbon.
+- carbon dioxide = CO2 :: That is the part that leaves. The question asks for the part that stays, with two carbons.
+C Take a CO_2 off pyruvate, with its three carbons. What has two carbons, and comes just before ethanol?
+Y Pyruvate has three carbons. One of them leaves as carbon dioxide, and acetaldehyde with two carbons is left. NADH then turns it into ethanol. The bubbles in bread dough are that carbon dioxide.
+S $\text{C}_3\ (\text{pyruvate}) \to \text{C}_2\ (\text{acetaldehyde}) + \text{CO}_2$
+Z formed via the decarboxylation of pyruvate
+F alcferment :: Three carbons, then two and a bubble, then ethanol.
+
+@ glycolysis.3B Cellular respiration
+Q A yeast cell turns one molecule of glucose into ethanol. Of the six carbon atoms in the glucose, how many leave as carbon dioxide?
+N 2 {6-2*2} u: carbons = carbon atoms = carbon = atoms
+- 6 {6} :: That happens with oxygen, in full respiration. Here some of the carbon stays in the ethanol.
+- 4 {2*2} :: Those are the ones that end up in the ethanol.
+- 1 {1} :: One glucose gives two pyruvates, and each of them loses a carbon.
+- 3 {6/2} :: That is how many carbons one pyruvate has.
+- 0 {0} w: none = zero :: Lactic acid fermentation gives no carbon dioxide. This one does.
+C How many ethanols come from one glucose, and how many carbons are in each of them?
+Y One glucose gives two pyruvates, and each of them loses one carbon as carbon dioxide. The other four carbons are in two molecules of ethanol.
+S $\text{C}_6\text{H}_{12}\text{O}_6 \to 2\,\text{C}_2\text{H}_5\text{OH} + 2\,\text{CO}_2$
+Z Of the six carbon atoms in the glucose, how many leave
+F alcferment :: Three carbons, then two and a bubble, then ethanol. This happens twice for each glucose.
+
+= barr Sex chromosomes and Barr bodies :: 12.7.1B 17.7.5T
+
+@ 16.1.16T Genetics
+A X = X chromosome = the X chromosome = x chromosomes = an X = inactive X
+- Y = Y chromosome :: The Y chromosome is never packed away like this. A Barr body needs a second copy of a chromosome.
+- 21 = chromosome 21 = autosome = 13 = 18 :: A Barr body comes from a sex chromosome.
+C Which chromosome do females have two of, while males have one?
+Y A cell with two X chromosomes packs one of them tightly together, and that lump is the Barr body. In this way females and males use the same amount of the genes on the X.
+Z Barr bodies derived from
+F barrbody :: One X works, and one is packed away.
+
+@ barr.2T Genetics
+Q A person with Klinefelter syndrome has the sex chromosomes XXY. How many Barr bodies are usually found in each of this person's body cells?
+N 1 {2-1} w: one u: Barr body = Barr bodies = body = bodies
+- 2 {2} :: One X always stays at work.
+- 0 {0} w: none = zero :: A typical male, XY, has none. Here there is an X too many.
+- 3 {3} :: The Y is not packed away, and one X stays at work.
+C One X stays at work in every cell. How many are left over?
+Y Every X beyond the first one is packed away. This person has two X chromosomes, so one of them becomes a Barr body. The Y does not count.
+S $\text{Barr bodies} = \text{number of X} - 1 = 2 - 1 = 1$
+Z the sex chromosomes XXY
+F barrcount XXY :: One X stays at work. Each extra X is packed away.
+
+@ barr.3B Genetics
+Q Which of the following people would have no Barr body in their body cells?
+P A woman with three X chromosomes | A typical woman | A person with Klinefelter syndrome | A person with Turner syndrome
+K Z
+W Three X chromosomes leave two over, so there are two Barr bodies.
+X Two X chromosomes leave one over, so there is one Barr body.
+Y Klinefelter syndrome is XXY. Two X chromosomes leave one over.
+C A cell has no Barr body when it has only one X. Who has only one?
+Y A person with Turner syndrome has a single X and no second sex chromosome, so there is no extra X to pack away. A typical male has no Barr body either.
+S $\text{Barr bodies} = \text{number of X} - 1 = 1 - 1 = 0$
+Z no Barr body
+F barrcount X :: One X stays at work. Each extra X is packed away.
+
+= speciation What keeps species apart :: 17.4.10T 15.13.10B
+
+@ 14.11.3T Evolution
+A sympatric = sympatric speciation
+- allopatric = allopatric speciation :: That one needs a barrier between two places. These monkeys share one region.
+- parapatric = parapatric speciation :: That is for neighbours whose areas touch. These monkeys live in the same one.
+- peripatric = peripatric speciation :: That is for a small group at the edge, cut off from the rest.
+- behavioral = behavioural = prezygotic = behavioral isolation :: That names the barrier between them. The question asks for the word for speciation in one place.
+C Allopatric means "other country". What is the word for "same country"?
+Y The groups split while they live in the same place, and that is sympatric: "sym" means together. No river or mountain stands between them. Here the mating rituals keep them apart.
+Z they occupy the same geographic region
+F allosym sym :: Two ways to split: with a barrier between, or in the same place.
+
+@ 16.3.8T Evolution
+A hybrid sterility = sterility = sterile hybrid = hybrid infertility = reduced hybrid fertility = hybrid is sterile = infertility
+- hybrid inviability = hybrid breakdown = inviability = reduced hybrid viability :: The mule is healthy and strong. What can it not do?
+- mechanical isolation = gametic isolation = temporal isolation = habitat isolation = behavioral isolation :: A horse and a donkey do mate, and a mule is born. The barrier comes later.
+? postzygotic = post-zygotic = postzygotic isolation = postzygotic barrier :: Yes, it is one of those. Which one?
+- prezygotic = pre-zygotic :: A horse and a donkey do mate, and a mule is born. The barrier comes later.
+C The mule is healthy. What can it hardly ever do?
+Y A horse has 64 chromosomes and a donkey has 62, so a mule has 63. They cannot pair up properly in meiosis, and the mule makes almost no working sperm or eggs. So the genes of horses and donkeys stay apart.
+Z demonstrated by the mule
+F barriers :: The zygote is the line between the two kinds.
+
+@ speciation.3B Evolution
+Q Two species of frog live in the same pond, but one breeds in March and the other breeds in June. What type of reproductive isolation keeps them apart?
+A temporal = temporal isolation = time isolation = temporal barrier = seasonal isolation = seasonal
+- habitat = habitat isolation = ecological isolation = ecological = geographic = geographic isolation = allopatric :: They live in the same pond.
+- behavioral = behavioural = behavioral isolation = sexual isolation :: That is about songs and rituals. Here they do not even breed in the same month.
+- gametic = gametic isolation = mechanical = mechanical isolation :: Sperm and egg never meet here, because the frogs breed months apart.
+- postzygotic = post-zygotic = hybrid sterility :: No zygote is ever made here.
+? prezygotic = pre-zygotic = prezygotic isolation = prezygotic barrier :: Yes, it is one of those. Which one?
+C They share the place. What do they not share?
+Y The two species never look for a mate at the same time, so no egg of one meets the sperm of the other. The barrier works before a zygote can form, so it is a prezygotic one.
+Z one breeds in March and the other breeds in June
+F barriers :: The zygote is the line between the two kinds.
+
+= plant-hormones Plant hormones :: 12.8.23T 17.13.9T
+
+@ 13.1.21B Plant hormones
+A auxins = auxin = an auxin = IAA is an auxin
+- cytokinins = cytokinin :: Cytokinins make cells divide. This one makes them grow longer.
+- gibberellins = gibberellin = gibberellic acid :: Gibberellins make stems longer too, but this acid belongs to the group that bends a shoot toward light.
+- abscisic acid = ABA = ethylene = brassinosteroids = jasmonates :: That is another group. This acid is made in the tip of the shoot and makes cells longer.
+C It is made in the tip of the shoot, and it bends a plant toward light. Which group is that?
+Y Indole-acetic acid, or IAA, is the main auxin of plants. It flows down from the tip and makes the cells of the stem grow longer. More of it on one side bends the stem.
+Z Indole-acetic acid
+F tropism :: Auxin sinks to the lower side. It speeds up a stem and slows down a root.
+
+@ 14.9.8T Plant hormones
+A ethylene = ethene = C2H4 = ethylene gas
+- auxin = auxins = cytokinin = cytokinins = gibberellin = gibberellins = brassinosteroids :: That one is not a gas. It moves in the sap.
+- abscisic acid = ABA :: That one closes the stomata and keeps seeds asleep. It is not a gas.
+- acetylene = ethyne :: It is close to that one, and it does ripen fruit in the warehouse. But plants make the gas with a double bond.
+- carbon dioxide = CO2 = oxygen = methane = nitric oxide :: That is a gas, but it is not the one that ripens fruit.
+C One ripe banana in a bag ripens all the others. Which gas does it give off?
+Y Ripe fruit gives off ethylene, and ethylene makes the fruit around it ripen and give off more. One ripe banana in a closed bag is enough to start the rest.
+Z gaseous hormone
+F ripening :: The gas from one ripe fruit starts the next.
+
+@ plant-hormones.3B Plant hormones
+Q A seedling on a windowsill bends toward the light. On which side of its stem does more auxin collect, the lit side or the shaded side?
+A shaded = shaded side = the shaded side = shade = dark side = dark = the dark side = side away from the light = away from the light
+- lit = lit side = the lit side = light side = bright side = sunny side = side facing the light :: Auxin makes the cells of a stem longer. If the lit side grew longer, the stem would bend away.
+- both = both sides = neither = equal = the same :: Then both sides would grow the same, and the stem would go straight up.
+C Auxin makes the cells of a stem grow longer. Which side has to get longer, to bend the stem toward the light?
+Y Light sends auxin to the shaded side. The cells there grow longer than those on the lit side, so the stem bends toward the light.
+Z On which side of its stem does more auxin collect
+F bendlight :: The longer side is the shaded one, so the stem bends to the light.
+
+= codons Start and stop codons :: 17.5.3B 15.2.8B 17.6.14T
+
+@ 14.8.11T Translation
+N 1 {1} w: one = only one = just one u: codon = codons
+- 2 {2} :: Many amino acids have two. This one and tryptophan do not.
+- 3 {3} :: That is the number of stop codons.
+- 4 {4} :: Some amino acids have four. This one does not.
+- 6 {6} :: Leucine, serine and arginine have six. This one does not.
+C It is the codon where translation begins. Does the cell have another one for the same amino acid?
+Y AUG is the only codon for methionine, and it is also the start codon. Tryptophan is the only other amino acid with a single codon.
+Z codons code for methionine
+F codoncount :: How many codons each of these has, out of 64.
+
+@ 15.10.12T Translation
+W UGG is the codon for tryptophan. A tRNA binds to it.
+Y AUG is the codon for methionine, and it is the start codon.
+Z GAG is the codon for glutamic acid. A tRNA binds to it.
+C A release factor ends translation. Which codon has no tRNA?
+Y UAA is one of the three stop codons, with UAG and UGA. No tRNA fits them. A release factor binds there, and the finished protein is let go.
+Z release factor bind
+F stopcodon :: Every codon brings an amino acid, except the last one.
+
+@ 12.14.6B Translation
+W It could, so this is not the one. Change the first G to a U, and GGA becomes UGA, a stop codon.
+X It could, so this is not the one. Change the C to an A, and UCG becomes UAG, a stop codon.
+Y It could, so this is not the one. Change the C to a U, and CAA becomes UAA, a stop codon.
+O the codon that could NOT :: From AGG it takes two changes to reach any of the three stop codons.
+C Write down the three stop codons. From which codon can you reach none of them by changing one letter?
+Y The stop codons are UAA, UAG and UGA. From AGG you would have to change two letters to reach any of them. The other three are one letter away from a stop codon.
+Z could NOT result in a nonsense mutation
+F nonsense :: How many letters must change to reach the nearest stop codon.
+
+= germ-layers Germ layers :: 17.10.6B 15.10.23T
+
+@ 14.12.12T Development
+A mesoderm = mesodermal = the mesoderm
+- endoderm = entoderm :: That is the innermost layer. It makes the lining of the gut and the lungs.
+- ectoderm :: That is the outer layer. It makes the skin and the nerves.
+- mesoglea = mesenchyme :: That is not one of the three germ layers.
+C A coelom lies between the gut and the body wall. Which germ layer is between the other two?
+Y The middle layer lines a true body cavity on both sides, along the gut and along the body wall. Earthworms and people have one. A roundworm's cavity is lined on one side only.
+Z body cavity is lined with tissue
+F germchart meso :: What each of the three layers becomes.
+
+@ germ-layers.2T Development
+Q From what germ layer does the brain of a vertebrate develop?
+A ectoderm = the ectoderm = neuroectoderm = neural ectoderm = ectodermal
+- mesoderm :: The mesoderm makes muscle, bone and blood.
+- endoderm :: The endoderm makes the lining of the gut and the lungs.
+? neural tube = neural plate = neural crest :: That comes later. Which of the three germ layers folds to make it?
+C The brain starts as a fold on the outside of the embryo. Which layer is outside?
+Y A strip of the outer layer folds in along the back and closes to a tube. The front of that tube becomes the brain. The skin comes from the same layer.
+Z brain of a vertebrate develop
+F germchart ecto :: What each of the three layers becomes.
+
+@ germ-layers.3B Development
+Q Which of the following develops mainly from the endoderm?
+P The muscle of the heart | The lining of the small intestine | The bones of the arm | The spinal cord
+K X
+W Muscle comes from the middle layer, the mesoderm.
+Y Bones come from the middle layer, the mesoderm.
+Z The spinal cord comes from the outer layer, the ectoderm, just as the brain does.
+C The endoderm is the inner layer. What is on the inside of the body's tube?
+Y The endoderm becomes the lining of the gut and of the lungs, and also the liver and the pancreas. The muscle around the gut comes from the mesoderm.
+Z develops mainly from the endoderm
+F germchart endo :: What each of the three layers becomes.
+
+= replication The lagging strand :: 14.7.17T
+
+@ 17.12.18B DNA replication
+W Base pairing makes the copy exact. It does not leave any gaps to join.
+X The primers start each piece. But the leading strand needs one too, and only one.
+Z Untwisting is the work of helicase and topoisomerase.
+C Ligase joins pieces. Why is one of the strands made in pieces at all?
+Y DNA polymerase can add only to a 3' end, so it works in one direction. The two old strands run in opposite directions. One new strand follows the fork in one piece, and the other has to be made backward, piece by piece. Ligase joins the pieces.
+Z makes DNA ligase necessary for successful replication
+F okazaki :: The lagging strand is made in pieces. Ligase joins them.
+
+@ replication.2T DNA replication
+Q What is the name of the new strand of DNA that is made in short pieces during replication?
+A lagging = lagging strand = the lagging strand
+- leading = leading strand :: The leading strand is made in one piece, following the fork.
+- template = template strand = parent strand = coding strand = antisense strand :: That is an old strand. The question asks for a new one.
+? Okazaki fragments = Okazaki = Okazaki fragment = Okazaki strand :: Those are the pieces. What is the whole strand called?
+C One new strand keeps up with the fork. What do you call the one that falls behind?
+Y This strand has to be made in the direction away from the fork, so the polymerase starts again and again. It lags behind the other one. Its pieces are the Okazaki fragments.
+Z made in short pieces
+F okazaki :: The lagging strand is made in pieces. Ligase joins them.
+
+@ replication.3B DNA replication
+Q Which enzyme works only once on the leading strand, but again and again on the lagging strand, because it makes the short piece of RNA where each new piece of DNA begins?
+A primase = RNA primase = DNA primase
+- ligase = DNA ligase :: Ligase joins the pieces at the end. The question asks for the enzyme that starts each of them.
+- helicase = topoisomerase = gyrase = DNA gyrase :: That one works on the double helix, ahead of the new strands.
+- DNA polymerase = polymerase = DNA polymerase III = DNA polymerase I = RNA polymerase :: DNA polymerase cannot start on its own. It needs an end to add to.
+C DNA polymerase cannot start from nothing. Who lays down the primer?
+Y Primase makes a short primer of RNA, and DNA polymerase goes on from its end. Every Okazaki fragment needs a primer of its own. The leading strand needs only one.
+Z makes the short piece of RNA
+F okazaki primer :: Each piece begins with a primer of RNA. The leading strand has only one.

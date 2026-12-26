@@ -2,13 +2,17 @@
  *
  *   SHOTS=dir   also saves screenshots      DARK=1   in dark mode
  *
- * Seven students run at the same time, in about half a minute altogether:
+ * Eight students run at the same time, in about half a minute altogether:
  *
  *   learn     no clock, silent, inside the LMS: the guided first question; right, wrong, wrong twice, passed; a choice is only
  *             selected until Submit; reloads before and after an answer; the results, the score, the completion, one interaction
- *             a question; a second set with the questions that were missed; a worse set keeps the best score
- *   regional  a stand-in voice and the page's own clock: buzzing during the reading, 5 s for a toss-up, the call at 5 s left of
- *             the 20 s of a bonus, 15 s to begin an answer, all with the words hidden until the answer
+ *             a question; a second set with every question that was missed, one more than ten when their number is odd; a worse
+ *             set keeps the best score
+ *   regional  a stand-in voice and the page's own clock: buzzing during the reading, 5 s for a toss-up, "A 1" and then 2 s to
+ *             begin, the call at 5 s left of the 20 s of a bonus, which has no second clock, no limit on the typing, all with
+ *             the words hidden until the answer; the buzzer report counts toss-ups and bonuses apart
+ *   family    one question missed in a set: it comes back in the same set, in the next one and three sets later, each time as
+ *             another question on the idea; one without a family that is answered before the deciding words is not learned
  *   judge     a close call decided both ways, a right idea in the wrong form, "my first answer means the same"
  *   dumb      a voice that never starts: the words go on at reading pace and the clock still runs
  *   keys      a whole set by keyboard only
@@ -69,7 +73,7 @@ async function student(browser, name, opt, play) {
     ok: (cond, msg) => { if (!cond) bad(msg); },
     lms: () => page.evaluate(() => JSON.parse(sessionStorage.getItem('lms') || '{}')),
     save: async () => { const d = (await t.lms())['cmi.suspend_data']; return d ? JSON.parse(d) : null; },
-    q: () => page.evaluate(() => { const Q = App.q(); return Q && { id: Q.it.id, k: Q.it.k, phase: Q.phase, kind: Q.kind, first: Q.first, a: Q.it.a, ans: Q.it.j && Q.it.j.t === 'w' ? Q.it.j.ok[0] : null, word: Q.word, words: Q.words, buzz: Q.buzz, covered: Q.covered, toss: /T$/.test(Q.it.id) }; }),
+    q: () => page.evaluate(() => { const Q = App.q(); return Q && { id: Q.it.id, k: Q.it.k, phase: Q.phase, kind: Q.kind, first: Q.first, a: Q.it.a, ans: Q.it.j && Q.it.j.t === 'w' ? Q.it.j.ok[0] : null, word: Q.word, words: Q.words, buzz: Q.buzz, covered: Q.covered, va: Q.it.va || 0, g: Q.it.g || '', parent: Q.parent, z: Q.it.z, toss: /T$/.test(Q.it.id) }; }),
     cur: () => page.evaluate(() => { const C = App.state().cur; return C && { i: C.i, n: C.seq.length, seq: C.seq, res: C.res }; }),
     /* an answer the judge accepts for the question on screen */
     right: () => page.evaluate(() => { const it = App.q().it; if (it.k !== 'sa') return null; const strip = (x) => (typeof x === 'string' ? x : x[0]).replace(/<sup>(.*?)<\/sup>/g, '^$1').replace(/<[^>]+>/g, ''); const list = [strip(it.ans)].concat(it.j.ok || [], it.j.v !== undefined ? [String(it.j.v)] : []).concat(it.j.parts ? [it.j.parts.map((p) => (p.ok ? p.ok[0] : p.v !== undefined ? String(p.v) : '')).join(', ')] : []); return list.find((x) => Judge.check(it, x).v === 'right') || null; }),
@@ -95,13 +99,8 @@ async function student(browser, name, opt, play) {
       }
       await page.click('#submit');
     },
-    /* the right answer, given once at the end */
-    async once() {
-      const q = await t.q();
-      if (q.k === 'mc') { await page.click('.choice[data-k="' + q.a + '"]'); return; }
-      await t.answer('right');
-    },
-    async passOn() { if ((await t.q()).phase === 'fix') await page.click('#showme'); if ((await t.q()).phase === 'reveal') await t.once(); const q = await t.q(); t.ok(q.phase === 'done', q.id + ' ends in ' + q.phase); await page.click('#next'); }
+    /* the answer is shown, and nothing has to be copied */
+    async passOn() { if ((await t.q()).phase === 'fix') await page.click('#showme'); t.ok(await page.locator('#typed, #submit').count() === 0, 'something has to be typed after the answer was shown'); const q = await t.q(); t.ok(q.phase === 'done', q.id + ' ends in ' + q.phase); await page.click('#next'); }
   };
   await page.goto(URL + (opt.query || ''));
   const at = Date.now();
@@ -154,10 +153,10 @@ const learn = async (t) => {
     await t.shot('wrong');
     if (how === 'reload') {
       await page.reload(); await page.click('#resume');
-      const r = await t.q(); ok(r.id === q.id && r.phase === 'reveal' && r.first === 'wrong', 'a reload after a miss gave the question back');
-      await t.once(); await page.click('#next'); continue;
+      const r = await t.q(); ok(r.id === q.id && r.phase === 'done' && r.first === 'wrong', 'a reload after a miss gave the question back');
+      await page.click('#next'); continue;
     }
-    if (how === 'twice') { await t.answer('wrong'); if ((await t.q()).phase === 'fix') await page.click('#showme'); ok((await t.q()).phase === 'reveal', 'no answer after two misses'); ok(await page.isVisible('#answer'), 'the answer is not on screen'); await t.shot('answer'); await t.passOn(); continue; }
+    if (how === 'twice') { await t.answer('wrong'); if ((await t.q()).phase === 'fix') await page.click('#showme'); ok((await t.q()).phase === 'done', 'no answer after two misses'); ok(await page.isVisible('#answer'), 'the answer is not on screen'); ok(/comes (back )?later in this set and in your next one like it\.$/.test(await page.textContent('#backline')), 'when it comes back: ' + await page.textContent('#backline')); await t.shot('answer'); await t.passOn(); continue; }
     await t.answer('right'); ok((await t.q()).phase === 'done' && (await t.q()).first === 'wrong', q.id + ': the second try changed the first'); await page.click('#next');
   }
   ok(await page.evaluate(() => App.view()) === 'results', 'the set does not end in the results');
@@ -171,11 +170,12 @@ const learn = async (t) => {
   ok(ids.length === 10 && new Set(ids).size === 10, ids.length + ' interactions');
   ok(Object.keys(d).filter((k) => /\.result$/.test(k) && d[k] === 'correct').length === pct / 10, 'the interactions disagree with the score');
 
-  /* the second set brings back what was missed, and a worse set keeps the best score */
-  const missed = Object.keys((await page.evaluate(() => App.state().rev))).map(Number);
+  /* the second set brings back everything that was missed, as the results said, and a worse set keeps the best score */
+  const missed = Object.keys((await page.evaluate(() => App.state().rev))).map(Number), said = await page.textContent('#comeback');
+  ok(missed.length === want.filter((x) => !x).length && missed.length === 5, missed.length + ' questions wait'); ok(said.startsWith('5 missed questions come back') && /They are all in your next set like this one/.test(said), 'the results say: ' + said);
   await page.click('#another');
-  const C = await t.cur(), due = C.seq.filter((x) => x[1] === 1).map((x) => x[0]);
-  ok(due.length >= 3 && due.every((x) => missed.includes(x)), 'the second set has ' + due.length + ' questions to review');
+  const C = await t.cur(), due = C.seq.filter((x) => x[1] === 1).map((x) => x[2]);
+  ok(due.length === 5 && due.every((x) => missed.includes(x)), 'the second set has ' + due.length + ' questions to review'); ok(C.n === 11, 'with 5 reviews the set holds ' + C.n + ' questions, not 11');
   ok((await t.q()).kind !== 'demo', 'the guided question came twice');
   for (guard = 0; await page.evaluate(() => App.view()) === 'set' && guard < 40; guard++) { if ((await t.q()).kind === 2) { await page.click('#pass'); } else await t.answer('wrong'); await t.passOn(); }
   const e = await t.lms();
@@ -196,23 +196,34 @@ const regional = async (t) => {
   await run(20000); /* the guided question ends by the clock */
   ok((await t.q()).first === 'time', 'the clock did not end the guided question');
   await t.passOn();
-  const done = {}, plan = ['early', 'call', 'timeout', 'stall', 'late', 'late', 'early', 'late', 'late', 'timeout'];
+  const done = {}, plan = ['early', 'call', 'stall', 'late', 'timeout', 'early', 'late', 'late', 'late', 'late'], tally = { T: [0, 0], B: [0, 0] };
   let n = 0;
   for (let g = 0; g < 40 && await page.evaluate(() => App.view()) === 'set'; g++) {
     let q = await t.q();
     const how = q.kind === 2 ? 'late' : plan[n++];
+    if (q.kind !== 2) { tally[q.toss ? 'T' : 'B'][0]++; if (how === 'late') tally[q.toss ? 'T' : 'B'][1]++; }
+    /* a buzz on a toss-up: recognized, then two seconds to begin. A bonus begins with the tap itself */
+    const begin = async (name) => {
+      let b = await t.q();
+      if (!q.toss) { ok(b.phase === 'answer', name + ': a bonus has a second clock (' + b.phase + ')'); return; }
+      ok(b.phase === 'recog', name + ': no wait to be recognized (' + b.phase + ')'); ok(await page.isDisabled('#begin'), name + ': the answer can begin before the buzz is recognized');
+      await page.keyboard.press('Space'); ok((await t.q()).phase === 'recog', name + ': the space bar skips the wait'); await run(1300);
+      b = await t.q(); ok(b.phase === 'begin', name + ': no time to begin (' + b.phase + ')'); ok((await page.evaluate(() => window.__said)).includes('A 1'), name + ': the player is not recognized aloud'); if (!done.begun) { done.begun = 1; await t.shot('begin'); }
+      await run(1700); ok((await t.q()).phase === 'begin', name + ': less than 2 seconds to begin'); await page.keyboard.press('Space'); ok((await t.q()).phase === 'answer', name + ': the answer does not begin');
+    };
     await run(700);
     if (how === 'early') {
       await run(3500); q = await t.q();
       ok(q.phase === 'read' && q.word >= 0 && q.word < q.words, q.id + ': not being read after 4 s (' + q.phase + ', word ' + q.word + ')');
       await page.keyboard.press('Space');
-      q = await t.q(); ok(q.phase === 'answer' && q.buzz === -1, q.id + ': the buzz during the reading was not taken');
-      const at = q.word; await run(3000); ok((await t.q()).word === at, q.id + ': the reading went on after the buzz');
+      let b = await t.q(); ok(b.buzz < 0 && b.buzz === (b.word < b.z[0] ? -3 : b.word < b.z[1] ? -2 : -1), q.id + ': the buzz during the reading was taken as ' + b.buzz);
+      const at = b.word; await begin(q.id); await run(3000); ok((await t.q()).word === at, q.id + ': the reading went on after the buzz');
       await t.answer('wrong');
       ok(await page.isVisible('#qtext'), 'the words stay hidden after the answer');
       if (await page.locator('.w.unheard').count() === 0) t.bad(q.id + ': the unread words are not marked');
-      await page.click('#showme'); ok(/before the marked words|you had heard them/.test(await page.textContent('#buzzline')), 'no word about the early buzz: ' + await page.textContent('#buzzline'));
-      await t.shot('early'); await t.once(); await page.click('#next'); done.early = 1; continue;
+      await page.click('#showme'); ok(/before the marked words were over|you had heard them/.test(await page.textContent('#buzzline')), 'no word about the early buzz: ' + await page.textContent('#buzzline'));
+      ok(/other team 4 points and a chance at 14 more/.test(await page.textContent('#buzzline')) === q.toss, q.id + ': the price of a wrong interruption: ' + await page.textContent('#buzzline'));
+      await t.shot('early'); await page.click('#next'); done.early = 1; continue;
     }
     /* to the end of the reading */
     let k = 0; while ((await t.q()).phase === 'read' && k++ < 600) await run(100);
@@ -227,24 +238,30 @@ const regional = async (t) => {
       await t.answer('right'); ok(/clock ran out/.test(await page.textContent('.verdict')), 'nothing about the clock'); await page.click('#next'); done.time = 1; continue;
     }
     if (how === 'stall') {
-      await page.keyboard.press('Space'); await run(14000); ok((await t.q()).phase === 'answer', 'too little time to begin an answer'); await run(1500);
-      q = await t.q(); ok(q.phase === 'fix' && q.first === 'wrong', 'a buzz with no answer was not counted as wrong'); ok(/did not begin/.test(await page.textContent('.verdict')), 'the stall is not explained'); await t.passOn(); done.stall = 1; continue;
+      await page.keyboard.press('Space'); await run(3000); ok((await t.q()).phase === 'begin', 'too little time to begin an answer'); await run(400);
+      q = await t.q(); ok(q.phase === 'fix' && q.first === 'wrong', 'a buzz with no answer was not counted as wrong'); ok(/stall/.test(await page.textContent('.verdict')) && /did not begin in 2 seconds/.test(await page.textContent('.verdict')), 'the stall is not explained'); await t.passOn(); done.stall = 1; continue;
     }
     await run(1200); await page.keyboard.press('Space'); q = await t.q(); ok(q.buzz > 1 && q.buzz < 1.6, q.id + ': buzz time ' + q.buzz);
-    await run(2000);
-    if (q.k === 'sa') { await page.keyboard.type('x'); await run(20000); ok((await t.q()).phase === 'answer', 'the last clock goes on while the student types'); }
+    await begin(q.id); await run(60000); ok((await t.q()).phase === 'answer', q.id + ': the typing has a limit');
     await t.answer('right'); ok((await t.q()).first === 'right', q.id + ': right after the buzz, but not taken'); await page.click('#next'); done.late = 1;
   }
-  ok(['early', 'call', 'time', 'stall', 'late'].every((x) => done[x]), 'not every clock was tried: ' + Object.keys(done));
+  ok(['early', 'call', 'time', 'stall', 'late', 'begun'].every((x) => done[x]), 'not every clock was tried: ' + Object.keys(done));
   ok(await page.evaluate(() => App.view()) === 'results', 'no results'); await t.shot('results');
   ok(/In a round this would be \d+ of 70 points/.test(await page.textContent('.points')), 'the points are wrong: ' + await page.textContent('.points'));
-  const heads = await page.locator('.rtable thead th').allTextContents(); ok(heads.includes('Early buzzes'), 'no column for early buzzes');
+  const heads = await page.locator('.rtable thead th').allTextContents(); ok(heads.includes('Toss-ups') && heads.includes('Bonuses'), 'toss-ups and bonuses are not apart in the table');
+  const card = (k) => page.evaluate((k) => { const c = document.querySelector('#buzreport [data-card=' + k + ']'), f = {}; c.querySelectorAll('dt').forEach((d) => { f[d.textContent] = d.nextSibling.textContent; }); return { big: c.querySelector('.big').textContent, f, key: [...c.querySelectorAll('.mixkey li')].map((x) => x.textContent) }; }, k);
+  const T = await card('toss'), B = await card('bonus');
+  ok(T.big === tally.T[1] + ' of ' + tally.T[0] + ' right' && B.big === tally.B[1] + ' of ' + tally.B[0] + ' right', 'the buzzer report: ' + T.big + '; ' + B.big + ', not ' + JSON.stringify(tally));
+  ok(T.key.includes('1 wrong interruption') && T.key.includes('1 no buzz') && T.key.includes('1 wrong after the end') && T.f['Points given away'] === '4' && T.f['Points earned'] === String(4 * tally.T[1]) && T.f['Stalls: not begun in 2 s'] === '1', 'the toss-up card: ' + JSON.stringify(T));
+  ok(T.f['Buzz after the end, on average'] === '0.8 s' && B.f['Answer begun, on average'] === '1.3 s' && B.f['Points earned'] === '20' && B.key.includes('1 no answer') && B.f['Time allowed'] === '20 s', 'the bonus card: ' + JSON.stringify(B) + ' ' + JSON.stringify(T));
+  await page.click('#home'); ok(await page.isVisible('#buzall'), 'no buzzer report on the home screen'); await page.click('#buzall summary'); ok(await page.isVisible('#buzall table'), 'the report does not open'); await t.shot('home-report');
+  const kept = await t.save(); await page.reload(); ok(JSON.stringify((await page.evaluate(() => Sched.pack(App.state()))).z) === JSON.stringify(kept.z) && kept.z.length === 3, 'the buzzer report is lost in the save');
 };
 
 /* one question put into the set, so that the judge's own paths are met */
 const judge = async (t) => {
   const { page, ok } = t;
-  const only = async (id) => { await page.evaluate((x) => { const S = App.state(), it = DATA.items.find((i) => i.id === x); S.demo = 1; S.sets = 0; S.cur = { cats: ['bio'], clock: 'learn', hear: 'eye', seq: [[it.n, 0]].concat(DATA.items.filter((i) => i.n !== it.n).slice(0, 5).map((i) => [i.n, 0])), i: 0, res: [] }; S.tot.bio = S.tot[it.cat] = [0, 0, 0, 0, 0, 0, 0]; delete S.rev[it.n]; App.home(); }, id); await page.click('#resume'); };
+  const only = async (id) => { await page.evaluate((x) => { const S = App.state(), it = DATA.items.find((i) => i.id === x); S.demo = 1; S.sets = 0; S.cur = { cats: ['bio'], clock: 'learn', hear: 'eye', seq: [[it.n, 0, it.n]].concat(DATA.items.filter((i) => i.n !== it.n && !i.va).slice(0, 5).map((i) => [i.n, 0, i.n])), i: 0, res: [] }; S.tot.bio = S.tot[it.cat] = [0, 0, 0, 0, 0]; delete S.rev[it.n]; App.home(); }, id); await page.click('#resume'); };
   const find = (v) => page.evaluate((want) => { for (const it of DATA.items) { if (it.k !== 'sa' || it.j.t !== 'w') continue; const base = it.j.ok[0]; for (let k = 1; k < base.length - 1; k++) for (const c of 'aeiourstln') { const x = base.slice(0, k) + c + base.slice(k + 1); const r = Judge.check(it, x); if (r.v === want) return [it.id, x]; } } return null; }, v);
   const close = await find('close'); ok(close, 'no close call found');
   await only(close[0]); await page.fill('#typed', close[1]); await page.click('#submit');
@@ -252,8 +269,8 @@ const judge = async (t) => {
   let s = await t.save(); ok(/^w/.test(s.c[5]), 'an undecided close call is not saved as a miss');
   await page.click('#ownyes'); ok((await t.q()).first === 'right', 'the own call does not count'); s = await t.save(); ok(/^ro/.test(s.c[5]), 'the own call is not marked in the save: ' + s.c[5]); ok(!s.q, 'the own call left a review');
   let d = await t.lms(), last = Math.max(...Object.keys(d).map((k) => +(/^cmi\.interactions\.(\d+)\.id$/.exec(k) || [0, -1])[1])); ok(d['cmi.interactions.' + last + '.result'] === 'correct', 'the own call is not reported as right'); ok(/ \(own call\)$/.test(d['cmi.interactions.' + last + '.student_response']), 'the own call is not marked for the teacher');
-  await only(close[0]); await page.fill('#typed', close[1]); await page.click('#submit'); await page.click('#ownno'); const q = await t.q(); ok(q.first === 'wrong' && q.phase === 'reveal', '"not the same" does not lead to the answer');
-  s = await t.save(); ok(s.q, 'a close call that was wrong is not kept for review'); ok((await t.cur()).seq.some((x) => x[1] === 2), 'and does not come back'); await t.once();
+  await only(close[0]); await page.fill('#typed', close[1]); await page.click('#submit'); await page.click('#ownno'); const q = await t.q(); ok(q.first === 'wrong' && q.phase === 'done', '"not the same" does not lead to the answer');
+  s = await t.save(); ok(s.q, 'a close call that was wrong is not kept for review'); ok((await t.cur()).seq.some((x) => x[1] === 2), 'and does not come back');
   /* the right idea in the wrong form */
   const form = await page.evaluate(() => { for (const it of DATA.items) if (it.k === 'sa' && it.j.t === 'n' && !Number.isInteger(+it.j.v)) { const x = (+it.j.v).toFixed(3); if (Judge.check(it, x).v === 'form') return [it.id, x]; } for (const it of DATA.items) if (it.k === 'sa' && it.j.ask) for (const a of it.j.ask) { const x = (a.w || [])[0]; if (x && Judge.check(it, x).v === 'form') return [it.id, x]; } return null; });
   ok(form, 'no question with a wrong form'); await only(form[0]); await page.fill('#typed', form[1]); await page.click('#submit');
@@ -263,8 +280,6 @@ const judge = async (t) => {
   await only('17.1.1T'); await page.fill('#typed', 'loops of the inner labyrinth'); await page.click('#submit'); await page.click('#showme'); await page.click('#claim');
   ok((await t.q()).first === 'right' && (await t.q()).phase === 'done', '"means the same" does not count'); ok(!(await t.cur()).seq.some((x) => x[1] === 2), 'and the question still comes back');
   await only('17.1.1T'); await page.fill('#typed', 'cochlea'); await page.click('#submit'); ok(/one coiled tube/.test(await page.textContent('.verdict')), 'the line for a known wrong answer is missing'); await page.click('#showme'); ok(await page.locator('#claim').count() === 0, 'a known wrong answer can be claimed');
-  /* cover, copy, compare */
-  await page.click('#typed'); ok(await page.locator('.answer.cov').count() === 1, 'the answer is not covered while it is typed'); await page.fill('#typed', 'tubes'); await page.click('#submit'); ok((await t.q()).phase === 'reveal', 'a wrong copy was let through'); await page.fill('#typed', 'tubes'); await page.click('#submit'); ok((await t.q()).phase === 'done', 'the student is kept after two wrong copies');
 };
 
 const dumb = async (t) => {
@@ -281,7 +296,7 @@ const coming = async (t) => {
   const look = () => page.evaluate(() => { const on = (e) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden'; const li = [...document.querySelectorAll('#choices li')]; return { n: li.filter(on).length, can: li.filter((e) => !e.firstChild.disabled).length, words: [...document.querySelectorAll('#qtext .w')].filter(on).length, stem: App.q().it.w.length, phase: App.q().phase, all: App.q().it.o ? App.q().it.o.length : 0 }; });
   const pick = await page.evaluate(() => { const f = (g) => DATA.items.find(g).n; return { open: f((x) => x.k === 'mc' && x.open), shut: f((x) => x.k === 'mc' && !x.open), all: f((x) => x.k === 'all'), sa: f((x) => x.k === 'sa' && x.w.length > 12) }; });
   const only = async (n, clock, hear) => {
-    await page.evaluate(([n, clock, hear]) => { const S = App.state(); S.demo = 1; S.opt.clock = clock; S.opt.hear = hear; S.opt.cats = [Sched.BY[n].cat]; window.__said = []; const B = Sched.build; Sched.build = function () { const C = B.apply(Sched, arguments); C.seq[0] = [n, 0]; return C; }; App.home(); document.getElementById('start').click(); Sched.build = B; }, [n, clock, hear]);
+    await page.evaluate(([n, clock, hear]) => { const S = App.state(); S.demo = 1; S.opt.clock = clock; S.opt.hear = hear; S.opt.cats = [Sched.BY[n].cat]; window.__said = []; const B = Sched.build; Sched.build = function () { const C = B.apply(Sched, arguments); C.seq[0] = [n, 0, n]; return C; }; App.home(); document.getElementById('start').click(); Sched.build = B; }, [n, clock, hear]);
   };
   /* until the reading is over: the most that came in one step of a tenth of a second */
   const watch = async (name, want) => {
@@ -315,6 +330,35 @@ const coming = async (t) => {
   const n = (await page.evaluate(() => window.__said)).length; await page.click('#allnow'); s = await look(); ok(s.words === s.stem && !(await page.isVisible('#allnow')), '"Show it all now" does not'); await run(30000); ok((await page.evaluate(() => window.__said)).length > n, 'the voice stopped at "Show it all now"');
 };
 
+/* what the teacher did: miss exactly one question, and look for it in the next set */
+const family = async (t) => {
+  const { page, ok } = t, met = [];
+  const set = async (each) => { for (let g = 0; g < 30 && await page.evaluate(() => App.view()) === 'set'; g++) { const q = await t.q(); await each(q); if ((await t.q()).phase === 'fix') await page.click('#showme'); await page.click('#next'); } };
+  await page.evaluate(() => { App.state().demo = 1; }); await t.setup({ cats: ['chem'], clock: 'learn', hear: 'eye' }); await page.click('#start');
+  let parent = 0, back = 0, name = '';
+  await set(async (q) => {
+    if (!parent && q.g && !q.kind) { parent = q.parent; name = q.g; met.push(q.id); await t.answer('wrong'); return; }
+    if (q.kind === 2) { back++; met.push(q.id); ok(q.parent === parent && q.g === name && q.va, 'the question that came back is ' + q.id + ', not one of ' + name); ok(/Same idea again/.test(await page.textContent('.tag.back')), 'it is not marked as the same idea'); await t.shot('same-idea'); }
+    ok(await page.locator('#variation').count() === (q.va === 2 ? 1 : 0), q.id + ': the mark "Variation"');
+    await t.answer('right');
+  });
+  ok(back === 1, 'it came back ' + back + ' times in its own set'); ok(/^1 missed question comes back: 1 Chemistry\. It is in your next set like this one\. It comes as another question on the same idea\.$/.test(await page.textContent('#comeback')), 'the results say: ' + await page.textContent('#comeback')); await t.shot('results');
+  for (let k = 2; k <= 5; k++) {
+    await page.click('#another'); const C = await t.cur(), due = C.seq.filter((x) => x[1] === 1);
+    ok(due.length === (k === 2 || k === 5 ? 1 : 0) && due.every((x) => x[2] === parent), 'set ' + k + ' has ' + due.length + ' reviews'); ok(C.n === (due.length ? 11 : 10), 'set ' + k + ' holds ' + C.n + ' questions');
+    await set(async (q) => { if (q.kind === 1) { met.push(q.id); ok(await page.textContent('.tag.back') === 'Review: same idea', 'the review is marked "' + await page.textContent('.tag.back') + '"'); } await t.answer('right'); });
+    ok(await page.locator('#comeback').count() === (k === 4 ? 1 : 0), 'after set ' + k + ' the results ' + (k === 4 ? 'do not say that it comes back' : 'say that something comes back'));
+  }
+  ok(met.length === 4 && new Set(met).size === 4, 'the four meetings with the idea: ' + met.join(', ')); notes.push('one idea, four questions: ' + met.join(', '));
+  ok(await page.evaluate(() => Object.keys(App.state().rev).length) === 0, 'the idea never retires');
+  /* a question in words that were met before, answered ahead of the deciding words: right, and not learned */
+  const id = await page.evaluate(() => { const S = App.state(), it = DATA.items.find((i) => i.cat === 'chem' && i.k === 'sa' && !i.g && !i.va && i.z[0] > 9 && /T$/.test(i.id) && i.j.t === 'w'); S.seen[it.n] = 1; S.rev[it.n] = [0, S.sets + 1]; S.opt.clock = 'regional'; S.opt.hear = 'eye'; App.home(); document.getElementById('start').click(); const C = S.cur, k = C.seq.findIndex((q) => q[2] === it.n); if (k < 0) return ''; C.seq.unshift(C.seq.splice(k, 1)[0]); App.home(); return it.id; });
+  ok(id, 'the question to remember is not in the set'); await page.click('#resume'); ok((await t.q()).id === id, 'another question opens'); ok(await page.textContent('.tag.back') === 'Review', 'a question in its own words is not marked "Review"');
+  await page.keyboard.press('Space'); ok((await t.q()).buzz === -3, 'the buzz was not ahead of the deciding words'); await page.waitForSelector('#begin:enabled'); await page.keyboard.press('Space'); await t.answer('right');
+  ok((await t.q()).first === 'right' && /You remembered the question, so this one comes back in your next Chemistry set/.test(await page.textContent('#buzzline')), 'nothing about remembering: ' + await page.textContent('#buzzline')); await t.shot('remembered');
+  ok(await page.evaluate((x) => { const S = App.state(), n = DATA.items.find((i) => i.id === x).n; return S.rev[n] && S.rev[n][0] === 0 && S.rev[n][1] === S.sets + 2; }, id), 'a remembered question counts as learned');
+};
+
 const keys = async (t) => {
   const { page, ok } = t;
   await page.evaluate(() => { App.state().demo = 1; });
@@ -341,7 +385,7 @@ const web = async (t) => {
   const { page, ok } = t;
   ok(/Saved on this computer/.test(await page.textContent('#lms')), 'the badge is wrong with no LMS');
   await t.setup({ cats: ['en'], clock: 'learn', hear: 'eye' }); await page.click('#start'); await t.answer('right'); await page.click('#next'); await t.answer('right');
-  const id = (await t.q()).id; await page.reload(); await page.click('#resume'); ok((await t.q()).id === id && (await t.q()).phase === 'reveal', 'the web save is lost'); await t.passOn();
+  const id = (await t.q()).id; await page.reload(); await page.click('#resume'); ok((await t.q()).id === id && (await t.q()).phase === 'done', 'the web save is lost'); await t.passOn();
   await page.click('#leave'); ok(await page.isVisible('#resume'), 'Save and leave does not lead home');
   await page.click('#start'); ok((await t.q()).kind !== 'demo', 'the guided question came twice');
   await page.goto(URL + '?q=17.7.5B&show'); ok(await page.isVisible('#answer'), 'the teacher link does not show the answer');
@@ -349,7 +393,7 @@ const web = async (t) => {
 
 (async () => {
   const browser = await chromium.launch(), only = process.argv[2];
-  const list = [['learn', { lms: 1, still: 1, query: '?seed=11' }, learn], ['regional', { lms: 1, voice: 'yes', clock: 1, query: '?seed=4' }, regional], ['judge', { lms: 1, still: 1 }, judge], ['dumb', { lms: 1, voice: 'mute', clock: 1, query: '?seed=2' }, dumb], ['keys', { lms: 1, still: 1, query: '?seed=8' }, keys], ['coming', { voice: 'yes', clock: 1, query: '?seed=3' }, coming], ['web', { still: 1, query: '?seed=6' }, web]];
+  const list = [['learn', { lms: 1, still: 1, query: '?seed=11' }, learn], ['regional', { lms: 1, voice: 'yes', clock: 1, query: '?seed=4' }, regional], ['judge', { lms: 1, still: 1 }, judge], ['dumb', { lms: 1, voice: 'mute', clock: 1, query: '?seed=2' }, dumb], ['family', { lms: 1, still: 1, query: '?seed=5' }, family], ['keys', { lms: 1, still: 1, query: '?seed=8' }, keys], ['coming', { voice: 'yes', clock: 1, query: '?seed=3' }, coming], ['web', { still: 1, query: '?seed=6' }, web]];
   await Promise.all(list.filter((x) => !only || x[0] === only).map((x) => student(browser, ...x)));
   await browser.close();
   console.log(notes.join('\n'));

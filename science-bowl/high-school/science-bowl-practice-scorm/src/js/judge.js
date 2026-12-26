@@ -557,6 +557,8 @@ var Judge = (function () {
     if ((e = list(j.ask, ws, exact))) return { v: 'form', fb: e.fb };
     if ((e = list(j.no, ws, function (a, b) { return !/^[-\d./]+$/.test(b) && exact(a, b); }))) return { v: 'wrong', fb: e.fb };
     if ((e = list(j.near, ws, exact))) return { v: 'close', fb: e.fb };
+    /* a chance said out loud: 1 in 64 */
+    if (/^\d+\/\d+$/.test(spec.l)) typed = typed.replace(/^\s*(\w+)\s+(?:in|of)\s+(?:every\s+)?([\w -]+?)\s*$/i, function (m, a, b) { a = spellNumbers(a); b = spellNumbers(b); return /^\d+$/.test(a) && /^\d+$/.test(b) ? a + '/' + b : m; });
     var t = readNumber(typed);
     if (!t || isNaN(t.v)) return { v: 'form', msg: 'number' };
     var L = labelValue(spec.l), un = t.rest, v = t.v, pct = false;
@@ -797,6 +799,9 @@ var Judge = (function () {
         var ok = POINTS.every(function (x) { var y = val(want, { x: x })[0], a = val(l.tree, { x: x, y: y })[0] - val(r.tree, { x: x, y: y })[0], b = val(l.tree, { x: x, y: y + 1 })[0] - val(r.tree, { x: x, y: y + 1 })[0]; return Math.abs(a) < 1e-7 && Math.abs(b) > 1e-7; });
         if (ok) return { v: 'form', msg: 'solve' };
       }
+      /* a line that stands upright, x = -2, where the slanted one is asked for */
+      var up = function (x) { var m = /^\s*([a-z])\s*=\s*(.+)$/i.exec(x), p = m && parse(m[2], names, true); return p && !p.rest ? m[1].toLowerCase() + val(p.tree, { x: 1.7, y: 0.6 })[0].toFixed(6) : null; }, mine = up(s);
+      for (var u = 0; mine && j.no && u < j.no.length; u++) if (j.no[u].x.some(function (x) { return up(turn(plain(x))) === mine; })) return { v: 'wrong', fb: j.no[u].fb };
       return { v: 'wrong' };
     }
     var t = parse(body, names, true);
@@ -878,6 +883,8 @@ var Judge = (function () {
     if (!nt) { nt = {}; (j.nt || []).forEach(function (w) { nt[one(w)] = 1; }); Object.defineProperty(item, '_nt', { value: nt }); }
     typed = String(typed).replace(/\s+/g, ' ').trim();
     if (!typed) return { v: 'empty' };
+    /* two signs asked for: "+, +" is read as it would be said */
+    if (j.t === 'w' && /positive|negative/.test(j.ok[0])) typed = typed.replace(/(^|[\s,(])\+(?=$|[\s,)])/g, '$1positive').replace(/(^|[\s,(])[-−–](?=$|[\s,)])/g, '$1negative');
     var r = j.t === 'w' ? term(j.ok, j, typed, q, nt) : j.t === 'n' ? number(j, j, typed, q) : j.t === 'm' ? multi(j, typed, q, nt) : expression(j, typed);
     return r;
   }

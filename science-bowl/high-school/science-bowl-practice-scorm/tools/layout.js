@@ -1,27 +1,28 @@
 /* node tools/layout.js: everything a student works with fits a school Chromebook without scrolling or zooming.
  *
  * Every question is opened in the page, at 1366 x 650 (the browser window) and 1366 x 520 (Schoology's frame), and measured
- *   while it is answered, after a wrong answer (the longest feedback), with the answer shown, and with every line open.
+ *   while it is answered, after a wrong answer (the longest feedback), with the answer shown and the line that says when it
+ *   comes back, and with every line open.
  * The question, its picture and the button that goes on have to be inside the window. Then the home screen, the rules, the
- * results, the clocks and a narrow window, light and dark. The four parts run at the same time, in under a minute.
+ * results with the buzzer report, the clocks and a narrow window, light and dark. The four parts run at the same time, in under a minute.
  */
 const path = require('path');
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 const URL = 'file://' + path.join(__dirname, '..', 'src', 'index.html');
 const SIZES = [[1366, 650], [1366, 520]];
-const LOWEST = 140;
+const LOWEST = [140, 110];
 const bad = [];
 
 /* runs inside the page: one question after another, every state */
 function measure(args) {
   const [from, step, lowest] = args, out = [], H = window.innerHeight, items = DATA.items.concat(DATA.demo);
-  const stat = { n: 0, low: 1e9, beside: 0, pics: 0, sum: 0, later: 0 };
+  const stat = { n: 0, low: 1e9, beside: 0, pics: 0, sum: 0, small: 0 };
   const inside = (q, state, sel) => { const e = document.querySelector(sel); if (!e || !e.getClientRects().length) { out.push(q.id + ' ' + state + ': no ' + sel); return; } const r = e.getBoundingClientRect(); if (r.bottom > H + 1 || r.top < 0) out.push(q.id + ' ' + state + ': ' + sel + ' ends ' + Math.round(r.bottom - H) + ' px below the window'); };
   const wide = (q, state) => {
     if (document.documentElement.scrollWidth > window.innerWidth) out.push(q.id + ' ' + state + ': the page is wider than the window');
     document.querySelectorAll('#stage .panel, #stage .choice, #stage .step, #stage .answer, #stage .btnrow, #stage .verdict').forEach((e) => { if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline') out.push(q.id + ' ' + state + ': ' + e.className + ' is cut off by ' + (e.scrollWidth - e.clientWidth) + ' px'); });
   };
-  const pic = (q, state) => { const s = document.querySelector('#pic svg'); if (!q.f) return; if (!s) { out.push(q.id + ' ' + state + ': no picture'); return; } if (document.getElementById('pic').hidden) { if (state === 'answer given') out.push(q.id + ' ' + state + ': no room for the picture'); else stat.later++; return; } const r = s.getBoundingClientRect(); stat.pics++; stat.sum += r.height; stat.low = Math.min(stat.low, r.height); if (s.closest('#side')) stat.beside++; if (r.height < lowest) out.push(q.id + ' ' + state + ': the picture is ' + Math.round(r.height) + ' px high'); const cap = document.querySelector('#pic figcaption').getBoundingClientRect(); if (cap.bottom > H + 1) out.push(q.id + ' ' + state + ': the picture ends ' + Math.round(cap.bottom - H) + ' px below the window'); };
+  const pic = (q, state) => { const s = document.querySelector('#pic svg'); if (!q.f) return; if (!s) { out.push(q.id + ' ' + state + ': no picture'); return; } if (document.getElementById('pic').hidden) { out.push(q.id + ' ' + state + ': no room for the picture'); return; } const r = s.getBoundingClientRect(); stat.pics++; stat.sum += r.height; stat.low = Math.min(stat.low, r.height); if (s.closest('#side')) stat.beside++; if (r.height < 140) stat.small++; if (r.height < lowest) out.push(q.id + ' ' + state + ': the picture is ' + Math.round(r.height) + ' px high'); const cap = document.querySelector('#pic figcaption').getBoundingClientRect(); if (cap.bottom > H + 1) out.push(q.id + ' ' + state + ': the picture ends ' + Math.round(cap.bottom - H) + ' px below the window'); };
   const click = (sel) => document.querySelector(sel).click();
   /* a question that asks for the odd one out: what is asked for is in view, the choice has its line, and no true statement is struck through */
   const odd = (q, when, k) => {
@@ -42,8 +43,10 @@ function measure(args) {
     /* wrong answers */
     if (q.k === 'mc') {
       for (let k = 0, n = 0; k < 4; k++) if (k !== q.a) { click('.choice[data-k="' + k + '"]'); click('#submit'); n++; if (n < 3) { inside(q, 'after ' + n + ' wrong', '#qpanel'); inside(q, 'after ' + n + ' wrong', '#submit'); wide(q, 'after ' + n + ' wrong'); if (q.x) odd(q, 'after ' + n + ' wrong', k); } }
-      inside(q, 'after 3 wrong', '#submit');
-      click('.choice[data-k="' + q.a + '"]'); click('#submit');
+      inside(q, 'after 3 wrong', '#next'); wide(q, 'after 3 wrong');
+      if (q.x) odd(q, 'after 3 wrong', q.a);
+      App.open(q, ''); const go = document.getElementById('uncover'); if (go && go.offsetParent) click('#uncover'); const all = document.getElementById('allnow'); if (all && all.offsetParent) click('#allnow');
+      [0, 1, 2, 3].filter((k) => k !== q.a).slice(0, 2).concat(q.a).forEach((k) => { click('.choice[data-k="' + k + '"]'); click('#submit'); });
       inside(q, 'right at last', '#next'); wide(q, 'right at last');
       if (q.x) odd(q, 'right at last', q.a);
     } else {
@@ -62,13 +65,12 @@ function measure(args) {
       } else out.push(q.id + ': a wrong answer led to ' + App.q().phase);
     }
     App.open(q, '1');
-    pic(q, 'answer shown'); if (q.k !== 'mc') inside(q, 'answer shown', '#submit'); inside(q, 'answer shown', '#answer'); wide(q, 'answer shown');
+    /* in a set it also says when it comes back: the longest of these lines */
+    const back = document.createElement('p'); back.className = 'backline'; back.textContent = 'Another question on this idea comes later in this set and in one of your next ones like it.';
+    const row = document.querySelector('#side .btnrow'); row.parentNode.insertBefore(back, row); window.dispatchEvent(new Event('resize'));
+    if (App.q().phase !== 'done') out.push(q.id + ': the answer is shown, and it goes on to ' + App.q().phase);
+    pic(q, 'answer shown'); inside(q, 'answer shown', '#answer'); inside(q, 'answer shown', '#next'); inside(q, 'answer shown', '#qpanel'); wide(q, 'answer shown');
     if (q.k === 'mc') inside(q, 'answer shown', '.choice[data-k="' + q.a + '"]');
-    /* the right answer given once: the picture is there at the latest now */
-    if (q.k === 'mc') click('.choice[data-k="' + q.a + '"]');
-    else for (let n = 0; n < 2 && App.q().phase === 'reveal'; n++) { if (q.k === 'sa') type('987654'); else if (q.k === 'all' && !q.a.length) click('#none'); else q.a.forEach((x) => { const c = document.querySelector('.choice[data-k="' + (x - 1) + '"]'); if (c.getAttribute('aria-pressed') === 'false') c.click(); }); click('#submit'); }
-    if (App.q().phase !== 'done') out.push(q.id + ': the right answer given once did not lead on, but to ' + App.q().phase);
-    pic(q, 'answer given'); inside(q, 'answer given', '#next'); inside(q, 'answer given', '#answer');
     App.open(q, 'all');
     inside(q, 'every line', '#next'); wide(q, 'every line');
   }
@@ -79,7 +81,7 @@ async function questions(browser, size, part) {
   const p = await browser.newPage({ viewport: { width: size[0], height: size[1] } });
   p.on('pageerror', (e) => bad.push(size + ': ' + e.message));
   await p.goto(URL);
-  const [out, stat] = await p.evaluate(measure, [part, 2, LOWEST]);
+  const [out, stat] = await p.evaluate(measure, [part, 2, LOWEST[SIZES.indexOf(size)]]);
   out.forEach((x) => bad.push(size.join(' x ') + ' ' + x));
   await p.close();
   return stat;
@@ -97,13 +99,24 @@ async function screens(browser, size, dark) {
   await p.click('#start');
   await fits('buzzer', '#pass');
   await p.keyboard.press('Space');
+  await fits('after the buzz', '#begin'); await p.waitForSelector('#begin:enabled'); await fits('to begin', '.clock'); await p.click('#begin');
   await fits('after the buzz', '#submit');
   /* a whole set, all passed, to the results */
   await p.evaluate(() => { const S = App.state(); S.demo = 1; });
   await p.reload();
-  await p.evaluate(() => { let n = 0; const go = document.getElementById('resume') || document.getElementById('start'); go.click(); while (App.view() === 'set' && n++ < 80) { const q = App.q(); if (q.phase === 'read' || q.phase === 'think' || q.phase === 'answer') document.getElementById('pass').click(); else if (q.phase === 'fix') document.getElementById('showme').click(); else if (q.phase === 'reveal') { if (q.it.k === 'mc') document.querySelector('.choice[data-k="' + q.it.a + '"]').click(); else { for (let k = 0; k < 2 && App.q().phase === 'reveal'; k++) { if (q.it.k === 'sa') document.getElementById('typed').value = 'zz'; else document.querySelector('.choice').click(); document.getElementById('submit').disabled = false; document.getElementById('submit').click(); } } } else document.getElementById('next').click(); } });
+  /* a whole set: a buzz on every other question, and the rest passed */
+  for (let n = 0; n < 60 && await p.evaluate(() => !document.getElementById('home')); n++) {
+    if (await p.evaluate(() => { const go = document.getElementById('resume') || document.getElementById('start'); if (go) go.click(); return App.view() === 'results'; })) break;
+    if (n % 2) { await p.evaluate(() => { const b = document.getElementById('buzz'); if (b) b.click(); }); if (await p.locator('#begin').count()) { await p.waitForSelector('#begin:enabled'); await p.click('#begin'); } }
+    await p.evaluate((n) => { const pass = document.getElementById('pass'); if (pass) pass.click(); else if (App.q().phase === 'answer') { const q = App.q().it; if (q.k === 'sa') document.getElementById('typed').value = n % 4 ? 'zzqx' : '987654'; else (q.k === 'rank' ? q.a.slice().reverse() : [q.k === 'mc' ? q.a + 1 : 1]).forEach((x) => document.querySelector('.choice[data-k="' + (x - 1) + '"]').click()); for (let k = 0; k < 2 && App.q().phase === 'answer'; k++) document.getElementById('submit').click(); } if (App.q().phase === 'own') document.getElementById('ownno').click(); if (App.q().phase === 'fix') document.getElementById('showme').click(); document.getElementById('next').click(); }, n);
+  }
   if (await p.evaluate(() => App.view()) !== 'results') bad.push(at + ': the set did not reach the results');
   await fits('results', '#another');
+  if (!await p.locator('#buzreport .buzcard').count()) bad.push(at + ': no buzzer report');
+  /* nothing in the report is cut off */
+  const cut = async (what) => { (await p.evaluate(() => [...document.querySelectorAll('.buzcard, .mix span, .facts dt, .facts dd, .mixkey li')].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.className + ' "' + e.textContent.slice(0, 30) + '"'))).forEach((x) => bad.push(at + ' ' + what + ': cut off: ' + x)); };
+  await cut('results'); if (process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, 'results-' + size.join('x') + (dark ? '-dark' : '') + '.png'), fullPage: true });
+  await p.click('#home'); await fits('home, with a report', '#start'); await p.click('#buzall summary'); await fits('home, report open', '#start'); await cut('home'); if (process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, 'home-' + size.join('x') + (dark ? '-dark' : '') + '.png'), fullPage: true });
   await p.close();
 }
 
@@ -114,7 +127,7 @@ async function screens(browser, size, dark) {
   const stats = await Promise.all(jobs);
   await Promise.all([screens(browser, SIZES[0], false), screens(browser, SIZES[1], false), screens(browser, SIZES[1], true), screens(browser, [412, 860], false)]);
   await browser.close();
-  SIZES.forEach((s, k) => { const a = stats[k * 2], b = stats[k * 2 + 1]; console.log(s.join(' x ') + ': ' + (a.n + b.n) + ' questions, ' + (a.pics + b.pics) + ' pictures, ' + (a.beside + b.beside) + ' beside the question, ' + (a.later + b.later) + ' shown a step later, ' + Math.round((a.sum + b.sum) / (a.pics + b.pics)) + ' px high on average, ' + Math.round(Math.min(a.low, b.low)) + ' at least'); });
+  SIZES.forEach((s, k) => { const a = stats[k * 2], b = stats[k * 2 + 1]; console.log(s.join(' x ') + ': ' + (a.n + b.n) + ' questions, ' + (a.pics + b.pics) + ' pictures, ' + (a.beside + b.beside) + ' beside the question, ' + Math.round((a.sum + b.sum) / (a.pics + b.pics)) + ' px high on average, ' + (a.small + b.small) + ' under 140 px, ' + Math.round(Math.min(a.low, b.low)) + ' at least'); });
   if (bad.length) { console.log(bad.slice(0, 80).join('\n')); console.log('LAYOUT: ' + bad.length + ' PROBLEMS'); process.exit(1); }
   console.log('LAYOUT: OK');
 })();

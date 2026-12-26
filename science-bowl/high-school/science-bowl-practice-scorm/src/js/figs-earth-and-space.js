@@ -158,12 +158,12 @@
     return [420, 184, s];
   };
 
-  F.moonrise = function () {
+  F.moonrise = function (arg) {
     var X = function (h) { return 116 + h * 292 / 30; }, s = '';
     s += bx(X(0), 20, X(6) - X(0), 126, 'fill') + bx(X(6), 20, X(18) - X(6), 126, 'l5') + bx(X(18), 20, X(30) - X(18), 126, 'fill');
     [[0, 'midnight'], [6, 'sunrise'], [12, 'noon'], [18, 'sunset'], [24, 'midnight'], [30, '']].forEach(function (q) { s += ln(X(q[0]), 20, X(q[0]), 146, 'grid', 1.2) + tx(X(q[0]), 14, q[1], { a: q[0] ? 'm' : 'm', z: 11 }); });
     [['new', 6, 'fill'], ['first quarter', 12, 'c2'], ['full', 18, 'c1'], ['third quarter', 0, 'c1']].forEach(function (q, k) {
-      var y = 40 + k * 29, hot = k === 1; s += tx(108, y + 4.5, q[0], { a: 'e', b: hot, c: hot ? 'c2' : 'ink' }) + bx(X(q[1]), y - 8, X(12) - X(0), 16, hot ? 'l2' : 'l1', hot ? 'c2' : 'c1', hot ? 2.4 : 1.5, 8) + ar(X(q[1]) + 1, y + 7, X(q[1]) + 1, y - 13, hot ? 'c2' : 'c1', 2.4) + tx((X(q[1]) + X(q[1] + 12)) / 2, y + 4, hot ? 'noon to midnight' : 'up', { a: 'm', z: 11 });
+      var y = 40 + k * 29, hot = k === (arg === 'full' ? 2 : 1); s += tx(108, y + 4.5, q[0], { a: 'e', b: hot, c: hot ? 'c2' : 'ink' }) + bx(X(q[1]), y - 8, X(12) - X(0), 16, hot ? 'l2' : 'l1', hot ? 'c2' : 'c1', hot ? 2.4 : 1.5, 8) + ar(X(q[1]) + 1, y + 7, X(q[1]) + 1, y - 13, hot ? 'c2' : 'c1', 2.4) + tx((X(q[1]) + X(q[1] + 12)) / 2, y + 4, hot ? (arg === 'full' ? 'the whole night' : 'noon to midnight') : 'up', { a: 'm', z: 11 });
     });
     s += tx(X(0), 164, 'each arrow: the Moon rises', { c: S }) ;
     return [420, 170, s];
@@ -302,8 +302,8 @@
     return [420, 184, s];
   };
 
-  F.spectral = function () {
-    var s = '', T = [['O', 'over 30,000', '#7aa2ff', 21], ['B', '10,000 to 30,000', '#9dbbff', 18], ['A', '7,500 to 10,000', '#cfdcff', 16], ['F', '6,000 to 7,500', '#f4f2ff', 14.5], ['G', '5,200 to 6,000', '#ffe9a8', 13], ['K', '3,700 to 5,200', '#ffbf73', 11.5], ['M', '2,400 to 3,700', '#ff8a5c', 10]], hot = { A: '3', F: '2', M: '1' };
+  F.spectral = function (arg) {
+    var s = '', T = [['O', 'over 30,000', '#7aa2ff', 21], ['B', '10,000 to 30,000', '#9dbbff', 18], ['A', '7,500 to 10,000', '#cfdcff', 16], ['F', '6,000 to 7,500', '#f4f2ff', 14.5], ['G', '5,200 to 6,000', '#ffe9a8', 13], ['K', '3,700 to 5,200', '#ffbf73', 11.5], ['M', '2,400 to 3,700', '#ff8a5c', 10]], hot = arg === 'two' ? { B: 1, M: 1 } : { A: 1, F: 1, M: 1 };
     T.forEach(function (q, k) {
       var x = 32 + k * 59, h = hot[q[0]]; if (h) s += bx(x - 28, 6, 56, 122, 'l2', 'c2', 2, 8);
       s += ci(x, 38, q[3], q[2], S, 1.4) + tx(x, 82, q[0], { a: 'm', b: 1, z: 18, c: h ? 'c2' : 'ink' });

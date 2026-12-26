@@ -247,12 +247,13 @@ def science_bowl():
         if q.get('accepted'):
             ed['answer'] += ' (accept: ' + '; '.join(plain(a) for a in q['accepted']) + ')'
         yield make_item(id=q['id'], k='question', f='Multiple choice' if mc else 'Free response', c='sb', tp=[q['category']], n=q['topic'],
-                        sub=f"{q['type'].capitalize()}, {q['format'].lower()} ({q['year']}: set {q['set']}, round {q['round']}, number {q['number']})",
+                        sub=f"{q['type'].capitalize()}, {q['format'].lower()} (" + (f"{q['year']}: set {q['set']}, round {q['round']}, number {q['number']}" if q.get('set') else 'written for the practice activity')
+                            + ('; variation in the family: ' if q.get('variation') else '; family: ') * bool(q.get('family')) + q.get('family', '') + ')',
                         b=stem if mc else ed['question'], o=[dict(t='text', v=o) for o in opts] if mc else None, oa=q['key'] if mc else '',
                         a=ed['answer'], w=ed['explanation'], am=SB_BANK + 'images/' + q['figure'] + '.png' if q.get('figure') else '',
                         l=SB_SIM + '?q=' + q['id'], ed=ed, fb=[['clue', 'Clue after a miss']] + [[k, l] for k, l, _ in lines], st=q.get('steps') or [],
                         fl=[['why' if mc else 'explanation', 'Explanation'], ['clue', 'Clue']] + [[k, 'Feedback for ' + l] for k, l, _ in lines],
-                        x=' '.join([q['id'], 'Science Bowl', q['type'], q['topic'], stem, ed['answer']] + opts + [ed[k] for k, _, _ in lines] + [ed['clue'], ed['explanation']]))
+                        x=' '.join([q['id'], 'Science Bowl', q['type'], q['topic'], q.get('family', ''), 'variation' if q.get('variation') else '', stem, ed['answer']] + opts + [ed[k] for k, _, _ in lines] + [ed['clue'], ed['explanation']]))
 
 
 LOADERS = [problems, quiz, bank, ap_bank, science_bowl, molecules, simulations]

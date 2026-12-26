@@ -350,6 +350,7 @@
     s += tx(24, 118, 'Okazaki fragments', { c: 'c1', b: 1 });
     [139, 83].forEach(function (x) { s += ci(x, 134, 8, hel ? 'fill' : 'l2', hel ? S : 'c2', 2); });
     s += tx(112, 172, 'DNA ligase joins the pieces', { a: 'm', b: !hel, c: hel ? S : 'c2' }) + pa('M112 160L86 144M116 160L137 144', S, 1.2);
+    if (arg === 'primer') s += [[190, 176], [134, 120], [78, 64]].map(function (q) { return ln(q[0], 134, q[1], 134, 'c6', 7); }).join('') + ln(22, 48, 36, 48, 'c6', 7) + tx(148, 118, 'primer', { b: 1, c: 'c6' }) + ln(172, 122, 182, 130, 'c6', 1.4);
     s += pa('M240 91l22 -20v40z', hel ? 'c2' : S, 2, hel ? 'l2' : 'fill') + tx(268, 130, 'helicase opens', { b: hel, c: hel ? 'c2' : S }) + tx(268, 145, 'the double helix', { b: hel, c: hel ? 'c2' : S }) + ln(266, 122, 256, 108, S, 1.2) + tx(330, 58, 'the fork moves', { a: 'm', z: 11.5 }) + ar(296, 68, 364, 68, S, 1.8);
     return [420, 180, s];
   };
@@ -476,7 +477,19 @@
     return [420, 168, s];
   };
 
+  /* tall T over short t, green G over yellow g: a pea plant in every box of TtGg x TtGg */
+  function tallyellow() {
+    var g = ['TG', 'Tg', 'tG', 'tg'], x0 = 40, y0 = 28, w = 48, h = 34, s = '';
+    var plant = function (x, y, tall, c) { var H = tall ? 25 : 12; return ln(x, y, x, y - H, 'ink', 2) + ov(x - 5, y - H * 0.5, 5, 2.6, 'ink') + ov(x + 5, y - H * 0.75, 5, 2.6, 'ink') + ci(x, y - H, 5, c, 'ink', 1); };
+    g.forEach(function (a, i) { s += tx(x0 + w * i + w / 2, 20, a, { a: 'm', b: 1 }) + tx(x0 - 8, y0 + h * i + h / 2 + 4, a, { a: 'e', b: 1 }); });
+    g.forEach(function (a, i) { g.forEach(function (b, j) { var tall = a[0] === 'T' || b[0] === 'T', green = a[1] === 'G' || b[1] === 'G', hit = tall && !green; s += bx(x0 + w * j, y0 + h * i, w, h, hit ? 'l2' : 'none', 'soft', 1) + plant(x0 + w * j + w / 2, y0 + h * i + h - 2, tall, green ? 'c3' : 'c5'); }); });
+    s += bx(x0, y0, 4 * w, 4 * h, 'none', 'ink', 1.5) + tx(252, 34, 'TtGg × TtGg', { b: 1 });
+    [['tall, green: 9', 1, 'c3'], ['short, green: 3', 0, 'c3'], ['tall, yellow: 3', 1, 'c5'], ['short, yellow: 1', 0, 'c5']].forEach(function (q, k) { s += plant(264, 68 + k * 33, q[1], q[2]) + tx(282, 62 + k * 33, q[0], k === 2 ? { b: 1, c: 'c2' } : {}); });
+    return [420, 170, s];
+  }
+
   F.dihybrid = function (arg) {
+    if (arg === 'tall') return tallyellow();
     var g = ['YR', 'Yr', 'yR', 'yr'], x0 = 40, y0 = 28, w = 48, h = 34, s = '', n = 0;
     g.forEach(function (a, i) { s += tx(x0 + w * i + w / 2, 20, a, { a: 'm', b: 1 }) + tx(x0 - 8, y0 + h * i + h / 2 + 4, a, { a: 'e', b: 1 }); });
     g.forEach(function (a, i) { g.forEach(function (b, j) {

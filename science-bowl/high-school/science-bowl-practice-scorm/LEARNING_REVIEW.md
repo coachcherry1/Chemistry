@@ -1,5 +1,20 @@
 # Learning review: Science Bowl Practice
 
+## 2026-12-26, v7 (the teacher: copying is not retrieval, a promised question did not return, and "smectic" was answered from the opening words)
+
+- **Retrieval practice:** the last step after a miss was "type the right answer once", with the answer or its explanation in view. That was copying from working memory, so it is gone for every kind of question.
+  The retrieval is now the question's return, after other questions. The page says when it will come, and it does: v6 dropped the last of an odd number of missed questions (one missed, none returned). Now every miss
+  returns, and a check proves it for 1 to 20 misses in every category.
+- **Concepts, not questions:** the teacher missed the liquid crystal question and answered its return after eight words that settle nothing. Two changes. 60 ideas, 10 in each category, are now families, and a missed
+  question returns as another question on the same idea: other words, another direction, another case, sometimes the same opening with a different answer (the second "Scientists supported by the Department of Energy are ..." is
+  nematic). And in all 1,200 questions, a right answer given before the deciding words does not count as learned.
+- **Desirable difficulty:** in Regional rules the 15 seconds after a buzz are gone. The student is recognized, has 2 seconds to begin aloud, and types with no limit, so what is timed is thinking, not typing.
+- **Calibration:** toss-ups and bonuses are reported apart, with the price of a wrong interruption (4 points, and a chance at 14 more).
+- **Dual code:** each of the 180 variations has a picture with its explanation (its family's, or its own), all looked at in light and in dark.
+- **Missing:** the families hold 143 of the 1,200 questions, so about 4 in 10 misses return in new words in a student's first sets. The others return in their own words, with the check on early answers.
+  More families would raise that; which ideas come next is best chosen from what students miss.
+- **To watch:** whether 2 seconds are enough on a tablet, whether students do say the answer aloud (the tap is taken on trust), and whether a variation is harder than the question it stands for.
+
 ## 2026-12-25, v6 (the teacher: the feedback on a NOT question "seems contradictory")
 
 - **Written for a novice:** 22 multiple choice questions ask for the odd one out (NOT, LEAST, false, cannot). The page put a green check on a false statement and a red line through a true one,

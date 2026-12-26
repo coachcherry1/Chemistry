@@ -1,17 +1,18 @@
 # Science Bowl question bank
 
 1,200 high school questions (100 toss-up and bonus pairs in each of the six categories) from the U.S. Department of Energy's National Science Bowl
-sample questions, 2018 to 2022, with feedback written for the practice activity. The Office of Science says that its site's materials are in the public domain and
+sample questions, 2018 to 2022, with feedback written for the practice activity, and 60 question families with 180 variations. The Office of Science says that its site's materials are in the public domain and
 asks to be acknowledged; its logo is not used.
 
 | File | What it is |
 | --- | --- |
 | `questions/<category>.txt` | **The source:** the answers and feedback for each question. Edit these |
+| `questions/families/<category>.txt` | **The families:** which questions share an idea, and the variations that a missed one comes back as |
 | `questions/first-try.txt` | The guided first question |
 | `raw/doe-2018-2022.json` | All 3,246 questions of sets 12 to 17 as the DOE wrote them, read by script. Used for the wording; not edited |
 | `questions.json` | The bank, generated: used by the index page, the review copies and the answer key |
 | `images/` | The feedback pictures as PNG files, generated |
-| `review-copy/` | A Word file and a PDF for each category, generated: every question with everything a student can be shown |
+| `review-copy/` | A Word file and a PDF for each category, and one of each for the question families, generated: every question with everything a student can be shown |
 | `build/` | `build.js` (the bank and the package's `data.js`), `images.js`, `review_copy.py`, `check-edits.js`; `text.js` (markup and how it is read aloud), `tex.js` (worked steps), `fixes.js` (repairs to the wording), `lookalikes.js` (real words that look like an answer), `serials.json` (a number per question that never changes, because saves use it) |
 
 A question is numbered as in the DOE's files: 17.1.1T is set 17, round 1, question 1, the toss-up; B is its bonus.
@@ -47,6 +48,22 @@ question that asks for the odd one out (NOT, LEAST, false, cannot) also has `O t
 right choice is it. The validator fails without it. A numbered list has a reason for each item (`1`, `2`, ...). `M` is an answer in several parts (`MO` when the order counts; a part may be an equation, `x=4/3`) and `E` an
 expression: in x and y, with π, √ or e, a + bi, or a vector in i, j and k. In an answer line, braces are a calculation.
 Markup: `CO_2`, `10^{-3}`. No em dashes.
+
+## The families
+
+```
+= common-ion Common ion effect :: 13.4.4T 12.11.15T      the family's id and name, and the questions of the bank that belong to it
+
+@ common-ion.3B Acids and bases                          a variation written here (T or B; numbered 1 to 3) ...
+Q A small amount of one salt is dissolved in ...         ... has its wording here,
+P Sodium fluoride | Potassium fluoride | ...             its four choices, if it is multiple choice,
+K Z                                                      and the right one
+@ 17.13.4B Equilibrium                                   a variation from the DOE's files: its wording comes from raw/
+```
+
+Everything else is written as for any question. Each family has three variations, no variation is in the 1,200, and no question is in two families. 63 of the 180 are DOE questions, 117 were written
+here and are marked "Variation" on screen. A variation asks for the same idea in other words, the other way round or in another case; its own answer is worked out like any other. The validator checks the counts, that none copies
+a DOE question, and that every miss of a family returns as each variation in turn before any is used again.
 
 ## Adding questions
 
