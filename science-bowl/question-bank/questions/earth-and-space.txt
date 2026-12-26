@@ -1989,3 +1989,500 @@ Y The energy grows with the volume, the radius cubed. The loss grows with the su
 S $\frac{R^3}{R^2} = R^1$
 Z what power of the planet's radius
 F cooltime :: Twice the radius: 8 times the heat, 4 times the surface, twice the time.
+
+@ 14.12.17T Stars
+W A type Ia supernova is a white dwarf that takes too much gas from a neighbour. Betelgeuse is a giant star of its own.
+Y A classical nova is a flash on the surface of a white dwarf. It leaves the star in place.
+Z A planetary nebula is what a star like the Sun leaves behind. Betelgeuse has far too much mass for a quiet end.
+C It is a red supergiant with more than 10 times the mass of the Sun. How do stars of that size end?
+Y A star this heavy fuses elements up to iron in its core. Iron gives no energy, so the core collapses, and the rest is blown away: a type II supernova. It could be tomorrow or in 100,000 years. For some weeks it would be about as bright as the half Moon.
+Z evolution of Betelgeuse
+F starfates :: A star like the Sun ends quietly. A star like Betelgeuse explodes.
+
+@ 14.12.17B Comets
+X The gas tail does lead on the way out. But the sunlight pushes the dust away from the Sun as well.
+Y The dust tail does lead on the way out. But the solar wind blows the gas tail away from the Sun as well.
+Z That is the case on the way in, before the comet reaches the Sun.
+C The tails point away from the Sun, whatever the comet does. Now it is moving away from the Sun. So where are they?
+Y The solar wind and the sunlight push gas and dust outward. On the way in, the tails stream behind the comet. On the way out, the comet follows its own tails.
+Z closest approach to the Sun
+F tailsout :: The tails point away from the Sun. On the way out they go ahead of the comet.
+
+@ 12.2.6T Light from stars
+A spectroscopy = spectral analysis = spectrometry = spectroscopic analysis = spectrum analysis
+- photometry :: Photometry measures only how bright something is. This one splits the light by wavelength.
+- interferometry :: Interferometry joins the light of several telescopes to see finer details.
+- astrometry :: Astrometry measures where the stars are.
+- telescope = telescopes = astronomy :: A telescope gathers the light. The question asks what is then done with it.
+- radiometry :: Radiometry measures how much energy arrives. The question asks for the study of the wavelengths.
+C The light is split into a rainbow, and the lines in it are read.
+Y Each element absorbs and gives off its own set of wavelengths. So the lines in the light of a star tell what it is made of, how hot it is and how fast it moves. Helium was found in the Sun this way, before it was found on Earth.
+Z interacts with or emits
+F absorblines :: Split the light, and the dark lines show which elements are there.
+
+@ 12.2.6B Comets
+A Perseid = Perseids = the Perseids = Perseid meteor shower
+- Leonid = Leonids :: The Leonids come in November, from Comet Tempel-Tuttle. The names are easy to mix up.
+- Orionid = Orionids = Eta Aquariids = Eta Aquarids :: Those come from Halley's Comet, in October and May.
+- Geminid = Geminids :: The Geminids come in December, and they come from an asteroid.
+- Lyrid = Lyrids = Quadrantid = Quadrantids :: That one comes in April or in January.
+- Taurid = Taurids = Ursid = Ursids :: That one comes at the end of the year.
+C The meteors seem to come from the constellation of the hero who saved Andromeda. They peak around August 12.
+Y Comet Swift-Tuttle has left dust all along its orbit, and Earth runs through it every summer. The grains hit the air at 59 kilometers per second and burn up. In perspective, their parallel paths seem to start in Perseus.
+Z active from mid-July
+F showers :: The brightest showers of the year, each named after a constellation.
+
+@ 17.5.17T Minerals
+W Bornite is an ore of copper, called peacock ore for its colours.
+X Graphite is soft too, but it is carbon, and it splits in one direction only.
+Y Sphalerite is the main ore of zinc, and it splits in six directions.
+C Its formula is PbS. It breaks into shiny cubes, and it is very heavy.
+Y Galena is lead sulfide. It has the same arrangement of ions as salt, so it breaks in three directions at right angles, into cubes. It is soft enough to scratch with a copper coin, and more than seven times as dense as water.
+Z industrial ore of lead
+F galena :: Three directions of cleavage at right angles give cubes.
+
+@ 17.5.17B Weather
+1 Inside one air mass the temperature is even, so there is nothing to feed such a storm. Tropical cyclones form there.
+2 Where two air masses meet, warm air slides up over cold air. That gives the storm its energy.
+3 The polar front is the most important place, where cold polar air meets mild air.
+C These are the storms with a warm front and a cold front. Where do fronts lie?
+Y An extratropical cyclone lives on a contrast in temperature. So it forms along a front, above all along the polar front, below the jet stream. A hurricane is different: it lives on warm water, inside a single mass of warm air.
+Z extratropical cyclones form
+F wavecyc :: A wave on the front between cold and warm air grows into a cyclone.
+
+@ 13.1.1T Minerals
+X Vitreous is the shine of glass, as on quartz. Diamond sends back much more light.
+Y Pitchy looks like tar, dark and dull.
+Z Resinous looks like amber or resin, as on some sphalerite.
+C The word comes from the Greek for something that cannot be broken, and so does the word diamond.
+Y Adamantine is the strongest luster of clear minerals. The index of refraction of diamond is 2.42, so it reflects 17% of the light that hits it, and glass only about 4%. The cut then sends the light back out at the top.
+Z luster of cut diamonds
+F sparkle :: Diamond sends back about four times as much light from its surface as glass does.
+
+@ 13.1.1B Early atmosphere
+W The explosion of animal life needed oxygen in the air. So photosynthesis had to come first.
+X Long before the first animals, rusty bands of iron on the sea floor already show oxygen.
+Z That would be 3.5 billion years ago, about when life itself appeared. Making oxygen came later.
+C The Cambrian Explosion was about 540 million years ago. The air gained oxygen about 2.4 billion years ago. Subtract.
+Y Cyanobacteria began to split water between about 3 and 2.5 billion years ago. At first the iron in the sea took up the oxygen. The first oxygen stayed in the air about 2.4 billion years ago, roughly two billion years before the Cambrian.
+Z relative to the Cambrian Explosion
+F oxytime :: Oxygen came first, and large animals came about two billion years later.
+
+@ 16.1.12T Saturn
+A Cassini division = Cassini = Cassini's division = Cassini gap = the Cassini division
+- Encke gap = Encke = Encke division :: The Encke gap is narrow and lies inside the A ring.
+- Roche limit = Roche division = Roche :: The Roche division is outside the A ring. The Roche limit is a distance, inside which a moon breaks up.
+- Kirkwood gap = Kirkwood gaps = Kirkwood :: The Kirkwood gaps are in the asteroid belt. They have the same kind of cause.
+- Keeler gap = Keeler = Huygens gap = Huygens = Colombo gap = Maxwell gap :: That one is much narrower, inside one of the rings or at its edge.
+C It is named after the Italian-French astronomer who saw it in 1675. A spacecraft had the same name.
+Y The gap is 4,700 kilometers wide. A piece of ice there would go around twice while the moon Mimas goes around once. The pulls add up and clear the gap. A small telescope can show it.
+Z A and B rings
+F saturnrings :: The wide gap between the A ring and the B ring.
+
+@ 16.1.12B Earth's atmosphere
+W At 100 kelvins the air itself would be close to freezing. Earth gets far more sunlight than that.
+Y That is nearer to the real surface, 288 kelvins. The greenhouse effect makes the difference.
+Z At 350 kelvins the oceans would steam.
+C Balance the sunlight taken in with the heat sent out, and leave out the greenhouse effect. Is that colder or warmer than the real 288 kelvins?
+Y Earth takes in about 240 watts per square meter, averaged over its surface. A body that sends out the same amount has a temperature of 255 kelvins, or -18 degrees Celsius. Greenhouse gases keep the surface 33 degrees warmer.
+S $T = \left(\frac{240}{5.67 \times 10^{-8}}\right)^{1/4} \approx 255\ \text{K}$
+Z radiative equilibrium temperature
+F radequil :: Without greenhouse gases, Earth would be at 255 kelvins and frozen.
+
+@ 14.8.13T Geologic time
+A epochs = epoch
+- eras = era :: Eras are larger. A period is a part of an era.
+- eons = eon :: Eons are the largest units of all.
+- ages = age :: Ages are one step smaller. An epoch is divided into ages.
+- stages = series = systems :: Those are the names for the layers of rock, not for the time.
+C Eon, era, period, and then? We live in the Holocene.
+Y From long to short: eon, era, period, epoch, age. The Quaternary Period has two of them, the Pleistocene with its ice ages and the Holocene since then.
+Z periods divided
+F timeunits :: Each unit is a part of the one above it.
+
+@ 14.8.13B Metamorphic rocks
+W A piece of foreign rock in a granite is a xenolith.
+X A fossil in shale shows that the rock was hardly heated at all.
+Y Stones dropped from melting ice are dropstones.
+C Porphyry means large crystals in a fine background. And the ending -blast means grown during metamorphism.
+Y Some minerals grow large while the rest of the rock stays fine. Garnets do that in a schist, and while they grow they may even swallow the grains around them. In an igneous rock such a large crystal is a phenocryst.
+Z porphyroblast
+F porphyro :: A large garnet has grown between the fine layers of a schist.
+
+@ 14.10.21T The Sun
+A G = G2 = G2V = G-type = class G = G type = type G = G2 V
+- K = M = K-type = M-type :: Those stars are cooler and more orange or red than the Sun.
+- F = A = F-type = A-type :: Those stars are hotter and whiter than the Sun.
+- O = B :: Those are the hottest stars, blue and short-lived.
+- V = V-type :: The V says that it is a main-sequence star. The question asks for the letter of the spectral type.
+C The order is O, B, A, F, ?, K, M, from hot to cool. The Sun is on the cooler side, at 5,800 kelvins.
+Y The Sun's surface is at about 5,800 kelvins, and its full type is G2V: near the hot end of G, on the main sequence. Its light is really white. The air makes it look yellow.
+Z spectral type of the Sun
+F obafgkm :: From hot and blue to cool and red. The Sun is a G star.
+
+@ 14.10.21B Earthquake waves
+1 P waves are pressure waves that go right through Earth, the core as well.
+2 Rayleigh waves roll along the surface, as waves on water do.
+3 S waves shake from side to side and go through the mantle. They cannot cross the liquid core.
+C P and S waves are called body waves. Which name is left?
+Y There are two kinds of surface wave, both named after the scientists who explained them: Rayleigh waves and Love waves. They are slower than P and S waves, but they shake buildings the most.
+Z seismic waves that are surface waves
+F bodysurf :: P and S waves go through Earth. Rayleigh waves stay at the surface.
+
+@ 13.1.8T Orbits
+W The period and the distance belong together in the third law.
+X No law of Kepler's connects the mass with the spin.
+Z Equal areas in equal times is the second law.
+C The three laws are about the shape, the speed and the time, in that order.
+Y The first law says that the orbits of the planets are ellipses, with the Sun at one focus. Before Kepler, everybody had used circles. He found the ellipse from the measurements of Mars.
+Z first law of planetary motion
+F kepler3 :: Three laws: the shape, the equal areas, and the period.
+
+@ 13.1.8B Telescopes
+A Newtonian = Newton = Newton's = Newtonian telescope = Newtonian reflector
+- Cassegrain :: In a Cassegrain the secondary mirror sends the light back through a hole in the main mirror. The eyepiece is at the back.
+- Gregorian :: A Gregorian also sends the light back through the main mirror.
+- Schmidt-Cassegrain = Schmidt = Maksutov = Ritchey-Chretien :: That one has its eyepiece or camera at the back, or inside.
+- refractor = refracting = Galilean = Keplerian :: Those use lenses, not mirrors.
+- Dobsonian :: Dobsonian is the name of the simple stand. The mirrors on it are of the type that the question asks for.
+C It is named after the man who built the first working reflecting telescope, in 1668. He also has three laws of motion.
+Y The curved mirror at the bottom sends the light back up. A small flat mirror, tilted by 45 degrees, turns it out through the side. So your head does not block the light.
+Z deflect the light by 90 degrees
+F newtontel :: A flat mirror at 45 degrees sends the light out at the side.
+
+@ 13.3.17T Rock layers
+W Superposition says that the lower layer is older. That is about time, not about how far a layer reaches.
+X Original horizontality says that layers are laid down flat. This principle says how far they go.
+Y Faunal succession says that fossils follow each other in a fixed order.
+C The two sides of a canyon show the same layers. Which word means "to the side"?
+Y Lateral means sideways. Sediment settles over the whole floor of a sea, and the layer ends only where the sediment runs out or changes. So layers that match on both sides of a valley were once joined, and the river cut through them.
+Z extend in all directions
+F lateral :: The same layers on both sides: the river cut through what was once joined.
+
+@ 13.3.17B Hurricanes
+1 A tornado is a narrow spinning column under a thunderstorm, some hundreds of meters wide.
+2 A typhoon is the same kind of storm as a hurricane, in the western Pacific.
+3 A derecho is a long line of thunderstorms with strong straight winds, over land.
+C One storm has different names in different oceans. Which one is the name in the western Pacific?
+Y Hurricane, typhoon and cyclone are three names for one thing: a large storm that turns around a warm centre and lives on warm sea water. It is called a typhoon near Japan and the Philippines.
+Z tropical cyclones
+F namesmap :: One kind of storm with three names, depending on the ocean.
+
+@ 17.14.10T Metamorphic rocks
+W Contact metamorphism is the slow baking beside hot magma.
+Y Burial metamorphism takes millions of years under thick sediment.
+Z Low grade means cool and gentle. Rock does not melt then.
+C Tektites are drops of natural glass, scattered over hundreds of kilometers. What could throw melted rock that far?
+Y When a large meteorite hits, the shock lasts less than a second, with enormous pressure and heat. The ground melts and splashes high into the air, and the drops freeze into glass as they fly. Some fell over a tenth of Earth's surface.
+Z Tektites
+F tektite :: An impact melts the ground, and the drops harden in flight.
+
+@ 17.14.10B Sedimentary rocks
+1 Chert can come from the silica shells of radiolarians and diatoms, which sink to the deep sea floor.
+2 Most limestone comes from shells, corals and plankton that made calcite.
+3 Phosphorite holds phosphate from bones, teeth and the remains of plankton. Fertilizer is made from it.
+C Think of shells of calcite, shells of silica, and bones.
+Y All three can be made of what living things leave behind. Shells of calcite give limestone, shells of silica give chert, and bones and organic matter give phosphorite. Chert and limestone can also form without life.
+Z formed by dead organisms
+F deadrocks :: Three kinds of remains, and three kinds of rock.
+
+@ 15.14.9T Moons
+A Europa
+- Ganymede :: Ganymede has light grooves and dark old plains, and many craters.
+- Io :: Io is covered with volcanoes and sulfur. It has no ice.
+- Callisto :: Callisto has the most craters of all of them, and hardly any lines.
+- Enceladus :: Enceladus has cracks too, but it belongs to Saturn.
+C It is the smallest of the four, with a smooth shell of ice over an ocean.
+Y Jupiter's pull bends the ice as this moon goes around. The shell cracks, and warmer, salty ice comes up in dark lines, which are often double or triple. Under the ice is an ocean with more water than all the seas of Earth.
+Z Galilean moon
+F europa :: Cracks in a shell of ice, over a deep ocean.
+
+@ 15.14.9B Units
+A inverse seconds = inverse second = one over seconds = reciprocal seconds = 1/s = per second = s^-1 = 1/seconds = reciprocal second = 1/second = seconds to the negative one = s-1 = seconds^-1 = one over second = seconds to the minus one = 1 over seconds = 1/sec
+- km/s/Mpc = kilometers per second per megaparsec = km/s per Mpc = kilometer per second per megaparsec :: Those are the usual units, but not base units. Kilometers and megaparsecs are both lengths, so they cancel.
+- seconds = second = s :: Upside down. A speed divided by a distance leaves one over a time.
+- meters per second = m/s :: That is a speed. The constant is a speed for each unit of distance.
+- hertz = Hz :: Hertz is the same size, but it is a derived unit with its own name. Give it with the base unit.
+- unitless = none = no units = dimensionless :: The lengths cancel, but the time stays.
+C It is a speed divided by a distance. Which unit cancels, and what is left?
+Y Usually it is about 70 kilometers per second for each megaparsec. Both are lengths, so they cancel, and one over a time is left: about 2.3 × 10^{-18} per second. Turned over, it gives about 14 billion years, close to the age of the universe.
+S $\frac{\text{m/s}}{\text{m}} = \frac{1}{\text{s}}$
+Z Hubble constant
+F hubbleunit :: Speed over distance: the lengths cancel, and one over time is left.
+
+@ 13.4.14T Valleys
+W More water would make the river wider, but it would still cut mostly downward. Something else moves the sides.
+X Glaciers leave a U-shaped valley with a wide, flat floor.
+Y Bends with cut banks and point bars make a flat floor, in the lowlands. A V-shape has none.
+C The river cuts down like a saw. What makes the walls of the cut lean back?
+Y A river by itself would cut a narrow slot. But rocks and soil fall, slide and creep down the steep walls, and small streams wash them. The river carries it all away. So the sides lean back into a V.
+Z V-shaped river valleys
+F vvalley :: The river cuts down, and the slopes slide in from both sides.
+
+@ 13.4.14B Water on Earth
+1 Second. Lakes and reservoirs hold about 0.3% of the fresh water.
+2 First. All the water vapor in the air is about 0.04% of it.
+3 Last. Groundwater holds about 30%, more than anything but ice.
+C Most fresh water is ice. Of what is left, where is most of it hidden?
+Y About 69% of the fresh water is ice, and about 30% is groundwater. Everything that we see, lakes and rivers, is less than half a percent. The water in the air is a tenth of that, but it is replaced every nine days.
+Z share of the world's total freshwater
+F freshlog :: The scale goes up by tens: vapor, lakes, groundwater.
+
+@ 13.2.16T Metamorphic rocks
+W Grade is the word for how strongly a rock was changed. These minerals show the grade.
+Y Foliation is the layering of the minerals, not a sign of temperature.
+Z They do work like a thermometer, but geologists use another word.
+C A finger that points to something is called by the same word, and so is the list at the back of a book.
+Y Chlorite, biotite, garnet, kyanite and sillimanite appear one after another as shale gets hotter and deeper. The mineral points to the conditions, as an index finger does. George Barrow mapped such zones in Scotland in 1893.
+Z indicators of the metamorphic environment
+F indexmin :: As the rock gets hotter, one mineral after another appears.
+
+@ 13.2.16B Igneous rocks
+1 Coal comes from plants. The best coal is shiny, but a shine is not a glassy texture: it was never melted.
+2 Obsidian is lava that cooled so fast that no crystals formed. It is solid glass.
+3 Pumice is glass too, blown up into a foam by gas.
+C A glassy texture comes from lava that cools too fast for crystals. Which one never was lava?
+Y Atoms need time to line up in crystals. When lava is chilled, they are frozen in a jumble, and that is glass. Obsidian and pumice can have the same composition. The difference is the gas.
+Z glassy texture
+F coolfast :: Cool slowly and crystals grow. Cool fast and the lava turns into glass.
+
+@ 15.3.15T Geologic time
+A era = eras
+- period = periods :: Periods are smaller. The Mesozoic has three: Triassic, Jurassic and Cretaceous.
+- eon = eons :: Eons are larger. The Mesozoic belongs to the Phanerozoic eon, the Mesoproterozoic to the Proterozoic.
+- epoch = epochs :: Epochs are smaller still, such as the Holocene.
+- age = ages = supereon :: That is another step of the ladder. Think of the time of the dinosaurs.
+C The Mesozoic is the time of the dinosaurs, and it has three periods. What is the unit above a period?
+Y Both names begin with meso, for middle. The Mesozoic is the middle era of the Phanerozoic eon, and the Mesoproterozoic is the middle era of the Proterozoic eon.
+Z division of geologic time
+F mesoeras :: Two middle eras, each in an eon of its own.
+
+@ 15.3.15B Igneous rocks
+1 Granite cooled slowly, deep down. It has crystals that you can see, and it makes up most large plutons.
+2 Andesite cooled fast at the surface. The same magma deep down makes diorite.
+3 Gabbro cooled slowly, deep down. At the surface the same magma makes basalt.
+C A pluton is magma that cooled underground. Which rock has crystals too small to see?
+Y Deep down, magma cools over thousands of years, and the crystals grow large. Rocks come in pairs with the same composition: granite and rhyolite, diorite and andesite, gabbro and basalt. The first of each pair is found in plutons.
+Z form a pluton
+F plutonpairs :: The same magma, cooled deep down or at the surface.
+
+@ 14.14.1T Earth's atmosphere
+A nitrogen = N_{2} = N2 = dinitrogen = nitrogen gas = N_2
+- oxygen = O2 :: Oxygen first appeared in the air in this eon, but it was only a small part of it.
+- carbon dioxide = CO2 :: There was more of it than today, but most of it had already gone into the sea and into rocks.
+- methane = CH4 :: Methane was a trace gas. It may have kept the early Earth warm.
+- hydrogen = helium :: Those light gases escaped into space very early.
+- water vapor = water :: Most of the water was in the ocean by then.
+C The most abundant gas has not changed since. What is most of the air today?
+Y Nitrogen came out of volcanoes, hardly reacts and does not dissolve much. So it has stayed. It was the main gas in the Proterozoic, 2.5 to 0.54 billion years ago, as it is now. Oxygen rose from almost nothing to a few percent.
+Z Proterozoic Eon
+F airthrough :: Nitrogen has been the main gas all along. Oxygen came late.
+
+@ 14.14.1B Rock layers
+X Building mountains lifts the land, and then the sea goes back. That gives the opposite order of layers.
+Y An oxbow lake is a cut-off bend of a river. It is a small, local thing.
+Z Heavy rain floods a valley for some days. It does not move the shore.
+C In this sequence, sand is covered by mud, and mud by limestone. Is the shore moving toward the land or away from it?
+Y As the sea rises, the shore moves inland. The place that was a beach comes to lie under deeper and deeper water. So beach sand is covered by mud, and mud by limestone. Looking up through the layers, you see the water getting deeper.
+Z transgressive stratigraphic sequence
+F transgress :: The sea moves in, and deep-water layers cover the beach.
+
+@ 13.15.16T Stars
+W Type O stars are the hottest, above 30,000 kelvins. Type A stars are at about 9,000.
+Y The other way around. A star with half of the Sun's mass gives only about a twentieth of its light.
+Z Supergiants have left the main sequence. The coolest stars on it are small red dwarfs.
+C A big star has more fuel, but it also burns it faster. Which effect wins?
+Y The light of a star grows roughly as its mass to the power 3.5. So a star with 10 times the mass burns its fuel about 3,000 times as fast, and it lasts only some 30 million years. The Sun has 10 billion years, and a red dwarf has trillions.
+S $t \propto \frac{M}{L} \propto M^{-2.5}$
+Z true of main sequence stars
+F lifemass :: The heavier the star, the shorter its life.
+
+@ 13.15.16B Light from stars
+A sodium = Na = sodium vapor
+- hydrogen = H :: The visible lines of hydrogen are red, blue-green and violet. None of them is yellow.
+- helium = He :: Helium has one yellow line, called D3, very close by. But the pair of D lines, D1 and D2, is another element.
+- calcium = Ca :: Calcium makes the strong H and K lines, in the violet.
+- iron = Fe :: Iron makes hundreds of thin lines, but not this pair.
+- potassium = K :: Potassium's lines are in the far red.
+C The same yellow light comes from old street lamps, and from a pinch of table salt in a flame.
+Y Sodium atoms in the cooler gas above the Sun's surface absorb the light at 589.0 and 589.6 nanometers. Two dark lines are left in the yellow. The street lamp shows the same lines as bright ones.
+Z doublet of strong yellow D lines
+F dlines :: Two dark lines side by side in the yellow, at 589.0 and 589.6 nanometers.
+
+@ 13.4.2T Weather
+W Frontal lifting happens where warm air slides over cold air. It can be anywhere, over flat land too.
+Y Convective lifting happens where the ground is hot and warm air rises by itself.
+Z Convergence happens where winds meet, as near the equator.
+C The word contains the Greek word for mountain, as in orogeny.
+Y When the wind meets a mountain range, the air has nowhere to go but up. It cools, clouds form, and rain falls on that side. On the other side the air sinks and warms, and the land is dry: a rain shadow.
+Z near a mountain range
+F orographic :: The mountain forces the air up. Rain on one side, a dry shadow on the other.
+
+@ 13.4.2B Volcanoes
+1 The hot rock below pushes the crust up into a wide swell. Around Hawaii it is about a kilometer high.
+2 The temperature climbs faster with depth than elsewhere, because hot rock is near the surface.
+3 They are wide. The one under Yellowstone or Hawaii is more than 100 kilometers across.
+C Hot rock rises from deep down. What does that do to the ground above, and to the temperature below it?
+Y A hot spot is the top of a plume of hot rock from the mantle. It is wide, it lifts the plate above it, and it heats the crust. As the plate moves on, a chain of volcanoes is left behind, as in Hawaii.
+Z describe hot spots
+F hotspot :: A wide plume lifts the plate, heats it, and leaves a chain of volcanoes.
+
+@ 15.9.7T Metamorphic rocks
+X At 500 degrees and 6 kilobars, a rock is about 20 kilometers deep. That is regional metamorphism, in a mountain belt.
+Y Cool for such a high pressure: that is a slab going down in a subduction zone.
+Z At 100 degrees and 12 kilobars there is hardly a place on Earth. No rock gets that deep and stays that cold.
+C Contact with magma makes a rock very hot. Does it also have to be deep?
+Y Magma that rises close to the surface bakes the rock around it. The temperature is high, but the weight above is small. So hot and low pressure go together, and the result is hornfels, with no layers.
+Z contact metamorphism
+F ptcontact :: Contact metamorphism is hot, but at low pressure.
+
+@ 15.9.7B Volcanoes
+O the statement that is NOT correct :: Not correct, so this is the one. Basaltic lava is thin and runny, so the gas gets out easily, and it mostly flows.
+W Correct, so this is not the one. Rhyolite melts at about 700 to 850 degrees, and basalt at about 1,100.
+Y Correct, so this is not the one. It has about 60% silica, between basalt with 50% and rhyolite with 70%.
+Z Correct, so this is not the one. More silica makes lava sticky, so rhyolite creeps.
+C More silica makes lava sticky, and sticky lava traps gas. Which lava has the least silica?
+Y Basalt has the least silica, so it is hot and runny. Gas bubbles escape, and the lava flows quietly, as in Hawaii. Rhyolite and andesite are sticky. The gas is trapped until it bursts out, as at Mount Saint Helens.
+Z NOT correct
+F lava3 :: More silica: cooler, stickier and more explosive.
+
+@ 12.1.13T Metamorphic rocks
+A marble
+- quartzite :: Quartzite is not foliated either, but it comes from sandstone.
+- slate = phyllite = schist = gneiss :: That comes from shale, and it is foliated.
+- hornfels :: Hornfels mostly comes from shale that was baked by magma.
+- calcite = dolomite :: Calcite is the mineral, in the limestone and in this rock too.
+- travertine = chalk :: That is itself a kind of limestone. The question asks what it turns into.
+C Michelangelo carved David out of it.
+Y Limestone is calcite, and heat and pressure make its small grains grow into larger, interlocked ones. There are no flat minerals to line up, so there are no layers. A drop of acid fizzes on both rocks.
+Z metamorphism of limestone
+F marblegrow :: The same calcite, but the grains have grown and locked together.
+
+@ 12.1.13B Ocean currents
+X The Caribbean is warm all year, so its surface water is light and floats.
+Y Off New York the Gulf Stream brings warm water.
+Z Off Argentina a cold and a warm current meet at the surface, but the water there does not sink to the bottom.
+C To sink, water has to be cold and salty. Where does the salty Gulf Stream water lose its heat?
+Y Salty water from the south reaches the seas around southern Greenland, where cold winds chill it. Then it is denser than the water below, and it sinks two kilometers or more. That drives a slow current through all the oceans.
+Z deep water formation site
+F deepwater :: Salty water is chilled near Greenland, sinks, and flows south along the bottom.
+
+@ 14.11.21T Ocean currents
+A south = southward = southwest = south-southwest = S = southwards
+- north = N = northward :: On the eastern side of the North Atlantic, the water comes back from the north. North is where the Gulf Stream goes.
+- west = W :: West is where it turns next, into the North Equatorial Current.
+- east = E :: The current runs along the coast of Africa, which goes north and south there.
+C It runs along the coast of northwest Africa. Which way does the great circle of the North Atlantic turn?
+Y The North Atlantic turns with the clock: up along America with the Gulf Stream, across to Europe, and down along Africa. That last part is the Canary Current. It brings cool water, so the coast there is foggy and rich in fish.
+Z Canary current
+F canary :: The North Atlantic turns with the clock, and the Canary Current closes the circle.
+
+@ 14.11.21B Rain
+1 Hydrochloric acid does come out of volcanoes and burning plastic, but it is only a small part of acid rain.
+2 Nitric acid forms from nitrogen oxides, made in engines, in power plants and by lightning.
+3 Sulfuric acid forms from sulfur dioxide, from burning coal and from volcanoes.
+C Two gases cause most of it. One comes from coal with sulfur, and the other from hot engines.
+Y Sulfur dioxide and nitrogen oxides react with oxygen and water in the clouds. They become sulfuric and nitric acid. Ordinary rain has a pH of about 5.6, from carbon dioxide. Acid rain can be at 4.3.
+S $2\,\text{SO}_2 + \text{O}_2 + 2\,\text{H}_2\text{O} \to 2\,\text{H}_2\text{SO}_4$
+Z acids that are commonly found in acid rain
+F acidrain :: Two gases rise, and two acids come down.
+
+@ 12.13.6T Distances in space
+W Parallax works for nearby stars only, up to some thousands of light-years. Beyond that the angle is too small to measure.
+Y Variable stars, such as Cepheids, reach other galaxies, up to about 100 million light-years.
+Z Radar has to come back, so it works only for the Moon and the planets.
+C Each step of the ladder reaches farther than the one before. Which method needs only the redshift of a whole galaxy?
+Y Space expands, so the light of a galaxy is stretched, and more so the farther away it is. The redshift gives the distance, even for galaxies billions of light-years away. The nearer methods are needed first, to set the scale.
+Z greatest distances
+F distladder :: Each method takes over where the last one ends.
+
+@ 12.13.6B Orbits
+N 5 {5} w: all = all of them = all five = every one = all 5
+- 0 {0} :: The points keep their places as seen from the planet, but the planet itself moves.
+- 3 {3} :: Three lie on the line through the star and the planet, and two are at the corners of triangles. All of them go along.
+- 2 {2} :: L4 and L5 go around with the planet, and so do the three on the line.
+- 4 {4} :: L3 is on the far side of the star, but it goes around as well, to stay opposite the planet.
+- 1 {1} :: All of them are fixed to the line from the star to the planet, and that line turns.
+C The points are fixed to the line between the star and the planet. What does that line do in a year?
+Y All five keep their places relative to the star and the planet. The whole pattern turns once in each orbit, like a wheel. The James Webb telescope sits near L2 and goes around the Sun with Earth.
+Z Lagrangian points
+F lagrange5 :: The pattern of five points turns with the planet.
+
+@ 13.17.7T Oceans
+W Bioturbation is the mixing of mud by worms and clams. It does not carve rock.
+X A tsunami passes over the slope in minutes, and it does not come often enough.
+Z Volcanoes build up the sea floor. They do not cut valleys into the edge of a continent.
+C What flows down a slope under water and digs like a river? It is heavy because it is full of mud.
+Y Mud and sand on the edge of the shelf slip, often after an earthquake. Mixed with water they make a heavy cloud that races downhill and cuts into the slope. In 1929 such a current broke a row of telegraph cables off Newfoundland, one after another.
+Z submarine canyons
+F turbidity :: Heavy, muddy water rushes down the slope and cuts a canyon.
+
+@ 13.17.7B Climate cycles
+W The axial tilt changes over about 41,000 years.
+X Precession, the slow circle of the axis, takes about 26,000 years, and its effect on the seasons about 21,000.
+Z Obliquity is another word for the axial tilt, about 41,000 years.
+C Two of the choices are the same thing. So it is one of the other two. Which one is about the shape of the orbit?
+Y The other planets pull on Earth, and its orbit gets a little longer and then rounder again, in about 100,000 years. The last ice ages came with the same rhythm. The effect on the sunlight is small, so the ice itself must strengthen it.
+Z period of approximately one hundred thousand years
+F milank3 :: Three cycles: the shape of the orbit is the slowest.
+
+@ 15.13.3T Galaxies
+M Milky Way = the Milky Way = our galaxy = Milky Way galaxy ; Andromeda = M31 = Andromeda galaxy = the Andromeda galaxy = Messier 31 = NGC 224
+- Triangulum = M33 = Triangulum galaxy :: Triangulum is the third largest, much smaller than the other two.
+- Large Magellanic Cloud = LMC = Small Magellanic Cloud = SMC = Magellanic clouds = Magellanic cloud :: The Magellanic Clouds are small companions of our own galaxy.
+- Whirlpool = M51 = Sombrero = M81 = Pinwheel :: That one is far outside the Local Group.
+C We live in one of them. The other is the farthest thing that you can see with the naked eye.
+Y The Local Group has about 80 galaxies or more, most of them small. Two large spirals hold most of its mass. They are 2.5 million light-years apart and approach each other. In some billions of years they may merge.
+Z two largest galaxies
+F localgroup :: Two large spirals, each with its small companions.
+
+@ 15.13.3B Light from stars
+W The curve is not symmetric. It stops at zero wavelength on one side and has a long tail on the other.
+X A single line comes from a thin gas. The Sun is dense and gives off a continuous spectrum.
+Z The other way around. The steep side is the ultraviolet one, at short wavelengths.
+C The curve has to fall to zero before the wavelength gets to zero. How far can it stretch on the other side?
+Y At short wavelengths each photon needs a lot of energy, more than the heat of the Sun can easily give, so the curve drops fast. At long wavelengths it fades slowly, far into the infrared. The peak is near 500 nanometers.
+Z blackbody curve of the Sun
+F suncurve :: Steep on the ultraviolet side, and a long tail into the infrared.
+
+@ 16.9.17T Galaxies
+W A hypernova is the death of one star. It cannot set off a whole galaxy.
+X Two black holes that collide send out gravitational waves. They hardly touch the gas around them.
+Z An active nucleus often comes along with a starburst, but the gas has to fall in first. What brings it in?
+C New stars need squeezed gas. What could squeeze the gas of a whole galaxy at once?
+Y When two galaxies meet, the stars pass by each other, but the clouds of gas collide and flow to the centre. There stars form up to 100 times as fast as in the Milky Way. The gas is used up in some 100 million years, so the burst is short.
+Z starburst galaxies
+F merger :: Two galaxies meet, their gas collides, and new stars light up.
+
+@ 16.9.17B Black holes
+X It does seem to slow down. But the light loses energy as it climbs out, so it gets redder, not bluer.
+Y It does turn redder. But time runs slower there, as we see it, so the object seems to slow down.
+Z Both parts are the wrong way around. Someone who falls in would not notice, but we see it from outside.
+C Time runs slower deep in a strong gravity. And light that climbs out loses energy. Which end of the spectrum is that?
+Y Each second near the horizon lasts longer for us, so the fall seems to slow down and almost stop. The light has to climb out of the strong gravity, and its wavelength is stretched. So the object gets redder and dimmer until it fades away.
+Z event radius of a black hole
+F infall :: Seen from outside, the object slows down, and its light gets redder and dimmer.
+
+@ 15.15.23T Minerals
+A fracture = fractures
+- cleavage :: Cleavage is a clean break along flat planes. These words describe a break without planes.
+- crystal habit = habit = crystal form :: Habit is the shape in which the crystal grew. Conchoidal means how it broke.
+- luster = lustre :: Luster is how a surface shines.
+- hardness :: Hardness is how well it resists scratching.
+- tenacity :: Tenacity is whether it is brittle, or can be bent or hammered. These words describe the broken surface.
+- texture = structure :: Texture is about a rock and its grains. The question is about a mineral that breaks.
+C Quartz and glass break with curved, shell-like surfaces. The same word is used for a broken bone.
+Y Where the bonds are equally strong in all directions, a mineral does not split along planes. It breaks along any surface: like a shell in quartz, or in threads or splinters in others. Stone tools were made from stones with a conchoidal break.
+Z Conchoidal, fibrous, and splintery
+F conchoid :: A shell-like fracture on the left, flat cleavage planes on the right.
+
+@ 15.15.23B Earth's core
+A outer core = liquid outer core = the outer core = liquid core
+- inner core :: A P wave through the inner core gets the letter I. This wave passed only through the liquid part.
+- mantle = lower mantle = upper mantle :: The P's on both sides stand for the mantle.
+- crust = lithosphere :: The crust has no letter in this code, because the wave crosses it so quickly.
+? core = the core :: Which part of the core? One part is liquid, and the other is solid.
+C The letter comes from Kern, the German word for core. The inner part has a letter of its own, I.
+Y Each letter is a piece of the path: P in the mantle, K in the outer core, and P again in the mantle. Only P waves cross the liquid outer core, so K is always a P wave. A path through the inner core would be PKIKP.
+Z PKP
+F pkp :: P through the mantle, K through the liquid outer core, and P again.

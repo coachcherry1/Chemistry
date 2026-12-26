@@ -2034,3 +2034,523 @@ Y A double bond has one pi bond, and a triple bond has two. The first bond betwe
 S $2\ (\text{C}\equiv\text{N}) + 1\ (\text{C=C}) = 3$
 Z How many pi bonds
 F cyanohexene :: Two in the triple bond and one in the double bond.
+
+@ 12.15.15T Organic reactions
+W The nitrogen of an amide gives its lone pair to the carbonyl carbon very well. That makes an amide the least reactive of the four, and it is why proteins are so stable.
+Y The oxygen of an ester shares its lone pair with the carbonyl carbon, so an ester reacts slowly.
+Z An anhydride is second. Its middle oxygen has to share its lone pair between two carbonyls, but it still helps each one a little.
+C A nucleophile looks for a carbon that is short of electrons. Which neighbour takes electrons away, gives almost none back and leaves easily?
+Y Chlorine pulls electrons from the carbonyl carbon, and its large lone pairs overlap badly with that small carbon. Chloride is also the best leaving group of the four. So acid chlorides react even with cold water.
+Z most reactive with a nucleophile
+F acylladder :: The less the neighbour helps the carbonyl carbon with electrons, the more reactive the compound.
+
+@ 12.15.15B Organic reactions
+W A bonding orbital between two carbons is already full. New electrons do not fit there.
+X That orbital is empty, but filling it would break a carbon-carbon bond, and carbon is a very poor leaving group.
+Y The C-Br bonding orbital is full. The nitrogen needs an empty one.
+C A lone pair needs an empty orbital. Filling it has to break the bond to the bromine.
+Y In an S_N2 reaction the lone pair of the nitrogen goes into the empty antibonding orbital of the C-Br bond. Electrons there cancel the bond, so the bromide leaves as the new bond forms. The large lobe of that orbital is on the back side of the carbon, and so the attack comes from there.
+Z donating electrons into what orbital
+F sigmastar :: The lone pair enters the antibonding orbital from the back, and the C-Br bond breaks.
+
+@ 15.4.5T Periodic table
+W Actinides and lanthanides are filling their f orbitals. They are the f block, the two rows below the table.
+Y Alkali and alkaline earth metals are filling an s orbital. They are the s block, on the left.
+Z Most nonmetals are filling p orbitals. They are in the p block, on the right.
+C The blocks are named after the orbital that is being filled. Which block is ten columns wide, in the middle of the table?
+Y Five d orbitals hold ten electrons, so the d block is ten columns wide. Those are the transition metals, from scandium to zinc and the rows below.
+Z d block elements
+F ptblocks :: Each block is named after the kind of orbital that is being filled.
+
+@ 15.4.5B Kinetics
+1 Hotter particles collide harder, so more collisions get over the activation energy. The rate goes up.
+2 More particles in the same volume meet more often. In a one-step reaction the rate follows the concentrations.
+3 More solvent spreads the solutes out, so they meet less often. The rate goes down.
+C Both solutes have to meet. Does adding water bring them closer together, or farther apart?
+Y Rate depends on how often the particles meet and how hard. Heat helps both, and a higher concentration helps them meet. Adding solvent lowers both concentrations, so it slows the reaction.
+Z increase the rate of a one-step reaction
+F crowdrate :: The same solutes in more water meet less often.
+
+@ 15.11.17T Conformations
+W Ethene is flat. Its two carbons are sp^2, and the double bond keeps all six atoms in one plane.
+X Benzene is flat. All six carbons are sp^2, with angles of 120 degrees.
+Z Xenon tetrafluoride is flat. It is square planar, with the two lone pairs above and below.
+C Which of these has carbons with four single bonds each? Those want angles of 109.5 degrees.
+Y Each carbon of cyclohexane is sp^3 and wants 109.5 degrees. A flat hexagon would force 120 degrees. The ring puckers into a chair instead, and nearly all of the strain is gone.
+Z non-planar
+F ringflat :: Benzene is a flat hexagon. Cyclohexane folds into a chair.
+
+@ 15.11.17B Isomers
+1 Both carbons of ethene hold two hydrogens. Swapping two equal groups changes nothing.
+2 The end carbon of propene holds two hydrogens, so there is only one arrangement.
+3 One carbon of the double bond holds two CH_3 groups, and the other holds two hydrogens. Neither has two different groups.
+4 Each carbon of the double bond in 2-butene holds one H and one CH_3. The two CH_3 groups can be on the same side or on opposite sides.
+C Draw both carbons of the C=C. Each one needs two different groups.
+Y A double bond cannot turn. So there are two isomers when each of its carbons holds two different groups. Of these four, only 2-butene has that: cis-2-butene and trans-2-butene boil at 4 and 1 degrees Celsius.
+Z cis-trans isomerism
+F butenes :: Two different groups on each carbon of the double bond: cis and trans are different molecules.
+
+@ 13.17.16T Organic reactions
+X An aldehyde already has one hydrogen on the carbonyl carbon. Adding one ethyl group gives a secondary alcohol.
+Y A Grignard reagent does not add to a plain alkene. The C=C has no carbon that is short of electrons.
+Z An ether has no C=O to add to. Ethers are used as the solvent for this reagent.
+C The reagent brings one carbon group. A tertiary alcohol needs three. Which compound already has two on its C=O carbon?
+Y The ethyl group attacks the carbonyl carbon as if it were a carbanion. A ketone has two carbon groups there already, so the third makes a tertiary alcohol once acid is added.
+Z tertiary alcohol
+F grignard3 :: Count the carbon groups on the C=O carbon, and add one.
+
+@ 13.17.16B Organic reactions
+W The first chlorine bridges both carbons, and the chloride opens the bridge at one of them. That leaves one chlorine on each carbon.
+X Same side would need both chlorines to arrive together. Here the first one bridges the two carbons and shields that side.
+Z Both atoms end up on the molecule: one from the bridge, and one as chloride.
+C The first chlorine makes a bridge over the double bond. From which side can the chloride still get in?
+Y The alkene takes one chlorine atom, which forms a bridge between the two carbons, a chloronium ion. The chloride that is left has to attack from the far side, so the two chlorines end up on opposite faces. That is anti addition.
+Z how chlorine adds to an alkene
+F antichloro :: One chlorine bridges the top, so the other one comes from below.
+
+@ 17.8.8T Formulas
+W Chalcogens and halogens are both nonmetals. They share electrons, and oxygen difluoride has a 1:2 ratio.
+Y Alkali metals make 1+ ions, so it takes two of them for one 2- ion, as in Na_2S.
+Z Noble gases make no salts with chalcogens.
+C The chalcogens are oxygen's group, with ions of 2-. Which metals make ions of 2+?
+Y A 2- ion needs one 2+ ion to balance it. The alkaline earth metals, group 2, form 2+ ions, so the salts are one to one: MgO, CaS, BaSe.
+Z 1:1 stoichiometry
+F chalco11 :: One 2+ ion balances one 2- ion. With 1+ ions it takes two.
+
+@ 17.8.8B Acids and bases
+1 This is orthoperiodic acid, H_5IO_6. It has only one oxygen without a hydrogen, and its pK_a is about 3.3, so it is weak.
+2 Hypoiodous acid has no extra oxygen at all. It is very weak, with a pK_a near 10.6.
+3 This is nitrous acid, HNO_2, with a pK_a of about 3.4. Nitric acid is the strong one.
+C Count the oxygens that carry no hydrogen. Strong oxoacids have at least two of them.
+Y The oxygens without a hydrogen pull electrons from the O-H bond and spread the charge of the ion. With two or three of them, as in HNO_3 or HClO_4, the acid is strong. These three have one, none and one, so all of them are weak.
+Z considered strong acids
+F oxoacid3 :: Count the oxygens without a hydrogen: two or more make a strong acid.
+
+@ 17.11.12T Molecular orbitals
+W The sigma bonding orbitals from the 2p level lie lower and are full.
+X The sigma antibonding orbital from the 2p level lies above the highest filled ones, and it is empty.
+Y The pi bonding orbitals are full, but two more electrons sit above them.
+C Oxygen has 12 valence electrons. Fill the levels from the bottom. Where do the last two go?
+Y The last two electrons of O_2 go one each into two pi antibonding orbitals of equal energy. They are unpaired, so liquid oxygen sticks to a magnet. They also cancel one bond, which leaves a bond order of two.
+Z highest occupied molecular orbital
+F o2mo :: Twelve valence electrons fill the levels. The last two sit alone in the pi antibonding pair.
+
+@ 17.11.12B Molecular orbitals
+W The sigma orbitals are bonding and full. They lie below the pi orbital.
+X The sigma antibonding orbitals are empty, but they lie higher, because sigma orbitals overlap more and split farther apart.
+Y The pi bonding orbital holds the two electrons of the second bond. It is the highest one that is occupied.
+C LUMO means the lowest orbital that is still empty. In ethylene the pi orbital is full. What is the next one up?
+Y From the bottom up: sigma, pi, pi star, sigma star. The pi orbital is the highest filled one, and pi star is the lowest empty one. Ultraviolet light of about 165 nanometers lifts an electron from one to the other.
+Z LUMO in ground state ethylene
+F ethylenemo :: The pi orbital is full. The next one up, pi star, is empty.
+
+@ 17.4.5T Organic reactions
+A elimination = E2 = E2 elimination = elimination reaction = beta elimination = E1
+- substitution = SN2 = SN1 = nucleophilic substitution :: Substitution is what happens when it does attack the carbon. Here it takes a hydrogen instead.
+- addition :: In an addition two groups are added to a multiple bond. Here two parts leave, and a double bond forms.
+~ acid-base = acid base = proton transfer = deprotonation = acid-base reaction = neutralization :: Taking the hydrogen is indeed an acid-base step. The question wants the reaction that competes with substitution, in which a leaving group goes too.
+- hydrogenation = reduction :: Hydrogenation adds hydrogen to a molecule. Here one is taken away.
+C It competes with substitution. The hydrogen and the leaving group are both lost, and a double bond appears.
+Y When the nucleophile acts as a base, it takes a hydrogen from the carbon next door. The electrons of that C-H bond form a C=C, and the leaving group goes. Strong bases, bulky bases and heat favor it over substitution.
+Z instead of attacking a carbon atom
+F carbonorh :: Attack the carbon and one group replaces another. Take the hydrogen and a double bond forms.
+
+@ 17.4.5B Oxidation states
+1 The oxygens in hydrogen peroxide are at -1 and can go down to -2, so they take electrons.
+2 Manganese in permanganate is at +7, the highest it can be, so it takes electrons readily.
+3 Ozone takes electrons even more strongly than ordinary oxygen does.
+C An oxidizing agent takes electrons. Which of these holds an atom that wants to come down to a lower oxidation number?
+Y All three are common oxidizing agents: hydrogen peroxide bleaches hair, permanganate is used in titrations, and ozone cleans drinking water. Hydrogen peroxide can also give electrons, to something as strong as permanganate.
+Z considered oxidizing agents
+F oxagents :: How strongly each one pulls electrons, in volts, in acid.
+
+@ 15.3.11T Separating mixtures
+A homogeneous = homogenous = uniform
+- heterogeneous = heterogenous :: That is the reverse: different from place to place, like a salad.
+- pure = pure substance :: A pure substance is not a mixture.
+- solution = colloid :: A solution is one example. The question asks for the adjective.
+- saturated :: Saturated means that no more will dissolve.
+- isotropic :: Isotropic means the same in every direction. The question is about the same everywhere.
+C From the Greek for same and kind.
+Y Salt water, air and brass are the same all the way through, so a sample from any place has the same composition. Sand in water is not: it is heterogeneous.
+Z constant composition throughout
+F homohetero :: Take two samples. If they are alike, the mixture is homogeneous.
+
+@ 15.3.11B Electrochemistry
+N 2 {(4/1)/2} u: molecules = molecule = I2 = iodine molecules
+- 1 {2/2} :: That would be right for a change of two electrons. Chlorine goes from +3 to -1 here.
+- 4 {4} :: Four is the number of electrons, and of iodide ions. Each I_2 is made of two of them.
+- 3 {6/2} :: That would be for chlorate, where chlorine starts at +5. In chlorite it is at +3.
+C What is the oxidation number of chlorine in ClO_2^-, and what is it in Cl^-? Each I_2 gives two electrons.
+Y Chlorine goes from +3 to -1, so it takes four electrons. Each iodide gives one, so four iodides are used, and they pair up into two molecules of I_2.
+S $\text{ClO}_2^- + 4\,\text{I}^- + 4\,\text{H}^+ \to \text{Cl}^- + 2\,\text{I}_2 + 2\,\text{H}_2\text{O}$
+Z completely reduced to chloride
+F chlorite :: Chlorine comes down four steps, so it takes four electrons from four iodides.
+
+@ 12.10.12T Naming organic compounds
+A 2-chloro-2-methylpropane = 2-chloro-2-methyl propane = 2 chloro 2 methyl propane = 2-methyl-2-chloropropane
+- 1-chloro-2-methylpropane = 1-chloro-2-methyl propane = isobutyl chloride :: That has the chlorine on an end carbon. In a tert-butyl group the chlorine sits on the middle one.
+- 2-chlorobutane = 2-chloro butane = sec-butyl chloride :: That is a straight chain of four. In a tert-butyl group three CH_3 groups sit on one carbon, so the longest chain has three.
+- 1-chlorobutane = 1-chloro butane = butyl chloride :: That is a straight chain of four. Draw the carbon with three CH_3 groups first.
+- 2-chloro-2-methylbutane = 2-chloro-2-methyl butane :: One carbon too many. The longest chain has three carbons, and the methyl group is the fourth.
+? chloromethylpropane = 2-chloromethylpropane = chloro-methylpropane :: The parts are right, but the places are missing. Give both numbers.
+C Draw a carbon with three CH_3 groups and a chlorine. How long is the longest chain?
+Y The longest chain has three carbons, so it is a propane. The chlorine and the fourth carbon, a methyl group, both sit on carbon 2. Chloro comes before methyl in the alphabet.
+Z systematic name
+F tbucl :: The longest chain has three carbons. Carbon 2 holds the chlorine and a methyl group.
+
+@ 12.10.12B Precipitation
+1 All ammonium salts dissolve. Ammonium chloride also makes the water cold.
+2 Silver halides do not dissolve, except the fluoride. Silver bromide is the pale yellow solid of photographic film.
+3 Most sulfates dissolve, but lead sulfate is one of the exceptions, with barium sulfate. It forms in a car battery.
+C Go through the rules one ion at a time. Which positive ion has only soluble salts?
+Y Salts of ammonium and of the alkali metals all dissolve. Halides dissolve except with silver, lead and mercury(I). Sulfates dissolve except with barium, strontium, lead and a few others.
+Z soluble in water
+F solthree :: One dissolves into ions. Two stay solid on the bottom.
+
+@ 12.6.18T Chemical equilibrium
+W Both reactions go on at equilibrium, at the same rate, so the amounts stay the same.
+Y The constant depends only on the temperature. Adding reactant changes the amounts, not K.
+Z The reverse reaction starts as soon as there is any product, long before equilibrium.
+C Use Le Châtelier's principle: the mixture works against the change. Which way does it go when there is more reactant?
+Y With more reactant, the forward reaction is faster for a while, until the ratio of products to reactants is back at K. When it settles, there is more product than before.
+Z true regarding a gas-phase reaction at chemical equilibrium
+F addreact :: Add reactant, and the mixture makes more product until K holds again.
+
+@ 12.6.18B Bonding
+N 2 {(12-2*4)/2} u: bonds = bond
+- 1 {1} :: Diborane has two hydrogens in the middle, one above and one below. Each one makes such a bond.
+- 6 {6} :: Four of the six hydrogens have ordinary bonds to a single boron.
+- 4 {4} :: Four is the number of ordinary B-H bonds, with two electrons for two atoms.
+- 3 {3} :: Three is the number of atoms in each such bond. How many hydrogens bridge the two borons?
+C Diborane has only 12 valence electrons. Four hydrogens sit on the outside, and the rest are bridges.
+Y Four ordinary B-H bonds take eight of the 12 electrons. The four that are left hold two bridges, B-H-B, with two electrons for three atoms. There is no direct bond between the borons.
+Z three-center two-electron bonds
+F diborane :: Two hydrogens bridge the borons. Each bridge is three atoms held by one pair of electrons.
+
+@ 12.5.14T Atomic structure
+W An atomic mass is an average of very many careful measurements, by many people. Slips of a single person do not decide the last digit.
+X Mass spectrometers weigh atoms to ten digits or more. The uncertainty here is much larger than that.
+Y Different instruments agree far better than this when they measure the same sample.
+C Think of oxygen from sea water and oxygen from the air. Are they the same mixture of atoms?
+Y Oxygen has three stable isotopes, 16, 17 and 18, and their share differs a little from place to place. Rain, sea water and air do not have the same average. The limit is nature, not the balance.
+Z plus or minus
+F oxyiso :: The share of the heavy isotopes differs a little from one source to the next.
+
+@ 12.5.14B Intermolecular forces
+N 1/64 {(1/2)**6} also: 0.015625 = 0.0156 = one sixty-fourth
+- 1/8 {(1/2)**3} :: That is for two dipoles that are held still. These rotate, and most of the pull averages out.
+- 1/2 {1/2} :: That is for two charges, such as ions. A dipole is weaker and fades faster.
+- 1/4 {(1/2)**2} :: That is how the force between two charges changes. Rotating dipoles fade much faster.
+- 64 {2**6} :: Upside down. Farther apart, the energy gets smaller.
+C For ions the energy goes as 1/r, and for fixed dipoles as 1/r^3. For dipoles that rotate, square the last one.
+Y Rotating molecules spend a little more time with opposite ends facing. That small preference is itself proportional to 1/r^3, so the average energy goes as 1/r^6. Double the distance, and it falls by two to the sixth.
+S $\left(\frac{1}{2}\right)^6 = \frac{1}{64}$
+Z rotating dipoles
+F keesom :: Three ways to fade with distance: ions, fixed dipoles, and dipoles that rotate.
+
+@ 17.12.1T Quantum rules
+N -2 {-2} w: negative two = minus two = inverse square = the negative second = negative second
+- 2 {2} :: Check the sign. A longer box gives lower energies.
+- -1 {-1} :: The momentum goes as one over the length. The energy goes as the momentum squared.
+- 1 {1} :: A longer box gives lower energies, not higher ones.
+- -3 {-3} :: The number of dimensions does not matter here. The energy goes as the momentum squared.
+C The wavelength has to fit the box, and the momentum is h over the wavelength. How does the kinetic energy depend on the momentum?
+Y In a box of length L the longest wave is 2L, so the momentum is proportional to 1/L. The energy is the momentum squared over 2m, so it goes as 1/L^2. That is why a small quantum dot glows blue and a larger one glows red.
+S $E_n = \frac{n^2 h^2}{8mL^2}$
+Z length of the box
+F boxlevels :: Twice as long a box, and every level drops to a quarter.
+
+@ 17.12.1B Thermodynamics
+W The microstates of two systems multiply, but their entropies add. So it cannot be the number itself.
+X Squaring makes it worse. Entropies add, and the number of microstates multiplies.
+Y A square root of a product is still a product. Entropy needs something that turns products into sums.
+C Put two boxes together: their microstates multiply, but their entropies add. Which function turns a product into a sum?
+Y Boltzmann's formula stands on his gravestone in Vienna: the entropy is k times the natural log of the number of microstates. The log is what makes the entropies of two systems add up.
+S $S = k_B \ln W$
+Z entropy of a system
+F microlog :: Two boxes: the microstates multiply, and the logs add.
+
+@ 12.6.5T Oxidation states
+A 1+ = +1 = 1 = one = plus one = positive one = plus 1 = I
+- 2+ = +2 = 2 = two = plus two :: That is copper in CuO. Here two copper atoms share the job of balancing one oxygen.
+- -1 = -2 = minus one = negative one :: Oxygen is the negative one, at -2. The metal is positive.
+- 0 = zero :: Zero is for the pure metal.
+- +4 = 4 = four :: The two coppers together make up for the oxygen, and the oxygen is at -2.
+C Oxygen is at -2. How is that shared between two copper atoms?
+Y The sum has to be zero. One oxygen at -2 is balanced by two coppers at +1 each. It is copper(I) oxide, a red solid, and it is the colour of a positive test for sugar with Benedict's solution.
+S $2x + (-2) = 0, \quad x = +1$
+Z copper in Cu_{2}O
+F cu2o :: Two coppers balance one oxygen, so each is at +1.
+
+@ 12.6.5B Equilibrium constants
+X That is ten times too small. RT at 1200 kelvins is about 10 kilojoules per mole, not 1.
+Y The sign is wrong as well. When K is larger than one, the change in free energy is negative.
+Z The size is right, but not the sign. When K is larger than one, products are favored, and the change is negative.
+C Use minus RT times the natural log of K. RT is about 10 kilojoules per mole at this temperature, and ln 10 is 2.3.
+Y The constant is larger than one, so the change has to be negative. RT is 8.314 times 1200, about 10 kilojoules per mole. Times 2.3 gives 23, and the nearest choice is -20.
+S $\Delta G^\circ = -RT \ln K = -(0.008314)(1200)(2.30) \approx -23\ \text{kJ/mol}$
+Z equilibrium constant of approximately 10
+F dgline :: K above one means a negative free energy change. At 1200 kelvins, ten in K is worth 23 kJ/mol.
+
+@ 14.8.16T Aromaticity
+A benzene = benzol = 1,3,5-cyclohexatriene
+- cyclohexane = hexane :: Those have more hydrogens and only single bonds: C_6H_{12} and C_6H_{14}.
+- cyclohexene = hexene :: That has one double bond only, so nothing is conjugated.
+- toluene :: Toluene is the same ring with a CH_3 group, so C_7H_8.
+- phenol :: Phenol is the same ring with an OH group, so it has an oxygen.
+C It is a flat ring of six carbons. Kekulé is said to have dreamed of a snake that bites its own tail.
+Y The six electrons of the double bonds are spread over the whole ring. The two drawings with alternating double bonds are resonance structures. In the real molecule all six bonds are equally long, 139 picometers.
+Z two resonance structures and chemical formula C_{6}H_{6}
+F benzres :: Two drawings of one molecule. The electrons are spread over the ring.
+
+@ 14.8.16B Equilibrium constants
+N 5/16 {0.2/((1-0.2)*(1-0.2))} also: 0.3125 = 0.313 = 0.31 u: per molar = 1/M = M^-1 = L/mol
+- 0.2 {0.2/(1*1)} :: That uses the amounts from the start. Each reactant loses 0.2 mole on the way.
+- 0.25 {0.2/0.8} :: There are two reactants at the bottom, each at 0.8. Multiply by both.
+- 3.2 {0.8*0.8/0.2} :: Upside down. The product goes on top.
+- 0.125 {0.2/(0.8+0.8)} :: The concentrations at the bottom are multiplied, not added.
+C Making 0.2 mole of PCl_5 uses up 0.2 mole of each reactant. What is left of them?
+Y At equilibrium there is 0.2 mole of PCl_5 and 0.8 mole of each reactant, all in one liter. Put them into the constant: the product on top, the two reactants multiplied at the bottom.
+S $K_c = \frac{0.2}{(0.8)(0.8)} = \frac{5}{16}$
+Z equilibrate to form 0.2 moles
+F icepcl5 :: Make 0.2 mole of product, and each reactant drops to 0.8.
+
+@ 17.14.15T Carbohydrates
+A carbonyl = aldehyde = ketone = hemiacetal = carbonyl group = aldehyde group = CHO
+- hydroxyl = alcohol = OH = hydroxy :: All sugars have many of those, the nonreducing ones as well. Look for the group that opens at the end of the chain.
+- carboxyl = carboxylic acid = COOH :: That is what the group turns into, once the sugar has given its electrons.
+- acetal = ketal :: An acetal is locked. Table sugar has only those, so it is not a reducing sugar.
+- amino = amine :: Ordinary sugars have no nitrogen.
+C The group is oxidized to an acid while it reduces copper ions. It appears when the ring opens.
+Y Glucose is mostly a ring, but a few molecules are open at any moment and show an aldehyde. The aldehyde gives electrons to copper(II) and turns blue Benedict's solution brick red. A sugar whose ring cannot open, such as sucrose, does not react.
+Z Reducing sugars
+F openring :: The ring opens, and the aldehyde at its end can give electrons away.
+
+@ 17.14.15B Electron configurations
+1 Lanthanum is [Xe] 5d^1 6s^2. Its 4f orbitals are still empty, although it stands at the head of the lanthanides.
+2 Neodymium is [Xe] 4f^4 6s^2, with four of the 14 places taken. Those unpaired electrons make strong magnets.
+3 Uranium is [Rn] 5f^3 6d^1 7s^2, with three of the 14 places taken.
+C Partly filled means from 1 to 13 electrons. Does the first element of the f block have any f electrons yet?
+Y The f orbitals start to fill just after lanthanum. In lanthanum itself the last electron is in a 5d orbital. Neodymium and uranium have four and three f electrons.
+Z partially-filled f orbitals
+F ffill :: Seven f orbitals: none filled in lanthanum, four electrons in neodymium, three in uranium.
+
+@ 15.3.14T Experiments
+W Nick uses the same salt every time, so it is a constant.
+Y He uses the same known amount every time, so it is a constant too.
+Z The time is what he measures. That is the dependent variable.
+C The independent variable is what the experimenter changes on purpose.
+Y Nick sets the temperature, and then reads the time. What you set is the independent variable, on the x-axis. What you measure is the dependent one, on the y-axis. Everything else is kept the same.
+Z independent variable
+F indepvar :: What you change goes on the x-axis, and what you measure goes on the y-axis.
+
+@ 15.3.14B Equilibrium constants
+N 9/4 {0.6**2/((0.7-0.3)*(0.7-0.3))} also: 2.25 = 2 1/4
+- 0.73 {0.6**2/(0.7*0.7)} round :: That uses the amounts from the start. Half of the HI made is how much each reactant has lost.
+- 36 {0.6**2/((0.7-0.6)*(0.7-0.6))} :: One H_2 makes two HI. So 0.6 mole of HI uses only 0.3 mole of each reactant.
+- 3.75 {0.6/(0.4*0.4)} :: HI has a coefficient of 2 in the equation, so its concentration is squared.
+- 4/9 {0.4*0.4/0.6**2} :: Upside down. The product goes on top.
+- 1.5 {0.6/0.4} :: That is the square root. Square the concentration of HI, and multiply the two at the bottom.
+C Write the equation first: one H_2 and one I_2 make two HI. How much of each is used for 0.6 mole of HI?
+Y Making 0.6 mole of HI takes 0.3 mole of each reactant, so 0.4 mole of each is left. HI is squared, because its coefficient is 2.
+S $K_c = \frac{[\text{HI}]^2}{[\text{H}_2][\text{I}_2]} = \frac{(0.6)^2}{(0.4)(0.4)} = 2.25$
+Z what is the K-sub-C for this reaction
+F icehi :: 0.6 mole of HI is made from 0.3 mole of each reactant.
+
+@ 15.5.21T Solids
+A lattice energy = lattice enthalpy = lattice
+- ionization energy = ionisation energy :: Ionization energy pulls an electron off an atom. Here whole ions are pulled apart.
+- bond energy = bond dissociation energy = dissociation energy = bond enthalpy :: That is for a covalent bond between two atoms. An ionic solid has a word of its own.
+- electron affinity :: That is about an atom that takes up an electron.
+- heat of fusion = enthalpy of fusion = heat of vaporization = heat of solution = enthalpy of solution :: Melting, boiling and dissolving do not take the ions all the way apart into a gas.
+- coulomb energy = coulombic energy = binding energy = ionic bond energy :: The pull is Coulomb's, but the energy for a whole mole of the solid has another name, after the pattern in which the ions stand.
+C It is named after the regular arrangement of the ions in the crystal.
+Y It is the energy to turn one mole of the solid into ions far apart, as a gas. Small ions with high charges hold on best: about 790 kilojoules per mole for NaCl, and about 3,800 for MgO. That is why MgO melts so high.
+Z separate one mole of the ions
+F lattice2 :: From a crystal to separate ions: higher charges and smaller ions cost much more.
+
+@ 15.5.21B Acids and bases
+N 3.8 {(14-9.2)+Math.log10(1/10)}
+- 4.8 {14-9.2} :: That is the pK_a, the pH where the two are equal. Here there is ten times more of the acid.
+- 5.8 {14-9.2+1} :: The wrong way. More of the acid means a lower pH.
+- 10.2 {9.2+1} :: That is the pOH. Take it from 14.
+- 8.2 {9.2-1} :: The equation for pH uses the pK_a of the conjugate acid, 14 minus 9.2.
+- 9.2 {9.2} :: That is the pK_b. Change it to the pK_a first.
+C First find the pK_a of the conjugate acid. Then move one pH unit for a ratio of ten. More acid means which way?
+Y The pK_a is 14 - 9.2 = 4.8. The base over the acid is one to ten, and its log is -1. So the pH is one unit below the pK_a.
+S $\text{pH} = \text{p}K_a + \log\frac{[\text{B}]}{[\text{HB}^+]} = 4.8 - 1 = 3.8$
+Z 10-to-1 ratio of conjugate acid to base
+F hhstep :: At the pK_a the two are equal. One pH unit lower, there is ten times more acid.
+
+@ 15.4.18T Kinetic theory
+O the assumption that is NOT valid :: Not valid, so this is the one. The speeds are spread out, and only the average is set by the temperature.
+W Valid, so this is not the one. The particles take up almost none of the space.
+X Valid, so this is not the one. The particles move in all directions, with no order.
+Z Valid, so this is not the one. Between collisions the particles fly straight, as if the others were not there.
+C Temperature sets the average kinetic energy. Does that make every molecule equally fast?
+Y At one temperature some molecules crawl and others race, and each collision changes their speeds. The Maxwell-Boltzmann curve shows the spread. If all of them had the same speed, a puddle could not evaporate slowly in the cold.
+Z not valid under the kinetic theory of gases
+F speedspread :: At one temperature the speeds are spread over a wide range.
+
+@ 15.4.18B Gas laws
+N 27 {2*(-123+273)-273} tol 0.02 u: degrees Celsius = C = degree Celsius = degrees = °C = degrees C = Celsius
+? 300 = 300 K = 300 kelvin = 300 kelvins :: That is right in kelvins. The question asks for degrees Celsius.
+- -246 {-123*2} :: You doubled the Celsius number. That is colder, and the gas would shrink. Change to kelvins first.
+- -61.5 {-123/2} :: Half of a negative Celsius number is not twice the temperature. Change to kelvins first.
+- 150 {-123+273} :: That is the temperature at the start, in kelvins. Double it, and change back.
+- 246 {123*2} :: Celsius does not start at zero. Change to kelvins, double, and change back.
+C Volume goes in step with the kelvins. How many kelvins is -123 degrees Celsius?
+Y The gas starts at 150 kelvins. Twice the volume at the same pressure needs twice the kelvins, 300, which is 27 degrees Celsius, a warm room.
+S $T_2 = 2(-123 + 273) = 300\ \text{K} = 27\ ^\circ\text{C}$
+Z double its volume
+F charles2x :: The line starts at absolute zero. Twice the kelvins, twice the volume.
+
+@ 15.17.7T Thermodynamics
+X The volume doubles, but the entropy follows the log of the volume.
+Y The natural log of one-half is negative. That would be for squeezing the gas to half its volume.
+Z One-half is only the ratio of the volumes, turned over. The entropy follows a log.
+C The entropy is R times the log of a ratio of volumes. Which way round is the ratio when the gas expands?
+Y At constant temperature the heat taken in equals the work done, nRT times the log of V_2 over V_1. Divide by T, and the change in entropy is R ln 2, about 5.8 joules per kelvin. Each molecule has twice as many places to be.
+S $\Delta S = nR \ln\frac{V_2}{V_1} = R \ln 2$
+Z doubling in volume
+F doublevol :: Twice the room for each molecule adds R ln 2 to the entropy.
+
+@ 15.17.7B Isomers
+1 They could be isomers, but they could also be the very same compound. So it does not have to be true.
+2 They could be the same, but ethanol and dimethyl ether share a formula and are quite different.
+3 The empirical formula comes from the molecular formula by dividing. The same formula gives the same result.
+C Try it with C_2H_6O: ethanol and dimethyl ether. Then try it with ethanol and ethanol.
+Y Two samples with the same molecular formula are either the same compound or isomers, and the formula alone cannot tell. But the empirical formula is only the molecular formula in lowest terms, so it must agree.
+Z same molecular formula
+F sameform :: One formula, two compounds. The empirical formula is the same for both.
+
+@ 14.13.12T Thermodynamics
+1 A solid turns into a gas, whose molecules have far more room and far more ways to move. The entropy goes up.
+2 The nitrogen is squeezed into a smaller space, so there are fewer places for each molecule. The entropy goes down.
+3 The sugar molecules leave the crystal and spread through the tea. The entropy goes up.
+C Entropy counts the ways the particles can be arranged. Which change gives them less room?
+Y Turning into a gas and dissolving both spread the particles out. Squeezing a gas to 100 times the pressure leaves each molecule one hundredth of the room, so its entropy falls.
+Z increase the entropy of the system
+F entropy3 :: More room and more freedom: up. Less room: down.
+
+@ 14.13.12B Polymers
+A tetrafluoroethylene = tetrafluoroethene = TFE = C_2F_4 = C2F4 = CF2CF2 = CF2=CF2 = tetra fluoro ethylene = perfluoroethylene = tetrafluoro ethylene
+- ethylene = ethene = C2H4 :: That gives polyethylene. Teflon has fluorine in place of all the hydrogen.
+- polytetrafluoroethylene = PTFE :: That is Teflon itself, the polymer. Leave out "poly" for the unit.
+- vinyl chloride = chloroethene = vinyl fluoride = fluoroethylene = difluoroethylene :: That has only one or two halogen atoms. In Teflon each carbon holds two fluorines and no hydrogen.
+- styrene = propylene = propene :: That gives polystyrene or polypropylene. Teflon has only carbon and fluorine.
+- fluorine :: Fluorine is the element. The unit that is repeated has carbon in it too.
+C The polymer is called PTFE for short. The P stands for poly, or many. What do the other three letters stand for?
+Y The double bond of C_2F_4 opens, and the units link into a long chain wrapped in fluorine. The C-F bonds are very strong, and the fluorines hold their electrons tightly, so almost nothing sticks to it.
+Z monomer used to synthesize teflon
+F teflon :: The double bond opens, and the units join into a chain covered with fluorine.
+
+@ 17.2.16T Oxidation states
+W Nitrogen at -2 is found in hydrazine, N_2H_4. In nitric acid it is bonded to three oxygens.
+X Zero is nitrogen gas, the element.
+Y Nitrogen at +2 is found in nitric oxide, NO.
+C Write the formula HNO_3. Three oxygens at -2 and one hydrogen at +1 have to add up to zero with the nitrogen.
+Y Three oxygens make -6, the hydrogen adds +1, so the nitrogen is at +5. That is the highest it can go, because it has five valence electrons. So nitric acid is a strong oxidizer.
+S $(+1) + x + 3(-2) = 0, \quad x = +5$
+Z nitrogen in nitric acid
+F hno3ox :: One H at +1 and three O at -2 leave +5 for the nitrogen.
+
+@ 17.2.16B Shapes of molecules
+W Ammonia has 107 degrees: one lone pair pushes the bonds a little closer.
+X Water has 104.5 degrees, less than ammonia, because it has two lone pairs. But a larger central atom can close the angle further.
+Y Methane has no lone pair, so it keeps the full 109.5 degrees.
+C Go down one row from nitrogen. The atom is larger and hardly hybridizes. What is the angle between two plain p orbitals?
+Y In phosphane, PH_3, the bonds are made almost from pure p orbitals, which stand at right angles. The angle is 93.5 degrees. The larger atom also keeps the hydrogens apart without a wider angle.
+Z smallest bond angle
+F angles4 :: Lone pairs close the angle, and a larger central atom closes it more.
+
+@ 17.1.14T Quantum numbers
+X Four is the principal quantum number. The number of orbitals in a subshell depends on the other one.
+Y Three orbitals is a p subshell, where the angular momentum quantum number is one.
+Z Two is the angular momentum quantum number itself, or the electrons in one orbital. Count the values of m from -2 to 2.
+C The angular momentum quantum number 2 means a d subshell. How many values can m have, from -2 to 2?
+Y It is the 4d subshell. The magnetic quantum number m runs from -l to l, so from -2 to 2, and that is five orbitals. The principal quantum number does not change that.
+S $2l + 1 = 2(2) + 1 = 5$
+Z angular momentum quantum number of two
+F fourd :: One box for each value of m, from -2 to 2.
+
+@ 17.1.14B Oxidation states
+A N_2O_3 = N2O3 = dinitrogen trioxide = O3N2 = nitrogen trioxide = nitrogen sesquioxide
+- NO = nitric oxide = nitrogen monoxide :: There the nitrogen is at +2.
+- NO2 = nitrogen dioxide = N2O4 = dinitrogen tetroxide :: In NO_2 the nitrogen is at +4.
+- N2O5 = dinitrogen pentoxide :: There the nitrogen is at +5.
+- N2O = nitrous oxide = dinitrogen monoxide :: There the nitrogen is at +1.
+- nitrite = HNO2 = nitrous acid = nitrite ion :: The nitrogen is at +3 there, but that is an ion or an acid, not a neutral oxide.
+C Oxygen is at -2 and nitrogen at +3. Cross the charges, as for aluminum oxide.
+Y Two nitrogens at +3 make +6, and three oxygens at -2 make -6. The compound is a blue liquid in the cold. One nitrogen is at +2 and the other at +4, so +3 is their average. With water it makes nitrous acid.
+S $2(+3) + 3(-2) = 0$
+Z average oxidation number of +3
+F noxides :: Each oxide of nitrogen has its own step, from +1 to +5.
+
+@ 16.1.17T Quantum numbers
+A Pauli exclusion principle = Pauli = Pauli exclusion = Pauli principle = exclusion principle = Pauli's exclusion principle = Pauli's
+- Hund's rule = Hund = Hund's = Hund rule :: Hund's rule says to fill equal orbitals one electron at a time first.
+- Aufbau = aufbau principle :: The Aufbau principle says to fill the lowest levels first.
+- Heisenberg = uncertainty principle = Heisenberg uncertainty principle :: That is about position and momentum, which cannot both be sharp.
+C It is named after an Austrian physicist, and it keeps a third electron out of an orbital.
+Y Each electron in an atom has its own set of four quantum numbers. Two electrons in one orbital share three of them, so their spins must be opposite, and there is no room for a third. Without this rule all electrons would drop into 1s, and there would be no chemistry.
+Z cannot have the same quantum numbers
+F paulibox :: Two electrons fit in one orbital, with opposite spins. A third does not.
+
+@ 16.1.17B Electrochemistry
+W The two signs are always opposite. A positive voltage goes with a negative free energy change.
+Y An electrolytic cell does have a negative voltage, but then the free energy change is positive. It needs a power supply.
+Z If the voltage were positive, the cell would run by itself, and that would be a voltaic cell.
+C A battery is a voltaic cell and runs by itself. What sign does its free energy change have? Then use minus nFE.
+Y The free energy change is minus nFE, so the two signs are opposite. A voltaic cell runs by itself, with a positive voltage and a negative free energy change. An electrolytic cell is the reverse and has to be pushed.
+S $\Delta G = -nFE_{\text{cell}}$
+Z energetics of electrochemical cells
+F cellsigns :: A voltaic cell runs downhill in free energy. An electrolytic cell is pushed uphill.
+
+@ 12.11.4T Hybridization
+A sp3d = sp^3d = dsp3 = dsp^3 = sp3 d = sp 3 d = s p 3 d
+- sp3 = sp^3 = sp cubed :: That is room for four groups. Bromine has three bonds and two lone pairs, five in all.
+- sp2 = sp^2 :: That counts the three bonds only. The lone pairs take up room as well.
+- sp3d2 = sp^3d^2 = d2sp3 :: That is for six groups, as in BrF_5.
+- sp3d3 :: That is for seven groups, as in IF_7.
+- T-shaped = t shaped = trigonal bipyramidal :: That is the shape. The question asks which orbitals are mixed.
+C Bromine has seven valence electrons and uses three for bonds. How many lone pairs are left? Add the three bonds.
+Y Three bonds and two lone pairs are five groups, and five groups are described as sp^3d. The groups point to the corners of a trigonal bipyramid. The lone pairs take two of the wide places, so the molecule is T-shaped.
+Z central atom in bromine trifluoride
+F brf3 :: Three bonds and two lone pairs: five groups around the bromine.
+
+@ 12.11.4B Chemical equilibrium
+1 A solid does not appear in the equilibrium constant. More carbon changes nothing, as long as some is there.
+2 Burning carbon gives off heat. Raising the temperature favors the direction that takes heat in, the reverse.
+3 Half a mole of gas becomes one mole. Squeezing favors the side with less gas, the left.
+C Write it out: 2 C + O_2 → 2 CO. Which side has more gas? And does burning take in heat or give it off?
+Y None of the three helps. The solid does not count, heat pushes an exothermic reaction back, and pressure favors the side with fewer moles of gas, the reactants.
+S $2\,\text{C}(s) + \text{O}_2(g) \rightleftharpoons 2\,\text{CO}(g)$
+Z shift the equilibrium of this reaction to the right
+F coshift :: More solid: no change. Heat and pressure: both push to the left.
+
+@ 13.6.9T Formulas
+A C_2H_4 = C2H4 = CH2CH2 = H2CCH2 = CH2=CH2 = H4C2 = H2C=CH2
+? ethene = ethylene = alkene :: That is the name. The question asks for the formula.
+- C2H6 = CH3CH3 :: That is ethane, with a single bond. A double bond takes the place of two hydrogens.
+- C2H2 :: That is acetylene, with a triple bond.
+- CH4 = CH2 :: An alkene needs a C=C bond, so at least two carbons.
+- C3H6 :: That is propene, the next alkene.
+- C2H5OH = C2H6O :: That is ethanol, an alcohol.
+C Ethylene is also called ethene. How many carbons does "eth" stand for? An alkene has twice as many hydrogens as carbons.
+Y The smallest carbon-carbon double bond needs two carbons, and each has room for two more bonds. Ethylene ripens fruit and is made in larger amounts than any other organic chemical.
+Z simplest alkene
+F ethene :: Two carbons, a double bond, and two hydrogens on each.
+
+@ 13.6.9B Isomers
+N 64 {2**6} u: stereoisomers = stereoisomer = isomers
+- 12 {2*6} :: Each centre doubles the number, so multiply by two each time and do not add.
+- 32 {2**5} :: That is the number of pairs of mirror images. Or you counted one centre too few.
+- 36 {6**2} :: Upside down: two choices, six times over, is 2 to the sixth.
+- 128 {2**7} :: One centre too many.
+C One centre gives two forms. Each further centre doubles that.
+Y Each stereocenter can be R or S, two choices, and the choices are independent. Six of them give 2 to the sixth. It is the maximum, because a mirror plane inside the molecule can make some of the forms the same.
+S $2^6 = 64$
+Z 6 stereocenters
+F twotree :: Each centre doubles the number of forms.

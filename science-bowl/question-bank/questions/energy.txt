@@ -1991,3 +1991,520 @@ C It is the element in pencils and diamonds.
 Y A nanotube is a sheet of carbon atoms, one atom thick, that is rolled up. Depending on how it is rolled, it is a metal or a semiconductor. The laboratory works on plasmas, and a hot plasma is one way to grow such tubes.
 Z growing nanotubes made of what element
 F nanoroll :: A sheet of carbon, rolled into a tube.
+
+@ 12.14.11T Biofuels
+W A catalyst speeds up a reaction and takes part in it. THF only surrounds the wood.
+Y THF comes out again unchanged, so it is not used up.
+Z A chaotropic agent, such as urea, breaks the hydrogen bonds that hold proteins and DNA in shape.
+C THF is a clear liquid, common in chemistry labs. What does a liquid usually do in a reaction?
+Y THF mixed with water loosens wood. The THF gathers around the oily lignin, and the water around the cellulose, so the two come apart. Then enzymes can reach the cellulose and turn it into sugar for fuel.
+Z What purpose does THF serve
+F thfwood :: THF surrounds the lignin, water surrounds the cellulose, and the two let go of each other.
+
+@ 12.14.11B Nuclear fuel
+1 Nearly all natural thorium is thorium-232, and slow neutrons do not split it.
+2 It captures a neutron and becomes thorium-233. After two beta decays that is uranium-233, which slow neutrons can split.
+3 Its half-life is 14 billion years, as long as the age of the universe. Thorium-233 is the one that lasts about 22 minutes.
+C If its half-life were 21 minutes, could there be any thorium left in the ground?
+Y Thorium-232 is not a fuel by itself, but it can be turned into one. It takes up a neutron, decays twice, and becomes fissile uranium-233. There is three to four times as much thorium in the ground as uranium.
+S ${}^{232}\text{Th} + \text{n} \to {}^{233}\text{Th} \to {}^{233}\text{Pa} \to {}^{233}\text{U}$
+Z true regarding thorium
+F thcycle :: One neutron and two beta decays turn thorium into a fuel.
+
+@ 12.5.10T Uranium
+A yellowcake = yellow cake = urania = yellow-cake = uranium oxide = U3O8 = triuranium octoxide
+- pitchblende = uraninite = carnotite :: That is the ore, as it comes out of the ground.
+- uranium hexafluoride = UF6 = hex :: That is the next stage, a gas for the enrichment.
+- fuel rods = fuel pellets = pellets = fuel rod :: Those come at the end, after the enrichment.
+- uranium dioxide = UO2 :: That is what the finished fuel pellets are made of.
+- plutonium = tailings = depleted uranium :: The tailings and the depleted uranium are left over. The question asks for the concentrate.
+C The name is a colour and something to eat.
+Y The ore holds often less than 1% uranium. The mill dissolves it out and makes a solid with about 80% uranium oxide, sold in steel drums. The first kind was bright yellow. Today it is often brown or black, but the name has stayed.
+Z precipitate is formed into bricks
+F fuelroad :: From the mine to the reactor: the concentrate is the second stage.
+
+@ 12.5.10B Telescopes
+1 It has 62 charge-coupled devices for its pictures, with 520 million pixels.
+2 Its thick chips catch red and near-infrared light well. The light of far galaxies is stretched to the red.
+3 It is a camera on a single telescope, 4 meters wide. An interferometer joins several telescopes.
+C Far galaxies are redshifted. Which colours does such a camera have to see well? And how many telescopes is it on?
+Y The camera photographed 300 million galaxies from a mountain in Chile, to measure how fast the universe grows. Their light is redshifted, so its thick chips are made for red and near-infrared light.
+Z true of the Dark Energy Camera
+F ccdred :: The camera is made for the red end, because the light of far galaxies is stretched.
+
+@ 12.17.6T Gravitational lensing
+W All type Ia supernovas start from a white dwarf with about 1.4 times the mass of the Sun. That is why they are equally bright.
+X A light curve cannot explain four pictures of the same star.
+Y A light echo is light that bounces off dust. It comes later and is fainter, not brighter.
+C Four pictures of one thing, and brighter than it should be. What lies between us and the supernova?
+Y A galaxy halfway to the supernova bent its light around on several sides. So the same explosion showed up four times, and the lens gathered more light than would reach us otherwise. Einstein predicted it.
+Z in four different places in the sky
+F lens4 :: A galaxy in between bends the light, and we see the same star several times.
+
+@ 12.17.6B Nuclear reactors
+W A coolant should not swallow neutrons. That would starve the chain reaction.
+X Water absorbs about the same share of neutrons in any state. That is not the reason.
+Y Water is not a fuel. It has nothing that can split.
+C Heat engines get better when the hot side is hotter. What does the high pressure allow?
+Y Above 374 degrees Celsius and 218 atmospheres, water does not boil any more, so it can leave the reactor at 500 degrees or more. The hotter the steam, the larger the share of the heat that becomes electricity: about 44% in place of 33%.
+S $\eta_{\text{max}} = 1 - \frac{T_c}{T_h}$
+Z main reason to use supercritical water
+F hotside :: The hotter the hot side, the larger the share of heat that a turbine can turn into work.
+
+@ 13.5.6T Engines
+A compression = compressing = compressed air = high compression = heat of compression = compression of air = compressing the air = pressure
+- spark = spark plug = spark plugs = electricity :: That is the Otto cycle, in a gasoline engine. A diesel engine has no spark plugs.
+- glow plug = glow plugs :: Glow plugs only help a cold engine to start.
+- heat = temperature = hot air :: The air is hot, but where does the heat come from? A diesel engine has no spark and no flame.
+- catalyst :: The fuel lights by itself in very hot air.
+C Pump up a tire, and the pump gets warm. A diesel engine does that to the extreme.
+Y The piston squeezes the air to about one twentieth of its volume, and it heats up to 500 degrees Celsius or more. Then the fuel is sprayed in and catches fire by itself. The strong compression also makes the engine more efficient.
+Z what to ignite the fuel
+F dieselsq :: Squeeze the air hard, and it gets hot enough to light the fuel.
+
+@ 13.5.6B Catalysts
+1 Carbon goes from +4 in carbon dioxide to -2 on average in ethanol. It gains electrons, so it is reduced.
+2 The copper is a solid, and the reactants are in a liquid. That is heterogeneous catalysis.
+3 Copper makes a mixture: hydrogen, carbon monoxide, methane, ethylene and ethanol. To get mostly one of them is the hard part.
+C Does carbon gain or lose electrons on the way to a fuel? Is the copper dissolved?
+Y Turning carbon dioxide into a fuel puts electrons in: it is a reduction. The copper is a solid with a rough surface, so the reaction runs where the solid meets the liquid. And it makes many products at once.
+S $2\,\text{CO}_2 + 12\,\text{H}^+ + 12\,e^- \to \text{C}_2\text{H}_5\text{OH} + 3\,\text{H}_2\text{O}$
+Z TRUE of this process
+F co2ladder :: The carbon comes down from +4, and it can stop at many different products.
+
+@ 12.9.12T Nuclear fusion
+A helium = He = helium-4 = helium gas
+- hydrogen = deuterium = tritium = H :: Those are the fuel. They get into the wall too, but the bubbles come from what the fusion makes.
+- argon = neon = xenon = krypton :: Fusion does not make that. What is the product of deuterium and tritium?
+- oxygen = nitrogen :: There is hardly any air in a fusion reactor. The gas is what the reaction makes.
+C Deuterium and tritium fuse. What do they make, besides a neutron?
+Y Each fusion makes a helium nucleus, which can hit the wall and get stuck in it. Helium does not bond with tungsten, so the atoms gather in bubbles. The bubbles grow, burst, and leave the surface rough and brittle.
+S ${}^2\text{H} + {}^3\text{H} \to {}^4\text{He} + \text{n}$
+Z embedded in tungsten
+F hebubble :: Helium from the fusion gets into the wall and gathers in bubbles.
+
+@ 12.9.12B Batteries
+W The voltage of a battery in use does not climb. The chemicals are used up from the first minute.
+X A flat line is for a lithium iron phosphate or a silver oxide battery.
+Y A rising line would mean that the battery charges itself.
+C It is the old zinc-carbon battery. What happens to a flashlight with such a battery, hour by hour?
+Y As the cell runs, zinc ions and ammonia build up, the paste changes and the resistance inside grows. So the voltage falls steadily from about 1.5 volts, and the flashlight gets dimmer bit by bit.
+Z discharge curve of a Leclanche cell
+F discharge :: The voltage of a zinc-carbon cell slopes down. Other batteries stay flat until the end.
+
+@ 17.2.12T Enzymes
+X A channel is a protein that lets ions or water through a membrane.
+Y An active transporter is a protein that pumps something through a membrane, and it spends energy.
+Z Mitigator is not a word for a protein.
+C Cellulase, lipase and amylase are three of them. The Greek word means "in yeast".
+Y Enzymes are proteins that speed up a reaction by a million times or more and come out unchanged. Cellulase cuts the cellulose of plant walls into sugar. Fungi and bacteria have the best ones.
+Z protein catalyst
+F enzhill :: An enzyme lowers the hill that the reaction has to climb.
+
+@ 17.2.12B Nuclear medicine
+W Alpha particles are tiny, far smaller than an atom. They kill by breaking the DNA, not by their size.
+Y The helium does leave the body, but that does not kill any cancer cell.
+Z The other way around. Alpha particles have the shortest range of all, less than a tenth of a millimeter in tissue.
+C A sheet of paper stops an alpha particle. Where does all of its energy go, then?
+Y An alpha particle is heavy and has two charges, so it loses all of its energy within a few cells. It breaks both strands of the DNA there. If the actinium is attached to a molecule that sticks to the tumor, the healthy tissue around it is mostly spared.
+Z effective in cancer treatment
+F alpharange :: An alpha particle stops within a few cells. A beta particle goes much farther.
+
+@ 13.3.12T Enzymes
+A thermophiles = thermophile = hyperthermophiles = hyperthermophile = thermophilic = thermophilic bacteria = thermophilic archaea
+- psychrophiles = psychrophile = cryophiles :: Those love the cold. Their enzymes fall apart when it is warm.
+- halophiles = halophile :: Those love salt.
+- acidophiles = acidophile = alkaliphiles :: Those love acid or base. The question is about temperature.
+- barophiles = piezophiles = barophile = piezophile :: Those love high pressure.
+- archaea = bacteria = extremophiles = methanogens :: That group is larger. Name the ones that live where it is hot.
+C The name is made of two Greek parts: heat, as in thermometer, and lover.
+Y Microbes in hot springs and compost heaps live at 60 degrees Celsius and more, so their enzymes do not fall apart there. For fuel from plants that is useful: hot tanks work faster, and other microbes cannot grow in them.
+Z temperature-stable
+F heatenz :: A common enzyme fails when it gets hot. One from a hot spring works best there.
+
+@ 13.3.12B Energy sources
+A water = H_{2}O = H2O = fracking fluid = high-pressure water = water and sand
+- oil = natural gas = gas = methane = petroleum :: That is what comes out. Something else is pumped in to crack the rock.
+- sand = proppant :: The sand is carried in to hold the cracks open. It does not make them.
+- steam :: Steam is used to thin out heavy oil, not to crack the rock.
+- carbon dioxide = CO2 = acid = hydrochloric acid :: That is used at some wells, but most use a much more common liquid.
+- neutrons :: The neutrons are only for looking at the rock.
+C Fracking is short for hydraulic fracturing. What does hydro mean?
+Y Water is pumped down at several hundred times the pressure of the air, until the shale cracks. About 99% of the fluid is water and sand. The sand holds the cracks open, and the gas flows out. Neutrons see water in rock very well, because they bounce off hydrogen.
+Z process of fracking
+F frack :: Water under high pressure cracks the rock, and sand holds the cracks open.
+
+@ 17.10.3T Solar cells
+W Gallium arsenide is very good, but it costs far too much. It is used on satellites.
+Y Cadmium telluride is second, with a few percent of the market.
+Z Calcium titanate is the mineral perovskite itself. It gave its name to the new cells, but it does not make a good solar cell.
+C It is the second most abundant element in Earth's crust, and it is in every computer chip.
+Y More than nine in ten solar panels are made of it. It is cheap, safe and lasts for 25 years or more. Its weak point is that it needs thick, very pure crystals. Perovskite cells can be thin and are made from a solution.
+Z most commercial solar cells
+F pvshare :: Silicon has nearly the whole market.
+
+@ 17.10.3B Quarks
+M up = u = up quark ; down = d = down quark
+- strange = s :: With a strange quark it would be a kaon.
+- charm = bottom = top = c = b = t :: That is far too heavy. The pion is the lightest of all particles made of quarks.
+C It is the lightest particle made of quarks. Protons and neutrons are made of the same two flavors.
+Y A pion is a quark and an antiquark, from the two lightest flavors. The positive pion is an up and an anti-down, and the negative one is a down and an anti-up. The neutral one is a mixture.
+Z Pions are formed from
+F pionquarks :: Three pions, all from up and down and their antiquarks.
+
+@ 12.17.9T Materials
+W Silicone would burn at a few hundred degrees. A capsule that comes back gets far hotter than that.
+X A shield that conducts heat well would bring the heat to the crew.
+Z Titanium melts at 1,670 degrees Celsius. The gas in front of the shield is much hotter.
+C To ablate means to wear away. Would you want a shield that carries heat inside, or one that carries it off?
+Y PICA is carbon fiber soaked in a resin. In the heat the outer layer chars and slowly wears away, and it takes the heat with it. Behind a few centimeters of it, the wall stays cool. It brought the first dust of a comet back to Earth.
+Z best describes PICA
+F ablate :: The outer layer chars and is blown away, and the heat goes with it.
+
+@ 12.17.9B Electronics
+W Gold already conducts very well. A thin coat of diamond does not change that.
+X The number of electrons in the gold stays the same. The question is how easily they get out.
+Y The voltage comes from the power supply, not from the coating.
+C An electron has to pay some energy to leave a metal. What is that price called, in the photoelectric effect?
+Y The work function is the energy that it takes to pull an electron out of a surface. The diamond coat makes it smaller, so more electrons leave with the same light or field. A bright, narrow beam gives sharper pictures of atoms.
+Z what property of the electron gun tip
+F workfn :: A lower step at the surface lets more electrons out.
+
+@ 13.15.11T Neutrons
+X The other way around. Protons go in, and neutrons come out.
+Y That is fission, in a reactor.
+Z That is fission too, with fast neutrons.
+C To spall means to chip off, as a hammer does with stone. What is the hammer here, and what are the chips?
+Y Protons at nine tenths of the speed of light hit a tank of liquid mercury. Each one knocks 20 to 30 neutrons out of the heavy nuclei. The neutrons are slowed down and then sent through the samples. No chain reaction is needed.
+Z neutron spallation
+F spall :: A fast proton hits a heavy nucleus, and neutrons fly off like chips.
+
+@ 13.15.11B Solar cells
+A perovskite = perovskites
+- ilmenite :: Ilmenite is iron titanate, the main ore of titanium.
+- rutile = anatase = titania :: That is titanium dioxide, without calcium.
+- quartz = silica :: That is silicon dioxide.
+- spinel = garnet = olivine :: That is another mineral with another structure. This one is CaTiO_3.
+- calcite = fluorite = apatite = titanite = sphene :: That has calcium, but it is not CaTiO_3.
+C It is named after a Russian count, Lev Perovski. The new solar cells have the same name.
+Y Calcium titanate, CaTiO_3, was found in the Ural Mountains in 1839. Many other compounds have its structure: a small ion inside eight corners that are shared. The solar cells use lead and iodine in the same arrangement.
+Z common name of this mineral
+F perov :: One structure, many compounds: small metal ions inside octahedra that share corners.
+
+@ 13.16.16T Phase changes
+A supercritical fluid = supercritical = super critical = supercritical phase = super critical fluid = supercritical state
+- liquid :: Liquid carbon dioxide needs pressure too. The phase in question comes above the critical point.
+- gas = gaseous :: A gas dissolves hardly anything. Under more heat and pressure it becomes a much better solvent.
+- solid = dry ice :: Dry ice is no solvent.
+- plasma :: A plasma needs thousands of degrees.
+C Above 31 degrees Celsius and 73 atmospheres, carbon dioxide is neither a liquid nor a gas.
+Y Above the critical point the difference between liquid and gas is gone. The fluid dissolves things as a liquid does and flows into every pore as a gas does. When the pressure is let off, it turns to gas and leaves the product clean. Coffee loses its caffeine in the same way.
+Z in what specific phase
+F scco2 :: Beyond the critical point there is one fluid, neither liquid nor gas.
+
+@ 13.16.16B Photons
+A photon = photons = light = another photon = a photon
+- electron = electrons = positron :: Light scatters off electrons all the time. Here there is no matter that it could hit. Read the name again.
+- higgs = higgs boson :: The Higgs was found by the same experiment, but light bounces off something much simpler here.
+- proton = lead = lead nuclei = neutron = nucleus :: The lead nuclei only pass by. Their strong fields give the light.
+- gluon = quark :: Those feel the strong force. Take the name literally: light by light.
+C Take the name literally: light is scattered by light.
+Y In everyday life two beams of light pass right through each other. At very high energy, a photon can turn into a pair of charged particles for a moment, and the other photon can hit that pair. It was seen when lead nuclei flew closely past each other.
+Z scattered by what particle
+F lightlight :: Two photons meet, turn into charged particles for a moment, and two photons come out.
+
+@ 16.10.17T Diseases
+A leprosy = Hansen's disease = Hansens disease = hansen disease = Hansen's
+- tuberculosis = TB = consumption :: That is another Mycobacterium. It lives in the lungs.
+- gangrene :: In gangrene tissue dies when its blood is cut off, and other bacteria move in.
+- buruli ulcer = buruli :: That is a third Mycobacterium. It destroys the skin with a toxin, and it does not live in the nerves.
+- polio = meningitis = diphtheria :: That is not caused by a Mycobacterium.
+- necrotizing fasciitis = flesh-eating disease = plague :: That goes fast, in days. This disease takes years.
+C It is a disease known since the Bible, and people with it were sent away from the towns.
+Y Mycobacterium leprae grows in the cooler parts of the body, in the skin and nerves of hands and feet. The nerves die, so the person feels no pain, does not notice injuries, and loses fingers and toes. Antibiotics cure it, and most people are immune by nature.
+Z replicates within nerve cells or macrophages
+F nervepain :: Without the nerve there is no pain, so injuries go unnoticed.
+
+@ 16.10.17B Batteries
+W In lithium-ion batteries graphite is the anode, not the cathode.
+X Graphite does not dissolve in these liquids.
+Y The trouble is not too much reaction, but too little: the sodium does not go in.
+C Lithium slips between the layers of graphite. How does the size of a sodium ion compare?
+Y A lithium ion fits between the sheets of carbon, up to one for every six carbon atoms. Sodium ions are larger, and their compound with graphite is not stable, so hardly any go in. Sodium batteries use hard carbon, with its layers in a jumble and more room.
+Z graphite is not used as the anode
+F nagraph :: Lithium slips between the layers. Sodium stays outside.
+
+@ 15.5.18T Plants
+M nitrogen = N ; phosphorus = P = phosphorous = phosphate ; potassium = K = potash
+- sodium = Na :: K is the symbol of potassium. Plants need hardly any sodium.
+- krypton = calcium :: K stands for an element whose Latin name is kalium.
+- carbon = oxygen = hydrogen :: Plants take those from air and water. Fertilizer gives what the soil lacks.
+- sulfur = magnesium = iron = nickel = neon :: Read the three letters as chemical symbols.
+C Read the letters as chemical symbols. K comes from the Latin word kalium.
+Y Nitrogen is needed for proteins and chlorophyll, phosphorus for DNA and ATP, and potassium for the balance of water. A bag marked 10-5-5 has 10% nitrogen, and the other two numbers are counted as oxides.
+Z NPK ratio
+F npkbag :: Three numbers on the bag, three elements, three jobs in the plant.
+
+@ 15.5.18B Particle physics
+A pion = pions = neutral pion = pi zero = pi-zero = pi 0 = pi meson = pi-zero meson = virtual pion = virtual pions = neutral pions = pi mesons
+- charged pion = pi plus = pi minus = charged pions = positive pion = negative pion :: A charged pion would turn a proton into a neutron. Between two protons the pion has to be neutral.
+- gluon = gluons :: Gluons hold the quarks inside one proton. They have no mass, and they do not travel from proton to proton.
+- photon = photons :: Photons have no mass. They carry the electric force, which pushes protons apart.
+- W boson = Z boson = W = Z = W and Z bosons :: Those are very heavy and belong to the weak force.
+~ meson = mesons :: That is the right family. Science Bowl wants the lightest of them, which carries the force between nucleons.
+C It is the lightest meson, made of a quark and an antiquark. Yukawa predicted it in 1935.
+Y The strong force between two nucleons is what is left over from the gluons inside. At a distance of about 1.5 femtometers it is carried by pions. They have mass, so the force has a short reach.
+Z massive virtual particles
+F yukawa :: Two protons pass a neutral pion between them, and that pulls them together.
+
+@ 12.16.11T Proteins
+W Nitrogen is above phosphorus, in the next group. It has three bonds, not two.
+Y Phosphorus is next to sulfur, but it has another number of bonds.
+Z Arsenic is one step to the left of the right element. It behaves like phosphorus.
+C Atoms in the same group behave alike. What stands right below sulfur?
+Y The bacteria are fed a form of the amino acid methionine with this element in place of sulfur. The protein folds as usual. But the heavier atom scatters X-rays in its own way, and that gives the missing information, the phases, to work out the shape.
+Z replaced a sulfur atom
+F semet :: Same group, same bonds: selenium takes the place of sulfur, and it stands out in X-rays.
+
+@ 12.16.11B Isotopes
+W Strontium-90 goes to the bones, because it is like calcium.
+X Iodine-131 does go to the thyroid, but its half-life is only 8 days.
+Y Cesium-137 spreads through the muscles, because it is like potassium.
+C The thyroid takes up one element. Two of the choices are that element. Which of the two lasts long?
+Y The thyroid needs iodine for its hormones and cannot tell the isotopes apart. Iodine-129 has a half-life of 16 million years, so it stays in the groundwater near old nuclear sites. Some microbes change it into forms that stick to the soil.
+Z long-lived radioisotope
+F iodine2 :: The same element, but one is gone in weeks and the other lasts millions of years.
+
+@ 17.9.13T Earth's core
+A iron = Fe
+- nickel = Ni :: Nickel is second, with about 5%.
+- oxygen = silicon = O = Si :: Those are the main elements of the crust and the mantle.
+- sulfur = S :: There is some sulfur, but only a few percent.
+- uranium = gold = lead = magnesium :: The core is mostly one common metal, the one that gives us our magnetic field.
+C It is a metal that sticks to a magnet, and the final product of fusion in heavy stars.
+Y Earth's core is about 85% iron and 5% nickel, with some lighter elements. When the young Earth was molten, the heavy metal sank to the middle. The flow of liquid iron in the outer core makes the magnetic field.
+Z most common element by mass in Earth's core
+F corefe :: The heavy metal sank to the middle when Earth was molten.
+
+@ 17.9.13B Computer science
+W A sigmoid rises smoothly, like a stretched S. It is a gentle version of the behavior, with values in between.
+X A line grows without a limit. It has no threshold.
+Z An exponential grows faster and faster. It has no top.
+C All or none: 0 or 1, with nothing in between. What does that graph look like?
+Y A real neuron fires a full signal once its input passes a threshold, and otherwise it does nothing. A step function does the same: 0, then suddenly 1. For training, the smooth sigmoid is easier, because a step has no useful slope.
+Z behavior of a neuron
+F activ4 :: A step jumps from none to all at the threshold.
+
+@ 15.11.1T Thermodynamics
+A metastable = meta-stable = metastability = meta stable = kinetically stable
+- unstable :: Unstable is what the theory says. The question asks for the word for lasting a long time all the same.
+- stable :: By energy alone they are not stable. They only change very slowly.
+- isomers = isomer = polymorph = polymorphs = allotropes :: That is about different arrangements of the same atoms.
+- inert :: Inert means that it does not react with other things.
+- supercooled = supersaturated :: Those are two examples of the word that is asked for.
+C The prefix is Greek for beyond, or after. Diamond is one of them: graphite is the stable form.
+Y A ball in a small dip on the side of a hill is not at the lowest place, but it stays there until it gets a push. In the same way, some compounds are kept from falling apart by an energy barrier. Diamond should turn into graphite, but it takes far too long.
+Z stable for practical purposes
+F metadip :: Not the lowest place, but a barrier keeps it there.
+
+@ 15.11.1B Quantum computing
+X With a control of 0, the gate does nothing. So the target stays as it was.
+Y It flips when the control is 1, so it does not always stay.
+Z It flips only when the control is 1, so it does not always change.
+C The NOT is controlled. It acts only when the control says yes. Is that 0 or 1?
+Y A CNOT gate flips the target when the control is 1 and leaves it alone when the control is 0. If the control is in both states at once, the two qubits become entangled. With this gate and turns of single qubits, any quantum calculation can be built.
+Z TARGET qubit is ket 1
+F cnot :: The target flips only when the control is 1.
+
+@ 15.17.5T Mass spectrometry
+W Liquid chromatography separates substances in a column. MALDI-TOF fires ions through a vacuum.
+Y Nuclear magnetic resonance needs a strong magnet and radio waves.
+Z Infrared spectroscopy measures how bonds vibrate.
+C TOF means time of flight. Which arrives first after the same push: a light ion or a heavy one? What does that tell you?
+Y A laser lifts the molecules off a plate as ions, and an electric field gives them all the same energy. Light ones fly faster, so the time of flight gives the mass. It works for large proteins, and hospitals use it to name bacteria within minutes.
+S $\frac{1}{2}mv^2 = zeV$
+Z variation of what family of techniques
+F tof :: The same energy for each ion: the light one gets there first.
+
+@ 15.17.5B Statistics
+A principal component analysis = PCA = principal components analysis = eigenvector analysis = principal component = principal components = principle component analysis = principle components analysis
+- factor analysis :: That one is related, but it looks for hidden causes. The question describes components without correlation, ordered by variance.
+- linear regression = regression = least squares :: Regression predicts one quantity from others. It does not make new axes.
+- clustering = k-means = cluster analysis :: Clustering sorts the data into groups.
+- neural network = neural networks = autoencoder :: A network can do it too, but the question describes a simple rotation of the axes.
+- Fourier transform = Fourier analysis :: That splits a signal into frequencies.
+C Its short name has three letters. The first word means most important, like the head of a school.
+Y Picture a long, thin cloud of points. The first new axis lies along its length, where the points differ the most. The second one is at right angles to that. Keep the first few axes, and most of the information is still there with fewer numbers.
+Z reduce the dimensionality
+F pcacloud :: The first new axis lies along the length of the cloud, where the points differ the most.
+
+@ 15.15.15T X-ray diffraction
+W That would make the electron waves as long as those of infrared light. They could never show atoms.
+X That would be about 100 nanometers, far larger than an atom.
+Y Longer waves would show less detail than X-rays, not more.
+C X-rays for crystals have about 0.1 nanometer. Are electrons at 100,000 volts longer or shorter than that?
+Y At 100,000 volts an electron has a wavelength of about 0.004 nanometer. X-rays for diffraction have about 0.15. So the ratio is far below 1, and 0.1 is the nearest choice. All of these are at least as short as the distance between atoms.
+S $\lambda = \frac{h}{p}, \quad \frac{0.004\ \text{nm}}{0.15\ \text{nm}} \approx 0.03$
+Z ratio of the wavelength of these electrons
+F wavescale :: On a scale of tens: electrons, X-rays and light beside the size of an atom.
+
+@ 15.15.15B Quantum rules
+A Hamiltonian = hamiltonian operator = Hamilton operator = the Hamiltonian = H = energy operator
+- Lagrangian :: The Lagrangian is the kinetic energy minus the potential energy.
+- Laplacian = del squared :: The Laplacian is a part of the kinetic energy: the second derivatives in space.
+- Schrodinger equation = Schrodinger = Schrödinger :: That is the equation in which this operator stands.
+- momentum operator = momentum :: That gives the momentum only.
+- wave function = wavefunction :: The wave function describes the state. The operator acts on it.
+C It is named after an Irish mathematician, who also invented the quaternions. Its symbol is H.
+Y Let it act on the wave function, and you get the energy times the wave function. That is the Schrödinger equation. For a molecule it holds the motion of all particles and every push and pull between them.
+S $\hat{H}\psi = E\psi, \quad \hat{H} = \hat{T} + \hat{V}$
+Z sum of the kinetic and potential energies
+F hamsum :: Kinetic plus potential energy makes the total.
+
+@ 13.15.6T Kinetics
+W The entropy does fall when three become one, but that is not why chemists left these reactions out.
+X Many of them give off heat. That is no reason either way.
+Y Those rules are about the shapes of orbitals in reactions of rings and chains. They do not forbid three partners.
+C Termolecular means that three molecules take part at once. How often do three balls on a pool table meet at the same moment?
+Y Two molecules meet all the time. That a third one arrives within the tiny moment before they fly apart is very rare. The new finding is that the first two can stay together for a while, hot and shaking, and then the third one has more time.
+Z considered termolecular reactions to be insignificant
+F termol :: Two meet often. Three at the same moment is rare.
+
+@ 13.15.6B Gravitational waves
+W The top quark is the heaviest particle known. It would travel much slower than light.
+X A proton has mass, so it can never travel at the speed of light.
+Y A neutron has mass too, so it would arrive later.
+C After 130 million years on the way, light and gravity arrived within two seconds. Which particles travel at the speed of light?
+Y Only a particle without mass moves at the speed of light. The waves from the merger arrived 1.7 seconds before the flash, after 130 million years. So gravity moves at the speed of light, and a graviton would have no mass, or almost none.
+Z simultaneous arrival
+F racegw :: The same start and the same finish after 130 million years: the same speed.
+
+@ 12.14.3T Orbits
+W Pluto takes 248 years at only 39 AU. Something farther away takes longer.
+Y That would be for about 500 AU. Check the power: the period goes as the distance to the 3/2.
+Z That would be for about 2,300 AU, almost in the Oort Cloud.
+C With years and AU, the period squared is the distance cubed. What is 92 times the square root of 92?
+Y The square root of 92 is about 9.6, and 92 times 9.6 is about 880. The orbit is stretched, so its average distance is a little more than 92, and the real period is near 1,100 years.
+S $T = a^{3/2} = 92\sqrt{92} \approx 880$
+Z orbiting the Sun at 92 AU
+F keplog :: Period against distance: all the planets lie on one line.
+
+@ 12.14.3B Semiconductors
+A semimetal = semi-metal = semimetals = semi metal = semi-metals = Weyl semimetal = Weyl semimetals
+- semiconductor = semiconductors :: A semiconductor has a gap between the bands. Here the bands touch.
+- metalloid = metalloids :: A metalloid is about the periodic table. The question asks for a group in band theory.
+- topological insulator = topological insulators = insulator = insulators :: That one has a gap inside. Here the bands touch at single points.
+- superconductor = superconductors :: A superconductor is about resistance, not about bands that touch.
+- metal = metals = conductor = conductors :: In a metal a band is partly full. Here two bands only just touch.
+C It lies between a metal and a semiconductor: the bands just touch, or overlap a little.
+Y In an insulator and a semiconductor there is a gap between the full band and the empty one. In this group the gap is gone, but only few electrons can move. Bismuth, graphite and graphene belong to it. In the Weyl kind, the electrons move as if they had no mass.
+Z connected at Weyl points
+F bands4 :: From a gap, to bands that touch, to bands that overlap.
+
+@ 17.3.8T Relativity
+W The limit is the speed of light in a vacuum. In water light is slower, and a fast electron can overtake it. That gives a blue glow.
+X Entangled particles agree, but nobody can choose the result. So no message can be sent.
+Z In 2011 an experiment seemed to show that. The cause was a loose cable.
+C Two lightning bolts hit the two ends of a train. Do the person on the train and the person beside it agree which came first?
+Y If two events are so far apart that no light could get from one to the other in time, observers who move differently can see them in a different order. A cause and its effect always keep their order.
+Z true regarding special relativity
+F trainbolt :: For the person beside the track both bolts are at once. For the one on the train, the front one comes first.
+
+@ 17.3.8B Electromagnetic spectrum
+W Light is a transverse wave: the fields are at right angles to the direction of travel, never along it.
+Y The electric and the magnetic field are always at right angles to each other.
+Z In a light wave in a vacuum the two fields rise and fall together.
+C Linear means along one line. Which statement keeps a field on one line?
+Y In linearly polarized light the electric field swings along one line, up and down for example. The magnetic field is always at right angles to it, so it stays on one line as well. In ordinary light both point in all directions across the beam.
+Z linearly polarized light
+F linpol :: Looking into the beam: all directions in ordinary light, one line in polarized light.
+
+@ 12.13.14T Neutrinos
+A xenon = Xe = xenon-136
+- argon = Ar :: Argon is used in other neutrino detectors. The nucleus that decays here is heavier.
+- krypton = Kr :: Krypton is above it in the table. Read the name of the experiment again.
+- neon = helium = He = Ne :: Those are far too light for a double beta decay.
+- radon = Rn :: Radon is a nuisance in such experiments. It decays by itself all the time.
+- germanium = tellurium :: That is used in other experiments of this kind, but it is not a gas.
+C Look at the name: EXO stands for Enriched ... Observatory. Its gas is used in the bright headlights of cars.
+Y In a normal double beta decay, two neutrons turn into protons, and two electrons and two antineutrinos leave. If the neutrino is its own antiparticle, the two could cancel, and only the electrons would come out. EXO-200 watched about 200 kilograms of liquid xenon for that.
+Z double beta decay of what noble gas
+F dblbeta :: The normal decay sends out two antineutrinos. The one they look for sends out none.
+
+@ 12.13.14B Structure of the atom
+A magic nuclei = magic nucleus = magic number nuclei = magic numbers = magic number = magic = doubly magic = doubly magic nuclei = magic number nucleus
+- halo nuclei = halo :: Halo nuclei have a loose neutron or two far outside.
+- noble gases = noble gas :: That is the same idea for electrons. The question is about filled shells in the nucleus.
+- stable nuclei = stable isotopes = stable :: Those nuclei are extra stable, but they have a name of their own, from the numbers 2, 8, 20, 28 and so on.
+- isotopes = isotones = isobars :: That says which nuclei have a number in common. The question asks for the ones with full shells.
+C The numbers 2, 8, 20, 28, 50, 82 and 126 are called by a word from fairy tales.
+Y As electrons do in a noble gas, protons and neutrons fill shells, and full shells make a nucleus small and stable. Calcium-52 has 20 protons and 32 neutrons, and 32 seemed to be a full shell as well. But its nucleus turned out larger than such a nucleus should be.
+Z completely filled a nucleon shell
+F magicn :: Full shells make a nucleus extra stable. The numbers are called magic.
+
+@ 16.5.16T Fungi
+A Ascomycota = ascomycetes = ascomycete = sac fungi = ascomycotes = ascomycete fungi
+- Basidiomycota = basidiomycetes = basidiomycete = club fungi :: Those are the club fungi: most mushrooms, rusts and smuts.
+- Zygomycota = zygomycetes = Mucoromycota = zygomycete :: Black bread mold belongs there.
+- Glomeromycota = glomeromycetes :: Those live with the roots of plants.
+- Chytridiomycota = chytrids = chytrid :: Those are the fungi with swimming spores. One of them kills frogs.
+- Deuteromycota :: That was a name for fungi whose sexual stage was not known.
+C They make their spores in small sacs, and the Greek word for a wineskin is askos.
+Y Members of this phylum make their spores inside small sacs, usually eight in each. It is the largest phylum of fungi. Penicillium, the mold of the first antibiotic, belongs to it too.
+Z includes truffles, morels, and baker's yeast
+F ascus :: Eight spores in a sac: the mark of the sac fungi.
+
+@ 16.5.16B Particle physics
+1 The muon has spin one-half, as the electron does. Integer spins are for bosons.
+2 Its charge is -1. Charges of one-third belong to quarks.
+3 It has spin one-half, so it is a fermion.
+C A muon is a heavy electron. What are the spin and the charge of an electron?
+Y The muon is a lepton, a copy of the electron with 207 times its mass. It has the same charge, -1, and the same spin, one-half, so it is a fermion. It lives for two millionths of a second.
+Z true of the muon
+F muonvs :: The muon and the electron: the same charge and spin, but another mass.
+
+@ 17.4.1T Enzymes
+A FAD = flavin adenine dinucleotide = FADH2 = flavin-adenine dinucleotide
+? flavin = flavins = riboflavin = vitamin B2 = flavoprotein :: That is the part that absorbs the light. Which coenzyme holds it?
+- FMN = flavin mononucleotide :: FMN has the same flavin, and it is found in other sensors of blue light. This enzyme holds the larger one, with adenine.
+- NAD = NADH = NADPH = NADP = NAD+ :: NADH absorbs ultraviolet light, not blue.
+- chlorophyll :: Chlorophyll absorbs blue light too, but it is not a coenzyme of an enzyme like this.
+- heme = biotin = coenzyme A = CoA = ATP :: Look for a yellow coenzyme. What is yellow absorbs blue.
+- retinal = carotene = beta-carotene = lutein :: That is a pigment of the eye or of plants. The coenzyme here is made from vitamin B_2.
+C It is yellow, it is made from vitamin B_2, and it also carries electrons in the citric acid cycle.
+Y A flavin is yellow because it absorbs blue light. In this enzyme from an alga, each photon lets the FAD take an electron from a fatty acid. The acid loses carbon dioxide and becomes a hydrocarbon, much like diesel fuel.
+Z uses blue light
+F flavinabs :: A flavin takes up blue light, so it looks yellow.
+
+@ 17.4.1B Semiconductors
+X Scandium has the same charge as lanthanum, 3+. It would not make any holes.
+Y Titanium comes in with 4+. It would bring extra electrons, not holes.
+Z Gallium also has a charge of 3+, so nothing would be missing.
+C Lanthanum is 3+. To leave a hole, the new ion must give one electron less.
+Y Strontium has the charge 2+. It fits in the place of lanthanum, because the ions are about the same size, but it gives one electron less. The missing electron is a hole in the valence band, and it helps to take electrons away from water.
+Z introduced holes in the valence band
+F srhole :: Each 2+ ion in the place of a 3+ ion leaves one hole.
+
+@ 12.7.12T Transcription
+A messenger RNA = mRNA = m-RNA = pre-mRNA = messenger ribonucleic acid
+- tRNA = transfer RNA :: Transfer RNA is made by RNA polymerase III.
+- rRNA = ribosomal RNA :: Most ribosomal RNA is made by RNA polymerase I.
+? RNA :: Which kind of RNA? There are several, and different polymerases make them.
+- microRNA = miRNA = siRNA = snRNA :: Polymerase II makes some of those too, but the long strands that leave through the pore are another kind.
+- DNA = protein = proteins :: RNA polymerase makes RNA.
+C It carries the message of a gene from the nucleus to the ribosomes.
+Y RNA polymerase II copies the genes for proteins. The strand gets a cap and a tail, and its introns are cut out. Proteins at the basket of the pore check it before it may leave. A faulty strand would make faulty proteins.
+Z RNA-polymerase II-synthesized
+F poregate :: Only a finished strand gets through the pore. A faulty one is held back.
+
+@ 12.7.12B Bacteria
+A CRISPR = clustered regularly interspaced short palindromic repeats = CRISPRs = crisper = CRISPR array = CRISPR DNA
+- Cas9 = Cas = Cas3 :: That is a protein that cuts. The question asks for the pieces of DNA.
+- plasmid = plasmids :: A plasmid is a whole ring of DNA. The question asks for repeats in the chromosome.
+- operon = operons = promoter :: An operon is a group of genes that are read together.
+- transposon = transposons :: Transposons hop from place to place. These repeats stay and collect pieces of viruses.
+- spacer = spacers = protospacer = PAM :: Spacers are the pieces of virus between the repeats. What is the whole stretch called?
+C The scientists who made it a tool for changing genes won the Nobel Prize in 2020.
+Y Between short repeats, the bacterium keeps pieces of DNA from viruses that attacked before. It copies them into RNA. Cascade carries that RNA, finds the matching DNA of a new virus, and calls in a protein that cuts it.
+Z prokaryotic DNA segments
+F cascade :: Repeats and pieces of old viruses: the memory of a bacterium's immune system.

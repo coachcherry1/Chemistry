@@ -1,14 +1,14 @@
 /* node tools/validate.js: checks the activity without a browser, in a few seconds. Must pass before every commit.
  *
  * - house rules: no em dashes, relative paths, a manifest that lists every file, SCORM identifiers and a save key of its own
- * - the questions: data.js is what the bank builds; 100 toss-up and bonus pairs in each of the six categories, 2018 to 2022;
+ * - the questions: data.js is what the bank builds; 125 toss-up and bonus pairs in each of the six categories, 2018 to 2022;
  *   the wording is the Department of Energy's, letter for letter, apart from the repairs in question-bank/build/fixes.js
  * - the families: 10 in each category with 3 variations each; a variation written here is marked as such and is not the wording
  *   of any question of the Department of Energy
  * - the feedback: a line for every wrong choice and for every item of a list, a clue that does not give the answer away, a
  *   reason, a buzz phrase, a picture that exists with a caption; nothing read aloud holds markup or a sign that a voice drops
  * - the judge: every accepted form is right, every expected wrong answer gets its own line, the official answers pass, real
- *   words that look like an answer do not, 2,442 answers typed by hand get the verdict they should, and typing errors pass
+ *   words that look like an answer do not, 3,327 answers typed by hand get the verdict they should, and typing errors pass
  * - the sets: 300 simulated students: no question twice before a category is used up, no neighbours of one topic, missed
  *   questions back in the set, in the next one and after three more, at most half a set of reviews, the save under 4000
  *   characters and the same after it is read back; no variation twice while a family has one that was not asked
@@ -68,7 +68,7 @@ DATA.items.forEach((it) => {
   const got = it.w.map(strip).join(' ') + ' ' + (it.o || []).map((o) => o.map(strip).join(' ')).join(' ');
   if (bare(want) !== bare(got)) fail(it.id + ': the wording differs from the official one\n    ' + bare(want) + '\n    ' + bare(got));
 });
-DATA.cats.forEach(([c, name]) => { const l = DATA.items.filter((i) => i.cat === c && !i.va), T = l.filter((i) => /T$/.test(i.id)); if (l.length !== 200 || T.length !== 100 || T.some((t) => !seen[t.id.replace(/T$/, 'B')])) fail(name + ': not 100 pairs (' + l.length + ' questions)'); });
+DATA.cats.forEach(([c, name]) => { const l = DATA.items.filter((i) => i.cat === c && !i.va), T = l.filter((i) => /T$/.test(i.id)); if (l.length !== 250 || T.length !== 125 || T.some((t) => !seen[t.id.replace(/T$/, 'B')])) fail(name + ': not 125 pairs (' + l.length + ' questions)'); });
 
 /* ------------------------------------------------------------------------------------------------- families */
 built.fams.forEach((f) => {
@@ -87,7 +87,7 @@ const BANNED = [/spontaneous/i, /Graham/, /van der Waals/i, /diagonal rule/i, /6
 const every = DATA.items.concat(DATA.demo);
 let figs = 0;
 /* "not" in these questions belongs to the setting, not to what is asked for */
-const PLAIN = ['15.16.23B', '16.2.12T', '16.7.18T', '17.12.11T'];
+const PLAIN = ['15.16.23B', '16.2.12T', '16.7.18T', '17.12.11T', '16.10.17B', '15.11.1B'];
 every.forEach((it) => {
   const lines = [['clue', it.c], ['why', it.y]].concat((it.no || []).filter(Boolean).map((x) => ['choice', x]), (it.why || []).map((x) => ['item', x]), (it.fb || []).map((x) => ['answer', x]), it.fc ? [['caption', it.fc]] : []);
   if (it.x) lines.push(['odd one', it.x[1]]);
@@ -137,7 +137,7 @@ sa.forEach((it) => {
   if (j.t === 'w' && j.ok[0].split(' ').length === 1) (j.nt || []).forEach((w) => { checks++; const r = Judge.check(it, w); if (r.v === 'right') fail(it.id + ': the real word "' + w + '" passes for ' + j.ok[0]); });
   if (it.va === 2) return;
   /* the official answer as it is printed */
-  const off = B.RAW[it.id].a.replace(/’/g, "'").replace(/\s*\[(?:[^\]]*[a-z]-[^\]]*|must [^\]]*|two)\]/gi, ''), main = off.replace(/\}\(/, '} (').replace(/ \(I\) /, '(I) ').replace(/(?:^|\s+)\((?!II\)|[–-]?\d+, ).*$/, '');
+  const off = B.RAW[it.id].a.replace(/’/g, "'").replace(/\s*\[(?:[^\]]*[a-z]-[^\]]*|must [^\]]*|two)\]/gi, ''), main = off.replace(/\}\(/, '} (').replace(/ \(I\) /, '(I) ').replace(/(?:^|\s+)\((?!II\)|[–-]?\d+, |\d+\/\d+\)i).*$/, '');
   if (!/IN ANY ORDER|RADIUS|SINE/.test(off)) verdict(it, main, ['right']);
   const dn = /do not accept: (.*?)\)$/i.exec(off);
   if (dn) dn[1].split(', ').forEach((a) => verdict(it, a, ['wrong', 'close', 'form']));
@@ -222,7 +222,7 @@ if (pairsBroken) fail(pairsBroken + ' new toss-ups without their bonus next');
     }
     /* near twins can keep a pair out of no first set: only a met one holds the other back */
     const n = Object.keys(met).length, most = Math.max(...Object.values(met)) / N; top = Math.max(top, most);
-    if (n < 100) fail('only ' + n + ' of the 100 pairs of ' + c + ' can come in a first set'); if (most > 0.17) fail('one pair of ' + c + ' is in ' + Math.round(100 * most) + ' % of the first sets');
+    if (n < 125) fail('only ' + n + ' of the 125 pairs of ' + c + ' can come in a first set'); if (most > 0.17) fail('one pair of ' + c + ' is in ' + Math.round(100 * most) + ' % of the first sets');
     if (Object.keys(guide).length !== 10 || Math.max(...Object.values(guide)) > N * 0.17) fail('the guided questions of ' + c + ' are not drawn evenly: ' + JSON.stringify(guide));
   }
   const pct = 100 * some / (6 * (N - 1)); if (pct > 35) fail('two fresh starts share a question ' + Math.round(pct) + ' % of the time');

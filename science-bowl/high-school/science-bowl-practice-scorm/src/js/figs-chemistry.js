@@ -1317,4 +1317,335 @@
     s += tx(96, 34, 'triple bond: 2 pi', { b: 1, c: 'c2' }) + tx(110, 60, 'double bond: 1 pi', { b: 1, c: 'c2' }) + ln(132, 64, 135, 90, 'c2', 1.2) + tx(290, 92, '2 + 1 = 3', { b: 1, z: 17 }) + tx(290, 110, 'pi bonds');
     return [420, 134, s];
   };
+
+  /* ------------------------------------------------------------------------------------------- the fifth set */
+  function pill(x, y, w, h, t, c, z) { return bx(x, y, w, h, 'l' + c[1], c, 2, 7) + (t ? mb(x + w / 2, y + h / 2 + (z || 13) * 0.36, t, c, z) : ''); }
+
+  F.acylladder = function () {
+    var s = '', d = [['acid chloride', 'Cl', 'c2', 'water is enough'], ['anhydride', 'O–COR', 'c5', ''], ['ester', 'O–R', 'c1', ''], ['amide', 'NH_2', 'c3', 'as in proteins']];
+    d.forEach(function (q, k) { var x = 34 + k * 106; s += mol({ r: [x - 20, 66, 'R'], c: [x + 4, 52], o: [x + 4, 22, 'O'], e: [x + 24, 63] }, 'r-c c=o c-e', {}) + tx(x + 26, 75, q[1], { b: 1, c: q[2] }) + mb(x + 12, 104, q[0], q[2]) + (q[3] ? mt(x + 12, 120, q[3], null, 11.5) : ''); });
+    return [430, 160, s + ar(400, 136, 30, 136, 'c2', 3) + mb(215, 154, 'more reactive', 'c2')];
+  };
+
+  F.sigmastar = function () {
+    var s = mb(24, 85, 'N', 'c1', 16) + ov(58, 80, 22, 12, 'l1', 'c1', 2) + ci(53, 80, 2.8, 'c1') + ci(64, 80, 2.8, 'c1') + mt(50, 116, 'lone pair', 'c1') + ar(86, 80, 124, 80, 'c1', 2.6);
+    s += ov(166, 80, 34, 18, 'l4', 'c4', 2, 0, '4 3') + mb(212, 86, 'C', 'ink', 16) + ov(236, 80, 12, 10, 'paper', 'c4', 2, 0, '4 3') + ov(264, 80, 11, 10, 'l4', 'c4', 2, 0, '4 3') + mb(290, 86, 'Br', 'c2', 16) + ov(334, 80, 30, 17, 'paper', 'c4', 2, 0, '4 3');
+    s += mt(166, 116, 'big empty lobe', 'c4') + mt(166, 131, 'on the back side', 'c4') + mt(250, 34, 'antibonding orbital of C–Br: empty', 'c4') + ar(290, 98, 330, 122, 'c2', 2.4) + tx(336, 130, 'Br^– leaves', { c: 'c2' });
+    return [420, 142, s];
+  };
+
+  F.ptblocks = function () {
+    var s = '', c = function (col, row, k) { return bx(14 + col * 21.6, 26 + row * 16, 20, 14.4, 'l' + k, 'c' + k, 1.2, 2); }, r, k;
+    for (r = 0; r < 7; r++) { for (k = 0; k < 2; k++) if (r || k === 0) s += c(k, r, 1); if (r) for (k = 12; k < 18; k++) s += c(k, r, 3); if (r > 2) for (k = 2; k < 12; k++) s += c(k, r, 2); } s += c(17, 0, 1);
+    for (r = 0; r < 2; r++) for (k = 0; k < 14; k++) s += c(3 + k, 7.8 + r, 4);
+    s += mb(36, 18, 's', 'c1', 15) + mb(165, 66, 'd: transition metals', 'c2', 13) + mb(334, 34, 'p', 'c3', 15) + mb(52, 170, 'f', 'c4', 15);
+    return [420, 188, s];
+  };
+
+  F.crowdrate = function () {
+    var s = '', put = function (x, w, h, n, salt) { var q = '', k; q += beaker(x, 20, w, 110, 110 - h); for (k = 0; k < n; k++) { var X = x + 12 + (w - 24) * ((k % 4) + 0.2 + 0.6 * rnd(k, salt)) / 4, Y = 20 + 110 - h + 12 + (h - 24) * (Math.floor(k / 4) + 0.5) / (n / 4); q += ci(X, Y, 5.5, k % 2 ? 'c2' : 'c3'); } return q; };
+    s += put(34, 100, 48, 12, 3) + put(170, 100, 98, 12, 5) + mt(84, 150, 'they meet often') + mt(220, 150, 'more water: seldom') + mb(152, 90, '→', 'ink', 18);
+    s += tx(296, 40, 'warmer:', {}) + tx(296, 56, 'faster', { b: 1, c: 'c3' }) + tx(296, 80, 'more concentrated:', {}) + tx(296, 96, 'faster', { b: 1, c: 'c3' }) + tx(296, 120, 'more solvent:', {}) + tx(296, 136, 'slower', { b: 1, c: 'c2' });
+    return [420, 158, s];
+  };
+
+  F.ringflat = function () {
+    var s = mol(six(92, 70, 44), 'r0-r1 r1=r2 r2-r3 r3=r4 r4-r5 r5=r0', { ring: ['r1=r2', 'r3=r4', 'r5=r0'], side: -6 }) + mb(92, 140, 'benzene', 'c1') + mt(92, 156, 'sp^2, 120°, flat');
+    s += pa('M234 44L270 94L330 78L386 96L350 46L290 62Z', 'ink', 2.6) + mb(310, 140, 'cyclohexane', 'c2') + mt(310, 156, 'sp^3, 109.5°, folded') + ar(234, 38, 234, 16, 'c2', 2) + ar(386, 102, 386, 124, 'c2', 2) + tx(244, 26, 'one end up', { c: 'c2', z: 11.5 }) + tx(378, 118, 'the other down', { c: 'c2', z: 11.5, a: 'e' });
+    return [420, 164, s];
+  };
+
+  F.butenes = function () {
+    var X = [[104, 'cis', '4 °C', 'c1'], [316, 'trans', '1 °C', 'c2']], s = '';
+    X.forEach(function (q, k) { var x = q[0]; s += mol({ a: [x - 24, 72, 'C'], b: [x + 24, 72, 'C'], m: [x - 54, 38, 'H_3C', q[3]], h: [x - 50, 106, 'H'], n: [x + 56, k ? 106 : 38, 'CH_3', q[3]], g: [x + 50, k ? 38 : 106, 'H'] }, 'a=b a-m a-h b-n b-g', { z: 16 }) + mb(x, 16, q[1] + '-2-butene', q[3], 14) + mt(x, 138, 'boils at ' + q[2]); });
+    return [420, 168, s + mt(210, 160, 'Propene has two hydrogens on one carbon: only one form', S, 12)];
+  };
+
+  F.grignard3 = function () {
+    var s = '', d = [['formaldehyde', 'H', 'H', 'primary'], ['aldehyde', 'R', 'H', 'secondary'], ['ketone', 'R', 'R', 'tertiary']];
+    d.forEach(function (q, k) { var x = 58 + k * 146, c = k === 2 ? 'c2' : 'ink'; s += mol({ c: [x, 48], o: [x, 18, 'O'], a: [x - 26, 63, q[1]], b: [x + 26, 63, q[2]] }, 'c=o c-a c-b', {}) + mb(x, 88, q[0], c === 'ink' ? null : c) + ar(x, 96, x, 120, 'c3', 2.4) + tx(x + 8, 113, '+ C_2H_5', { c: 'c3', z: 11.5 }) + mt(x, 137, (k + 1) + (k ? ' carbon groups' : ' carbon group')) + mb(x, 154, q[3] + ' alcohol', c === 'ink' ? null : c); });
+    return [420, 162, s];
+  };
+
+  F.antichloro = function () {
+    var s = mb(60, 96, 'C', 'ink', 16) + mb(116, 96, 'C', 'ink', 16) + ln(70, 90, 106, 90, 'ink', 2) + mb(88, 48, 'Cl^+', 'c2', 16) + ln(66, 80, 80, 54, 'ink', 2) + ln(110, 80, 96, 54, 'ink', 2) + mb(142, 158, 'Cl^–', 'c1', 16) + ar(136, 142, 120, 106, 'c1', 2.6) + mt(88, 20, 'the bridge covers the top', 'c2') + tx(4, 152, 'only the far side', { c: 'c1' }) + tx(4, 167, 'is open', { c: 'c1' });
+    s += ar(184, 92, 232, 92, S, 2.6) + mb(292, 96, 'C', 'ink', 16) + mb(348, 96, 'C', 'ink', 16) + ln(302, 90, 338, 90, 'ink', 2) + ln(290, 80, 282, 56, 'ink', 2) + mb(280, 50, 'Cl', 'c2', 16) + ln(350, 102, 358, 126, 'ink', 2) + mb(360, 142, 'Cl', 'c1', 16) + mt(320, 20, 'one on top, one below: anti') ;
+    return [420, 174, s];
+  };
+
+  F.chalco11 = function () {
+    var s = ion(60, 60, 24, 'Ca^{2+}', 'l1', 'c1', 14) + ion(120, 60, 36, 'S^{2–}', 'l5', 'c5', 15) + mb(90, 126, 'CaS', null, 15) + mt(90, 144, 'one to one: group 2') + ln(206, 14, 206, 148, 'grid', 1.5);
+    s += ion(248, 60, 26, 'Na^+', 'l2', 'c2', 14) + ion(310, 60, 36, 'S^{2–}', 'l5', 'c5', 15) + ion(372, 60, 26, 'Na^+', 'l2', 'c2', 14) + mb(310, 126, 'Na_2S', null, 15) + mt(310, 144, 'two to one: group 1');
+    return [420, 154, s];
+  };
+
+  F.oxoacid3 = function () {
+    var r = [['HNO_3', 2, 'O_2N(OH)', '−1.4', 'strong', 'c3'], ['HNO_2', 1, 'ON(OH)', '3.4', 'weak', 'c2'], ['H_5IO_6', 1, 'OI(OH)_5', '3.3', 'weak', 'c2'], ['HIO', 0, 'I(OH)', '10.6', 'weak', 'c2']], s = tx(8, 18, 'acid', { c: S }) + tx(84, 18, 'written out', { c: S }) + tx(190, 18, 'O without H', { c: S }) + tx(300, 18, 'pK_a', { c: S });
+    r.forEach(function (q, k) { var y = 46 + k * 30, i; s += ln(4, y - 19, 416, y - 19, 'grid', 1.2) + tx(8, y, q[0], { b: 1, z: 14 }) + tx(84, y, q[2], { z: 14 }) + (q[1] ? '' : tx(196, y, 'none', {})); for (i = 0; i < q[1]; i++) s += ci(204 + i * 26, y - 5, 10, 'l2', 'c2', 2) + mb(204 + i * 26, y, 'O', 'c2', 12); s += tx(300, y, q[3], { z: 14 }) + tx(354, y, q[4], { b: 1, c: q[5] }); });
+    return [420, 148, s];
+  };
+
+  F.o2mo = function () {
+    var s = '', L = function (x, y, n, c, t, w) { var k, q = ''; for (k = 0; k < (w || 1); k++) q += K.level(x + k * 46, x + k * 46 + 36, y, c, 3); return q + tx(x + (w || 1) * 46 + 4, y + 4.5, t, { c: c, b: 1 }); }, sp = function (x, y, two, c) { return ar(x + (two ? 12 : 18), y + 11, x + (two ? 12 : 18), y - 13, c || 'ink', 2.2, { z: 7 }) + (two ? ar(x + 24, y - 13, x + 24, y + 11, c || 'ink', 2.2, { z: 7 }) : ''); };
+    s += L(110, 14, 0, S, 'σ*, empty') + L(86, 48, 0, 'c2', 'π*: one electron each', 2) + sp(86, 48, 0, 'c2') + sp(132, 48, 0, 'c2') + L(86, 86, 0, 'c1', 'π', 2) + sp(86, 86, 1) + sp(132, 86, 1) + L(110, 118, 0, 'c1', 'σ') + sp(110, 118, 1) + L(110, 150, 0, 'c5', 'σ* from 2s') + sp(110, 150, 1) + L(110, 182, 0, 'c5', 'σ from 2s') + sp(110, 182, 1);
+    s += ar(20, 188, 20, 12, S, 2) + tx(28, 20, 'energy', { c: S }) + tx(300, 96, 'bonding: 8', { c: 'c1' }) + tx(300, 112, 'antibonding: 4', { c: 'c2' }) + tx(300, 132, 'bond order:', {}) + tx(300, 148, '(8 − 4)/2 = 2', { b: 1 });
+    return [420, 198, s];
+  };
+
+  F.ethylenemo = function () {
+    var s = '', L = [[24, 'σ*', 'empty', S, 0], [62, 'π*', 'lowest empty one: LUMO', 'c2', 0], [112, 'π', 'highest filled one: HOMO', 'c1', 1], [148, 'σ', 'filled', 'c1', 1]];
+    L.forEach(function (q) { s += level(90, 140, q[0], q[3], 3.4) + (q[4] ? ar(108, q[0] + 11, 108, q[0] - 13, 'ink', 2.2, { z: 7 }) + ar(122, q[0] - 13, 122, q[0] + 11, 'ink', 2.2, { z: 7 }) : '') + mb(72, q[0] + 5, q[1], q[3], 15) + tx(178, q[0] + 5, q[2], { c: q[3], b: q[2].length > 8 }); });
+    s += ar(156, 110, 156, 66, 'c4', 2.6) + tx(364, 92, '165 nm', { c: 'c4', b: 1 }) + pa(wave(236, 354, 87, 5, 20), 'c4', 2) + ar(180, 87, 166, 87, 'c4', 2) + pa(wave(182, 236, 87, 5, 20), 'c4', 2) + ar(26, 160, 26, 14, S, 2) + tx(12, 172, 'energy', { c: S });
+    return [420, 178, s];
+  };
+
+  F.carbonorh = function () {
+    var A = function (x) { return mb(x, 84, 'C', 'ink', 16) + mb(x + 48, 84, 'C', 'ink', 16) + ln(x + 9, 78, x + 39, 78, 'ink', 2) + ln(x, 70, x, 48, 'ink', 2) + mb(x, 44, 'H', 'c2', 16) + ln(x + 48, 90, x + 48, 112, 'ink', 2) + mb(x + 48, 128, 'Br', 'c5', 16); };
+    var s = A(82) + ar(196, 62, 146, 74, 'c1', 2.6) + mb(212, 62, 'Nu', 'c1', 14) + ar(30, 40, 68, 40, 'c2', 2.6) + mb(18, 45, 'B', 'c2', 14);
+    s += tx(258, 34, 'attacks the carbon:', { c: 'c1' }) + tx(258, 50, 'substitution', { b: 1, c: 'c1' }) + mb(330, 74, 'H–C–C–Nu', 'c1', 14) + tx(258, 110, 'takes the hydrogen:', { c: 'c2' }) + tx(258, 126, 'elimination', { b: 1, c: 'c2' }) + mb(330, 150, 'C=C', 'c2', 14);
+    return [420, 158, s];
+  };
+
+  F.oxagents = function () {
+    var s = bars([['O_3', 2.08, '2.08 V', 'c1', 1], ['H_2O_2', 1.78, '1.78 V', 'c1', 1], ['MnO_4^–', 1.51, '1.51 V', 'c1', 1], ['O_2', 1.23, '1.23 V, to compare', S]], { left: 76, top: 14, gap: 32, w: 420, h: 20, right: 130, max: 2.08 });
+    return [420, 162, s + tx(76, 154, 'the longer the bar, the harder it pulls electrons', { c: S, z: 12 })];
+  };
+
+  F.homohetero = function () {
+    var s = '', k, b = function (x) { return beaker(x, 24, 130, 100, 20); };
+    s += b(20) + b(260); for (k = 0; k < 40; k++) s += ci(30 + (k % 8) * 15.5 + (Math.floor(k / 8) % 2) * 6, 54 + Math.floor(k / 8) * 14, 3, 'c1'); for (k = 0; k < 34; k++) s += ci(268 + (k % 17) * 7.2, 110 + Math.floor(k / 17) * 7, 3.4, 'c5');
+    [[28, 50, 'c3'], [104, 88, 'c3'], [268, 50, 'c2'], [344, 92, 'c2']].forEach(function (q) { s += bx(q[0], q[1], 38, 28, 'none', q[2], 2.4, 4); });
+    s += mb(85, 144, 'salt water: homogeneous', 'c3') + mt(85, 160, 'the two samples are alike') + mb(325, 144, 'sand in water', 'c2') + mt(325, 160, 'the samples differ: heterogeneous');
+    return [430, 168, s];
+  };
+
+  F.chlorite = function () {
+    var s = tx(6, 16, 'chlorine:', { b: 1 }), k;
+    for (k = 0; k < 5; k++) s += ln(20 + k * 30, 42 + k * 22, 50 + k * 30, 42 + k * 22, 'c1', 3) + (k < 4 ? ar(50 + k * 30, 43 + k * 22, 50 + k * 30, 62 + k * 22, 'c2', 2.2) + tx(28 + k * 30, 60 + k * 22, 'e^–', { c: 'c2', z: 12 }) : '');
+    s += mb(35, 36, '+3', 'c1') + mb(158, 124, '−1', 'c1') + tx(6, 148, 'ClO_2^–  becomes  Cl^–', {});
+    for (k = 0; k < 4; k++) s += ion(232 + k * 26 * 1.9, 40, 18, 'I^–', 'l4', 'c4', 13); s += ar(256, 64, 256, 88, S, 2.2) + ar(356, 64, 356, 88, S, 2.2);
+    [256, 356].forEach(function (x) { s += ci(x - 13, 110, 16, 'l4', 'c4', 1.8) + ci(x + 13, 110, 16, 'l4', 'c4', 1.8) + mb(x - 13, 115, 'I', 'c4') + mb(x + 13, 115, 'I', 'c4'); });
+    return [420, 156, s + mb(306, 148, 'four electrons, two molecules of I_2', 'c4')];
+  };
+
+  F.tbucl = function () {
+    var s = mb(70, 96, 'CH_3', 'c1', 16) + mb(140, 96, 'C', 'c1', 16) + mb(210, 96, 'CH_3', 'c1', 16) + mb(140, 44, 'Cl', 'c3', 16) + mb(140, 148, 'CH_3', 'c5', 16) + ln(92, 90, 130, 90, 'c1', 2) + ln(150, 90, 189, 90, 'c1', 2) + ln(140, 50, 140, 80, 'ink', 2) + ln(140, 101, 140, 131, 'ink', 2) + mt(66, 74, '1', 'c1') + mt(126, 74, '2', 'c1') + mt(206, 74, '3', 'c1');
+    s += tx(258, 48, '2-chloro', { b: 1, c: 'c3', z: 14 }) + tx(258, 72, '2-methyl', { b: 1, c: 'c5', z: 14 }) + tx(258, 96, 'propane', { b: 1, c: 'c1', z: 14 }) + tx(258, 126, '2-chloro-2-methylpropane', { b: 1 });
+    return [430, 156, s];
+  };
+
+  F.solthree = function () {
+    var s = '', d = [['NH_4Cl', 'dissolves', 'c3', 1], ['AgBr', 'stays solid', 'c2', 0], ['PbSO_4', 'stays solid', 'c2', 0]];
+    d.forEach(function (q, k) { var x = 26 + k * 138, i; s += beaker(x, 20, 96, 96, 18); if (q[3]) for (i = 0; i < 12; i++) s += ci(x + 14 + (i % 4) * 22, 54 + Math.floor(i / 4) * 21 + (i % 2) * 6, 6.5, i % 2 ? 'l5' : 'l1', i % 2 ? 'c5' : 'c1', 1.8); else for (i = 0; i < 14; i++) s += bx(x + 9 + (i % 7) * 11.4, 102 - Math.floor(i / 7) * 10.5, 10, 9.5, 'l4', 'c4', 1.4); s += mb(x + 48, 138, q[0], null, 14) + mb(x + 48, 156, q[1], q[2]); });
+    return [420, 164, s];
+  };
+
+  F.addreact = function () {
+    var a = plot({ at: [48, 14, 240, 114], x: [0, 10], y: [0, 4.4], xt: [[4, 'add A here']], yt: [[0, '']], yl: 'concentration', grid: false }), A = 2, B = 2, x, e;
+    /* A <-> B with K = 1: 2 and 2, then 1.6 more A: 2.8 and 2.8 */
+    e = function (t) { return Math.exp(-(t - 4) * 0.9); };
+    var s = a.s + a.f(function () { return 2; }, 0, 4, 'c1', 3) + a.f(function (t) { return 2.8 + 0.8 * e(t); }, 4, 10, 'c1', 3) + a.f(function (t) { return 2.8 - 0.8 * e(t); }, 4, 10, 'c2', 3) + ln(a.X(4), a.Y(2), a.X(4), a.Y(3.6), 'c1', 3) + a.f(function () { return 1.94; }, 0, 4, 'c2', 3);
+    s += tx(298, a.Y(2.8) - 4, 'both higher', {}) + tx(298, a.Y(2.8) + 12, 'than before', {}) + tx(a.X(5), a.Y(3.75), 'reactant A', { b: 1, c: 'c1' }) + tx(a.X(5), a.Y(1.6), 'product B', { b: 1, c: 'c2' }) + tx(298, 88, 'B/A = K again', { b: 1 }) + mt(168, 158, 'time');
+    return [420, 164, s];
+  };
+
+  F.diborane = function () {
+    var s = pa('M136 84Q210 -6 284 84Q210 40 136 84Z', 'c2', 2, 'l2') + pa('M136 84Q210 174 284 84Q210 128 136 84Z', 'c2', 2, 'l2');
+    s += mol({ b: [130, 84, 'B'], c: [290, 84, 'B'], h: [74, 48, 'H'], i: [74, 120, 'H'], j: [346, 48, 'H'], k: [346, 120, 'H'] }, 'b-h b-i c-j c-k', { z: 17 }) + mb(210, 57, 'H', 'c2', 16) + mb(210, 123, 'H', 'c2', 16) + ci(170, 60, 3, 'c2') + ci(250, 60, 3, 'c2') + ci(170, 109, 3, 'c2') + ci(250, 109, 3, 'c2');
+    s += mt(210, 88, 'no B–B bond', S) + mt(62, 158, '4 bonds: 8 electrons') + mb(306, 158, '2 bridges: 4 electrons', 'c2');
+    return [420, 166, s];
+  };
+
+  F.oxyiso = function () {
+    var s = '', d = [['snow at a pole', 1.90, 'c1'], ['sea water', 2.00, 'c1'], ['the oxygen of air', 2.05, 'c1']], a;
+    /* atoms of oxygen-18 in every 1,000: 2.005 in sea water; 50 per mil less in polar snow, 23.5 more in air */
+    d[0][1] = 2.005 * 0.95; d[1][1] = 2.005; d[2][1] = 2.005 * 1.0235;
+    a = function (v) { return 140 + (v - 1.86) / 0.24 * 240; };
+    s += ln(140, 116, 390, 116, S, 1.8); [1.9, 2.0, 2.1].forEach(function (v) { s += ln(a(v), 116, a(v), 122, S, 1.5) + mt(a(v), 136, v.toFixed(1)); });
+    d.forEach(function (q, k) { var y = 26 + k * 30; s += tx(126, y + 5, q[0], { a: 'e' }) + ln(140, y, a(q[1]), y, 'grid', 2) + ci(a(q[1]), y, 7, q[2]) + tx(a(q[1]) + 13, y + 5, q[1].toFixed(2), { b: 1 }); });
+    return [420, 160, s + mt(265, 154, 'atoms of oxygen-18 in every 1,000')];
+  };
+
+  F.keesom = function () {
+    var a = plot({ at: [50, 14, 200, 122], x: [1, 2.02], y: [0, 1], xt: [[1, 'r'], [1.5, '1.5 r'], [2, '2 r']], yt: [0, 0.5, 1], xl: 'distance', yl: 'strength', yw: 36 });
+    var s = a.s + a.f(function (x) { return 1 / x; }, 1, 2, 'c5', 3) + a.f(function (x) { return 1 / x / x / x; }, 1, 2, 'c1', 3) + a.f(function (x) { return Math.pow(x, -6); }, 1, 2, 'c2', 3) + tx(262, 24, 'at twice the distance:', {});
+    s += tx(262, 56, 'two ions: 1/2', { b: 1, c: 'c5' }) + tx(262, 88, 'two fixed dipoles: 1/8', { b: 1, c: 'c1' }) + tx(262, 120, 'two rotating ones: 1/64', { b: 1, c: 'c2' });
+    return [424, 170, s];
+  };
+
+  F.boxlevels = function () {
+    var s = '', w = function (x, L, k, c, u) { var q = ln(x, 14, x, 146, 'ink', 3) + ln(x + L, 14, x + L, 146, 'ink', 3) + ln(x, 146, x + L, 146, 'ink', 3), n; for (n = 1; n <= 3; n++) { var y = 146 - n * n * u; q += K.level(x + 3, x + L - 3, y, c, 2.6) + tx(x + L + 8, y + (k && n === 1 ? 12 : 4.5), 'n = ' + n, { c: c, z: 12 }); } return q; };
+    s += w(40, 70, 0, 'c1', 13) + w(210, 140, 1, 'c2', 13 / 4) + mt(75, 164, 'L') + mt(280, 164, '2 L') + mt(280, 60, 'each one at a quarter', 'c2') + ar(16, 146, 16, 16, S, 2) + tx(4, 164, 'energy', { c: S, z: 11.5 });
+    return [420, 170, s];
+  };
+
+  F.microlog = function () {
+    var s = '', b = function (x, t, u, c) { return bx(x, 14, 96, 70, 'l' + c[1], c, 2.2, 6) + mb(x + 48, 42, t, c, 15) + mt(x + 48, 64, u, null, 12); };
+    s += b(10, '100', 'microstates', 'c1') + mb(124, 54, '×', null, 18) + b(142, '1,000', 'microstates', 'c5') + mb(256, 54, '=', null, 18) + b(274, '100,000', 'microstates', 'c2');
+    s += mt(58, 118, 'log = 2', 'c1', 15) + mb(124, 118, '+', null, 18) + mt(190, 118, 'log = 3', 'c5', 15) + mb(256, 118, '=', null, 18) + mt(322, 118, 'log = 5', 'c2', 15);
+    return [420, 152, s + mt(210, 146, 'Entropy, S = k ln W, adds up in the same way', S)];
+  };
+
+  F.cu2o = function () {
+    var s = ion(76, 66, 26, 'Cu^+', 'l2', 'c2', 15) + ion(146, 66, 34, 'O^{2–}', 'l1', 'c1', 16) + ion(216, 66, 26, 'Cu^+', 'l2', 'c2', 15) + mb(146, 128, '2 × (+1) + (−2) = 0', null, 15);
+    s += tx(276, 44, 'copper(I) oxide, Cu_2O:', { b: 1, c: 'c2' }) + tx(276, 60, 'a red solid', {}) + tx(276, 92, 'copper(II) oxide, CuO:', { b: 1 }) + tx(276, 108, 'a black solid', {});
+    return [424, 146, s];
+  };
+
+  F.dgline = function () {
+    var RT = 8.314 * 1200 / 1000, a = plot({ at: [56, 14, 210, 122], x: [-2, 2], y: [-50, 50], xt: [[-2, '0.01'], [-1, '0.1'], [0, '1'], [1, '10'], [2, '100']], yt: [-50, 0, 50], xl: 'K, at 1200 kelvins', yl: 'ΔG°, kJ/mol', yw: 44 });
+    var g = -RT * Math.log(10), s = a.s + a.f(function (x) { return -RT * x * Math.log(10); }, -2, 2, 'c1', 3) + ln(a.X(1), a.Y(-50), a.X(1), a.Y(g), 'c2', 1.6, '4 3') + ln(a.X(-2), a.Y(g), a.X(1), a.Y(g), 'c2', 1.6, '4 3') + a.dot(1, g, 'c2', 5.5);
+    s += tx(280, 40, 'ΔG° = −RT ln K', { b: 1 }) + tx(280, 68, 'RT = ' + RT.toFixed(0) + ' kJ/mol', {}) + tx(280, 86, 'ln 10 = 2.3', {}) + tx(280, 114, 'ΔG° = ' + g.toFixed(0).replace('-', '−') + ' kJ/mol', { b: 1, c: 'c2' });
+    return [424, 172, s];
+  };
+
+  F.benzres = function () {
+    var s = mol(six(68, 66, 40), 'r0-r1 r1=r2 r2-r3 r3=r4 r4-r5 r5=r0', { ring: ['r1=r2', 'r3=r4', 'r5=r0'], side: -6 }) + ar(124, 66, 166, 66, 'c1', 2.6, { both: 1 }) + mol(six(222, 66, 40), 'r0=r1 r1-r2 r2=r3 r3-r4 r4=r5 r5-r0', { ring: ['r0=r1', 'r2=r3', 'r4=r5'], side: -6 }) + mt(146, 136, 'two drawings') + ln(284, 14, 284, 140, 'grid', 1.5);
+    s += mol(six(352, 66, 40), 'r0-r1 r1-r2 r2-r3 r3-r4 r4-r5 r5-r0', {}) + ci(352, 66, 23, 'none', 'c2', 3) + mb(352, 136, 'one molecule', 'c2') + mt(352, 152, 'every bond 139 pm') + mt(146, 152, 'with alternating double bonds', S);
+    return [420, 158, s];
+  };
+
+  F.icepcl5 = function () { return ice5([['', 'PCl_3', 'Cl_2', 'PCl_5'], ['at the start', '1.0', '1.0', '0'], ['change', '−0.2', '−0.2', '+0.2'], ['at equilibrium', '0.8', '0.8', '0.2']], 'K = 0.2 / (0.8 × 0.8) = ' + (0.2 / 0.64).toFixed(4)); };
+  F.icehi = function () { return ice5([['', 'H_2', 'I_2', '2 HI'], ['at the start', '0.7', '0.7', '0'], ['change', '−0.3', '−0.3', '+0.6'], ['at equilibrium', '0.4', '0.4', '0.6']], 'K = 0.6^2 / (0.4 × 0.4) = ' + (0.36 / 0.16).toFixed(2)); };
+  function ice5(r, k) {
+    var X = [30, 190, 270, 360], s = bx(20, 102, 390, 28, 'l1', null, 0, 5);
+    r.forEach(function (q, i) { var y = 22 + i * 33; q.forEach(function (t, j) { s += tx(X[j], y - 1, t, { a: j ? 'm' : 's', b: !i || i === 3, z: i ? 13.5 : 14.5, c: i === 2 && j ? 'c2' : 'ink' }); }); if (i) s += ln(20, y - 21, 410, y - 21, 'grid', 1.4); });
+    return [430, 160, s + mb(215, 152, k, 'c1', 14)];
+  }
+
+  F.openring = function () {
+    var s = pa('M34 92L64 114L108 114L136 88L104 66L62 66Z', 'ink', 2.4) + ci(104, 66, 9, 'paper') + mb(104, 71, 'O', 'c1', 14) + ln(136, 88, 160, 100, 'ink', 2) + tx(158, 114, 'OH', { b: 1, c: 'c2', z: 14 }) + ln(62, 66, 62, 44, 'ink', 2) + mt(66, 38, 'CH_2OH', null, 12.5) + mt(92, 150, 'a ring, over 99%') + ar(188, 82, 228, 82, S, 2.4, { both: 1 });
+    s += pa(poly([[244, 96], [264, 82], [284, 96], [304, 82], [324, 96], [344, 82]]), 'ink', 2.4) + ln(342, 82, 342, 56, 'c2', 2.2) + ln(347, 82, 347, 56, 'c2', 2.2) + mb(345, 50, 'O', 'c2', 14) + ln(345, 82, 364, 94, 'ink', 2) + mb(374, 103, 'H', 'c2', 14) + mt(318, 134, 'open: an aldehyde at the end', 'c2') + mt(318, 150, 'gives electrons to Cu^{2+}');
+    [264, 284, 304, 324].forEach(function (x, k) { s += ln(x, k % 2 ? 96 : 82, x, k % 2 ? 110 : 68, 'ink', 1.6); });
+    return [420, 158, s];
+  };
+
+  F.ffill = function () {
+    var s = '', d = [['lanthanum', '4f^0 5d^1', '0000000'], ['neodymium', '4f^4', '1111000'], ['uranium', '5f^3 6d^1', '1110000']];
+    d.forEach(function (q, k) { var y = 14 + k * 50; s += tx(6, y + 16, q[0], { b: 1 }) + tx(6, y + 32, q[1], { z: 13 }) + orb(110, y, q[2], k ? 'c4' : null, 34); });
+    return [420, 156, s + tx(366, 36, 'empty', { c: S }) + tx(366, 86, 'partly', { c: 'c4', b: 1 }) + tx(366, 136, 'partly', { c: 'c4', b: 1 })];
+  };
+
+  F.indepvar = function () {
+    var a = plot({ at: [60, 12, 210, 112], x: [0, 80], y: [0, 100], xt: [0, 20, 40, 60, 80], yt: [0, 50, 100], xl: 'temperature of the water, °C', yl: 'time, s', yw: 40 }), T = [10, 25, 40, 55, 70], g = function (t) { return 95 * Math.exp(-t / 34); };
+    var s = a.s + a.f(g, 5, 78, 'grid', 2.4) + T.map(function (t) { return a.dot(t, g(t), 'c1', 5); }).join('') + tx(284, 116, 'he sets this:', {}) + tx(284, 132, 'independent', { b: 1, c: 'c2' }) + tx(284, 34, 'he measures this:', {}) + tx(284, 50, 'dependent', { b: 1, c: 'c1' });
+    return [420, 164, s];
+  };
+
+  F.lattice2 = function () {
+    var s = '', r, k; for (r = 0; r < 4; r++) for (k = 0; k < 4; k++) s += (r + k) % 2 ? ci(30 + k * 24, 34 + r * 24, 13.5, 'l5', 'c5', 1.6) : ci(30 + k * 24, 34 + r * 24, 8.5, 'l1', 'c1', 1.6);
+    s += ar(126, 70, 160, 70, S, 2.4) + mt(143, 60, 'energy', S, 11.5); [[182, 26, 0], [214, 50, 1], [176, 76, 1], [212, 98, 0], [190, 122, 1]].forEach(function (q) { s += ci(q[0], q[1], q[2] ? 13.5 : 8.5, q[2] ? 'l5' : 'l1', q[2] ? 'c5' : 'c1', 1.6); });
+    s += tx(250, 34, 'NaCl: charges 1 and 1', {}) + bx(250, 42, 160 * 790 / 3800, 16, 'c1', null, 0, 3) + tx(290, 55, '790 kJ/mol', { b: 1 }) + tx(250, 90, 'MgO: charges 2 and 2', {}) + bx(250, 98, 160, 16, 'c2', null, 0, 3) + tx(250, 130, '3,800 kJ/mol', { b: 1, c: 'c2' }) + mt(66, 142, 'crystal') + mt(196, 154, 'ions far apart');
+    return [420, 162, s];
+  };
+
+  F.hhstep = function () {
+    var a = plot({ at: [54, 12, 220, 118], x: [2.8, 6.8], y: [0, 100], xt: [3, 4, 5, 6], yt: [0, 50, 100], xl: 'pH', yl: '% conjugate acid', yw: 40 }), f = function (p) { return 100 / (1 + Math.pow(10, p - 4.8)); };
+    var s = a.s + a.f(f, 2.8, 6.8, 'c1', 3) + ln(a.X(4.8), a.Y(0), a.X(4.8), a.Y(50), S, 1.5, '4 3') + ln(a.X(3.8), a.Y(0), a.X(3.8), a.Y(f(3.8)), 'c2', 1.5, '4 3') + a.dot(4.8, 50, 'ink', 5) + a.dot(3.8, f(3.8), 'c2', 5.5) + tx(a.X(4.8) + 10, a.Y(50) - 4, '4.8: equal', { b: 1 }) + tx(a.X(3.8) + 10, a.Y(f(3.8)) - 1, '3.8: ten to one', { b: 1, c: 'c2' });
+    s += tx(288, 40, 'pK_a = 14 − 9.2 = 4.8', { b: 1 }) + tx(288, 68, 'pH = 4.8 + log (1/10)', {}) + tx(288, 88, 'pH = 4.8 − 1 = 3.8', { b: 1, c: 'c2' });
+    return [430, 168, s];
+  };
+
+  F.speedspread = function () {
+    var m = 28.0 / 1000 / 6.02e23, kT = 1.381e-23 * 298, f = function (v) { return 4 * Math.PI * Math.pow(m / (2 * Math.PI * kT), 1.5) * v * v * Math.exp(-m * v * v / (2 * kT)) * 1000; }, vp = Math.sqrt(2 * kT / m);
+    var a = plot({ at: [40, 14, 340, 112], x: [0, 1300], y: [0, 2.2], xt: [0, 300, 600, 900, 1200], yt: [[0, '']], xl: 'speed of a nitrogen molecule at 25 °C, meters per second', yl: 'how many', yw: 14, grid: false });
+    var s = a.s + a.f(f, 0, 1300, 'c1', 3) + ln(a.X(vp), a.Y(0), a.X(vp), a.Y(f(vp)), S, 1.5, '4 3') + tx(a.X(vp) + 60, 28, 'most common: about ' + Math.round(vp / 10) * 10, { b: 1 }) + ln(a.X(vp) + 56, 26, a.X(vp) + 4, a.Y(f(vp)) + 2, S, 1.2) + mt(a.X(120), 74, 'slow', 'c5') + mt(a.X(960), 92, 'fast', 'c2');
+    return [420, 164, s];
+  };
+
+  F.charles2x = function () {
+    var a = plot({ at: [44, 14, 220, 112], x: [-273, 60], y: [0, 2.4], xt: [[-273, '−273'], [-123, '−123'], [27, '27']], yt: [0, 1, 2], xl: 'temperature, °C', yl: 'volume' });
+    var g = function (t) { return (t + 273) / 150; }, s = a.s + a.f(g, -123, 60, 'c1', 3) + a.f(g, -273, -123, 'c1', 2.2, '5 4') + ln(a.X(-123), a.Y(0), a.X(-123), a.Y(1), S, 1.4, '4 3') + ln(a.X(27), a.Y(0), a.X(27), a.Y(2), 'c2', 1.4, '4 3') + a.dot(-123, 1, 'ink', 5) + a.dot(27, 2, 'c2', 5.5);
+    s += tx(280, 40, '150 K: volume 1', { b: 1 }) + tx(280, 62, '300 K: volume 2', { b: 1, c: 'c2' }) + tx(280, 96, '300 − 273 = 27 °C', {}) + tx(280, 116, 'Never double', {}) + tx(280, 131, 'the Celsius number.', {});
+    return [420, 164, s];
+  };
+
+  F.doublevol = function () {
+    var s = '', k, b = function (x, w) { var q = bx(x, 26, w, 84, 'fill', 'ink', 2.4, 3); for (k = 0; k < 12; k++) q += ci(x + 8 + (w - 16) * ((k % 4) + 0.2 + 0.6 * rnd(k, 3)) / 4, 34 + 68 * (Math.floor(k / 4) + 0.2 + 0.6 * rnd(k, 8)) / 3, 4.6, 'c1'); return q; };
+    s += b(20, 80) + ar(112, 68, 150, 68, S, 2.4) + b(162, 160) + ln(242, 26, 242, 110, S, 1.4, '4 4') + mt(60, 130, 'V') + mt(242, 130, '2 V, same temperature') + tx(334, 48, 'places for', {}) + tx(334, 63, 'each molecule:', {}) + tx(334, 80, 'twice as many', { b: 1 }) + tx(334, 106, 'ΔS = R ln 2', { b: 1, c: 'c2' });
+    return [430, 140, s];
+  };
+
+  F.sameform = function () {
+    var s = mb(210, 18, 'C_2H_6O', 'c1', 16) + mol({ a: [52, 86], b: [82, 68], o: [116, 86, 'OH', 'c2'] }, 'a-b b-o', { z: 15 }) + mb(90, 124, 'ethanol') + mt(90, 140, 'boils at 78 °C') + mol({ a: [290, 86], o: [322, 68, 'O', 'c2'], b: [354, 86] }, 'a-o o-b', { z: 15 }) + mb(322, 124, 'dimethyl ether') + mt(322, 140, 'boils at −24 °C') + ar(160, 26, 112, 48, S, 2) + ar(260, 26, 304, 48, S, 2);
+    return [420, 172, s + mt(210, 166, 'different compounds, one empirical formula: C_2H_6O', S)];
+  };
+
+  F.entropy3 = function () {
+    var s = '', k, d = function (x, y, c) { return ci(x, y, 4.4, c); }, loose = function (n, x, y, w, h, c, salt) { var q = '', i; for (i = 0; i < n; i++) q += d(x + w * ((i % 4) + 0.15 + 0.7 * rnd(i, salt)) / 4, y + h * (Math.floor(i / 4) + 0.15 + 0.7 * rnd(i, salt + 5)) / Math.ceil(n / 4), c); return q; };
+    for (k = 0; k < 12; k++) s += d(24 + (k % 4) * 9, 100 + Math.floor(k / 4) * 9, 'c1'); s += loose(12, 72, 24, 58, 88, 'c1', 3) + ar(46, 90, 66, 74, S, 2);
+    s += loose(12, 160, 28, 62, 90, 'c2', 4); for (k = 0; k < 12; k++) s += d(251 + (k % 4) * 8, 92 + Math.floor(k / 4) * 11, 'c2'); s += bx(156, 24, 70, 98, 'none', S, 1.8, 3) + bx(242, 82, 42, 40, 'none', S, 1.8, 3) + ar(228, 70, 244, 80, S, 2);
+    s += beaker(316, 30, 86, 92, 12) + loose(16, 322, 46, 74, 70, 'c5', 6);
+    s += mt(76, 142, 'dry ice to gas') + mb(76, 159, 'entropy up', 'c3') + mt(218, 142, 'gas squeezed') + mb(218, 159, 'entropy down', 'c2') + mt(359, 142, 'sugar dissolved') + mb(359, 159, 'entropy up', 'c3');
+    return [420, 166, s];
+  };
+
+  F.teflon = function () {
+    var s = mol({ a: [56, 72, 'C'], b: [100, 72, 'C'], c: [32, 38, 'F', 'c3'], d: [32, 106, 'F', 'c3'], e: [124, 38, 'F', 'c3'], f: [124, 106, 'F', 'c3'] }, 'a=b a-c a-d b-e b-f', { z: 16 }) + ar(146, 72, 188, 72, S, 2.6), k, A = {}, B = [];
+    for (k = 0; k < 6; k++) { A['c' + k] = [222 + k * 33, 72, 'C']; A['u' + k] = [222 + k * 33, 36, 'F', 'c3']; A['d' + k] = [222 + k * 33, 108, 'F', 'c3']; B.push('c' + k + '-u' + k, 'c' + k + '-d' + k); if (k) B.push('c' + (k - 1) + '-c' + k); }
+    s += mol(A, B.join(' '), { z: 15 }) + ln(200, 72, 212, 72, 'ink', 2) + ln(397, 72, 409, 72, 'ink', 2) + bx(208, 22, 60, 100, 'none', 'c1', 1.8, 6, '5 4') + mt(238, 138, 'one unit', 'c1') + mb(78, 138, 'C_2F_4') + mb(340, 138, 'Teflon, PTFE');
+    return [420, 146, s];
+  };
+
+  F.hno3ox = function () {
+    var s = '', d = [['H', '+1', 'c1'], ['O', '−2', 'c2'], ['O', '−2', 'c2'], ['O', '−2', 'c2']];
+    s += tx(4, 24, 'HNO_3 has no charge, so everything adds up to zero:', {}); d.forEach(function (q, k) { var x = 40 + k * 56; s += ci(x, 70, 22, 'l' + q[2][1], q[2], 2) + mb(x, 76, q[0], q[2], 16) + mb(x, 112, q[1], q[2], 14); });
+    s += ci(350, 70, 26, 'l4', 'c4', 2.4) + mb(350, 77, 'N', 'c4', 19) + mb(350, 114, '+5', 'c4', 16) + mt(124, 138, '+1 − 6 = −5') + mb(278, 76, 'so', S) + mt(350, 138, 'its highest', 'c4');
+    return [420, 146, s];
+  };
+
+  F.angles4 = function () {
+    var s = '', d = [['CH_4', 109.5, 'no lone pair', 'C'], ['NH_3', 106.7, 'one lone pair', 'N'], ['H_2O', 104.5, 'two lone pairs', 'O'], ['PH_3', 93.5, 'one lone pair', 'P']];
+    d.forEach(function (q, k) { var x = 56 + k * 104, h = q[1] / 2 * Math.PI / 180, L = 44, c = k === 3 ? 'c2' : 'c1', y = 50, e = [L * Math.sin(h), L * Math.cos(h)]; s += ln(x, y, x - e[0], y + e[1], 'ink', 2.4) + ln(x, y, x + e[0], y + e[1], 'ink', 2.4) + arc(x, y, 25, 270 - q[1] / 2, 270 + q[1] / 2, c, 2.2) + ci(x, y, k === 3 ? 14 : 11, 'l' + c[1], c, 2) + mb(x, y + 4.5, q[3], c, 12.5) + ci(x - e[0], y + e[1], 7, 'fill', S, 1.8) + ci(x + e[0], y + e[1], 7, 'fill', S, 1.8) + mb(x, 116, q[1] + '°', c, 14) + mb(x, 24, q[0], null, 14) + mt(x, 134, q[2], null, 12); });
+    return [430, 142, s];
+  };
+
+  F.fourd = function () {
+    var s = tx(6, 24, 'n = 4, l = 2: the 4d subshell', { b: 1 }) + orb(80, 44, '00000', 'c1', 50), k; for (k = -2; k <= 2; k++) s += mt(105 + (k + 2) * 52, 98, (k < 0 ? '−' : k > 0 ? '+' : '') + Math.abs(k)) ;
+    return [420, 146, s + tx(60, 98, 'm =', { a: 'e' }) + mt(210, 130, 'five boxes, room for ten electrons', S)];
+  };
+
+  F.noxides = function () {
+    var s = '', d = [['N_2O', '+1'], ['NO', '+2'], ['N_2O_3', '+3'], ['NO_2', '+4'], ['N_2O_5', '+5']];
+    d.forEach(function (q, k) { var x = 12 + k * 80, h = 26 + k * 20, c = k === 2 ? 'c2' : 'c1'; s += bx(x, 142 - h, 76, h, 'l' + c[1], c, 2, 3) + mb(x + 38, 142 - h - 8, q[0], c, 14) + mb(x + 38, 137, q[1], c, 14); });
+    return [420, 166, s + mt(210, 160, 'oxidation number of nitrogen, on average', S)];
+  };
+
+  F.paulibox = function () {
+    var s = bx(40, 34, 76, 80, 'l3', 'c3', 2.4, 5) + ar(64, 102, 64, 48, 'c1', 3.4) + ar(92, 48, 92, 102, 'c2', 3.4) + mb(78, 136, 'allowed', 'c3') + mt(78, 152, 'opposite spins');
+    s += bx(172, 34, 76, 80, 'fill', 'c2', 2.4, 5) + ar(196, 102, 196, 48, 'c1', 3.4) + ar(224, 102, 224, 48, 'c1', 3.4) + mb(210, 136, 'not allowed', 'c2') + mt(210, 152, 'the same four numbers');
+    s += bx(304, 34, 76, 80, 'fill', 'c2', 2.4, 5) + ar(322, 102, 322, 48, 'c1', 3.4) + ar(342, 48, 342, 102, 'c2', 3.4) + ar(362, 102, 362, 48, 'c1', 3.4) + mb(342, 136, 'not allowed', 'c2') + mt(342, 152, 'no room for a third') + mt(210, 20, 'one orbital', S);
+    return [420, 160, s];
+  };
+
+  F.cellsigns = function () {
+    var s = pa('M20 40H70Q110 40 120 80T170 118H190', 'c3', 3.4) + ci(84, 34, 9, 'c3') + ar(104, 48, 134, 84, 'c3', 2.4) + mb(104, 20, 'voltaic: a battery in use', 'c3') + mt(104, 142, 'E positive, ΔG negative') + ln(210, 14, 210, 150, 'grid', 1.5);
+    s += pa('M230 118H280Q320 118 330 80T380 40H400', 'c2', 3.4) + ci(292, 104, 9, 'c2') + ar(296, 88, 328, 50, 'c2', 2.4) + mb(316, 20, 'electrolytic: being charged', 'c2') + mt(316, 142, 'E negative, ΔG positive') + ar(12, 122, 12, 32, S, 1.8);
+    return [424, 152, s + tx(20, 104, 'free energy', { c: S, z: 11.5 })];
+  };
+
+  F.brf3 = function () {
+    var s = ov(66, 44, 26, 13, 'l4', 'c4', 2, 35) + ov(66, 116, 26, 13, 'l4', 'c4', 2, -35) + ln(110, 80, 110, 34, 'ink', 2.6) + ln(110, 80, 110, 126, 'ink', 2.6) + ln(110, 80, 168, 80, 'ink', 2.6) + ci(110, 80, 17, 'l2', 'c2', 2.2) + mb(110, 85, 'Br', 'c2', 14) + [[110, 26], [110, 136], [178, 80]].map(function (p) { return ci(p[0], p[1], 12, 'l3', 'c3', 2) + mb(p[0], p[1] + 5, 'F', 'c3', 13); }).join('') + [[58, 38], [66, 50], [58, 122], [66, 110]].map(function (p) { return ci(p[0], p[1], 2.6, 'c4'); }).join('');
+    s += tx(226, 42, 'three bonds', { b: 1, c: 'c3' }) + tx(226, 62, '+ two lone pairs', { b: 1, c: 'c4' }) + tx(226, 82, '= five groups: sp^3d', { b: 1 }) + tx(226, 114, 'The lone pairs take the wide places,', { z: 12 }) + tx(226, 129, 'and the atoms form a T.', { z: 12 });
+    return [438, 156, s];
+  };
+
+  F.coshift = function () {
+    var s = mb(210, 24, '2 C(s) + O_2(g)  ⇌  2 CO(g) + heat', null, 16) + mt(210, 42, 'one gas molecule on the left, two on the right', S, 12), d = [['more solid carbon', 'no change', S, 0], ['more heat', 'to the left', 'c2', 1], ['a smaller vessel', 'to the left', 'c2', 1]];
+    d.forEach(function (q, k) { var y = 74 + k * 30; s += tx(40, y, q[0], {}) + (q[3] ? ar(258, y - 5, 196, y - 5, 'c2', 3) : ln(196, y - 5, 258, y - 5, S, 3, '3 5')) + tx(282, y, q[1], { b: 1, c: q[2] }); });
+    return [420, 146, s];
+  };
+
+  F.ethene = function () {
+    var s = mol({ a: [96, 78, 'C'], b: [152, 78, 'C'], c: [58, 40, 'H', 'c1'], d: [58, 116, 'H', 'c1'], e: [190, 40, 'H', 'c1'], f: [190, 116, 'H', 'c1'] }, 'a=b:c2 a-c a-d b-e b-f', { z: 18 });
+    s += tx(240, 44, 'each carbon makes four bonds:', {}) + tx(240, 64, 'two to the other carbon', { b: 1, c: 'c2' }) + tx(240, 84, 'two to hydrogens', { b: 1, c: 'c1' }) + tx(240, 112, 'alkenes with one C=C: C_nH_{2n}', { z: 12 });
+    return [430, 140, s];
+  };
+
+  F.twotree = function () {
+    var s = '', k, n, y = [82], x0 = 30, nxt; for (n = 0; n < 5; n++) { nxt = []; var dx = 58, sp = 72 / Math.pow(2, n + 1); y.forEach(function (v) { [v - sp, v + sp].forEach(function (u) { s += ln(x0 + n * dx, v, x0 + (n + 1) * dx, u, 'c1', n < 3 ? 1.8 : 1.1); nxt.push(u); }); }); y.forEach(function (v) { s += ci(x0 + n * dx, v, n < 3 ? 4 : 2, 'c2'); }); y = nxt; }
+    y.forEach(function (v) { s += ln(x0 + 290, v, x0 + 348, v - 1.1, 'c1', 0.8) + ln(x0 + 290, v, x0 + 348, v + 1.1, 'c1', 0.8); });
+    for (k = 0; k < 7; k++) s += mb(x0 + k * 58, 172, Math.pow(2, k), k === 6 ? 'c2' : null, k === 6 ? 15 : 12.5);
+    return [420, 194, s + mt(204, 190, 'stereoisomers with 0, 1, 2 ... 6 centres', S) + tx(56, 40, 'R', { c: 'c1', b: 1 }) + tx(56, 134, 'S', { c: 'c1', b: 1 })];
+  };
 })(Figs.F, Figs.k);

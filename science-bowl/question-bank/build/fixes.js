@@ -21,4 +21,7 @@ module.exports = {
   '16.9.12T': [['radio- isotopes', 'radioisotopes']],
   '17.1.4B': [['SARS- CoV-2', 'SARS-CoV-2']],
   '17.4.16B': [['1,6- bisphosphate', '1,6-bisphosphate']],
+  '12.15.15B': [['BYOO-tane]by', 'BYOO-tane] by']],
+  '13.5.6B': [['homogenous catalysis', 'homogeneous catalysis']],
+  '13.4.2B': [['characterisitcs', 'characteristics'], ['2)They', '2) They']],
 };

@@ -2152,3 +2152,555 @@ Y Only the part of the field along the normal goes through the surface. At 45 de
 S $\Phi = BA\cos\theta = (2)(9)(0.707) = 12.7 \approx 13\ \text{Wb}$
 Z magnetic flux through the surface
 F fluxtilt :: Tilted, the square catches fewer field lines.
+
+@ 14.12.13T Gas laws
+W Heat helps, but high pressure pushes the molecules close together, and then their size and their pull on each other matter.
+Y That is the worst case. Slow molecules close together stick to each other, and the gas may even turn liquid.
+Z Low pressure helps, but slow molecules feel the pull of their neighbours longer.
+C An ideal gas has particles of no size that do not pull on each other. When does a real gas come closest to that?
+Y At low pressure the molecules are far apart, and at high temperature they fly past each other too fast to be held. Then pV/nT comes to the same number for every gas, 8.314 joules per mole per kelvin.
+S $R = \frac{PV}{nT} = 8.314\ \text{J/mol K}$
+Z almost equal for all real gases
+F realideal :: At low pressure every gas comes to the same value of R.
+
+@ 14.12.13B Rotation
+N 2/3 {1/(1+1/2)} u: g = times g = g's also: 0.667 = 0.67 w: 2g/3 = two thirds g = two thirds of g = 2/3g
+? 6.5 = 6.53 = 6.54 = 6.5 m/s^2 = 6.53 m/s^2 = 6.54 m/s^2 :: That is right in meters per second squared. The question asks for it in terms of g.
+- 1/2 {1/(1+1)} :: That is for a hoop, whose mass is all at the rim. A uniform disc has half of mr^2.
+- 1/3 {1-2/3} :: That is the pull of the string, one third of the weight. The rest accelerates the yo-yo.
+- 1 {1} :: The string holds back. Part of the energy goes into the spin.
+- 5/7 {1/(1+2/5)} :: That is for a solid sphere. The yo-yo is a disc.
+C Two equations: weight minus tension is ma, and tension times radius is the moment of inertia times the angular acceleration. For a disc it is mr^2/2.
+Y The torque of the string gives a tension of ma/2. Then the weight minus ma/2 equals ma, so a is 2g/3. The radius drops out, and so does the mass.
+S $mg - \frac{1}{2}ma = ma, \quad a = \frac{2}{3}g$
+Z unroll the string without slipping
+F yoyo :: The string pulls up with a third of the weight, so the yo-yo falls at 2g/3.
+
+@ 17.4.3T Equilibrium of a body
+W The tower holds the hub in place, so the forces on the blades cancel. What starts the turning is something else.
+Y The forces may balance, but the blades begin to turn, so something does not.
+Z The centre stays in place, but static equilibrium also needs that nothing starts to turn.
+C Static equilibrium needs two things: no net force and no net torque. The blades start to spin. Which one is not zero?
+Y The hub stays where it is, so the net force is zero. But the slanted blades each get a push to the side, all in the same turning direction. That is a net torque, and the blades speed up around the axle.
+Z begin rotating
+F turbine :: Each blade is pushed around the same way: no net force, but a net torque.
+
+@ 17.4.3B Work
+N 50 {0.5*1500*20**2/6000} u: m = meters = meter
+- 100 {1500*20**2/6000} :: Kinetic energy has a one-half in it. The average speed while braking is only 10 meters per second.
+- 5 {1500*20/6000} :: That is the time to stop, in seconds. Multiply by the average speed.
+- 25 {0.25*1500*20**2/6000} :: One factor of a half too many.
+- 80 {20*4} :: The brakes slow the car by 4 meters per second each second. Find the time, or use energy.
+C The brakes have to take away all the kinetic energy. Work is force times distance.
+Y The car has 300,000 joules of kinetic energy. A force of 6,000 newtons removes 6,000 joules in every meter, so it takes 50 meters. At twice the speed it would take four times as far.
+S $d = \frac{\frac{1}{2}mv^2}{F} = \frac{\frac{1}{2}(1500)(20)^2}{6000} = 50\ \text{m}$
+Z coming to a stop
+F brakedist :: The kinetic energy is used up at 6,000 joules per meter.
+
+@ 15.17.12T Electric field
+N 5 {4+1} w: fifth = the fifth power
+- 3 {4-1} :: That is the slope. The field is the slope of the voltage, so go the other way.
+- 4 {4} :: That is the field itself. The voltage adds the field up along the axis.
+- -5 {-5} :: The size is right. The minus sign belongs in front of the voltage, not in the power.
+C The field is the slope of the voltage. So the voltage is the integral of the field.
+Y The voltage is minus the integral of the field along the axis. The integral of x^4 is x^5/5, so the power goes up by one.
+S $V = -\int kx^4\,dx = -\frac{k}{5}x^5$
+Z x to the fourth power
+F fieldvolt :: The voltage adds up the area under the field, so its power is one higher.
+
+@ 15.17.12B Oscillations
+W Air drag works that way: against the velocity. It would only slow the motion down.
+Y The velocity is largest in the middle, where the displacement is zero. So the two are not proportional.
+Z If the velocity grew with the displacement in the same direction, the object would run away and never come back.
+C Think of a mass on a spring. The farther you pull it, the harder it pulls back. What does force set?
+Y A spring pulls back with a force of -kx, so the acceleration is -kx/m. It is largest at the ends and zero in the middle. Any motion that follows this rule is a sine curve in time.
+S $a = -\frac{k}{m}x = -\omega^2 x$
+Z TRUE of simple harmonic oscillation
+F shmax :: Displacement and acceleration are mirror images of each other.
+
+@ 14.8.7T Semiconductors
+A transistor = transistors = MOSFET = field effect transistor = field-effect transistor = bipolar junction transistor
+- diode = diodes :: A diode lets current through one way, but it cannot use a small signal to switch a large one.
+- integrated circuit = microchip = chip = microprocessor = IC :: A chip holds millions of these. The question asks for the single part.
+- resistor = capacitor :: Those are not semiconductor devices, and they cannot switch.
+- logic gate = logic gates :: A logic gate is built from several of these.
+C It is a switch with three legs. The first one was built at Bell Labs in 1947.
+Y A small voltage on one leg switches the current between the other two. It does the work of a vacuum tube, but it has no glowing wire, uses far less power and can be made only nanometers wide. A phone holds billions of them.
+Z replacing vacuum tubes
+F transistor :: A small signal at the gate switches the current on and off.
+
+@ 14.8.7B Forces
+1 Feeling lighter means that he accelerates downward. The elevator starts from rest, so it moves down.
+2 The scale reads m(g + a), with a counted upward. The change in the reading is m times a.
+3 To stop on the way down, the elevator accelerates upward. Then the scale reads more than his real weight.
+C The scale reads less. Which way does he accelerate? And which way when the elevator stops?
+Y From rest, a smaller reading means a downward acceleration, so the elevator goes down. While it moves at a steady speed the reading is normal. When it brakes, the floor pushes harder and the reading goes above normal.
+S $N = m(g + a)$
+Z apparent weight on the scale decrease
+F elevator3 :: Going down: a light start, a normal ride, a heavy stop.
+
+@ 15.2.7T Conservation of momentum
+W Then nothing would move north after the collision. But the cue ball brought momentum to the north.
+Y South would be the wrong sign. The total momentum to the north has to stay the same.
+Z It cannot keep its direction. The other ball took away momentum to the east.
+C Split the momentum into east and north. The second ball takes only the east part. What is left?
+Y After an elastic collision of equal masses with one at rest, the two balls leave at right angles. The other ball goes east, so the cue ball goes north. The east part went to one ball and the north part stayed with the other.
+Z final direction of the cue ball
+F poolballs :: The momentum to the northeast splits into an east part and a north part.
+
+@ 15.2.7B Motion
+1 The position is ct^2, so it changes all the time.
+2 The velocity is 2ct. It grows steadily.
+3 The acceleration is 2c. There is no t in it, so it never changes.
+C Take the derivative once, and then once more. Which result has no t in it?
+Y The position grows as t^2, the velocity as t, and the acceleration is the constant 2c. This is the equation for free fall from rest.
+S $x = ct^2, \quad v = 2ct, \quad a = 2c$
+Z MUST be constant
+F derivs3 :: Each graph is the slope of the one before it. The last one is flat.
+
+@ 13.2.14T Equilibrium of a body
+W No net force means equilibrium, but it could be a stable one, such as a ball at the bottom of a bowl.
+X A force can be smallest and still not be zero. That is no equilibrium at all.
+Y At the lowest energy the object comes back after a push. That is stable equilibrium.
+C Picture a ball in a bowl and a ball on top of a hill. Which one runs away at the first touch?
+Y At the top of an energy hill the slope is zero, so there is no force. But a small push in any direction leads downhill, away from the top, and the object does not come back.
+Z unstable equilibrium
+F hillbowl :: At the top of the hill the force is zero, but any push makes the ball roll away.
+
+@ 13.2.14B Motion
+1 The position needs a starting position and a starting velocity. The acceleration tells neither.
+2 The change in position still needs the starting velocity. A car can go far or not at all with the same acceleration.
+3 The change in velocity is the integral of the acceleration over the time. Nothing else is needed.
+C Integrate the acceleration once. What do you get for sure? What is missing for the second step?
+Y Adding up the acceleration over time gives the change in velocity. A distance also needs the velocity at the start.
+S $\Delta v = \int_{t_1}^{t_2} a\,dt$
+Z with no additional information
+F samea :: The same acceleration, but three different starts give three different distances.
+
+@ 12.11.1T Friction
+N 75 {50*5.25/3.5} u: N = newtons = newton
+- 262.5 {50*5.25} :: That is the momentum it loses, in newton seconds. Divide it by the time.
+- 1.5 {5.25/3.5} :: That is how fast it slows down, in meters per second squared. Multiply by the mass.
+- 919 {50*5.25*3.5} round :: You multiplied by the time. A longer stop needs less force.
+- 490 {50*9.8} :: That is the weight. Friction only has to stop it in 3.5 seconds.
+C How much speed is lost each second? Then multiply by the mass.
+Y It loses 5.25 meters per second in 3.5 seconds, which is 1.5 meters per second squared. Friction is the only horizontal force, so it is 50 times 1.5.
+S $F = m\frac{\Delta v}{\Delta t} = 50 \times \frac{5.25}{3.5} = 75\ \text{N}$
+Z coming to rest uniformly in 3.5 seconds
+F slidestop :: The slope of the line is the acceleration, and friction is mass times that.
+
+@ 12.11.1B Refraction
+N 42 {50/1.2} round u: mm = millimeters = millimeter = millimetres
+- 60 {50*1.2} :: Seen from the air, things in glass look closer, not deeper. Divide by the index.
+- 50 {50} :: That is the real depth. Light bends as it leaves the glass, so it looks different.
+- 8 {50-50/1.2} round :: That is how much the sample seems to be lifted. Take it from 50.
+C Things under glass or water look closer than they are. Divide the thickness by the index of refraction.
+Y The rays bend away from the normal as they leave the glass, so they seem to come from a point higher up. Seen from straight above, the depth is the real one divided by the index.
+S $d' = \frac{d}{n} = \frac{50}{1.2} \approx 42\ \text{mm}$
+Z apparent depth of the sample
+F appdepth :: The rays bend at the surface, so the sample seems to be higher up.
+
+@ 12.8.20T Heat engines
+X The compression without heat is part of the cycle, but no step at constant volume is. That is in a gasoline engine.
+Y Heating at constant pressure belongs to a diesel or a jet engine.
+Z The isothermal compression is part of the cycle, but cooling at constant volume is not. That is in a Stirling engine.
+C A Carnot cycle has two steps at constant temperature and two without any heat. In which order do they come?
+Y The gas expands at the high temperature and takes in heat. Then it goes on expanding without heat and cools. After that come the same two steps as compressions. Isentropic means constant entropy: no heat, and no friction either.
+Z part of a Carnot cycle
+F carnotpv :: Four steps: two along the isotherms, two without heat.
+
+@ 12.8.20B Impulse
+N 25 {(0+5+15+5+0)*1} u: N s = newton seconds = newton second = Ns = N*s = kg m/s = kilogram meters per second
+- 5 {25/5} :: That is the average force. Multiply by the five seconds.
+- 15 {15} :: That is the largest force. Add up all five seconds.
+- 125 {25*5} :: Each force acted for one second only, not for all five.
+- 20 {5+15} :: Five newtons acted twice, before and after the largest force.
+C Impulse is force times time. Each force lasted for one second.
+Y Add the areas of the bars: 0 + 5 + 15 + 5 + 0. The impulse is also the change in momentum, so a 5-kilogram object would go 5 meters per second faster.
+S $J = \sum F\,\Delta t = (0 + 5 + 15 + 5 + 0)(1) = 25\ \text{N s}$
+Z magnitude of the total impulse
+F impulsebars :: The impulse is the area under the force: 25 newton seconds.
+
+@ 15.15.11T Circuits
+A inductance = L = inductor = self-inductance = self inductance = the inductor
+- resistance = R = resistor :: Resistance takes energy out, as friction or drag does. It is the damping.
+- capacitance = C = capacitor :: The capacitor stores energy as a spring does. One over the capacitance is the stiffness.
+- current = charge :: Current is like the velocity. Mass is a property of the object, so look for a part of the circuit.
+C Mass resists a change of velocity. Which part of the circuit resists a change of current?
+Y Write both equations side by side. The mass stands in front of the second derivative, and so does L. An inductor keeps the current going, just as a heavy object keeps moving. Resistance is the friction, and 1/C is the spring.
+S $m\ddot{x} + b\dot{x} + kx = 0 \quad \text{and} \quad L\ddot{q} + R\dot{q} + \frac{q}{C} = 0$
+Z analogous to the mass
+F rlcanalog :: Mass goes with inductance, drag with resistance, the spring with one over capacitance.
+
+@ 15.15.11B Electric flux
+N 1 {1} u: C = coulomb = coulombs = ampere second = ampere-second = A s = As = amp second
+- 0 {0} :: That would be right with no charge inside. This shell has one coulomb inside.
+- 16 {4**2} :: The radius does not matter. A larger shell has a weaker field, but more area.
+- 4 {4} :: The radius does not matter. The flux depends only on the charge inside.
+- 201 {4*Math.PI*16} round :: That is the area of the shell. The flux depends only on the charge inside.
+C Use Gauss's law. The flux is the charge inside divided by what?
+Y Gauss's law says that the flux through any closed surface is the charge inside divided by the permittivity of free space. Multiply the two, and only the charge is left. The size of the shell drops out.
+S $\varepsilon_0 \Phi = \varepsilon_0 \cdot \frac{Q}{\varepsilon_0} = Q = 1\ \text{C}$
+Z product of the permittivity of free space with the electric flux
+F gaussshell :: Every field line from the charge goes through the shell, whatever its size.
+
+@ 13.4.22T Escape velocity
+A Schwarzschild radius = Schwarzschild = Schwartzschild radius = Schwartzschild = Schwarzchild radius = Schwarzchild = gravitational radius
+~ event horizon :: The event horizon is the surface at that distance. The question asks for the name of the distance.
+- singularity :: The singularity is the point in the middle.
+- Roche limit = Roche radius :: At the Roche limit a moon is torn apart by tides.
+- Chandrasekhar limit = Chandrasekhar :: That is a mass, the most that a white dwarf can have.
+- Hill sphere = Hill radius :: Inside the Hill sphere a planet can keep a moon.
+C It is named after the German astronomer who solved Einstein's equations in 1916. The name means black shield.
+Y Set the escape velocity equal to the speed of light, and the distance is 2GM/c^2. For the Sun it is 3 kilometers, and for Earth 9 millimeters. An object squeezed inside its own radius is a black hole.
+S $r_s = \frac{2GM}{c^2}$
+Z escape velocity equals the speed of light
+F schwarz :: Closer in, the escape velocity rises. At this distance it reaches the speed of light.
+
+@ 13.4.22B Impulse
+N 40000 {0.5*200/0.0025} u: N = newtons = newton
+- 100 {0.5*200} :: That is the change in momentum. Divide it by the time.
+- 40 {0.5*200/2.5} :: The time is 2.5 milliseconds, which is 0.0025 second.
+- 4000000 {0.5*0.5*200**2/0.0025} :: That is the kinetic energy divided by the time, so a power. Use the momentum.
+- 80000 {200/0.0025} :: That is the acceleration. Multiply by the mass of the bird.
+- 0.25 {0.5*200*0.0025} :: Divide by the time. A shorter impact means a larger force.
+C The bird goes from rest to 200 meters per second in 2.5 milliseconds. Force is the change in momentum over the time.
+Y The momentum changes by 100 kilogram meters per second in 0.0025 second. That makes 40,000 newtons, the weight of about four tonnes, from a bird of half a kilogram.
+S $F = \frac{m\Delta v}{\Delta t} = \frac{(0.5)(200)}{0.0025} = 40{,}000\ \text{N}$
+Z average impact force
+F birdstrike :: The same change in momentum in a shorter time needs a larger force.
+
+@ 15.3.13T Capacitors
+N 4 {4} w: four times = quadruple = quadrupled u: times
+- 2 {Math.sqrt(4)} :: There is no square root here. The capacitance is directly proportional to the dielectric constant.
+- 1/4 {1/4} :: The other way. With the same charge the voltage drops to a quarter, so the capacitance goes up.
+- 16 {4**2} :: There is no square here. The capacitance is directly proportional to the dielectric constant.
+C The dielectric constant is a plain factor in the formula, next to the area.
+Y The molecules of the material turn or stretch in the field and weaken it. So the same voltage holds more charge. The capacitance is the constant times the permittivity times the area over the distance.
+S $C = \frac{\kappa \varepsilon_0 A}{d}$
+Z four times as large
+F dielec4 :: The better dielectric lets the same voltage hold four times the charge.
+
+@ 15.3.13B Power
+N 300√2 {300*Math.cos(Math.PI/4)*2} also: 424 = 424.3 = 420 u: W = watts = watt
+- 600 {300*2} :: The rope pulls partly upward. Only the part along the ground does work.
+- 800 {400*2} :: The weight points straight down, at right angles to the motion. It does no work.
+- 150√2 {300*Math.cos(Math.PI/4)} :: That is the force along the ground. Multiply by the speed.
+- 400√2 {400*Math.cos(Math.PI/4)*2} :: Use the pull of the rope, 300 newtons, not the weight of the sled.
+C Power is force times speed, but only the part of the force along the motion. What is the cosine of 45 degrees?
+Y The part of the pull along the ground is 300 times the cosine of 45 degrees, about 212 newtons. Times 2 meters per second makes about 424 watts. The weight is not needed.
+S $P = Fv\cos\theta = (300)(2)\frac{\sqrt{2}}{2} = 300\sqrt{2}\ \text{W}$
+Z how much power
+F sledpower :: Only the part of the pull along the ground gives power.
+
+@ 12.13.23T Rotation
+N 15 {(80-0.5*2.5*4**2)/4} u: rad/s = radians per second = radian per second = rad per second = radians/second
+- 20 {80/4} :: That is the average angular velocity. It is reached halfway through, so go back by two seconds.
+- 10 {80/4-2.5*4} :: You took off the whole change of 10. The average is halfway, so take off half of it.
+- 25 {80/4+2.5*2} :: That is the value at the end. Go back from the average, not forward.
+- 30 {2*15} :: One factor of two too many. The angle is the initial velocity times the time, plus half of the acceleration times the time squared.
+C The average is 80 radians in 4 seconds. The propeller speeds up by 2.5 each second. What was it two seconds before the middle?
+Y The average is 20 radians per second, and with a steady acceleration that is the value in the middle, at 2 seconds. Two seconds earlier it was 5 less.
+S $80 = \omega_0(4) + \frac{1}{2}(2.5)(4)^2, \quad \omega_0 = 15\ \text{rad/s}$
+Z initial angular velocity
+F propeller :: The area under the line is 80 radians. It starts at 15 and ends at 25.
+
+@ 12.13.23B Refraction
+N 45 {Math.asin(1/1.414)*180/Math.PI} round u: degrees = degree = °
+? pi/4 = π/4 = 0.785 radians :: That is right in radians. The question asks for degrees.
+- 90 {90} :: That is the angle of the ray outside, just at the limit. The question asks for the angle inside.
+- 30 {30} :: The sine of the angle is one over 1.414, which is 0.707, not one half.
+- 60 {60} :: The sine of the angle is one over 1.414, which is 0.707.
+- 35 {90-Math.asin(Math.sqrt(2/3))*180/Math.PI} round :: Use Snell's law: 1.414 times the sine of the angle equals 1.
+C At the limit the ray in the air runs along the surface. The number 1.414 is the square root of 2.
+Y The limit is reached when the angle outside is 90 degrees, so the sine inside is 1 over 1.414. That is 45 degrees. At any larger angle all of the light is reflected back.
+S $\sin\theta_c = \frac{1}{n} = \frac{1}{\sqrt{2}}, \quad \theta_c = 45^\circ$
+Z will not enter the air
+F tircube :: Up to 45 degrees some light gets out. Beyond that, all of it is reflected.
+
+@ 14.11.7T Work
+X Quadratic is for a spring, where the force grows with the distance.
+Y A logarithm comes from a force that falls off as 1/r, such as that of a charged wire.
+Z An exponential would need a force that grows in step with the energy.
+C The force is minus the slope of the potential energy. Which graph has the same slope everywhere?
+Y The force is minus the slope of the graph. If the force is constant, the slope is constant, and the graph is a straight line. Lifting a book is an example: each meter adds the same energy.
+S $F = -\frac{dU}{dx}, \quad U = U_0 - Fx$
+Z potential energy as a function of position
+F upot :: A constant force has a straight graph. A spring has a curve.
+
+@ 14.11.7B Work
+1 Push a box around the room and back. The displacement is zero, but friction took energy all the way.
+2 Around a closed path gravity does no work at all, and an engine can do positive work.
+3 With friction, mechanical energy is lost as heat. A closed path does not change that.
+C "Always true" is strong. Try a box that is pushed around a room and back to its place.
+Y For a conservative force, such as gravity, the work around a closed path is zero. Friction is not conservative: it takes energy on every part of the path. So none of the three is true in every case.
+Z always true
+F closedpath :: Gravity gives back what it took. Friction only takes.
+
+@ 15.14.5T Circuits
+N 120 {360/3} u: degrees = degree = ° also: 2pi/3
+- 180 {360/2} :: That would be for two phases, exactly opposite to each other.
+- 90 {360/4} :: That would be for four steps in a turn. Here three phases share it.
+- 60 {360/6} :: Sixty degrees would make six steps in a turn. Three phases share 360 degrees.
+- 360 {360} :: That is one whole cycle. Three phases share it equally.
+C Three equal phases share one whole cycle.
+Y Three coils stand around the generator, a third of a turn apart. So the three voltages peak one after the other, 120 degrees apart. Together they deliver a steady power, and motors run smoothly.
+S $\frac{360^\circ}{3} = 120^\circ$
+Z three-phase power
+F threephase :: Three equal waves, each a third of a cycle behind the last.
+
+@ 15.14.5B Rotation
+N 20 {60*(1/4)/(1/2+1/4)} u: J = joules = joule
+- 30 {60/2} :: Half and half is for a hoop. A solid cylinder has mr^2/2, so less energy in the spin.
+- 40 {60*(1/2)/(3/4)} :: That is the energy of moving along. The question asks for the spin.
+- 15 {60/4} :: One quarter of mv^2 is the spin, but the total is three quarters of mv^2, not one whole.
+- 17 {60*(2/5)/(1+2/5)} round :: That is for a solid sphere. A cylinder has mr^2/2.
+C Rolling gives mv^2/2 for the motion, and half as much for the spin of a solid cylinder. How do the two share 60 joules?
+Y For a solid cylinder the moment of inertia is mr^2/2, so the energy of the spin is half the energy of the motion. They share the total as one to two: 20 and 40 joules.
+S $K_{\text{rot}} = \frac{\frac{1}{4}mv^2}{\frac{1}{2}mv^2 + \frac{1}{4}mv^2} \times 60 = \frac{1}{3}(60) = 20\ \text{J}$
+Z rotational kinetic energy
+F rollshare :: Two parts go into the motion and one part into the spin.
+
+@ 12.16.8T Conservation of momentum
+N 80 {60*2/(4-2.5)} u: kg = kilograms = kilogram
+- 30 {60*2/4} :: The crate does not stop. It keeps 2.5 of its 4 meters per second.
+- 48 {60*2/2.5} :: Divide by the speed that the crate loses, 1.5, not by the speed that it keeps.
+- 120 {60*2} :: That is the momentum that the astronaut gains. Divide by the speed that the crate loses.
+- 18 {60*2/(4+2.5)} round :: The crate slows from 4 to 2.5 in the same direction, so it loses 1.5.
+C The momentum that the astronaut gains is what the crate loses. How much speed did the crate lose?
+Y The astronaut gains 60 times 2, which is 120. The crate loses the same: its mass times 1.5. So its mass is 120 over 1.5.
+S $m(4 - 2.5) = 60 \times 2, \quad m = 80\ \text{kg}$
+Z mass, in kilograms, of the crate
+F crate :: What the crate loses in momentum, the astronaut gains.
+
+@ 12.16.8B Oscillations
+N 8 {0.5*(4*9.8)**2/100} round u: J = joules = joule
+- 15 {(4*9.8)**2/100} round :: The spring's energy has a one-half in it.
+- 39 {4*9.8} round :: That is the weight in newtons. Find how far it pushes the spring down first.
+- 0.4 {4*9.8/100} round :: That is how far the spring is pushed down, in meters. Now find the energy.
+- 0.08 {0.5*4**2/100} :: The force is the weight: 4 kilograms times 9.8.
+C How far does the weight push the spring down? Then use one half of k times that distance squared.
+Y The weight of 39 newtons pushes the spring down by 0.39 meter. The energy stored is half of 100 times 0.39 squared, about 7.7 joules.
+S $x = \frac{mg}{k} = 0.392\ \text{m}, \quad E = \frac{1}{2}kx^2 \approx 7.7\ \text{J}$
+Z energy will be released by the spring
+F springload :: The weight sets how far the spring is pushed down. The area under the line is the energy.
+
+@ 15.4.15T Forces
+A mass = inertial mass = inertia = the mass = m
+- weight :: Weight is a force itself. Here the slope is a force divided by an acceleration.
+- acceleration = force :: Those are the two axes. The slope is one divided by the other.
+- 1/m = inverse mass = reciprocal of mass = 1/mass :: That would be the slope with the axes swapped. Here the force is on the y-axis.
+- density :: Density needs the volume, and nobody measured that.
+- friction = momentum :: The slope is force over acceleration. Use Newton's second law.
+C The slope is the rise over the run: force over acceleration. Which law connects those two?
+Y Newton's second law, F = ma, is a straight line through the origin, and m stands where the slope does. A heavier block gives a steeper line.
+S $\text{slope} = \frac{F}{a} = m$
+Z correspond to the slope
+F fagraph :: Force against acceleration is a straight line. Its slope is the mass.
+
+@ 15.4.15B Light
+A 12:28 = 12 28 = 1228 = 12:28 pm = twelve twenty-eight = 12:28 p.m.
+- 12:30 = 1230 = 12:30 pm = twelve thirty :: That is what Kevin's clock shows at that moment. But the light from it is still on its way.
+- 12:32 = 1232 = 12:32 pm = twelve thirty-two :: The light left earlier, so he sees an earlier time, not a later one.
+- 12:26 = 1226 = twelve twenty-six :: The light has to cross once only, two minutes. The clocks themselves agree.
+- 12:02 = 1202 :: That is what Kevin set when the flash came. Half an hour has passed since then.
+C The two clocks agree. But how old is the light that brings Vince the picture of Kevin's clock?
+Y Setting the clock to 12:02 made up for the travel time, so both clocks agree. Vince sees light that left Kevin's ship two minutes ago, when that clock showed 12:28. In the same way we see the Sun as it was eight minutes ago.
+Z what time will he see
+F lighttrip :: The light that arrives at 12:30 left the other ship at 12:28.
+
+@ 16.5.12T Circuits
+N 2 {24/3-6} u: ohms = ohm = Ω
+- 8 {24/3} :: That is the whole resistance of the circuit. Take off the resistor.
+- 18 {3*6} :: That is the voltage across the resistor. The rest is lost inside the battery.
+- 6 {24-3*6} :: That is the voltage lost inside the battery. Divide it by the current.
+- 1/2 {3/6} :: Use Ohm's law for the whole circuit first: 24 volts and 3 amperes.
+C How much resistance does it take for 24 volts to push 3 amperes? How much of that is the resistor?
+Y Without any internal resistance, 4 amperes would flow. The whole circuit has 24 over 3, or 8 ohms. The resistor is 6 of them, and the battery itself is the other 2. That is why a battery gets warm.
+S $r = \frac{24}{3} - 6 = 2\ \Omega$
+Z internal resistance of the battery
+F intres :: The battery's own resistance is in line with the resistor: 2 + 6 = 8 ohms.
+
+@ 16.5.12B Sound
+N 3 {10*Math.log10(2)} round u: dB = decibels = decibel
+- 2 {2} :: The scale is a logarithm. Multiplying the intensity adds decibels.
+- 10 {10} :: Ten decibels is ten times the intensity. Doubling is less.
+- 6 {20*Math.log10(2)} round :: That is for twice the pressure, which is four times the intensity.
+- 0.3 {Math.log10(2)} round :: That is in bels. A decibel is a tenth of one, so multiply by ten.
+C Decibels are ten times the log of the ratio. The log of 2 is about 0.3.
+Y The log of 2 is 0.301, and ten times that is 3. So two singers are 3 decibels louder than one, and ten singers are 10 decibels louder.
+S $10 \log_{10} 2 = 3.01$
+Z doubles in intensity
+F dbsteps :: Each doubling of the intensity adds the same 3 decibels.
+
+@ 15.15.19T Rotation
+A nutation = free nutation = nutate
+- precession :: Precession is the slow circle of the axis, named in the question. This is the nodding on top of it.
+- rotation = spin = intrinsic rotation :: The spin turns the body about its own axis, the third Euler angle.
+- libration = wobble = wobbling :: Libration is the rocking of the Moon as we see it. The word here comes from the Latin for nodding.
+- obliquity = tilt :: Obliquity is the size of the tilt. The question asks for the process that changes it.
+C It comes from the Latin word for nodding.
+Y A spinning top leans over while it turns, and its axis goes around in a circle. If the lean also grows and shrinks, the tip draws a wavy circle. That nodding is nutation. Earth's axis does it too, with a period of 18.6 years, because of the Moon.
+Z second Euler angle
+F nutate :: The axis goes around in a circle and nods up and down on the way.
+
+@ 15.15.19B Sound
+N 5 {2000*343/(343-17)-2000*(343+17)/343} round u: Hz = hertz
+- 0 {0} :: Sound travels through the air, so it matters which one moves. The two are close, but not equal.
+- 104 {2000*343/(343-17)-2000} round :: That is the change that you hear when the siren moves. Do the same for your own motion, and subtract.
+- 99 {2000*17/343} round :: That is the change that you hear when you move. Do the same for the moving siren, and subtract.
+C Two formulas: when the source moves, its speed is in the denominator, and when you move, it is in the numerator. Sound goes 343 meters per second.
+Y When the siren comes to you, the waves are squeezed: 2,104 hertz. When you go to the siren, you meet normal waves faster: 2,099 hertz. For slow motion the two almost agree.
+S $\frac{343}{343 - 17}(2000) - \frac{343 + 17}{343}(2000) \approx 2104 - 2099 = 5\ \text{Hz}$
+Z absolute difference between the frequencies
+F siren2 :: A moving siren squeezes its waves. A moving listener meets them faster.
+
+@ 15.13.14T Thermal expansion
+X The metal does not grow into the hole. Every length grows by the same factor, also the length around the inside.
+Y The inner edge is made of metal too. It gets longer, so the hole gets wider.
+Z Heating makes every length larger, never smaller.
+C Think of the ring as a photograph that is enlarged. What happens to the hole?
+Y Every distance in the metal grows by the same factor, just as in an enlarged photograph, and the hole grows with it. That is why hot water helps to open a tight metal lid.
+Z inner and outer radii
+F ringheat :: Heating enlarges the ring as a whole, and the hole with it.
+
+@ 15.13.14B Rotation
+X It is the same cylinder with its middle taken out. Taking copper away can only lower the moment of inertia.
+Y The sphere has less copper than the cylinder, and much of it is near the axis, at the poles.
+Z This one has even less copper than the solid sphere.
+C All of them are copper, so more volume means more mass. Which one has the most copper far from the axis?
+Y The moment of inertia adds up mass times distance squared. A hollow object is better only for the same mass, but here the material and the size are the same. The solid cylinder contains all of the others.
+Z highest moment of inertia
+F inertia4 :: The same copper and the same radius: the solid cylinder has the most.
+
+@ 17.7.16T Sound
+N -2 {-2} w: negative two = minus two = inverse square = negative second = the inverse square
+- 2 {2} :: Check the sign. The sound gets weaker with distance.
+- -1 {-1} :: That is how the pressure of the wave falls. The intensity goes as the pressure squared.
+- -3 {-3} :: The energy spreads over a surface, not through a volume.
+C The sound spreads over a sphere. How does the area of a sphere grow with its radius?
+Y The same power goes through every sphere around the source, and the area is 4 pi r^2. So the power for each square meter falls as one over r^2. Twice as far away, the sound has a quarter of the intensity, about 6 decibels less.
+S $I = \frac{P}{4\pi r^2}$
+Z power of distance from the source
+F soundsphere :: The same power spreads over a larger sphere: twice as far, four times the area.
+
+@ 17.7.16B Friction
+1 First. Teflon on Teflon has about 0.04, among the lowest of any solid.
+2 Second. Ice on ice has about 0.1, because of a thin wet layer on the surface.
+3 Last. Clean, dry steel on steel has about 0.7.
+C Which of these coats a frying pan? Which one can you skate on?
+Y Static friction depends on how strongly the two surfaces stick. The fluorine around Teflon hardly sticks to anything, not even to Teflon. Ice has a slippery layer. Bare steel grips steel, and so railway wheels work.
+Z coefficient of static friction
+F frictionbars :: Teflon is the most slippery, and clean steel grips the most.
+
+@ 12.15.2T Units
+A permeability of free space = permeability = mu naught = mu-0 = mu 0 = vacuum permeability = magnetic constant = mu zero = permeability of vacuum = permeability of a vacuum = magnetic permeability = mu-naught = mu nought = μ0
+- impedance = impedance of free space :: The impedance is built from the same two constants. Name the magnetic one of the pair.
+- Planck's constant = Planck constant = h :: That belongs to quantum physics. The question is about the classical theory.
+- permittivity :: That is the electric one, which the question already gives. Name its magnetic partner.
+- gravitational constant = G = fine structure constant :: Light is a wave of electric and magnetic fields. Gravity has no part in it here.
+- elementary charge = charge of an electron = coulomb's constant :: Coulomb's constant holds the same information as the permittivity. A magnetic constant is missing.
+C Light is electric and magnetic. The permittivity is the electric constant. What is the magnetic one called?
+Y Maxwell found that his waves travel at one over the square root of the two constants. The number was the speed of light, and so he knew what light is.
+S $c = \frac{1}{\sqrt{\mu_0 \varepsilon_0}}$
+Z speed of light in a vacuum can be written exactly
+F maxwellc :: One electric and one magnetic constant give the speed of light.
+
+@ 12.15.2B Photons and matter
+1 A photon's energy is its momentum times the speed of light. Double one, and the other doubles.
+2 A neutron has mass, so its kinetic energy is p^2/2m. Double the momentum, and the energy is four times as large.
+3 An alpha particle has mass as well, so its energy becomes four times as large too.
+C For a particle with mass, the kinetic energy is the momentum squared over 2m. What is it for a particle without mass?
+Y A photon has no mass, and its energy is pc, a straight line. Slow particles with mass follow p^2/2m, a parabola. Only close to the speed of light does that parabola turn into a straight line too.
+S $E_{\text{photon}} = pc, \qquad K = \frac{p^2}{2m}$
+Z relationship between momentum and energy
+F pandke :: For light, energy against momentum is a line. With mass it is a parabola.
+
+@ 13.15.14T Waves
+A negative y = negative y-axis = negative y axis = minus y = minus y-axis = y negative = negative y direction = minus y axis
+- positive y = y = positive y-axis = y-axis = positive y axis = plus y :: The axis is right, but check the sign. Fingers along z, curl toward B, and the thumb has to point along +x.
+- x = positive x = negative x = x-axis = minus x :: The wave travels along x. The magnetic field stands at right angles to that.
+- z = positive z = negative z = z-axis = minus z :: The electric field is along z. The magnetic field stands at right angles to it.
+C E cross B points the way the light goes. Which axis is left? Try both signs with your right hand.
+Y The electric field, the magnetic field and the direction of travel are all at right angles. So the magnetic field is along y. And z cross negative y gives positive x, which is the direction of the wave.
+S $\hat{z} \times (-\hat{y}) = \hat{x}$
+Z which way is the magnetic field oriented
+F embox :: E up, B to negative y: together they point along x.
+
+@ 13.15.14B Gas laws
+W Helium is the closest to an ideal gas. Its two electrons are held tightly, so the atoms hardly attract each other.
+X Argon atoms attract each other a little more than helium, but argon still boils far below room temperature.
+Y Carbon monoxide is small and almost nonpolar, and it boils at -192 degrees Celsius. It comes close to ideal.
+C The deviation comes from the pull between the molecules. Which of these turns solid most easily, as dry ice?
+Y For an ideal gas the difference is exactly R. A real gas also has to pull its molecules apart as it expands, and that costs extra heat. The larger molecules of carbon dioxide attract each other the most of these four.
+S $C_p - C_v = R + \text{deviation}$
+Z this deviation the largest
+F cpcvdev :: The stronger the pull between the molecules, the larger the deviation.
+
+@ 12.11.7T Waves
+N 5 {3e8/30e3/2/1000} u: km = kilometers = kilometer = kilometres
+- 10 {3e8/30e3/1000} :: That is a whole wavelength. Half of that is already enough for one wave to cancel the other.
+- 2.5 {3e8/30e3/4/1000} :: That is a quarter of a wavelength. The waves cancel when they are half a wavelength apart.
+- 20 {2*3e8/30e3/1000} :: That is two wavelengths. Then there would be many places where the waves cancel.
+C First find the wavelength. How far apart may the waves be before a crest meets a trough?
+Y At 30 kilohertz a radio wave is 10 kilometers long. The largest difference in path is on the line through both antennas, and it equals the distance between them. If that stays below half a wavelength, the waves cancel nowhere.
+S $\lambda = \frac{c}{f} = \frac{3 \times 10^8}{3 \times 10^4} = 10\ \text{km}, \quad \frac{\lambda}{2} = 5\ \text{km}$
+Z no destructive interference occurs
+F antennas :: On the line through both antennas, the paths differ by the distance between them.
+
+@ 12.11.7B Oscillations
+N 0.09 {3*Math.sqrt(7.2/8000)} u: m = meters = meter
+? 9 cm = 9 centimeters = 90 mm = 90 millimeters :: That is the right length. The question asks for meters.
+- 0.0081 {7.2*3**2/8000} :: That is the distance squared. Take the square root.
+- 0.0027 {7.2*3/8000} :: That uses the momentum. Set the kinetic energy equal to the energy of the spring.
+- 0.03 {Math.sqrt(7.2/8000)} :: You left out the speed. The distance is the speed times the square root of m over k.
+- 0.0088 {7.2*9.8/8000} round :: That is how far the weight alone would push the spring down. Here the kinetic energy does the work.
+C All of the kinetic energy goes into the spring. The halves cancel.
+Y Set half of mv^2 equal to half of kx^2. The distance is the speed times the square root of m over k, which is 3 times 0.03.
+S $x = v\sqrt{\frac{m}{k}} = 3\sqrt{\frac{7.2}{8000}} = 0.09\ \text{m}$
+Z how much will the spring be compressed
+F boxspring :: The kinetic energy of the box turns into energy of the spring.
+
+@ 17.13.2T Kinetic energy
+N 100 {100} u: J = joules = joule
+- 25 {100*2/8} :: That is for carts that stick together. An elastic collision keeps all of the kinetic energy.
+- 75 {100*4*2*6/8**2} :: That is what the second cart gets. The question asks for both carts.
+- 400 {100*4} :: The energy does not grow. It is shared.
+- 50 {100/2} :: The question asks for both carts together, and nothing is lost.
+C What does the word "elastically" say about the kinetic energy?
+Y Elastic means that the total kinetic energy is the same before and after. So the masses do not matter. The second cart takes 75 joules and the first one keeps 25, moving back the way it came.
+Z collides elastically
+F elastickeep :: The carts share the energy in a new way, but the total stays at 100 joules.
+
+@ 17.13.2B Circular motion
+N 4 {18*2/3**2} u: kg = kilograms = kilogram
+- 12 {18*2/3} :: The speed is squared in the formula.
+- 1.8 {18/9.8} round :: That would be for a bob that hangs still. Here the force bends the path.
+- 1 {18/(2*9)} :: The length of the string belongs on the other side. The force is mv^2 over r.
+- 8 {18*4/9} :: The radius is not squared. The force is mv^2 over r.
+C The centripetal force is mv^2 over r, and the string is the radius.
+Y Solve for the mass: the force times the radius over the speed squared. That is 18 times 2 over 9.
+S $m = \frac{Fr}{v^2} = \frac{18 \times 2}{3^2} = 4\ \text{kg}$
+Z magnitude of the centripetal force
+F bobforce :: The force toward the centre bends the path. The string is the radius.
+
+@ 15.16.5T Electric field
+X This point is between the sheets. There both fields point the same way, so they add up.
+Y Halfway is still between the sheets. The field there is as strong as anywhere else inside.
+Z This point is also between the sheets. For infinite sheets the distance does not matter.
+C The field of an infinite sheet is the same at any distance. Where do the two fields point in opposite directions?
+Y Between the sheets both fields point from the positive to the negative sheet, and they add up. Outside they are equal and opposite, so they cancel, and the field is zero. This is a capacitor, seen from close up.
+Z smallest magnitude of electric field
+F sheets :: The fields add between the sheets and cancel outside.
+
+@ 15.16.5B Fluids
+N 12000 {0.5*1000*(7**2-5**2)} u: Pa = pascals = pascal
+- 24000 {1000*(7**2-5**2)} :: You left out the one-half. It is the kinetic energy of each cubic meter.
+- 2000 {0.5*1000*(7-5)**2} :: Square each speed first, and then subtract.
+- 12 {0.5*(7**2-5**2)} :: The density of water is 1,000 kilograms per cubic meter.
+- 1000 {0.5*1000*(7-5)} :: The speeds are squared in Bernoulli's equation.
+C Use Bernoulli's equation at one height: pressure plus half of the density times the speed squared stays the same.
+Y Water that speeds up must have been pushed by a higher pressure behind it. The drop is the gain in kinetic energy of each cubic meter: half of 1,000 times 49 minus 25.
+S $\Delta P = \frac{1}{2}\rho(v_B^2 - v_A^2) = \frac{1}{2}(1000)(49 - 25) = 12{,}000\ \text{Pa}$
+Z how much does the static pressure drop
+F narrowpipe :: The pipe narrows, the water speeds up, and the pressure falls.

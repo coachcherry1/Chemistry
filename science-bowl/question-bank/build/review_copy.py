@@ -154,10 +154,12 @@ def omml(n):
         return [wrap("m:rad", [wrap("m:deg", one(kids[1])), wrap("m:e", one(kids[0]))])]
     if tag == "mover":
         mark = "".join(kids[1].itertext()).strip()
-        chr_ = {"\u2192": "\u20d7", "\u00af": "\u0305", "\u203e": "\u0305", "\u2015": "\u0305", "^": "\u0302"}.get(mark)
+        chr_ = {"\u2192": "\u20d7", "\u00af": "\u0305", "\u203e": "\u0305", "\u2015": "\u0305", "^": "\u0302", "\u02d9": "\u0307", "\u00a8": "\u0308"}.get(mark)
         if not chr_:
             raise ValueError("no Word accent for %r" % mark)
         return [wrap("m:acc", [wrap("m:accPr", [el("m:chr", **{"m:val": chr_})]), wrap("m:e", one(kids[0]))])]
+    if tag == "munder":
+        return [wrap("m:limLow", [wrap("m:e", one(kids[0])), wrap("m:lim", one(kids[1]))])]
     raise ValueError("no Word equation for <%s>" % tag)
 
 

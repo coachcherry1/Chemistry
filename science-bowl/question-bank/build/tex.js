@@ -6,7 +6,7 @@
  * A copy of the AP midterm review's tex.js, extended with what the Science Bowl steps need:
  *   {} as an empty base (nuclear prescripts), \sqrt[3]{}, \hat{}, \bar{}, \int, \ell, | |, \sin \cos \tan \arctan,
  *   \pi \Omega \lambda \theta \mu \nu \varepsilon \Phi \Lambda \tau \omega \eta \rho \sigma, \binom{}{}, \overline{}, \cosh, \ldots, \infty, \langle, \rangle,
- *   \equiv (a triple bond), \mid, \star, \partial, \gcd, \vec{}
+ *   \equiv (a triple bond), \mid, \star, \partial, \gcd, \vec{}, \sum, \lim_{} (what it goes to is set under it), \dot{}, \ddot{}, \psi, \kappa, \;
  * Anything unknown throws, so the build stops on a typo.
  */
 'use strict';
@@ -16,12 +16,12 @@ function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const OPS = { '=': '=', '+': '+', '-': '−', '(': '(', ')': ')', '[': '[', ']': ']', ':': ':', ',': ',', '/': '/', ';': ';',
   '<': '<', '>': '>', '?': '?', '|': '|', "'": '′', '!': '!' };
 const CMDS = { times: '×', approx: '≈', rightarrow: '→', to: '→', leftarrow: '←', div: '÷', cdot: '·',
-  rightleftharpoons: '⇌', propto: '∝', neq: '≠', le: '≤', ge: '≥', lt: '<', gt: '>', uparrow: '↑', downarrow: '↓', pm: '±', int: '∫', ldots: '…', infty: '∞', langle: '⟨', rangle: '⟩', perp: '⊥', cap: '∩', angle: '∠', equiv: '≡', mid: '|', star: '⋆' };
+  rightleftharpoons: '⇌', propto: '∝', neq: '≠', le: '≤', ge: '≥', lt: '<', gt: '>', uparrow: '↑', downarrow: '↓', pm: '±', int: '∫', sum: '∑', ldots: '…', infty: '∞', langle: '⟨', rangle: '⟩', perp: '⊥', cap: '∩', angle: '∠', equiv: '≡', mid: '|', star: '⋆' };
 const GREEK = { alpha: 'α', beta: 'β', chi: 'χ', Pi: 'Π', phi: 'φ', Delta: 'Δ', Sigma: 'Σ', pi: 'π', Omega: 'Ω', lambda: 'λ', theta: 'θ', mu: 'μ',
   nu: 'ν', varepsilon: 'ε', Phi: 'Φ', gamma: 'γ', ell: 'ℓ', Lambda: 'Λ',
-  tau: 'τ', omega: 'ω', eta: 'η', rho: 'ρ', sigma: 'σ', partial: '∂' };
+  tau: 'τ', omega: 'ω', eta: 'η', rho: 'ρ', sigma: 'σ', partial: '∂', psi: 'ψ', kappa: 'κ' };
 const FUNCS = { log: 'log', ln: 'ln', sin: 'sin', cos: 'cos', tan: 'tan', arctan: 'arctan', cosh: 'cosh', gcd: 'gcd' };
-const ACCENTS = { hat: '^', bar: '¯', vec: '→' };
+const ACCENTS = { hat: '^', bar: '¯', vec: '→', dot: '˙', ddot: '¨' };
 
 function toMathML(src, display) {
   let i = 0;
@@ -85,6 +85,12 @@ function toMathML(src, display) {
       if (name === 'mathbf') return '<mrow style="font-weight:bold">' + group() + '</mrow>';
       if (name === ' ') return '<mspace width="0.3em"></mspace>';
       if (name === ',') return '<mspace width="0.17em"></mspace>';
+      if (name === ';') return '<mspace width="0.28em"></mspace>';
+      if (name === 'lim') {
+        if (src[i] !== '_') return '<mi>lim</mi><mspace width="0.17em"></mspace>';
+        i++;
+        return '<munder><mi>lim</mi>' + group() + '</munder><mspace width="0.17em"></mspace>';
+      }
       if (name === 'quad') return '<mspace width="1em"></mspace>';
       if (name === 'qquad') return '<mspace width="2em"></mspace>';
       if (name === '%') return '<mtext>%</mtext>';

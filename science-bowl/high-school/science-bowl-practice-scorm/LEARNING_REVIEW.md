@@ -1,5 +1,16 @@
 # Learning review: Science Bowl Practice
 
+## 2026-12-26, v12 (300 more questions, 1,500 in all; the player is unchanged)
+
+- **Written for a novice:** 5,588 lines now answer a particular wrong answer or numbered item (1,165 of them new). Every wrong choice has a line of its own and every item of a list a reason. The level is still the DOE's:
+  there is no easier set.
+- **Cognitive science:** 250 questions in a category are twenty-five sets of 10 before any comes again. The fifth set was chosen on topics the first four left out. 98 of the new 300 are multiple choice, as in the fourth set, so two
+  in three answers have to come from memory.
+- **Dual code:** every one of the new 300 has a picture, all looked at in light and in dark. In all, 1,165 of the 1,500 have one.
+- **Unchanged:** about 1 in 5 misses returns as a different question on the idea in a student's first ten sets of a category (measured in both versions), and about 1 in 8 by the twentieth set, because the 60 families did not grow with
+  the questions. The others return in their own words, with the check on answers that come before the deciding words. Families for the new ideas would raise it, and would help more now than a sixth set.
+- **To watch:** as before, the voice in Schoology, own calls, and any answer that was judged wrongly. No student's answers have come back yet, so the wrong answers in the feedback are still a guess at what students will say.
+
 ## 2026-12-26, v11 (the teacher: keep working on the randomization)
 
 - **Retrieval practice:** a missed question of a family always came back as the same variation first, for every student and after every fresh start. Now any of the three

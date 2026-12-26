@@ -549,7 +549,7 @@ var Judge = (function () {
     var ws = words(typed), i, e;
     if (!ws.length && !/\d|½|π|√/.test(typed)) return { v: 'empty' };
     var exact = function (a, b) { return key(a) === key(words(b)); };
-    var tight = function (x) { return x.replace(/\s+/g, '').replace(/[−–]/g, '-').toLowerCase(); };
+    var tight = function (x) { return x.replace(/\s+/g, '').replace(/[−–]/g, '-').replace(/(^|[^\d])\.(?=\d)/g, function (m, a) { return a + '0.'; }).toLowerCase(); };
     for (i = 0; spec.w && i < spec.w.length; i++) if (exact(ws, spec.w[i])) return { v: 'right' };
     /* "ln 2 seconds": the unit after it is optional */
     var alone = spec.also && spec.u ? typed.replace(new RegExp('\\s+(?:' + spec.u.map(function (u) { return u.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')\\s*$', 'i'), '') : typed;
@@ -645,12 +645,14 @@ var Judge = (function () {
     var n = j.parts.length, isNum = j.parts.some(function (p) { return p.t === 'n'; }), allNum = j.parts.every(function (p) { return p.t === 'n'; });
     /* the parts are equations, x = 4/3 and y = 4/3: the letter belongs to the answer, and "x = 4/3, -4/3" are two of them */
     var isEq = j.parts[0].t === 'w' && /^[a-z]=/.test(j.parts[0].ok[0]);
+    /* "one of each", "6 at 92 degrees" */
+    if (allNum) typed = typed.replace(/^\s*(\S+)\s+(?:of\s+)?each\s*$/i, '$1, $1').replace(/(\S)\s+at\s+(?=[-\d])/gi, '$1, ');
     if (isEq) { typed = spellNumbers(typed.replace(/\b(equals|is)\b/gi, '=')).replace(/\s+(?=[a-z]\s*=)/gi, ', '); isNum = allNum = true; }
     var seg = pieces(typed, n, isNum), used = {}, i, k, got = 0, form = null, wrongOrder = 0;
     var none = { };
-    var LABEL = { r: 'radius', radius: 'radius', h: 'x', k: 'y', x: 'x', y: 'y', z: 'z', sine: 'sine', sin: 'sine', tangent: 'tangent', tan: 'tangent', center: '', centre: '', slope: 'slope', m: 'slope', b: 'y', 'y-intercept': 'y', 'y intercept': 'y', smallest: '', largest: '', smaller: '', larger: '', least: '', greatest: '' };
+    var LABEL = { r: 'radius', radius: 'radius', h: 'x', k: 'y', x: 'x', y: 'y', z: 'z', sine: 'sine', sin: 'sine', tangent: 'tangent', tan: 'tangent', center: '', centre: '', slope: 'slope', m: 'slope', b: 'y', 'y-intercept': 'y', 'y intercept': 'y', smallest: '', largest: '', smaller: '', larger: '', least: '', greatest: '', value: 'value', 'absolute value': 'value', modulus: 'value', magnitude: 'value', length: 'value', angle: 'angle', argument: 'angle', horizontal: 'horizontal', vertical: 'vertical' };
     var at = seg.map(function (s) {
-      var m = /^(?:the\s+)?(radius|centre|center|sine|sin|tangent|tan|slope|y[- ]intercept|smallest|largest|smaller|larger|least|greatest|[rhkxyzmb])\b\s*(?:of\s+(?=[-\d(√]))?(?:theta\s*)?(?:=|is|:)?\s*/i.exec(s);
+      var m = /^(?:the\s+)?(radius|centre|center|sine|sin|tangent|tan|slope|y[- ]intercept|smallest|largest|smaller|larger|least|greatest|absolute value|value|modulus|magnitude|length|angle|argument|(?:horizontal|vertical)(?=(?:\s+asymptotes?)?\s*(?:=|is|:|\d))|[rhkxyzmb])\b\s*(?:asymptotes?\s*)?(?:of\s+(?=[-\d(√]))?(?:theta\s*)?(?:=|is|:)?\s*/i.exec(s);
       return m && (m[1].length > 1 || /=|is|:/.test(m[0])) ? [LABEL[m[1].toLowerCase()], s.slice(m[0].length)] : ['', s];
     }).filter(function (a) { return /[a-z0-9½π√]/i.test(a[1]); });
     if (isEq) {
@@ -736,6 +738,16 @@ var Judge = (function () {
         .replace(/^(-?[\d.]*)((?:[xy](?:\^\d+)?){2,})$/, function (m, n, v) { return n + v.match(/[xy](?:\^\d+)?/g).sort().join(''); }); }).filter(function (t) { return t && !/^-?0(?![.\d])/.test(t); });
   }
 
+  /* a part of a + bi with a fraction in it, written one way: (13/10)i, 13i/10 and 1.3i */
+  function plainPart(t) {
+    var f = /^(-?)(\d+)(i?)\/(\d+)(i?)$/.exec(t = t.replace(/[()]/g, '')), d = /^(-?)(\d*\.\d{1,4})(i?)$/.exec(t);
+    if (f) return f[1] + f[2] + '/' + f[4] + (f[3] || f[5]);
+    if (!d) return t;
+    var n = Math.round(+d[2] * 1e4), a = n, b = 1e4, c;
+    while (b) { c = a % b; a = b; b = c; }
+    return d[1] + n / a + (a === 1e4 ? '' : '/' + 1e4 / a) + d[3];
+  }
+
   function mathWords(s) {
     return plain(s).replace(/\bsquared\b|\bto the (second|2nd)( power)?\b/gi, '^2').replace(/\bcubed\b|\bto the (third|3rd)( power)?\b/gi, '^3').replace(/\bto the (fourth|4th)( power)?\b/gi, '^4').replace(/\bto the (fifth|5th)( power)?\b/gi, '^5').replace(/\bto the (sixth|6th)( power)?\b/gi, '^6').replace(/\bplus\b/gi, '+').replace(/\bminus\b/gi, '-').replace(/\btimes\b/gi, '*').replace(/\s+/g, ' ').trim();
   }
@@ -809,6 +821,7 @@ var Judge = (function () {
     if (eq(t.tree, want)) {
       var got = terms(body), ask = terms(turn(plain(j.x)));
       if (isV || isK) { got.sort(); ask.sort(); }
+      if (isC) { got = got.map(plainPart); ask = ask.map(plainPart); }
       return got.join(' ') === ask.join(' ') ? { v: 'right' } : { v: 'form', msg: shape };
     }
     for (var i = 0; j.no && i < j.no.length; i++) {
@@ -883,8 +896,8 @@ var Judge = (function () {
     if (!nt) { nt = {}; (j.nt || []).forEach(function (w) { nt[one(w)] = 1; }); Object.defineProperty(item, '_nt', { value: nt }); }
     typed = String(typed).replace(/\s+/g, ' ').trim();
     if (!typed) return { v: 'empty' };
-    /* two signs asked for: "+, +" is read as it would be said */
-    if (j.t === 'w' && /positive|negative/.test(j.ok[0])) typed = typed.replace(/(^|[\s,(])\+(?=$|[\s,)])/g, '$1positive').replace(/(^|[\s,(])[-−–](?=$|[\s,)])/g, '$1negative');
+    /* signs asked for: "+, +" and "-y" are read as they would be said */
+    if (j.t === 'w' && /positive|negative/.test(j.ok[0])) typed = typed.replace(/(^|[\s,(])\+(?=$|[\s,)])/g, '$1positive').replace(/(^|[\s,(])[-−–](?=$|[\s,)])/g, '$1negative').replace(/(^|[\s,(])\+\s*(?=[xyz](?![a-z]))/gi, '$1positive ').replace(/(^|[\s,(])[-−–]\s*(?=[xyz](?![a-z]))/gi, '$1negative ');
     var r = j.t === 'w' ? term(j.ok, j, typed, q, nt) : j.t === 'n' ? number(j, j, typed, q) : j.t === 'm' ? multi(j, typed, q, nt) : expression(j, typed);
     return r;
   }

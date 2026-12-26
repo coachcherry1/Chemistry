@@ -967,7 +967,7 @@ Z large protein aggregates from smaller protein complexes
 F gelfilt :: Small proteins take the long way, through the pores. Large ones come out first.
 
 @ 12.14.9T Gene editing
-A CRISPR = CRISPR/Cas = CRISPR/Cas9 = CRISPR-Cas9 = CRISPR Cas9 = CRISPR Cas = Cas9
+A CRISPR = CRISPR/Cas = crisper = CRISPR/Cas9 = CRISPR-Cas9 = CRISPR Cas9 = CRISPR Cas = Cas9
 - TALEN = TALENs = zinc finger nucleases = zinc finger nuclease :: Those older methods use a protein to find the place in the DNA. The question says guide RNA.
 - PCR = polymerase chain reaction :: PCR copies a piece of DNA. It does not edit a genome.
 - RNAi = RNA interference :: RNA interference blocks the mRNA. The gene itself stays as it was.
@@ -2020,3 +2020,521 @@ Y It dissolves in water and makes an acid, and the brain stem measures that acid
 S $\text{CO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{CO}_3 \rightleftharpoons \text{H}^+ + \text{HCO}_3^-$
 Z regulating respiratory rate
 F breathdrive :: A small rise in CO_2 is enough. Oxygen has to fall a long way.
+
+@ 12.16.17T Blood cells
+W Neutrophils swallow bacteria, and they are the first cells at a cut. A worm is far too big to swallow.
+Y Dendritic cells carry pieces of an invader to the T cells. They raise the alarm, and they do not attack a worm themselves.
+Z Macrophages swallow bacteria and dead cells one at a time. A parasite made of many cells needs another weapon.
+C Pathogens with many cells are mostly worms. Which white blood cells go up in a worm infection, and in an allergy too?
+Y A parasitic worm is too big to be swallowed whole. Eosinophils wait under the lining of the gut and the airways, crowd around the worm and pour toxic proteins onto its skin.
+Z multicellular pathogens
+F eosin :: One cell cannot swallow a worm. Many eosinophils empty their granules onto it.
+
+@ 12.16.17B Separating proteins
+1 First. Titin is the largest protein known, about 3 million daltons, so it fits into no bead at all.
+2 Third. Myoglobin is a single chain, about 17,000 daltons.
+3 Second. Hemoglobin has four chains, about 64,500 daltons.
+4 Last. Cytochrome c is the smallest here, about 12,000 daltons, so it wanders into the most pores.
+C The beads have tiny pores. Does a small protein take the short way past the beads, or the long way through them?
+Y In size-exclusion chromatography the largest protein comes out first. It cannot enter the pores, so it goes straight down between the beads. Hemoglobin is four chains the size of myoglobin.
+Z size-exclusion chromatography
+F sizeex :: The bigger the protein, the fewer pores it can enter, and the sooner it is out.
+
+@ 12.14.23T Fungi
+A karyogamy
+- plasmogamy :: Plasmogamy comes first: the two cells join their cytoplasm, and the two nuclei stay apart. The question is about the nuclei joining.
+- meiosis :: Meiosis comes afterwards, and it makes haploid nuclei out of the diploid one.
+- mitosis :: Mitosis copies a nucleus. It does not join two of them.
+- dikaryotic = dikaryon = dikaryotic stage = heterokaryotic :: That is the stage before, when each cell holds two separate nuclei.
+~ fertilization = fertilisation = syngamy :: In animals the joining of cells and of nuclei happens together. In fungi the two have separate names, and the question asks for the one about nuclei.
+C Two Greek parts: one for the nucleus, as in eukaryote, and one for marriage, as in monogamy.
+Y In many fungi the cells join long before the nuclei do. When the two haploid nuclei fuse at last, the cell is diploid for a short time, and meiosis follows to make spores.
+Z haploid nuclei of different parents fusing
+F karyogamy :: First the cells join, then the nuclei. Meiosis comes right after.
+
+@ 12.14.23B Animal phyla
+1 Insects, spiders and crabs are built of segments, seen best on the abdomen.
+2 A mollusc has a foot, a mantle and a body mass. A snail or a squid is not divided into segments.
+3 A roundworm is one smooth tube. The segmented worms are another phylum, Annelida.
+4 The vertebrae and the blocks of muscle beside them repeat along the body.
+C Which bodies are made of units that repeat, front to back? Think of your own backbone too.
+Y Three large phyla have segments: Annelida, Arthropoda and Chordata. In chordates they are easy to miss, but the vertebrae, the ribs and the muscle blocks of a fish all repeat.
+Z segmented body plan
+F segments :: Units that repeat: the rings of an insect, and the vertebrae and muscles of a fish.
+
+@ 13.4.9T Embryo development
+1 Last. In humans it is called a fetus from about the ninth week until birth.
+2 Second. The embryo forms the organs, in about the first eight weeks.
+3 First. The zygote is one cell, the fertilized egg.
+C Start with a single cell. When are the organs already there, and only growing?
+Y Zygote, embryo, fetus. The zygote is the fertilized egg. It divides, and the embryo lays down all the main organs. From then on it is a fetus, which mostly grows.
+Z three stages of development
+F zygote3 :: One cell, then the organs form, then growth until birth.
+
+@ 13.4.9B Immune system
+X Cytotoxic T cells look at MHC class I, which every body cell uses to show what it makes inside. Foreign antigens that a cell has eaten are shown on class II.
+Y A memory B cell waits for the next infection. It recognizes its antigen directly, with its own receptor.
+Z A plasma cell is a factory for antibodies. It no longer looks for antigens.
+C These cells swallow an invader and show the pieces on MHC class II. Which cell reads class II and then directs the others?
+Y Professional antigen-presenting cells hold pieces of what they ate in MHC class II. The CD4 protein of a helper T cell fits class II. Once activated, the helper T cell switches on B cells, cytotoxic T cells and macrophages.
+Z present foreign antigens
+F helpert :: The macrophage shows a piece on MHC class II, and the helper T cell reads it.
+
+@ 15.17.9T Brain
+A corpus callosum = callosal commissure = callosum
+- cerebellum :: The cerebellum sits at the back, under the hemispheres, and tunes movement and balance.
+- brain stem = brainstem = pons = medulla :: The brain stem joins the brain to the spinal cord. The question asks for the bridge from left to right.
+- thalamus :: The thalamus relays signals from the senses to the cortex.
+- cerebral cortex = cortex :: The cortex is the folded outer layer of each hemisphere. The connection lies deep between them.
+~ anterior commissure :: That one also joins the two sides, but it is small. The question asks for the primary connection.
+C It is Latin for tough body: a thick band of about 200 million nerve fibres in the middle of the brain.
+Y The telencephalon is the cerebrum, with its two hemispheres. The corpus callosum carries nearly all the traffic between them. When surgeons cut it to stop severe epilepsy, the two halves could no longer share what each one saw.
+Z connection between the two hemispheres
+F callosum :: Seen from the front: a band of nerve fibres joins the left and the right hemisphere.
+
+@ 15.17.9B Meiosis
+1 The synaptonemal complex zips the homologous chromosomes together in prophase I. In prophase II the homologues are already in different cells.
+2 A chiasma is a place where two homologues have crossed over. It holds the pair together until anaphase I.
+3 In anaphase I the spindle pulls whole homologues apart. The sister chromatids stay together until meiosis II.
+C Homologues pair up and part in the first division. What is left for the second one?
+Y Meiosis I is about homologous chromosomes: they pair, cross over, and are pulled apart by microtubules. Meiosis II separates the sister chromatids, much like mitosis.
+Z statements that are true of meiosis
+F meiosis12 :: In meiosis I the homologues part. In meiosis II the sister chromatids part.
+
+@ 15.4.23T Fungi
+A hyphae = hypha
+- mycelium = mycelia :: The mycelium is the whole network. The question asks for the single tubes that it is made of.
+- chitin :: Chitin is the material of the walls, not the tube.
+- septa = septum :: Septa are the cross walls inside the tubes.
+- rhizoids = rhizoid :: Rhizoids are short threads that hold a mold in place. The question asks for the tubes that make up the whole body.
+- roots = root :: Fungi are not plants, and they have no roots.
+C The word comes from the Greek for web. All of the tubes together make a mycelium.
+Y A mold or a mushroom is built of long, thin tubes that grow at their tips and soak up food through their walls. Even a solid mushroom is a bundle of them, packed tightly.
+Z tubular structures
+F hyphae :: Each tube is a hypha. The whole network is the mycelium.
+
+@ 15.4.23B Lipids
+X Carbohydrates are sugars and their chains. A prostaglandin is a fatty acid with a ring in it.
+Y Nucleic acids are chains of nucleotides. A prostaglandin has 20 carbons and no bases.
+Z Proteins are chains of amino acids. Prostaglandins are made from a fatty acid.
+C They are made from arachidonic acid, a fatty acid with 20 carbons.
+Y An enzyme, cyclooxygenase, cuts and folds a fatty acid from the membrane into a prostaglandin. It signals pain, fever and swelling close to where it is made. Aspirin and ibuprofen block that enzyme.
+Z Prostaglandins
+F prosta :: A fatty acid with 20 carbons is folded into a ring with two tails.
+
+@ 12.11.3T Fermentation
+A lactate = lactic acid
+- ethanol = alcohol :: That is what yeast makes. Human cells do not have the enzyme that takes a carbon off pyruvate first.
+- acetaldehyde = ethanal :: That is the step before ethanol in yeast.
+- acetyl CoA = acetyl-CoA :: That is made when there is oxygen, and there the pyruvate is oxidized, not reduced.
+- carbon dioxide = CO2 :: No carbon leaves in this reaction. Three carbons go in, and three come out.
+- NAD+ = NAD :: That is what the NADH turns into. The question asks what the pyruvate becomes.
+C It has three carbons, like pyruvate, and it builds up in the blood during a sprint.
+Y Without enough oxygen, a muscle cell runs out of NAD^+, and glycolysis would stop. Handing the electrons of NADH to pyruvate gives the NAD^+ back. The product is lactate.
+Z fermentation occurs in humans
+F lactate :: Pyruvate takes the electrons of NADH, and glycolysis gets its NAD^+ back.
+
+@ 12.11.3B Proteins
+A glycine = Gly = G
+- proline = hydroxyproline = pro :: Collagen has a lot of proline too, but it is stiff and has a ring. The question asks for the flexible one that fits inside.
+- alanine = ala :: Alanine has a CH_3 group, already too large for the middle of the triple helix.
+- lysine = lys = hydroxylysine :: Lysine has a long side chain. It sits on the outside, where it links neighbouring fibres.
+- cysteine = cys :: Cysteine makes disulfide bridges in other proteins, such as keratin.
+C Which amino acid has the smallest side chain of all, just one hydrogen atom?
+Y Three chains wind around each other so tightly that every third residue faces the middle. Only a single hydrogen fits there, so the pattern is Gly-X-Y, over and over. One wrong amino acid in that place causes brittle bone disease.
+Z every third residue of collagen
+F collagen :: Every third residue points to the middle, where there is room for a hydrogen only.
+
+@ 14.9.17T Sex determination
+W A female grasshopper has two X chromosomes and two of every other one, so she is diploid.
+X A male grasshopper has only one X chromosome, but he still has two of every other chromosome.
+Y A female ant hatches from a fertilized egg, so she has two sets of chromosomes.
+C In one of these insects, an egg that was never fertilized still hatches. What sex is it?
+Y In ants, bees and wasps, fertilized eggs become females and unfertilized eggs become males. A male ant has one set of chromosomes, all from his mother. He has no father.
+Z haploid
+F haploant :: A fertilized egg gives a daughter. An egg on its own gives a son.
+
+@ 14.9.17B Pigments
+A porphyrin = porphyrins = porphyrin ring
+- heme = haem :: Heme is one member of the group: this ring with iron inside. The question asks for the group.
+- chlorin = chlorins :: Chlorin is the ring of chlorophyll itself, with one double bond fewer. The question asks for the family that it is based on.
+- pyrrole = pyrroles :: Pyrrole is one of the four small rings. The question asks for the large ring that they make.
+- magnesium :: Magnesium is the metal that is held. The question asks for the ring that holds it.
+- crown ether = crown ethers :: Crown ethers hold metals too, but with oxygens, and they have no pyrroles.
+C Hemoglobin's heme has the same kind of ring, with iron in the middle in place of magnesium.
+Y Four pyrrole rings are joined into one large flat ring, and their four nitrogens hold a metal ion in the middle. Life uses the same frame for chlorophyll (magnesium), heme (iron) and vitamin B_{12} (cobalt, in a related ring).
+Z macrocycles that contain four pyrrole rings
+F porphring :: Four small rings make one large ring, and four nitrogens hold the metal.
+
+@ 17.14.14T Muscle contraction
+A myoglobin
+- hemoglobin = haemoglobin :: Hemoglobin carries oxygen in the blood. The question asks for the protein inside the muscle fibre.
+- myosin = actin :: Those are the filaments that pull. They do not bind oxygen.
+- cytochrome = cytochromes = cytochrome c :: Cytochromes pass electrons along in the mitochondria. They are not the store of oxygen.
+- ferritin :: Ferritin stores iron, not oxygen.
+C Its name is the Greek for muscle, joined to globin. It also makes dark meat dark.
+Y Slow-twitch fibres work for hours, so they need a steady supply of oxygen. Myoglobin holds oxygen more tightly than hemoglobin, takes it from the blood and keeps it ready. That is why a chicken's legs are dark and its breast is white.
+Z oxygen-binding protein
+F twitch :: A slow fibre is red with myoglobin and full of mitochondria. A fast one is pale.
+
+@ 17.14.14B Hormones
+1 Indole-3-acetic acid is the main auxin. It loosens cell walls, so the cells of the stem grow longer.
+2 Seeds release auxin, and the fruit around them swells. Growers spray it to get fruit without seeds.
+3 Abscisic acid closes the stomata, when the plant is short of water.
+C Indole-3-acetic acid is the common auxin. Is closing the stomata a matter of growth, or of saving water?
+Y Auxins make cells stretch and fruits grow. Closing the stomata is the job of another hormone, abscisic acid, which a dry plant makes.
+Z indole-3-acetic acid
+F auxinjobs :: Auxin works on growth. Abscisic acid works on the stomata.
+
+@ 15.11.4T Vertebrates
+A amniotic = amniote = amniotic egg = amniota
+- cleidoic = shelled = hard-shelled :: Birds and reptiles have a shell, but most mammals do not. Name the kind of egg after one of its membranes.
+- yolk = yolk sac :: The yolk sac is one of the four membranes. The egg is named after another one, the sac of fluid around the embryo.
+- chorion = chorionic = allantois :: That is another of the four membranes. The egg is named after the one that holds the embryo in fluid.
+- placenta = placental :: Only some mammals have a placenta. The egg of a hen has none.
+C The four are the yolk sac, the allantois, the chorion and one more. That one gives the egg its name.
+Y The embryo floats in its own small pond, inside the amnion. So reptiles, birds and mammals no longer need to lay their eggs in water, as frogs do. That let vertebrates live far from water.
+Z four specialized extra-embryonic membranes
+F amniegg :: Four membranes: the amnion holds the water, the yolk sac the food, the allantois the waste, and the chorion surrounds them all.
+
+@ 15.11.4B Immune system
+X Telling an infected cell to die is the work of cytotoxic T cells, which carry CD8.
+Y Swallowing pathogens is the work of macrophages and neutrophils.
+Z Making antibodies is the work of plasma cells, which come from B cells.
+C CD4-positive lymphocytes are the helper T cells. Do helpers fight, or do they direct?
+Y Helper T cells recognize an antigen that another cell shows them, and then release signals that switch on B cells, cytotoxic T cells and macrophages. HIV destroys them, so all the other cells lose their director.
+Z CD4-positive lymphocytes
+F cd4hub :: The helper T cell gets a message and passes it on to all the others.
+
+@ 14.8.6T Hearing
+A ear = inner ear = the ear = ears
+- cochlea = semicircular canals :: Those are the parts that the question names. Which organ are they in?
+- brain = cerebellum :: The brain reads their signals, but the canals and the cochlea are not in it.
+- eye = eyes :: The eye does have a role in balance, but it has no canals and no cochlea.
+- nose :: The nose smells. The cochlea turns sound into nerve signals.
+C The cochlea hears and the canals sense turning. In what organ do hearing and balance sit side by side?
+Y The inner ear does two jobs. The coiled cochlea picks up sound, and the three semicircular canals pick up turns of the head. That is why an ear infection can make you dizzy.
+Z semicircular canals as well as the cochlea
+F innerear :: One organ, two senses: loops for turning, a coil for hearing.
+
+@ 14.8.6B Digestion
+A bicarbonate = hydrogencarbonate = HCO_{3}^{-} = HCO3- = HCO3 = bicarbonate ion = hydrogen carbonate
+- hydroxide = OH- :: Hydroxide would do it too, but it is far too strong a base for living tissue. The body uses a mild one.
+- carbonate = CO3 2- :: Close, but the pancreas makes the ion that still holds one hydrogen.
+- chloride = Cl- :: Chloride comes with the stomach's acid, and it does not neutralize anything. The pancreas takes chloride in when it sends this ion out.
+- sodium bicarbonate = baking soda :: That is the whole salt. The question asks for the anion in it.
+- phosphate :: Phosphate is a buffer inside cells. The pancreas uses another ion.
+C It is the anion in baking soda.
+Y The pancreas sends out a juice rich in HCO_3^-. It takes up H^+ and gives carbon dioxide and water, which are harmless. The enzymes of the small intestine work best near pH 8, and stomach acid would stop them.
+S $\text{HCO}_3^- + \text{H}^+ \to \text{CO}_2 + \text{H}_2\text{O}$
+Z neutralize stomach acid
+F bicarb :: Acid comes in from the stomach, and the pancreas adds a base.
+
+@ 16.7.11T Operons
+W Cyclic AMP helps when there is no glucose, by way of the protein CAP. But the lac repressor still blocks the gene until something pulls it off.
+X CAP is a protein, not a small molecule, and it cannot move the repressor.
+Z X-gal is cut by the lac enzyme and turns blue, so it shows whether the operon is on. It does not switch it on.
+C LacI makes the repressor that sits on the DNA. What does the cell make from lactose that takes the repressor off?
+Y The lac repressor, made by lacI, blocks the lac promoter. Allolactose, a form of lactose, binds the repressor and changes its shape, so it lets go of the DNA. Then the gene for the green protein is read. In the lab, IPTG does the same job.
+Z induce expression
+F lacgfp :: Allolactose takes the repressor off, and the green protein is made.
+
+@ 16.7.11B Nitrogen cycle
+A nitrate = NO_{3}^{-} = NO3- = NO3 = nitrate ion
+- nitrite = NO2- = NO2 :: Nitrite is the middle step. Other bacteria oxidize it once more.
+- ammonium = NH4+ = NH4 :: Ammonium is where nitrification starts, not where it ends.
+- nitrogen = N2 = nitrogen gas :: Nitrogen gas comes from denitrification, the reverse road. And it is not an ion.
+- nitric oxide = NO = nitrous oxide = N2O :: Those are gases that leak out along the way. They are not ions.
+C Two steps of oxidation. The final ion is the form of nitrogen that most plants take up.
+Y One group of bacteria oxidizes ammonia to nitrite, and another group oxidizes nitrite to nitrate. The oxidation number of the nitrogen climbs from -3 to +3 to +5, as high as it goes.
+S $\text{NH}_3 \to \text{NO}_2^- \to \text{NO}_3^-$
+Z final product
+F nitrify :: Two groups of bacteria, two steps: ammonia, nitrite, nitrate.
+
+@ 16.9.3T The eye
+A cornea
+- lens :: The question already sets the lens aside: it does the fine tuning. Most of the bending happens before the light gets there.
+- retina = fovea :: The retina catches the light. It does not bend it.
+- pupil = iris :: The iris sets how much light comes in. The pupil is a hole and bends nothing.
+- vitreous humor = aqueous humor = vitreous humour = aqueous humour :: The liquids inside the eye bend light a little, but the big jump is where light leaves the air.
+C Light bends most where the change of material is greatest. What is the first thing that it meets as it leaves the air?
+Y The cornea has an index of refraction of about 1.38, and air has 1.00. That jump gives about two thirds of the eye's focusing power. The lens sits between two liquids, so it bends light less. Under water the cornea hardly works, and everything is blurred.
+Z majority of the optical power
+F corneapow :: The cornea does about two thirds of the bending, and the lens the rest.
+
+@ 16.9.3B Photosynthesis
+1 In C_3 plants rubisco takes carbon dioxide straight from the air. The first product has three carbons.
+2 C_4 plants join carbon dioxide to a three-carbon acid. That gives oxaloacetate, which has four carbons.
+3 CAM plants do the same at night, and use the carbon dioxide during the day.
+C Oxaloacetate has four carbon atoms. Which plants make a four-carbon acid first?
+Y C_4 and CAM plants both fix carbon dioxide with PEP carboxylase, which makes oxaloacetate. The acid later releases the carbon dioxide next to rubisco.
+Z utilize oxaloacetate
+F c4cam :: Both make a four-carbon acid first. C_4 uses two kinds of cell, and CAM uses night and day.
+
+@ 12.3.20T Citric acid cycle
+N 0 {0} w: zero = none = no NADH
+- 1 {1} :: The first NADH comes one step later, when isocitrate is oxidized. Here only an OH group moves.
+- 2 {2} :: Citrate and isocitrate have the same formula, so no electrons can have left.
+- 3 {3} :: Three is the total for one whole turn of the cycle. The question asks for a single step.
+- 6 {6} :: That is for both turns, from one glucose. The question asks for a single step.
+C Compare the names. The prefix iso- means the same atoms, arranged another way.
+Y Aconitase moves an OH group from one carbon to its neighbour. Nothing is oxidized, so NAD^+ gets no electrons. The new position matters for the next step, where the OH can be oxidized.
+Z conversion of citrate to isocitrate
+F citiso :: The same atoms: only the OH group has moved. The first NADH comes in the next step.
+
+@ 12.3.20B Hormones
+A abscisic acid = ABA = abscisic
+- auxin = auxins = indoleacetic acid = IAA :: Auxin makes cells stretch. It is a hormone for growth, not for drought.
+- ethylene = ethene :: Ethylene ripens fruit and drops leaves.
+- gibberellin = gibberellins = gibberellic acid :: Gibberellins make stems long and wake up seeds. This hormone does the opposite to seeds: it keeps them asleep.
+- cytokinin = cytokinins :: Cytokinins make cells divide.
+C It is named after abscission, the dropping of leaves, although that turned out not to be its main job.
+Y Dry roots and leaves make abscisic acid. It reaches the guard cells, ions leave them, water follows, and the pore closes. The plant saves water, but takes in less carbon dioxide.
+Z stomatal closure
+F abaclose :: Abscisic acid makes the guard cells lose ions and water, and the pore shuts.
+
+@ 15.14.3T Plant life cycles
+A sporophyte = sporophytes
+- gametophyte = gametophytes :: The gametophyte is the haploid form, the one that makes eggs and sperm.
+- zygote :: The zygote is diploid, but it is only the first cell of this form.
+- spore = spores = sporangium :: Spores are haploid. The diploid plant makes them by meiosis.
+- seed = embryo :: A seed holds a young one of these, but only some plants have seeds.
+C It is named after what it makes. The diploid plant makes spores.
+Y The two forms take turns. The diploid sporophyte makes haploid spores by meiosis. A spore grows into a haploid gametophyte, which makes gametes. A fern or an oak is a sporophyte, and the green carpet of a moss is a gametophyte.
+Z term for the diploid form
+F altgen :: The two forms take turns: sporophyte (2n), spores, gametophyte (n), gametes.
+
+@ 15.14.3B Cell parts
+1 An actin filament is about 7 nanometers thick, and a microtubule about 25.
+2 Microtubules are pipes, built from 13 rows of tubulin around an empty middle.
+3 Actin filaments are built and taken apart all the time. Intermediate filaments, such as keratin, last much longer.
+C Picture a thin thread, a rope and a pipe. Which one is the pipe, and which one is the rope that stays?
+Y The three fibres differ in width and in work. Actin is thin and changes fast, microtubules are hollow tracks for transport, and intermediate filaments are tough ropes that hold the shape of the cell.
+Z true of cytoskeletal fibers
+F cyto3 :: Cut across: a thin thread, a rope and a hollow pipe, at one scale.
+
+@ 17.15.1T Hormones
+A melatonin
+- serotonin :: Close: the pineal gland makes its hormone from serotonin. But serotonin itself is mostly a signal for mood and for the gut.
+- melanin :: Melanin is the dark pigment of the skin. The name is similar because this hormone makes the skin of frogs pale.
+- cortisol :: Cortisol peaks in the morning and wakes you up. It comes from the adrenal glands.
+- adenosine :: Adenosine does make you sleepy, but it builds up in the brain by itself. The pineal gland does not make it.
+C It is sold as a pill against jet lag.
+Y The pineal gland releases melatonin when the eyes report darkness. It tells the body that it is night. Bright light in the evening, from a screen for example, holds it back.
+Z involved in the sleep-wake cycle
+F melatonin24 :: Melatonin rises in the dark and falls with the morning light.
+
+@ 17.15.1B Enzymes
+O the amino acid that could NOT do it :: Its sulfur is tied to a CH_3 group, so it has no hydrogen to give up and cannot attack.
+W Cysteine can do it. Its SH group loses a hydrogen and attacks. Papain, from papaya, works that way.
+Y Serine can do it. Its OH group attacks in trypsin and in chymotrypsin.
+Z Threonine can do it. Its OH group attacks in the proteasome.
+C To attack, a side chain needs an OH or an SH that can lose its hydrogen. Which side chain has neither?
+Y Serine and threonine end in OH, and cysteine in SH. The enzyme takes the hydrogen away, and the oxygen or sulfur that is left attacks the peptide bond. Methionine has a sulfur too, but between two carbons.
+Z nucleophilic amino acid residue
+F nucres :: OH and SH can lose a hydrogen and attack. The sulfur of methionine has none.
+
+@ 16.10.2T Cellular respiration
+A ATP synthase = ATPase = complex V = ATP synthetase = F1F0 ATPase = F0F1 ATP synthase
+- cytochrome c oxidase = complex IV = electron transport chain = NADH dehydrogenase = cytochrome oxidase :: Those pump the protons out and build the gradient. Thermogenin lets them flow back without passing through one particular enzyme.
+- ATP = ADP :: ATP is what the enzyme makes. The question asks for the enzyme.
+- hexokinase = phosphofructokinase :: That belongs to glycolysis, outside the mitochondria. A proton gradient does not drive it.
+- lipase :: A lipase frees the fat that is burned. It does not use the gradient.
+C In most cells the protons flow back through a turning enzyme. What does it make?
+Y Normally the protons can come back only through ATP synthase, and the flow makes ATP. Thermogenin is a second door. The protons go through it, no ATP is made, and all the energy turns into heat. That keeps babies and hibernating bears warm.
+Z uncouples the mitochondrial proton gradient
+F thermogenin :: Two ways back for the protons: one makes ATP, and the other makes heat.
+
+@ 16.10.2B Immune system
+A thymus = thymus gland
+- bone marrow = marrow :: T cells are born in the bone marrow, but they are tested in another organ. B cells are tested in the marrow.
+- spleen :: The spleen is where grown T cells meet antigens from the blood.
+- lymph nodes = lymph node :: Lymph nodes are where grown T cells meet antigens. The testing is over by then.
+- thyroid :: The names are alike, but the thyroid makes hormones for the metabolism.
+C It gives the T cells their T. It lies behind the breastbone, and shrinks as you grow up.
+Y In the thymus, young T cells are shown the body's own proteins. Those that bind them strongly are told to die, or they would attack the body later. Only a few in a hundred pass.
+Z T cells undergo a process of central tolerance
+F thymus :: T cells that attack the body's own proteins are removed in the thymus.
+
+@ 17.5.9T DNA cloning
+O the reagent that is NOT needed :: They cut DNA at set places. A polymerase chain reaction copies DNA and cuts nothing.
+W Needed. The polymerase builds the new strands.
+Y Needed. Nucleotides are the building blocks of the new strands.
+Z Needed. A primer marks the start, because a polymerase can only add to a strand that is already there.
+C A polymerase chain reaction copies DNA. Which of these cuts it?
+Y Each cycle has three steps. Heat splits the strands, primers bind to their ends, and a polymerase that stands heat fills in the rest from nucleotides. Restriction enzymes are used in cloning, before or after.
+Z polymerase chain reaction
+F pcr :: Each cycle doubles the DNA: split, bind the primers, copy.
+
+@ 17.5.9B Heart valves
+W An irregular rhythm changes when the beats come. A murmur is an extra sound within a beat.
+X Atria that do not contract fully push less blood along, but the flow stays smooth.
+Y Weak ventricles pump less blood. That does not make the blood swirl.
+C A murmur is a rushing noise. What makes a stream noisy: a slow flow, or one that is forced back through a gap?
+Y Smooth flow is silent, and turbulent flow makes noise. When a valve does not close, blood shoots back through the narrow gap and swirls. The doctor hears a whoosh between the usual two sounds.
+Z heart murmur
+F murmur :: A valve that leaks lets blood shoot back, and the swirling makes the sound.
+
+@ 17.1.7T Evolution
+X Paralogous means copies inside one species, made when a gene was doubled. The question is about different species.
+Y Synonymous is used for a change in the DNA that leaves the protein the same.
+Z Viviparous means giving birth to live young.
+C The names differ in one part: ortho- means true and para- means beside. Which one is for a trait passed down from an ancestor to two species?
+Y Orthologous genes or features came from one common ancestor and parted when the species did, such as the hemoglobin of a human and of a mouse. Paralogous ones came from a doubling in one line, such as our two globin chains.
+Z inherited from a common ancestor
+F ortho :: Split by a new species: orthologous. Split by a doubled gene: paralogous.
+
+@ 17.1.7B Body temperature
+W A mouse keeps its own temperature. In cooler air it has to burn more, so its line goes down as the air warms up.
+X An elephant keeps its own temperature, and its big body loses heat slowly. Its line is almost flat here.
+Z A human keeps the same temperature inside. In warmer air we need less heat, not more.
+C Whose body warms up along with the air, so that all its reactions speed up?
+Y The body of an iguana is as warm as its surroundings. Between 10 and 20 degrees its reactions run two to three times faster, so its metabolic rate rises. Mammals and birds do the reverse: the colder the air, the more they burn.
+Z largest positive slope
+F metabtemp :: In warmer air the iguana's rate goes up, and the mouse's goes down.
+
+@ 13.5.2T Bacteria
+A Gram = Gram stain = Gram staining = Gram's stain = Hans Christian Gram
+- acid-fast = acid fast = Ziehl-Neelsen :: That one uses a red dye and finds the bacteria of tuberculosis.
+- iodine = Lugol's :: Iodine is used in the second step, to fix the violet dye. The stain has the name of a Danish doctor.
+- crystal violet = safranin :: That is a dye in it. What is the whole method called?
+- giemsa :: Giemsa is used for blood cells and for the parasite of malaria.
+C It has the name of a Danish doctor, which is also a unit of mass.
+Y Crystal violet stays in a thick wall of peptidoglycan and is washed out of a thin one. So Gram-positive bacteria stay purple, and Gram-negative ones are coloured pink afterwards. The result helps a doctor choose an antibiotic.
+Z crystal violet dye
+F gramstain :: A thick wall keeps the violet dye. A thin wall lets it go and is stained pink.
+
+@ 13.5.2B Genetics
+A transposons = transposon = transposable elements = transposable element = jumping genes = jumping gene = TEs
+- plasmids = plasmid :: A plasmid is a small ring of DNA beside the chromosome. It can move to another cell, but this question is about moving within a genome.
+- introns = intron :: Introns are cut out of the RNA. They stay where they are in the DNA.
+- viruses = bacteriophages = prophage :: A virus travels from cell to cell. These elements hop from place to place inside one genome.
+~ retrotransposons = retrotransposon :: That is one large kind of them, the kind that moves by way of RNA. The question asks for all of them.
+C Barbara McClintock found them in the coloured kernels of corn. Their nickname is about jumping.
+Y Some of them cut themselves out and paste themselves in elsewhere, and others leave a copy behind. When one lands in a gene for colour, the kernel turns pale. About 45% of the human genome comes from them.
+Z mobile genetic elements
+F jumping :: An element leaves one place in the genome and lands in another, here inside a gene.
+
+@ 12.10.9T Plant tissues
+W Springwood is the pale part of a growth ring, with wide cells, made in spring.
+X Sapwood is the outer wood, and it still carries the sap.
+Y Summer wood is the dark, dense part of a growth ring.
+C The old wood lies in the middle of the trunk. Is that where the living sap flows, or where the core is?
+Y Only the outer rings carry water. The older xylem in the middle is plugged with resins and tannins, which make it darker and keep out rot. It no longer carries water, but it still holds the tree up.
+Z older, nonfunctioning xylem
+F heartwood :: Sapwood carries water. The old xylem inside is heartwood.
+
+@ 12.10.9B Plant water loss
+O the statement that is NOT correct :: Not correct, so this is the one. Oxygen passes through the pores as well, and so does water vapor.
+W Correct, so this is not the one. Most of them are on leaves, and green stems have some.
+Y Correct, so this is not the one. CAM plants open them at night, when less water is lost.
+Z Correct, so this is not the one. The two guard cells swell to open the pore.
+C A stoma is only a hole. Can a hole let one gas through and stop another?
+Y An open stoma lets every gas through. Carbon dioxide comes in, and the oxygen from photosynthesis goes out by the same pore. Most of the plant's water leaves there too.
+Z stomata in plants
+F stomagas :: Three gases use one pore: carbon dioxide in, oxygen and water vapor out.
+
+@ 17.14.2T Hormones
+A oxytocin
+- prolactin :: Prolactin makes the milk. Another hormone squeezes it out.
+- estrogen = progesterone = oestrogen :: Those prepare the body for the birth. They do not make the uterus contract.
+- relaxin :: Relaxin loosens the joints of the pelvis.
+- vasopressin = ADH = antidiuretic hormone :: That comes from the same gland and looks almost the same, but it saves water in the kidneys.
+~ pitocin :: That is the brand name of this hormone as a drug. Give the name of the hormone itself.
+C It is made in the hypothalamus and released by the posterior pituitary, and it is also called the bonding hormone.
+Y The baby pushes on the cervix, nerves report it, and the pituitary releases oxytocin. The uterus contracts harder, and the baby pushes more. It is a positive feedback that ends with the birth. A nursing baby sets off the same hormone.
+Z contraction of the uterus in labor
+F labor :: Each push brings more oxytocin, and more oxytocin brings a stronger push.
+
+@ 17.14.2B Glycolysis
+W The step before is the isomerization: it moves the phosphate from carbon 3 to carbon 2.
+X NADH is made four steps earlier, when glyceraldehyde 3-phosphate is oxidized.
+Y A carbon-carbon bond is cut once, when the six-carbon sugar is split in two. Here three carbons go in and three come out.
+C Enolase takes out a molecule of water. Which atom does the OH group hold on to?
+Y 2PG loses an OH from one carbon and an H from its neighbour, together a molecule of water. So a carbon-oxygen bond breaks, and a double bond forms. PEP is left with a phosphate that it gives up very easily, and the next step makes ATP.
+S $\text{2PG} \to \text{PEP} + \text{H}_2\text{O}$
+Z conversion of 2PG to PEP
+F enolase :: Water leaves: the OH comes off one carbon and the H off the next.
+
+@ 16.6.6T Kidney
+A loop of Henle = Henle's loop = nephron loop = Henle loop = Henle = loops of Henle
+- proximal tubule = proximal convoluted tubule = distal tubule = distal convoluted tubule :: The coiled tubules lie in the cortex in both kinds. Which part dips down into the medulla?
+- collecting duct :: The collecting duct runs through the medulla in both kinds, and many nephrons share it.
+- glomerulus = Bowman's capsule :: That is the filter at the start. It has a place, but not much of a length.
+- vasa recta :: Those are the blood vessels beside it, not a part of the nephron.
+C Which part of the nephron is shaped like a hairpin and goes down into the medulla and back?
+Y Cortical nephrons have a short loop that hardly leaves the cortex. Juxtamedullary ones have a long loop that reaches deep into the salty medulla. The longer it is, the more water can be saved. A desert mouse has very long ones.
+Z length of what segment
+F henle :: The same parts, but one loop is short and the other goes deep into the medulla.
+
+@ 16.6.6B Bacteria
+1 Most bacteria have a ring of DNA with no ends.
+2 Most have one, but not all. The cholera bacterium has two different chromosomes.
+3 Telomeres protect the ends of a chromosome, and a ring has no ends.
+C If the DNA is a ring, does it have ends to protect? And be careful with the word "only".
+Y A bacterial chromosome is typically one closed ring. So it needs no telomeres, the caps on the ends of our own chromosomes. "Only one" is too strong: some bacteria have two or three.
+Z bacterial chromosomes
+F ringdna :: A ring has no ends. A straight chromosome needs telomeres.
+
+@ 17.10.12T Ecology
+X Cyanobacteria make their own food with light. They are producers.
+Y A predatory fish eats other animals, so it is a secondary consumer or higher.
+Z An animal that eats dead remains is a detritivore.
+C A primary consumer eats the producers. Which of these grazes on algae?
+Y In a lake, algae and cyanobacteria are the producers. Zooplankton, such as water fleas, graze on them, small fish eat the zooplankton, and big fish eat the small ones.
+Z primary consumer
+F lakechain :: Producers are eaten by primary consumers, and those by secondary consumers.
+
+@ 17.10.12B Fishes
+A swim bladder = gas bladder = air bladder = fish maw = swimbladder
+~ bladder = air sac = gas sac :: That is a part of its name. In a round, give the full one: swim bladder.
+- gills = gill :: Gills take in oxygen. They are not filled with gas, and they do not change how a fish floats.
+- liver :: Sharks float with the help of a large, oily liver. Bony fish have an organ filled with gas.
+- lung = lungs :: The question sets lungs aside. This organ came from the same pouch of the gut.
+- lateral line :: The lateral line feels movements of the water.
+C It fills with gas and is named after what it is for, or after what is in it.
+Y By adding gas to the swim bladder or taking it away, a fish matches the density of the water and hovers without swimming. It is homologous to our lungs: both grew from a pouch of the throat in early bony fish.
+Z adjustment of buoyancy
+F swimblad :: More gas and the fish rises, less gas and it sinks.
+
+@ 16.1.4T Vitamins
+A K = vitamin K = phylloquinone = menaquinone = phytomenadione = K1 = K2
+- C = vitamin C = ascorbic acid :: Vitamin C is needed for collagen. Without it the gums bleed, but the blood still clots.
+- B12 = vitamin B12 = cobalamin = B = folate :: That is needed to make red blood cells, not to make them clot.
+- D = vitamin D :: Vitamin D is for taking up calcium. Calcium does help in clotting, but the factors need another vitamin.
+- E = vitamin E = tocopherol :: Vitamin E protects membranes. In large doses it even works against clotting.
+- A = vitamin A = retinol :: Vitamin A is for sight and for the skin.
+C Its letter comes from Koagulation, the Danish and German word for clotting.
+Y The liver needs this vitamin to finish several clotting factors: it adds an extra acid group that lets them hold calcium. Newborn babies have little of it, so they get an injection. The drug warfarin blocks it.
+Z synthesis of several blood clotting factors
+F vitk :: Vitamin K helps to add an acid group to the clotting factors, so that they can hold calcium.
+
+@ 16.1.4B Viruses
+W Turning RNA into mRNA first is what a negative-sense virus must do, such as influenza.
+Y Reverse transcriptase belongs to retroviruses, such as HIV.
+Z No virus makes ribosomes. All of them use the ribosomes of the cell.
+C Positive-sense means that the RNA already reads like an mRNA. What can a ribosome do with it at once?
+Y The RNA of a coronavirus is already a message. As soon as it is inside, the cell's ribosomes read it and make the virus's own polymerase. That one then copies the RNA. The mRNA vaccines use the same idea with a single gene.
+Z positive-sense single-stranded RNA
+F plussense :: A plus-strand can be read at once. A minus-strand has to be copied first.
+
+@ 16.5.7T Blood
+A spleen
+- liver :: The liver does break down some red cells, but it is mainly a chemical factory. The question asks for the organ whose main work is filtering the blood cells.
+- kidney = kidneys :: The kidneys filter the liquid of the blood. Whole cells stay in the blood.
+- bone marrow = marrow :: The marrow makes red blood cells. The question asks where the old ones go.
+- lymph nodes = lymph node :: Lymph nodes filter the lymph. Red blood cells are not in it.
+- thymus :: The thymus trains the T cells.
+C It lies on the left, behind the stomach. You can live without it, but you catch infections more easily.
+Y Red blood cells last about 120 days and get stiff. In the spleen they have to squeeze through narrow slits, and the stiff ones get stuck and are eaten by macrophages. White cells there also check the blood for germs.
+Z removing old red blood cells
+F spleen :: Young cells bend and slip through the slits. Old ones are stiff and get caught.
+
+@ 16.5.7B Membrane proteins
+1 Cortisol is a steroid, so it dissolves in the membrane and goes through by itself. That is simple diffusion.
+2 A pump that spends ATP and works against the gradient is active transport.
+3 Water goes through a channel protein, down its own gradient, and no energy is spent. That is facilitated diffusion.
+C Facilitated means helped. The help is a protein, and no energy is spent.
+Y In facilitated diffusion a protein opens a way through the membrane, and the molecules go from high to low concentration by themselves. Simple diffusion needs no protein, and active transport needs energy.
+Z facilitated diffusion
+F transport3 :: Straight through, pumped with ATP, or helped by a channel.

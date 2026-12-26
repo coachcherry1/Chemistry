@@ -1,16 +1,16 @@
 # Science Bowl Practice (high school, SCORM 1.2)
 
 Toss-ups and bonuses for the National Science Bowl's six categories, read aloud, with feedback on wrong answers: what the answer the
-student gave really is, a clue, a second try, and why the right answer is right. 1,200 questions, 200 in each category, from the U.S.
+student gave really is, a clue, a second try, and why the right answer is right. 1,500 questions, 250 in each category, from the U.S.
 Department of Energy's sample questions of 2018 to 2022 (public domain); the feedback and the pictures were written for this activity.
 60 ideas are a **family**: a missed question on one of them comes back as a different question on the same idea (180 variations, 3 in each family).
 
 **Web version (GitHub Pages):**
 https://coachcherry1.github.io/Chemistry/science-bowl/high-school/science-bowl-practice-scorm/src/index.html
 
-**Schoology:** upload `dist/science-bowl-practice-v11.zip` as a SCORM package. It is marked completed after the first full set and reports the
-best set's first-try percent (0 to 100, no mastery score). Students can come back for as many sets as they like; 1,200 questions are 120 sets of 10.
-A package already posted can be replaced by this one: the saves of v1 to v10 still open. The buzzer report starts fresh with v7, because earlier versions kept toss-up and bonus times together.
+**Schoology:** upload `dist/science-bowl-practice-v12.zip` as a SCORM package. It is marked completed after the first full set and reports the
+best set's first-try percent (0 to 100, no mastery score). Students can come back for as many sets as they like; 1,500 questions are 150 sets of 10.
+A package already posted can be replaced by this one: the saves of v1 to v11 still open. The buzzer report starts fresh with v7, because earlier versions kept toss-up and bonus times together.
 
 **Check the voice first.** The reading uses the voice built into the browser, so nothing is sent anywhere. It has not been heard on a
 school Chromebook inside Schoology yet: play one question there before assigning it. With no voice the words appear at reading pace
@@ -60,12 +60,12 @@ A missed question comes back four questions later (not counted), in the next set
 question longer, and when more wait than half a set holds, the rest come in the set after. The results name the number and the category, and the validator proves the promise for 1 to 20 misses.
 
 - **As a different question, where the idea has a family.** Three variations each: one later in the set, another in the next set, a third three sets after that, in an order drawn for each student. Variations written for this activity are
-  marked **Variation**. The 60 families hold 143 of the 1,200 questions, and 2 of every 5 new pairs come from them, so in a student's first sets about 1 in 5 returns is in new words; the others come back in their own.
+  marked **Variation**. The 60 families hold 143 of the 1,500 questions, and 2 of every 5 new pairs come from them. So in a student's first ten sets of a category about 1 in 5 returns is in new words, and later fewer, as the families are used up; the others come back in their own.
 - **Remembered is not learned.** A question that comes back in its own words and is answered right before the deciding words are read does not count as learned: the page says so, and it comes back again.
 
-**New questions are drawn at random from the whole category:** 100 toss-up and bonus pairs, 2 of every 5 from the families. Nothing that was answered comes again as new until the category is used up, a set that was left
-early included: its open bonus is asked later on its own. Near twins (27 pairs of questions that are nearly the same, most of them mathematics with other numbers) are kept apart for as long as the category has anything
-else. Without a save (another browser, a private tab, a newly posted package) a student starts fresh, and about 3 in 10 fresh starts in one category share a pair with the one before. The whole save takes at most about 3,400 of Schoology's 4,096 characters, even with every question waiting for review.
+**New questions are drawn at random from the whole category:** 125 toss-up and bonus pairs, 2 of every 5 from the families. Nothing that was answered comes again as new until the category is used up, a set that was left
+early included: its open bonus is asked later on its own. Near twins (36 pairs of questions that are nearly the same, most of them mathematics with other numbers) are kept apart for as long as the category has anything
+else. Without a save (another browser, a private tab, a newly posted package) a student starts fresh, and about 3 in 10 fresh starts in one category share a pair with the one before. The whole save takes at most about 3,700 of Schoology's 4,096 characters, even with every question waiting for review.
 
 Schoology records one interaction per counted question: its number (SB-17-1-1T-set3), what the student answered, the official answer, right or wrong.
 

@@ -2272,3 +2272,597 @@ Y The square of 1 + i is 2i. The eighth power of 2i is 2 to the eighth times i t
 S $(1 + i)^{16} = (2i)^8 = 2^8 i^8 = 256$
 Z sixteenth power of
 F spiral45 :: Each power turns by 45 degrees and grows by the square root of 2.
+
+@ 17.9.14T Lines
+E y = -2x
+- 2x :: Check the sign. From the origin the line goes left and up, so it falls from left to right.
+- -x/2 = x/2 :: Upside down. The slope is the change in y over the change in x.
+- -2x+6 = -2x+12 :: The line passes through the origin, so it crosses the y-axis at zero.
+- -3x+6 = -3x :: The slope is 6 divided by -3.
+C The line passes through the origin, so the slope is just y over x at the other point.
+Y The slope is 6 over -3, which is -2. The line crosses the y-axis at the origin, so there is nothing to add.
+S $m = \frac{6 - 0}{-3 - 0} = -2$
+Z passes through the origin and the point
+F lineorigin :: Three to the left and six up: the slope is -2.
+
+@ 17.9.14B Rational functions
+W The function is a line with one point missing. The height of that point is missing from the range.
+Y Three is the x-value that is not allowed. That is about the domain. Which height goes with it?
+Z Four is where the line crosses the x-axis. The function has the value zero there.
+C Factor the top and cancel. A straight line is left, with one hole in it. How high is the hole?
+Y The top is (x - 3)(x - 4), so the function is x - 4 everywhere but at x = 3. The line would have the value -1 there, and no other x gives -1. So the range leaves out -1.
+S $\frac{(x - 3)(x - 4)}{x - 3} = x - 4, \quad x \neq 3$
+Z range of the function
+F holeline :: A straight line with a hole at x = 3, at the height -1.
+
+@ 14.10.13T Triangles
+N 9 {13-5+1} u: integers = integer
+- 10 {13-4+1} :: Four does not work: 4 + 5 is just 9, and the triangle would be flat.
+- 11 {14-4+1} :: The ends do not work. With 4 or 14 the triangle would be flat.
+- 13 {13} :: That is the longest possible side. Count all the lengths, from the shortest on.
+- 8 {13-5} :: Counting from 5 to 13, include both ends.
+C The third side is longer than the difference and shorter than the sum. Then count the whole numbers.
+Y The third side has to be more than 9 - 5 = 4 and less than 9 + 5 = 14. So it is one of 5, 6, 7 and so on up to 13. That is nine integers.
+S $9 - 5 < x < 9 + 5$
+Z different integers could be the length
+F hinge59 :: Open and close the hinge: the third side goes from 4 to 14, but never reaches either.
+
+@ 14.10.13B Algebra
+N 4.5 {(75-6*11)/(8-6)} also: 4 1/2 = 9/2 u: pounds = pound = lb = lbs
+- 6.5 {11-4.5} :: That is the weight of the almonds. The question asks for the cashews.
+- 9 {75-66} :: That is the extra cost in dollars. Each pound of cashews costs only 2 dollars extra.
+- 5.5 {11/2} :: Half and half would cost 77 dollars.
+C Suppose that all 11 pounds were almonds. What would they cost? Each pound of cashews adds 2 dollars.
+Y Eleven pounds of almonds cost 66 dollars. She paid 9 dollars more, and each pound of cashews adds 2 dollars. So there are 4.5 pounds of cashews.
+S $8c + 6(11 - c) = 75, \quad 2c = 9$
+Z How many of these 11 pounds are cashews
+F nutmix :: All almonds would cost 66 dollars. The 9 dollars extra pay for 4.5 pounds of cashews.
+
+@ 15.1.20T Polynomials
+E 6x^2+5x-6
+- 6x^2-5x-6 :: Check the middle: +9x and -4x make +5x.
+- 6x^2-6 :: You multiplied only the first terms and the last terms. There are two more products.
+- 6x^2+13x-6 :: Check the sign: 2x times -2 is -4x.
+- 6x^2+5x+6 :: Check the last product: 3 times -2 is negative.
+- 5x+1 :: That is the sum. The question asks for the product.
+C Four products: first, outer, inner, last. The two in the middle are added.
+Y Each term of the first bracket multiplies each term of the second: 6x^2, -4x, +9x and -6. The two in the middle make 5x.
+S $(2x + 3)(3x - 2) = 6x^2 - 4x + 9x - 6$
+Z product of the two binomials
+F foilbox :: Four products in a box. The two with x are added.
+
+@ 15.1.20B Circles
+1 Opposite angles of a parallelogram are equal. They add up to 180 only if both are right angles, and then it is a rectangle.
+2 All four angles are 90 degrees, so opposite ones always add up to 180. The centre of the circle is where the diagonals cross.
+3 A rhombus works only when it is a square. A thin one has two sharp corners that lie farther out.
+4 A kite works only when the two equal angles are 90 degrees.
+C A quadrilateral fits in a circle when its opposite angles add up to 180 degrees. Which of these always has that?
+Y In a circle, two opposite angles look at two arcs that together make the whole circle, so they add up to 180 degrees. Only the rectangle has that in every case.
+Z can always be inscribed in a circle
+F inscribe4 :: Only the rectangle has all four corners on one circle every time.
+
+@ 14.13.8T Integrals
+N 10 {26-4*(6-2)}
+- 22 {26-4} :: The 4 is taken off along the whole width from 2 to 6, not only once.
+- 42 {26+4*4} :: Check the sign. The graph moves down by 4, so the area gets smaller.
+- 2 {26-4*6} :: The width goes from 2 to 6, so it is 4, not 6.
+- 16 {4*4} :: That is the piece that is taken away. Subtract it from 26.
+C Lowering the graph by 4 takes away a rectangle. How wide is it, and how high?
+Y The integral of a difference is the difference of the integrals. The integral of 4 from 2 to 6 is a rectangle, 4 high and 4 wide, with an area of 16.
+S $\int_2^6 (f(x) - 4)\,dx = 26 - 4(6 - 2) = 10$
+Z f of x minus 4 dx
+F stripoff :: Lowering the graph by 4 takes a 4 by 4 square off the area.
+
+@ 14.13.8B Averages
+N 23 {Math.sqrt(6*85)} round
+- 45.5 {(6+85)/2} also: 46 = 45 :: That is the ordinary average. For the geometric mean, multiply the two and take a square root.
+- 510 {6*85} :: Now take the square root.
+- 255 {6*85/2} :: Take the square root of the product. Do not halve it.
+- 11.2 {2/(1/6+1/85)} round :: That is the harmonic mean.
+C Multiply the two numbers and take the square root. What is near 22.5 squared?
+Y The product is 510. 22 squared is 484 and 23 squared is 529, and 22.5 squared is 506.25, just under 510. So the root is a little above 22.5, and it rounds to 23. A square with that side has the same area as a 6 by 85 rectangle.
+S $\sqrt{6 \times 85} = \sqrt{510} \approx 22.6$
+Z geometric mean
+F geomsq :: The square with the same area as the rectangle has the geometric mean as its side.
+
+@ 12.1.10T Rational functions
+A none = no zeroes = no zeros = there are none = there are no zeroes = there are no zeros = it has none = no solution = no solutions = does not exist = no real zeroes = no real zeros = never
+- 1 and 5 = 1, 5 = 5 and 1 = 5, 1 = 1 5 = 1 = 5 = x = 1 and x = 5 :: There the bottom is zero, so the function has no value at all. A fraction is zero only when its top is zero.
+- 6 = 0 = 6/5 :: Put it into the function. A fraction is zero only when its top is zero.
+- infinity :: Far out the function comes close to zero, but it never gets there.
+C A fraction is zero only when its top is zero. What is the top here?
+Y The top is 6, and it is never zero. At x = 1 and x = 5 the bottom is zero, and the graph has vertical asymptotes there. Far out it comes close to the x-axis, but it never touches it.
+S $f(x) = \frac{6}{(x - 1)(x - 5)}$
+Z Find the zeroes
+F nozero :: The graph has two vertical asymptotes, and it never touches the x-axis.
+
+@ 12.1.10B Derivatives
+E 3e
+- 2e :: That is the first part of the product rule only. Add x^2 times e^x.
+- e :: That is the value of the function. The question asks for its derivative.
+- 4e :: Check the parts: 2x is 2 and x^2 is 1, at x = 1.
+- 3 = 3e^2 :: At x = 1, e to the x is e, just once.
+C Use the product rule. The derivative of e^x is e^x.
+Y The product rule gives 2x times e^x plus x^2 times e^x. At x = 1 that is 2e plus e.
+S $f'(x) = 2xe^x + x^2 e^x, \quad f'(1) = 2e + e = 3e$
+Z derivative of the function
+F tangent3e :: At x = 1 the tangent climbs 3e, about 8.2, for each step to the right.
+
+@ 15.4.3T Limits
+N -12 {8-4*5}
+- 20 {(8-4)*5} :: Multiply first, and then subtract: f minus the product of g and h.
+- 12 {4*5-8} :: The other way around: f comes first, and the product is taken away from it.
+- 28 {8+4*5} :: Subtract the product. Do not add it.
+- -1 {8-4-5} :: The function g is multiplied by h. It is not added.
+C The limit of a sum or a product is the sum or the product of the limits. Mind the order: products come first.
+Y When all three limits exist, you can put them in: 8 minus 4 times 5. That is 8 minus 20.
+S $\lim_{x \to 2}\left(f(x) - g(x)h(x)\right) = 8 - (4)(5) = -12$
+Z f minus g times h
+F threelims :: Each graph heads for its own height. Then do the arithmetic with the heights.
+
+@ 15.4.3B Complex numbers
+E 4-4i
+- 4+4i :: Check i^3. It is -i, so the third term is -7i.
+- 14-4i = -4i+14 :: Check i^2. It is -1, so the second term is -5.
+- 4+10i :: Check i^3. It is -i, so the third term is -7i.
+- -4-4i :: Check i^4. It is 1, so the last term is +9.
+- -14-4i :: Check i^4. It is 1, so the last term is +9.
+C The powers of i go around in a circle: i, -1, -i, 1.
+Y The second term is -5, the third is -7i and the fourth is 9. The real parts make 4, and the imaginary parts make -4i.
+S $3i + 5(-1) + 7(-i) + 9(1) = 4 - 4i$
+Z involving the complex number i
+F ipowsum :: Each factor of i is a quarter turn: i, -1, -i, 1.
+
+@ 13.5.8T Polygons
+N 17 {14+3} u: sides = side
+- 14 {14} :: A vertex sends no diagonal to itself or to its two neighbours. Add those three.
+- 16 {14+2} :: Add the vertex itself as well as its two neighbours.
+- 15 {14+1} :: The two neighbours are left out as well as the vertex itself.
+- 7 {7} :: Fourteen is the total for a polygon with seven sides. The question is about the diagonals from one vertex.
+C From one corner, draw a line to every other corner. Which three corners do not give a diagonal?
+Y Of all n corners, three do not count: the corner itself, and its two neighbours, which are joined to it by sides. So n - 3 is 14.
+S $n - 3 = 14, \quad n = 17$
+Z contain the same vertex
+F fan17 :: From one corner, 14 diagonals. The corner itself and its two neighbours make 17.
+
+@ 13.5.8B Series
+N 10 {40/5/(1-1/5)}
+- 50 {40/(1-1/5)} :: That is the sum from n = 0. Here the first term is 40 over 5.
+- 8 {40/5} :: That is only the first term. Add the others: 1.6, 0.32 and so on.
+- 40 {40} :: The first term is 40 over 5, and the others are smaller still.
+- 32 {40*(1-1/5)} :: Divide by 1 minus the ratio. Do not multiply.
+C It is a geometric series. What is the first term, and what is each term multiplied by?
+Y The first term is 8, and each term is one fifth of the one before. The sum is the first term over one minus the ratio, 8 over 4/5.
+S $\frac{8}{1 - \frac{1}{5}} = \frac{8}{4/5} = 10$
+Z from n = 1 to infinity
+F geo40 :: 8, then 1.6, then 0.32: the steps come closer and closer to 10.
+
+@ 12.13.8T Functions
+A second = 2 = 2nd = II = second quadrant = quadrant 2 = quadrant II = two = the second quadrant = quadrant two = Q2 = QII
+- first = 1 = 1st = I = first quadrant = quadrant 1 = one = quadrant I = quadrant one :: The x-values do not change, and they are negative. So the graph stays on the left.
+- third = 3 = 3rd = III = third quadrant = quadrant 3 = three = quadrant III = quadrant three :: Check the sum: f plus -2f is -f. That turns the sign of every height.
+- fourth = 4 = 4th = IV = fourth quadrant = quadrant 4 = four = quadrant IV = quadrant four :: The x-values do not change, and they are negative. So the graph stays on the left.
+C Add them first: f plus -2f is what? In the third quadrant, both x and f(x) are negative.
+Y The sum is -f(x). The heights were negative, so now they are positive, and x is still negative. Left and up is the second quadrant.
+S $f(x) + (-2f(x)) = -f(x)$
+Z lies in the third quadrant
+F flipup :: The sum is the graph of f turned over the x-axis.
+
+@ 12.13.8B Complex numbers
+MO 6 {Math.sqrt(2)*3*Math.sqrt(2)} ; 92 {57+35} u: degrees = degree = ° vars: value angle
+- 1995 {57*35} :: The angles are added. Only the absolute values are multiplied.
+- 22 {57-35} :: Subtracting the angles is for division. For a product, add them.
+- 4√2 {4*Math.sqrt(2)} :: That is the sum of the absolute values. For a product, multiply them.
+- 3√2 {3*Math.sqrt(2)} :: That is one of the two. Multiply the absolute values.
+C To multiply complex numbers, multiply the lengths and add the angles.
+Y The square root of 2 times 3 times the square root of 2 is 3 times 2, or 6. The angles add up to 92 degrees. Multiplying by a complex number stretches and turns.
+S $|zw| = \sqrt{2} \cdot 3\sqrt{2} = 6, \quad 57^\circ + 35^\circ = 92^\circ$
+Z angle degree measure of their product
+F zproduct :: The lengths multiply, and the angles add.
+
+@ 17.14.6T Prime numbers
+N √5 {Math.sqrt((3-2)**2+(7-5)**2)}
+- √2 {Math.SQRT2} :: That needs two pairs of primes that differ by 1. Only 2 and 3 do.
+- 1 {1} :: A distance of 1 needs one coordinate to be the same. All four primes are different.
+- 2√2 {Math.sqrt(8)} :: Use 2 and 3 for one of the coordinates. They differ by 1 only.
+- 5 {1+4} :: That is the distance squared. Take the square root.
+- 3 {1+2} :: The differences are 1 and 2. Square them, add, and take the square root.
+C How close can two different primes be? How many pairs differ by only 1?
+Y Only 2 and 3 differ by 1, because every other prime is odd. The next best difference is 2, for example 5 and 7. So the points could be (2, 5) and (3, 7).
+S $\sqrt{(3 - 2)^2 + (7 - 5)^2} = \sqrt{5}$
+Z 4 different prime numbers
+F primepts :: One step across, from 2 to 3, and two steps up, from 5 to 7.
+
+@ 17.14.6B Sequences
+N 5910 {60*(10+10+59*3)/2}
+- 6000 {60*(10+10+60*3)/2} :: From the first term to the 60th there are 59 steps, not 60.
+- 11820 {60*(10+10+59*3)} :: You left out the one-half. Pair the first term with the last: 30 pairs.
+- 187 {10+59*3} :: That is the 60th term. Now add up all of them.
+- 5310 {60*59*3/2} :: You left out the 10 that every term has.
+C Find the 60th term. Then pair the first with the last. How many pairs are there?
+Y The terms go up by 3, so the 60th is 10 plus 59 times 3, which is 187. The first and the last make 197, and so does every other pair. Thirty pairs give 5,910.
+S $S = \frac{60}{2}(10 + 187) = 5910$
+Z sum of the first 60 terms
+F pair60 :: The first and the last make 197, and so does every pair inside.
+
+@ 13.16.14T Triangles
+N 2√5 {Math.sqrt(4*5)} also: √20
+- 4.5 {(5+4)/2} :: That is half of the hypotenuse. The altitude is the geometric mean of the two pieces.
+- 20 {5*4} :: That is the altitude squared. Take the square root.
+- 6 {Math.sqrt(4*9)} :: That is the shorter leg, the root of 4 times 9.
+- 3√5 {Math.sqrt(5*9)} :: That is the longer leg, the root of 5 times 9.
+- 3 {Math.sqrt(25-16)} :: The two pieces lie on one line. They are not the sides of a right triangle.
+C The altitude cuts the triangle into two smaller ones with the same shape. Compare their legs.
+Y In the similar triangles, 5 is to the altitude as the altitude is to 4. So the altitude squared is 20.
+S $\frac{5}{h} = \frac{h}{4}, \quad h = \sqrt{20} = 2\sqrt{5}$
+Z altitude to the hypotenuse
+F altsim :: Two similar triangles: 5 is to h as h is to 4.
+
+@ 13.16.14B Statistics
+N 2√6 {Math.sqrt((16+16+0+64)/4)} also: √24
+- 24 {(16+16+0+64)/4} :: That is the variance. Take the square root.
+- 4√2 {Math.sqrt((16+16+0+64)/3)} :: Dividing by 3 is for a sample. Here the four numbers are the whole list.
+- 9 {(5+5+9+17)/4} :: That is the mean. Now find how far the numbers lie from it.
+- 4 {(4+4+0+8)/4} :: That is the average distance from the mean. Square the distances first.
+- 12 {17-5} :: That is the range.
+C Find the mean. Then average the squares of the distances from it, and take the square root.
+Y The mean is 9. The distances are 4, 4, 0 and 8, and their squares are 16, 16, 0 and 64. Those average 24, and the square root is 2 times the root of 6, about 4.9.
+S $\sigma = \sqrt{\frac{16 + 16 + 0 + 64}{4}} = \sqrt{24} = 2\sqrt{6}$
+Z standard deviation
+F devsq :: The squares of the distances from the mean average 24.
+
+@ 16.1.14T Quadratics
+N 113 {7**2-4*8*-2}
+- -15 {49-64} :: Check the sign: minus 4 times 8 times -2 is positive.
+- 64 {4*8*2} :: Add the 49, which is the middle coefficient squared.
+- √113 {Math.sqrt(113)} :: The discriminant is what stands under the root. Leave the root out.
+- 57 {49+8} :: The formula is b^2 - 4ac. You left out part of the 4ac.
+C It is the part under the root in the quadratic formula. Mind the sign of the last coefficient.
+Y The discriminant is b^2 - 4ac, with a = 8, b = 7 and c = -2. It is positive, so the parabola crosses the x-axis twice. It is not a perfect square, so the roots are irrational.
+S $b^2 - 4ac = 49 - 4(8)(-2) = 49 + 64 = 113$
+Z discriminant
+F discrim113 :: A positive discriminant: the parabola crosses the x-axis twice.
+
+@ 16.1.14B Algebra
+N 58 {(124/4+2-4)*2}
+- 33 {124/4+2} :: That is the number that he was given. Now do what the teacher asked.
+- 124 {124} :: That is what he got the wrong way. Work back to the number first.
+- 62 {124/2} :: He did both steps wrongly, so halving is not enough. Work back to the number.
+- 54 {(124/4-4)*2} :: You forgot to add back the 2 that he subtracted.
+- 29 {33-4} :: Now multiply by 2.
+C Undo his two steps in reverse order: divide by 4, then add 2.
+Y Going backwards, 124 divided by 4 is 31, and adding 2 gives 33. The teacher's way is 33 minus 4, times 2.
+S $\frac{124}{4} + 2 = 33, \quad (33 - 4) \times 2 = 58$
+Z correct answer to the teacher
+F undo :: Undo his steps to find the number, and then follow the teacher.
+
+@ 14.14.14T Vectors
+N 12 {3*36/9}
+- -12 {-3*36/9} :: Check the sign: 9a minus 108 has to be zero, so a is positive.
+- -108 {-36*3} :: That would make them parallel. For perpendicular vectors the dot product is zero.
+- 108 {3*36} :: That is 9a. Divide by 9.
+- 4 {36/9} :: You left out the 3. The dot product is 9a minus 3 times 36.
+C Perpendicular vectors have a dot product of zero.
+Y Multiply the parts and add: 9a plus -3 times 36. For a right angle the sum has to be zero, so 9a is 108.
+S $9a + (-3)(36) = 0, \quad a = 12$
+Z perpendicular
+F perp12 :: At a right angle the two products cancel: 9 × 12 and -3 × 36.
+
+@ 14.14.14B Limits
+N 5/4 {(-4-6)/(-4-4)} also: 1 1/4 = 1.25
+- -4 {-4} :: That is where the hole is. The question asks for the height there.
+- 3/2 {-24/-16} :: That is the value at x = 0.
+- 1 {1} :: That is the limit far out. The hole is at x = -4.
+- 4/5 {8/10} :: Upside down. The top is x - 6.
+- -1/4 {(4-6)/(4+4)} :: That uses x = 4, where the graph has an asymptote. The factor that cancels is x + 4.
+C Factor the top and the bottom. The factor that cancels tells you where the hole is.
+Y The top is (x - 6)(x + 4) and the bottom is (x - 4)(x + 4). The factor x + 4 cancels, so the hole is at x = -4. Put -4 into what is left: -10 over -8.
+S $\lim_{x \to -4}\frac{x - 6}{x - 4} = \frac{-10}{-8} = \frac{5}{4}$
+Z removable discontinuity
+F holeat4 :: The hole is at x = -4, at the height 5/4.
+
+@ 14.11.19T Transformations
+MO -2 {4*Math.cos(2*Math.PI/3)} ; 2√3 {4*Math.sin(2*Math.PI/3)} also: √12 vars: x y
+- 2 :: Check the sign of x. The point moves past the y-axis, to the left.
+- 4 {4} :: That is the distance from the origin. It stays the same in a turn.
+- -4 {-4} :: That would be a turn of 120 degrees. The question asks for 60.
+- -2√3 {-2*Math.sqrt(3)} :: That is for a turn the other way, with the clock. Counter-clockwise goes up and to the left.
+C How far is the point from the origin, and at what angle? Add 60 degrees to that angle.
+Y The point is 4 from the origin, at 60 degrees. After the turn it is at 120 degrees, still 4 away. That is the mirror image across the y-axis, so only the sign of x changes.
+S $(4\cos 120^\circ, 4\sin 120^\circ) = (-2, 2\sqrt{3})$
+Z rotated 60 degrees counter-clockwise
+F rot60 :: From 60 degrees to 120 degrees, at the same distance of 4.
+
+@ 14.11.19B Derivatives
+M 3 {(66-Math.sqrt(66**2-4*6*144))/12} u: seconds = second = s ; 8 {(66+Math.sqrt(66**2-4*6*144))/12} u: seconds = second = s
+- 5.5 {66/12} :: There the acceleration is zero, not the velocity. Take the derivative only once.
+- 0 {0} :: At zero the velocity is 144. At rest means that the velocity is zero.
+- 24 {24} :: That is the product of the two times. Factor t^2 - 11t + 24.
+- -3 = -8 :: Check the signs of the factors: t^2 - 11t + 24 is (t - 3)(t - 8).
+C At rest means that the velocity is zero. The velocity is the derivative. Take out a factor of 6.
+Y The velocity is 6t^2 - 66t + 144, which is 6 times (t - 3)(t - 8). At those two moments the particle stops and turns around.
+S $x'(t) = 6(t^2 - 11t + 24) = 6(t - 3)(t - 8)$
+Z is the particle at rest
+F restat38 :: The graph is flat at t = 3 and at t = 8.
+
+@ 14.12.10T Geometry
+W Two are the lines through the middles of the sides. The two diagonals work as well, and so do many others.
+X Four are the lines of symmetry. But the halves do not have to be mirror images. They can also be turned.
+Y Try a slanted line through the centre, at any angle. What do the two parts look like?
+C The two parts have to be congruent, but not mirror images. What if you turn one part by half a turn?
+Y Any line through the centre works. A half turn about the centre takes the square to itself and one part exactly onto the other. There is a line for every angle, so there are infinitely many.
+Z two congruent parts
+F cutsquare :: Any line through the centre gives two parts that match after half a turn.
+
+@ 14.12.10B Polygons
+N 159 {180-360/17} round u: degrees = degree = °
+- 21 {360/17} round :: That is the exterior angle. Take it from 180.
+- 2700 {180*15} :: That is the sum of all the angles. Divide by 17.
+- 169 {180-180/17} round :: The exterior angles add up to 360, not 180.
+- 160 {180-360/18} :: That is for 18 sides. Divide 360 by 17.
+C Walk once around the polygon and you turn by 360 degrees in 17 equal turns. The interior angle is what is left of 180.
+Y Each exterior angle is 360 over 17, about 21.2 degrees. The interior angle is 180 minus that, about 158.8.
+S $180^\circ - \frac{360^\circ}{17} \approx 158.8^\circ$
+Z each interior angle of a regular 17-sided polygon
+F poly17 :: At each corner you turn by about 21 degrees, and 159 are left inside.
+
+@ 17.10.16T Trigonometry
+N 11 {(15+7)/2}
+- 22 {15+7} :: That is the whole height from the bottom to the top. The amplitude is half of it.
+- 4 {(15-7)/2} :: That is the height of the middle line. The amplitude is the distance from there to the top.
+- 8 {15-7} :: The minimum is negative, so the distance from top to bottom is 15 plus 7.
+- 15 {15} :: The middle line is not at zero. Find it first.
+C The amplitude is measured from the middle line, not from the x-axis.
+Y From -7 up to 15 is 22, and the amplitude is half of that. The middle line is at 4, and 11 above it is 15.
+S $\frac{15 - (-7)}{2} = 11$
+Z amplitude
+F ampl11 :: The middle line is at 4. The top is 11 above it, and the bottom is 11 below.
+
+@ 17.10.16B Asymptotes
+MO 1 {1} ; 1 {1} vars: horizontal vertical
+- 2 {2} :: At one of the two zeros of the bottom, the top is zero as well. That is a hole, not an asymptote.
+- 0 {0} :: Far out the bottom grows faster, so the graph comes close to y = 0. That counts as an asymptote.
+C Factor the top and the bottom. What cancels? What is left in the bottom?
+Y The top is 2(x + 4), and the bottom is (x + 4)(x - 3). The factor x + 4 cancels and leaves a hole. So the one vertical asymptote is x = 3. Far out, 2 over (x - 3) goes to zero, and that is the one horizontal asymptote.
+S $\frac{2(x + 4)}{(x + 4)(x - 3)} = \frac{2}{x - 3}$
+Z How many horizontal asymptotes and how many vertical asymptotes
+F oneone :: One asymptote each way, and a hole at x = -4.
+
+@ 12.15.9T Circles
+N 5 {4/0.8} u: feet = foot = ft
+- 3.2 {4*0.8} :: Multiplying the length by the angle gives the arc. You have the arc, so divide.
+- 0.2 {0.8/4} :: Upside down. The length is the arc divided by the angle.
+- 286 {4/(0.8*Math.PI/180)} round :: The angle is already in radians. Do not change it.
+C In radians, the arc is the radius times the angle. The pendulum is the radius.
+Y The end of the pendulum moves on a circle whose radius is the length of the string. The arc is the radius times the angle in radians, so the length is 4 over 0.8.
+S $s = r\theta, \quad r = \frac{4}{0.8} = 5$
+Z through an angle of 0.8 radians
+F arc08 :: The arc is the length times the angle: 4 = 5 × 0.8.
+
+@ 12.15.9B Triangles
+N 2√19 {Math.sqrt(16+36-2*4*6*Math.cos(2*Math.PI/3))} also: √76
+- 2√7 {Math.sqrt(16+36-24)} :: Check the sign: the cosine of 120 degrees is negative, so the last term is added.
+- 2√13 {Math.sqrt(16+36)} :: That is for a right angle. The angle between the two is 120 degrees.
+- 10 {4+6} :: That would be for points on opposite sides of the origin, at 180 degrees.
+- 76 {16+36+24} :: That is the distance squared. Take the square root.
+- 2 {6-4} :: That would be for two points in the same direction.
+C The two points and the origin make a triangle with sides 4 and 6 and an angle of 120 degrees. Use the law of cosines.
+Y The law of cosines gives 16 plus 36 minus 2 times 4 times 6 times the cosine of 120 degrees. The cosine is minus one half, so 24 is added. The distance is the root of 76.
+S $d^2 = 4^2 + 6^2 - 2(4)(6)\cos 120^\circ = 76, \quad d = 2\sqrt{19}$
+Z polar coordinates
+F polar2 :: A triangle with sides 4 and 6 and an angle of 120 degrees at the origin.
+
+@ 17.8.11T Derivatives
+E 2x-4
+- 1 :: The derivative of a product is not the product of the derivatives. Multiply it out first.
+- 2x+4 :: Check the middle term: -7x and +3x make -4x.
+- x^2-4x-21 :: That is the product. Now take the derivative.
+- 2x-10 = 2x+10 :: Check the middle term: -7x and +3x make -4x.
+- 2x :: The middle term of the product, -4x, has a derivative too.
+C Multiply it out first, or use the product rule. Each bracket has a derivative of 1.
+Y The product is x^2 - 4x - 21, and its derivative is 2x - 4. The product rule gives the same: (x - 7) plus (x + 3).
+S $\frac{d}{dx}(x^2 - 4x - 21) = 2x - 4$
+Z derivative with respect to x of the product
+F slope2x4 :: The slope is 2x - 4, so the graph is flat halfway between the zeros, at x = 2.
+
+@ 17.8.11B Circles
+N 20 {Math.PI*26/4} round
+? 13pi/2 = 6.5pi = 13π/2 = 6.5π = 26pi/4 :: That is right. The question asks for the nearest integer, so multiply it out.
+- 82 {Math.PI*26} round :: The hypotenuse is the diameter of the circle, not the radius. Halve it first.
+- 16 {Math.PI*5.1} round :: That is the distance around the circle. The question asks for the area.
+- 2.5 {5/2} :: That is the area of the triangle. The question asks for the circle around it.
+C The hypotenuse of a right triangle is a diameter of the circle through its corners.
+Y The hypotenuse squared is 1 plus 25, or 26. The radius is half of the hypotenuse, so the radius squared is 26 over 4. Times pi makes 20.4.
+S $A = \pi\left(\frac{\sqrt{26}}{2}\right)^2 = \frac{26\pi}{4} \approx 20.4$
+Z circumscribed about a right triangle
+F circumright :: The hypotenuse is a diameter of the circle around a right triangle.
+
+@ 14.14.5T Conic sections
+W An eccentricity of 0 is a circle: not stretched at all.
+Y An eccentricity of 1 is a parabola, right on the border between closed and open.
+Z Above 1 the curve is a hyperbola. It opens and never comes back.
+C Zero is a circle, and one is a parabola. Where are the stretched circles?
+Y The eccentricity says how far a curve is from a circle. Between 0 and 1 the curve is an ellipse, still closed. Earth's orbit has 0.017, nearly a circle, and Halley's Comet has 0.97.
+Z eccentricity would indicate
+F eccs :: From a circle at 0, through ellipses, to a parabola at 1 and a hyperbola above.
+
+@ 14.14.5B Transformations
+MO 9 {5+4} ; -5 {-1-4} vars: x y
+- 5 {5} :: Swapping x and y is for the line y = x. This line is shifted down by 4.
+- -1 {-1} :: Swap the roles and use the line: the new x is y + 4, and the new y is x - 4.
+- 1 {1} :: That is from swapping x and y the wrong way. The new x is y + 4.
+- 3 {3} :: The new y is x - 4, so -1 - 4. Check the sign.
+C Use the equation of the line both ways: y = x - 4 and x = y + 4. Put the point into both.
+Y The mirror line has a slope of 1, so a reflection swaps the roles of x and y. The new x is the old y plus 4, and the new y is the old x minus 4. The middle of the two points, (4, 0), is on the line.
+S $(x, y) \to (y + 4, x - 4), \quad (-1, 5) \to (9, -5)$
+Z reflected through the line
+F mirrorsub4 :: Straight across the line, and just as far on the other side.
+
+@ 15.9.18T Complex numbers
+N 5 {Math.hypot(0,-5)}
+- -5 {-5} :: An absolute value is a distance, so it is never negative.
+- 25 {25} :: That is the number times its conjugate. Take the square root.
+? 5i = -5i :: That is the number or its conjugate. The question asks for its absolute value, a plain number.
+C The conjugate is 5i. How far is that from zero?
+Y The conjugate changes the sign of the imaginary part. That is a reflection, so the distance from zero stays the same, 5.
+S $|\overline{-5i}| = |5i| = 5$
+Z absolute value of the complex conjugate
+F conj5i :: The number and its conjugate are mirror images, both 5 away from zero.
+
+@ 15.9.18B Counting
+N 140 {[1,2,3,4,5,6,7].reduce((s,k)=>s+k*k,0)} u: squares = square
+- 49 {7*7} :: Those are the unit squares only. Add the larger ones: two by two, three by three and so on.
+- 50 {49+1} :: Those are the smallest and the largest. There are five sizes in between.
+- 28 {1+2+3+4+5+6+7} :: Add the squares of these numbers. A two by two square fits in six places across and six down.
+- 204 {[1,2,3,4,5,6,7,8].reduce((s,k)=>s+k*k,0)} :: That is for an eight by eight board.
+- 784 {28*28} :: That counts all the rectangles. The question asks for squares.
+C In how many places does a two by two square fit? Six across and six down. Do that for each size.
+Y A square of side k fits in 8 - k places across and just as many down. So the counts are 49, 36, 25, 16, 9, 4 and 1.
+S $1 + 4 + 9 + 16 + 25 + 36 + 49 = \frac{7(8)(15)}{6} = 140$
+Z squares of any size
+F sq7 :: For each size, count the places across and down, and multiply.
+
+@ 15.13.22T Logarithms
+N 64 {4**3}
+- 81 {3**4} :: The base is 4 and the 3 is the exponent: 4 times 4 times 4.
+- 12 {4*3} :: Raise 4 to the power of 3. Do not multiply.
+- 0.79 {Math.log(3)/Math.log(4)} round :: That is the logarithm of 3. The antilog goes the other way.
+- 1000 {10**3} :: That is for base 10. Here the base is 4.
+C The antilog undoes the log. The log base 4 of which number is 3?
+Y A logarithm is an exponent. If the log base 4 of a number is 3, the number is 4 to the third power.
+S $\log_4 x = 3 \quad \text{means} \quad x = 4^3 = 64$
+Z antilog base 4
+F antilog4 :: The log goes from the number to the exponent, and the antilog goes back.
+
+@ 15.13.22B Vectors
+E 6i + 4j - 2k
+- 2i + 4j - 2k :: Check the first part: 1 times 4 minus 2 times -1 is 4 + 2.
+- 6i - 4j - 2k :: Check the sign of the middle part. It is 2 times 2 minus 0 times 4.
+- -6i - 4j + 2k :: That is the other order. Changing the order changes all the signs.
+- 6i + 4j + 2k :: Check the last part: 0 times -1 minus 1 times 2.
+- 7 :: That is the dot product. A cross product is a vector.
+C Write the two vectors as rows, (0, 1, 2) and (2, -1, 4). For each part, cover its column and cross multiply.
+Y The first part is 1 × 4 - 2 × (-1) = 6. The second is 2 × 2 - 0 × 4 = 4. The third is 0 × (-1) - 1 × 2 = -2. As a check, the dot product with (0, 1, 2) is 4 - 4 = 0.
+S $(0, 1, 2) \times (2, -1, 4) = (4 + 2, \; 4 - 0, \; 0 - 2) = (6, 4, -2)$
+Z cross product of vectors
+F crossgrid :: Cover a column and cross multiply the other two.
+
+@ 12.10.5T Trigonometry
+X That swaps the two legs. The point is much farther up than to the left, so the angle is close to 90 degrees.
+Y That is the direction straight back, below the x-axis. The point has a positive y.
+Z That is below the x-axis and to the right. The point is to the left and up.
+C First find the quadrant: left and up. Is the point nearer to the y-axis or to the x-axis?
+Y The point is 5 to the left and 12 up, so the angle is between 90 and 180 degrees. The tangent of 67 degrees is 12 over 5, and 180 minus 67 is 113. The distance is 13.
+S $180^\circ - \tan^{-1}\frac{12}{5} \approx 180^\circ - 67^\circ = 113^\circ$
+Z degree measure of the angle
+F polar113 :: Left and up, close to the y-axis: a little more than 90 degrees.
+
+@ 12.10.5B Complex numbers
+E -1/10 - 13/10i
+- 7/10-13/10i :: Check the last product on the top: -4i times -i is 4i^2, which is -4.
+- 7/10-11/10i :: Multiply the top by the conjugate of the bottom, 3 - i.
+- -1-13i :: Now divide both parts by the bottom, which is 10.
+- 1/3-4i :: The two parts cannot be divided separately. Multiply the top and the bottom by 3 - i.
+- -1/8-13/8i :: Check the bottom: (3 + i)(3 - i) is 9 + 1.
+C Multiply the top and the bottom by the conjugate of the bottom, 3 - i.
+Y The bottom becomes 9 plus 1. On the top, -i and -12i make -13i, and 3 plus 4i^2 is -1.
+S $\frac{(1 - 4i)(3 - i)}{(3 + i)(3 - i)} = \frac{3 - i - 12i + 4i^2}{10} = \frac{-1 - 13i}{10}$
+Z standard a + bi form
+F conjdiv :: The conjugate turns the bottom into a plain number.
+
+@ 14.10.20T Lines
+N -6/7 {-1/(7/6)}
+- 7/6 {7/6} :: That is the slope of the line itself. For a right angle, turn it over and change the sign.
+- 6/7 {6/7} :: Change the sign as well. Perpendicular slopes multiply to -1.
+- -7/6 {-7/6} :: Turn it over as well as changing the sign.
+C Find the slope of the line first. Then turn it over and change the sign.
+Y Solving for y gives y = 7x/6 - 7/2, so the slope is 7/6. A quarter turn swaps the rise and the run and changes one sign.
+S $\frac{7}{6} \times \left(-\frac{6}{7}\right) = -1$
+Z slope of a line perpendicular
+F perpslope :: A quarter turn: 6 across and 7 up becomes 7 across and 6 down.
+
+@ 14.10.20B Factors
+N 30 {(4+1)*(2+1)*(1+1)} u: factors = factor
+- 8 {4*2*1} :: Add one to each exponent first. A prime may also be used zero times.
+- 7 {4+2+1} :: That counts the prime factors, with repeats. Multiply the exponents, each plus one.
+- 3 {3} :: That is the number of different primes: 2, 3 and 11.
+- 15 {30/2} :: That is the number of pairs. Each pair has two factors.
+- 10 {5*2} :: Factor again: 1584 is 16 times 99, and 99 is 9 times 11. The exponent of 3 counts too.
+C Write 1584 as a product of primes: 16 times 99. How many choices are there for each prime?
+Y 1584 is 2^4 times 3^2 times 11. A factor may have zero to four 2s, zero to two 3s, and zero or one 11. That is 5 times 3 times 2 choices.
+S $1584 = 2^4 \times 3^2 \times 11, \quad 5 \times 3 \times 2 = 30$
+Z positive integer factors
+F factgrid :: Five choices for the 2s, three for the 3s, and with or without 11.
+
+@ 13.3.6T Fractions
+N 10/9 {(4/15)*(25/6)} also: 1 1/9 = 100/90
+- 8/125 {(4/15)*(6/25)} :: That is the product. To divide, turn the second fraction over.
+- 9/10 {(15/4)*(6/25)} :: You turned over the first fraction. Turn over the second one.
+- 2/3 {4/6} :: Do the bottoms as well: 25 over 15 is still there.
+C Turn the second fraction over and multiply. Cancel before you multiply.
+Y Turn 6/25 over to 25/6. The 4 and the 6 share a 2, and the 25 and the 15 share a 5. That leaves 2 times 5 over 3 times 3.
+S $\frac{4}{15} \times \frac{25}{6} = \frac{2 \times 5}{3 \times 3} = \frac{10}{9}$
+Z divided by 6/25
+F flipmult :: Turn the second fraction over, cancel, and multiply.
+
+@ 13.3.6B Algebra
+N 64/9 {3*4**3/3**3} also: 7 1/9 = 7.11 = 7.1
+- 4 {3*4/3} :: That is for y to the first power. Here y is cubed.
+- 81/64 {3*3**3/4**3} :: That is for direct proportion. Here x gets larger as y gets smaller.
+- 16/3 {3*4**2/3**2} :: That is for y squared. Here y is cubed.
+- 192 {3*4**3} :: That is the constant, x times y^3. Divide it by 27.
+C Inversely proportional means that x times y^3 is always the same number.
+Y The constant is 3 times 64, which is 192. With y = 3, x is 192 over 27. Divide both by 3.
+S $x = \frac{3 \times 4^3}{3^3} = \frac{192}{27} = \frac{64}{9}$
+Z inversely proportional
+F invcube :: As y goes down from 4 to 3, x climbs from 3 to about 7.
+
+@ 15.1.13T Sequences
+N 47 {11+18+18}
+- 29 {11+18} :: That is the eleventh term. Go one step further.
+- 144 {144} :: That is the twelfth term of the usual Fibonacci sequence. This one has other numbers.
+- 25 {18+7} :: The step is not constant. Each term is the sum of the two before it.
+- 76 {29+47} :: That is the thirteenth term. You went one step too far.
+C Each term is the sum of the two before it. Two steps are needed.
+Y The eleventh term is 11 plus 18, or 29. The twelfth is 18 plus 29, or 47. It is not the usual Fibonacci sequence, whose ninth and tenth terms are 34 and 55, but the rule is the same.
+S $11 + 18 = 29, \quad 18 + 29 = 47$
+Z ninth term is 11 and the tenth term is 18
+F fibadd :: Each term is the sum of the two before it.
+
+@ 15.1.13B Functions
+E x^2-6x+4
+- x^2-2x-6 :: That is f of g: you put g into f. The question asks for f inside g.
+- x^2-3x-2 = x^2-x-6 :: That is a sum or a difference. Put x - 2 in place of x in g.
+- x^2-6x-4 :: Check the plain numbers: 4 + 4 - 4.
+- x^2-2x-4 :: That is g itself. Put x - 2 in place of every x.
+- x^2-6x+12 = x^2-6x :: Check the plain numbers: 4 + 4 - 4.
+- x^3-4x^2+8 :: That is the product of the two.
+C Put x - 2 in place of every x in g. Then multiply out.
+Y (x - 2)^2 is x^2 - 4x + 4, and -2(x - 2) is -2x + 4. With the -4, the plain numbers make 4.
+S $(x - 2)^2 - 2(x - 2) - 4 = x^2 - 6x + 4$
+Z composition g of f of x
+F fthenG :: First f, then g: what comes out of f goes into g.
+
+@ 15.13.17T Limits
+N -1/14 {-1/(7+7)}
+- 1/14 {1/14} :: Check the sign: 7 - x is the negative of x - 7.
+- 0 {0} :: Both the top and the bottom go to zero, so the limit is not clear yet. Factor and cancel.
+- -1/7 {-1/7} :: After cancelling, x + 7 is left at the bottom, and that is 14.
+- -14 {-14} :: Upside down. What is left is -1 over x + 7.
+C Factor the bottom as a difference of squares. The top is the negative of one of the factors.
+Y The bottom is (x - 7)(x + 7), and the top is -(x - 7). After cancelling, -1 over (x + 7) is left. At 7 that is -1/14.
+S $\frac{-(x - 7)}{(x - 7)(x + 7)} = \frac{-1}{x + 7} \to -\frac{1}{14}$
+Z limit as x approaches 7
+F limhole7 :: The graph has a hole at x = 7, at the height -1/14.
+
+@ 15.13.17B Polynomials
+E 3x^2+8x+2
+- 3x^2-8x+2 :: Check the sum: it is -8/3, and in a quadratic the middle term has the opposite sign of the sum.
+- 3x^2+8x-2 :: Check the product. For a cubic it is minus the last number over the first, so +2/3.
+- x^2+8/3x+2/3 :: That has the right zeroes, but the coefficients have to be integers. Multiply by 3.
+- 3x^2-5x-2 = 3x^2+8x-5 :: Use the sum and the product of the zeroes. The -5 has no part in them.
+C For the cubic, the sum of the zeroes is -8/3. What is the product? Mind the sign.
+Y For ax^3 + bx^2 + cx + d, the sum of the zeroes is -b/a and the product is -d/a. That gives -8/3 and 2/3. A quadratic with that sum and product is x^2 + 8x/3 + 2/3, and times 3 the coefficients are integers.
+S $x^2 - (\text{sum})x + (\text{product}) = x^2 + \frac{8}{3}x + \frac{2}{3}$
+Z same sum and product of all its complex zeroes
+F vieta :: The sum and the product of the zeroes are read off the coefficients.

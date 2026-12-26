@@ -19,6 +19,10 @@ unchanged; the judge learned the new kinds of answer (equations of lines, vector
 **Fourth batch, 2026-12-25 (the teacher: "start on the fourth question set"):** 300 more, 25 pairs in each category, 1,200 in all, with 240 more pictures. The player is
 unchanged.
 
+**Fifth batch, 2026-12-26 (the teacher: "start on the fifth question set"):** 300 more, 25 pairs in each category, 1,500 in all, every one of them with a picture. The player is
+unchanged; the judge learned answers in several parts with labels (a length and an angle, a value on each axis) and complex numbers with fractions. The families did not grow; still about 1 in 5
+returns is in new words in a student's first ten sets of a category, and fewer later.
+
 **Families, buzzer report and rule 5-3, 2026-12-26 (the teacher: "I approve both. Go ahead and code both at once."):** where this differs from the plan below, this wins.
 
 - **No retyping** of the right answer after it is shown, for any kind of question. The test is the question's return.
@@ -27,7 +31,7 @@ unchanged.
 - **Toss-ups in Regional rules:** buzz, "A1", a 2-second countdown for the natural pause that ends by itself, then no limit for typing (zip v9, the teacher: no button to begin). The same with extra time. **Bonuses:** tapping "Answer" within the 20 seconds is the beginning.
 - **Buzzer report** with toss-ups and bonuses apart, and what a wrong interruption gives away: 4 points and a chance at 14 more.
 - **Families:** 60, ten in each category, with 180 variations: unused DOE questions where one fits (63), the others written here (117) and marked "Variation". A miss returns as another question on the same idea, one later in the set, another
-  in the next set, a third three sets after that. They hold 143 of the 1,200 questions.
+  in the next set, a third three sets after that. They hold 143 of the questions.
 - **The draw, zip v10 (the teacher: the same questions seem to come first; approved 2026-12-26):** new pairs come from the whole category, 2 of every 5 from the families (v7 to v9 drew from the families first). Nothing answered is new
   again until the category is used up, near twins are kept apart, and the guided question is one of ten in the category chosen. About 1 in 5 returns is in new words in a student's first sets. The variations of a family come in no fixed order (zip v11).
 
