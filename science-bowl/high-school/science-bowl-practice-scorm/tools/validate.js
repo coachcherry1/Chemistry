@@ -12,6 +12,10 @@
  * - the sets: 300 simulated students: no question twice before a category is used up, no neighbours of one topic, missed
  *   questions back in the set, in the next one and after three more, at most half a set of reviews, the save under 4000
  *   characters and the same after it is read back; no variation twice while a family has one that was not asked
+ * - the draw: 300 new students in each category: every pair of a category can open a first set and none is met by more than a
+ *   few of them, 2 of 5 new pairs have a family, two fresh starts seldom share a question. Students who leave set after set:
+ *   nothing answered comes again as new, and a category starts again only when all of it was asked. No question while its near
+ *   twin was met and the category has anything else. The guided questions: ten in each category, of the bank, never asked again
  * - the promise of the results screen: from 1 to 10 missed questions, sets of 10 and 20, one category and all six: every one
  *   comes back in the set that was named for it. And a question that was remembered, not worked out, stays on the list
  */
@@ -146,7 +150,7 @@ const typed = sum.right + sum.close + sum.wrong + sum.form;
 if ((sum.right + sum.close) / typed < 0.98 || sum.right / typed < 0.85) fail('typing errors in a long answer: ' + JSON.stringify(sum));
 
 /* ------------------------------------------------------------------------------------------------------ sets */
-let longest = 0, sets = 0, close = 0, pairsBroken = 0, reviews = 0, sameWords = 0;
+let draw = '', longest = 0, sets = 0, close = 0, pairsBroken = 0, reviews = 0, sameWords = 0;
 for (let s = 1; s <= 300; s++) {
   const rand = UI.rng(s), S = Sched.blank(), skill = 0.2 + 0.7 * rand(), all = Sched.CATS;
   const cats = s % 3 === 0 ? all.slice() : UI.shuffle(all, rand).slice(0, 1 + Math.floor(rand() * 3)), opt = { cats, clock: s % 2 ? 'learn' : 'regional', hear: 'both', len: s % 4 ? 10 : 20 };
@@ -160,7 +164,8 @@ for (let s = 1; s <= 300; s++) {
     S.cur = Sched.build(S, opt, rand); const C = S.cur, again = C.again; delete C.again; sets++;
     const at = 's' + s + ' set ' + (k + 1) + ': ', first = C.seq.slice(), counted = first.length;
     const odd = first.filter((q) => q[1] === 1).length % 2;
-    if (counted !== opt.len + odd) fail(at + counted + ' questions');
+    /* with an odd number of reviews: one more, or none more where a half pair fits */
+    if (counted !== opt.len && counted !== opt.len + 1 || !odd && counted !== opt.len && !first.some((q) => q[1] === 0 && !first.some((x) => x !== q && x[1] === 0 && Sched.BY[x[0]].id.slice(0, -1) === Sched.BY[q[0]].id.slice(0, -1)))) fail(at + counted + ' questions');
     if (new Set(first.map((q) => q[0])).size !== counted) fail(at + 'a question twice');
     if (first.filter((q) => q[1] === 1).length > opt.len / 2) fail(at + 'more than half is review');
     if (first.some((q) => q[1] === 0 && (q[2] !== q[0] || Sched.BY[q[0]].va))) fail(at + 'a variation is asked as a new question');
@@ -201,6 +206,45 @@ for (let s = 1; s <= 300; s++) {
 if (longest > 4000) fail('the save is up to ' + longest + ' characters');
 if (close > sets * 0.005) fail(close + ' neighbours of one topic in ' + sets + ' sets');
 if (pairsBroken) fail(pairsBroken + ' new toss-ups without their bonus next');
+{ /* the draw: a first set comes from the whole category, and two fresh starts are seldom alike */
+  const root = (n) => Sched.BY[n].id.slice(0, -1), N = 300; let shared = 0, some = 0, top = 0;
+  for (const c of Sched.CATS) {
+    const met = {}, guide = {}; let last = null;
+    for (let i = 0; i < N; i++) {
+      const rand = UI.rng(9000 + i), S = Sched.blank(), opt = Object.assign(S.opt, { cats: [c], clock: 'learn', hear: 'both', len: 10 }), g = Sched.guided(S, [c], rand); guide[g.id] = (guide[g.id] || 0) + 1;
+      if (g.n >= 0) S.seen[g.n] = 1;
+      const seq = Sched.build(S, opt, rand).seq, P = [...new Set(seq.map((q) => root(q[0])))];
+      if (seq.length !== 10 || P.length !== 5) fail('a first set of ' + c + ' has ' + seq.length + ' questions in ' + P.length + ' pairs');
+      if (P.includes(g.id.slice(0, -1))) fail('the guided question ' + g.id + ' is in the first set as well');
+      const kin = P.filter((r) => Sched.PAIR[r].T.g || Sched.PAIR[r].B.g).length; if (kin !== 2) fail('a first set of ' + c + ' has ' + kin + ' pairs with a family, not 2');
+      P.forEach((r) => { met[r] = (met[r] || 0) + 1; }); if (last) { const n = P.filter((r) => last.includes(r)).length; shared += n; if (n) some++; } last = P;
+    }
+    /* near twins can keep a pair out of no first set: only a met one holds the other back */
+    const n = Object.keys(met).length, most = Math.max(...Object.values(met)) / N; top = Math.max(top, most);
+    if (n < 100) fail('only ' + n + ' of the 100 pairs of ' + c + ' can come in a first set'); if (most > 0.17) fail('one pair of ' + c + ' is in ' + Math.round(100 * most) + ' % of the first sets');
+    if (Object.keys(guide).length !== 10 || Math.max(...Object.values(guide)) > N * 0.17) fail('the guided questions of ' + c + ' are not drawn evenly: ' + JSON.stringify(guide));
+  }
+  const pct = 100 * some / (6 * (N - 1)); if (pct > 35) fail('two fresh starts share a question ' + Math.round(pct) + ' % of the time');
+  draw = Math.round(pct) + ' % of fresh starts share a pair with the one before, the most common pair is in ' + Math.round(100 * top) + ' % of first sets';
+}
+{ /* a student who leaves sets: nothing that was answered is new again until the category is used up, and near twins stay apart */
+  const like = (it, met) => (it.tw || []).some((n) => met[n]), tw = DATA.items.filter((i) => i.tw); if (tw.length < 40 || tw.some((i) => i.tw.some((n) => !Sched.BY[n].tw.includes(i.n)))) fail('near twins: ' + tw.length);
+  for (let s = 0; s < 24; s++) {
+    const c = Sched.CATS[s % 6], rand = UI.rng(400 + s), S = Sched.blank(), opt = Object.assign(S.opt, { cats: [c], clock: 'learn', hear: 'both', len: 10 }), g = Sched.guided(S, [c], rand), all = DATA.items.filter((i) => i.cat === c && !i.va);
+    let done = {}, round = 0; if (g.n >= 0) done[g.n] = S.seen[g.n] = 1;
+    for (let k = 0; k < 400 && !round; k++) {
+      const before = Object.assign({}, S.seen); S.cur = Sched.build(S, opt, rand); const C = S.cur, again = C.again.length; delete C.again;
+      if (again) { round = 1; const left = all.filter((i) => !before[i.n] && !C.seq.some((q) => q[0] === i.n)); if (left.length) fail(c + ' starts again with ' + left.length + ' questions not asked: ' + left.map((i) => i.id)); break; }
+      const now = {}; C.seq.forEach((q) => { now[q[0]] = 1; });
+      C.seq.forEach((q) => { const it = Sched.BY[q[0]]; if (done[q[0]]) fail(it.id + ' was answered in a set that was left, and is new again');
+        const mates = (i) => all.filter((x) => x.id.slice(0, -1) === i.id.slice(0, -1)); if (like(it, before)) { const other = Object.values(Sched.PAIR).filter((p) => p.T.cat === c && !before[p.T.n] && !before[p.B.n] && !now[p.T.n] && !like(p.T, Object.assign({}, before, now)) && !like(p.B, Object.assign({}, before, now))); if (other.length && mates(it).every((x) => !before[x.n])) fail(it.id + ' comes although its near twin was met and ' + other.length + ' pairs are left'); } });
+      const stop = 1 + Math.floor(rand() * 9); for (; C.i < stop; C.i++) { done[C.seq[C.i][0]] = 1; Sched.record(S, { v: 'right', own: 0, b: null }); } Sched.finish(S);
+    }
+    if (!round) fail(c + ' is never used up');
+  }
+  /* a bonus without its toss-up can earn no points in a round, so none are counted as possible */
+  const P = Object.values(Sched.PAIR)[0], S = Sched.blank(); S.cur = { cats: [P.T.cat], clock: 'learn', hear: 'both', seq: [[P.B.n, 0, P.B.n]], i: 0, res: [] }; Sched.record(S, { v: 'right', own: 0, b: null }); if (Sched.tally(S.cur).possible) fail('points for a bonus without a toss-up');
+}
 /* every missed question comes back, and in the set that the results screen names */
 let returned = 0;
 for (const len of CONFIG.lengths) for (const cats of [['chem'], Sched.CATS]) for (let miss = 1; miss <= len; miss++) {
@@ -253,6 +297,6 @@ const worst = JSON.stringify(Sched.pack(W)).length; if (worst > 4000) fail('the 
 }
 
 const extra = DATA.items.filter((i) => i.va).length;
-console.log((DATA.items.length - extra) + ' questions and ' + extra + ' variations, ' + figs + ' with a picture, ' + checks + ' judged answers, typing errors ' + JSON.stringify(sum) + ', ' + sets + ' sets with ' + reviews + ' reviews (' + Math.round(100 * sameWords / reviews) + '% in words met before), ' + returned + ' announced returns, longest save ' + longest + ' (at worst ' + worst + ') characters');
+console.log((DATA.items.length - extra) + ' questions and ' + extra + ' variations, ' + figs + ' with a picture, ' + checks + ' judged answers, typing errors ' + JSON.stringify(sum) + ', ' + sets + ' sets with ' + reviews + ' reviews (' + Math.round(100 * sameWords / reviews) + '% in words met before), ' + returned + ' announced returns, longest save ' + longest + ' (at worst ' + worst + ') characters; ' + draw);
 if (errors.length) { console.log(errors.slice(0, 90).join('\n')); console.log('VALIDATE: ' + errors.length + ' PROBLEMS'); process.exit(1); }
 console.log('VALIDATE: OK');

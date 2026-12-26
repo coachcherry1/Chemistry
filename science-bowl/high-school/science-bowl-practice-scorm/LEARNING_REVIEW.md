@@ -1,5 +1,14 @@
 # Learning review: Science Bowl Practice
 
+## 2026-12-26, v10 (the teacher: "I feel like I have seen the same questions at first")
+
+- **What was wrong:** the teacher was right. Since v7 a set drew from the ideas with a family first, only about 23 of the 100 pairs in a category, so two fresh starts in one category shared a pair 3 times in 4. A toss-up
+  answered in a set that was left before its bonus could come again as new. And the guided question was always the same.
+- **Retrieval practice:** new questions now come from the whole category, 2 of every 5 pairs from the families. Two fresh starts share a pair about 3 times in 10, and what was answered is never new again until the category is used up.
+- **Concrete examples and interleaving:** questions that are nearly the same (27 pairs) are kept apart, so a student meets a new idea and not the last one with other numbers.
+- **What it gives up:** fewer misses return in new words in the first sets, about 1 in 5 instead of about half. The check on answers that come before the deciding words still holds for the others. More families would raise it.
+- **To watch:** the ten guided questions of a category are short and have one answer; any that trips students up at the start should be exchanged (`FIRST` in `question-bank/build/build.js`).
+
 ## 2026-12-26, v9 (the teacher: the "I am answering" button only gives the student something else to do)
 
 - **Desirable difficulty:** the button is gone. After "A1" a 2-second countdown shows the natural pause and ends by itself; the effort goes into the answer and none into the interface. The box to type in is there from

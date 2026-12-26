@@ -21,6 +21,9 @@ var CONFIG = {
   recognizeMost: 3,
   /* the natural pause that rule 5-3 allows after the call, counted down on screen. Nothing has to be pressed, and nothing is lost when it ends */
   pause: 2,
+  /* the part of a set's new toss-up and bonus pairs that comes from the ideas with a family: 2 of 5. More would bring more misses back
+     in new words, and the same few questions to every new student */
+  family: 0.4,
   /* a missed question comes back this many questions later, once in a set */
   returnGap: 4,
   /* sets to wait before a missed question is asked again: after the miss, and after it is right once */

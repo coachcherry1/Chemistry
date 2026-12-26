@@ -293,7 +293,7 @@ index's AP Chemistry tab. Long questions start at difficulty 4, short ones at 3.
 source PDFs, their raw text, `frq-text/` (clean hand-checked wording of every question), two multiple-choice practice exams (60 questions each, no keys) and `REFERENCE.md`, which is where to look when
 writing new AP questions. These are College Board materials, published as released.
 
-## Science Bowl (`science-bowl/`; package zip v9, SCHEMA 1; 1,200 questions and 180 variations)
+## Science Bowl (`science-bowl/`; package zip v10, SCHEMA 1; 1,200 questions and 180 variations)
 
 - **Folder for Science Bowl only** (the teacher). `PLAN.md` is the approved plan with the teacher's answers at its top: DOE sample questions of 2018 to 2022
   only, in batches of 300 (25 toss-up and bonus pairs per category; four are built, 100 pairs per category) as the teacher asks for them, the student decides a close call (marked "own call"),
@@ -313,7 +313,10 @@ writing new AP questions. These are College Board materials, published as releas
 - **Buzzer report (zip v7):** toss-ups and bonuses are never averaged together (`NONE` in `sched.js` lists what is counted); a wrong interruption costs 4 points and a chance at 14 more.
 - **Families (zip v7, the teacher answered "smectic" from the opening words):** `question-bank/questions/families/*.txt`, 60 families of 3 variations (63 unused DOE questions, 117 written here, marked "Variation"). A missed question of a family
   returns as another question on the idea, never one already used while one is left. A question without a family returns in its own words, and right before its deciding words does not count (`Q.memory`). The families hold 143 of the 1,200
-  questions, about 4 in 10 returns at first: say that, never "most". Sets draw from the families first. The teacher copy is `review-copy/Science Bowl Question Families - Teacher Copy`.
+  questions, about 1 in 5 returns at first: say that, never "most". The teacher copy is `review-copy/Science Bowl Question Families - Teacher Copy`.
+- **The draw (zip v10, the teacher: "I have seen the same questions at first"):** new pairs come at random from the whole category, 2 of 5 from the families (`CONFIG.family`). Never draw from the families first again: they are 23 of 100
+  pairs, and two fresh starts then share a pair 75% of the time (now about 30%). Nothing answered comes again as new until its category is used up (`openPairs`, `halves`: a set left after a toss-up, the guided question's bonus). Near twins
+  (`tw`, found by `twins()` in `build.js`) are kept apart. The guided question is one of ten per category (`FIRST` in `build.js`) and counts as seen. The validator holds all of it for 300 new students per category.
 - **Judge (`judge.js`):** right, wrong (with its line), close (own call), or right in the wrong form (asked again, not counted). `tools/judge-cases.js` holds 2,442 typed answers with their verdicts: add one for every misjudged answer a student reports.
 - **Voice:** the browser's `speechSynthesis`; every word that would be misread has a spoken form (`text.js`, `node build/build.js --say`). No microphone. There is no voice in a cloud session, so the sound is checked by the teacher.
   It works on the teacher's phone (Dec 2026), but **not with the ringer off** (an iPhone's silent mode silences it), so the opening screen says so on a touch screen. `voice.js` is proven on a real phone: do not change how it starts without a real one to test on.
@@ -321,7 +324,7 @@ writing new AP questions. These are College Board materials, published as releas
   In Learn, covered choices are not read until they are uncovered, and **Show it all now** skips the wait. The walkthrough's `coming` student checks it.
 - **Questions that ask for the odd one out** (zip v6, the teacher found the feedback contradictory): a check on a false statement and a strike through a true one need words. Each has an `O` line in the source (what is asked for ::
   why the right choice is it), shown above the choices and under the right one once an answer is in; its true statements begin "True, so this is not the one." and are not struck through. The validator and `tools/layout.js` check it.
-- **Saves:** the questions waiting for review are packed one character each (`packRev` in `sched.js`), the whole save at most about 3,400 of 4,096 characters with all 1,200 waiting; saves of zips v1 to v8 still open (the validator checks both).
+- **Saves:** the questions waiting for review are packed one character each (`packRev` in `sched.js`), the whole save at most about 3,400 of 4,096 characters with all 1,200 waiting; saves of zips v1 to v9 still open (the validator checks both).
   `serials.json` numbers never change.
 - **Pictures:** `Figs` names are shared by all categories; a picture used by two questions with different points takes an argument (`F eras trilobites :: ...`). On a fixed light fill (rock, water, ice) use fixed colours, not `c1`, or dark mode hides them;
   on the page itself never use a fixed dark colour, and never name in a caption a colour that changes in dark mode.

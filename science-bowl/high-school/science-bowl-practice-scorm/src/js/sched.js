@@ -6,7 +6,9 @@
  * question without a family comes back in its own words. What is learned, or not, is kept under the question that was missed.
  * Interleaving: a toss-up keeps its bonus, as in a round, but no two neighbours share a topic, and with more than one
  * category the categories alternate. Questions waiting for review fill at most half of a set.
- * New questions are never repeated until a category is used up; then it starts again.
+ * New questions are drawn at random from the whole category, 2 of 5 pairs from the ideas that have a family (CONFIG.family). None
+ * that was answered comes again as new until its category is used up; then it starts again. Two that are nearly the same (tw) are
+ * kept apart for as long as there is anything else.
  *
  * Questions are saved by their number (item.n), which never changes when the bank grows.
  *
@@ -132,7 +134,17 @@ var Sched = (function () {
     return { all: all, left: left, due: due, wait: wait };
   }
 
-  function openPairs(S, c) { return ROOTS.filter(function (r) { var p = PAIR[r]; return p.T.cat === c && (!S.seen[p.B.n] || !S.seen[p.T.n]); }); }
+  /* the pairs of a category of which nothing was answered yet, and those of which one half was: a set left between a toss-up and its
+     bonus, or the bonus of the guided question. What was answered is never asked as new, so of these only the other half is */
+  function openPairs(S, c) { return ROOTS.filter(function (r) { var p = PAIR[r]; return p.T.cat === c && !S.seen[p.B.n] && !S.seen[p.T.n]; }); }
+  function halves(S, c) { return ROOTS.filter(function (r) { var p = PAIR[r]; return p.T.cat === c && !S.seen[p.B.n] !== !S.seen[p.T.n]; }); }
+
+  /* the question that shows a new student how it works: a short toss-up of one of the categories chosen, not counted */
+  function guided(S, cats, rand) {
+    var c = cats[Math.floor(rand() * cats.length)], all = DATA.first[c], fresh = all.filter(function (n) { return !S.seen[n]; }), list = fresh.length ? fresh : all;
+    var n = list[Math.floor(rand() * list.length)];
+    return n < 0 ? DATA.demo : BY[n];
+  }
 
   /* what a missed question comes back as */
   function stand(S, p, rand, used) {
@@ -160,33 +172,48 @@ var Sched = (function () {
   function build(S, opt, rand) {
     var cats = opt.cats.length ? opt.cats : CATS, len = opt.len, again = [];
     var due = waiting(S, cats).slice(0, len / 2);
-    /* new questions come in pairs, so with an odd number of reviews the set holds one question more */
-    var need = Math.ceil((len - due.length) / 2), used = {}, topics = {}, blocks = [], taken = {};
-    function fam(r) { return PAIR[r].T.g || PAIR[r].B.g; }
+    var need = len - due.length, used = {}, topics = {}, blocks = [], taken = {};
     due.forEach(function (p) {
       var n = stand(S, p, rand, taken);
       taken[n] = 1; used[BY[p].id.slice(0, -1)] = 1; topics[BY[n].t] = topics[BY[p].t] = 1;
       blocks.push({ cat: BY[p].cat, seq: [[n, 1, p]] });
     });
 
+    function fam(r) { return !!(PAIR[r].T.g || PAIR[r].B.g); }
+    function free(r) { return !used[r]; }
+    /* no near twin of a question that was met before, or is in this set, while there is anything else; then no topic twice */
+    function apart(r) { return [PAIR[r].T, PAIR[r].B].every(function (it) { return !(it.tw || []).some(function (n) { return S.seen[n] || taken[n]; }); }); }
+    function other(r) { return !topics[PAIR[r].T.t] && !topics[PAIR[r].B.t]; }
+    function pick(list) { [apart, other].forEach(function (f) { var a = list.filter(f); if (a.length) list = a; }); return list; }
+    function add(c, r) {
+      var p = PAIR[r], L = [p.T, p.B].filter(function (it) { return !S.seen[it.n]; });
+      used[r] = topics[p.T.t] = topics[p.B.t] = 1;
+      L.forEach(function (it) { taken[it.n] = 1; });
+      blocks.push({ cat: c, seq: L.map(function (it) { return [it.n, 0, it.n]; }) });
+      need -= L.length;
+    }
+    function any(list) { return list[Math.floor(rand() * list.length)]; }
+
     /* the categories that have been asked least come first */
     var order = UI.shuffle(cats, rand).sort(function (a, b) { return S.tot[a][0] - S.tot[b][0]; });
+    /* new questions come in pairs. With an odd number to fill, a pair of which one half was answered fits; without one the set holds
+       one question more */
+    if (need % 2) order.some(function (c) { var L = halves(S, c).filter(free); if (L.length) add(c, any(pick(L))); return L.length; });
+    /* some of the pairs come from the ideas that have a family, the rest from the whole category, in no fixed order */
+    var fams = Math.round(CONFIG.family * Math.ceil(need / 2));
     for (var k = 0; need > 0; k++) {
-      var c = order[k % order.length];
-      var open = openPairs(S, c).filter(function (r) { return !used[r]; });
+      var c = order[k % order.length], open = openPairs(S, c).filter(free);
+      if (!open.length) open = halves(S, c).filter(free);
       if (!open.length) {
         /* used up: this category starts again */
         DATA.items.forEach(function (it) { if (it.cat === c && !it.va) delete S.seen[it.n]; });
         if (again.indexOf(c) < 0) again.push(c);
-        open = openPairs(S, c).filter(function (r) { return !used[r]; });
+        open = openPairs(S, c).filter(free);
         if (!open.length) { if (k > 60) break; continue; }
       }
-      var fresh = open.filter(function (r) { return !topics[PAIR[r].T.t] && !topics[PAIR[r].B.t]; });
-      /* the ideas that have a family are asked first */
-      var first = fresh.filter(fam), list = first.length ? first : fresh.length ? fresh : open, r = list[Math.floor(rand() * list.length)], p = PAIR[r];
-      used[r] = topics[p.T.t] = topics[p.B.t] = 1;
-      blocks.push({ cat: c, seq: [[p.T.n, 0, p.T.n], [p.B.n, 0, p.B.n]] });
-      need--;
+      var list = pick(open), kin = rand() * Math.ceil(need / 2) < fams, some = list.filter(function (r) { return fam(r) === kin; });
+      if (kin) fams--;
+      add(c, any(some.length ? some : list));
     }
 
     var best = null, low = 1e9;
@@ -267,7 +294,8 @@ var Sched = (function () {
       if (T) { c.toss++; if (right) c.tossRight++; }
       if (right) { o.right++; c.right++; } else { o[r.v]++; c[r.v]++; }
       if (r.own) { o.own++; c.own++; }
-      if (q[1] === 0) {
+      /* a bonus whose toss-up is not in this set was not earned in it: no points, as for a review */
+      if (q[1] === 0 && (T || root in toss)) {
         o.possible += T ? 4 : 10;
         if (T) toss[root] = right;
         if (right) o.points += T ? 4 : toss[root] ? 10 : 0;
@@ -319,7 +347,7 @@ var Sched = (function () {
     return !!(a && b && a[0] === b[0] && unmask(a[0]).length === 1);
   }
 
-  return { CATS: CATS, BY: BY, PAIR: PAIR, FAM: FAM, blank: blank, pack: pack, unpack: unpack, counts: counts, coming: coming, build: build, known: known,
+  return { CATS: CATS, BY: BY, PAIR: PAIR, FAM: FAM, blank: blank, pack: pack, unpack: unpack, counts: counts, coming: coming, guided: guided, build: build, known: known,
     record: record, overrule: overrule, comeBack: comeBack, stay: stay, tally: tally, sum: sum, finish: finish, rut: rut };
 })();
 if (typeof module !== 'undefined') module.exports = Sched;

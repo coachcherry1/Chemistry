@@ -142,11 +142,14 @@ var App = (function () {
     if (!opts().cats.length) return;
     /* a set left open counts with what was answered in it */
     if (S.cur) { if (S.cur.res.some(Boolean)) Sched.finish(S); S.cur = null; }
+    /* the first time, one guided question. It counts as seen, so that it does not come again as a new one */
+    var first = S.demo ? null : Sched.guided(S, opts().cats, rand);
+    if (first && first.n >= 0) S.seen[first.n] = 1;
     S.cur = Sched.build(S, opts(), rand);
     notice = S.cur.again.length ? 'You have seen every question in ' + S.cur.again.map(function (c) { return CAT[c]; }).join(' and ') + ', so ' + (S.cur.again.length > 1 ? 'those start' : 'it starts') + ' again.' : '';
     delete S.cur.again;
     save();
-    if (!S.demo) ask(DATA.demo, DEMO); else go();
+    if (first) ask(first, DEMO); else go();
   }
 
   function go() {

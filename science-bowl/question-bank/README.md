@@ -8,7 +8,7 @@ asks to be acknowledged; its logo is not used.
 | --- | --- |
 | `questions/<category>.txt` | **The source:** the answers and feedback for each question. Edit these |
 | `questions/families/<category>.txt` | **The families:** which questions share an idea, and the variations that a missed one comes back as |
-| `questions/first-try.txt` | The guided first question |
+| `questions/first-try.txt` | A guided first question that is never asked in a set (the other 59 are questions of the bank, listed in `FIRST` in `build/build.js`) |
 | `raw/doe-2018-2022.json` | All 3,246 questions of sets 12 to 17 as the DOE wrote them, read by script. Used for the wording; not edited |
 | `questions.json` | The bank, generated: used by the index page, the review copies and the answer key |
 | `images/` | The feedback pictures as PNG files, generated |

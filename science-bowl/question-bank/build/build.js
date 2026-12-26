@@ -367,7 +367,47 @@ function all() {
   const ser = fs.existsSync(sf) ? JSON.parse(fs.readFileSync(sf, 'utf8')) : [];
   items.forEach((it) => { if (!ser.includes(it.id)) ser.push(it.id); });
   items.forEach((it) => { it.n = ser.indexOf(it.id); });
-  return { items, serials: ser, fams };
+  return { items, serials: ser, fams, like: twins(items) };
+}
+
+/* the guided question that opens a student's first set: one of ten of the category, short, with one answer, and nothing that a first
+   try would trip over. They are toss-ups of the bank without a family or a near twin, and one counts as seen once it was the guided
+   question. The tenth of earth and space is demo(), which is never asked in a set */
+const FIRST = {
+  bio: '13.6.16T 17.5.3T 13.1.7T 15.9.5T 12.13.10T 12.7.1T 15.6.6T 15.3.2T 17.10.6T 12.12.12T',
+  chem: '17.1.2T 13.1.4T 17.6.9T 15.13.1T 17.10.13T 13.3.4T 16.8.5T 15.15.3T 15.10.11T 17.2.4T',
+  phys: '13.1.12T 14.10.7T 16.4.2T 12.1.6T 14.9.6T 15.8.8T 15.6.15T 12.3.9T 16.10.13T 12.4.12T',
+  math: '17.10.4T 15.8.5T 16.9.13T 14.12.16T 17.9.2T 13.6.17T 17.15.17T 13.1.20T 17.5.7T 17.2.1T',
+  es: '12.3.10T 12.8.8T 13.1.19T 15.8.6T 17.10.2T 13.17.18T 12.5.15T 12.2.11T 17.7.13T',
+  en: '17.5.12T 17.1.10T 15.13.11T 12.6.13T 16.4.12T 14.8.3T 17.14.11T 15.1.4T 15.8.15T 17.4.13T'
+};
+function first(items) {
+  const o = {};
+  Object.keys(FIRST).forEach((c) => {
+    o[c] = FIRST[c].split(' ').map((id) => {
+      const it = items.find((i) => i.id === id);
+      if (!it || it.cat !== c || it.k !== 'sa' || it.tb !== 'T' || it.g || it.tw) fail(id + ' cannot be a guided question of ' + c);
+      return it.n;
+    });
+  });
+  o.es.push(-1);
+  return o;
+}
+
+/* near twins: two questions that share at least 45 % of the words that carry their meaning, and four of them at least. Most are one
+   question of mathematics with other numbers. Not inside a family, where that is the point. Each gets the numbers of its twins (tw),
+   and the package does not ask one as new after the other while its category has anything else */
+const SMALL = new Set('the a an of in is are what which following to and by for that with on from its it as be or at this these given if has have how many most not name identify all true statements type term your answer three four than when do does was were'.split(' '));
+function twins(items) {
+  const L = items.map((it) => [it, new Set(it.w.map((t) => t[0]).join(' ').replace(/<[^>]+>/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/ +/).filter((w) => w && !SMALL.has(w)))]), out = [];
+  L.forEach(([a, A], i) => L.slice(i + 1).forEach(([b, B]) => {
+    if (a.g && a.g === b.g) return;
+    let both = 0; A.forEach((w) => { if (B.has(w)) both++; });
+    const like = both / (A.size + B.size - both);
+    if (both >= 4 && like >= 0.45) out.push([a, b, like]);
+  }));
+  out.forEach(([a, b]) => { (a.tw = a.tw || []).push(b.n); (b.tw = b.tw || []).push(a.n); });
+  return out;
 }
 
 /* what the package needs, and nothing else: [html] alone where the spoken form is the same as the text */
@@ -378,6 +418,7 @@ function slim(it) {
   const o = { id: it.id, n: it.n, cat: it.cat, t: it.t, yr: it.yr, k: it.k, w: tok(it.w) };
   if (it.g) o.g = it.g;
   if (it.va) o.va = it.va;
+  if (it.tw) o.tw = it.tw;
   if (it.o) o.o = it.o.map(tok);
   if (it.open) o.open = 1;
   if (it.a !== undefined) o.a = it.a;
@@ -412,7 +453,7 @@ function files() {
   const head = '/* data.js: written by science-bowl/question-bank/build/build.js. Do not edit: change the files in\n' +
     ' * science-bowl/question-bank/questions/ and build again. Questions: U.S. Department of Energy, National Science Bowl\n' +
     ' * sample questions, 2018 to 2022 (public domain). The feedback, and the questions with va: 2, are written for this activity. */\n';
-  const js = head + 'var DATA = {\n  cats: ' + JSON.stringify(CATS.map(([k, n]) => [k, n])) + ',\n  demo: ' + JSON.stringify(slim(demo())) + ',\n  items: [\n' + slimmed.map((o) => JSON.stringify(o)).join(',\n') + '\n  ]\n};\n';
+  const js = head + 'var DATA = {\n  cats: ' + JSON.stringify(CATS.map(([k, n]) => [k, n])) + ',\n  demo: ' + JSON.stringify(slim(demo())) + ',\n  first: ' + JSON.stringify(first(items)) + ',\n  items: [\n' + slimmed.map((o) => JSON.stringify(o)).join(',\n') + '\n  ]\n};\n';
   const bank = items.map((it) => ({ id: it.id, category: CATS.find((c) => c[0] === it.cat)[1], topic: it.t, type: it.tb === 'T' ? 'toss-up' : 'bonus',
     format: it.k === 'mc' ? 'Multiple choice' : 'Short answer', year: it.yr, set: it.set, round: it.rd, number: it.num, kind: it.k,
     family: it.g && fams.find((f) => f.id === it.g).name, variation: it.va ? (it.va === 2 ? 'written' : 'DOE') : undefined,

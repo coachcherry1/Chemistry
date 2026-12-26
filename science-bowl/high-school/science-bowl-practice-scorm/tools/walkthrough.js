@@ -124,6 +124,9 @@ const learn = async (t) => {
   await page.click('#start');
   let q = await t.q();
   ok(q.kind === 'demo', 'the guided question does not come first');
+  /* it is one of the categories chosen, it counts as seen, and the set does not hold it */
+  const guide = await page.evaluate((id) => { const it = DATA.items.find((i) => i.id === id), S = App.state(); return { n: it.n, cat: it.cat, seen: !!S.seen[it.n], inSet: S.cur.seq.some((x) => x[0] === it.n), bonus: DATA.items.find((i) => i.id === id.replace(/T$/, 'B')).n }; }, q.id);
+  ok(['chem', 'bio'].includes(guide.cat) && guide.seen && !guide.inSet, 'the guided question ' + q.id + ': ' + JSON.stringify(guide));
   await t.answer('wrong'); ok((await t.q()).phase === 'fix', 'a miss on the guided question does not lead to the clue');
   await t.answer('right'); await page.click('#next');
   ok(Object.keys(await t.lms()).filter((k) => /interactions/.test(k)).length === 0, 'the guided question was reported');
@@ -175,7 +178,7 @@ const learn = async (t) => {
   ok(missed.length === want.filter((x) => !x).length && missed.length === 5, missed.length + ' questions wait'); ok(said.startsWith('5 missed questions come back') && /They are all in your next set like this one/.test(said), 'the results say: ' + said);
   await page.click('#another');
   const C = await t.cur(), due = C.seq.filter((x) => x[1] === 1).map((x) => x[2]);
-  ok(due.length === 5 && due.every((x) => missed.includes(x)), 'the second set has ' + due.length + ' questions to review'); ok(C.n === 11, 'with 5 reviews the set holds ' + C.n + ' questions, not 11');
+  ok(due.length === 5 && due.every((x) => missed.includes(x)), 'the second set has ' + due.length + ' questions to review'); ok(C.n === 10 && C.seq.some((x) => x[0] === guide.bonus && x[1] === 0), 'with 5 reviews the set holds ' + C.n + ' questions, not 10 with the bonus of the guided question');
   ok((await t.q()).kind !== 'demo', 'the guided question came twice');
   for (guard = 0; await page.evaluate(() => App.view()) === 'set' && guard < 40; guard++) { if ((await t.q()).kind === 2) { await page.click('#pass'); } else await t.answer('wrong'); await t.passOn(); }
   const e = await t.lms();
@@ -190,13 +193,14 @@ const regional = async (t) => {
   await t.setup({ cats: ['phys', 'es', 'en'], clock: 'regional', hear: 'ear' });
   await page.click('#start');
   await run(1500);
-  ok((await page.evaluate(() => window.__said))[0].startsWith('Toss-up. Earth'), 'the introduction is not read');
+  const opener = await page.evaluate((id) => { const it = DATA.items.concat(DATA.demo).find((i) => i.id === id); return 'Toss-up. ' + DATA.cats.find((c) => c[0] === it.cat)[1] + '. Short answer.'; }, (await t.q()).id);
+  ok((await page.evaluate(() => window.__said))[0] === opener && /Physics|Earth|Energy/.test(opener), 'the introduction is not read: ' + opener);
   ok(!(await page.isVisible('#qtext')) && await page.isVisible('#listen'), 'the words can be seen in "Read aloud only"');
   await t.shot('listen');
-  await run(20000); /* the guided question ends by the clock */
+  await run(40000); /* the guided question ends by the clock */
   ok((await t.q()).first === 'time', 'the clock did not end the guided question');
   await t.passOn();
-  const done = {}, plan = ['early', 'call', 'none', 'late', 'timeout', 'early', 'late', 'late', 'late', 'late'], tally = { T: [0, 0], B: [0, 0] };
+  const done = {}, plan = ['early', 'call', 'none', 'late', 'timeout', 'early', 'late', 'late', 'late', 'late'], tally = { T: [0, 0], B: [0, 0] }, times = { T: [], B: [] };
   let n = 0;
   for (let g = 0; g < 40 && await page.evaluate(() => App.view()) === 'set'; g++) {
     let q = await t.q();
@@ -261,10 +265,10 @@ const regional = async (t) => {
       await t.answer('right'); ok(/clock ran out/.test(await page.textContent('.verdict')), 'nothing about the clock'); await page.click('#next'); done.time = 1; continue;
     }
     if (how === 'none') { /* a buzz with nothing behind it */
-      await page.keyboard.press('Space'); await begin(q.id); await page.click('#pass');
+      await page.keyboard.press('Space'); if (q.kind !== 2) times[q.toss ? 'T' : 'B'].push((await t.q()).buzz); await begin(q.id); await page.click('#pass');
       q = await t.q(); ok(q.phase === 'fix' && q.first === 'wrong', 'a buzz with no answer was not counted as wrong'); ok(/A buzz with no answer counts as a wrong answer/.test(await page.textContent('.verdict')) && await page.isVisible('.clue'), 'a buzz with no answer is not explained'); await t.passOn(); done.none = 1; continue;
     }
-    await run(1200); await page.keyboard.press('Space'); q = await t.q(); ok(q.buzz > 1 && q.buzz < 1.6, q.id + ': buzz time ' + q.buzz);
+    await run(1200); await page.keyboard.press('Space'); q = await t.q(); ok(q.buzz > 1 && q.buzz < 1.6, q.id + ': buzz time ' + q.buzz); if (q.kind !== 2) times[q.toss ? 'T' : 'B'].push(q.buzz);
     await begin(q.id); await run(60000); ok((await t.q()).phase === 'answer', q.id + ': the typing has a limit');
     await t.answer('right'); ok((await t.q()).first === 'right', q.id + ': right after the buzz, but not taken'); await page.click('#next'); done.late = 1;
   }
@@ -276,7 +280,9 @@ const regional = async (t) => {
   const T = await card('toss'), B = await card('bonus');
   ok(T.big === tally.T[1] + ' of ' + tally.T[0] + ' right' && B.big === tally.B[1] + ' of ' + tally.B[0] + ' right', 'the buzzer report: ' + T.big + '; ' + B.big + ', not ' + JSON.stringify(tally));
   ok(T.key.includes('1 wrong interruption') && T.key.includes('1 no buzz') && T.key.includes('1 wrong after the end') && T.f['Points given away'] === '4' && T.f['Points earned'] === String(4 * tally.T[1]) && T.f['Buzzed with no answer'] === '1', 'the toss-up card: ' + JSON.stringify(T));
-  ok(T.f['Buzz after the end, on average'] === '0.8 s' && B.f['Answer begun, on average'] === '1.3 s' && B.f['Points earned'] === '20' && B.key.includes('1 no answer') && B.f['Time allowed'] === '20 s', 'the bonus card: ' + JSON.stringify(B) + ' ' + JSON.stringify(T));
+  /* the averages of the report are those of the buzzes this test made */
+  const mean = (L) => L.reduce((a, b) => a + b, 0) / L.length, near = (said, L) => L.length === 3 && Math.abs(parseFloat(said) - mean(L)) < 0.1;
+  ok(near(T.f['Buzz after the end, on average'], times.T) && near(B.f['Answer begun, on average'], times.B) && B.f['Points earned'] === '20' && B.key.includes('1 no answer') && B.f['Time allowed'] === '20 s', 'the times: ' + JSON.stringify(times) + '; the bonus card: ' + JSON.stringify(B) + ' ' + JSON.stringify(T));
   await page.click('#home'); ok(await page.isVisible('#buzall'), 'no buzzer report on the home screen'); await page.click('#buzall summary'); ok(await page.isVisible('#buzall table'), 'the report does not open'); await t.shot('home-report');
   const kept = await t.save(); await page.reload(); ok(JSON.stringify((await page.evaluate(() => Sched.pack(App.state()))).z) === JSON.stringify(kept.z) && kept.z.length === 3, 'the buzzer report is lost in the save');
 };

@@ -22,12 +22,14 @@ unchanged.
 **Families, buzzer report and rule 5-3, 2026-12-26 (the teacher: "I approve both. Go ahead and code both at once."):** where this differs from the plan below, this wins.
 
 - **No retyping** of the right answer after it is shown, for any kind of question. The test is the question's return.
-- **Every missed question returns.** An odd number makes the set one question longer; what does not fit in half a set comes in the next one. The results give the number and the category.
+- **Every missed question returns.** An odd number may make the set one question longer; what does not fit in half a set comes in the next one. The results give the number and the category.
 - **Remembered is not learned:** a returning question answered right before its deciding words does not count, and comes back again.
 - **Toss-ups in Regional rules:** buzz, "A1", a 2-second countdown for the natural pause that ends by itself, then no limit for typing (zip v9, the teacher: no button to begin). The same with extra time. **Bonuses:** tapping "Answer" within the 20 seconds is the beginning.
 - **Buzzer report** with toss-ups and bonuses apart, and what a wrong interruption gives away: 4 points and a chance at 14 more.
 - **Families:** 60, ten in each category, with 180 variations: unused DOE questions where one fits (63), the others written here (117) and marked "Variation". A miss returns as another question on the same idea, one later in the set, another
-  in the next set, a third three sets after that. Sets draw from the families first. They hold 143 of the 1,200 questions, so about 4 in 10 returns are in new words in a student's first sets.
+  in the next set, a third three sets after that. They hold 143 of the 1,200 questions.
+- **The draw, zip v10 (the teacher: the same questions seem to come first; approved 2026-12-26):** new pairs come from the whole category, 2 of every 5 from the families (v7 to v9 drew from the families first). Nothing answered is new
+  again until the category is used up, near twins are kept apart, and the guided question is one of ten in the category chosen. About 1 in 5 returns is in new words in a student's first sets.
 
 The rest of this page is the plan as it was approved.
 
