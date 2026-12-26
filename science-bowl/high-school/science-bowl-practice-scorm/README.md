@@ -8,9 +8,9 @@ Department of Energy's sample questions of 2018 to 2022 (public domain); the fee
 **Web version (GitHub Pages):**
 https://coachcherry1.github.io/Chemistry/science-bowl/high-school/science-bowl-practice-scorm/src/index.html
 
-**Schoology:** upload `dist/science-bowl-practice-v10.zip` as a SCORM package. It is marked completed after the first full set and reports the
+**Schoology:** upload `dist/science-bowl-practice-v11.zip` as a SCORM package. It is marked completed after the first full set and reports the
 best set's first-try percent (0 to 100, no mastery score). Students can come back for as many sets as they like; 1,200 questions are 120 sets of 10.
-A package already posted can be replaced by this one: the saves of v1 to v9 still open. The buzzer report starts fresh with v7, because earlier versions kept toss-up and bonus times together.
+A package already posted can be replaced by this one: the saves of v1 to v10 still open. The buzzer report starts fresh with v7, because earlier versions kept toss-up and bonus times together.
 
 **Check the voice first.** The reading uses the voice built into the browser, so nothing is sent anywhere. It has not been heard on a
 school Chromebook inside Schoology yet: play one question there before assigning it. With no voice the words appear at reading pace
@@ -59,7 +59,7 @@ After every set with a clock, and on the opening screen for all sets so far (Reg
 A missed question comes back four questions later (not counted), in the next set, and three sets after it is right. **Every miss comes back:** when an odd number wait, the set may be one
 question longer, and when more wait than half a set holds, the rest come in the set after. The results name the number and the category, and the validator proves the promise for 1 to 20 misses.
 
-- **As a different question, where the idea has a family.** Three variations each: one later in the set, another in the next set, a third three sets after that. Variations written for this activity are
+- **As a different question, where the idea has a family.** Three variations each: one later in the set, another in the next set, a third three sets after that, in an order drawn for each student. Variations written for this activity are
   marked **Variation**. The 60 families hold 143 of the 1,200 questions, and 2 of every 5 new pairs come from them, so in a student's first sets about 1 in 5 returns is in new words; the others come back in their own.
 - **Remembered is not learned.** A question that comes back in its own words and is answered right before the deciding words are read does not count as learned: the page says so, and it comes back again.
 

@@ -29,7 +29,7 @@ unchanged.
 - **Families:** 60, ten in each category, with 180 variations: unused DOE questions where one fits (63), the others written here (117) and marked "Variation". A miss returns as another question on the same idea, one later in the set, another
   in the next set, a third three sets after that. They hold 143 of the 1,200 questions.
 - **The draw, zip v10 (the teacher: the same questions seem to come first; approved 2026-12-26):** new pairs come from the whole category, 2 of every 5 from the families (v7 to v9 drew from the families first). Nothing answered is new
-  again until the category is used up, near twins are kept apart, and the guided question is one of ten in the category chosen. About 1 in 5 returns is in new words in a student's first sets.
+  again until the category is used up, near twins are kept apart, and the guided question is one of ten in the category chosen. About 1 in 5 returns is in new words in a student's first sets. The variations of a family come in no fixed order (zip v11).
 
 The rest of this page is the plan as it was approved.
 

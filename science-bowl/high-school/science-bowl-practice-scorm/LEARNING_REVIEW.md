@@ -1,5 +1,11 @@
 # Learning review: Science Bowl Practice
 
+## 2026-12-26, v11 (the teacher: keep working on the randomization)
+
+- **Retrieval practice:** a missed question of a family always came back as the same variation first, for every student and after every fresh start. Now any of the three
+  that was not asked yet can come, so a student who starts afresh and misses the same question can meet another one first.
+- **Checked and left alone:** where the family pairs stand in a set, which category opens a mixed set and which five of the six categories it holds are all even.
+
 ## 2026-12-26, v10 (the teacher: "I feel like I have seen the same questions at first")
 
 - **What was wrong:** the teacher was right. Since v7 a set drew from the ideas with a family first, only about 23 of the 100 pairs in a category, so two fresh starts in one category shared a pair 3 times in 4. A toss-up

@@ -16,6 +16,7 @@
  *   few of them, 2 of 5 new pairs have a family, two fresh starts seldom share a question. Students who leave set after set:
  *   nothing answered comes again as new, and a category starts again only when all of it was asked. No question while its near
  *   twin was met and the category has anything else. The guided questions: ten in each category, of the bank, never asked again
+ * - the returns: each of a family's three variations comes first for about a third of the students who miss it
  * - the promise of the results screen: from 1 to 10 missed questions, sets of 10 and 20, one category and all six: every one
  *   comes back in the set that was named for it. And a question that was remembered, not worked out, stays on the list
  */
@@ -244,6 +245,19 @@ if (pairsBroken) fail(pairsBroken + ' new toss-ups without their bonus next');
   }
   /* a bonus without its toss-up can earn no points in a round, so none are counted as possible */
   const P = Object.values(Sched.PAIR)[0], S = Sched.blank(); S.cur = { cats: [P.T.cat], clock: 'learn', hear: 'both', seq: [[P.B.n, 0, P.B.n]], i: 0, res: [] }; Sched.record(S, { v: 'right', own: 0, b: null }); if (Sched.tally(S.cur).possible) fail('points for a bonus without a toss-up');
+}
+{ /* the variations come in no fixed order: each one is the first return about as often, and no student meets one twice */
+  const N = 150, first = [0, 0, 0]; let low = 1;
+  for (const [f, g] of Object.keys(Sched.FAM).entries()) {
+    const m = DATA.items.find((i) => i.g === g && !i.va), rest = DATA.items.filter((i) => i.cat === m.cat && !i.va && i.g !== g).slice(0, 9).map((i) => [i.n, 0, i.n]), had = [0, 0, 0];
+    for (let s = 0; s < N; s++) {
+      const S = Sched.blank(), rand = UI.rng(7000 + N * f + s); S.cur = { cats: [m.cat], clock: 'learn', hear: 'both', seq: [[m.n, 0, m.n]].concat(rest), i: 0, res: [] };
+      Sched.record(S, { v: 'wrong', own: 0, b: null }); Sched.comeBack(S, rand); const b = S.cur.seq.find((q) => q[1] === 2); had[Sched.FAM[g].indexOf(b[0])]++;
+    }
+    first.forEach((x, k) => { first[k] += had[k]; }); low = Math.min(low, ...had.map((x) => x / N));
+  }
+  if (low < 0.2) fail('a variation comes first for only ' + Math.round(100 * low) + ' % of the students who miss its question');
+  draw += ', the three variations come first ' + first.map((x) => Math.round(100 * x / N / Object.keys(Sched.FAM).length)).join(', ') + ' % of the time';
 }
 /* every missed question comes back, and in the set that the results screen names */
 let returned = 0;

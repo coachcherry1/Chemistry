@@ -146,10 +146,10 @@ var Sched = (function () {
     return n < 0 ? DATA.demo : BY[n];
   }
 
-  /* what a missed question comes back as */
+  /* what a missed question comes back as: any variation that was not asked yet, in no fixed order; then any at all; else itself */
   function stand(S, p, rand, used) {
-    var all = (FAM[BY[p].g] || []).filter(function (n) { return !used[n]; }), fresh = all.filter(function (n) { return !S.seen[n]; });
-    return fresh.length ? fresh[0] : all.length ? all[Math.floor(rand() * all.length)] : p;
+    var all = (FAM[BY[p].g] || []).filter(function (n) { return !used[n]; }), fresh = all.filter(function (n) { return !S.seen[n]; }), list = fresh.length ? fresh : all;
+    return list.length ? list[Math.floor(rand() * list.length)] : p;
   }
 
   /* has this very question been asked before? */
