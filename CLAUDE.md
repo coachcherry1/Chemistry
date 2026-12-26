@@ -293,7 +293,7 @@ index's AP Chemistry tab. Long questions start at difficulty 4, short ones at 3.
 source PDFs, their raw text, `frq-text/` (clean hand-checked wording of every question), two multiple-choice practice exams (60 questions each, no keys) and `REFERENCE.md`, which is where to look when
 writing new AP questions. These are College Board materials, published as released.
 
-## Science Bowl (`science-bowl/`; package zip v8, SCHEMA 1; 1,200 questions and 180 variations)
+## Science Bowl (`science-bowl/`; package zip v9, SCHEMA 1; 1,200 questions and 180 variations)
 
 - **Folder for Science Bowl only** (the teacher). `PLAN.md` is the approved plan with the teacher's answers at its top: DOE sample questions of 2018 to 2022
   only, in batches of 300 (25 toss-up and bonus pairs per category; four are built, 100 pairs per category) as the teacher asks for them, the student decides a close call (marked "own call"),
@@ -308,7 +308,7 @@ writing new AP questions. These are College Board materials, published as releas
 - **Rules followed:** the 2027 National Science Bowl rules (5 s and 20 s after the reading, the call at 5 s, only the first answer counts, exact and simplest form, units optional but right if given).
 - **No retyping after the answer is shown (zip v7, the teacher):** with the answer or its explanation in view it was copying, not retrieval. The test is the question's return, and **every miss returns** (v6 dropped the last of an
   odd number): the validator proves it for 1 to 20 misses, and what the results promise is computed (`Sched.coming`), never estimated.
-- **Rule 5-3 (zip v7, the teacher):** after a buzz on a toss-up, `recog` (the voice calls the player, "A1" without a space, at normal speed whatever the reading speed: zip v8, the teacher; it lasts until the call is over, 1.2 s at least), then `begin` (2 s, or 4 with extra time: say it, tap "I am answering"), then typing with no limit; not beginning is a stall and wrong. A bonus is begun by
+- **Rule 5-3 (zip v7, the teacher):** after a buzz on a toss-up, `recog` (the voice calls the player, "A1" without a space, at normal speed whatever the reading speed: zip v8, the teacher; it lasts until the call is over, 1.2 s at least), then `begin` (`CONFIG.pause`, 2 s: a countdown that ends by itself, or with the first letter or choice; **no button to begin**, zip v9, the teacher: it only gave the student something else to do), then typing with no limit. **I have no answer** after a buzz is recorded as wrong (`stall` in the save). The answer box is one element from the buzz to the answer (a phone's keyboard opens only with the tap on the buzzer): never rebuild it in between. A bonus is begun by
   tapping Answer inside its own clock. Never put a clock on typing.
 - **Buzzer report (zip v7):** toss-ups and bonuses are never averaged together (`NONE` in `sched.js` lists what is counted); a wrong interruption costs 4 points and a chance at 14 more.
 - **Families (zip v7, the teacher answered "smectic" from the opening words):** `question-bank/questions/families/*.txt`, 60 families of 3 variations (63 unused DOE questions, 117 written here, marked "Variation"). A missed question of a family
@@ -321,7 +321,7 @@ writing new AP questions. These are College Board materials, published as releas
   In Learn, covered choices are not read until they are uncovered, and **Show it all now** skips the wait. The walkthrough's `coming` student checks it.
 - **Questions that ask for the odd one out** (zip v6, the teacher found the feedback contradictory): a check on a false statement and a strike through a true one need words. Each has an `O` line in the source (what is asked for ::
   why the right choice is it), shown above the choices and under the right one once an answer is in; its true statements begin "True, so this is not the one." and are not struck through. The validator and `tools/layout.js` check it.
-- **Saves:** the questions waiting for review are packed one character each (`packRev` in `sched.js`), the whole save at most about 3,400 of 4,096 characters with all 1,200 waiting; saves of zips v1 to v7 still open (the validator checks both).
+- **Saves:** the questions waiting for review are packed one character each (`packRev` in `sched.js`), the whole save at most about 3,400 of 4,096 characters with all 1,200 waiting; saves of zips v1 to v8 still open (the validator checks both).
   `serials.json` numbers never change.
 - **Pictures:** `Figs` names are shared by all categories; a picture used by two questions with different points takes an argument (`F eras trilobites :: ...`). On a fixed light fill (rock, water, ice) use fixed colours, not `c1`, or dark mode hides them;
   on the page itself never use a fixed dark colour, and never name in a caption a colour that changes in dark mode.

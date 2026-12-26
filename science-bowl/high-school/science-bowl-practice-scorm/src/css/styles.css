@@ -184,10 +184,16 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .buzzer span { position: relative; display: block; }
 .bword { font-size: 2.1rem; font-weight: 700; line-height: 1.1; }
 .bkey { font-size: 0.95rem; opacity: 0.9; }
-.buzzer.go .bword { font-size: 1.7rem; }
-.buzzer.go .rail { fill: var(--good); }
-.buzzer:disabled { cursor: default; }
-.buzzer:disabled .rail { fill: var(--muted); }
+/* after the buzz: the call, and the pause counted down. It keeps its height, so that the box to type in never moves */
+.callrow { display: flex; align-items: center; gap: 14px; min-height: 104px; }
+.callring { position: relative; flex: none; width: 104px; height: 104px; display: grid; place-items: center; color: var(--on-accent); }
+.callring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.callring b { position: relative; font-size: 2.3rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.callring .rail { fill: var(--accent); stroke: var(--line); stroke-width: 9; }
+.callring .ring { fill: none; stroke: var(--c5); stroke-width: 9; }
+.callrow.p-begin .rail { fill: var(--good); }
+.callrow.p-answer .rail { fill: var(--muted); }
+.callrow.p-answer .ring { stroke: none; }
 .clock { display: flex; align-items: baseline; gap: 8px; min-height: 40px; }
 .sec { font-size: 1.9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .clockline { font-size: 0.95rem; color: var(--muted); }

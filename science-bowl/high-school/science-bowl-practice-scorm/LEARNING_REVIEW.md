@@ -1,5 +1,13 @@
 # Learning review: Science Bowl Practice
 
+## 2026-12-26, v9 (the teacher: the "I am answering" button only gives the student something else to do)
+
+- **Desirable difficulty:** the button is gone. After "A1" a 2-second countdown shows the natural pause and ends by itself; the effort goes into the answer and none into the interface. The box to type in is there from
+  the buzz on and never moves, and a student who is ready sooner starts typing or choosing at once.
+- **What it gives up:** a pause that is too long is no longer caught, because the activity cannot hear the student. The countdown shows how long a round allows.
+- **Calibration:** a student who buzzed with nothing to say uses **I have no answer**. It counts as wrong, as in a round, and has its own line in the buzzer report.
+- **To watch:** whether a phone keeps its keyboard up from the buzz to the answer.
+
 ## 2026-12-26, v8 (the teacher: call on them the way they are called on in a round)
 
 - **Desirable difficulty:** after a buzz the voice says "A1", as the recognizer does, at normal speed whatever reading speed is chosen. The 2 seconds to begin start when the call is over, so none of them are lost to a

@@ -24,7 +24,7 @@ unchanged.
 - **No retyping** of the right answer after it is shown, for any kind of question. The test is the question's return.
 - **Every missed question returns.** An odd number makes the set one question longer; what does not fit in half a set comes in the next one. The results give the number and the category.
 - **Remembered is not learned:** a returning question answered right before its deciding words does not count, and comes back again.
-- **Toss-ups in Regional rules:** buzz, about a second to be recognized, 2 seconds to begin (say it and tap "I am answering"), then no limit for typing. Extra time gives 4 seconds. **Bonuses:** tapping "Answer" within the 20 seconds is the beginning.
+- **Toss-ups in Regional rules:** buzz, "A1", a 2-second countdown for the natural pause that ends by itself, then no limit for typing (zip v9, the teacher: no button to begin). The same with extra time. **Bonuses:** tapping "Answer" within the 20 seconds is the beginning.
 - **Buzzer report** with toss-ups and bonuses apart, and what a wrong interruption gives away: 4 points and a chance at 14 more.
 - **Families:** 60, ten in each category, with 180 variations: unused DOE questions where one fits (63), the others written here (117) and marked "Variation". A miss returns as another question on the same idea, one later in the set, another
   in the next set, a third three sets after that. Sets draw from the families first. They hold 143 of the 1,200 questions, so about 4 in 10 returns are in new words in a student's first sets.

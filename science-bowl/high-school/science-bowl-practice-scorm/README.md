@@ -8,9 +8,9 @@ Department of Energy's sample questions of 2018 to 2022 (public domain); the fee
 **Web version (GitHub Pages):**
 https://coachcherry1.github.io/Chemistry/science-bowl/high-school/science-bowl-practice-scorm/src/index.html
 
-**Schoology:** upload `dist/science-bowl-practice-v8.zip` as a SCORM package. It is marked completed after the first full set and reports the
+**Schoology:** upload `dist/science-bowl-practice-v9.zip` as a SCORM package. It is marked completed after the first full set and reports the
 best set's first-try percent (0 to 100, no mastery score). Students can come back for as many sets as they like; 1,200 questions are 120 sets of 10.
-A package already posted can be replaced by this one: the saves of v1 to v7 still open. The buzzer report starts fresh with v7, because earlier versions kept toss-up and bonus times together.
+A package already posted can be replaced by this one: the saves of v1 to v8 still open. The buzzer report starts fresh with v7, because earlier versions kept toss-up and bonus times together.
 
 **Check the voice first.** The reading uses the voice built into the browser, so nothing is sent anywhere. It has not been heard on a
 school Chromebook inside Schoology yet: play one question there before assigning it. With no voice the words appear at reading pace
@@ -25,9 +25,9 @@ and the clocks still work. On an iPhone, silent mode (the ringer off) silences t
    silent. The voice and its speed can be changed. The choices come one at a time, each as it is read (at reading pace in silence). In Learn,
    **Show it all now** brings the rest at once, and choices that are covered are not read until the student uncovers them.
 4. **Pick 10 or 20 questions,** toss-up and bonus in turn. The first time, one guided question shows how it works.
-5. **Answer a toss-up:** buzz (space bar), wait to be called on ("A1", at normal speed whatever the reading speed), then begin: say the answer out loud and tap **I am answering** within 2 seconds
-   (4 with extra time). After that, typing or choosing has no limit. Not beginning in time is a stall and counts as wrong, as in rule 5-3. The activity cannot hear the
-   student: the tap stands in for the first word. **A bonus** has no buzz and no recognition: tapping **Answer** inside the 20 seconds is the beginning. With the Learn clock there is no wait.
+5. **Answer a toss-up:** buzz (space bar), wait to be called on ("A1", at normal speed whatever the reading speed), then say the answer out loud while a
+   2-second countdown shows the pause that rule 5-3 allows. Nothing has to be pressed: the countdown ends by itself, or with the first letter or choice, and typing or choosing has no limit.
+   **I have no answer** counts as a wrong answer, as in a round. **A bonus** has no buzz and no recognition: tapping **Answer** inside the 20 seconds is the beginning. With the Learn clock there is no wait.
 6. **After a miss:** what that answer really is, a clue, a second try with no clock and no credit, then the answer, why, the worked steps, a picture
    and the marked words that settle the question. Nothing has to be copied or typed again: the test is the question's return, and the page says when that is.
    When a question asks for the odd one out (NOT, LEAST, false), the page says so again above the marked choices, and says why the right choice is the odd one.
@@ -37,7 +37,7 @@ and the clocks still work. On an iPhone, silent mode (the ringer off) silences t
 
 After every set with a clock, and on the opening screen for all sets so far (Regional rules and Extra time apart). Toss-ups and bonuses are never mixed:
 
-- **Toss-ups:** right, right before the end of the question, wrong interruptions, no buzz, stalls, buzzes before the deciding words, the average time to buzz after the reading, points earned
+- **Toss-ups:** right, right before the end of the question, wrong interruptions, no buzz, a buzz with no answer, buzzes before the deciding words, the average time to buzz after the reading, points earned
   and points given away. A wrong interruption gives the other team 4 points, and they can earn 14 more: 4 for the toss-up and 10 for its bonus.
 - **Bonuses:** right, wrong, no answer, the average time to begin, and points earned (a bonus earns its 10 only after a right toss-up, as in a round).
 

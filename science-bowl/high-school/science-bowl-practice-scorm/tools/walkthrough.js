@@ -8,8 +8,8 @@
  *             selected until Submit; reloads before and after an answer; the results, the score, the completion, one interaction
  *             a question; a second set with every question that was missed, one more than ten when their number is odd; a worse
  *             set keeps the best score
- *   regional  a stand-in voice and the page's own clock: buzzing during the reading, 5 s for a toss-up, "A1" at normal speed and then 2 s to
- *             begin, the call at 5 s left of the 20 s of a bonus, which has no second clock, no limit on the typing, all with
+ *   regional  a stand-in voice and the page's own clock: buzzing during the reading, 5 s for a toss-up, "A1" at normal speed and then a pause of 2 s that
+ *             ends by itself, the call at 5 s left of the 20 s of a bonus, which has no second clock, no limit on the typing, all with
  *             the words hidden until the answer; the buzzer report counts toss-ups and bonuses apart
  *   family    one question missed in a set: it comes back in the same set, in the next one and three sets later, each time as
  *             another question on the idea; one without a family that is answered before the deciding words is not learned
@@ -196,27 +196,43 @@ const regional = async (t) => {
   await run(20000); /* the guided question ends by the clock */
   ok((await t.q()).first === 'time', 'the clock did not end the guided question');
   await t.passOn();
-  const done = {}, plan = ['early', 'call', 'stall', 'late', 'timeout', 'early', 'late', 'late', 'late', 'late'], tally = { T: [0, 0], B: [0, 0] };
+  const done = {}, plan = ['early', 'call', 'none', 'late', 'timeout', 'early', 'late', 'late', 'late', 'late'], tally = { T: [0, 0], B: [0, 0] };
   let n = 0;
   for (let g = 0; g < 40 && await page.evaluate(() => App.view()) === 'set'; g++) {
     let q = await t.q();
     const how = q.kind === 2 ? 'late' : plan[n++];
     if (q.kind !== 2) { tally[q.toss ? 'T' : 'B'][0]++; if (how === 'late') tally[q.toss ? 'T' : 'B'][1]++; }
-    /* a buzz on a toss-up: recognized, then two seconds to begin. A bonus begins with the tap itself */
+    /* a buzz on a toss-up: called on, then a pause of two seconds that ends by itself, with nothing to press. A bonus begins with the tap itself */
     const begin = async (name) => {
       let b = await t.q();
       if (!q.toss) { ok(b.phase === 'answer', name + ': a bonus has a second clock (' + b.phase + ')'); return; }
-      ok(b.phase === 'recog', name + ': no wait to be recognized (' + b.phase + ')'); ok(await page.isDisabled('#begin'), name + ': the answer can begin before the buzz is recognized');
-      await page.keyboard.press('Space'); ok((await t.q()).phase === 'recog', name + ': the space bar skips the wait');
-      /* the first time the reading speed is Slower and the voice takes 1.5 s longer over it: the call is still at normal speed, and the time to begin waits for its end.
-         The second time the voice never says that it is done: the time to begin starts after 3 s */
+      const label = () => page.textContent('#call'), front = () => page.evaluate(() => document.activeElement.id || document.activeElement.className);
+      ok(b.phase === 'recog', name + ': no wait to be recognized (' + b.phase + ')'); ok(/^A1/.test(await label()), name + ': the call is not on screen: ' + await label());
+      ok(await page.locator('#begin, #call button').count() === 0, name + ': there is a button to begin'); ok(await page.isDisabled('#submit') && await page.isDisabled('#pass'), name + ': something can be answered before the call is over');
+      /* on a phone the keyboard opens with the tap on the buzzer, and stays only while the same box does */
+      if (q.k === 'sa') { ok(await front() === 'typed', name + ': the box is not ready at the buzz'); await page.evaluate(() => { document.getElementById('typed').mine = 1; }); }
+      await page.keyboard.press('Space'); await page.keyboard.press('Enter'); ok((await t.q()).phase === 'recog', name + ': a key skips the wait');
+      /* the first time the reading speed is Slower and the voice takes 1.5 s longer over it: the call is still at normal speed, and the pause waits for its end.
+         The second time the voice never says that it is done: the pause starts after 3 s */
       const odd = done.calls = (done.calls || 0) + 1, late = [0, 1500, 60000][odd] || 0;
       if (late) await page.evaluate((late) => { window.__late = late; window.__was = Voice.rate(); Voice.rate(0.8); }, late);
+      /* a student in a hurry types during the call: nothing is lost, and the pause is over with it */
+      const hurry = odd > 4 && !done.hurry && q.k === 'sa'; if (hurry) { await page.keyboard.press('q'); done.hurry = 1; }
       await run(1300);
-      if (late) { ok((await t.q()).phase === 'recog', name + ': the time to begin starts before the call is over'); await run(late > 9999 ? 1750 : 1000); }
+      if (late) { ok((await t.q()).phase === 'recog', name + ': the pause starts before the call is over'); await run(late > 9999 ? 1750 : 1000); }
       if (late) await page.evaluate(() => { window.__late = 0; Voice.rate(window.__was); });
-      b = await t.q(); ok(b.phase === 'begin', name + ': no time to begin (' + b.phase + ')'); ok((await page.evaluate(() => window.__said)).includes('A1'), name + ': the player is not called on as A1'); ok(await page.evaluate(() => window.__rates.A1) === 1, name + ': A1 is not said at normal speed'); ok(await page.locator('.buzzer.go').count() === 1, name + ': no button to begin'); if (!done.begun) { done.begun = 1; await t.shot('begin'); }
-      await run(1700); ok((await t.q()).phase === 'begin', name + ': less than 2 seconds to begin'); await page.keyboard.press('Space'); ok((await t.q()).phase === 'answer', name + ': the answer does not begin');
+      ok((await page.evaluate(() => window.__said)).includes('A1'), name + ': the player is not called on as A1'); ok(await page.evaluate(() => window.__rates.A1) === 1, name + ': A1 is not said at normal speed');
+      b = await t.q();
+      if (hurry) { ok(b.phase === 'answer' && await page.inputValue('#typed') === 'q', name + ': letters typed during the call are lost (' + b.phase + ')'); return; }
+      ok(b.phase === 'begin' && /^2Say your (answer|choice) out loud/.test(await label()), name + ': no pause (' + b.phase + ': ' + await label() + ')'); if (!done.begun) { done.begun = 1; await t.shot('begin'); }
+      await page.keyboard.press('Space'); await page.keyboard.press('Enter'); ok((await t.q()).phase === 'begin', name + ': a key is taken for an answer');
+      if (odd === 4 || done.hurry && !done.sooner) { done.sooner = odd !== 4; /* the first letter or the first choice ends the pause */
+        if (q.k === 'sa') { await page.keyboard.press('q'); ok(await page.inputValue('#typed') === 'q', name + ': the first letter is lost'); } else { await page.click('.choice[data-k="1"]'); ok(await page.getAttribute('.choice[data-k="1"]', 'aria-pressed') === 'true', name + ': a choice made during the pause is lost'); }
+        ok((await t.q()).phase === 'answer', name + ': the pause goes on after the answer has begun'); done.soon = 1; return;
+      }
+      await run(950); ok(/^1/.test(await label()), name + ': the pause is not counted down: ' + await label()); await run(400); ok((await t.q()).phase === 'begin', name + ': less than 2 seconds');
+      await run(700); ok((await t.q()).phase === 'answer', name + ': the pause does not end by itself'); ok(q.k === 'sa' ? await front() === 'typed' && await page.evaluate(() => document.getElementById('typed').mine === 1) : /choice/.test(await front()), name + ': the answer is not ready after the pause: ' + await front());
+      if (!done.after) { done.after = 1; await t.shot('answer'); }
     };
     await run(700);
     if (how === 'early') {
@@ -244,22 +260,22 @@ const regional = async (t) => {
       ok(!(await page.isVisible('.clue')), 'the clue came before it was asked for'); await page.click('#giveclue'); ok(await page.isVisible('.clue'), 'no clue');
       await t.answer('right'); ok(/clock ran out/.test(await page.textContent('.verdict')), 'nothing about the clock'); await page.click('#next'); done.time = 1; continue;
     }
-    if (how === 'stall') {
-      await page.keyboard.press('Space'); await run(3000); ok((await t.q()).phase === 'begin', 'too little time to begin an answer'); await run(400);
-      q = await t.q(); ok(q.phase === 'fix' && q.first === 'wrong', 'a buzz with no answer was not counted as wrong'); ok(/stall/.test(await page.textContent('.verdict')) && /did not begin in 2 seconds/.test(await page.textContent('.verdict')), 'the stall is not explained'); await t.passOn(); done.stall = 1; continue;
+    if (how === 'none') { /* a buzz with nothing behind it */
+      await page.keyboard.press('Space'); await begin(q.id); await page.click('#pass');
+      q = await t.q(); ok(q.phase === 'fix' && q.first === 'wrong', 'a buzz with no answer was not counted as wrong'); ok(/A buzz with no answer counts as a wrong answer/.test(await page.textContent('.verdict')) && await page.isVisible('.clue'), 'a buzz with no answer is not explained'); await t.passOn(); done.none = 1; continue;
     }
     await run(1200); await page.keyboard.press('Space'); q = await t.q(); ok(q.buzz > 1 && q.buzz < 1.6, q.id + ': buzz time ' + q.buzz);
     await begin(q.id); await run(60000); ok((await t.q()).phase === 'answer', q.id + ': the typing has a limit');
     await t.answer('right'); ok((await t.q()).first === 'right', q.id + ': right after the buzz, but not taken'); await page.click('#next'); done.late = 1;
   }
-  ok(['early', 'call', 'time', 'stall', 'late', 'begun'].every((x) => done[x]), 'not every clock was tried: ' + Object.keys(done));
+  ok(['early', 'call', 'time', 'none', 'late', 'begun', 'after', 'soon', 'hurry'].every((x) => done[x]), 'not every clock was tried: ' + Object.keys(done));
   ok(await page.evaluate(() => App.view()) === 'results', 'no results'); await t.shot('results');
   ok(/In a round this would be \d+ of 70 points/.test(await page.textContent('.points')), 'the points are wrong: ' + await page.textContent('.points'));
   const heads = await page.locator('.rtable thead th').allTextContents(); ok(heads.includes('Toss-ups') && heads.includes('Bonuses'), 'toss-ups and bonuses are not apart in the table');
   const card = (k) => page.evaluate((k) => { const c = document.querySelector('#buzreport [data-card=' + k + ']'), f = {}; c.querySelectorAll('dt').forEach((d) => { f[d.textContent] = d.nextSibling.textContent; }); return { big: c.querySelector('.big').textContent, f, key: [...c.querySelectorAll('.mixkey li')].map((x) => x.textContent) }; }, k);
   const T = await card('toss'), B = await card('bonus');
   ok(T.big === tally.T[1] + ' of ' + tally.T[0] + ' right' && B.big === tally.B[1] + ' of ' + tally.B[0] + ' right', 'the buzzer report: ' + T.big + '; ' + B.big + ', not ' + JSON.stringify(tally));
-  ok(T.key.includes('1 wrong interruption') && T.key.includes('1 no buzz') && T.key.includes('1 wrong after the end') && T.f['Points given away'] === '4' && T.f['Points earned'] === String(4 * tally.T[1]) && T.f['Stalls: not begun in 2 s'] === '1', 'the toss-up card: ' + JSON.stringify(T));
+  ok(T.key.includes('1 wrong interruption') && T.key.includes('1 no buzz') && T.key.includes('1 wrong after the end') && T.f['Points given away'] === '4' && T.f['Points earned'] === String(4 * tally.T[1]) && T.f['Buzzed with no answer'] === '1', 'the toss-up card: ' + JSON.stringify(T));
   ok(T.f['Buzz after the end, on average'] === '0.8 s' && B.f['Answer begun, on average'] === '1.3 s' && B.f['Points earned'] === '20' && B.key.includes('1 no answer') && B.f['Time allowed'] === '20 s', 'the bonus card: ' + JSON.stringify(B) + ' ' + JSON.stringify(T));
   await page.click('#home'); ok(await page.isVisible('#buzall'), 'no buzzer report on the home screen'); await page.click('#buzall summary'); ok(await page.isVisible('#buzall table'), 'the report does not open'); await t.shot('home-report');
   const kept = await t.save(); await page.reload(); ok(JSON.stringify((await page.evaluate(() => Sched.pack(App.state()))).z) === JSON.stringify(kept.z) && kept.z.length === 3, 'the buzzer report is lost in the save');
@@ -361,7 +377,7 @@ const family = async (t) => {
   /* a question in words that were met before, answered ahead of the deciding words: right, and not learned */
   const id = await page.evaluate(() => { const S = App.state(), it = DATA.items.find((i) => i.cat === 'chem' && i.k === 'sa' && !i.g && !i.va && i.z[0] > 9 && /T$/.test(i.id) && i.j.t === 'w'); S.seen[it.n] = 1; S.rev[it.n] = [0, S.sets + 1]; S.opt.clock = 'regional'; S.opt.hear = 'eye'; App.home(); document.getElementById('start').click(); const C = S.cur, k = C.seq.findIndex((q) => q[2] === it.n); if (k < 0) return ''; C.seq.unshift(C.seq.splice(k, 1)[0]); App.home(); return it.id; });
   ok(id, 'the question to remember is not in the set'); await page.click('#resume'); ok((await t.q()).id === id, 'another question opens'); ok(await page.textContent('.tag.back') === 'Review', 'a question in its own words is not marked "Review"');
-  await page.keyboard.press('Space'); ok((await t.q()).buzz === -3, 'the buzz was not ahead of the deciding words'); await page.waitForSelector('#begin:enabled'); await page.keyboard.press('Space'); await t.answer('right');
+  await page.keyboard.press('Space'); ok((await t.q()).buzz === -3, 'the buzz was not ahead of the deciding words'); await page.waitForSelector('#call.p-answer'); await t.answer('right');
   ok((await t.q()).first === 'right' && /You remembered the question, so this one comes back in your next Chemistry set/.test(await page.textContent('#buzzline')), 'nothing about remembering: ' + await page.textContent('#buzzline')); await t.shot('remembered');
   ok(await page.evaluate((x) => { const S = App.state(), n = DATA.items.find((i) => i.id === x).n; return S.rev[n] && S.rev[n][0] === 0 && S.rev[n][1] === S.sets + 2; }, id), 'a remembered question counts as learned');
 };

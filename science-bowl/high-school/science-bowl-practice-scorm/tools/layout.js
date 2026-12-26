@@ -99,15 +99,16 @@ async function screens(browser, size, dark) {
   await p.click('#start');
   await fits('buzzer', '#pass');
   await p.keyboard.press('Space');
-  await fits('after the buzz', '#begin'); await p.waitForSelector('#begin:enabled'); await fits('to begin', '.clock'); await p.click('#begin');
-  await fits('after the buzz', '#submit');
+  /* the call, the pause and the answer: all in view, and the place to answer never moves */
+  const spot = () => p.evaluate(() => Math.round(document.getElementById('submit').getBoundingClientRect().top)), was = await spot();
+  for (const at of ['recog', 'begin', 'answer']) { await p.waitForSelector('#call.p-' + at); await fits('after the buzz, ' + at, '#pass'); if (Math.abs(await spot() - was) > 1) bad.push(size.join(' x ') + ' after the buzz, ' + at + ': the place to answer moves by ' + (await spot() - was) + ' px'); }
   /* a whole set, all passed, to the results */
   await p.evaluate(() => { const S = App.state(); S.demo = 1; });
   await p.reload();
   /* a whole set: a buzz on every other question, and the rest passed */
   for (let n = 0; n < 60 && await p.evaluate(() => !document.getElementById('home')); n++) {
     if (await p.evaluate(() => { const go = document.getElementById('resume') || document.getElementById('start'); if (go) go.click(); return App.view() === 'results'; })) break;
-    if (n % 2) { await p.evaluate(() => { const b = document.getElementById('buzz'); if (b) b.click(); }); if (await p.locator('#begin').count()) { await p.waitForSelector('#begin:enabled'); await p.click('#begin'); } }
+    if (n % 2) { await p.evaluate(() => { const b = document.getElementById('buzz'); if (b) b.click(); }); if (await p.locator('#call').count()) await p.waitForSelector('#call.p-answer'); }
     await p.evaluate((n) => { const pass = document.getElementById('pass'); if (pass) pass.click(); else if (App.q().phase === 'answer') { const q = App.q().it; if (q.k === 'sa') document.getElementById('typed').value = n % 4 ? 'zzqx' : '987654'; else (q.k === 'rank' ? q.a.slice().reverse() : [q.k === 'mc' ? q.a + 1 : 1]).forEach((x) => document.querySelector('.choice[data-k="' + (x - 1) + '"]').click()); for (let k = 0; k < 2 && App.q().phase === 'answer'; k++) document.getElementById('submit').click(); } if (App.q().phase === 'own') document.getElementById('ownno').click(); if (App.q().phase === 'fix') document.getElementById('showme').click(); document.getElementById('next').click(); }, n);
   }
   if (await p.evaluate(() => App.view()) !== 'results') bad.push(at + ': the set did not reach the results');
