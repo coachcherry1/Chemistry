@@ -8,7 +8,7 @@
  *             selected until Submit; reloads before and after an answer; the results, the score, the completion, one interaction
  *             a question; a second set with every question that was missed, one more than ten when their number is odd; a worse
  *             set keeps the best score
- *   regional  a stand-in voice and the page's own clock: buzzing during the reading, 5 s for a toss-up, "A 1" and then 2 s to
+ *   regional  a stand-in voice and the page's own clock: buzzing during the reading, 5 s for a toss-up, "A1" at normal speed and then 2 s to
  *             begin, the call at 5 s left of the 20 s of a bonus, which has no second clock, no limit on the typing, all with
  *             the words hidden until the answer; the buzzer report counts toss-ups and bonuses apart
  *   family    one question missed in a set: it comes back in the same set, in the next one and three sets later, each time as
@@ -40,17 +40,17 @@ const fakeLMS = () => {
 };
 /* a voice that says 15 characters a second and reports each word; or, with mute, one that never starts */
 const fakeVoice = (mute) => {
-  window.__said = [];
+  window.__said = []; window.__rates = {}; window.__late = 0;
   let queue = [], now = null, timers = [];
   const clear = () => { timers.forEach(clearTimeout); timers = []; };
   function run() {
     if (now || !queue.length || mute) return;
     const u = now = queue.shift();
-    window.__said.push(u.text);
+    window.__said.push(u.text); window.__rates[u.text] = u.rate;
     timers.push(setTimeout(() => u.onstart && u.onstart({}), 60));
     const re = /\S+/g; let m;
     while ((m = re.exec(u.text))) { const at = m.index; timers.push(setTimeout(() => u.onboundary && u.onboundary({ name: 'word', charIndex: at }), 60 + at * 1000 / 15 / u.rate)); }
-    timers.push(setTimeout(() => { clear(); now = null; if (u.onend) u.onend({}); run(); }, 100 + u.text.length * 1000 / 15 / u.rate));
+    timers.push(setTimeout(() => { clear(); now = null; if (u.onend) u.onend({}); run(); }, 100 + window.__late + u.text.length * 1000 / 15 / u.rate));
   }
   const synth = { getVoices: () => [{ name: 'Stand-in', lang: 'en-US', localService: true }], speak: (u) => { queue.push(u); run(); }, cancel: () => { queue = []; clear(); const u = now; now = null; if (u && u.onerror) u.onerror({ error: 'interrupted' }); }, resume() {}, addEventListener() {} };
   Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true });
@@ -207,8 +207,15 @@ const regional = async (t) => {
       let b = await t.q();
       if (!q.toss) { ok(b.phase === 'answer', name + ': a bonus has a second clock (' + b.phase + ')'); return; }
       ok(b.phase === 'recog', name + ': no wait to be recognized (' + b.phase + ')'); ok(await page.isDisabled('#begin'), name + ': the answer can begin before the buzz is recognized');
-      await page.keyboard.press('Space'); ok((await t.q()).phase === 'recog', name + ': the space bar skips the wait'); await run(1300);
-      b = await t.q(); ok(b.phase === 'begin', name + ': no time to begin (' + b.phase + ')'); ok((await page.evaluate(() => window.__said)).includes('A 1'), name + ': the player is not recognized aloud'); if (!done.begun) { done.begun = 1; await t.shot('begin'); }
+      await page.keyboard.press('Space'); ok((await t.q()).phase === 'recog', name + ': the space bar skips the wait');
+      /* the first time the reading speed is Slower and the voice takes 1.5 s longer over it: the call is still at normal speed, and the time to begin waits for its end.
+         The second time the voice never says that it is done: the time to begin starts after 3 s */
+      const odd = done.calls = (done.calls || 0) + 1, late = [0, 1500, 60000][odd] || 0;
+      if (late) await page.evaluate((late) => { window.__late = late; window.__was = Voice.rate(); Voice.rate(0.8); }, late);
+      await run(1300);
+      if (late) { ok((await t.q()).phase === 'recog', name + ': the time to begin starts before the call is over'); await run(late > 9999 ? 1750 : 1000); }
+      if (late) await page.evaluate(() => { window.__late = 0; Voice.rate(window.__was); });
+      b = await t.q(); ok(b.phase === 'begin', name + ': no time to begin (' + b.phase + ')'); ok((await page.evaluate(() => window.__said)).includes('A1'), name + ': the player is not called on as A1'); ok(await page.evaluate(() => window.__rates.A1) === 1, name + ': A1 is not said at normal speed'); ok(await page.locator('.buzzer.go').count() === 1, name + ': no button to begin'); if (!done.begun) { done.begun = 1; await t.shot('begin'); }
       await run(1700); ok((await t.q()).phase === 'begin', name + ': less than 2 seconds to begin'); await page.keyboard.press('Space'); ok((await t.q()).phase === 'answer', name + ': the answer does not begin');
     };
     await run(700);

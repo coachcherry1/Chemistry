@@ -8,9 +8,9 @@ Department of Energy's sample questions of 2018 to 2022 (public domain); the fee
 **Web version (GitHub Pages):**
 https://coachcherry1.github.io/Chemistry/science-bowl/high-school/science-bowl-practice-scorm/src/index.html
 
-**Schoology:** upload `dist/science-bowl-practice-v7.zip` as a SCORM package. It is marked completed after the first full set and reports the
+**Schoology:** upload `dist/science-bowl-practice-v8.zip` as a SCORM package. It is marked completed after the first full set and reports the
 best set's first-try percent (0 to 100, no mastery score). Students can come back for as many sets as they like; 1,200 questions are 120 sets of 10.
-A package already posted can be replaced by this one: the saves of v1 to v6 still open. The buzzer report starts fresh with v7, because earlier versions kept toss-up and bonus times together.
+A package already posted can be replaced by this one: the saves of v1 to v7 still open. The buzzer report starts fresh with v7, because earlier versions kept toss-up and bonus times together.
 
 **Check the voice first.** The reading uses the voice built into the browser, so nothing is sent anywhere. It has not been heard on a
 school Chromebook inside Schoology yet: play one question there before assigning it. With no voice the words appear at reading pace
@@ -25,7 +25,7 @@ and the clocks still work. On an iPhone, silent mode (the ringer off) silences t
    silent. The voice and its speed can be changed. The choices come one at a time, each as it is read (at reading pace in silence). In Learn,
    **Show it all now** brings the rest at once, and choices that are covered are not read until the student uncovers them.
 4. **Pick 10 or 20 questions,** toss-up and bonus in turn. The first time, one guided question shows how it works.
-5. **Answer a toss-up:** buzz (space bar), wait about a second to be recognized ("A 1"), then begin: say the answer out loud and tap **I am answering** within 2 seconds
+5. **Answer a toss-up:** buzz (space bar), wait to be called on ("A1", at normal speed whatever the reading speed), then begin: say the answer out loud and tap **I am answering** within 2 seconds
    (4 with extra time). After that, typing or choosing has no limit. Not beginning in time is a stall and counts as wrong, as in rule 5-3. The activity cannot hear the
    student: the tap stands in for the first word. **A bonus** has no buzz and no recognition: tapping **Answer** inside the 20 seconds is the beginning. With the Learn clock there is no wait.
 6. **After a miss:** what that answer really is, a clue, a second try with no clock and no credit, then the answer, why, the worked steps, a picture

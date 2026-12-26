@@ -1,5 +1,11 @@
 # Learning review: Science Bowl Practice
 
+## 2026-12-26, v8 (the teacher: call on them the way they are called on in a round)
+
+- **Desirable difficulty:** after a buzz the voice says "A1", as the recognizer does, at normal speed whatever reading speed is chosen. The 2 seconds to begin start when the call is over, so none of them are lost to a
+  voice that starts late.
+- **To watch:** how each device's voice says "A1".
+
 ## 2026-12-26, v7 (the teacher: copying is not retrieval, a promised question did not return, and "smectic" was answered from the opening words)
 
 - **Retrieval practice:** the last step after a miss was "type the right answer once", with the answer or its explanation in view. That was copying from working memory, so it is gone for every kind of question.

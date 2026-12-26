@@ -15,8 +15,11 @@ var CONFIG = {
     eye: { name: 'On screen, silent', line: 'You read it yourself' }
   },
   lengths: [10, 20],
-  /* seconds between the buzz and being recognized */
+  /* the player who buzzes, as the moderator calls them (rule 4-1) */
+  player: 'A1',
+  /* seconds between the buzz and the time to begin: at least the first; the second only if the voice never says it is done */
   recognize: 1.2,
+  recognizeMost: 3,
   /* a missed question comes back this many questions later, once in a set */
   returnGap: 4,
   /* sets to wait before a missed question is asked again: after the miss, and after it is right once */

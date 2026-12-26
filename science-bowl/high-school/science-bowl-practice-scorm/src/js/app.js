@@ -308,7 +308,7 @@ var App = (function () {
     if (!Q || !Q.limit) { clearInterval(timer); return; }
     var left = Q.limit - (Date.now() - Q.t0) / 1000;
     var ring = $('ring'), sec = $('sec');
-    if (ring) ring.style.strokeDashoffset = String((1 - Math.max(0, left) / Q.limit) * 339.3);
+    if (ring && Q.phase !== 'recog') ring.style.strokeDashoffset = String((1 - Math.max(0, left) / Q.limit) * 339.3);
     if (sec) sec.textContent = String(Math.max(0, Math.ceil(left)));
     if (Q.phase === 'think' && !isToss(Q.it) && left <= 5 && !Q.called) {
       Q.called = true;
@@ -334,10 +334,18 @@ var App = (function () {
     Voice.stop();
     /* a bonus has no buzzer: the captain begins to answer, and the clock stops */
     if (!isToss(Q.it)) { Q.limit = 0; phase('answer'); return; }
-    if (Q.hear !== 'eye') { Voice.buzz(); setTimeout(function () { if (Q === asked && Q.phase === 'recog') Voice.say('A 1'); }, 350); }
     Q.t0 = Date.now(); Q.limit = CONFIG.recognize;
+    /* called on as in a round: "A1", at normal speed whatever the reading speed. The time to begin starts when it has been said */
+    if (Q.hear !== 'eye') {
+      Voice.buzz();
+      if (Voice.ok()) Q.limit = CONFIG.recognizeMost;
+      setTimeout(function () {
+        if (Q !== asked || Q.phase !== 'recog') return;
+        Voice.say(CONFIG.player, function () { if (Q === asked && Q.phase === 'recog') Q.limit = CONFIG.recognize; }, 1);
+      }, 350);
+    }
     phase('recog');
-    say('A 1. You are recognized.');
+    say(CONFIG.player);
     tick();
   }
 
@@ -700,12 +708,12 @@ var App = (function () {
     clockText();
   }
 
-  /* the moment after a buzz: "A 1", then two seconds to begin. The computer cannot hear the answer, so the button stands for it */
+  /* the moment after a buzz: "A1", then two seconds to begin. The computer cannot hear the answer, so the button stands for it */
   function recognized(box) {
     var on = Q.phase === 'begin';
     var b = h('button', { type: 'button', id: 'begin', 'class': 'buzzer go', disabled: !on, onclick: begin });
     b.innerHTML = '<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rail" cx="60" cy="60" r="54"/><circle class="ring" id="ring" cx="60" cy="60" r="54" stroke-dasharray="339.3" stroke-dashoffset="0"/></svg>' +
-      '<span class="bword">' + (on ? 'I am<br>answering' : 'A 1') + '</span><span class="bkey">' + (on ? 'space bar' : 'one moment') + '</span>';
+      '<span class="bword">' + (on ? 'I am<br>answering' : CONFIG.player) + '</span><span class="bkey">' + (on ? 'space bar' : 'one moment') + '</span>';
     box.appendChild(h('div', { 'class': 'buzzbox' }, [b, h('div', { 'class': 'clock' }, [on ? h('span', { id: 'sec', 'class': 'sec', text: String(Q.clock.start) }) : null,
       h('span', { 'class': 'clockline', text: on ? 'seconds to begin. Say it out loud and tap.' : 'You buzzed. That is you: team A, player 1.' })])]));
   }
@@ -1048,7 +1056,7 @@ var App = (function () {
     p.innerHTML = '';
     var col = function (title, items) { return h('div', {}, [h('h3', { text: title }), h('ul', {}, items.map(function (x) { return rich('li', '', x); }))]); };
     p.appendChild(h('div', { 'class': 'rulecols' }, [
-      col('In a round', ['A <b>toss-up</b> is worth 4 points. After it is read, both teams have 5 seconds to buzz.', 'After a buzz the moderator recognizes the player ("A 1": team A, player 1). The answer has to begin within 2 seconds of that. A longer pause is a stall, and it counts as a wrong answer.', 'You may buzz before the end. If that answer is wrong, the other team gets 4 points, hears the whole question again, and can earn 14 more.', 'A right toss-up earns a <b>bonus</b>, worth 10 points. The team has 20 seconds to begin its answer, with a call at 5 seconds left.', 'A question is read once, and only the first answer counts.']),
+      col('In a round', ['A <b>toss-up</b> is worth 4 points. After it is read, both teams have 5 seconds to buzz.', 'After a buzz the moderator recognizes the player ("A1": team A, player 1). The answer has to begin within 2 seconds of that. A longer pause is a stall, and it counts as a wrong answer.', 'You may buzz before the end. If that answer is wrong, the other team gets 4 points, hears the whole question again, and can earn 14 more.', 'A right toss-up earns a <b>bonus</b>, worth 10 points. The team has 20 seconds to begin its answer, with a call at 5 seconds left.', 'A question is read once, and only the first answer counts.']),
       col('Short answers', ['Numbers are exact and in simplest form: 3/4, not 6/8; 2√3, not 3.46; 9π, not 28.3.', 'No square root stays under a fraction line: √2/2, not 1/√2.', 'A unit is optional. If you give one, it has to be right.', 'Say which law or effect it is by name. A description is not enough.', 'For a list, give the numbers, "all" or "none".']),
       col('In this activity', ['Spelling does not count, because in a round you speak. A word that is really another word is still wrong.', 'If your answer is close, you compare it with the official one and decide. Your coach sees that it was your own call.', 'The computer cannot hear you. After a buzz, say the answer out loud and tap "I am answering" as you begin. Typing it has no time limit.', 'A missed question comes back: later in the set, in the next set, and once more after that. For 60 ideas it comes as another question on the same idea. One that is tagged "Variation" was written for this activity.', 'If you know a question again and answer before the words that settle it, it stays on the list.'])
     ]));

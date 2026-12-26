@@ -4,7 +4,7 @@
  *        chunks   [{ text, marks: [[character, word], ...] }]: what to say, and where each word on screen begins
  *        onword   called with the number of the last word that has been read
  *        silent   no voice: the words come at reading pace
- *   Voice.say(text)      one line, such as "5 seconds" or an explanation
+ *   Voice.say(text, onend, speed)      one line, such as "5 seconds" or an explanation; at the reading speed unless one is given
  *   Voice.stop()
  *   Voice.list()         the English voices on this computer
  *   Voice.ok()           is there a voice at all?
@@ -45,10 +45,10 @@ var Voice = (function () {
     return voices[0] || null;
   }
 
-  function utter(text) {
+  function utter(text, speed) {
     var u = new Utter(text), v = voice();
     if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
-    u.rate = rate;
+    u.rate = speed || rate;
     /* Chrome forgets an utterance that nothing points to, and its end never comes */
     keep.push(u);
     if (keep.length > 12) keep.shift();
@@ -137,14 +137,14 @@ var Voice = (function () {
     return { stop: function () { if (mine === token) stop(); } };
   }
 
-  function say(text, onend) {
+  function say(text, onend, speed) {
     stop();
     if (!ok()) { if (onend) onend(); return; }
     var mine = token;
     pieces(text).forEach(function (t, k, all) {
       setTimeout(function () {
         if (mine !== token) return;
-        var u = utter(t);
+        var u = utter(t, speed);
         if (k === all.length - 1) u.onend = u.onerror = function () { if (mine === token && onend) onend(); };
         try { synth.speak(u); } catch (e) { /* no voice after all */ }
       }, 70);
