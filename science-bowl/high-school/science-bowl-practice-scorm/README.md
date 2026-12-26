@@ -8,9 +8,9 @@ Department of Energy's sample questions of 2018 to 2022 (public domain); the fee
 **Web version (GitHub Pages):**
 https://coachcherry1.github.io/Chemistry/science-bowl/high-school/science-bowl-practice-scorm/src/index.html
 
-**Schoology:** upload `dist/science-bowl-practice-v12.zip` as a SCORM package. It is marked completed after the first full set and reports the
+**Schoology:** upload `dist/science-bowl-practice-v13.zip` as a SCORM package. It is marked completed after the first full set and reports the
 best set's first-try percent (0 to 100, no mastery score). Students can come back for as many sets as they like; 1,500 questions are 150 sets of 10.
-A package already posted can be replaced by this one: the saves of v1 to v11 still open. The buzzer report starts fresh with v7, because earlier versions kept toss-up and bonus times together.
+A package already posted can be replaced by this one: the saves of v1 to v12 still open. The buzzer report starts fresh with v7, because earlier versions kept toss-up and bonus times together.
 
 **Check the voice first.** The reading uses the voice built into the browser, so nothing is sent anywhere. It has not been heard on a
 school Chromebook inside Schoology yet: play one question there before assigning it. With no voice the words appear at reading pace
@@ -27,6 +27,7 @@ and the clocks still work. On an iPhone, silent mode (the ringer off) silences t
 4. **Pick 10 or 20 questions,** toss-up and bonus in turn. The first time, one guided question of the category chosen (one of ten) shows how it works.
 5. **Answer a toss-up:** buzz (space bar), wait to be called on ("A1", at normal speed whatever the reading speed), then say the answer out loud while a
    2-second countdown shows the pause that rule 5-3 allows. Nothing has to be pressed: the countdown ends by itself, or with the first letter or choice, and typing or choosing has no limit.
+   A buzz before the choices have been read keeps the rest hidden until the answer is in. The student gives a letter, or types the words of the choice (rule 3-3).
    **I have no answer** counts as a wrong answer, as in a round. **A bonus** has no buzz and no recognition: tapping **Answer** inside the 20 seconds is the beginning. With the Learn clock there is no wait.
 6. **After a miss:** what that answer really is, a clue, a second try with no clock and no credit, then the answer, why, the worked steps, a picture
    and the marked words that settle the question. Nothing has to be copied or typed again: the test is the question's return, and the page says when that is.
@@ -43,7 +44,7 @@ After every set with a clock, and on the opening screen for all sets so far (Reg
 
 ## Short answers
 
-334 questions are multiple choice; the other 866 are answered as in a round. `judge.js` reads a typed answer the way a moderator hears a spoken one:
+432 questions are multiple choice; the other 1,068 are answered as in a round. `judge.js` reads a typed answer the way a moderator hears a spoken one:
 
 - **Terms:** capitals, plurals, hyphens and small misspellings are forgiven. A misspelling that is another real word is not
   (mitosis for meiosis, nitrate for nitrite). A last name is enough for a law.

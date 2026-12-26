@@ -293,7 +293,7 @@ index's AP Chemistry tab. Long questions start at difficulty 4, short ones at 3.
 source PDFs, their raw text, `frq-text/` (clean hand-checked wording of every question), two multiple-choice practice exams (60 questions each, no keys) and `REFERENCE.md`, which is where to look when
 writing new AP questions. These are College Board materials, published as released.
 
-## Science Bowl (`science-bowl/`; package zip v12, SCHEMA 1; 1,500 questions and 180 variations)
+## Science Bowl (`science-bowl/`; package zip v13, SCHEMA 1; 1,500 questions and 180 variations)
 
 - **Folder for Science Bowl only** (the teacher). `PLAN.md` is the approved plan with the teacher's answers at its top: DOE sample questions of 2018 to 2022
   only, in batches of 300 (25 toss-up and bonus pairs per category; five are built, 125 pairs per category) as the teacher asks for them, the student decides a close call (marked "own call"),
@@ -320,11 +320,15 @@ writing new AP questions. These are College Board materials, published as releas
 - **Judge (`judge.js`):** right, wrong (with its line), close (own call), or right in the wrong form (asked again, not counted). `tools/judge-cases.js` holds 3,327 typed answers with their verdicts: add one for every misjudged answer a student reports.
 - **Voice:** the browser's `speechSynthesis`; every word that would be misread has a spoken form (`text.js`, `node build/build.js --say`). No microphone. There is no voice in a cloud session, so the sound is checked by the teacher.
   It works on the teacher's phone (Dec 2026), but **not with the ringer off** (an iPhone's silent mode silences it), so the opening screen says so on a touch screen. `voice.js` is proven on a real phone: do not change how it starts without a real one to test on.
-- **The choices come one at a time** (zip v2, the teacher), box and letter too, each when its first word is read (`tell()` and `reveal_words()` in `app.js`), with every clock and way of hearing it. After an early buzz all are shown, to be chosen.
+- **The choices come one at a time** (zip v2, the teacher), box and letter too, each when its first word is read (`tell()` and `reveal_words()` in `app.js`), with every clock and way of hearing it.
   In Learn, covered choices are not read until they are uncovered, and **Show it all now** skips the wait. The walkthrough's `coming` student checks it.
 - **Questions that ask for the odd one out** (zip v6, the teacher found the feedback contradictory): a check on a false statement and a strike through a true one need words. Each has an `O` line in the source (what is asked for ::
   why the right choice is it), shown above the choices and under the right one once an answer is in; its true statements begin "True, so this is not the one." and are not struck through. The validator and `tools/layout.js` check it.
-- **Saves:** the questions waiting for review are packed one character each (`packRev` in `sched.js`), the whole save at most about 3,700 of 4,096 characters with all 1,500 waiting (each set of 300 adds about 310, so a sixth would leave about 100 to spare: pack it tighter first); saves of zips v1 to v11 still open (the validator checks both).
+- **After an early buzz nothing more is shown** (zip v13, the teacher; `cutOff()` in `app.js`), with every way of hearing it, on toss-ups, bonuses, lists and orders: unread choices are boxes with their letter and "not read" until the answer is in.
+  The answer is a letter, read or not, or the words of the choice (rule 3-3; `Judge.choice`, exact words, a value in any usual form). The box is focused at the buzz only when no choice was read, so a phone's keyboard does not cover choices that were.
+  Never bring the choices up before the answer again. The walkthrough's `cut` student checks every phase.
+- **No advice to buzz later** (zip v13, the teacher): the results do not turn wrong answers of all kinds into "wait a second". Any line about buzzing comes from the toss-up numbers of the buzzer report.
+- **Saves:** the questions waiting for review are packed one character each (`packRev` in `sched.js`), the whole save at most about 3,700 of 4,096 characters with all 1,500 waiting (each set of 300 adds about 310, so a sixth would leave about 100 to spare: pack it tighter first); saves of zips v1 to v12 still open (the validator checks both).
   `serials.json` numbers never change.
 - **Pictures:** `Figs` names are shared by all categories; a picture used by two questions with different points takes an argument (`F eras trilobites :: ...`). On a fixed light fill (rock, water, ice) use fixed colours, not `c1`, or dark mode hides them;
   on the page itself never use a fixed dark colour, and never name in a caption a colour that changes in dark mode.

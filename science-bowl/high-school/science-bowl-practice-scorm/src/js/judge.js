@@ -1,6 +1,7 @@
 /* judge.js: reads a typed answer the way a Science Bowl moderator hears a spoken one.
  *
  *   Judge.check(item, typed)  ->  { v, fb, msg, arg }
+ *   Judge.choice(item, typed)  ->  { v, k }, for a multiple-choice question that is answered in words
  *
  *   v    'right'
  *        'wrong'   fb is the line written for this wrong answer (an index into item.fb), or msg names a general slip
@@ -850,6 +851,40 @@ var Judge = (function () {
     return { v: 'wrong', msg: out.length && missed.length ? 'both' : out.length ? 'toomany' : 'toofew', out: out, missed: missed };
   }
 
+  /* ------------------------------------------------- a choice given in words */
+
+  /* rule 3-3: a multiple-choice question is answered with the letter or with the words of the choice, exactly as they are in the
+     question or as they are read; a value may be written in any usual way. Used after a buzz that came before all the choices were read.
+     k is the choice that was meant, or -1. 'close': some of its words, and the student compares */
+  function shown(t) { return (typeof t === 'string' ? t : t[0]).replace(/<sup>(.*?)<\/sup>/g, '^($1)').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'); }
+  function spoken(t) { return typeof t === 'string' ? shown(t) : t[1]; }
+  /* the same signs in the same order, whatever the spaces and brackets */
+  function signs(s) { return mathWords(s).normalize('NFKD').toLowerCase().replace(/\bequals\b/g, '=').replace(/\bover\b|\bdivided by\b/g, '/').replace(/[\s^(){}*]/g, ''); }
+  function value(s) {
+    s = s.replace(/^(a|one|\d+)\s+(hundred|thousand|million|billion)$/i, function (m, a, b) { return (+a || 1) * { hundred: 1e2, thousand: 1e3, million: 1e6, billion: 1e9 }[b.toLowerCase()]; });
+    var p = parse(plain(s, true), {}, false);
+    return p && !p.rest ? val(p.tree)[0] : null;
+  }
+
+  function choice(item, typed) {
+    typed = String(typed).replace(/\s+/g, ' ').trim();
+    if (!/[a-z0-9π√]/i.test(typed)) return { v: 'empty', k: -1 };
+    var opt = item.o.map(function (o) { return o.map(shown).join(' '); }), said = item.o.map(function (o) { return o.map(spoken).join(' '); }), a = item.a, k, r;
+    var core = typed.replace(/^(?:the answer is|it is|it's|its|is|the)\s+/i, '').replace(/\s*\.$/, ''), t = signs(core), n = value(core);
+    var take = function (k) { return k === a ? { v: 'right', k: k } : { v: 'wrong', k: k }; };
+    var letter = /^\(?([wxyz])\s*(?:[).:,].*)?$/i.exec(core);
+    if (letter) return take('wxyz'.indexOf(letter[1].toLowerCase()));
+    for (k = 0; k < 4; k++) if (signs(opt[k]) === t || signs(said[k]) === t) return take(k);
+    if (n !== null) for (k = 0; k < 4; k++) if (value(opt[k]) !== null && same(value(opt[k]), n)) return take(k);
+    /* in a formula with a plus or a minus the words alone do not tell the choices apart */
+    if (opt.some(function (o) { return /[\w)] [+−] [\w(]/.test(o); })) {
+      var all = function (s) { return s.replace(/[^a-z0-9]/g, '').split('').sort().join(''); };
+      return { v: all(t) === all(signs(opt[a])) ? 'close' : 'wrong', k: -1 };
+    }
+    r = term([opt[a], said[a]], { no: item.o.map(function (o, k) { return { w: k === a ? [] : [opt[k], said[k]], fb: k }; }) }, core, {}, {});
+    return r.v === 'right' ? { v: 'right', k: a, spell: r.spell } : r.v === 'wrong' && r.fb !== undefined ? take(r.fb) : { v: r.v === 'close' ? 'close' : 'wrong', k: -1 };
+  }
+
   /* --------------------------------------------------------------- the lot */
 
   var SAY = {
@@ -904,6 +939,6 @@ var Judge = (function () {
 
   function say(r) { return r.msg ? SAY[r.msg].replace('{}', r.arg === undefined ? '' : String(r.arg)) : ''; }
 
-  return { check: check, pick: pick, say: say, SAY: SAY, words: words, one: one, dist: dist, slack: slack, reach: reach, readNumber: readNumber, sound: sound, unit: unit };
+  return { check: check, pick: pick, choice: choice, say: say, SAY: SAY, words: words, one: one, dist: dist, slack: slack, reach: reach, readNumber: readNumber, sound: sound, unit: unit };
 })();
 if (typeof module !== 'undefined') module.exports = Judge;

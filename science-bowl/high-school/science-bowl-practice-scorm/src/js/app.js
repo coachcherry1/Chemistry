@@ -35,6 +35,12 @@ var App = (function () {
   function isToss(it) { return /T$/.test(it.id); }
   /* the phases between a buzz and the end of the answer */
   function buzzedNow() { return Q.timed && (Q.phase === 'recog' || Q.phase === 'begin' || Q.phase === 'answer'); }
+  /* interrupted before every choice was read to its end. What was not read stays hidden until the answer is in (the teacher, zip v13) */
+  function cutOff() { return !!Q.it.o && buzzedNow() && Q.buzzWord < Q.words - 1; }
+  /* rule 3-3: a multiple-choice question can be answered with the words of the choice, too */
+  function inWords() { return Q.it.k === 'mc' && cutOff(); }
+  /* the box to type in is ready at the buzz: always for a short answer, and here when no choice was read that could be chosen */
+  function boxFirst() { return Q.it.k === 'sa' || (inWords() && Q.word < Q.it.w.length); }
 
   function save() { if (!solo) SCORM.saveState(Sched.pack(S)); }
 
@@ -369,7 +375,14 @@ var App = (function () {
     var it = Q.it, r;
     Q.msg = '';
     if (Q.phase === 'answer') Q.at = Q.timed ? Q.buzzWord : Q.word;
-    if (it.k === 'mc') {
+    Q.free = false;
+    if (inWords() && $('typed').value.trim()) {
+      /* the words of a choice: judged as that choice. Words that are in none of them are a wrong answer */
+      Q.said = $('typed').value.trim();
+      r = Judge.choice(it, Q.said);
+      if (r.k >= 0) { Q.sel = r.k; Q.said = 'WXYZ'[r.k] + ') ' + strip(option(it, r.k)); if (r.v === 'wrong') r.line = it.no[r.k]; }
+      else Q.free = true;
+    } else if (it.k === 'mc') {
       if (Q.sel === null) return;
       Q.said = 'WXYZ'[Q.sel] + ') ' + strip(option(it, Q.sel));
       r = Q.sel === it.a ? { v: 'right' } : { v: 'wrong', line: it.no[Q.sel] };
@@ -450,14 +463,15 @@ var App = (function () {
 
   /* the student is sure that the computer misread a first answer */
   function claim() {
+    Q.said = Q.firstSaid; Q.free = Q.firstFree;
     if (Q.kind !== DEMO && !solo) { Sched.overrule(S); Sched.stay(S.cur); save(); report(true); }
     Q.first = 'right'; Q.own = 1; Q.claimed = true;
     done();
   }
-  function canClaim() { return Q.it.k === 'sa' && Q.first === 'wrong' && !Q.reopened && !Q.why && !Q.claimed && Q.firstLine === null && !!Q.firstSaid; }
+  function canClaim() { return (Q.it.k === 'sa' || Q.firstFree) && Q.first === 'wrong' && !Q.reopened && !Q.why && !Q.claimed && Q.firstLine === null && !!Q.firstSaid; }
 
   function record(v, quiet) {
-    Q.firstSaid = v === 'wrong' ? Q.said : ''; Q.firstLine = Q.line;
+    Q.firstSaid = v === 'wrong' ? Q.said : ''; Q.firstLine = Q.line; Q.firstFree = !!Q.free;
     if (Q.kind === DEMO || solo) return;
     var C = S.cur, graded = C.seq[C.i][1] !== 2;
     /* a question met before, answered right ahead of the words that settle it: the question was remembered, not the idea */
@@ -473,9 +487,9 @@ var App = (function () {
     var C = S.cur;
     if (C.seq[C.i][1] === 2) return;
     var it = Q.it, ans = it.k === 'mc' ? 'WXYZ'[it.a] : strip(T(it.ans));
-    var said = v === 'time' ? 'no answer: time' : v === 'pass' ? 'no answer: did not know' : it.k === 'mc' && Q.said ? Q.said[0] : Q.said || 'no answer';
+    var said = v === 'time' ? 'no answer: time' : v === 'pass' ? 'no answer: did not know' : it.k === 'mc' && Q.said && !Q.free ? Q.said[0] : Q.said || 'no answer';
     if (!v) said += ' (own call)';   /* only decide() and claim() report without a verdict: the student compared the answers */
-    SCORM.recordAnswer('SB-' + it.id.replace(/\./g, '-') + '-set' + (S.sets + 1), said, ans, right, it.k === 'mc' ? 'choice' : 'fill-in');
+    SCORM.recordAnswer('SB-' + it.id.replace(/\./g, '-') + '-set' + (S.sets + 1), said, ans, right, it.k === 'mc' && !Q.free ? 'choice' : 'fill-in');
   }
 
   function strip(html) { return html.replace(/<sup>/g, '^').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>'); }
@@ -514,7 +528,7 @@ var App = (function () {
       if (it.x) box.appendChild(h('p', { 'class': 'askline', id: 'askline', hidden: true }, [h('b', { text: 'Asked for: ' }), rich('span', '', T(it.x[0]) + '.')]));
       var list = h('ul', { 'class': 'choices ' + it.k + (it.x ? ' odd' : ''), id: 'choices' });
       it.o.forEach(function (o, k) {
-        var btn = h('button', { type: 'button', 'class': 'choice', 'data-k': k, onclick: function () { choose(k); } }, [h('b', { 'class': 'key', text: it.k === 'mc' ? 'WXYZ'[k] : String(k + 1) }), h('span', { 'class': 'ctext' }, [run(o)]), h('span', { 'class': 'mark', 'aria-hidden': 'true' })]);
+        var btn = h('button', { type: 'button', 'class': 'choice', 'data-k': k, onclick: function () { choose(k); } }, [h('b', { 'class': 'key', text: it.k === 'mc' ? 'WXYZ'[k] : String(k + 1) }), h('span', { 'class': 'ctext' }, [run(o), h('span', { 'class': 'notread', text: 'not read' })]), h('span', { 'class': 'mark', 'aria-hidden': 'true' })]);
         list.appendChild(h('li', { 'data-k': k }, [btn, h('p', { 'class': 'line' })]));
       });
       box.appendChild(list);
@@ -533,7 +547,7 @@ var App = (function () {
     if ($('choices').children[k].classList.contains('off')) return;
     if (Q.phase === 'begin') begin();
     if (Q.phase !== 'answer' && Q.phase !== 'fix') return;
-    if (it.k === 'mc') { if (Q.struck[k]) return; Q.sel = k; }
+    if (it.k === 'mc') { if (Q.struck[k]) return; Q.sel = k; if ($('typed')) $('typed').value = ''; }
     else {
       Q.none = false;
       var at = Q.picks.indexOf(k + 1);
@@ -565,16 +579,17 @@ var App = (function () {
     var P = Q.phase, buzzed = buzzedNow(), coming = P === 'read' || P === 'think' || P === 'answer' || buzzed;
     var hide = coming && (Q.timed || Q.hear !== 'eye');
     var ws = $('qpanel').querySelectorAll('.w');
-    /* after a buzz the rest stays unread, except that a choice has to be seen to be chosen */
-    var from = buzzed && Q.it.o ? Q.it.w.length : 1e9;
-    for (var k = 0; k < ws.length; k++) ws[k].classList.toggle('off', hide && k > Q.word && k < from);
+    /* after a buzz nothing more is shown: the rest was never read */
+    for (var k = 0; k < ws.length; k++) ws[k].classList.toggle('off', hide && k > Q.word);
     slots();
     if (!Q.it.o) return;
-    /* a choice comes, box and letter too, when its first word is read */
+    /* a choice comes, box and letter too, when its first word is read. After a buzz the letters are there without the words: a letter
+       can be given for a choice that was not read, as in a round */
     var waiting = P !== 'answer' && P !== 'begin' && P !== 'fix';
     [].forEach.call($('choices').children, function (li, k) {
-      var off = coming && !buzzed && +li.querySelector('.w').getAttribute('data-i') > Q.word;
+      var unread = coming && +li.querySelector('.w').getAttribute('data-i') > Q.word, off = unread && !buzzed;
       li.classList.toggle('off', off);
+      li.classList.toggle('unread', unread && buzzed);
       li.firstChild.disabled = off || waiting || !!Q.struck[k];
     });
   }
@@ -685,7 +700,7 @@ var App = (function () {
     ({ read: buzzer, think: buzzer, recog: answering, begin: answering, answer: answering, own: owning, fix: fixing, done: finished })[P](box);
     if (P === 'read') { var bz = $('buzz'); if (bz) bz.focus({ preventScroll: true }); }
     if (P === 'answer' || P === 'fix') focusAnswer();
-    if (P === 'recog' && Q.it.k === 'sa') focusAnswer();
+    if (P === 'recog' && boxFirst()) focusAnswer();
     if (P === 'done') $('next').focus({ preventScroll: true });
   }
 
@@ -693,7 +708,7 @@ var App = (function () {
     var s = $('submit'), none = $('pass'), wait = Q.phase === 'recog' || Q.phase === 'begin';
     called();
     if (none) none.disabled = Q.phase === 'recog';
-    if (s) s.disabled = wait || Q.it.k === 'mc' ? Q.sel === null : Q.it.k === 'sa' ? false : Q.it.k === 'rank' ? Q.picks.length < Q.it.o.length : !Q.picks.length && !Q.none;
+    if (s) s.disabled = inWords() ? wait || (Q.sel === null && !$('typed').value.trim()) : wait || Q.it.k === 'mc' ? Q.sel === null : Q.it.k === 'sa' ? false : Q.it.k === 'rank' ? Q.picks.length < Q.it.o.length : !Q.picks.length && !Q.none;
     var p = $('picked');
     if (p) p.textContent = pickedText();
     var n = $('none');
@@ -704,7 +719,8 @@ var App = (function () {
 
   function pickedText() {
     var it = Q.it;
-    if (it.k === 'mc') return Q.sel === null ? 'No choice yet.' : 'Your choice: ' + 'WXYZ'[Q.sel];
+    if (inWords() && $('typed') && $('typed').value.trim()) return 'Your answer, in words.';
+    if (it.k === 'mc') return Q.sel === null ? inWords() ? 'No answer yet.' : 'No choice yet.' : 'Your choice: ' + 'WXYZ'[Q.sel];
     if (Q.none) return 'Your answer: none of them';
     return Q.picks.length ? (it.k === 'rank' ? 'Your order: ' : 'Your answer: ') + (it.k === 'rank' ? Q.picks : Q.picks.slice().sort()).join(', ') : 'Nothing chosen yet.';
   }
@@ -723,7 +739,7 @@ var App = (function () {
 
   /* a toss-up after the buzz: the call, the pause counted down, and then only the words. The ring is no button: nothing has to be pressed */
   function called() {
-    var c = $('call'), P = Q.phase, mc = Q.it.k === 'mc', sa = Q.it.k === 'sa';
+    var c = $('call'), P = Q.phase, words = inWords(), mc = Q.it.k === 'mc' && !words, sa = Q.it.k === 'sa';
     if (!c || c.getAttribute('data-p') === P) return;
     c.setAttribute('data-p', P);
     c.className = 'callrow p-' + P;
@@ -731,7 +747,7 @@ var App = (function () {
       (P === 'begin' ? '<b id="sec">' + CONFIG.pause + '</b>' : '<b>' + CONFIG.player + '</b>') + '</div>';
     var line = P === 'recog' ? ['You buzzed.', 'That is you: team A, player 1.'] :
       P === 'begin' ? ['Say your ' + (mc ? 'choice' : 'answer') + ' out loud.', 'A round gives you ' + CONFIG.pause + ' seconds.'] :
-      [sa ? 'Now type what you said.' : mc ? 'Now click your choice, and submit.' : Q.it.k === 'all' ? 'Now click every one that belongs, and submit.' : 'Now click them in your order, and submit.', 'No clock from here.'];
+      [sa ? 'Now type what you said.' : words ? 'Now give the letter, or type the words.' : mc ? 'Now click your choice, and submit.' : Q.it.k === 'all' ? 'Now click every one that belongs, and submit.' : 'Now click them in your order, and submit.', 'No clock from here.'];
     c.appendChild(h('div', {}, [h('h2', { 'class': 'lead', text: line[0] }), h('p', { 'class': 'begin', text: line[1] })]));
     if (P === 'begin') say(line[0]);
   }
@@ -748,7 +764,7 @@ var App = (function () {
     var buzzed = Q.timed && (Q.phase === 'begin' || Q.phase === 'answer');
     if (Q.phase === 'answer' || buzzed) Q.line = null;
     else if (Q.phase !== 'read' && Q.phase !== 'think') return;
-    clearInterval(timer); Q.limit = 0; Q.said = ''; Q.sel = null; Q.picks = []; Q.none = false;
+    clearInterval(timer); Q.limit = 0; Q.said = ''; Q.free = false; Q.sel = null; Q.picks = []; Q.none = false;
     /* a buzz with no answer behind it is a wrong answer, as in a round. On a bonus nobody was cut off: it is no answer */
     if (buzzed && isToss(Q.it)) { Q.why = 'stall'; miss('wrong'); return; }
     if (buzzed) Q.buzz = null;
@@ -757,13 +773,14 @@ var App = (function () {
 
   /* the box to type in, with a few keys that a keyboard does not have */
   function entry(label) {
-    var it = Q.it, out = [];
-    if (it.k === 'sa') {
-      var input = h('input', { id: 'typed', type: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', maxlength: '120', 'aria-label': 'Your answer', oninput: function () { preview(); begin(); if (Q.msg) { Q.msg = ''; message(); } } });
+    var it = Q.it, out = [], words = inWords();
+    if (it.k === 'sa' || words) {
+      var input = h('input', { id: 'typed', type: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', maxlength: '120', 'aria-label': words ? 'The words of your answer' : 'Your answer', placeholder: words ? 'or type the words' : null, oninput: typing });
       out.push(h('div', { 'class': 'typerow' }, [input, h('button', { type: 'button', id: 'submit', 'class': 'primary submit-answer', text: label, onclick: submit })]));
       if (it.cat === 'math' || it.cat === 'phys') out.push(h('div', { 'class': 'keys' }, ['√', 'π', '²', '³', '^', '/', '−'].map(function (c) {
         return h('button', { type: 'button', 'class': 'kbd', text: c, 'aria-label': { '√': 'square root', 'π': 'pi', '²': 'squared', '³': 'cubed', '^': 'to the power', '/': 'divided by', '−': 'minus' }[c], onclick: function () { insert(input, c); } });
       }).concat([h('span', { id: 'preview', 'class': 'preview', 'aria-hidden': 'true' })])));
+      if (words) out.push(h('p', { 'class': 'picked', id: 'picked', text: pickedText() }));
     } else {
       out.push(h('div', { 'class': 'btnrow pickrow' }, [
         h('p', { 'class': 'picked', id: 'picked', text: pickedText() }),
@@ -776,14 +793,21 @@ var App = (function () {
     return out;
   }
 
+  /* the first letter ends the pause. Words take the place of a choice that was clicked */
+  function typing() {
+    preview();
+    begin();
+    if (Q.msg) { Q.msg = ''; message(); }
+    if (inWords()) { if ($('typed').value.trim()) Q.sel = null; paint(); }
+  }
+
   function insert(input, c) {
     var a = input.selectionStart, b = input.selectionEnd, v = input.value;
     if (a === null) a = b = v.length;
     input.value = v.slice(0, a) + c + v.slice(b);
     input.focus();
     input.setSelectionRange(a + c.length, a + c.length);
-    preview();
-    begin();
+    typing();
   }
 
   /* what was typed, as it is read: x^2 becomes a power, sqrt(3) a root */
@@ -796,12 +820,13 @@ var App = (function () {
   }
 
   function focusAnswer(keep) {
-    if (Q.it.k === 'sa') { var t = $('typed'); if (t) { t.focus({ preventScroll: true }); if (keep) t.select(); } }
+    if (boxFirst()) { var t = $('typed'); if (t) { t.focus({ preventScroll: true }); if (keep) t.select(); } }
     else { var b = document.querySelector('.choice:not(:disabled)'); if (b && !Q.covered) b.focus({ preventScroll: true }); }
   }
 
   function howTo() {
     var it = Q.it;
+    if (inWords()) return 'Say it out loud. Then give the letter, or type the words.';
     if (it.k === 'mc') return 'Say your choice out loud. Then click it, and submit.';
     if (it.k === 'all') return 'Say the numbers out loud. Then click every one that belongs, and submit.';
     if (it.k === 'rank') return 'Say the order out loud. Then click them in that order, and submit.';
@@ -816,6 +841,7 @@ var App = (function () {
     if (Q.timed && !toss) box.appendChild(h('p', { 'class': 'begin', id: 'beginline', text: 'You began in time. Take as long as you need from here.' }));
     entry('Submit answer').forEach(function (n) { box.appendChild(n); });
     if (it.k === 'sa') box.appendChild(h('p', { 'class': 'hint', text: HELP }));
+    if (cutOff()) box.appendChild(h('p', { 'class': 'hint', id: 'cutline', text: 'What was not read stays hidden until you have answered.' }));
     if (Q.timed) box.appendChild(h('div', { 'class': 'btnrow low' }, [h('button', { type: 'button', 'class': 'ghostbtn', id: 'pass', text: toss ? 'I have no answer' : 'I do not know', onclick: pass })]));
     else box.appendChild(h('div', { 'class': 'btnrow low' }, [
       h('button', { type: 'button', 'class': 'ghostbtn', id: 'pass', text: 'I do not know', onclick: pass }),
@@ -852,10 +878,11 @@ var App = (function () {
     else if (Q.phase === 'fix' && Q.first === 'time' && !Q.clue) { cls = 'warn'; head = 'Time.'; body = 'No clock now. If you know it, answer it.'; }
     else if (Q.why === 'stall' && !Q.tries && Q.phase === 'fix') { head = 'A buzz with no answer counts as a wrong answer.'; body = 'Buzz when you have the words ready.' + (Q.buzz < 0 ? ' You had interrupted, so the other team gets 4 points.' : ''); }
     else if (Q.first === 'pass' && !Q.tries && Q.phase === 'fix') { cls = 'warn'; head = 'Here is a clue.'; }
+    else if (Q.phase === 'fix' && Q.free) { head = 'Not that one.'; body = 'No choice has those words. A round wants the letter, or the words of the choice.' + (Q.it.x ? ' Look for ' + T(Q.it.x[0]) + '.' : ''); }
     else if (Q.phase === 'fix' || Q.twice) { head = Q.it.k === 'mc' ? 'Not ' + (Q.said || '')[0] + '.' : 'Not that one.'; body = Q.it.x ? 'Look for ' + T(Q.it.x[0]) + '. The line under ' + (Q.said || '')[0] + ' says why it is not the one.' : Q.it.k === 'mc' ? 'The line under it says why.' : Q.line ? T(Q.line) : null; }
     else { cls = 'warn'; head = 'Here is the answer.'; }
     var v = h('div', { 'class': 'verdict ' + cls }, [rich('b', 'vhead', head)]);
-    if (Q.it.k !== 'mc' && cls === 'bad' && Q.said && !Q.reopened && (Q.phase === 'fix' || Q.twice)) v.appendChild(h('span', { 'class': 'yours', text: 'You said: ' + Q.said }));
+    if ((Q.it.k !== 'mc' || Q.free) && cls === 'bad' && Q.said && !Q.reopened && (Q.phase === 'fix' || Q.twice)) v.appendChild(h('span', { 'class': 'yours', text: 'You said: ' + Q.said }));
     if (body) v.appendChild(rich('p', 'vbody', body));
     box.appendChild(v);
     return head + ' ' + (Q.line && Q.phase === 'fix' ? (Q.it.x ? 'Look for ' + spoken(Q.it.x[0]) + '. ' : '') + spoken(Q.line) : '');
@@ -866,7 +893,7 @@ var App = (function () {
     if (Q.clue) box.appendChild(h('div', { 'class': 'clue' }, [h('b', { text: 'Clue ' }), rich('span', '', T(it.c))]));
     entry('Submit answer').forEach(function (n) { box.appendChild(n); });
     box.appendChild(h('div', { 'class': 'btnrow low' }, [
-      Q.clue ? null : h('button', { type: 'button', 'class': 'ghostbtn', id: 'giveclue', text: 'Give me a clue', onclick: function () { Q.clue = true; Q.said = ''; phase('fix'); } }),
+      Q.clue ? null : h('button', { type: 'button', 'class': 'ghostbtn', id: 'giveclue', text: 'Give me a clue', onclick: function () { Q.clue = true; Q.said = ''; Q.free = false; phase('fix'); } }),
       h('button', { type: 'button', 'class': 'ghostbtn', id: 'showme', text: 'Show me the answer', onclick: done }),
       listen(function () { return heard + ' ' + (Q.clue ? spoken(it.c) : ''); }),
       h('span', { 'class': 'hint', text: 'No clock, and no credit: this try is for learning.' })
@@ -891,7 +918,7 @@ var App = (function () {
       h('button', { type: 'button', 'class': 'ghostbtn', id: 'ownyes', text: 'Yes, the same', onclick: function () { decide(true); } }),
       h('button', { type: 'button', 'class': 'ghostbtn', id: 'ownno', text: 'No, not the same', onclick: function () { decide(false); } })
     ]));
-    box.appendChild(h('p', { 'class': 'hint', text: 'Be as strict as a judge would be. Your coach can see which answers were your own call.' }));
+    box.appendChild(h('p', { 'class': 'hint', text: (Q.it.k === 'mc' ? 'A round wants the words of the choice, or its letter. ' : 'Be as strict as a judge would be. ') + 'Your coach can see which answers were your own call.' }));
   }
 
   function answerLine() {
@@ -912,7 +939,7 @@ var App = (function () {
   function whole() { return 'The answer' + (Q.it.x ? ', ' + spoken(Q.it.x[0]) : '') + ': ' + spoken(Q.it.ans) + '. ' + spoken(Q.it.y); }
 
   function claimer() {
-    return canClaim() ? h('button', { type: 'button', 'class': 'ghostbtn', id: 'claim', text: 'My first answer means the same', onclick: claim }) : null;
+    return canClaim() ? h('button', { type: 'button', 'class': 'ghostbtn', id: 'claim', text: Q.firstFree ? 'My first answer was this choice' : 'My first answer means the same', onclick: claim }) : null;
   }
 
   function others() {
@@ -982,7 +1009,6 @@ var App = (function () {
     var tips = [];
     if (t.right === t.asked) tips.push('Every one right the first time. ' + (clock === 'learn' ? 'Try the next set with a clock.' : clock === 'extra' ? 'Try the next set by the regional rules.' : 'Try a mixed set, or one without the words on screen.'));
     if (timed && z[3] >= 2) tips.push(z[3] + ' toss-ups were lost before the end of the question. Wait for the words that settle it.');
-    else if (timed && t.wrong > t.time + 1) tips.push('Most misses were wrong answers, not the clock. Give yourself one more second before you buzz.');
     if (z[7] > 1) tips.push('You buzzed ' + z[7] + ' times with no answer. Have the words ready before you buzz.');
     if (timed && t.time > t.wrong && t.time > 1) tips.push('The clock ran out ' + t.time + ' times. If you have an idea, buzz: no answer never scores.');
     if (t.right / Math.max(1, t.asked) < 0.5 && clock !== 'learn') tips.push('Less than half right the first time. The Learn clock gives you time to work with the clues.');
@@ -1081,9 +1107,9 @@ var App = (function () {
     p.innerHTML = '';
     var col = function (title, items) { return h('div', {}, [h('h3', { text: title }), h('ul', {}, items.map(function (x) { return rich('li', '', x); }))]); };
     p.appendChild(h('div', { 'class': 'rulecols' }, [
-      col('In a round', ['A <b>toss-up</b> is worth 4 points. After it is read, both teams have 5 seconds to buzz.', 'After a buzz the moderator recognizes the player ("A1": team A, player 1). The answer has to begin within 2 seconds of that. A longer pause is a stall, and it counts as a wrong answer.', 'You may buzz before the end. If that answer is wrong, the other team gets 4 points, hears the whole question again, and can earn 14 more.', 'A right toss-up earns a <b>bonus</b>, worth 10 points. The team has 20 seconds to begin its answer, with a call at 5 seconds left.', 'A question is read once, and only the first answer counts.']),
+      col('In a round', ['A <b>toss-up</b> is worth 4 points. After it is read, both teams have 5 seconds to buzz.', 'After a buzz the moderator recognizes the player ("A1": team A, player 1). The answer has to begin within 2 seconds of that. A longer pause is a stall, and it counts as a wrong answer.', 'You may buzz before the end. If that answer is wrong, the other team gets 4 points, hears the whole question again, and can earn 14 more.', 'A right toss-up earns a <b>bonus</b>, worth 10 points. The team has 20 seconds to begin its answer, with a call at 5 seconds left.', 'A question is read once, and only the first answer counts.', 'For multiple choice, give the letter or the exact words of the choice.']),
       col('Short answers', ['Numbers are exact and in simplest form: 3/4, not 6/8; 2√3, not 3.46; 9π, not 28.3.', 'No square root stays under a fraction line: √2/2, not 1/√2.', 'A unit is optional. If you give one, it has to be right.', 'Say which law or effect it is by name. A description is not enough.', 'For a list, give the numbers, "all" or "none".']),
-      col('In this activity', ['Spelling does not count, because in a round you speak. A word that is really another word is still wrong.', 'If your answer is close, you compare it with the official one and decide. Your coach sees that it was your own call.', 'The computer cannot hear you. After a buzz you are called on, and a countdown shows the 2 seconds in which to begin out loud. Then type your answer or choose it, with no time limit.', 'A missed question comes back: later in the set, in the next set, and once more after that. For 60 ideas it comes as another question on the same idea. One that is tagged "Variation" was written for this activity.', 'If you know a question again and answer before the words that settle it, it stays on the list.'])
+      col('In this activity', ['Spelling does not count, because in a round you speak. A word that is really another word is still wrong.', 'If your answer is close, you compare it with the official one and decide. Your coach sees that it was your own call.', 'The computer cannot hear you. After a buzz you are called on, and a countdown shows the 2 seconds in which to begin out loud. Then type your answer or choose it, with no time limit.', 'If you buzz before every choice has been read, the rest stays hidden until you have answered.', 'A missed question comes back: later in the set, in the next set, and once more after that. For 60 ideas it comes as another question on the same idea. One that is tagged "Variation" was written for this activity.', 'If you know a question again and answer before the words that settle it, it stays on the list.'])
     ]));
     p.appendChild(h('p', { 'class': 'hint', text: 'From the 2027 National Science Bowl rules. This is a practice activity and is not run or endorsed by the Department of Energy.' }));
   }

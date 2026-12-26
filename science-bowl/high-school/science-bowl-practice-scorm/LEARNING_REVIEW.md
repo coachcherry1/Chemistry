@@ -1,5 +1,13 @@
 # Learning review: Science Bowl Practice
 
+## 2026-12-26, v13 (the teacher: do not show unread choices after an interruption; take out the advice to wait a second)
+
+- **Retrieval practice:** a buzz before the choices used to bring all four up, so an early buzz turned recall into recognition and cost nothing. Now nothing that was not read is shown until the answer is in. The student gives the
+  letter, or types the words of the choice, which is what rule 3-3 of 2027 allows. Lists and orders work the same way, by their numbers, and so does a bonus that is begun early.
+- **No opt out:** once the answer is in, the whole question is there for the second try, as the other team would hear it. The words of a wrong choice get that choice's own line.
+- **Calibration:** the results no longer say "Give yourself one more second before you buzz." It was made from all wrong answers together, bonuses too, where nobody buzzes. The buzzer report shows the toss-ups by themselves.
+- **To watch:** words that mean the same as the choice and are not its words count as wrong, as in a round. The student can say "My first answer was this choice", and the coach sees that as an own call.
+
 ## 2026-12-26, v12 (300 more questions, 1,500 in all; the player is unchanged)
 
 - **Written for a novice:** 5,588 lines now answer a particular wrong answer or numbered item (1,165 of them new). Every wrong choice has a line of its own and every item of a list a reason. The level is still the DOE's:

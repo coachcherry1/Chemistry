@@ -102,6 +102,15 @@ async function screens(browser, size, dark) {
   /* the call, the pause and the answer: all in view, and the place to answer never moves */
   const spot = () => p.evaluate(() => Math.round(document.getElementById('submit').getBoundingClientRect().top)), was = await spot();
   for (const at of ['recog', 'begin', 'answer']) { await p.waitForSelector('#call.p-' + at); await fits('after the buzz, ' + at, '#pass'); if (Math.abs(await spot() - was) > 1) bad.push(size.join(' x ') + ' after the buzz, ' + at + ': the place to answer moves by ' + (await spot() - was) + ' px'); }
+  /* interrupted before the choices: the box for words, the keys and the letters are all in view, on a toss-up and on a bonus */
+  for (const id of ['12.12.5T', 'slant.3B', '15.9.7T']) {
+    await p.evaluate((id) => { const S = App.state(), it = DATA.items.find((i) => i.id === id); S.demo = 1; S.cur = { cats: [it.cat], clock: 'regional', hear: 'eye', seq: [[it.n, 0, it.n], [DATA.items[0].n, 0, DATA.items[0].n]], i: 0, res: [] }; App.home(); document.getElementById('resume').click(); App.buzz(); }, id);
+    let top = 0;
+    for (const f of id.endsWith('T') ? ['recog', 'begin', 'answer'] : ['answer']) { if (id.endsWith('T')) await p.waitForSelector('#call.p-' + f); await fits(id + ' interrupted, ' + f, '#pass'); await fits(id + ' interrupted, ' + f, '#qpanel'); if (top && Math.abs(await spot() - top) > 1) bad.push(at + ' ' + id + ' interrupted, ' + f + ': the place to answer moves'); top = await spot(); }
+    if (!await p.locator('#typed').count() || !await p.locator('#choices li.unread').count()) bad.push(at + ' ' + id + ': the interruption is not shown');
+    if (process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, 'cut-' + id + '-' + size.join('x') + (dark ? '-dark' : '') + '.png') });
+  }
+  await p.evaluate(() => { App.state().cur = null; App.home(); });
   /* a whole set, all passed, to the results */
   await p.evaluate(() => { const S = App.state(); S.demo = 1; });
   await p.reload();

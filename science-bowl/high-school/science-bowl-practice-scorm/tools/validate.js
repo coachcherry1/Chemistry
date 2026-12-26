@@ -9,6 +9,7 @@
  *   reason, a buzz phrase, a picture that exists with a caption; nothing read aloud holds markup or a sign that a voice drops
  * - the judge: every accepted form is right, every expected wrong answer gets its own line, the official answers pass, real
  *   words that look like an answer do not, 3,327 answers typed by hand get the verdict they should, and typing errors pass
+ * - a choice given in words: every choice of every multiple-choice question, typed in ten ways, is taken for that choice
  * - the sets: 300 simulated students: no question twice before a category is used up, no neighbours of one topic, missed
  *   questions back in the set, in the next one and after three more, at most half a set of reviews, the save under 4000
  *   characters and the same after it is read back; no variation twice while a family has one that was not asked
@@ -126,6 +127,17 @@ Object.keys(Figs.F).forEach((f) => { if (!every.some((it) => it.f && it.f[0] ===
 let checks = 0;
 const verdict = (it, typed, want, fb) => { checks++; const r = Judge.check(it, typed); if (!want.includes(r.v) || (fb !== undefined && r.fb !== fb)) fail(it.id + ' "' + typed + '" is judged ' + JSON.stringify(r) + ', not ' + want + (fb !== undefined ? ' with line ' + fb : '') + ' (answer: ' + strip(it.ans) + ')'); };
 const sa = DATA.items.filter((i) => i.k === 'sa');
+/* a multiple-choice question answered in words, after a buzz that came before the choices: every choice of every question, as it is printed, as it is
+   read, with a plain keyboard, in small letters and with its letter, is taken for that choice and no other */
+DATA.items.filter((i) => i.k === 'mc').forEach((it) => it.o.forEach((o, k) => {
+  const text = o.map(strip).join(' '), said = o.map((t) => (typeof t === 'string' ? strip(t) : t[1])).join(' '), keys = text.replace(/−/g, '-');
+  [text, said, keys, keys.replace(/\^/g, ''), keys.replace(/ ([-+=]) /g, '$1'), text.toLowerCase(), 'the ' + text, 'It is ' + text + '.', 'WXYZ'[k], 'wxyz'[k] + ') ' + text].forEach((x) => { checks++; const r = Judge.choice(it, x); if (r.k !== k || (r.v === 'right') !== (k === it.a)) fail(it.id + ' "' + x + '" is taken for ' + JSON.stringify(r) + ', not choice ' + 'WXYZ'[k]); });
+}));
+[['12.12.5T', '5x plus 4y equals 40', 'right', 3], ['12.12.5T', '4y + 5x = 40', 'close', -1], ['12.12.5T', 'potato', 'wrong', -1], ['12.9.7T', 'root 2', 'right', 0], ['12.9.7T', '2', 'wrong', 1], ['17.1.8T', 'CO32-', 'right', 2], ['14.14.10T', 'negative five', 'right', 0], ['14.14.10T', 'five', 'wrong', 3],
+  ['17.15.12B', '1.5', 'right', 3], ['17.7.8B', '1000000', 'right', 2], ['15.10.9T', 'faraday', 'right', 2], ['15.10.9T', 'Gauss law', 'wrong', 0], ['15.3.14T', 'temperature', 'close', -1], ['12.10.8T', '-2x^4', 'wrong', 2], ['16.4.4B', 'Ar 4s2 3d9', 'wrong', 0], ['16.7.16T', 'x-ray', 'wrong', 3], ['17.2.18T', 'x', 'right', 1], ['13.2.5T', '28', 'wrong', -1], ['13.2.5T', '?', 'empty', -1]]
+  .forEach(([id, x, v, k]) => { checks++; const r = Judge.choice(seen[id], x); if (r.v !== v || r.k !== k) fail(id + ' "' + x + '" is judged ' + JSON.stringify(r) + ', not ' + v + ' ' + k); });
+/* no advice on when to buzz is made from wrong answers of all kinds (the teacher, zip v13): the buzzer report says it, toss-ups and bonuses apart */
+if (/one more second|more second/.test(read(path.join(SRC, 'js', 'app.js')))) fail('app.js advises to wait before buzzing');
 /* a number that is computed is accepted in the form in which it is printed, with every unit that the question allows */
 sa.forEach((it) => {
   const j = it.j;

@@ -34,6 +34,8 @@ returns is in new words in a student's first ten sets of a category, and fewer l
   in the next set, a third three sets after that. They hold 143 of the questions.
 - **The draw, zip v10 (the teacher: the same questions seem to come first; approved 2026-12-26):** new pairs come from the whole category, 2 of every 5 from the families (v7 to v9 drew from the families first). Nothing answered is new
   again until the category is used up, near twins are kept apart, and the guided question is one of ten in the category chosen. About 1 in 5 returns is in new words in a student's first sets. The variations of a family come in no fixed order (zip v11).
+- **After an interruption, zip v13 (the teacher, 2026-12-26):** what was not read stays hidden until the answer is in, choices, lists and orders alike. A multiple-choice question is then answered with a letter or with the words of the choice (rule 3-3). The advice
+  to wait one more second before buzzing is gone: it was made from all wrong answers together.
 
 The rest of this page is the plan as it was approved.
 
