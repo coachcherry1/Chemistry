@@ -58,7 +58,16 @@ var Bench = (function () {
 
   /* one row of the inventory: left count, what is counted, right count.
      marks: colour the row by whether the two counts match */
-  function invRow(r, marks, tint) {
+  /* hide (the counter fades out): 1 the products are not counted, 2 neither side is */
+  function invRow(r, marks, tint, hide) {
+    if (hide) {
+      return h('div', { class: 'inv-row faded' + (tint >= 0 ? ' ion tint' + tint : ''), role: 'row',
+        'aria-label': cap(rowName(r)) + ': ' + (hide < 2 ? r.left + ' in the reactants, count the products yourself' : 'count both sides yourself') }, [
+        h('span', { class: 'inv-n', text: hide < 2 ? String(r.left) : '?' }),
+        h('span', { class: 'inv-l' }, [h('b', { text: r.label }), r.other && r.other.length ? h('small', { text: 'not in ' + r.other.map(Chem.pretty).join(', ') }) : null]),
+        h('span', { class: 'inv-n', text: '?' })
+      ]);
+    }
     return h('div', { class: 'inv-row' + (marks ? (r.ok ? ' ok' : ' off') : '') + (tint >= 0 ? ' ion tint' + tint : ''), role: 'row',
       'aria-label': cap(rowName(r)) + ': ' + r.left + ' in the reactants, ' + r.right + ' in the products' + (marks ? (r.ok ? ', the same' : ', not the same') : '') }, [
       h('span', { class: 'inv-n', text: String(r.left) }),
@@ -67,6 +76,11 @@ var Bench = (function () {
     ]);
   }
   function invHead() { return h('div', { class: 'inv-head', 'aria-hidden': 'true', text: 'Inventory' }); }
+
+  /* what is on screen says so when part of the counter is gone */
+  var FADE = [null, 'The counter now counts only the reactants. Count the products yourself.',
+    'The counter now shows only what to count. Count both sides yourself, on paper.',
+    'No counter now. Write your own inventory on paper, then Check.'];
 
   function create(host, rx, work, opts) {
     opts = opts || {};
@@ -160,7 +174,16 @@ var Bench = (function () {
         });
         return;
       }
-      Chem.inventory(rx, d).forEach(function (r) { inv.appendChild(invRow(r, marksOn, tintOf(r))); });
+      /* opts.fade: how much of the counter is gone. It comes back whole, and marked, after a miss */
+      var fade = marksOn ? 0 : opts.fade || 0;
+      inv.classList.toggle('gone', fade === 3);
+      if (fade === 3) {
+        inv.innerHTML = '';
+        inv.appendChild(h('div', { class: 'boxes-arrow', 'aria-hidden': 'true', text: '→' }));
+        inv.appendChild(h('p', { class: 'inv-note', text: 'Keep your own inventory on paper' }));
+        return;
+      }
+      Chem.inventory(rx, d).forEach(function (r) { inv.appendChild(invRow(r, marksOn, tintOf(r), fade)); });
     }
     function paint() {
       var d = drawn();
@@ -349,6 +372,7 @@ var Bench = (function () {
       lock();
       tell('Balanced: ' + Chem.equation(rx, want) + '.' + (opts.classify ? ' ' + Chem.TYPES[rx.type].name + '.' : ''), 'good');
     } else if (work.n >= 3) showBtn.hidden = false;
+    else if (!marksOn && opts.fade) tell(FADE[opts.fade], 'tip');
 
     return {
       work: work, root: root, want: want,

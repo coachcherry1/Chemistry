@@ -19,6 +19,7 @@ var Gen = (function () {
   var PLAN = [[1, 3], [2, 4], [3, 3]];          /* [level, how many] */
   var CLASSIFY = !!CONFIG.classify;
   var QUIZ = CLASSIFY ? 4 : 6;
+  var WHY = CLASSIFY ? 3 : 0;                    /* how many graded reactions also ask why another type is wrong */
   var CORE = 'nitroglycerin';                    /* classifying package: every student's last reaction (the teacher's) */
 
   /* Every reaction a lesson step shows without a full bench (those are tagged
@@ -31,7 +32,9 @@ var Gen = (function () {
     cards: [{ rx: 'hcl', c: [1, 1, 2] }, { rx: 'mgo', c: [1, 1, 1] }, { rx: 'peroxide', c: [2, 2, 1] }, { rx: 'znhcl', c: [1, 1, 1, 1] }],
     examples: { S: 'mgo', D: 'electrolysis', SR: 'znhcl', DR: 'pbi2', C: 'methane', N: 'caoh2hcl' },
     worked: { water: 'water', type: 'cl2ki' },
-    sort: ['kclo3', 'mgagno3', 'cuo', 'baso4', 'propane', 'h3po4naoh', 'hno3', 'nitroglycerin']
+    sort: ['kclo3', 'mgagno3', 'cuo', 'baso4', 'propane', 'h3po4naoh', 'hno3', 'nitroglycerin'],
+    /* the sorted reactions that are followed by "why is it not a ...?" */
+    why: ['cuo', 'h3po4naoh', 'nitroglycerin']
   };
   var SEEN = CLASSIFY ? LESSON.sort.concat(LESSON.worked.type, Object.keys(LESSON.examples).map(function (t) { return LESSON.examples[t]; }))
                       : LESSON.cards.map(function (c) { return c.rx; });
@@ -60,7 +63,7 @@ var Gen = (function () {
     });
     got.sort(function (a, b) { return a.level - b.level; });
     got.push(Rx.get(CORE));
-    return got.map(function (r) { return { id: r.id, rx: r, coefs: Chem.balance(r), level: r.level, type: r.type }; });
+    return markWhy(got.map(function (r) { return { id: r.id, rx: r, coefs: Chem.balance(r), level: r.level, type: r.type }; }), rand);
   }
 
   var setCache = {};
@@ -295,8 +298,82 @@ var Gen = (function () {
   ];
   function typeRuleQ(id, rand) {
     var r = pick(TYPE_RULES, rand);
-    return finish({ id: r.id, kind: 'rule', fig: null, stem: r.stem, why: r.why, type: r.type, no: function (t) { return r.n[r.c.indexOf(t) - 1]; } }, r.c[0], r.c.slice(1), rand);
+    var c = r.c.map(Chem.words);
+    return finish({ id: r.id, kind: 'rule', fig: null, stem: Chem.words(r.stem), why: Chem.words(r.why), type: r.type, no: function (t) { return Chem.words(r.n[c.indexOf(t) - 1]); } }, c[0], c.slice(1), rand);
   }
+  /* "Why is it not a ...?": the type a reaction could be mistaken for, and the one fact that rules it
+     out. c: the right reason first (never the longest), n: what is wrong with each of the others. A
+     reason that would also be true and enough is never offered as a wrong choice. */
+  var WHYNOT = {
+    'N>DR': { stem: 'The partners do trade places here. Why is it not called a double replacement?',
+      c: ['An acid reacts with a base', 'One of the products is written HOH', 'One reactant is an element on its own', 'It has one product, not two products'],
+      n: ['Water is written HOH in every reaction here, so that tells you nothing. Look at the two reactants.', 'Both reactants are compounds. What kind of compounds are they?', 'Count them: a salt and water are two products.'] },
+    'S>C': { stem: 'O₂ is a reactant here. Why is it not a combustion?',
+      c: ['No compound of C and H reacts', 'The coefficients in front are too small', 'A combustion has only one reactant, not two', 'The O atoms end up in a new compound'],
+      n: ['Coefficients never decide the type. Look at what reacts with the O₂.', 'A combustion has two reactants as well. Look at what reacts with the O₂.', 'They do in a combustion as well. Look at what reacts with the O₂.'] },
+    'S>DR': { stem: 'Two compounds react here. Why is it not a double replacement?',
+      c: ['There is only one product', 'One reactant is an element on its own', 'Two compounds can never react together', 'One of the two reactants is written HOH'],
+      n: ['Both reactants are compounds. Now count the products.', 'They can: that is how a double replacement starts. Count the products.', 'Water can be in several types of reaction. Count the products.'] },
+    'S>SR': { stem: 'There is an element on its own in the reactants. Why is it not a single replacement?',
+      c: ['There is only one product', 'A replacement never starts with an element', 'The coefficients in front are too small', 'Only a metal can take part in a replacement'],
+      n: ['A single replacement does start with an element on its own. Count the products.', 'Coefficients never decide the type. Count the products.', 'A halogen can replace another halogen. Count the products.'] },
+    'D>C': { stem: 'CO₂ and H₂O both form here. Why is it not a combustion?',
+      c: ['There is only one reactant', 'A combustion never makes any CO₂', 'There is no carbon in the reactant', 'It makes too many different products'],
+      n: ['It does: CO₂ and water are what a combustion makes. Count the reactants.', 'Look for the C in the formula: it is there. Count the reactants.', 'The number of products is not what rules it out. Count the reactants.'] },
+    'D>SR': { stem: 'An element on its own forms here. Why is it not a single replacement?',
+      c: ['There is only one reactant', 'A replacement never sets an element free', 'The element that forms here is a gas', 'The coefficients in front are too small'],
+      n: ['It does: the element that is replaced ends up on its own. Count the reactants.', 'It often is in a single replacement too: a metal and an acid make H₂. Count the reactants.', 'Coefficients never decide the type. Count the reactants.'] },
+    'D>DR': { stem: 'Two compounds form here. Why is it not a double replacement?',
+      c: ['There is only one reactant', 'One product is an element on its own', 'A double replacement has just one product', 'Compounds never form in a double replacement'],
+      n: ['Both products are compounds. Now count the reactants.', 'It has two: the partners trade and make two new compounds. Count the reactants.', 'Two new compounds form in one. Count the reactants.'] },
+    'SR>DR': { stem: 'Something trades places here. Why is it not a double replacement?',
+      c: ['One reactant is an element', 'It has two products, not just one', 'One of the reactants has a metal in it', 'The coefficients on the two sides differ'],
+      n: ['A double replacement has two products as well. Look at the reactants.', 'Metals are in most double replacements as well. Is each reactant a compound?', 'Coefficients never decide the type. Is each reactant a compound?'] },
+    'DR>SR': { stem: 'Partners are swapped here. Why is it not a single replacement?',
+      c: ['Both reactants are compounds', 'It has two products, and not just one', 'A single replacement never has a metal', 'The coefficients on the two sides differ'],
+      n: ['A single replacement has two products as well. Look at the reactants.', 'Most of them do have one. Is there an element on its own?', 'Coefficients never decide the type. Is there an element on its own?'] },
+    'DR>N': { stem: 'One reactant is a base. Why is it not a neutralization?',
+      c: ['No acid reacts with the base', 'It has two products, and not just one', 'One reactant is an element on its own', 'The partners do not trade places in it'],
+      n: ['A neutralization has two products as well: a salt and water. Look at the other reactant.', 'Both reactants are compounds. What kind is the other one?', 'They do trade: check which ion each metal ends up with. Then look at the other reactant.'] },
+    'C>SR': { stem: 'O₂ is an element on its own here. Why is it not a single replacement?',
+      c: ['No element is set free in it', 'There is only one product in it', 'Only a metal can start a replacement', 'The coefficients in front are too large'],
+      n: ['Count them: CO₂ and water are two products. Is one of them an element?', 'A halogen can as well. Look at the products: is one of them an element?', 'Coefficients never decide the type. Look at the products.'] }
+  };
+  function rivalOf(r) {
+    function el(f) { return Object.keys(Chem.parse(f)).length === 1; }
+    function has(l, f) { return l.indexOf(f) >= 0; }
+    switch (r.type) {
+      case 'N': return 'DR';
+      case 'C': return 'SR';
+      case 'SR': return 'DR';
+      case 'S': return has(r.l, 'O2') ? 'C' : r.l.some(el) ? 'SR' : 'DR';
+      case 'D': return has(r.r, 'CO2') && has(r.r, 'H2O') ? 'C' : r.r.some(el) ? 'SR' : 'DR';
+      case 'DR': return r.l.some(function (f) { return Chem.ionCount(f, 'OH') > 0; }) ? 'N' : 'SR';
+    }
+    return '';
+  }
+  /* bare: no coefficients (the sort, where nothing has been balanced yet) */
+  function whyNot(r, seed, bare) {
+    var not = rivalOf(r), w = WHYNOT[r.type + '>' + not], ones = Chem.species(r).map(function () { return 1; }), c = Chem.balance(r);
+    var right = w.c[0], list = w.c.map(Chem.words);
+    return finish({ id: 'why-' + r.id, kind: 'why', type: r.type, not: not, rxid: r.id, still: true, fig: { rx: r, coefs: bare ? ones : c },
+      eq: Chem.equation(r, bare ? null : c), stem: Chem.TYPES[r.type].name + '. ' + Chem.words(w.stem),
+      why: right + '. ' + Chem.TYPES[r.type].name + ': ' + Chem.TYPES[r.type].clue,
+      no: function (t) { return Chem.words(w.n[list.indexOf(t) - 1]); }
+    }, list[0], list.slice(1), UI.rng(seed ^ UI.hash('why' + r.id)));
+  }
+  /* which of a student's graded reactions also ask it: the neutralization and two more, of three
+     different types, never two in a row and never the first or the last */
+  function markWhy(list, rand) {
+    var n = list.map(function (p) { return p.type; }), got = [];
+    var order = UI.shuffle(list.map(function (p, i) { return i; }).filter(function (i) { return i > 0 && i < list.length - 1; }), rand);
+    function fits(i) { return got.every(function (j) { return n[j] !== n[i] && Math.abs(i - j) > 1; }); }
+    order.sort(function (a, b) { return (n[b] === 'N') - (n[a] === 'N'); });
+    order.forEach(function (i) { if (got.length < WHY && fits(i)) got.push(i); });
+    got.forEach(function (i) { list[i].why = true; });
+    return list;
+  }
+
   function quizTypes(seed) {
     var rand = UI.rng(seed ^ 0x2545f491), out = [];
     out.push(formQ('q-form', rand));
@@ -321,7 +398,11 @@ var Gen = (function () {
     return (quizCache[seed] = out);
   }
 
-  return { PLAN: PLAN, QUIZ: QUIZ, CLASSIFY: CLASSIFY, CORE: CORE, typedPool: typedPool, TYPE_RULES: TYPE_RULES, LESSON: LESSON, SEEN: SEEN, COUNT: PLAN.reduce(function (t, p) { return t + p[1]; }, 0), set: set, quiz: quiz, pool: pool,
+  /* the inventory fades out over the ten graded equations of the balancing package: whole, then the
+     reactants only, then only what to count, then none (0 to 3, Bench's opts.fade) */
+  function fade(i) { return CLASSIFY || i < 3 ? 0 : i < 5 ? 1 : i < 7 ? 2 : 3; }
+
+  return { fade: fade, WHY: WHY, WHYNOT: WHYNOT, rivalOf: rivalOf, whyNot: whyNot, PLAN: PLAN, QUIZ: QUIZ, CLASSIFY: CLASSIFY, CORE: CORE, typedPool: typedPool, TYPE_RULES: TYPE_RULES, LESSON: LESSON, SEEN: SEEN, COUNT: PLAN.reduce(function (t, p) { return t + p[1]; }, 0), set: set, quiz: quiz, pool: pool,
            RULES: RULES, ionList: ionList, COUNT_PLAIN: COUNT_PLAIN, COUNT_BRACKET: COUNT_BRACKET, countQ: countQ, small: small };
 })();
 

@@ -188,7 +188,7 @@ var Steps = (function () {
     'One product: synthesis. One reactant: decomposition. Count the substances first.',
     'An acid with a base makes a salt and water (HOH). The partners trade, but it is called a neutralization, not a double replacement.',
     'Combustion is kept for a compound of carbon and hydrogen reacting with O₂ to make CO₂ and H₂O. A metal burning in O₂ makes one product: a synthesis.'
-  ];
+  ].map(Chem.words);
 
   /* ------------------------------------------------------- a worked example */
   /* One reaction worked a step at a time (Show the next step): water balanced (package 1), or a reaction
@@ -230,7 +230,7 @@ var Steps = (function () {
   /* a card for each type: tap all six */
   /* what the rules depend on: spotting an acid, a base and an element on its own */
   var SPOT = [
-    ['Acid', 'the formula starts with H, like HCl or H₂SO₄ (but not H₂O or H₂O₂).'],
+    ['Acid', Chem.words('the formula starts with H, like HCl or H₂SO₄ (but not water, H₂O, or H₂O₂).')],
     ['Base', 'a metal with OH, like NaOH or Ca(OH)₂.'],
     ['Element on its own', 'one kind of atom, like Zn or Cl₂.']
   ];
@@ -287,7 +287,20 @@ var Steps = (function () {
       box.innerHTML = '';
       var r = Rx.get(SORT[i]), last = i === SORT.length - 1, answered = st.a[i] != null;
       var fb = h('p', { class: 'fb' });
-      var nextBtn = h('button', { type: 'button', class: 'primary', hidden: true, text: 'Next reaction →', onclick: function () { show(i + 1); } });
+      /* after some of them: why is the type it could be mistaken for wrong? */
+      var why = Gen.LESSON.why.indexOf(r.id) >= 0 ? Gen.whyNot(r, cb.seed || 0, true) : null;
+      st.w = st.w || {};
+      var asked = why && !solved((st.w[r.id] || { a: [] }).a[0]);
+      function over() { st.r = 1; cb.save(); cb.complete('Count the reactants and products first, then look at what kind of substances they are.'); }
+      function ask() {
+        box.innerHTML = '';
+        quiz(box, [why], st.w[r.id] || (st.w[r.id] = { a: [] }), { title: 'Reaction ' + (i + 1) + ': why not another type?', hint: 'not graded', ungraded: true,
+          label: last ? 'Done →' : 'Next reaction →',
+          answer: function () {}, tried: function () { cb.save(); if (last && solved(st.w[r.id].a[0])) over(); },
+          finish: function () { if (last) show(i); else show(i + 1); } });
+        var c = box.querySelector('.choice'); if (c) c.focus({ preventScroll: true });
+      }
+      var nextBtn = h('button', { type: 'button', class: 'primary', hidden: true, text: asked ? 'Why not ' + Chem.TYPES[why.not].name.toLowerCase() + '? →' : 'Next reaction →', onclick: function () { if (asked) ask(); else show(i + 1); } });
       function explain(ok) {
         fb.textContent = (ok ? 'Right. ' : 'Not that one. ') + Chem.TYPES[r.type].name + ': ' + Chem.TYPES[r.type].clue;
         fb.className = 'fb show ' + (ok ? 'good' : 'bad');
@@ -305,20 +318,20 @@ var Steps = (function () {
           if (t !== r.type) ev.currentTarget.classList.add('wrong');
           explain(t === r.type);
           cb.save();
-          if (last) { st.r = 1; cb.complete('Count the reactants and products first, then look at what kind of substances they are.'); }
+          if (last && !asked) over();
           else { nextBtn.hidden = false; nextBtn.focus(); }
         } });
       }));
       if (answered) {
         Array.prototype.forEach.call(tiles.children, function (b) { if (b.getAttribute('data-type') === r.type) b.classList.add('right'); });
-        explain(true); fb.textContent = fb.textContent.replace('Right. ', ''); nextBtn.hidden = last;
+        explain(true); fb.textContent = fb.textContent.replace('Right. ', ''); nextBtn.hidden = last && !asked;
       }
       box.appendChild(panel('Reaction ' + (i + 1) + ' of ' + SORT.length, 'not graded', [
         h('p', { class: 'pic-eq', text: Chem.equation(r) }),
         h('p', { class: 'prompt', text: 'What type of reaction is this?' }), tiles, fb, h('div', { class: 'btnrow' }, [nextBtn]), pic]));
     }
     var first = 0;
-    while (first < SORT.length - 1 && st.a[first] != null) first++;
+    while (first < SORT.length - 1 && st.a[first] != null && !(Gen.LESSON.why.indexOf(SORT[first]) >= 0 && !solved(((st.w || {})[SORT[first]] || { a: [] }).a[0]))) first++;
     show(first);
     return { done: !!st.r };
   }
@@ -337,7 +350,7 @@ var Steps = (function () {
       box.innerHTML = '';
       var q = questions[i], done = st.a[i], sel = -1, last = i === questions.length - 1;
       var fb = h('p', { class: 'fb', role: 'status' });
-      var nextBtn = h('button', { type: 'button', class: 'primary quiz-next', hidden: true, text: last ? (CONFIG.classify ? 'On to the reactions →' : 'On to the equations →') : 'Next question →', onclick: function () {
+      var nextBtn = h('button', { type: 'button', class: 'primary quiz-next', hidden: true, text: last ? cb.label || (CONFIG.classify ? 'On to the reactions →' : 'On to the equations →') : 'Next question →', onclick: function () {
         if (last) cb.finish(); else show(i + 1);
       } });
       var submit = h('button', { type: 'button', class: 'primary submit-answer', disabled: true, text: 'Submit answer', onclick: function () {
@@ -380,14 +393,15 @@ var Steps = (function () {
           return;
         }
         if (submit.parentNode) submit.parentNode.removeChild(submit);
-        fb.textContent = 'Right. ' + q.why + (a.ok ? '' : ' (Your first answer is the one that counts.)');
+        fb.textContent = 'Right. ' + q.why + (a.ok || cb.ungraded ? '' : ' (Your first answer is the one that counts.)');
         fb.className = 'fb show good';
         nextBtn.hidden = false;
-        if (q.fig) { fig.innerHTML = ''; fig.appendChild(Bench.picture(Bench.items(q.fig.rx, q.fig.coefs), { tally: true, h: 140, w: 480 })); }
+        if (q.fig && !q.still) { fig.innerHTML = ''; fig.appendChild(Bench.picture(Bench.items(q.fig.rx, q.fig.coefs), { tally: true, h: 140, w: 480 })); }
       }
       var fig = h('div');
       if (q.fig) fig.appendChild(Bench.picture(Bench.items(q.fig.rx, q.fig.coefs), { tally: false, h: 140, w: 480 }));
-      box.appendChild(panel('Question ' + (i + 1) + ' of ' + questions.length, 'graded: your first Submit counts', [
+      box.appendChild(panel(cb.title || 'Question ' + (i + 1) + ' of ' + questions.length, cb.hint || 'graded: your first Submit counts', [
+        q.eq ? h('p', { class: 'pic-eq', text: q.eq }) : null,
         q.fig ? fig : null,
         h('p', { class: 'prompt', text: q.stem }),
         h('div', { class: 'choices', role: 'group', 'aria-label': 'Choices' }, buttons),

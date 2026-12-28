@@ -1,5 +1,14 @@
 # Learning review: Balancing and Reaction Types
 
+## 2026-12-28, v5 (the teacher: HOH gave the neutralizations away; ask why the competing type is wrong)
+
+- **A clue that was not chemistry, removed:** water was written HOH only in a neutralization, so spotting HOH was enough. It is now HOH in every
+  reaction, combustion included, and "it is written HOH" is one of the wrong reasons a student can pick. The validator checks every equation and question.
+- **Elaboration:** "why is it not a ...?" about the type it could be mistaken for, with the reaction drawn: after three of the
+  sorted reactions and one practice reaction (not graded) and after three of the ten graded ones (one point each, a neutralization always among
+  them). Each wrong reason has its own feedback; no wrong choice is a reason that would also hold (the validator works them out from the formulas).
+- Graded items go from 24 to 27. The counter does not fade here: this package is about the type.
+
 ## 2026-12-23, v4 (the teacher chose two changes for each activity)
 
 - **Done, fix 1:** the three rules stay beside the sort and both practice reactions, and are gone in the graded part.

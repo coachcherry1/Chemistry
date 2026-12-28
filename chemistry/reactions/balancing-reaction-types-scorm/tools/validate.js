@@ -196,6 +196,8 @@ Rx.REACTIONS.forEach((r) => {
   /* a neutralization writes water as HOH and keeps the hydroxide together */
   ok(info.hoh === (r.type === 'N'), r.id + ': only a neutralization writes HOH');
   if (r.type === 'N') ok(info.kept.indexOf('OH') >= 0 && /HOH/.test(Chem.equation(r)) && !/H₂O/.test(Chem.equation(r)), r.id + ': a neutralization keeps OH and shows HOH');
+  /* in the classifying package water is HOH in every reaction: written so in a neutralization alone, it named the type */
+  if (r.l.concat(r.r).indexOf('H2O') >= 0) ok(/HOH/.test(Chem.equation(r)) === (CL || r.type === 'N') && /H₂O(?!₂)/.test(Chem.equation(r)) === !(CL || r.type === 'N'), r.id + ': how water is written');
   ok(info.rows.length <= 6, r.id + ': more than 6 rows in the inventory');
   /* the rows all match exactly when the atoms are conserved */
   for (let k = 0; k < 40; k++) {
@@ -270,7 +272,8 @@ if (CL) gradedTypes(); else gradedBalancing();
 function gradedTypes() {
   const pool = Gen.typedPool();
   Chem.TYPE_ORDER.forEach((t) => ok(pool.filter((r) => r.type === t && !r.big).length >= 4, 'fewer than 4 reactions of type ' + t + ' to draw from'));
-  ok(Gen.COUNT === 10 && Gen.QUIZ === 4 && App.ITEMS === 24, 'the plan: 4 questions and 10 reactions worth 2 each');
+  ok(Gen.COUNT === 10 && Gen.QUIZ === 4 && App.ITEMS === 27 && Gen.WHY === 3, 'the plan: 4 questions, 10 reactions worth 2 each and 3 of them with a why question');
+  checkWhy(pool);
   const byEq = {};
   Rx.REACTIONS.forEach((r) => { byEq[Chem.equation(r, Chem.balance(r))] = r; });
   const names = Chem.TYPE_ORDER.map((t) => Chem.TYPES[t].name);
@@ -285,7 +288,11 @@ function gradedTypes() {
       seenRx[p.id] = 1;
       ok(!p.rx.lesson && p.type === p.rx.type && Chem.classify(p.rx) === p.type && Chem.judge(p.rx, p.coefs).kind === 'right', 'seed ' + seed + ': ' + p.id);
     });
+    const asked = set.map((p, i) => (p.why ? i : -1)).filter((i) => i >= 0);
+    ok(asked.length === 3 && new Set(asked.map((i) => set[i].type)).size === 3 && asked.some((i) => set[i].type === 'N') && asked[0] > 0 && asked[2] < 9 && asked[1] - asked[0] > 1 && asked[2] - asked[1] > 1,
+      'seed ' + seed + ': three why questions, of three types, one a neutralization, spread out: ' + asked.join());
     const qs = Gen.quiz(seed * 7919 + 13);
+    ok(!/H₂O(?!₂)/.test(JSON.stringify([qs, asked.map((i) => { const q = Gen.whyNot(set[i].rx, seed); return [q.eq, q.stem, q.choices, q.fbs, q.why]; })])), 'seed ' + seed + ': water must be HOH in every question');
     ok(qs.length === 4 && qs.map((q) => q.kind).join() === 'form,rule,pick,picture', 'seed ' + seed + ': the four questions');
     qs.forEach((q) => {
       seenQ[q.id] = 1;
@@ -315,13 +322,56 @@ function gradedTypes() {
   });
   const sr = { l: ['Sr', 'O2'], r: ['SrO'] }, soda = { l: ['NaHCO3'], r: ['Na2CO3', 'H2O', 'CO2'] };
   ok(Gen.TYPE_RULES[1].stem.indexOf(Chem.equation(sr, Chem.balance(sr))) === 0 && Chem.classify(sr) === 'S', 'the burning metal rule');
-  ok(Gen.TYPE_RULES[2].stem.indexOf(Chem.equation(soda, Chem.balance(soda))) === 0 && Chem.classify(soda) === 'D', 'the baking soda rule');
+  ok(Chem.words(Gen.TYPE_RULES[2].stem).indexOf(Chem.equation(soda, Chem.balance(soda))) === 0 && Chem.classify(soda) === 'D', 'the baking soda rule');
   /* nitroglycerin is every student's last graded reaction: its coefficients must not be shown before */
   const srcText = ['steps.js', 'app.js', 'problems.js'].map((f) => fs.readFileSync(path.join(SRC, 'js', f), 'utf8')).join('');
-  ok(!/12 CO₂ \+ 10 H₂O/.test(srcText) && /Chem\.equation\(r\) \}\),\n\s+h\('p', \{ class: 'prompt', text: 'What type of reaction is this\?'/.test(srcText), 'the balanced nitroglycerin equation is given away before the graded part');
+  ok(!/12 CO₂ \+ 10 H(₂O|OH)/.test(srcText) && /Chem\.equation\(r\) \}\),\n\s+h\('p', \{ class: 'prompt', text: 'What type of reaction is this\?'/.test(srcText), 'the balanced nitroglycerin equation is given away before the graded part');
+}
+
+/* "why is it not a ...?": every reaction has a rival type, the reason given is true of it, and no other choice is a true reason as well */
+function checkWhy(pool) {
+  const el = (f) => Object.keys(Chem.parse(f)).length === 1;
+  const acid = (f) => /^H[A-Z\d]/.test(f) && f !== 'H2O' && f !== 'H2O2', base = (f) => Chem.ionCount(f, 'OH') > 0 && !/^C\d/.test(f);
+  const TRUE = {                                /* what a choice says about the reaction, worked out again from the formulas */
+    'An acid reacts with a base': (r) => r.l.some(acid) && r.l.some(base),
+    'No compound of C and H reacts': (r) => !r.l.some((f) => { const p = Chem.parse(f); return p.C && p.H; }),
+    'There is only one product': (r) => r.r.length === 1,
+    'There is only one product in it': (r) => r.r.length === 1,
+    'It has one product, not two products': (r) => r.r.length === 1,
+    'There is only one reactant': (r) => r.l.length === 1,
+    'One reactant is an element': (r) => r.l.some(el),
+    'One reactant is an element on its own': (r) => r.l.some(el),
+    'One product is an element on its own': (r) => r.r.some(el),
+    'Both reactants are compounds': (r) => r.l.length === 2 && !r.l.some(el),
+    'No acid reacts with the base': (r) => r.l.some(base) && !r.l.some(acid),
+    'No element is set free in it': (r) => !r.r.some(el),
+    'There is no carbon in the reactant': (r) => !r.l.some((f) => Chem.parse(f).C),
+    'One of the products is written HOH': (r) => r.r.indexOf('H2O') >= 0,
+    'One of the two reactants is written HOH': (r) => r.l.indexOf('H2O') >= 0
+  };
+  const MAYBE = /written HOH$/;                 /* true, but it decides nothing */
+  Object.keys(Gen.WHYNOT).forEach((k) => {
+    const w = Gen.WHYNOT[k];
+    ok(w.c.length === 4 && w.n.length === 3 && w.n.every((t) => t.length > 20) && w.c.slice(1).some((c) => c.length > w.c[0].length), k + ': four choices, a reason for each wrong one, the right one not the longest');
+  });
+  const used = {};
+  pool.concat(Gen.LESSON.why.map((id) => Rx.get(id)), [Rx.get('h3po4')]).forEach((r) => {
+    const not = Gen.rivalOf(r), key = r.type + '>' + not, w = Gen.WHYNOT[key];
+    used[key] = 1;
+    ok(!!w && not !== r.type, r.id + ': no why question for ' + key);
+    ok(TRUE[w.c[0]] && TRUE[w.c[0]](r), r.id + ': "' + w.c[0] + '" is not true of it');
+    w.c.slice(1).forEach((c) => { if (TRUE[c]) ok(TRUE[c](r) === MAYBE.test(c), r.id + ': the wrong choice "' + c + '"'); });
+    for (let s = 1; s <= 5; s++) {
+      const q = Gen.whyNot(r, s);
+      ok(q.choices[q.right] === w.c[0] && q.fbs[q.right] === null && q.fbs.filter(Boolean).length === 3 && q.eq === Chem.equation(r, Chem.balance(r)), r.id + ': the why question');
+    }
+  });
+  Object.keys(Gen.WHYNOT).forEach((k) => ok(used[k], k + ' is never asked'));
+  ok(Gen.LESSON.why.every((id) => Gen.LESSON.sort.indexOf(id) >= 0) && !/\d (CO₂|N₂|HOH|O₂)/.test(Gen.whyNot(Rx.get('nitroglycerin'), 1, true).eq), 'the sort: its why questions, without coefficients');
 }
 
 function gradedBalancing() {
+  ok(Array.from({ length: 10 }, (x, i) => Gen.fade(i)).join('') === '0001122333', 'the counter fades out: whole, reactants only, what to count, none');
   const graded = Rx.REACTIONS.filter((r) => !r.lesson && Gen.SEEN.indexOf(r.id) < 0 && !r.big);
   graded.forEach((r) => ok(Chem.balance(r).some((x) => x > 1), r.id + ': a graded equation whose answer is all 1s'));
   Gen.PLAN.forEach((pl) => ok(Gen.pool(pl[0]).length >= pl[1] + 4, 'pool for level ' + pl[0] + ' too small'));

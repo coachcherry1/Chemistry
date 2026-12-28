@@ -158,6 +158,22 @@ const fakeLMS = () => {
   const pickType = (t) => page.click('.bench:not(.still) .type-btn[data-type="' + t + '"]');
   const wrongType = (t) => (t === 'S' ? 'D' : 'S');
 
+  /* "why is it not a ...?": select, submit; miss: one wrong first, struck out with its reason, then put right */
+  async function whyNot(rxid, tag, miss) {
+    const q = await page.evaluate((id) => { const c = Array.from(document.querySelectorAll('.quiz .choice')).map((b) => b.textContent); const r = Rx.get(id), w = Gen.WHYNOT[r.type + '>' + Gen.rivalOf(r)]; return { n: c.length, right: c.indexOf(Chem.words(w.c[0])) }; }, rxid);
+    expect(q.n === 4 && q.right >= 0 && await page.locator('.quiz .pbox svg').count() === 2, tag + ': four reasons and the reaction drawn');
+    expect(!/H₂O(?!₂)/.test(await page.textContent('.quiz')), tag + ': water should be HOH');
+    if (miss) {
+      await page.locator('.quiz .choice').nth((q.right + 1) % 4).click();
+      await page.click('.quiz .submit-answer');
+      expect(/^Not this one/.test(await fb('.quiz')) && await page.locator('.quiz .choice.struck').count() === 1 && await page.locator('.quiz .choice.right').count() === 0, tag + ': a wrong reason: ' + await fb('.quiz'));
+      await snap('why-miss');
+    }
+    await page.locator('.quiz .choice').nth(q.right).click();
+    await page.click('.quiz .submit-answer');
+    expect(/^Right/.test(await fb('.quiz')), tag + ': ' + await fb('.quiz'));
+  }
+
   async function playTypes() {
     /* ---- recap: the inventory, then HOH */
     expect(await stepId() === 'recap', 'first step should be the recap');
@@ -196,7 +212,13 @@ const fakeLMS = () => {
       expect(await page.locator('.panel .types .type-btn.right').count() === 1, 'sort ' + i + ': the right type should be shown');
       expect(await page.locator('.sort-pic .pbox svg').count() === 2, 'sort ' + i + ': the reaction should be drawn after the answer');
       if (i === 7) await snap('sort');
-      if (i < sort.length - 1) await page.click('.panel .btnrow .primary');
+      const id = await page.evaluate((k) => Steps.SORT[k], i);
+      if (await page.evaluate((x) => Gen.LESSON.why.indexOf(x) >= 0, id)) {
+        expect(await nextDisabled(), 'sort ' + i + ': its question comes before Next');
+        await page.click('.panel .btnrow .primary');
+        await whyNot(id, 'sort ' + id, i === 2);
+        if (i < sort.length - 1) await page.click('.quiz .quiz-next');
+      } else await page.click('.panel .btnrow .primary');
     }
     await next();
 
@@ -219,6 +241,7 @@ const fakeLMS = () => {
       await pickType(t);
       await check();
       expect(/Balanced/.test(await fb('.bench')) && await page.locator('.bench .type-btn.right').count() === 1, id + ': both right was not accepted');
+      if (id === 'both1') { expect(await nextDisabled(), id + ': its question comes before Next'); await page.click('.bench-next'); await whyNot(rxid, id, false); }
       await next();
     }
 
@@ -247,7 +270,8 @@ const fakeLMS = () => {
 
     /* ---- graded reactions: coefficients and type, judged by one Check */
     expect(await stepId() === 'set', 'the reactions should follow the questions');
-    set = await page.evaluate(() => App.problems().map((p) => ({ id: p.id, coefs: p.coefs, type: p.type })));
+    set = await page.evaluate(() => App.problems().map((p) => ({ id: p.id, coefs: p.coefs, type: p.type, why: !!p.why })));
+    let whys = 0;
     expect(set[9].id === 'nitroglycerin', 'nitroglycerin should be last');
     for (let i = 0; i < set.length; i++) {
       const want = set[i].coefs, t = set[i].type;
@@ -276,6 +300,14 @@ const fakeLMS = () => {
       if (i !== 2) { await setCoefs(want, i === 9 ? 'type' : i % 2 ? 'buttons' : 'type'); await check(); }
       expect(/Balanced|Here it is/.test(await fb('.bench')), 'reaction ' + (i + 1) + ' (' + set[i].id + ') not accepted: ' + await fb('.bench'));
       expect(await page.locator('.bench .type-btn.right[data-type="' + t + '"]').count() === 1, 'reaction ' + (i + 1) + ': the right type should be marked');
+      if (set[i].why) {
+        expect(await page.locator('.pnum').nth(i + 1).isDisabled(), 'reaction ' + (i + 1) + ': the next one waits for its question');
+        if (whys === 1) { await page.reload(); await page.click('.screen-box .primary'); } else await page.click('.bench-next');
+        await whyNot(set[i].id, 'reaction ' + (i + 1), whys === 0);
+        expect((await page.evaluate((k) => App.state().p[k].w.a[0].ok, i)) === (whys ? 1 : 0), 'reaction ' + (i + 1) + ': only the first reason counts');
+        if (whys) wantRight++;
+        whys++;
+      }
       if (i === 4) {
         await page.reload();
         await page.click('.screen-box .primary');
@@ -283,8 +315,9 @@ const fakeLMS = () => {
         continue;
       }
       if (i === 9) await snap('nitroglycerin');
-      await page.click('.bench-next');
+      await page.click(set[i].why ? '.quiz .quiz-next' : '.bench-next');
     }
+    expect(whys === 3, 'three why questions, asked ' + whys);
   }
 
   async function playBalancing() {
@@ -416,7 +449,12 @@ const fakeLMS = () => {
   set = await page.evaluate(() => App.problems().map((p) => ({ id: p.id, coefs: p.coefs })));
   for (let i = 0; i < set.length; i++) {
     const want = set[i].coefs;
-    expect(await rows() > 0 && (await marked()) === 0, 'equation ' + (i + 1) + ': the inventory should show its counts but mark nothing before the first Check');
+    /* the counter fades out: whole for 3, the reactants only, what to count, then none */
+    const fade = i < 3 ? 0 : i < 5 ? 1 : i < 7 ? 2 : 3;
+    const cells = await page.locator('.bench .inv-row').evaluateAll((l) => l.map((x) => Array.from(x.querySelectorAll('.inv-n')).map((n) => (/^\d+$/.test(n.textContent) ? 'n' : n.textContent)).join('')));
+    expect((await marked()) === 0 && (fade === 3 ? cells.length === 0 && /on paper/.test(await page.textContent('.bench .inv')) : cells.length > 0 && cells.every((x) => x === ['nn', 'n?', '??'][fade])), 'equation ' + (i + 1) + ': the counter before the first Check: ' + cells.join());
+    if (i === 3 || i === 5 || i === 7) await snap('counter-' + fade);
+    if (i === 8) { await check(); expect(await marked() > 0 && (await marked()) === (await rows()), 'equation 9: the counter should come back after a miss'); wantRight--; await snap('counter-back'); }
     if (i === 0) {
       await page.locator('.bench input.coef').first().fill('');
       await check();
@@ -451,7 +489,7 @@ const fakeLMS = () => {
 
   let wantRight = 0, set = [];
   const CL = await page.evaluate(() => App.CLASSIFY);
-  const TOTAL = CL ? 24 : 16, WANT = CL ? 19 : 12;
+  const TOTAL = CL ? 27 : 16, WANT = CL ? 21 : 11;
   if (CL) await playTypes(); else await playBalancing();
 
   /* ---- results and what reached the LMS */

@@ -1,5 +1,12 @@
 # Learning review: Balancing Equations with Particles
 
+## 2026-12-28, v8 (the teacher: the counter should gradually go away)
+
+- **Support that fades:** the inventory in the ten graded equations is whole for 1 to 3, counts only the reactants for 4 and 5, shows only
+  what to count for 6 and 7, and is gone for 8 to 10 (the student keeps one on paper, as in class). It says on screen what changed.
+  It comes back whole and marked after a miss, and at the end of each equation. The boxes of particles never go away.
+- The lesson keeps the whole counter. Score unchanged (16 items), though the last equations are now harder.
+
 ## 2026-12-23, v7 (the teacher chose two changes for each activity)
 
 - **Done, fix 2:** "polyatomic ion" is defined beside each step that rests on it (and in the tips and Big ideas), tied to the

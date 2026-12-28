@@ -187,7 +187,7 @@ ok(Gen.equation(Gen.make('Pb(NO3)2', 'KI'), true) === 'Pb(NO₃)₂(aq) + 2 KI(a
 
 /* ----------------------------------------------------------------- lesson */
 /* the lesson's reactions are listed once, and none of them is in a graded pool */
-const lessonPairs = Gen.LESSON.willit.concat(Gen.LESSON.plate, Gen.LESSON.mix, [Gen.LESSON.sr1, Gen.LESSON.sr2, Gen.LESSON.dr1, Gen.LESSON.dr2]);
+const lessonPairs = Gen.LESSON.willit.concat(Gen.LESSON.plate, Gen.LESSON.mix, [Gen.LESSON.sr1, Gen.LESSON.sr2, Gen.LESSON.dr1, Gen.LESSON.dr2], ...Gen.LESSON.pairs);
 lessonPairs.forEach((l) => ok(Gen.SEEN[Gen.key(l)], l.join(' + ') + ' is in the lesson but not marked as seen'));
 Object.keys(P).forEach((k) => P[k].forEach((p) => ok(!Gen.SEEN[Gen.key(p.l)], k + ' ' + p.id + ': a lesson reaction in a graded pool')));
 ok(App.STEPS.filter((s) => s.l).every((s) => lessonPairs.indexOf(s.l) >= 0), 'every worked problem comes from Gen.LESSON');
@@ -204,12 +204,20 @@ const lesson = (id) => { const s = App.STEPS.filter((x) => x.id === id)[0]; retu
 ok(lesson('sr1').reacts && lesson('sr2').sub === 'acid' && lesson('sr2').reacts && lesson('dr1').reacts && !lesson('dr2').reacts, 'the four lesson problems');
 ok(Steps.WILLIT.filter((w) => Gen.make(w[0], w[1]).reacts).length === 4 && Steps.WILLIT.length === 8, 'will it react: four of each');
 ok(Steps.SOL.filter((f) => Ions.state(f) === 's').length === 4 && Steps.SOL.length === 8 && Steps.SOL.every((f) => Ions.BY[f]), 'soluble or not: four of each');
-ok(App.STEPS[App.STEPS.length - 1].kind === 'results' && App.PARTS.length === 4, 'results last');
+ok(App.STEPS[App.STEPS.length - 1].kind === 'results' && App.PARTS.length === 5, 'results last');
 
 /* the series is in two columns on screen, so a place on it is never "above" or "below" */
 const words = ['app.js', 'steps.js', 'problems.js', 'ladder.js', 'ref.js'].map((f) => fs.readFileSync(path.join(SRC, 'js', f), 'utf8')).join('').replace(/\/\*[\s\S]*?\*\//g, '');
 ok(!/\b(is|are|metal|one) (above|below)\b|'(above|below) '/.test(words), 'say before or after on the series, not above or below');
 Gen.LESSON.willit.forEach((w) => { const q = Gen.make(w[0], w[1]); ok(q.sub === 'water' || (q.why.indexOf(' comes before ') > 0) === q.reacts, q.id + ': the reason'); });
+/* nearly the same: the teacher's three pairs, one of each reacting, two series and one solubility */
+ok(JSON.stringify(Gen.LESSON.pairs) === JSON.stringify([[['Zn', 'CuSO4'], ['Cu', 'ZnSO4']], [['BaCl2', 'Na2SO4'], ['MgCl2', 'Na2SO4']], [['Cl2', 'KBr'], ['Br2', 'KCl']]]), 'the teacher\'s three pairs');
+Gen.LESSON.pairs.forEach((q, i) => {
+  const [a, b] = q.map((l) => Gen.make(l[0], l[1])), P = Steps.PAIRS[i];
+  ok(a.reacts && !b.reacts && a.kind === b.kind && Gen.twins(a, b), 'pair ' + i + ': one reacts and its twin does not');
+  ok(P.c.length === 3 && P.c[0].ok && !P.c[1].ok && !P.c[2].ok && P.c.every((c) => c.fb.length > 30) && P.c.slice(1).some((c) => c.t.length > P.c[0].t.length), 'pair ' + i + ': its question');
+});
+ok(App.STEPS.filter((s) => s.choose).map((s) => s.id).join() === 'sr2,dr2' && /graded: true, choose: true/.test(fs.readFileSync(path.join(SRC, 'js', 'app.js'), 'utf8')), 'the student chooses the table in sr2, dr2 and every graded problem');
 /* the rules from memory: one right choice, feedback for each */
 ok(Steps.RULES.length === 6 && Steps.RULES.every((r) => r.c.length === 3 && r.c.filter((c) => c.ok).length === 1 && r.c.every((c) => c.fb && c.t)), 'the rules from memory');
 ok(App.STEPS.map((s) => s.id).indexOf('rules') === App.STEPS.map((s) => s.id).indexOf('quiz') - 1, 'the rules come just before the graded part');
@@ -232,6 +240,11 @@ for (let seed = 1; seed <= 400; seed++) {
   ok(sr.filter((p) => p.sub === 'metal').length === 3 && sr.filter((p) => p.sub === 'acid' || p.sub === 'water').length === 1 && sr.filter((p) => p.sub === 'halogen').length === 1, tag + 'three metals with a salt, one with an acid or water, and a halogen');
   set.forEach((p) => { if (p.sub === 'water') seen.water = (seen.water || 0) + 1; if (p.kind === 'dr' && p.solids.length === 2) seen.two = (seen.two || 0) + 1; });
   ok(set[0].kind === 'sr' && set[0].sub === 'metal' && set[0].reacts, tag + 'a metal that reacts first');
+  /* the problem with no reaction has a near twin that reacts, in each kind, and not right beside it */
+  ['sr', 'dr'].forEach((k) => {
+    const no = set.filter((p) => p.kind === k && !p.reacts && (k === 'dr' || p.sub === 'metal'))[0], tw = set.filter((p) => p.reacts && Gen.twins(no, p));
+    ok(tw.length >= 1 && tw.some((p) => Math.abs(set.indexOf(p) - set.indexOf(no)) >= 3), tag + k + ': a near twin of ' + no.id + ', at least two problems away');
+  });
   ok(set.reduce((t, p) => t + p.rungs.length, 0) === 30, tag + '30 steps in all');
   set.forEach((p) => { seen[p.kind + (p.reacts ? 'Y' : 'N')] = (seen[p.kind + (p.reacts ? 'Y' : 'N')] || new Set()).add(p.id); });
   const qs = Gen.quiz(seed * 7919 + 13);

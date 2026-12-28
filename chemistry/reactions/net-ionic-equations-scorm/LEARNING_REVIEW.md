@@ -2,6 +2,10 @@
 
 Reviews against the three checks in `CLAUDE.md` (Learning design), newest first. Not part of the zip.
 
+## 2026-12-28, v7
+
+- Nothing changed for students: the workbench file shared with the balancing packages was updated.
+
 ## 2026-12-23, v6 (the teacher chose two changes for each activity)
 
 - **Done, fix 4:** the three predictions are in an order of the student's own.

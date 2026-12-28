@@ -5,6 +5,7 @@
  */
 var CONFIG = {
   classify: true,                               /* true: every graded reaction is also classified */
+  hoh: true,                                    /* true: water is written HOH in every reaction, so it gives no type away */
   store: 'balancing-reaction-types-state',      /* localStorage key, used only outside an LMS */
   minutes: 35
 };

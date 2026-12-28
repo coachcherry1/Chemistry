@@ -33,9 +33,9 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `chemistry/moles/combustion-analysis-scorm/` | Combustion analysis by the same four steps: a hydrocarbon (C and H only) from its grams of CO₂ and H₂O, × 2 H per H₂O, empirical and molecular formula, 6 graded problems (about 30 min) |
 | `chemistry/moles/empirical-formula-mgo-scorm/` | Virtual lab (pre-lab, with a paper sheet): empirical formula of MgO, the nitride side reaction and the water fix (about 20 min, no score) |
 | `chemistry/moles/hydrate-lab-scorm/` | Virtual lab (pre-lab, with a paper sheet): formula of a hydrate, CuSO₄·5H₂O heated to constant mass in a crucible, realistic data (about 25 min, no score) |
-| `chemistry/reactions/balancing-particles-scorm/` | Balancing with particle diagrams: a reactants box and a products box that follow the coefficients, the inventory down the centre, conservation of mass, polyatomic ions kept together (or not), 10 graded equations and 6 questions (about 30 min). Package 1 of 4; the plan for the rest is `chemistry/reactions/PLAN.md` |
-| `chemistry/reactions/balancing-reaction-types-scorm/` | Balancing and reaction types: the same workbench with six type buttons, every reaction balanced and classified by one Check (synthesis, decomposition, single and double replacement, combustion, neutralization), 4 questions and 10 reactions ending with nitroglycerin (about 35 min). Package 2 of 4, one code base with package 1 |
-| `chemistry/reactions/predicting-products-scorm/` | Predicting products: single replacement by the activity series (salts, acids, cold water, halogens; no state symbols), double replacement by the solubility rules (a solid, or no reaction; states asked); each problem worked step by step beside the reference; 4 questions and 10 problems (about 40 min). Package 3 of 4. `chemistry/reactions/reference-sheet/` has the printable PDFs of the same reference (a full sheet, and an assessment sheet without the rules for using the tables) |
+| `chemistry/reactions/balancing-particles-scorm/` | Balancing with particle diagrams: a reactants box and a products box that follow the coefficients, the inventory down the centre, conservation of mass, polyatomic ions kept together (or not), 10 graded equations (the inventory fades out over them) and 6 questions (about 30 min). Package 1 of 4; the plan for the rest is `chemistry/reactions/PLAN.md` |
+| `chemistry/reactions/balancing-reaction-types-scorm/` | Balancing and reaction types: the same workbench with six type buttons, every reaction balanced and classified by one Check, then "why is it not a ...?" for some (synthesis, decomposition, single and double replacement, combustion, neutralization), 4 questions and 10 reactions ending with nitroglycerin (about 35 min). Package 2 of 4, one code base with package 1 |
+| `chemistry/reactions/predicting-products-scorm/` | Predicting products: single replacement by the activity series (salts, acids, cold water, halogens; no state symbols), double replacement by the solubility rules (a solid, or no reaction; states asked); each problem worked step by step, the student choosing which table to open; three near-identical pairs; 4 questions and 10 problems (about 40 min). Package 3 of 4. `chemistry/reactions/reference-sheet/` has the printable PDFs of the same reference (a full sheet, and an assessment sheet without the rules for using the tables) |
 | `chemistry/reactions/net-ionic-equations-scorm/` | Net ionic equations: two solutions poured together in a beaker drawn to scale (Shannon radii), the solid sinking, H⁺ + OH⁻ becoming HOH, spectators moving; every problem from the unbalanced molecular equation in five steps (balance, states, complete ionic, strike the spectators, net ionic or no reaction); 4 questions and 8 problems ending with Ba(OH)₂ + H₂SO₄ (about 45 min). Package 4 of 4 |
 | `chemistry/nuclear/alpha-beta-decay-scorm/` | Alpha and beta decay: review of protons, neutrons and electrons; predict, then watch the nucleus give off ⁴₂He or ⁰₋₁β; nuclear equations on a builder with the tally under the arrow (worked, faded, alone); alpha or beta, missing pieces, counting the decays of a series; 15 graded questions: checkpoint 1, 4 questions and 7 equations (about 30 min). Package 1 of 2; the plan is `chemistry/nuclear/PLAN.md` |
 | `chemistry/nuclear/half-life-scorm/` | Half-life at whole half-lives, no equations: a sample decaying (dots, arrows and graph together), a half-life read off a graph, two curves on one graph; the teacher's arrows for amount left, amount at the start, time elapsed and the length of a half-life (grams, atoms or moles; answers in smaller units), fractions, percents and age, find the mistake, grams to atoms both ways, the daughter formed, with the decay equation; 10 graded problems, the worksheet's three-part problem last (about 35 min). Package 2 of 2 |
@@ -1045,7 +1045,7 @@ not the full page.
   `drills.js`, `scenes.js`, `scorm.js`, `app.js`. Walkthrough harness as in the VSEPR and IMF packages (the fake LMS reads and writes
   sessionStorage on every call); each run picks random problems and prints its seed, `SEED=n` replays one.
 
-## balancing-particles-scorm (zip v7, SCHEMA 6), balancing-reaction-types-scorm (zip v4, SCHEMA 6) and the reactions unit
+## balancing-particles-scorm (zip v8, SCHEMA 7), balancing-reaction-types-scorm (zip v5, SCHEMA 7) and the reactions unit
 
 - **The unit is four packages** in `chemistry/reactions/`; `PLAN.md` there holds the approved plan, the teacher's answers
   and the reference (activity series, solubility rules; the corrected version is the data in package 3's `ions.js`).
@@ -1053,19 +1053,25 @@ not the full page.
   the same reference data and write water HOH.
 - **Two packages, one code base.** Every file in `src/js` (except `config.js`), `src/css` and `tools/` is identical in
   both, and each validator fails if they differ: make a fix in one and copy it to the other. `config.js` holds
-  `classify`, the save key and the minutes; the page title and h1, manifest (`BALPART_*`, `BALTYPES_*`), `build.sh`,
+  `classify`, `hoh`, the save key and the minutes; the page title and h1, manifest (`BALPART_*`, `BALTYPES_*`), `build.sh`,
   README and answer key are per package. The walkthrough, layout test, validator and answer key all branch on the mode.
 - **Package 2 (`classify: true`):** 10 steps in 5 parts: a recap (rust with a typed inventory, NaOH + H₂SO₄ as HOH), the
   six types (a card each beside the three rules; eight reactions to classify, shown without coefficients), two ungraded
   joint benches, then 4 questions and 10 reactions. **Balance and classify together** (the teacher: jointly, not one
   then the other): six type buttons on the workbench, a click only selects, and one Check judges the coefficients and
-  the type; each reaction is worth 2 of the 24 items (`work.g`, `work.k`). A Check with no type chosen is not counted.
+  the type; each reaction is worth 2 of the 27 items (`work.g`, `work.k`). A Check with no type chosen is not counted.
   Every set has all six types, easiest first, and **ends with the decomposition of nitroglycerin** (the teacher expects
   it); its coefficients are never shown earlier (the validator checks).
 - **The types (`Chem.TYPES`, `Chem.classify`):** one product is a synthesis and one reactant a decomposition, whatever
   else is true; acid + base is a neutralization, not a double replacement; combustion only for a compound of C and H
   (or C, H, O) with O₂ making CO₂ and H₂O (so 2 Mg + O₂ is a synthesis). The validator checks every tag in
   `reactions.js` against `Chem.classify`; reactions that fit none cleanly are tagged `''` and stay out of package 2.
+- **Water is HOH in every reaction of package 2** (Dec 2026, the teacher: written so in a neutralization alone, it named the type; `CONFIG.hoh`, `Chem.words` for fixed
+  text). Packages 1, 3 and 4 are unchanged. Never let the way a formula is written, or an inventory row, depend on the type there.
+- **"Why is it not a ...?" (package 2, the teacher):** `Gen.whyNot` asks about the competing type (`Gen.rivalOf`, wording in `WHYNOT`): after 3 sorted reactions and `both1`, ungraded, and
+  after 3 of the 10 graded reactions (`p.why`, one a neutralization; `work.w`; 1 item each). A wrong choice is never a reason that would also be true and enough (the validator checks).
+- **The counter fades (package 1, the teacher):** `Gen.fade(i)` and `Bench`'s `opts.fade`: graded equations 1 to 3 whole, 4 and 5 the reactants only, 6 and 7 only what to count,
+  8 to 10 none (paper). Whole and marked again after a miss. The lesson, and package 2, keep the whole counter.
 - **Second try and one worked example (the teacher, all four packages):** in `Steps.quiz` the first Submit counts
   (`a.ok`); a wrong choice is struck out with its own reason (`q.fbs`, one per wrong choice, checked by the validator) and
   the student goes on until it is right (`a.d`; `Steps.solved`). `Steps.worked` shows one problem a step at a time
@@ -1110,7 +1116,7 @@ not the full page.
   `tools/load.js` loads them for the validator and answer key. Teacher links: `?step=<id or number>`,
   `?step=set&seed=<n>&problem=<1 to 10>`.
 
-## predicting-products-scorm (zip v7, SCHEMA 6) and reference-sheet
+## predicting-products-scorm (zip v8, SCHEMA 7) and reference-sheet
 
 - **Key objective:** from the reactants alone, decide whether a reaction happens, write the products from ion charges,
   balance. Only single replacement (activity series) and double replacement that makes a solid (solubility rules);
@@ -1120,7 +1126,11 @@ not the full page.
   which leaves out how to use the series.
 - **Predictions are shuffled per student** (packages 3 and 4; `st.pick` is the choice's own number). The no-reaction question
   shows four beakers just poured (`q.pairs`, `Scene.still`); what happened is drawn only once a beaker is ruled out or it is over.
-- 12 steps in 4 parts; 34 graded items: 4 questions and 30 problem steps (10 problems: 5 single, 3 metal + salt, 1 metal
+- **The student chooses the table (the teacher, Dec 2026):** `Ref.choose` starts with neither open in `sr2`, `dr2`, `pairs`, each graded question and each graded problem (`choose` in `Ladder`; kept in `work.v.ref`).
+  Not scored; a miss with the wrong table open says so. No prompt or question there may name the table to use.
+- **Contrasting pairs (the teacher's three, `LESSON.pairs`, step `pairs`):** decide both, then the one difference, then both pictures. In the graded set the metal with a salt and the
+  double replacement that do not react are each a near twin (`Gen.twins`) of a problem that does, at least two problems apart.
+- 13 steps in 5 parts; 34 graded items: 4 questions and 30 problem steps (10 problems: 5 single, 3 metal + salt, 1 metal
   + acid or cold water, 1 halogen, two of the five with no reaction; 5 double, one with no reaction).
 - **State symbols only where they matter (the teacher):** a single replacement has no states rung and its equations
   carry no state symbols anywhere (the validator checks); a double replacement asks (aq) or (s) for each product.
@@ -1167,7 +1177,7 @@ not the full page.
   leaves), a halogen molecule meeting two halide ions, and two solutions mixing (the ions of the solid settle, the rest
   float). With no reaction the particles move about and nothing changes. Drawn from the problem, roughly to scale only;
   reduced motion shows the end. Package 4 needs true ionic radii and constant motion instead.
-- **The reference is beside the two prediction steps too** (`plate`: series, `mix`: solubility rules), since the
+- **The reference is open beside the two prediction steps too** (`plate`: series, `mix`: solubility rules), since the
   prediction is made from it.
 - **Shared code:** `chem.js`, `bench.js`, `util.js`, `scorm.js` are the balancing packages' files unchanged (this
   validator fails if they differ: a fix goes into all three packages); `particles.js` is theirs plus strontium. `Rx`
@@ -1176,7 +1186,7 @@ not the full page.
   `Gen.quiz`), `ref.js`, `scene.js`, `bench.js`, `ladder.js`, `steps.js`, `scorm.js`, `app.js`. Teacher links:
   `?step=<id or number>`, `?step=set&seed=<n>&problem=<1 to 10>&rung=<n>` (or `&done` for the finished problem with its animation).
 
-## net-ionic-equations-scorm (zip v6, SCHEMA 3; package 4 of the reactions unit)
+## net-ionic-equations-scorm (zip v7, SCHEMA 3; package 4 of the reactions unit)
 
 - **Key objective:** a dissolved strong electrolyte is its ions, apart; the ions the same on both sides are spectators;
   the net ionic equation is what is left: a solid, H⁺(aq) + OH⁻(aq) → HOH(l), or no reaction. Never say every strong acid and
