@@ -25,7 +25,7 @@ var App = (function () {
 
   /* Bump whenever the steps, the pools or a reaction change: a save from an
      older release is then discarded. */
-  var SCHEMA = 6;
+  var SCHEMA = 7;
 
   var h = UI.h;
 
@@ -85,7 +85,7 @@ var App = (function () {
       text: Gen.QUIZ + ' questions. Click a choice to select it (you can change it), then press Submit answer. Your first Submit counts; a wrong answer is crossed out and you try again.' },
     { id: 'set', part: 5, kind: 'set', title: 'Graded equations',
       text: Gen.COUNT + ' equations. The inventory follows your coefficients, but nothing is marked right or wrong until you Check, and your ' +
-            'first Check of each equation counts: compare the two columns row by row first. After a miss, keep going until it is balanced.' },
+            'first Check of each equation counts: compare the two columns row by row first. The counter fades out as you go, so have paper ready. It comes back after a miss.' },
     { id: 'results', part: 6, kind: 'results', title: 'Results', text: '' }
   ];
   if (CL) {
@@ -103,7 +103,9 @@ var App = (function () {
       at('strategy', 1, { id: 'recap', title: 'Recap: the inventory',
         text: 'A quick recap of balancing. Type the inventory for the equation as it is written (reactants on the left, products on the ' +
               'right), then change the coefficients until every row matches. Not graded.' }),
-      at('mixed', 1, { id: 'hoh', title: 'Recap: polyatomic ions and HOH' }),
+      at('mixed', 1, { id: 'hoh', title: 'Recap: polyatomic ions and HOH',
+        text: 'Written HOH, water is one hydroxide, OH, and one hydrogen. The H row counts only the hydrogen that is not in an OH. In this ' +
+              'activity water is written HOH in EVERY reaction, whatever its type. Not graded.' }),
       { id: 'types', part: 2, kind: 'types', title: 'The six types of reaction',
         text: 'Chemists sort reactions by what the reactants and products look like. Tap each of the six types to see its general form, ' +
               'what gives it away, and an example as particles.' },
@@ -111,8 +113,8 @@ var App = (function () {
         text: 'One reaction, classified by asking the questions in order, then balanced. Chlorine is added to a solution of potassium iodide. Not graded.' },
       { id: 'sort', part: 2, kind: 'sort', title: 'Which type?',
         text: 'Your turn. Eight reactions, not balanced yet: the type does not depend on the coefficients. Classify each one. The rules are beside ' +
-              'you here, but not in the graded part. Not graded.' },
-      { id: 'both1', part: 3, kind: 'bench', rx: 'h3po4', classify: true, title: 'Balance and classify',
+              'you here, but not in the graded part. After some of them: why is it not another type? Not graded.' },
+      { id: 'both1', part: 3, kind: 'bench', rx: 'h3po4', classify: true, why: true, title: 'Balance and classify',
         text: 'Now both at once, as in the graded part. Balance the equation and choose its type, in either order, then Check: it judges ' +
               'the coefficients and the type together. Not graded.' },
       { id: 'both2', part: 3, kind: 'bench', rx: 'methane', classify: true, title: 'Balance and classify: one more',
@@ -121,11 +123,11 @@ var App = (function () {
         text: Gen.QUIZ + ' questions on the six types. Click a choice to select it (you can change it), then press Submit answer. Your first Submit counts; a wrong answer is crossed out and you try again.' },
       { id: 'set', part: 4, kind: 'set', title: 'Graded reactions',
         text: Gen.COUNT + ' reactions. Balance each one AND choose its type, then Check. Your first Check counts for both: one point for ' +
-              'the coefficients, one for the type. After a miss, keep going until both are right.' },
+              'the coefficients, one for the type. After ' + Gen.WHY + ' of them you also say why another type is wrong, for one more point.' },
       { id: 'results', part: 5, kind: 'results', title: 'Results', text: '' }
     ];
   }
-  var ITEMS = Gen.QUIZ + Gen.COUNT * (CL ? 2 : 1);
+  var ITEMS = Gen.QUIZ + Gen.COUNT * (CL ? 2 : 1) + Gen.WHY;
 
   var el = {};
   var state = null;
@@ -163,11 +165,16 @@ var App = (function () {
   function rightSet() { return state.p.filter(function (w) { return w && w.g === 1; }).length; }
   function rightTypes() { return CL ? state.p.filter(function (w) { return w && w.k === 1; }).length : 0; }
   /* every graded part of this reaction right on the first Check */
-  function clean(w) { return !!w && w.g === 1 && (!CL || w.k === 1); }
-  function rightItems() { return rightQuiz() + rightSet() + rightTypes(); }
+  function clean(w) { return !!w && w.g === 1 && (!CL || w.k === 1) && !(w.w && w.w.a[0] && !w.w.a[0].ok); }
+  /* w.w: the "why is it not a ...?" question of a reaction that has one */
+  function rightWhy() { return state.p.filter(function (w) { return w && w.w && w.w.a[0] && w.w.a[0].ok; }).length; }
+  function whyLeft(i) { var w = state.p[i]; return !!(problems()[i].why && w && w.r && !(w.w && Steps.solved(w.w.a[0]))); }
+  /* a reaction is finished once it is balanced (and classified), and its question, if it has one, is right */
+  function finished(i) { return !!(state.p[i] && state.p[i].r) && !whyLeft(i); }
+  function rightItems() { return rightQuiz() + rightSet() + rightTypes() + rightWhy(); }
   function quizDone() { for (var i = 0; i < Gen.QUIZ; i++) if (!Steps.solved(state.q.a[i])) return false; return true; }
-  function solvedCount() { var n = 0; for (var i = 0; i < Gen.COUNT; i++) if (state.p[i] && state.p[i].r) n++; return n; }
-  function current() { for (var i = 0; i < Gen.COUNT; i++) if (!(state.p[i] && state.p[i].r)) return i; return Gen.COUNT; }
+  function solvedCount() { var n = 0; for (var i = 0; i < Gen.COUNT; i++) if (finished(i)) n++; return n; }
+  function current() { for (var i = 0; i < Gen.COUNT; i++) if (!finished(i)) return i; return Gen.COUNT; }
   function attemptPercent() { return 100 * rightItems() / ITEMS; }
   function reportScore() { if (!preview) SCORM.setScore(Math.max(state.best || 0, attemptPercent())); }
 
@@ -264,10 +271,21 @@ var App = (function () {
           panel('Tips', null, [h('ol', { class: 'tips' }, TIPS.map(function (t) { return h('li', { text: t }); }))])]));
         host = main;
       }
-      ctl = Bench.create(host, Rx.get(s.rx), work, {
-        marks: 'live', typed: s.typed, classify: s.classify, onSave: persist,
-        onResolve: function () { complete(s.classify ? 'Balanced and classified. Press Next.' : 'Balanced. Press Next.'); }
-      });
+      function bench() {
+        ctl = Bench.create(host, Rx.get(s.rx), work, {
+          marks: 'live', typed: s.typed, classify: s.classify, onSave: persist,
+          onResolve: function () { if (!s.why) complete(s.classify ? 'Balanced and classified. Press Next.' : 'Balanced. Press Next.'); },
+          next: s.why && !(work.w && Steps.solved(work.w.a[0])) ? { label: 'One question about it →', onClick: ask } : null
+        });
+      }
+      function ask() {
+        host.innerHTML = '';
+        work.w = work.w || { a: [] };
+        ctl = Steps.quiz(host, [Gen.whyNot(Rx.get(s.rx), state.seed)], work.w, { title: 'Why not another type?', hint: 'not graded', ungraded: true, label: 'Next →',
+          answer: function () {}, tried: function () { persist(); if (Steps.solved(work.w.a[0])) complete('That is how to be sure of a type: know what rules out the others. Press Next.'); },
+          finish: function () { goTo(state.step + 1); } });
+      }
+      bench();
     }
     if (s.ask) {
       var fb = h('p', { class: 'fb' });
@@ -334,8 +352,31 @@ var App = (function () {
     var p = list[view];
     var work = state.p[view] || (state.p[view] = {});
     var last = view === Gen.COUNT - 1;
+    function onward() {
+      if (last) { if (solvedCount() >= Gen.COUNT) goTo(state.step + 1); return; }
+      state.view = view + 1;
+      goTo(state.step);
+    }
+    function unlock() {
+      var m = strip.children[view];
+      if (m) { m.className = 'pnum on' + (clean(work) ? ' first' : ' right'); m.textContent = String(view + 1) + mark(work); }
+      if (finished(view) && strip.children[view + 1]) strip.children[view + 1].disabled = false;
+      if (solvedCount() >= Gen.COUNT) complete();
+    }
+    if (whyLeft(view)) {
+      /* balanced and classified: now, why is the type it could be mistaken for wrong? */
+      work.w = work.w || { a: [] };
+      ctl = Steps.quiz(el.stage, [Gen.whyNot(p.rx, state.seed)], work.w, { title: 'Reaction ' + (view + 1) + ': why not another type?', label: 'Next reaction →',
+        answer: function (i, ok, q, picked) {
+          if (!preview) SCORM.recordAnswer(q.id, picked, q.choices[q.right], !!ok);
+          persist(); reportScore(); paintParts();
+        },
+        tried: function () { persist(); if (finished(view)) unlock(); },
+        finish: onward });
+      return;
+    }
     ctl = Bench.create(el.stage, p.rx, work, {
-      marks: 'check', graded: true, classify: CL, onSave: persist,
+      marks: 'check', graded: true, classify: CL, fade: Gen.fade(view), onSave: persist,
       onFirst: function (right, typed, want, typeRight, typePicked, typeWant) {
         if (!preview) {
           SCORM.recordAnswer('eq-' + p.id, typed, want, right);
@@ -346,16 +387,10 @@ var App = (function () {
       },
       onResolve: function () {
         persist();
-        var m = strip.children[view];
-        if (m) { m.className = 'pnum on' + (clean(work) ? ' first' : ' right'); m.textContent = String(view + 1) + mark(work); }
-        if (strip.children[view + 1]) strip.children[view + 1].disabled = false;
-        if (solvedCount() >= Gen.COUNT) complete();
+        unlock();
       },
-      next: { label: last ? 'See your results →' : 'Next ' + THING.toLowerCase() + ' →', onClick: function () {
-        if (last) { if (solvedCount() >= Gen.COUNT) goTo(state.step + 1); return; }
-        state.view = view + 1;
-        goTo(state.step);
-      } }
+      next: { label: last ? 'See your results →' : p.why && !work.w ? 'One question about it →' : 'Next ' + THING.toLowerCase() + ' →',
+        onClick: function () { if (whyLeft(view)) goTo(state.step); else onward(); } }
     });
     if (solvedCount() >= Gen.COUNT) nav('next', 'disabled', false);
   };
@@ -377,7 +412,8 @@ var App = (function () {
       h('table', { class: 'ref-table' }, [
         h('tr', null, [h('td', { text: 'Questions right on the first Submit' }), h('td', { class: 'num', text: rightQuiz() + ' / ' + Gen.QUIZ })]),
         h('tr', null, [h('td', { text: 'Equations balanced on the first Check' }), h('td', { class: 'num', text: rightSet() + ' / ' + Gen.COUNT })]),
-        CL ? h('tr', null, [h('td', { text: 'Reactions classified on the first Check' }), h('td', { class: 'num', text: rightTypes() + ' / ' + Gen.COUNT })]) : null
+        CL ? h('tr', null, [h('td', { text: 'Reactions classified on the first Check' }), h('td', { class: 'num', text: rightTypes() + ' / ' + Gen.COUNT })]) : null,
+        CL ? h('tr', null, [h('td', { text: 'Why it is not another type, on the first Submit' }), h('td', { class: 'num', text: rightWhy() + ' / ' + Gen.WHY })]) : null
       ]),
       state.att > 1 ? h('p', { class: 'best-line', text: 'Best attempt: ' + best + '%' + (best > pct ? '. That is the score the gradebook keeps.' : '') }) : null,
       h('p', { class: 'muted', text: SCORM.isConnected()
@@ -403,7 +439,7 @@ var App = (function () {
       return h('li', { class: clean(w) ? 'right' : 'wrong' }, [
         h('span', { class: 'mark', text: clean(w) ? '★' : '✓' }),
         h('div', { class: 'review-body' }, [h('b', { class: 'eq-line', text: Chem.equation(p.rx, p.coefs) }),
-          CL ? h('span', { class: 'muted', text: '  ' + Chem.TYPES[p.type].name + '  (coefficients ' + (w.g === 1 ? '★' : '✓') + ', type ' + (w.k === 1 ? '★' : '✓') + ')' }) : null])
+          CL ? h('span', { class: 'muted', text: '  ' + Chem.TYPES[p.type].name + '  (coefficients ' + (w.g === 1 ? '★' : '✓') + ', type ' + (w.k === 1 ? '★' : '✓') + (p.why ? ', why not another type ' + (w.w && w.w.a[0] && w.w.a[0].ok ? '★' : '✓') : '') + ')' }) : null])
       ]);
     }))]));
     el.stage.appendChild(panel('Your questions', null, [h('ol', { class: 'q-review' }, qs.map(function (q, i) {
@@ -440,7 +476,7 @@ var App = (function () {
                      'replacement, double replacement, combustion or neutralization.' }),
       h('p', { text: 'After a short recap and a look at the six types, every reaction is balanced and classified together on one workbench.' }),
       h('p', { text: 'The lesson comes first and is not graded. Then ' + Gen.QUIZ + ' graded questions and ' + Gen.COUNT + ' graded reactions, each ' +
-                     'worth two points (coefficients and type): your first answer to each counts. About ' + CONFIG.minutes + ' minutes. Your progress is saved if you leave.' }),
+                     'worth two points (coefficients and type); ' + Gen.WHY + ' of them also ask why another type is wrong. Your first answer to each counts. About ' + CONFIG.minutes + ' minutes. Your progress is saved if you leave.' }),
       h('p', { class: 'screen-note', text: 'Everything works with a mouse, a touch screen or the keyboard (Tab between boxes, arrow keys to change a ' +
                      'coefficient, Enter to check).' })
     ] : [
@@ -450,7 +486,7 @@ var App = (function () {
       h('p', { text: 'You will see every reaction as particles: a box of reactants and a box of products, with the inventory between them. Change ' +
                      'the coefficients and watch the particles and the counts until every atom is accounted for.' }),
       h('p', { text: 'The lesson comes first and is not graded. Then ' + Gen.QUIZ + ' graded questions and ' + Gen.COUNT + ' graded equations: your first ' +
-                     'answer to each counts. About ' + CONFIG.minutes + ' minutes. Your progress is saved if you leave.' }),
+                     'answer to each counts. The counter fades out as you go, so have paper ready. About ' + CONFIG.minutes + ' minutes. Your progress is saved if you leave.' }),
       h('p', { class: 'screen-note', text: 'Everything works with a mouse, a touch screen or the keyboard (Tab between boxes, arrow keys to change a ' +
                      'coefficient, Enter to check).' })
     ]);
@@ -480,7 +516,9 @@ var App = (function () {
       state.step = Math.max(0, Math.min(STEPS.length - 1, idx < 0 ? 0 : idx));
       if (params.get('problem')) {
         state.view = Math.max(0, Math.min(Gen.COUNT - 1, +params.get('problem') - 1));
-        for (var k = 0; k < state.view; k++) state.p[k] = { r: 1, g: 1, k: 1, n: 1, c: problems()[k].coefs.slice(), y: problems()[k].rx.type };
+        for (var k = 0; k < state.view; k++) state.p[k] = { r: 1, g: 1, k: 1, n: 1, c: problems()[k].coefs.slice(), y: problems()[k].rx.type, w: problems()[k].why ? { a: [{ p: 0, ok: 1 }] } : null };
+        /* &why: this reaction already balanced, at its "why not another type?" question */
+        if (params.has('why')) state.p[state.view] = { r: 1, g: 1, k: 1, n: 1, c: problems()[state.view].coefs.slice(), y: problems()[state.view].rx.type };
       }
     } else {
       state = restore(SCORM.loadState()) || newState();

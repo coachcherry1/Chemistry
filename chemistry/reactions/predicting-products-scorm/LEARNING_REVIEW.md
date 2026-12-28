@@ -1,5 +1,16 @@
 # Learning review: Predicting Products
 
+## 2026-12-28, v8 (the teacher: students pick their own table; closer contrasting pairs)
+
+- **Choosing the method:** no table is open in the problems students do alone (Mg + HCl, CaCl₂ + KNO₃), the pairs, the graded questions and every graded
+  problem. The student opens the activity series or the solubility rules. The choice is not scored; a miss made with the
+  wrong table open says so. The teaching steps and worked examples still show the table they teach.
+- **Contrasting pairs:** a new step, Nearly the same: Zn + CuSO₄ / Cu + ZnSO₄, BaCl₂ + Na₂SO₄ / MgCl₂ + Na₂SO₄, Cl₂ + KBr / Br₂ + KCl.
+  Decide both, then name the one thing that differs, then watch both.
+- **In the graded set** a metal and salt that do not react, and two solutions that do not, are each a near twin of a problem that does react
+  (one ion or element changed), at least two problems away.
+- **Still open:** fixes 5 and 10.
+
 ## 2026-12-23, v7 (the teacher chose two changes for each activity)
 
 - **Done, fixes 6 and 7:** predictions are in an order of the student's own, and the last lesson problem is CaCl₂ + KNO₃,

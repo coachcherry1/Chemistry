@@ -43,6 +43,9 @@ const shots = process.env.SHOTS;
     /* the graded equations with the most substances and the most particles */
     const list = await page0.evaluate((s) => Gen.set(s).map((p, i) => ({ i: i + 1, sp: p.coefs.length, n: p.coefs.reduce((a, c) => a + c, 0) })), seed);
     const pick = [list.slice().sort((x, y) => y.sp - x.sp || y.n - x.n)[0], list.slice().sort((x, y) => y.n - x.n)[0]];
+    /* where the counter is partly gone, and one why question */
+    const why = await page0.evaluate((s) => Gen.set(s).map((p) => !!p.why).indexOf(true), seed);
+    if (why >= 0) views.push({ id: 'set', kind: 'why', q: '&seed=' + seed + '&problem=' + (why + 1) + '&why', name: 'why-' + seed });
     pick.forEach((p) => views.push({ id: 'set', kind: 'set', q: '&seed=' + seed + '&problem=' + p.i, name: 'set-' + seed + '-' + p.i }));
   }
   const nQuiz = await page0.evaluate(() => Gen.QUIZ);
@@ -106,6 +109,15 @@ const shots = process.env.SHOTS;
         }
         await page.click(bench + ' .bench-check');
         await fits(v, 'miss', parts.concat([bench + ' .fb.show']), bench);
+      } else if (v.kind === 'why') {
+        await fits(v, 'question', ['.quiz .pic-eq', '.quiz .pbox', '.quiz .prompt', '.quiz .choice', '.quiz .submit-answer'], '.quiz .panel');
+        for (let k = 0; k < 4; k++) {
+          const c = page.locator('.quiz .choice').nth(k);
+          if (await c.isDisabled()) break;
+          await c.click();
+          await page.click('.quiz .submit-answer');
+          await fits(v, 'answer-' + (k + 1), ['.quiz .pbox', '.quiz .choice', '.quiz .fb.show', '.quiz .btnrow .primary:not([hidden])'], '.quiz .panel');
+        }
       } else if (v.kind === 'quiz') {
         await fits(v, 'question', ['.quiz .prompt', '.quiz .choice', '.quiz .submit-answer'].concat(await page.locator('.quiz .pbox').count() ? ['.quiz .pbox'] : []), '.quiz .panel');
         /* a miss: the reason, the choices left and Submit answer together */
@@ -129,7 +141,14 @@ const shots = process.env.SHOTS;
         for (let k = 0; k < 8; k++) {
           await page.locator('.panel .type-btn').first().click();
           await fits(v, 'answered-' + (k + 1), ['.panel .pic-eq', '.panel .type-btn', '.panel .fb.show', '.sort-pic .pbox'], '.stage .panel');
-          if (k < 7) await page.click('.panel .btnrow .primary');
+          if (await page.evaluate((j) => Gen.LESSON.why.indexOf(Steps.SORT[j]) >= 0, k)) {
+            await page.click('.panel .btnrow .primary');
+            await fits(v, 'why-' + (k + 1), ['.quiz .pic-eq', '.quiz .pbox', '.quiz .prompt', '.quiz .choice', '.quiz .submit-answer'], '.quiz .panel');
+            await page.locator('.quiz .choice').nth(await page.evaluate((j) => { const r = Rx.get(Steps.SORT[j]), w = Gen.WHYNOT[r.type + '>' + Gen.rivalOf(r)]; return Array.from(document.querySelectorAll('.quiz .choice')).map((b) => b.textContent).indexOf(Chem.words(w.c[0])); }, k)).click();
+            await page.click('.quiz .submit-answer');
+            await fits(v, 'why-right-' + (k + 1), ['.quiz .choice', '.quiz .fb.show'], '.quiz .panel');
+            if (k < 7) await page.click('.quiz .quiz-next');
+          } else if (k < 7) await page.click('.panel .btnrow .primary');
         }
       } else if (v.kind === 'conserved') {
         await fits(v, 'picture', ['.panel .pbox', '.panel .tile'], '.stage .panel');

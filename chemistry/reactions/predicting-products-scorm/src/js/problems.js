@@ -91,11 +91,13 @@ var Gen = (function () {
     willit: [['Zn', 'CuSO4'], ['Cu', 'MgCl2'], ['Mg', 'HCl'], ['Ag', 'HCl'], ['Na', 'HOH'], ['Zn', 'HOH'], ['Cl2', 'NaBr'], ['I2', 'KCl']],
     plate: [['Zn', 'CuSO4'], ['Cu', 'ZnSO4']],
     mix: [['AgNO3', 'NaCl'], ['NaCl', 'KNO3']],
-    sr1: ['Al', 'CuCl2'], sr2: ['Mg', 'HCl'], dr1: ['Pb(NO3)2', 'KI'], dr2: ['CaCl2', 'KNO3']
+    sr1: ['Al', 'CuCl2'], sr2: ['Mg', 'HCl'], dr1: ['Pb(NO3)2', 'KI'], dr2: ['CaCl2', 'KNO3'],
+    /* nearly the same reactants, different answers (the teacher's pairs) */
+    pairs: [[['Zn', 'CuSO4'], ['Cu', 'ZnSO4']], [['BaCl2', 'Na2SO4'], ['MgCl2', 'Na2SO4']], [['Cl2', 'KBr'], ['Br2', 'KCl']]]
   };
   function key(l) { return l.slice().sort().join('+'); }
   var SEEN = {};
-  LESSON.willit.concat(LESSON.plate, LESSON.mix, [LESSON.sr1, LESSON.sr2, LESSON.dr1, LESSON.dr2]).forEach(function (l) { SEEN[key(l)] = 1; });
+  LESSON.willit.concat(LESSON.plate, LESSON.mix, [LESSON.sr1, LESSON.sr2, LESSON.dr1, LESSON.dr2], LESSON.pairs[0], LESSON.pairs[1], LESSON.pairs[2]).forEach(function (l) { SEEN[key(l)] = 1; });
 
   /* ---- every reactant pair the graded set can draw from */
   var poolCache = null;
@@ -146,6 +148,22 @@ var Gen = (function () {
     return (poolCache = out);
   }
 
+  /* nearly the same reactants but the other answer: the two metals exchanged, or one reactant the same
+     and one element or ion of the other changed */
+  function twins(p, q) {
+    if (p.kind !== q.kind || p.sub !== q.sub || p.reacts === q.reacts) return false;
+    var a = p.l.map(Ions.parts), b = q.l.map(Ions.parts);
+    if (p.kind === 'sr') {
+      if (p.sub === 'halogen') return a[1].cat === b[1].cat && p.el === q.out && p.out === q.el;
+      if (a[1].an !== b[1].an) return false;
+      return (p.el === q.out && p.out === q.el) || p.el === q.el || p.l[1] === q.l[1];
+    }
+    return [0, 1].some(function (i) { return [0, 1].some(function (j) {
+      var x = a[1 - i], y = b[1 - j];
+      return p.l[i] === q.l[j] && (x.cat === y.cat) !== (x.an === y.an);
+    }); });
+  }
+
   var setCache = {};
   function set(seed) {
     if (setCache[seed]) return setCache[seed];
@@ -168,10 +186,18 @@ var Gen = (function () {
     /* the fourth single replacement replaces hydrogen: from an acid, or from water */
     var acidReacts = rand() < 0.5, water = rand() < 0.4;
     var hyd = water ? (acidReacts ? P.waterYes : P.waterNo) : (acidReacts ? P.acidYes : P.acidNo);
-    var rest = take(P.metalYes, 1, usedS).concat(take(P.metalNo, 1, usedS),
-      take(hyd, 1, usedS), take(acidReacts ? P.halNo : P.halYes, 1, usedS),
-      take(P.drYes, 4, usedD), take(P.drNo, 1, usedD));
-    var out = [first].concat(UI.shuffle(rest, rand));
+    /* the problem with no reaction is a near twin of one that reacts, in both kinds: the student has to
+       find the one thing that differs (and the table that decides it) */
+    function hasTwin(q) { return P.drNo.some(function (x) { return twins(x, q); }); }
+    var second = take(P.metalYes, 1, usedS)[0];
+    var no = UI.shuffle(P.metalNo.filter(function (q) { return twins(q, second); }), rand)[0];
+    var dr = take(P.drYes.filter(hasTwin), 1, usedD);
+    var drNo = UI.shuffle(P.drNo.filter(function (q) { return twins(q, dr[0]); }), rand)[0];
+    drNo.l.concat(drNo.products).forEach(function (k) { usedD[k] = 1; });
+    var rest = [second, no].concat(take(hyd, 1, usedS), take(acidReacts ? P.halNo : P.halYes, 1, usedS), dr, [drNo], take(P.drYes, 3, usedD));
+    var out, apart = function (a, b) { return Math.abs(out.indexOf(a) - out.indexOf(b)); };
+    /* never one right after the other: at least two problems in between */
+    do { out = [first].concat(UI.shuffle(rest, rand)); } while (apart(second, no) < 3 || apart(dr[0], drNo) < 3);
     return (setCache[seed] = out);
   }
 
@@ -241,7 +267,7 @@ var Gen = (function () {
   }
 
   return { LESSON: LESSON, SEEN: SEEN, key: key, QUIZ: QUIZ, COUNT: 10, WATER_NO: WATER_NO, METALS: METALS, HALS: HALS, DR_CATS: DR_CATS, DR_ANS: DR_ANS, make: make, equation: equation, stateOf: stateOf,
-           pools: pools, set: set, quiz: quiz };
+           pools: pools, twins: twins, set: set, quiz: quiz };
 })();
 
 if (typeof module !== 'undefined') module.exports = Gen;

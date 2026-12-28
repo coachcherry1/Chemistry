@@ -7,7 +7,7 @@ in both, and each validator fails if they differ, so a fix goes into both.
 **Web version:** https://coachcherry1.github.io/Chemistry/chemistry/reactions/balancing-particles-scorm/src/index.html
 (works once this branch is merged into `main`)
 
-**Upload to Schoology:** `dist/balancing-particles-v7.zip`
+**Upload to Schoology:** `dist/balancing-particles-v8.zip`
 
 ## What students do
 
@@ -27,6 +27,7 @@ same: every row of the inventory matches (the law of conservation of mass).
 
 ## Grading
 
+- **The counter fades out** over the graded equations: whole (1 to 3), reactants only (4, 5), only what to count (6, 7), none (8 to 10). It comes back after a miss.
 - 16 graded items. Score = items right the first time / 16, sent to the gradebook as 0 to 100 after every item.
 - **Questions:** clicking a choice only selects it; the first Submit counts, and a wrong choice is
   struck out with its reason until the student has it right.

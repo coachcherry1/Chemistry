@@ -136,6 +136,108 @@ var Steps = (function () {
       done: 'A double replacement only happens if a product leaves the solution. Here that means a solid. No solid: no reaction.' });
   }
 
+  /* ------------------------------------------------- nearly the same (pairs) */
+  /* Two problems that look alike, one that reacts and one that does not. The student opens the table it
+     needs, decides both, then says which one difference decided it. ask: the right one first, never the
+     longest; the sides and the order of the choices are the student's own. */
+  var PAIRS = [
+    { ask: 'Both have the same two metals and the same sulfate. What makes the answers different?', c: [
+      { t: 'Which metal is the lone element', ok: 1, fb: 'Zinc comes before copper, so lone zinc can take copper\'s place, and lone copper cannot take zinc\'s.' },
+      { t: 'How well the sulfate dissolves in water', fb: 'Both sulfates dissolve. A lone element is trying to replace another, so the activity series decides, not the solubility rules.' },
+      { t: 'The charges on the zinc and copper ions', fb: 'Both ions are 2+, so the charges are the same in the two problems. Look at who is alone.' }] },
+    { ask: 'Both have sodium sulfate and a chloride. What makes the answers different?', c: [
+      { t: 'The ion that meets sulfate', ok: 1, fb: 'Ba²⁺ is an exception: barium sulfate is a solid. Mg²⁺ is not one, so magnesium sulfate stays dissolved.' },
+      { t: 'Barium is more active than magnesium', fb: 'It is, but the activity series is for a lone element. Here two compounds trade partners, so the solubility rules decide.' },
+      { t: 'The sodium chloride that could form', fb: 'It could form in both, and it always stays dissolved. Look at the other product.' }] },
+    { ask: 'Both have potassium, chlorine and bromine. What makes the answers different?', c: [
+      { t: 'Which halogen is on its own', ok: 1, fb: 'Chlorine comes before bromine in the halogens, so Cl₂ can take bromine\'s place, and Br₂ cannot take chlorine\'s.' },
+      { t: 'Potassium is close to the top of the series', fb: 'Potassium is in both compounds and stays an ion. A halogen can only replace a halogen.' },
+      { t: 'Whether the potassium compound dissolves', fb: 'Potassium compounds always dissolve, so that is the same in both. A lone element is trying to replace another: use the activity series.' }] }
+  ];
+  function pairs(host, st, cb) {
+    st.p = st.p || []; st.i = st.i || 0;
+    var room = h('div');
+    host.appendChild(room);
+    function show(i) {
+      st.i = i;
+      var w = st.p[i] || (st.p[i] = { a: [], x: [] }), P = PAIRS[i], last = i === PAIRS.length - 1;
+      var rand = UI.rng((cb.seed || 0) ^ UI.hash('pair' + i));
+      var two = UI.shuffle(Gen.LESSON.pairs[i], rand).map(function (l) { return Gen.make(l[0], l[1]); });
+      var need = two[0].kind === 'sr' ? 'series' : 'table';
+      room.innerHTML = '';
+      var ref = Ref.choose(false, w.ref, function (k) { w.ref = k; cb.save(); });
+      var fb = h('p', { class: 'fb', role: 'status' }), more = h('div'), scenes = h('div');
+      function tell(t, k) { fb.textContent = t; fb.className = 'fb show ' + k; }
+      var cards = two.map(function (p, k) {
+        var btns = [true, false].map(function (v) {
+          return h('button', { type: 'button', class: 'tile', 'aria-pressed': 'false', text: v ? 'A reaction happens' : 'No reaction', onclick: function () { if (w.r) return; w.a[k] = v ? 1 : 0; paint(); cb.save(); } });
+        });
+        return { p: p, btns: btns, el: h('div', { class: 'pair-card' }, [h('p', { class: 'pic-eq', text: Gen.equation(p).replace(/→.*/, '→ ?') }),
+          h('div', { class: 'tiles', role: 'group', 'aria-label': p.prompt }, btns)]) };
+      });
+      function paint() {
+        cards.forEach(function (c, k) { c.btns.forEach(function (b, j) {
+          var v = j === 0, on = w.a[k] != null && !!w.a[k] === v;
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          b.classList.toggle('selected', on && !w.r); b.classList.toggle('on', on && !!w.r);
+          b.disabled = !!w.r;
+        }); });
+        check.hidden = !!w.r;
+      }
+      var check = h('button', { type: 'button', class: 'primary pair-check', text: 'Check both', onclick: function () {
+        if (w.a[0] == null || w.a[1] == null) { tell('Decide both first.', 'tip'); return; }
+        var bad = cards.filter(function (c, k) { return !!w.a[k] !== c.p.reacts; });
+        if (bad.length) {
+          var off = ref.open() && ref.open() !== need;
+          tell((bad.length === 2 ? 'Neither is right yet. ' : 'One is not right yet: ' + Chem.pretty(bad[0].p.l[0]) + ' + ' + Chem.pretty(bad[0].p.l[1]) + '. ') +
+            (off ? 'Look at the table you opened. ' : '') +
+            (need === 'series' ? 'A lone element replaces only an element that comes after it on the series.' : 'Trade the partners, then look up both new compounds.'), 'bad');
+          return;
+        }
+        w.r = 1; cb.save(); paint(); ask(true);
+      } });
+      function ask(fresh) {
+        tell('Both right. Now the reason.', 'good');
+        fb.hidden = true;
+        var order = UI.shuffle([0, 1, 2], rand), note = h('p', { class: 'fb', role: 'status' });
+        var next = h('button', { type: 'button', class: 'primary pair-next', hidden: true, text: 'Next pair →', onclick: function () { show(i + 1); } });
+        var btns = order.map(function (n) {
+          var c = P.c[n];
+          return h('button', { type: 'button', class: 'choice', text: c.t, onclick: function (ev) {
+            if (w.d) return;
+            if (c.ok) { w.d = 1; cb.save(); finish(); return; }
+            w.x.push(n); cb.save();
+            strike(ev.currentTarget, c);
+          } });
+        });
+        function strike(b, c) { b.disabled = true; b.classList.add('wrong', 'struck'); note.textContent = 'Not that. ' + c.fb + ' Try again.'; note.className = 'fb show bad'; }
+        function finish() {
+          btns.forEach(function (b, k) { b.disabled = true; if (P.c[order[k]].ok) b.classList.add('right'); });
+          note.textContent = 'Right. ' + P.c[0].fb; note.className = 'fb show good';
+          next.hidden = last;
+          var grid = h('div', { class: 'grid2' });
+          scenes.innerHTML = '';
+          two.forEach(function (p) { var b = h('div'); grid.appendChild(panel(Chem.pretty(p.l[0]) + ' + ' + Chem.pretty(p.l[1]), 'press Play', [h('p', { class: 'pic-eq', text: Gen.equation(p, true) }), b])); Scene.show(b, p, {}); });
+          scenes.appendChild(grid);
+          if (last) { st.r = 1; cb.complete('A lone element: the activity series. Two compounds: the solubility rules. Then find the one thing that differs.'); }
+        }
+        more.appendChild(h('p', { class: 'prompt', text: P.ask }));
+        more.appendChild(h('div', { class: 'choices three', role: 'group', 'aria-label': 'What makes the difference' }, btns));
+        more.appendChild(h('div', { class: 'pair-foot' }, [note, next]));
+        btns.forEach(function (b, k) { if (w.x.indexOf(order[k]) >= 0) strike(b, P.c[order[k]]); });
+        if (w.d) finish(); else if (fresh) btns[0].focus({ preventScroll: true });
+      }
+      room.appendChild(h('div', { class: 'ladder' }, [panel('Pair ' + (i + 1) + ' of ' + PAIRS.length, 'not graded', [
+        h('p', { class: 'prompt', text: 'Choose the table you need, then decide both.' }),
+        h('div', { class: 'pair-row' }, cards.map(function (c) { return c.el; })), h('div', { class: 'btnrow' }, [check]), fb, more], 'pairs'), ref.el]));
+      room.appendChild(scenes);
+      paint();
+      if (w.r) ask(false);
+    }
+    show(Math.min(st.i, PAIRS.length - 1));
+    return { done: !!st.r };
+  }
+
   /* ------------------------------------------------------- a worked example */
   /* Al + CuCl2 worked a step at a time beside the series, by the same steps as every single replacement;
      the equations come from the model, the last step plays it as particles */
@@ -239,8 +341,11 @@ var Steps = (function () {
   function quiz(host, questions, st, cb) {
     st.a = st.a || [];
     var box = h('div', { class: 'quiz' });
-    host.appendChild(h('div', { class: 'ladder' }, [box, Ref.panel('series', true).el]));
+    /* neither table is open when a question starts: choosing it is part of the question */
+    var ref = Ref.choose(true);
+    host.appendChild(h('div', { class: 'ladder' }, [box, ref.el]));
     function show(i) {
+      ref.show('closed');
       box.innerHTML = '';
       var q = questions[i], done = st.a[i], sel = -1, last = i === questions.length - 1;
       var fb = h('p', { class: 'fb', role: 'status' });
@@ -310,5 +415,5 @@ var Steps = (function () {
     return { show: show };
   }
 
-  return { willit: willit, sol: sol, plate: plate, mix: mix, worked: worked, WORKED: WORKED, rules: rules, RULES: RULES, quiz: quiz, solved: solved, WILLIT: WILLIT, SOL: SOL };
+  return { pairs: pairs, PAIRS: PAIRS, willit: willit, sol: sol, plate: plate, mix: mix, worked: worked, WORKED: WORKED, rules: rules, RULES: RULES, quiz: quiz, solved: solved, WILLIT: WILLIT, SOL: SOL };
 })();

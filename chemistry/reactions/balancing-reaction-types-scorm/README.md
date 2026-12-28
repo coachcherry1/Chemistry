@@ -7,7 +7,7 @@ done package 1, `../balancing-particles-scorm/`, first. The two packages share o
 **Web version:** https://coachcherry1.github.io/Chemistry/chemistry/reactions/balancing-reaction-types-scorm/src/index.html
 (works once this branch is merged into `main`)
 
-**Upload to Schoology:** `dist/balancing-reaction-types-v4.zip`
+**Upload to Schoology:** `dist/balancing-reaction-types-v5.zip`
 
 ## What students do
 
@@ -25,17 +25,17 @@ the inventory down the centre, and six type buttons. One Check judges the coeffi
 ## The six types and the rules
 
 Synthesis (A + B → AB), decomposition (AB → A + B), single replacement (A + BC → AC + B), double replacement
-(AB + CD → AD + CB), combustion (CxHy + O₂ → CO₂ + H₂O) and neutralization (HX + MOH → MX + HOH).
+(AB + CD → AD + CB), combustion (CxHy + O₂ → CO₂ + HOH) and neutralization (HX + MOH → MX + HOH).
 
 1. **One product is a synthesis, one reactant a decomposition**, whatever else is true.
-2. **An acid with a base is a neutralization**, not a double replacement. Water is written HOH.
+2. **An acid with a base is a neutralization**, not a double replacement. **Water is written HOH in every reaction**, whatever its type, so it gives nothing away.
 3. **Combustion** is kept for a compound of carbon and hydrogen (or C, H and O) reacting with O₂ to make CO₂ and H₂O.
    A metal burning in O₂ makes one product: a synthesis.
 
 ## Grading
 
-- 24 graded items: 4 questions, and 10 reactions worth 2 each (the coefficients and the type). Score = items right the
-  first time / 24, sent to the gradebook as 0 to 100 after every item.
+- 27 graded items: 4 questions, 10 reactions worth 2 each (the coefficients and the type), and for 3 of them "why is it not a ...?", 1 each. Score = items right the
+  first time / 27, sent to the gradebook as 0 to 100 after every item.
 - **Questions:** the first Submit counts; a wrong choice is struck out with its reason until the student has it right.
 - **Reactions:** clicking a type only selects it. The first Check counts for both items; a Check with no type chosen, or
   with an empty coefficient, is not counted. After a miss the student keeps going until both are right (Show me after

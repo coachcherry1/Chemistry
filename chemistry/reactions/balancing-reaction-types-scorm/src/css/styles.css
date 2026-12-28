@@ -350,3 +350,8 @@ input.coef.inv-in { width: 34px; height: 24px; font-size: 1rem; border: 1.5px so
 .word-key summary { cursor: pointer; color: var(--accent); }
 .spot { list-style: none; margin: 6px 0 0; padding: 6px 0 0; border-top: 1px solid var(--line); font-size: 0.84rem; }
 .spot li { margin-bottom: 3px; }
+
+/* the inventory fades out over the graded equations */
+.inv-row.faded .inv-n { color: var(--muted); }
+.inv.gone { align-items: center; text-align: center; }
+.inv-note { margin: 0; font-size: 0.85rem; color: var(--muted); }

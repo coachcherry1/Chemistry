@@ -17,11 +17,11 @@ var App = (function () {
 
   /* Bump whenever the steps, the pools or the handout data change: a save
      from an older release is then discarded. */
-  var SCHEMA = 6;
+  var SCHEMA = 7;
 
   var h = UI.h;
 
-  var PARTS = ['Single replacement', 'Double replacement', 'Graded', 'Results'];
+  var PARTS = ['Single replacement', 'Double replacement', 'Mixed practice', 'Graded', 'Results'];
   var STEPS = [
     { id: 'willit', part: 1, kind: 'willit', title: 'Reading the activity series',
       text: 'In a single replacement a lone element takes the place of an element like it in a compound: a metal replaces a metal (or the ' +
@@ -32,8 +32,8 @@ var App = (function () {
     { id: 'sr1', part: 1, kind: 'worked', l: Gen.LESSON.sr1, title: 'A worked example: a metal and a salt',
       text: 'Watch the steps: will it react, what forms, and balance. The new compound is made of ions, so its formula comes from their ' +
             'charges, not from the old formula. (No state symbols here: they do not matter in a single replacement.) Not graded.' },
-    { id: 'sr2', part: 1, kind: 'ladder', l: Gen.LESSON.sr2, title: 'Predict the products: a metal and an acid',
-      text: 'Your turn, by the same steps. A metal that comes before hydrogen on the series replaces the hydrogen of an acid. Hydrogen on its own is diatomic: its atoms go in pairs, H₂. Not graded.' },
+    { id: 'sr2', part: 1, kind: 'ladder', choose: true, l: Gen.LESSON.sr2, title: 'Predict the products: a metal and an acid',
+      text: 'Your turn, by the same steps. The tables are closed: open the one you need. An active enough metal replaces the hydrogen of an acid. Hydrogen on its own is diatomic: its atoms go in pairs, H₂. Not graded.' },
     { id: 'sol', part: 2, kind: 'sol', title: 'Reading the solubility rules',
       text: 'In a double replacement the states matter. A dissolved compound is written (aq); one that does not dissolve is a solid, (s). Find the negative ion in the rules, then check ' +
             'whether the positive ion is listed as an exception. Not graded.' },
@@ -41,16 +41,18 @@ var App = (function () {
       text: 'In a double replacement two dissolved compounds trade partners. Predict first, then press Play on each picture.' },
     { id: 'dr1', part: 2, kind: 'ladder', l: Gen.LESSON.dr1, title: 'Predict the products: a solid forms',
       text: 'Trade the partners and build both possible products, look up their states, then decide whether anything happens. Not graded.' },
-    { id: 'dr2', part: 2, kind: 'ladder', l: Gen.LESSON.dr2, title: 'Predict the products: or does it?',
-      text: 'Same steps. Be ready for either answer. Not graded.' },
+    { id: 'dr2', part: 2, kind: 'ladder', choose: true, l: Gen.LESSON.dr2, title: 'Predict the products: or does it?',
+      text: 'Same steps, and you choose the table. Be ready for either answer. Not graded.' },
+    { id: 'pairs', part: 3, kind: 'pairs', title: 'Nearly the same',
+      text: 'Three pairs of problems that look almost alike. Do both react, only one, or neither? From here on you choose the table yourself. Not graded.' },
     { id: 'rules', part: 3, kind: 'rules', title: 'The rules from memory',
       text: 'On a test you get the tables, but not how to use them. So first, with the tables put away: how do you use them? Not graded.' },
-    { id: 'quiz', part: 3, kind: 'quiz', title: 'Graded questions',
+    { id: 'quiz', part: 4, kind: 'quiz', title: 'Graded questions',
       text: Gen.QUIZ + ' questions. Click a choice to select it (you can change it), then press Submit answer. Your first Submit counts; a wrong answer is crossed out and you try again.' },
-    { id: 'set', part: 3, kind: 'set', title: 'Graded problems',
+    { id: 'set', part: 4, kind: 'set', title: 'Graded problems',
       text: Gen.COUNT + ' problems, single and double replacement mixed, none of them from the lesson. Every step you do is worth a point, ' +
-            'and your first answer to it counts. Some have no reaction: you have to find that out. When a problem is finished, watch it as particles.' },
-    { id: 'results', part: 4, kind: 'results', title: 'Results', text: '' }
+            'and your first answer to it counts. Choose the table each one needs. Some have no reaction, and some look nearly alike. When a problem is finished, watch it as particles.' },
+    { id: 'results', part: 5, kind: 'results', title: 'Results', text: '' }
   ];
 
   var el = {};
@@ -167,7 +169,7 @@ var App = (function () {
 
   var RENDER = {};
   function cbFor() { return { seed: state.seed, save: persist, say: say, complete: function (msg, kind) { complete(msg, kind); } }; }
-  ['willit', 'plate', 'sol', 'mix', 'worked', 'rules'].forEach(function (name) {
+  ['willit', 'plate', 'sol', 'mix', 'worked', 'pairs', 'rules'].forEach(function (name) {
     RENDER[name] = function (s) {
       var st = state.d[s.id] || (state.d[s.id] = {});
       var r = Steps[name](el.stage, st, cbFor());
@@ -181,7 +183,7 @@ var App = (function () {
     var work = state.d[s.id] || (state.d[s.id] = {});
     if (work.r && !state.done[s.id]) work = state.d[s.id] = {};
     ctl = Ladder.create(el.stage, Gen.make(s.l[0], s.l[1]), work, {
-      graded: false, onSave: persist,
+      graded: false, choose: !!s.choose, onSave: persist,
       onDone: function () { complete('Done. Press Next.'); }
     });
     if (state.done[s.id]) nav('next', 'disabled', false);
@@ -226,7 +228,7 @@ var App = (function () {
     var last = view === Gen.COUNT - 1;
     if (work.r) work = { r: 1, i: p.rungs.length, g: work.g, n: {}, v: {} };
     ctl = Ladder.create(el.stage, p, work, {
-      graded: true, onSave: persist,
+      graded: true, choose: true, onSave: persist,
       onRung: function (rung, right, typed, want) {
         if (!preview) SCORM.recordAnswer('p' + (view + 1) + '-' + rung, typed, want, right);
         persist();

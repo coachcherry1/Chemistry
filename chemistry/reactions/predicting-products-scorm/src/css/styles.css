@@ -440,3 +440,19 @@ input.coef.inv-in { width: 34px; height: 24px; font-size: 1rem; border: 1.5px so
 .quiz-row .fb { flex: 1; margin: 0; }
 .sc-glass { fill: none; stroke: var(--tile-line); stroke-width: 2.5; }
 .sc-water.still { stroke: none; }
+
+/* the reference before a table is chosen */
+.ref.closed .ref-tabs { flex-direction: column; gap: 8px; }
+.ref.closed .ref-tab { font-size: 1rem; padding: 10px 12px; border-radius: 9px; }
+.ref-ask { margin: 8px 0 2px; font-size: 0.9rem; color: var(--muted); }
+/* nearly the same: two problems side by side */
+.pair-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pair-card { border: 1.5px solid var(--line); border-radius: var(--radius); padding: 4px 10px 6px; background: var(--box); text-align: center; }
+.pair-card .tiles { justify-content: center; }
+.pair-card .tile.selected { border-color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.pair-card .tile.on:disabled { opacity: 1; }
+.choices.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pair-foot { display: flex; gap: 10px; align-items: center; }
+.pair-foot .fb { flex: 1; }
+.pair-foot button { white-space: nowrap; }
+@media (max-width: 760px) { .pair-row, .choices.three { grid-template-columns: minmax(0, 1fr); } }

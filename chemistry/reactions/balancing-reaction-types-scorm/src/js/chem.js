@@ -45,7 +45,14 @@ var Chem = (function () {
 
   var SUB = '₀₁₂₃₄₅₆₇₈₉';
   /* 'Ca3(PO4)2' -> 'Ca₃(PO₄)₂' */
+  /* CONFIG.hoh (the classifying package): water is written HOH in every reaction, not only in a
+     neutralization. Written HOH there alone, it gave the type away. */
+  function hohAll() { return typeof CONFIG !== 'undefined' && CONFIG.hoh === true; }
+  /* fixed wording, with water written the way this package writes it (H₂O₂ is left alone) */
+  function words(t) { return hohAll() ? t.replace(/H₂O(?!₂)/g, 'HOH') : t; }
+
   function pretty(formula) {
+    if (formula === 'H2O' && hohAll()) return 'HOH';
     return formula.replace(/\d/g, function (d) { return SUB[+d]; });
   }
 
@@ -279,8 +286,8 @@ var Chem = (function () {
           look: 'Look again: an element and a compound make a different element and a different compound.' },
     DR: { name: 'Double replacement', form: 'AB + CD → AD + CB', clue: 'Two compounds trade partners.',
           look: 'Look again: two compounds trade partners, and it is not an acid with a base.' },
-    C: { name: 'Combustion', form: 'CxHy + O₂ → CO₂ + H₂O', clue: 'A compound of carbon and hydrogen reacts with O₂ and makes CO₂ and H₂O.',
-         look: 'Look again: a compound of carbon and hydrogen reacts with O₂ and makes CO₂ and H₂O.' },
+    C: { name: 'Combustion', form: words('CxHy + O₂ → CO₂ + H₂O'), clue: words('A compound of carbon and hydrogen reacts with O₂ and makes CO₂ and H₂O.'),
+         look: words('Look again: a compound of carbon and hydrogen reacts with O₂ and makes CO₂ and H₂O.') },
     N: { name: 'Neutralization', form: 'HX + MOH → MX + HOH', clue: 'An acid and a base make a salt and water (HOH).',
          look: 'Look again: an acid and a base make a salt and water (HOH).' }
   };
@@ -313,7 +320,7 @@ var Chem = (function () {
     return '';
   }
 
-  return { nextMove: nextMove, TYPES: TYPES, TYPE_ORDER: TYPE_ORDER, classify: classify, parse: parse, pretty: pretty, species: species, elements: elements, balance: balance, tally: tally,
+  return { words: words, nextMove: nextMove, TYPES: TYPES, TYPE_ORDER: TYPE_ORDER, classify: classify, parse: parse, pretty: pretty, species: species, elements: elements, balance: balance, tally: tally,
            conserved: conserved, judge: judge, equation: equation, gcd: gcd,
            IONS: IONS, ionCount: ionCount, isHOH: isHOH, show: show, rows: rows, inventory: inventory };
 })();

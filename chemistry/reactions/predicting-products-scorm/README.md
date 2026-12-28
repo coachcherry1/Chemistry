@@ -6,7 +6,7 @@ the two balancing packages first.
 **Web version:** https://coachcherry1.github.io/Chemistry/chemistry/reactions/predicting-products-scorm/src/index.html
 (works once this branch is merged into `main`)
 
-**Upload to Schoology:** `dist/predicting-products-v7.zip`
+**Upload to Schoology:** `dist/predicting-products-v8.zip`
 
 ## What students do
 
@@ -18,14 +18,15 @@ and balance. Two kinds of reaction only:
 - **Double replacement**, decided by the solubility rules: a reaction only if a product is a solid. Otherwise: no reaction.
   States matter here, so they are asked: (aq) or (s).
 
-The reference (activity series with the halogens, solubility rules) is drawn on screen beside every problem, drill and
-question. The same data makes two printable sheets in `../reference-sheet/`: the full one, and an assessment version with the same tables but not the rules for using them (students are to know those by heart).
+The reference (activity series with the halogens, solubility rules) is on screen beside every problem, drill and
+question. In the problems students do alone, and in everything graded, neither table is open: **the student chooses which one to use**. The same data makes two printable sheets in `../reference-sheet/`: the full one, and an assessment version with the same tables but not the rules for using them (students are to know those by heart).
 
 | Part | Steps | Graded |
 | --- | --- | --- |
 | 1 Single replacement | Reading the series (eight pairs, two of them a metal in cold water); zinc in copper(II) sulfate and copper in zinc sulfate as particle animations, after a prediction; Al + CuCl₂ as a worked example, then Mg + HCl step by step by the student | no |
 | 2 Double replacement | Reading the rules (eight compounds); AgNO₃ + NaCl and NaCl + KNO₃ as animations, after a prediction; Pb(NO₃)₂ + KI and CaCl₂ + KNO₃ worked step by step | no |
-| 3 Graded | Six rules from memory, with the tables put away (not graded); then 4 questions (select, then Submit answer), then 10 problems | yes |
+| 3 Mixed practice | Nearly the same: three pairs that look alike, one of each reacting (the student opens the table, decides both, names the one difference); six rules from memory, with the tables put away | no |
+| 4 Graded | 4 questions (select, then Submit answer), then 10 problems | yes |
 | 4 Results | Score by kind of step, every problem with its equation and reason, a new attempt | |
 
 ## A problem, step by step
@@ -44,7 +45,7 @@ question. The same data makes two printable sheets in `../reference-sheet/`: the
 bubbles away) or in cold water (HOH leaves an OH⁻ behind), a halogen meeting halide ions, or two solutions mixing with the
 solid settling. With no reaction, the particles move about and nothing changes.
 
-**No reaction from the lesson comes back in the graded set.**
+**No reaction from the lesson comes back in the graded set.** The metal and salt with no reaction, and the double replacement with none, are each a near twin of a problem that reacts.
 
 Ions are shown with their charges; the student has to make the charges cancel. Feedback names the usual slips: subscripts
 copied from the reactant, a formula not in lowest terms, the reactants built again, H for H₂, a wrong state in a double replacement.

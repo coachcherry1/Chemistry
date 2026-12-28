@@ -6,7 +6,7 @@ done the two balancing packages and predicting products first.
 **Web version:** https://coachcherry1.github.io/Chemistry/chemistry/reactions/net-ionic-equations-scorm/src/index.html
 (works once this branch is merged into `main`)
 
-**Upload to Schoology:** `dist/net-ionic-equations-v6.zip`
+**Upload to Schoology:** `dist/net-ionic-equations-v7.zip`
 
 ## What students do
 

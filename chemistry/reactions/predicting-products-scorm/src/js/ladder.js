@@ -37,7 +37,15 @@ var Ladder = (function () {
   function create(host, p, work, opts) {
     opts = opts || {};
     work.i = work.i || 0; work.g = work.g || {}; work.n = work.n || {}; work.v = work.v || {};
-    var ref = Ref.panel(p.kind === 'sr' ? 'series' : 'table', opts.graded);
+    /* opts.choose: no table is open, the student decides which one this problem needs */
+    var need = p.kind === 'sr' ? 'series' : 'table';
+    var ref = opts.choose ? Ref.choose(opts.graded, work.v.ref, function (k) { work.v.ref = k; if (opts.onSave) opts.onSave(); }) : Ref.panel(need, opts.graded);
+    /* after a miss made with the wrong table open: say which one it was */
+    function wrongTable() {
+      if (!opts.choose || !ref.open() || ref.open() === need) return '';
+      return need === 'series' ? ' You had the solubility rules open. A lone element is trying to replace another, so this needs the activity series.'
+                               : ' You had the activity series open. Two compounds are trading partners, so this needs the solubility rules.';
+    }
     var strip = h('ol', { class: 'rungs' });
     var done = h('div', { class: 'rung-done' });
     var area = h('div', { class: 'rung-area' });
@@ -101,7 +109,7 @@ var Ladder = (function () {
       var choices = isSr ? [{ t: 'A reaction happens', v: true }, { t: 'No reaction', v: false }]
                          : [{ t: 'A solid forms: there is a reaction', v: true }, { t: 'Nothing is a solid: no reaction', v: false }];
       var sel = -1, fb = fbEl();
-      var q = isSr ? 'Use the ' + (p.sub === 'halogen' ? 'halogens under the activity series' : p.sub === 'water' ? 'activity series: it shows which metals react with cold water' : 'activity series') + '. Will ' + Ions.name(p.l[0]) + ' react?'
+      var q = isSr && opts.choose ? 'Choose the table you need. Will ' + Ions.name(p.l[0]) + ' react?' : isSr ? 'Use the ' + (p.sub === 'halogen' ? 'halogens under the activity series' : p.sub === 'water' ? 'activity series: it shows which metals react with cold water' : 'activity series') + '. Will ' + Ions.name(p.l[0]) + ' react?'
                    : 'Look at the states you just gave the products. Is there a reaction?';
       var nextBtn = h('button', { type: 'button', class: 'primary rung-next', hidden: true, text: 'Continue →', onclick: advance });
       var submit = h('button', { type: 'button', class: 'primary submit-answer', disabled: true, text: 'Submit answer', onclick: function () {
@@ -114,7 +122,7 @@ var Ladder = (function () {
           if (choices[k].v === p.reacts) b.classList.add('right'); else if (k === sel) b.classList.add('wrong');
         });
         submit.parentNode.removeChild(submit);
-        tell(fb, (right ? 'Right. ' : 'Not this time. ') + p.why, right ? 'good' : 'bad');
+        tell(fb, (right ? 'Right. ' : 'Not this time. ') + p.why + (right ? '' : wrongTable()), right ? 'good' : 'bad');
         nextBtn.hidden = false;
         if (p.rungs.length === 1 || p.rungs[p.rungs.length - 1] === 'react') nextBtn.textContent = 'Finish →';
         save();
@@ -251,7 +259,7 @@ var Ladder = (function () {
     function rungStates() {
       var fb = fbEl();
       work.v.st = work.v.st || {};
-      ref.show('table');
+      if (!opts.choose) ref.show('table');
       var rows = p.products.map(function (f) {
         var btns = ['s', 'aq'].map(function (s) {
           return h('button', { type: 'button', class: 'state-btn' + (work.v.st[f] === s ? ' selected' : ''), 'aria-pressed': work.v.st[f] === s ? 'true' : 'false',
@@ -272,12 +280,12 @@ var Ladder = (function () {
         if (!wrong.length) { advance(); return; }
         rows.forEach(function (r) { r.btns.forEach(function (b) { b.classList.toggle('wrong', wrong.indexOf(r.f) >= 0 && b.getAttribute('data-state') === work.v.st[r.f]); }); });
         var f = wrong[0], parts = Ions.parts(f);
-        tell(fb, 'Look up ' + pretty(f) + ' in the solubility rules: find ' + Ions.ANIONS[parts.an][2] + ', then see whether ' + Ions.CATIONS[parts.cat][2].replace(/\(.*/, '') + ' is an exception.', 'bad');
+        tell(fb, 'Look up ' + pretty(f) + ' in the solubility rules: find ' + Ions.ANIONS[parts.an][2] + ', then see whether ' + Ions.CATIONS[parts.cat][2].replace(/\(.*/, '') + ' is an exception.' + wrongTable(), 'bad');
         if (work.n.states >= 3) showBtn.hidden = false;
         save();
       }
       area.appendChild(h('div', { class: 'rung-states' }, [
-        h('p', { class: 'rung-q', text: 'Give each product its state. A compound that dissolves is (aq); one that does not is a solid, (s).' }),
+        h('p', { class: 'rung-q', text: (opts.choose ? 'Choose the table you need. ' : '') + 'Give each product its state. A compound that dissolves is (aq); one that does not is a solid, (s).' }),
         h('div', { class: 'state-rows' }, rows.map(function (r) { return r.el; })),
         h('div', { class: 'btnrow' }, [h('button', { type: 'button', class: 'primary rung-check', text: 'Check', onclick: check }), showBtn]), fb]));
     }

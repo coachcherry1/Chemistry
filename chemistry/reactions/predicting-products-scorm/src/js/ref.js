@@ -3,7 +3,9 @@
  * the solubility rules. It sits beside every problem. Ref.panel(which)
  * returns the side panel with one of the two showing ('series' or 'table')
  * and tabs to switch. The printed sheet in ../reference-sheet/ is made from
- * the same data and has a few more rows.
+ * the same data and has a few more rows. Ref.choose(plain) is the same
+ * panel with neither table open: the student decides which one the problem
+ * needs (the teacher's rule for every problem done alone).
  */
 var Ref = (function () {
   'use strict';
@@ -65,20 +67,26 @@ var Ref = (function () {
     ]);
   }
 
-  function panel(which, plain) {
+  function choose(plain, at, onPick) { return panel(at || 'closed', plain, onPick); }
+  function panel(which, plain, onPick) {
     var body = h('div', { class: 'ref-body' });
     var tabs = {};
+    var open = '';
     function show(k) {
+      open = k === 'closed' ? '' : k;
       body.innerHTML = '';
-      body.appendChild(k === 'series' ? series(plain) : table(false));
+      box.classList.toggle('closed', !open);
+      body.appendChild(!open ? h('p', { class: 'ref-ask', text: 'Which table do you need for this one? Choose it above. You can change your mind.' }) :
+        k === 'series' ? series(plain) : table(false));
       Object.keys(tabs).forEach(function (x) { tabs[x].setAttribute('aria-pressed', x === k ? 'true' : 'false'); tabs[x].classList.toggle('selected', x === k); });
     }
-    tabs.series = h('button', { type: 'button', class: 'ref-tab', text: 'Activity series', onclick: function () { show('series'); } });
-    tabs.table = h('button', { type: 'button', class: 'ref-tab', text: 'Solubility rules', onclick: function () { show('table'); } });
+    tabs.series = h('button', { type: 'button', class: 'ref-tab', text: 'Activity series', onclick: function () { pick('series'); } });
+    tabs.table = h('button', { type: 'button', class: 'ref-tab', text: 'Solubility rules', onclick: function () { pick('table'); } });
     var box = h('aside', { class: 'panel ref', 'aria-label': 'Reference' }, [h('div', { class: 'ref-tabs', role: 'group', 'aria-label': 'Reference' }, [tabs.series, tabs.table]), body]);
+    function pick(k) { show(k); if (onPick) onPick(k); }
     show(which || 'series');
-    return { el: box, show: show };
+    return { el: box, show: show, open: function () { return open; } };
   }
 
-  return { ion: ion, series: series, table: table, panel: panel, cations: cations };
+  return { ion: ion, series: series, table: table, panel: panel, choose: choose, cations: cations };
 })();

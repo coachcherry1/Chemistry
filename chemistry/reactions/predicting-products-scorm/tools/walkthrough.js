@@ -125,6 +125,14 @@ const fakeLMS = () => {
     }
   }
   const check = () => page.click('.rung-check');
+  /* the student opens the table a problem needs: closed at the start, one choice, the other can be tried first */
+  async function chooseTable(need, tag, other) {
+    expect(await page.locator('.ref.closed').count() === 1 && await page.locator('.ref .series, .ref .sol-table').count() === 0, tag + ': no table should be open yet');
+    const name = { series: 'Activity series', table: 'Solubility rules' };
+    if (other) await page.click('.ref-tab:has-text("' + name[need === 'series' ? 'table' : 'series'] + '")');
+    else await page.click('.ref-tab:has-text("' + name[need] + '")');
+    expect(await page.locator('.ref.closed').count() === 0 && await page.locator((need === 'series') !== !!other ? '.ref .series' : '.ref .sol-table').count() >= 1, tag + ': the chosen table should open');
+  }
   const kinds = {};
   /* do one rung; miss: answer it wrongly first where that is possible. Returns true if the first answer was right. */
   async function doRung(p, miss) {
@@ -136,6 +144,7 @@ const fakeLMS = () => {
       expect((await page.evaluate(() => App.ctl().work.n.react || 0)) === 0, p.id + ': a click must only select');
       if (!miss) await page.locator('.ladder .choice').nth(right).click();
       await page.click('.ladder .submit-answer');
+      if (miss && p.kind === 'sr' && await page.locator('.ref .sol-table').count()) expect(/You had the solubility rules open/.test(await fb('.ladder')), p.id + ': the wrong table should be named: ' + await fb('.ladder'));
       expect(new RegExp(miss ? 'Not this time' : 'Right').test(await fb('.ladder')), p.id + ' react: feedback ' + await fb('.ladder'));
       await page.click('.rung-next');
       return !miss;
@@ -185,9 +194,11 @@ const fakeLMS = () => {
     return !(miss && !allOnes);
   }
   /* work a whole problem; misses: the rungs to get wrong first. Returns the number right the first time. */
-  async function solve(misses) {
+  async function solve(misses, choose) {
     const p = await prob();
     let right = 0;
+    const need = p.kind === 'sr' ? 'series' : 'table';
+    if (choose) await chooseTable(need, p.id, choose === 'wrong');
     /* the strip shows the same steps whether or not there is a reaction */
     const pills = await page.locator('.ladder .rungs .rung').count();
     expect(pills === (p.kind === 'sr' ? 3 : 4), p.id + ': the strip shows ' + pills + ' steps; it must not give away a problem with no reaction');
@@ -254,6 +265,8 @@ const fakeLMS = () => {
   let p;
   /* Mg + HCl: H instead of H2 */
   p = await prob();
+  expect(!/activity series/.test(await page.textContent('.ladder .rung-q')), 'sr2: the question should not name the table');
+  await chooseTable('series', 'sr2');
   await doRung(p, false);
   await build('c0', 'Mg', 'Cl', 1, 1);
   await page.click('.ion-btn[data-el="H"]');
@@ -275,8 +288,40 @@ const fakeLMS = () => {
   await solve(['products', 'states']);
   await snap('dr1-done');
   await next();
-  const nr = await solve([]);
+  const nr = await solve([], true);
   expect(!nr.p.reacts && /no reaction/.test(await page.textContent('.final-eq')), 'dr2 should end with no reaction');
+  await next();
+
+  /* ---- nearly the same: choose the table, decide both, then the one difference */
+  expect(await stepId() === 'pairs', 'the pairs come before the rules');
+  for (let i = 0; i < 3; i++) {
+    const need = i === 1 ? 'table' : 'series', tag = 'pair ' + (i + 1);
+    await chooseTable(need, tag, i === 0);
+    const reacts = await page.evaluate(() => Array.from(document.querySelectorAll('.pair-card')).map((c) => /^(Zn|BaCl₂|Cl₂)[ (]/.test(c.querySelector('.pic-eq').textContent)));
+    expect(reacts.filter(Boolean).length === 1 && await page.locator('.pairs .choice').count() === 0, tag + ': two problems, no reasons yet');
+    const say2 = async (k, v) => page.locator('.pair-card').nth(k).locator('.tile').nth(v ? 0 : 1).click();
+    if (i === 0) {
+      await page.click('.pair-check');
+      expect(/Decide both first/.test(await fb('.pairs')), tag + ': an empty answer');
+      await say2(0, !reacts[0]); await say2(1, !reacts[1]);
+      await page.click('.pair-check');
+      expect(/Neither is right yet. Look at the table you opened/.test(await fb('.pairs')), tag + ': both wrong with the wrong table: ' + await fb('.pairs'));
+    }
+    await say2(0, reacts[0]); await say2(1, reacts[1]);
+    await page.click('.pair-check');
+    expect(await page.locator('.scene-svg').count() === 0, tag + ': the pictures wait for the reason');
+    const P = await page.evaluate((k) => Steps.PAIRS[k].c.map((c) => c.t), i);
+    if (i === 1) {
+      await page.click('.pairs .choice:has-text("' + P[1] + '")');
+      expect(/Not that/.test(await fb('.pairs')) && await page.locator('.pairs .choice.struck').count() === 1, tag + ': a wrong reason');
+      await page.reload(); await page.click('.screen-box .primary');
+      expect(await page.locator('.pairs .choice.struck').count() === 1, tag + ': the wrong reason should survive a reload');
+    }
+    await page.click('.pairs .choice:has-text("' + P[0] + '")');
+    expect(/^Right/.test(await fb('.pairs')) && await page.locator('.scene-svg').count() === 2, tag + ': the reason, then both pictures: ' + await fb('.pairs'));
+    await snap('pair-' + (i + 1));
+    if (i < 2) await page.click('.pair-next');
+  }
   await next();
 
   /* ---- the rules from memory: no reference, a wrong choice is struck out and tried again */
@@ -293,7 +338,7 @@ const fakeLMS = () => {
     if (i < rl.length - 1) await page.click('.rule-next');
   }
   await next();
-  expect(!/replaces any/.test(await page.textContent('.ref')), 'the graded part should not show how to use the series');
+
 
   /* ---- graded questions */
   expect(await stepId() === 'quiz', 'the questions should follow the lesson');
@@ -303,6 +348,8 @@ const fakeLMS = () => {
   for (let i = 0; i < qs.length; i++) {
     const q = qs[i], wrong = (q.right + 1) % q.n, miss = i === 1;
     expect(await page.isDisabled('.quiz .submit-answer'), 'q' + i + ': Submit answer should wait for a choice');
+    await chooseTable(i < 2 ? 'series' : 'table', 'q' + i);
+    expect(!/replaces any/.test(await page.textContent('.ref')), 'the graded part should not show how to use the series');
     await page.locator('.quiz .choice').nth(wrong).click();
     expect((await page.evaluate(() => App.state().q.a.length)) === i, 'q' + i + ': a click must only select');
     if (!miss) await page.locator('.quiz .choice').nth(q.right).click();
@@ -323,7 +370,7 @@ const fakeLMS = () => {
     const before = await prob();
     const misses = i === 0 ? ['products', 'balance'] : i === 1 ? before.rungs.slice(0, 1) : i === 2 ? ['states'] : [];
     if (before.kind === 'sr') expect(before.rungs.indexOf('states') < 0 && !/\((s|aq)\)/.test(await page.textContent('.ladder .given')), before.id + ': no states in a single replacement');
-    const res = await solve(misses);
+    const res = await solve(misses, i === 1 ? 'wrong' : true);
     wantRight += res.right; items += res.p.rungs.length;
     if (i === 0) await snap('problem-1');
     if (i === 4) {
@@ -336,12 +383,14 @@ const fakeLMS = () => {
       /* reload in the middle of a problem: it should open at the same rung */
       await page.click('.ladder-next');
       const mid = await prob();
+      await chooseTable(mid.kind === 'sr' ? 'series' : 'table', mid.id);
       let r2 = (await doRung(mid, false)) ? 1 : 0;
       /* (a problem with a single step is finished by now: nothing to reload into) */
       if (mid.rungs.length > 1) {
         const at = await rung();
         await page.reload();
         await page.click('.screen-box .primary');
+        expect(await page.locator('.ref.closed').count() === 0, 'reload inside a problem: the chosen table should still be open');
         expect((await rung()) === at, 'reload inside a problem: opened at ' + (await rung()) + ', was at ' + at);
         for (const r of mid.rungs.slice(1)) { if (await doRung(mid, false)) r2++; }
       }

@@ -85,6 +85,11 @@ const shots = process.env.SHOTS;
       checked++;
       if (side > 1) { bad++; out.push(v.name + ': scrolls sideways by ' + side + ' px'); }
       if (!together) continue;
+      /* where the student chooses: open the taller table first, so it is checked beside the work */
+      if (await page.locator('.ref.closed').count() && await page.locator('.ref.closed').isVisible()) {
+        await fits(v, 'closed', ['.ref .ref-tab', '.ref .ref-ask'], '.ladder');
+        await page.click('.ref-tab:has-text("' + (v.kind === 'pairs' ? 'Activity series' : 'Solubility rules') + '")');
+      }
       const rung = v.kind === 'ladder' ? await page.evaluate(() => App.ctl().problem.rungs[0]) : v.rung;
       if (v.kind === 'rung' || v.kind === 'ladder') {
         if (rung === 'balance') {
@@ -113,12 +118,33 @@ const shots = process.env.SHOTS;
           if (!more) break;
           await page.click('.worked-next');
         }
+      } else if (v.kind === 'pairs') {
+        for (let k = 0; k < 3; k++) {
+          if (k) await page.click('.ref-tab:has-text("' + (k === 1 ? 'Solubility rules' : 'Activity series') + '")');
+          await fits(v, 'decide-' + (k + 1), ['.pair-card', '.pair-check', '.ref .ref-body'], '.ladder');
+          for (const j of [0, 1]) await page.locator('.pair-card').nth(j).locator('.tile').first().click();
+          await page.click('.pair-check');
+          await fits(v, 'not-yet-' + (k + 1), ['.pair-card', '.pair-check', '.pairs .fb.show'], '.ladder');
+          for (const j of [0, 1]) {
+            const yes = /^(Zn|BaCl₂|Cl₂)[ (]/.test(await page.locator('.pair-card .pic-eq').nth(j).textContent());
+            await page.locator('.pair-card').nth(j).locator('.tile').nth(yes ? 0 : 1).click();
+          }
+          await page.click('.pair-check');
+          const c = await page.evaluate((x) => Steps.PAIRS[x].c.map((y) => y.t), k);
+          for (const n of [1, 2, 0]) {
+            await page.click('.pairs .choice:has-text("' + c[n] + '")');
+            await fits(v, 'reason-' + (k + 1) + '-' + n, ['.pair-card', '.pairs .choice', '.pairs .pair-foot'], '.ladder');
+          }
+          await fits(v, 'pictures-' + (k + 1), ['.scene-svg', '.scene-play'], '.grid2');
+          if (k < 2) await page.click('.pair-next');
+        }
       } else if (v.kind === 'rules') {
         await fits(v, 'rule', ['.rules-card .prompt', '.rules-card .choice'], '.rules-card');
         await page.locator('.rules-card .choice').first().click();
         await fits(v, 'answered', ['.rules-card .choice', '.rules-card .fb.show'], '.rules-card');
       } else if (v.kind === 'quiz') {
         for (let k = 0; k < 4; k++) {
+          if (k) await page.click('.ref-tab:has-text("' + (k < 2 ? 'Activity series' : 'Solubility rules') + '")');
           await fits(v, 'question-' + (k + 1), ['.quiz .prompt', '.quiz .choice', '.quiz .submit-answer', '.ref .ref-body'], '.ladder');
           await page.locator('.quiz .choice').nth(await page.evaluate((k) => (App.questions()[k].right + 1) % App.questions()[k].choices.length, k)).click();
           await page.click('.quiz .submit-answer');
