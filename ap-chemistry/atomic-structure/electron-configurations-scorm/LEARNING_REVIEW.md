@@ -1,5 +1,12 @@
 # Learning review: Electron Configurations
 
+## 2026-12-29, v4 (the teacher's review: softer boundaries)
+
+- **Novice:** a hard shell suggested a wall that keeps the electron in. The boundary now has a soft edge, and the first card says it is not a
+  wall: 1 dot in 10 is outside it.
+- **Dual code:** three p orbitals together show each one through its neighbours, in the shades of their boxes, not a ball in patches.
+- **Watch:** all five 3d orbitals at once still look like one round mass (they do fill the space all around); one at a time shows their shapes.
+
 ## 2026-12-23, v3 (the teacher's review)
 
 - **Novice:** an orbital now has a definition students can see: the 90% region, its boundary drawn, 9 of every 10 dots inside it.

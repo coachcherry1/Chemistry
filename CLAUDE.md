@@ -388,7 +388,7 @@ not the full page.
 - `ir-spectroscopy-scorm/` and `ir-ms-combined-scorm/` have the same gridlines (their `spectrum.js` is one file in two folders).
 - Teacher links `?compound=<id>&level=<1-4>`, `?seed=<n>`. SCORM ids `IRNMR_*`, save key `irnmr-state`, zip `dist/ir-nmr-v3.zip`.
 
-## electron-configurations-scorm (AP; zip v3, SCHEMA 3; the plan and the teacher's answers are its `PLAN.md`)
+## electron-configurations-scorm (AP; zip v4, SCHEMA 3; the plan and the teacher's answers are its `PLAN.md`)
 
 - **Key objective:** write and read ground-state configurations of atoms and ions fluently, using only the periodic table; keep shell,
   subshell and orbital apart. Half the class has had no honors chemistry. The teacher's limit: 10 to 12 minutes of required work.
@@ -397,7 +397,9 @@ not the full page.
   table, never a diagonal-arrow diagram; no photoelectron spectra, exceptions, f subshells or quantum numbers. The validator checks all of it.
 - **The orbitals first (zip v2, the teacher):** `clouds.js` draws hydrogen's orbitals, 1s to 3d, always at one scale (`REACH`), each p orbital
   in its own shade, the same as its box. **An orbital is the region with a 90% chance of finding the electron** (zip v3, the teacher): its
-  boundary surface is solved to hold 90% (`bound`), dots inside; the validator counts the dots and checks average distances.
+  boundary surface is solved to hold 90% (`bound`), dots inside; the validator counts the dots and checks average distances. **Soft, never a hard shell** (zip v4, the teacher): each
+  lobe's density follows its thickness, so it thins out at its edge, and overlapping lobes blend by nearness (no seams). The light is a
+  32 x 32 map baked in Blender (`build/light.py`; `pip install bpy` works in the cloud session), so any combination still turns, offline.
   **Which electrons leave first is asked from the complete written configuration, never the diagram** (zip v3, the teacher: students take the
   electrons written last, 3d, and the diagram hides that error); the diagram comes after the first answer. Fe's prediction too.
   Graded, it is always a transition metal (`POOL.lose`; Al, Ga, In in the extra practice only, `loseMain`). Valence and core counts work the same

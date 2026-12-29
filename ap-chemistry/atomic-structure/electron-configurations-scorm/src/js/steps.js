@@ -62,7 +62,7 @@ var Steps = (function () {
     }
     OPT.forEach(function (t, i) { row.appendChild(h('button', { type: 'button', class: 'choice', text: t, onclick: function () { c.g = i; c.r = 1; reveal(true); k.done(); nx.focus({ preventScroll: true }); } })); });
     host.appendChild(h('div', { class: 'cloudgrid' }, [h('section', { class: 'panel work' }, [
-      h('p', { class: 'note', text: 'An orbital is the region where there is a 90% chance of finding the electron. Each dot is one place the same electron could be, so 9 of every 10 dots are inside the boundary. The red dot is the nucleus.' }),
+      h('p', { class: 'note', text: 'An orbital is the region where there is a 90% chance of finding the electron. Each dot is one place the same electron could be, so 9 of every 10 dots are inside the boundary. The edge is soft because it is not a wall: 1 dot in 10 is outside it. The red dot is the nucleus.' }),
       h('p', { class: 'prompt', text: 'This is 1s. What do you predict 2s looks like?' }), row, f, h('div', { class: 'btnrow' }, [nx])]), pics]));
     add('1s', !c.r);
     if (c.r) reveal(false);

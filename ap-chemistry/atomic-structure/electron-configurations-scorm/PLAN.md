@@ -1,6 +1,6 @@
 # Electron Configurations (AP chemistry): plan
 
-Status: **built (zip v3, 2026-12-23).** Where this plan and the teacher's answers disagree, the answers win.
+Status: **built (zip v4, 2026-12-29).** Where this plan and the teacher's answers disagree, the answers win.
 
 ## The teacher's answers
 
@@ -19,6 +19,9 @@ draws students to it; the orbital diagram gave the answer away, so it is drawn o
 type). (2) An orbital is defined as the region with a 90% chance of finding the electron, and that boundary is drawn. (3) Every student meets the
 3d trap in the graded set: that question is always a transition metal (Al, Ga and In, which do lose the last written first, are in the extra
 practice only). (4) Valence and core electrons are counted from the written configuration too, with the diagram after the first answer.
+
+**Zip v4, the teacher's review:** the hard edges of the 90% boundary went. Each lobe is now see-through and thins out at its edge, overlapping
+lobes blend with no line between them, and the light on them was made in Blender.
 
 - **Folder:** `ap-chemistry/atomic-structure/electron-configurations-scorm/` (a new topic folder)
 - **Time:** 10 to 12 minutes of required work

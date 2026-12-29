@@ -7,13 +7,13 @@ with a class). No honors chemistry needed.
 **Web version (GitHub Pages, once merged into `main`):**
 https://coachcherry1.github.io/Chemistry/ap-chemistry/atomic-structure/electron-configurations-scorm/src/index.html
 
-**Schoology:** upload `dist/electron-configurations-v3.zip` as a SCORM package. It reports a score from 0 to 100 and marks itself
+**Schoology:** upload `dist/electron-configurations-v4.zip` as a SCORM package. It reports a score from 0 to 100 and marks itself
 completed at the results screen; no mastery score. Retakes keep the best score.
 
 ## What students do
 
 1. **See the orbitals:** an orbital is the region with a 90% chance of finding the electron. The hydrogen atom's orbitals, each with its 90%
-   boundary drawn around the dots, all at one scale. Predict 2s from 1s, then see 1s, 2s and 3s; click the three 2p boxes to see theirs (any
+   boundary drawn as a soft-edged, see-through shape around the dots, all at one scale. Predict 2s from 1s, then see 1s, 2s and 3s; click the three 2p boxes to see theirs (any
    box from 1s to 3d works, and the picture turns); then pick 2s out of four.
 2. **Shell, subshell, orbital:** one definition at a time with an example outlined on the diagram of P, then the student clicks one;
    then what each part of 3p³ means.
@@ -50,7 +50,7 @@ student's set. Nothing is saved from these links.
 
 ## Files
 
-`model.js` (configurations, reading what is typed, judging, the named slips), `clouds.js` (the orbitals, sampled from the hydrogen wavefunctions), `diagram.js`, `ptable.js`, `problems.js` (the types, pools and
+`model.js` (configurations, reading what is typed, judging, the named slips), `clouds.js` (the orbitals, sampled from the hydrogen wavefunctions; its light map is baked in Blender by `build/light.py`, not needed to build the zip), `diagram.js`, `ptable.js`, `problems.js` (the types, pools and
 the set), `ask.js` (one question on screen), `steps.js` (the lesson), `app.js`, `elements.js`, `config.js`; `util.js` and `scorm.js` are the
 nuclear packages' files unchanged. Before a commit: `node tools/validate.js`, `node tools/answer-key.js > ANSWER_KEY.md`, `./build.sh`,
 `node tools/walkthrough.js`, `node tools/layout.js`.

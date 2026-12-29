@@ -92,6 +92,7 @@ Object.keys(Clouds.R).forEach((s) => {
     if (c.some((x) => Math.abs(x) > 0.25)) fail(s + ' cloud is off centre');
     let in90 = 0; for (let k = 0; k < a.length; k += 3) if (Clouds.inside(s, i, a[k], a[k + 1], a[k + 2])) in90++;
     if (Math.abs(in90 / 20000 - 0.9) > 0.012) fail(s + ' boundary holds ' + in90 / 200 + '% of the dots, not 90%');
+    if (i === 0 && s === '1s') { const L = Array.from({ length: 21 }, (_, k) => Clouds.light((k - 10) / 12, 0.3)); if (!L.every((x) => x > 0.5 && x < 1.6)) fail('the light map is broken'); }
     if (inside / 20000 < 0.94) fail(s + ' cloud leaves its picture: ' + inside / 200 + '% inside');
   }
 });

@@ -16,7 +16,7 @@ function scripts() {
 
 function load() {
   const sandbox = {
-    console, Math, JSON,
+    console, Math, JSON, atob,
     document: { addEventListener() {}, getElementById() { return null; } },
     window: { addEventListener() {}, matchMedia() { return { matches: false }; } },
     URLSearchParams, location: { search: '' }
