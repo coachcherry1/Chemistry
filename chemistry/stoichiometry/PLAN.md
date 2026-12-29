@@ -1,6 +1,19 @@
 # BCA tables: plan for two SCORM packages (honors chemistry and the AP prep program)
 
-Status: **plan for the teacher's approval, 29 December 2026. Nothing is built.** Fills gaps G1 and G6 of `ap-chemistry-prep/SIMULATIONS.md`.
+Status: **approved 29 December 2026 with the answers below. Package 1 is built (zip v1) and waits for the teacher's review; package 2 is not started.** Fills gaps G1 and G6 of
+`ap-chemistry-prep/SIMULATIONS.md`.
+
+## The teacher's answers (they win over anything below)
+
+1. **Two packages.**
+2. **The limiting reactant is found by moles of reaction:** the moles of each reactant ÷ its coefficient. The smaller one limits. (The plan first had "suppose all of it is used"; that is gone.)
+   It is a row of the table, between Before and Change. In the particle steps the same row reads "Times it can run". Change = the smaller moles of reaction × each coefficient.
+3. **Significant figures are not counted, but explained.** A right value with the wrong figures counts and gets one short line, for example "Sig figs: 1.67, not 1.6667. Dividing keeps 3, like 5.00."
+   A number rounded so far that its value changes (2 for 1.67) is sent back to keep 3 figures, and is not counted as a miss.
+4. **No liters at STP.**
+
+**Changed while building package 1:** Before is typed only in the lesson's "whole table on your own"; in the other tables it is filled in (copying two numbers is not the skill). The mole ratio is taught through
+moles of reaction, so the separate Change row step is gone. The case where both run out is a question in "Nearly the same".
 
 **Key objective:** use a Before, Change, After table to show which reactant runs out, what is left over and how much product forms.
 Then compare that amount with what was really collected (percent yield).
@@ -20,44 +33,43 @@ as with the two mole conversion packages.
 - Rows are **Before, Change, After**, each column under its substance in the balanced equation. The table is always in **moles** (particles in the first steps only).
 - The Change row carries signs: minus for reactants, plus for products. A reactant there is plenty of is written **xs**.
 - Grams never go in the table. They are converted on the way in and on the way out, as separate steps.
-- Molar masses to the tenths place, 1.5% tolerance for other periodic tables. Significant figures are not judged **(default)**.
+- Molar masses to the tenths place, 1.5% tolerance for other periodic tables. Significant figures: see answer 3.
 - Equations are given balanced. Every compound is named and has its formula.
 
-**The five steps, on screen in these words:** 1. Fill in Before. 2. Who runs out? 3. Fill in Change. 4. Fill in After. 5. Check it.
-Package 2 adds "Grams to moles" before and "Moles to grams" after.
-
-**Finding who runs out (default):** pick a reactant and suppose all of it is used. How much of the other does that need? Is there enough? If not, the other one runs out.
-No separate trick to memorize, and a wrong guess shows itself as a negative number in After.
+**The five steps:** 1. Write the amounts in Before. 2. Divide each reactant by its coefficient. 3. Pick the smaller moles of reaction. 4. Multiply it by each coefficient for Change.
+5. Add Before and Change to get After. Package 2 adds "Grams to moles" before and "Moles to grams" after.
 
 ## The workbench
 
 Equation on top, table under it, a **Before** box of particles on one side and an **After** box on the other, all on screen together at 1366x520. The boxes are
 drawn from the table: a student who fills in Change sees that many particles react. An impossible Change (more than there is) is outlined as missing particles, not hidden.
 
-## Package 1: in moles
+## Package 1: in moles (built)
 
 | Step | What students do | Why it is there |
 | --- | --- | --- |
-| 1. Warm-up | Three questions from memory: what a coefficient counts, what a subscript counts, which picture matches 2 H₂ + O₂ | Retrieval of balancing |
-| 2. What is left? | See 4 H₂ and 3 O₂. Predict what is in the box after. Then press React to run one reaction at a time until it stops (4 H₂O and 1 O₂) | Generation. H₂ runs out although there is more of it |
-| 3. The table | The same reaction as a table, one row at a time, each number linked to its particles | Worked example, dual coding |
-| 4. Same reaction, new mixture | 6 H₂ and 2 O₂. Predict, then fill in After (0 O₂, 2 H₂ left, 4 H₂O) | Contrasting cases: the same equation, the other one runs out |
-| 5. Particles to moles | The same table read in moles; why the ratio does not change | One new idea |
-| 6. The Change row | One amount given, the other xs. Worked, then one box missing, then alone | Fading |
-| 7. Who runs out? | 2 CO + O₂ with 3.0 and 2.0 mol, worked; N₂ + 3 H₂ with 2.5 and 6.0 mol, partly worked; 4 Al + 3 O₂ with 6.0 and 5.0 mol, alone | Fading, on the hardest step |
-| 8. Nearly the same | 2 CO + O₂ again with 5.0 and 2.0 mol, beside 3.0 and 2.0. Decide, then say what changed the answer | Contrast, elaboration |
-| 9. Find the mistake | Three tables by "another student", one error each: find the row, say why, fix it | Error analysis, after correct examples |
-| 10. From memory | Put the five steps in order, then finish "the reactant that runs out is the one that..." with the notes put away | Retrieval before the graded part |
-| 11. Graded set | 4 questions and 8 tables, mixed | See below |
-| 12. Results | By skill, with which step to go back to | Calibration |
+| 1. Warm-up | Three questions from memory: what a coefficient counts, a ratio (2 N₂ need 6 H₂), which picture is 2 H₂ + O₂ | Retrieval of balancing |
+| 2. What is left? | See 4 H₂ and 3 O₂. Predict what is in the box after, then run the reaction once at a time until it stops | Generation. H₂ runs out although there is more of it |
+| 3. The same reaction as a table | The table filled in one row at a time beside its particles | Worked example, dual coding |
+| 4. Your turn | 6 H₂ and 2 O₂. The After box follows the Change row; particles that are not there are outlined | The same equation, the other one runs out |
+| 5. From particles to moles | A mole of reaction defined. 0.400 and 0.300 mol: Change and After | One new idea |
+| 6. Plenty of one reactant | N₂ given, H₂ xs | One new idea |
+| 7. Which one is limiting? | N₂ 2.50 and H₂ 6.00 mol; the rule for each row still beside it | Fading |
+| 8. The whole table on your own | Al 6.00 and O₂ 5.00 mol, every row typed, no rules shown | Fading; the significant figure notes start here |
+| 9. Nearly the same | CO 3.00 and 5.00 mol, each with 2.00 mol of O₂: which limits, what changed, and how much CO would use up both | Contrast, elaboration |
+| 10. Find the mistake | Three tables, one error each: find the row, say why, fix it | Error analysis, after correct examples |
+| 11. From memory | Put the five steps in order, then finish "the limiting reactant is the one with the smaller number of ..." | Retrieval before the graded part |
+| 12. Graded questions | 4 | Below |
+| 13. Graded tables | 8 | Below |
+| 14. Results | By skill, with which step to go back to | Calibration |
 
-**Graded:** 28 items. 4 choice questions (read an After picture; pick the picture of a table; which statement about the excess is true; why this one runs out) and 8 tables with 3 items each
-(who runs out, the Change row, the After row).
+**Graded:** 28 items. 4 choice questions (which box is After; which Change row fits two boxes; what is left over and how much; which is limiting and why) and 8 tables with 3 items each
+(moles of reaction with the limiting reactant, the Change row, the After row).
 
 - 1 table with one reactant in excess (xs), 6 with both amounts given, 1 where both run out together. The prompt never says which kind it is.
-- In at least 3 of the 6, the reactant with **more** moles runs out. It is listed first in half.
+- In at least 3 of the 6, the reactant with **more** moles runs out. The one listed first limits in half.
 - Two problems are near twins (same equation, one amount changed), at least two problems apart.
-- The picture fades: live for tables 1 to 3, Before box only for 4 and 5, none for 6 to 8. It comes back after a miss.
+- The picture fades: both boxes for tables 1 to 3, Before only for 4 and 5, none for 6 to 8. It comes back after a miss.
 
 ## Package 2: from grams, and percent yield
 
@@ -80,10 +92,10 @@ Students choose what to do first; no prompt names the method. At least half have
 
 ## Learning design
 
-**Prerequisites:** reading a formula, balancing, grams to moles. Nothing else is assumed; the mole ratio is taught in package 1, steps 3 to 6.
+**Prerequisites:** reading a formula, balancing, grams to moles. Nothing else is assumed; the mole ratio is recalled in package 1, step 1, and used from step 2.
 
-**1. Written for a novice.** New words, each defined where it first appears and kept in Vocabulary: limiting reactant, excess reactant, mole ratio, theoretical yield, actual yield, percent yield.
-"Who runs out?" comes before "limiting reactant", so the idea has a plain name first. One new idea per step; steps are named and stay on screen.
+**1. Written for a novice.** New words, each defined where it first appears and kept in Vocabulary: limiting reactant, excess reactant, moles of reaction, mole ratio, theoretical yield, actual yield, percent yield.
+"Runs out first" comes before "limiting reactant", so the idea has a plain name first. One new idea per step; steps are named and stay on screen.
 
 **2. Cognitive science.** Retrieval (warm-ups, From memory), spacing (two days, package 2 opens with package 1), interleaving (types mixed and unlabelled in both graded sets), generation (predict before every reveal),
 fading (worked, partly worked, alone; the picture fades too), elaboration (why grams add up, what changed the answer), contrasting cases, error analysis, calibration (first answer counts, results by skill).
@@ -95,9 +107,9 @@ No opt out: a wrong answer is named, then put right before Next. Show me after t
 
 | Misconception | What answers it |
 | --- | --- |
-| The one with fewer moles (or grams) runs out | Steps 2 and 7 of package 1, step 2 of package 2 |
+| The one with fewer moles (or grams) runs out | Steps 2, 4 and 9 of package 1, step 2 of package 2 |
 | Both reactants are always used up | Step 2 of package 1: one O₂ is still there |
-| The Change row is the same number all the way across | Step 6; Find the mistake |
+| The Change row is the same number all the way across | Steps 3 and 4; Find the mistake |
 | The coefficients go in the Before row | Find the mistake |
 | Grams can go in the table | Package 2, step 3; Find the mistake |
 | Percent yield is actual over the starting mass | The yield bar; Find the mistake |
@@ -105,13 +117,13 @@ No opt out: a wrong answer is named, then put right before Next. Show me after t
 **What the research says, and does not.** Students' belief that both reactants are used up is reported by Gauchon and Méheut (*Chem. Educ. Res. Pract.*, 2007, 8, 362), and the "fewer moles" rule is listed as a common misconception by
 the Royal Society of Chemistry's teaching resources. For BCA tables themselves we found teachers' reports, not controlled studies.
 
-## Left out (default)
+## Left out
 
 Liters at STP, particles, molarity, balancing inside the problem, more than two reactants, ICE tables.
 
 ## Building it
 
-- Reused: the particle drawings and equation model (balancing packages), the dimensional analysis setup, periodic table and typeset solutions (formula packages), `scorm.js`, `util.js`. New: the table, the react-one-at-a-time box, the yield bar.
+- Reused: the particle drawings and equation model (balancing packages), the dimensional analysis setup, periodic table and typeset solutions (formula packages), `scorm.js`, `util.js`. New: the table and the run-it-once box (package 1), the yield bar (package 2).
 - One model computes every number, slip and picture; the validator works each problem a second way and checks the mass balance, the limits on the graded draw and the wording rules.
 - House shell: Submit answer on every graded choice, best score kept, saves in the LMS, runs as a web page, Chromebook size, keyboard and touch, dark mode, reduced motion, no em dashes.
 - The entrance exam sample (2 Al + 3 Cl₂) and sample item 14 are never used in the lesson or graded sets.
