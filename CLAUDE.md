@@ -38,6 +38,7 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `chemistry/reactions/predicting-products-scorm/` | Predicting products: single replacement by the activity series (salts, acids, cold water, halogens; no state symbols), double replacement by the solubility rules (a solid, or no reaction; states asked); each problem worked step by step, the student choosing which table to open; three near-identical pairs; 4 questions and 10 problems (about 40 min). Package 3 of 4. `chemistry/reactions/reference-sheet/` has the printable PDFs of the same reference (a full sheet, and an assessment sheet without the rules for using the tables) |
 | `chemistry/reactions/net-ionic-equations-scorm/` | Net ionic equations: two solutions poured together in a beaker drawn to scale (Shannon radii), the solid sinking, H⁺ + OH⁻ becoming HOH, spectators moving; every problem from the unbalanced molecular equation in five steps (balance, states, complete ionic, strike the spectators, net ionic or no reaction); 4 questions and 8 problems ending with Ba(OH)₂ + H₂SO₄ (about 45 min). Package 4 of 4 |
 | `chemistry/stoichiometry/bca-tables-scorm/` | BCA tables (Before, Change, After) in moles: which reactant runs out, what is left over and how much forms. The limiting reactant by moles of reaction (moles ÷ coefficient); a box of particles before and after beside every table; reactions run once at a time, near twins, find the mistake; significant figures explained, never counted; 4 graded questions that need the whole table and 4 graded tables, the pictures fading out (about 25 min). Package 1 of 2; the plan is `chemistry/stoichiometry/PLAN.md` |
+| `chemistry/stoichiometry/bca-grams-yield-scorm/` | BCA tables from grams, and percent yield: grams to moles, the table (always in moles), moles back to grams. Predict from the grams which reactant runs out, a worked example, the mass check, theoretical and actual yield on a bar, why a yield is not 100%, find the mistake; 4 graded problems (grams of product, grams left over, percent yield), an item for every step (about 35 min). Package 2 of 2 |
 | `chemistry/nuclear/alpha-beta-decay-scorm/` | Alpha and beta decay: review of protons, neutrons and electrons; predict, then watch the nucleus give off ⁴₂He or ⁰₋₁β; nuclear equations on a builder with the tally under the arrow (worked, faded, alone); alpha or beta, missing pieces, counting the decays of a series; 15 graded questions: checkpoint 1, 4 questions and 7 equations (about 30 min). Package 1 of 2; the plan is `chemistry/nuclear/PLAN.md` |
 | `chemistry/nuclear/half-life-scorm/` | Half-life at whole half-lives, no equations: a sample decaying (dots, arrows and graph together), a half-life read off a graph, two curves on one graph; the teacher's arrows for amount left, amount at the start, time elapsed and the length of a half-life (grams, atoms or moles; answers in smaller units), fractions, percents and age, find the mistake, grams to atoms both ways, the daughter formed, with the decay equation; 10 graded problems, the worksheet's three-part problem last (about 35 min). Package 2 of 2 |
 
@@ -82,10 +83,10 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | --- | --- |
 | `science-bowl/high-school/science-bowl-practice-scorm/` | Science Bowl practice: pick a category, a clock (none, extra time, regional rules) and how to hear it, then answer toss-ups and bonuses read aloud; typed short answers judged like a moderator; feedback on the answer given, a clue, a second try, why and a picture; missed questions come back, on 60 ideas as a different question; a buzzer report with toss-ups and bonuses apart (sets of 10 or 20 from 1,500 DOE questions, 2018 to 2022, and 180 variations) |
 
-**Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, the addition-reactions packages, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages, BCA tables, the AP midterm review, AP electron configurations, NMR and IR + NMR contains em
+**Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, the addition-reactions packages, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages, BCA tables (both), the AP midterm review, AP electron configurations, NMR and IR + NMR contains em
 dashes (the Lewis, resonance and drawing-tool validators allow them). The mass spec, naming, acids and ionization energy packages still load a browser save inside an LMS when
 `cmi.suspend_data` is empty (fixed in IR, IR + mass spec, NMR, Newman, chairs, chirality, Lewis and resonance). Only Newman,
-chairs, chirality, SN1/SN2, arrow pushing, the addition-reactions packages, mole conversions, the formula packages, the two balancing packages, predicting products, net ionic equations, the two nuclear packages, BCA tables, the AP midterm review, AP electron configurations and IR + NMR have `tools/layout.js`. The acetone kinetics lab still grades a choice on the
+chairs, chirality, SN1/SN2, arrow pushing, the addition-reactions packages, mole conversions, the formula packages, the two balancing packages, predicting products, net ionic equations, the two nuclear packages, BCA tables (both), the AP midterm review, AP electron configurations and IR + NMR have `tools/layout.js`. The acetone kinetics lab still grades a choice on the
 click, with no Submit answer button. Bring a package up to the rules when you next change it.
 
 ## House rules
@@ -1302,8 +1303,7 @@ not the full page.
 
 ## bca-tables-scorm (zip v2, SCHEMA 2; package 1 of the stoichiometry unit)
 
-- **The plan and the teacher's answers** are in `chemistry/stoichiometry/PLAN.md` (the answers win). Package 2, `bca-grams-yield-scorm/` (from grams, percent yield), is
-  planned, not built.
+- **The plan and the teacher's answers** are in `chemistry/stoichiometry/PLAN.md` (the answers win). Package 2 is `bca-grams-yield-scorm/` (next section).
 - **The teacher's method (Dec 2026):** the limiting reactant is found by **moles of reaction = moles of the reactant ÷ its coefficient**; the smaller one limits. It is a row of
   the table between Before and Change ("Times it can run" while the table is in particles). Change = the smaller moles of reaction × each coefficient; After = Before + Change.
   The table is always in moles, never grams. "Limiting reactant" and "excess reactant" (the one left over), never "reagent".
@@ -1321,6 +1321,21 @@ not the full page.
 - **Shared code:** `util.js`, `scorm.js`, `chem.js`, `reactions.js`, `particles.js` are the balancing packages' files (the validator fails if any differs).
 - **Files:** `bca.js` (model, judge, slips, notes), `problems.js` (lesson mixtures, the draw, questions), `table.js` (the table and its two boxes), `steps.js`, `app.js`.
   Teacher links: `?step=<id or number>`, `?step=set&seed=<n>&table=<1 to 4>` (add `&done`), `?step=quiz&seed=<n>`. SCORM ids `BCATABLE_*`, save key `bca-tables-state`.
+
+## bca-grams-yield-scorm (zip v1, SCHEMA 1; package 2 of the stoichiometry unit; waiting for the teacher's first review)
+
+- **Key objective:** take the grams of two reactants to moles, use the BCA table, pick the amount the question asks for and take it back to grams; then percent yield = actual ÷ theoretical × 100.
+  The teacher's answers on package 1 hold here: both amounts given, 4 graded, the limiting reactant alone never enough, no scale on a picture, sig figs explained and never counted, no liters at STP.
+- 13 steps in 5 parts and results; **4 graded problems, 22 items,** one per step (G grams to moles, R, C, A the table's rows, M moles to grams, Y percent yield): product, left over, and two percent yields, never two of a kind in a
+  row. In at least two the reactant with more grams runs out, and in at least two the one with more moles. No separate choice questions.
+- **Nothing is typed twice:** Before fills itself from the grams, finished stages shrink to one line, and M starts from the whole finished table (the student taps the amount, the starting number of the line; a wrong tap is a named slip).
+  The molar mass of a reactant left over is known from G. The coefficient is never used outside the table ("A molar mass is for 1 mol").
+- **The numbers:** a mixture is chosen in moles and printed in grams only if the grams change back to those moles (`Gram.fair`), with no number like 110 whose figures cannot be told (`vague` in `problems.js`), and never a starting mass within 4% of
+  the theoretical yield. Molar masses to the tenths, 1.5% (`Mass.TOL`). Never `alcl3` or `water` in the pool (the prep exam sample).
+- **Pictures:** `figs.js` draws the mass bars (before and after the same length) and the yield bar. In a graded percent yield the bar shows only after a miss or at the end: its length is the answer.
+- **Shared code:** `util.js`, `scorm.js`, `chem.js`, `reactions.js`, `particles.js`, `bca.js`, `table.js`, `styles.css` are package 1's; `elements.js`, `ptable.js`, `tex.js` are the formula packages' (the validator fails if any differs).
+- **Files:** `mass.js`, `grams.js` (model, judge, slips), `problems.js` (lesson, pool, the draw), `figs.js`, `work.js` (one whole problem, stage by stage), `steps.js`, `app.js`, `grams.css`. Teacher links:
+  `?step=<id or number>`, `?step=set&seed=<n>&problem=<1 to 4>` (add `&done`). SCORM ids `BCAYIELD_*`, save key `bca-grams-yield-state`. The walkthrough and layout test run at the same time (about 15 s).
 
 ## midterm-mc-review-scorm (zip v7, SCHEMA 6; AP retrieval practice, built from the teacher's midterm, practice only)
 

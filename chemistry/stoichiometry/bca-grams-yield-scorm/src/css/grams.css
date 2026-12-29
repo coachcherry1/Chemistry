@@ -1,0 +1,110 @@
+/* grams.css: what package 2 adds to the shared styles.css: a line of
+   dimensional analysis, the amounts tapped in the table, the bars in grams,
+   and the periodic table along the bottom. */
+
+:root { --s0: #cfe0f2; --s1: #f6dcb4; --s2: #cdebd9; --s3: #e6d9f2; --got: #7cc6a0; --over: #eda49d; --seg-ink: #12212e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --s0: #2f5478; --s1: #6b4d1c; --s2: #1f5a42; --s3: #513c68; --got: #1f7a55; --over: #8c3a34; --seg-ink: #f2f6fa; } }
+:root[data-theme="dark"] { --s0: #2f5478; --s1: #6b4d1c; --s2: #1f5a42; --s3: #513c68; --got: #1f7a55; --over: #8c3a34; --seg-ink: #f2f6fa; }
+
+/* ---- the workbench */
+.gwork { padding-bottom: 10px; }
+.gwork > .given-line { margin-bottom: 4px; }
+.stages { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 0; padding: 0; }
+.stages li { font-size: 0.78rem; font-weight: 600; padding: 2px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+.stages li.now { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.stages li.did-s { color: var(--good); border-color: var(--good); }
+.did-row { display: flex; flex-wrap: wrap; gap: 2px 22px; margin: 0 0 4px; font-size: 0.98rem; }
+.did b { color: var(--good); }
+.sol .did b { color: inherit; }
+/* the shared table sits inside the workbench: no second frame, no second prompt */
+.gwork .bca-work { border: 0; padding: 0; }
+.gwork .bca-work .given-line { display: none; }
+.gwork.stage-M .bca-left > .fb, .gwork.stage-Y .bca-left > .fb, .gwork.stage-end .bca-left > .fb,
+.gwork.stage-M .bca-left > .btnrow, .gwork.stage-Y .bca-left > .btnrow, .gwork.stage-end .bca-left > .btnrow { display: none; }
+.gwork .bca .wanted { color: var(--good); box-shadow: inset 0 0 0 2px var(--good); border-radius: 6px; }
+.gwork .bca th, .gwork .bca td { height: 34px; }
+.gwork.stage-M .bca th, .gwork.stage-M .bca td, .gwork.stage-Y .bca th, .gwork.stage-Y .bca td, .gwork.stage-end .bca th, .gwork.stage-end .bca td { height: 32px; }
+.gwork.stage-M .pbox-svg, .gwork.stage-Y .pbox-svg, .gwork.stage-end .pbox-svg { max-height: 78px; }
+.pick { font: inherit; min-width: 4.4em; min-height: 29px; padding: 0 8px; border: 1.5px dashed var(--tile-line); border-radius: 6px; background: var(--panel); color: var(--ink); cursor: pointer; }
+.pick:hover { border-color: var(--accent); }
+.pick.selected { border-style: solid; border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.pick.wrong { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+.pick-first { margin: 4px 0 0; }
+.stage-box .todo { margin-top: 6px; }
+.stage-box .fig { margin-top: 6px; }
+/* a finished problem: its picture beside the last word on it; percent yield: the fraction beside its bar */
+.end-row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 4px 18px; align-items: center; }
+.end-row.one { grid-template-columns: minmax(0, 1fr); }
+.y-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 28px; align-items: center; margin: 4px 0 2px; }
+@media (max-width: 760px) { .end-row, .y-row { grid-template-columns: minmax(0, 1fr); } }
+.gwork .stack .pbox.empty { min-height: 96px; }
+.gwork.stage-T .pbox-svg { max-height: 96px; }
+
+/* ---- a line of dimensional analysis: a fraction, struck units, blanks */
+.da-rows { display: flex; flex-wrap: wrap; gap: 6px 40px; margin: 6px 0 2px; }
+.da { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 1.08rem; }
+.da-piece { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.da-frac { display: inline-flex; flex-direction: column; align-items: center; margin: 0 2px; }
+.da-num { padding: 0 6px 3px; border-bottom: 1.6px solid var(--ink); }
+.da-den { padding: 3px 6px 0; }
+.da-op { color: var(--muted); font-size: 1.15rem; padding: 0 1px; }
+.da .tok.cx { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--bad); text-decoration-thickness: 2px; }
+.pic-eq.left { text-align: left; margin: 6px 0 2px; }
+
+/* ---- typeset lines */
+math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Noto Serif", serif; font-size: 1.08rem; color: var(--ink); }
+math[display="block"] { margin: 2px 0; text-align: left; }
+math .cx { background: linear-gradient(to top right, transparent calc(50% - 1px), var(--bad) calc(50% - 1px), var(--bad) calc(50% + 0.6px), transparent calc(50% + 0.6px)); }
+.eq { overflow-x: auto; overflow-y: hidden; }
+.given-math { display: flex; flex-wrap: wrap; gap: 0 36px; margin: 2px 0 6px; }
+.given-math math { font-size: 0.98rem; }
+.given-math.big math { font-size: 1.14rem; }
+.todo.top { margin: 0 0 6px; padding: 5px 10px; background: var(--accent-soft); border-left: 3px solid var(--accent); }
+.worked .pbox-svg { max-height: 118px; }
+.worked .stack .pbox-svg { max-height: 78px; }
+
+/* ---- the bars */
+.fig-svg { display: block; width: 100%; max-width: 660px; height: auto; margin: 0 auto; }
+.fig-t { font: 600 15px system-ui, sans-serif; fill: var(--ink); }
+.fig-n { font: 700 14px system-ui, sans-serif; fill: var(--muted); }
+.fig-t[class*="on-"] { fill: var(--seg-ink); }
+.fig-pct { font-weight: 800; font-size: 17px; fill: var(--accent); }
+.fig-l { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+.fig-l.strong { stroke: var(--ink); stroke-width: 2.4; }
+.seg { stroke: var(--panel); stroke-width: 1.5; }
+.seg.s0 { fill: var(--s0); } .seg.s1 { fill: var(--s1); } .seg.s2 { fill: var(--s2); } .seg.s3 { fill: var(--s3); }
+.seg.whole { fill: var(--box); stroke: var(--tile-line); } .seg.got { fill: var(--got); } .seg.over { fill: var(--over); }
+.fig-cap { margin: 2px 0 0; text-align: center; font-size: 0.88rem; color: var(--muted); }
+
+/* ---- lesson pieces */
+.ref-table .mini { white-space: normal; }
+.conv { display: grid; gap: 8px; }
+.conv-grid { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 14px; align-items: center; }
+@media (max-width: 640px) { .conv-grid { grid-template-columns: minmax(0, 1fr); } }
+.conv-pic .muted { margin: 4px 0 0; text-align: center; font-size: 0.82rem; }
+.sol-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .sol-grid { grid-template-columns: minmax(0, 1fr); } }
+.sol .bca th, .sol .bca td { height: 32px; }
+.sol-line { margin: 6px 0 0; padding: 3px 8px; font-size: 0.98rem; border-left: 3px solid var(--line); }
+.sol-line.now { border-left-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.why-side .prompt { margin-top: 0; }
+.prompt.card { padding: 10px 12px; border: 1.5px solid var(--tile-line); border-radius: var(--radius); }
+.solution .eq { margin: 3px 0; }
+
+/* ---- the periodic table */
+.pt-panel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--panel); border-top: 2px solid var(--accent); box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.16); padding: 5px 12px 8px; max-height: 52vh; display: flex; flex-direction: column; }
+.pt-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pt-head .muted { font-size: 0.76rem; }
+.pt-close { margin-left: auto; padding: 3px 12px; font-size: 0.82rem; }
+.pt-scroll { overflow: auto; margin-top: 4px; }
+.pt-grid { display: flex; flex-direction: column; gap: 2px; min-width: 760px; max-width: 1180px; margin: 0 auto; }
+.pt-row { display: grid; grid-template-columns: repeat(18, minmax(40px, 1fr)); gap: 2px; }
+.pt-el { position: relative; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); text-align: center; line-height: 1.05; padding: 2px 0; display: flex; flex-direction: column; align-items: center; font-variant-numeric: tabular-nums; }
+.pt-el.empty { border: none; background: transparent; }
+.pt-el.radio { opacity: 0.65; }
+.pt-z { position: absolute; top: 1px; left: 3px; font-size: 0.52rem; color: var(--muted); }
+.pt-sym { font-size: 0.84rem; }
+.pt-m { font-size: 0.68rem; }
+
+@media (max-width: 640px) { .da-rows { gap: 10px 20px; } .da { font-size: 1rem; } .pick { min-width: 3.4em; padding: 0 3px; } }
+.did-row .sf { color: var(--warn); font-weight: 600; }

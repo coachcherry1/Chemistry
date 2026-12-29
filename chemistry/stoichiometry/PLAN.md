@@ -1,6 +1,6 @@
 # BCA tables: plan for two SCORM packages (honors chemistry and the AP prep program)
 
-Status: **approved 29 December 2026 with the answers below. Package 1 is built (zip v2, after the teacher's first review); package 2 is not started.** Fills gaps G1 and G6 of
+Status: **approved 29 December 2026 with the answers below. Both packages are built: package 1 is zip v2, after the teacher's first review; package 2 is zip v1, waiting for the teacher's review.** Fills gaps G1 and G6 of
 `ap-chemistry-prep/SIMULATIONS.md`.
 
 ## The teacher's answers (they win over anything below)
@@ -76,24 +76,29 @@ drawn from the table: a student who fills in Change sees that many particles rea
 - In at least 2 of the 3, the reactant with **more** moles runs out. It is not always the one listed first.
 - The picture fades: both boxes for table 1, Before only for 2, none for 3 and 4. It comes back after a miss.
 
-## Package 2: from grams, and percent yield
+## Package 2: from grams, and percent yield (built)
 
 | Step | What students do | Why it is there |
 | --- | --- | --- |
-| 1. Warm-up | One whole table in moles from memory, and one grams to moles conversion | Spaced retrieval of package 1 and of mole conversions |
-| 2. Can you tell from the grams? | 14.0 g N₂ and 4.0 g H₂. Predict who runs out | Generation: N₂ does, although it has more grams |
-| 3. Grams in, grams out | That problem worked: 0.500 and 2.0 mol, table, 17.0 g NH₃, 1.0 g H₂ left | Worked example |
-| 4. The mass check | 14.0 + 4.0 = 17.0 + 1.0. Why do grams add up when moles do not? | Elaboration; a check students can use on a test |
-| 5. Less help | 24.3 g Mg and 20.0 g O₂, partly worked (40.3 g MgO, 4.0 g O₂ left); then one alone | Fading |
-| 6. Theoretical and actual | A yield bar: the table's grams is the full bar, the grams collected fills part. 13.6 g of 17.0 g is 80.0% | Dual coding of a ratio |
-| 7. Why under 100%? | Sort real causes (spilled, still reacting, side reaction) from things that are not; then what a result over 100% suggests (still wet) | Elaboration |
-| 8. Find the mistake | Three solutions, one error each | Error analysis |
-| 9. From memory | Order all the steps, grams to grams | Retrieval |
-| 10. Graded set | Mixed problems | See below |
-| 11. Results | By skill | Calibration |
+| 1. A BCA table from memory | 2.00 mol CO and 1.50 mol O₂, every row but Before | Spaced retrieval of package 1 |
+| 2. Grams and moles from memory | 36.0 g of water to moles, 0.250 mol of CO₂ to grams, set up with the units cancelling | Retrieval of mole conversions |
+| 3. Can you tell from the grams? | 14.0 g N₂ and 4.00 g H₂. Predict who runs out, then decide from the particles | Generation: N₂ does, although it has more grams |
+| 4. Grams in, grams out | That problem worked, a step at a time: 0.500 and 2.00 mol, table, 17.0 g NH₃, 1.0 g H₂ left | Worked example |
+| 5. The mass check | 14.0 + 4.00 = 17.0 + 1.0. Why do grams add up when moles do not? | Elaboration; a check students can use on a test |
+| 6. With some help | 24.3 g Mg and 20.0 g O₂, the moles given and the rules shown (40.3 g MgO) | Fading |
+| 7. On your own | 38.1 g Cu and 12.8 g O₂: how much is left over? | Fading; a different amount to pick |
+| 8. How much did you really get? | A yield bar: the table's grams is the full bar, the grams collected fills part. 13.6 g of 17.0 g is 80.0%; then Al₂O₃, 75.0%, from the finished table | Dual coding of a ratio |
+| 9. Why is it not 100%? | Five things that happen in a lab: lowers it, no change, raises it | Elaboration |
+| 10. Find the mistake | Three solutions: grams in the table, a molar mass times 2, dividing by the starting mass. Find it, say why, do it right | Error analysis, after correct examples |
+| 11. From memory | The six steps in order, then what the theoretical yield is | Retrieval before the graded part |
+| 12. Graded problems | 4 | Below |
+| 13. Results | By skill, every problem worked | Calibration |
 
-**Graded** (first idea; the number to be agreed, since package 1 went from 8 to 4): one item per step, every type mixed: grams of product, grams of excess left, percent yield. Both amounts always given.
-Students choose what to do first; no prompt names the method. At least half have the reactant with more grams running out.
+**Graded:** 4 problems, 22 items, one per step (grams to moles; moles of reaction with the limiting reactant; Change; After; moles to grams; percent yield where it is asked). One asks for grams of product, one for grams left over, two for
+the percent yield, never two of a kind in a row. In at least two the reactant with more grams runs out, and in at least two the one with more moles. No prompt names the method.
+
+**Decided while building package 2** (the teacher's answers 5 to 8 followed; these are for the teacher's review): 4 graded problems, as in package 1; no separate choice questions, since a problem of five or six steps already asks for more than the limiting reactant;
+"Moles to grams" starts from the whole finished table, and the student picks the amount; numbers already worked out are not typed again.
 
 ## Learning design
 
@@ -128,7 +133,7 @@ Liters at STP, particles, molarity, balancing inside the problem, more than two 
 
 ## Building it
 
-- Reused: the particle drawings and equation model (balancing packages), the dimensional analysis setup, periodic table and typeset solutions (formula packages), `scorm.js`, `util.js`. New: the table and the run-it-once box (package 1), the yield bar (package 2).
+- Reused: the particle drawings and equation model (balancing packages), the periodic table and typeset solutions (formula packages), `scorm.js`, `util.js`. New: the table and the run-it-once box (package 1), the lines from grams, the mass bars and the yield bar (package 2).
 - One model computes every number, slip and picture; the validator works each problem a second way and checks the mass balance, the limits on the graded draw and the wording rules.
 - House shell: Submit answer on every graded choice, best score kept, saves in the LMS, runs as a web page, Chromebook size, keyboard and touch, dark mode, reduced motion, no em dashes.
 - The entrance exam sample (2 Al + 3 Cl₂) and sample item 14 are never used in the lesson or graded sets.
