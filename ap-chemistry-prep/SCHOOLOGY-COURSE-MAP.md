@@ -21,7 +21,7 @@ A suggested layout so the course is quick to build. Suggested course name: **AP 
 7. **Topic 1.6: Ionic or covalent? Choosing the rules.** video link: The Easiest Way to Name Ionic & Covalent Compounds; `U1-08-naming-20-min-part-1.zip`; `U1-06-ionic-or-covalent.zip` (extra practice, only for students who need it); `U1-S01-chemical-bonding-prediction.zip` (stretch, optional)
 8. **Topic 1.7: Acids: binary acids and oxyacids.** video link: How To Name Acids - The Fast & Easy Way!; `U1-09-naming-20-min-part-2.zip`; `U1-07-acids.zip` (extra practice, only for students who need it)
 9. **Topic 1.8: Mixed naming of all four kinds.** video link: Naming Ionic and Molecular Compounds | How to Pass Chem; `U1-09-naming-20-min-part-2.zip`; `U1-07-acids.zip` (extra practice, only for students who need it)
-10. **Quiz: Unit 1 checkpoint.** Unit 1 checkpoint, scored; 10 to 12 questions from the unit bank.
+10. **Quiz: Unit 1 checkpoint.** Unit 1 checkpoint, scored; questions 1 to 12 of the unit bank; students use `U1-ref-Polyatomic_Ion_List.pdf`.
 
 ## 02 Unit 2: Moles (Weeks 4 and 5)
 
@@ -33,7 +33,7 @@ A suggested layout so the course is quick to build. Suggested course name: **AP 
 5. **Topic 2.4: Liters of a gas at STP.** video link: Converting Between Moles and Liters of a Gas at STP; `U2-03-mole-conversions.zip`
 6. **Topic 2.5: The mole map: multi-step conversions.** video link: Convert from Moles to Grams, Liters, and Molecules; `U2-03-mole-conversions.zip`
 7. **Topic 2.6: Stretch: percent composition, empirical formulas, hydrates, molarity.** reading link: 3.2 Determining Empirical and Molecular Formulas (stretch); `U2-S02-empirical-molecular-formula.zip` (stretch, optional); `U2-S03-hydrate-formula.zip` (stretch, optional); `U2-S04-virtual-lab-mgo.zip` (stretch, optional); `U2-S05-virtual-lab-hydrate.zip` (stretch, optional); `U2-S01-mole-conversions-molarity.zip` (stretch, optional)
-8. **Quiz: Unit 2 checkpoint.** Unit 2 checkpoint, scored; 10 to 12 questions from the unit bank.
+8. **Quiz: Unit 2 checkpoint.** Unit 2 checkpoint, scored; questions 1 to 12 of the unit bank.
 
 ## 03 Unit 3: Reactions (Weeks 6 to 8)
 
@@ -46,7 +46,7 @@ A suggested layout so the course is quick to build. Suggested course name: **AP 
 6. **Topic 3.5: The activity series and single replacement.** video link: Predicting Products of Single Replacement Reactions; `U3-05-predicting-products.zip`
 7. **Topic 3.6: Solubility rules and double replacement.** video link: Solubility Rules and Predicting Reactions; video link: How to predict products for double replacement (precipitate) reactions; `U3-05-predicting-products.zip`
 8. **Topic 3.7: Stretch: net ionic equations and redox.** reading link: 4.2 Classifying Chemical Reactions (precipitation, acid-base, redox: different categories from our five types); `U3-S01-net-ionic-equations.zip` (stretch, optional); `U3-S02-redox-identification.zip` (stretch, optional)
-9. **Quiz: Unit 3 checkpoint.** Unit 3 checkpoint, scored; 10 to 12 questions from the unit bank.
+9. **Quiz: Unit 3 checkpoint.** Unit 3 checkpoint, scored; questions 1 to 12 of the unit bank.
 
 ## 04 Unit 4: Stoichiometry (Weeks 9 and 10)
 
@@ -59,12 +59,12 @@ A suggested layout so the course is quick to build. Suggested course name: **AP 
 6. **Topic 4.5: BCA tables starting from grams.** video link: Limiting Reactant Problems | Stoichiometry | 3.4 General Chemistry; reading link: 4.4 Reaction Yields (limiting reactant and percent yield); `U4-03-bca-from-grams-percent-yield.zip`
 7. **Topic 4.6: Percent yield.** video link: Limiting Reagent, Theoretical Yield, and Percent Yield; reading link: 4.4 Reaction Yields (limiting reactant and percent yield); `U4-03-bca-from-grams-percent-yield.zip`
 8. **Topic 4.7: Mixed review and the practice entrance exam.** paper practice
-9. **Quiz: Unit 4 checkpoint.** Unit 4 checkpoint, scored; 10 to 12 questions from the unit bank.
+9. **Quiz: Unit 4 checkpoint.** Unit 4 checkpoint, scored; questions 1 to 12 of the unit bank.
 
 ## 05 Entrance Exam
 
 1. **Page: What to expect.** Format, date, what is provided (periodic table, polyatomic ion list, activity series and solubility sheet), the passing score (70%), no retakes.
-2. **File: the reference sheet for assessments** (`U3-ref-Activity_Series_and_Solubility_Rules_Assessment.pdf`).
+2. **Files: the two sheets students get** (`U1-ref-Polyatomic_Ion_List.pdf` and `U3-ref-Activity_Series_and_Solubility_Rules_Assessment.pdf`).
 3. **Quiz: Practice exam** (week 11, untimed, answers released after).
 4. **Assessment: Entrance exam** (week 12). Blueprint in `ENTRANCE-EXAM.md`.
 

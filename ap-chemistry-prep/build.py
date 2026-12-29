@@ -29,7 +29,9 @@ plan = json.load(open(os.path.join(HERE, "plan.json")))
 bykey = {s["key"]: s for s in sims}
 EXTRAS = {4: ["yt_khan_lr", "yt_dewitt_lr", "yt_oct_lr"]}
 TIER = {"core": "Core", "skills": "Skills check", "extra": "Extra practice", "stretch": "Stretch"}
-REFS = [("U3-ref-Activity_Series_and_Solubility_Rules.pdf", "chemistry/reactions/reference-sheet/Activity_Series_and_Solubility_Rules.pdf",
+REFS = [("U1-ref-Polyatomic_Ion_List.pdf", "chemistry/nomenclature/reference-sheet/Polyatomic_Ion_List.pdf",
+         "The class's 20 polyatomic ions, names and formulas with charges, on one page (for the Unit 1 checkpoint, the practice exam and the entrance exam)."),
+        ("U3-ref-Activity_Series_and_Solubility_Rules.pdf", "chemistry/reactions/reference-sheet/Activity_Series_and_Solubility_Rules.pdf",
          "Full reference sheet: activity series and solubility rules, with the rules for using them (hand out while learning)."),
         ("U3-ref-Activity_Series_and_Solubility_Rules_Assessment.pdf", "chemistry/reactions/reference-sheet/Activity_Series_and_Solubility_Rules_Assessment.pdf",
          "Same two tables without the rules for using them (for quizzes and the entrance exam).")]
@@ -64,7 +66,7 @@ for name, src, _ in REFS:
     if not os.path.isfile(p):
         sys.exit("missing reference: %s" % src)
     shutil.copyfile(p, os.path.join(UP, name))
-    rows.append([name, 3, "Reference sheet", name.replace("_", " ")[:-4], "Handout", "", src, os.path.getsize(p), hashlib.sha256(open(p, "rb").read()).hexdigest()[:12]])
+    rows.append([name, int(name[1]), "Reference sheet", name.replace("_", " ")[:-4], "Handout", "", src, os.path.getsize(p), hashlib.sha256(open(p, "rb").read()).hexdigest()[:12]])
 with open(os.path.join(HERE, "upload-manifest.csv"), "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["file in schoology-upload", "unit", "tier", "title", "grading", "student minutes", "source in the repository", "bytes", "sha256 (first 12)"])
@@ -76,8 +78,8 @@ lines = ["# Upload folder for the Schoology course", "",
          "`../build.py`; do not edit by hand.** The source of each file is listed in `../upload-manifest.csv`.", "",
          "- `U0-` skills check (prerequisites), `U1-` to `U4-` the four units, an `S` after the unit number marks a **stretch** package "
          "(for students who finish early). **Extra practice** is for students who need more on a topic.",
-         "- Upload each `.zip` to Schoology as a SCORM package, the way you did for the other units. The two `.pdf` files are handouts "
-         "(the activity series and solubility rules), not SCORM.",
+         "- Upload each `.zip` to Schoology as a SCORM package, the way you did for the other units. The three `.pdf` files are handouts "
+         "(the polyatomic ion list, and the activity series and solubility rules), not SCORM.",
          "- Total size: about %d KB. Whenever a package is rebuilt in the repository, run `python3 ../build.py` to refresh this folder, "
          "then replace that item in Schoology." % round(total / 1024), "",
          "## Upload checklist", ""]
@@ -86,8 +88,8 @@ for u, title in [(0, "Skills check"), (1, "Unit 1: Nomenclature"), (2, "Unit 2: 
     lines += ["### " + title, "", "| Done | File | Title | Grading | Student min |", "| --- | --- | --- | --- | --- |"]
     for s in items:
         lines.append("| [ ] | `%s` | %s%s | %s | %s |" % (s["file"], s["title"], {"stretch": " (stretch)", "extra": " (extra practice)"}.get(s["tier"], ""), s["grade"], mins(s)))
-    if u == 3:
-        for name, _, desc in REFS:
+    for name, _, desc in REFS:
+        if int(name[1]) == u:
             lines.append("| [ ] | `%s` | %s | Handout | |" % (name, desc))
     lines.append("")
 lines += ["### Still to build (not in this folder)", "",
@@ -266,10 +268,10 @@ for u in plan["units"]:
             parts.append("**GAP %s** (to be built)" % g)
         C.append("%d. **Topic %s: %s.** %s" % (i, t["id"], t["title"], "; ".join(parts) if parts else "paper practice"))
         i += 1
-    C += ["%d. **Quiz: Unit %d checkpoint.** %s" % (i, u["n"], u["checkpoint"].split(" (")[0] + ", scored; 10 to 12 questions from the unit bank."), ""]
+    C += ["%d. **Quiz: Unit %d checkpoint.** %s" % (i, u["n"], u["checkpoint"].split(" (")[0] + ", scored; questions 1 to 12 of the unit bank" + ("; students use `U1-ref-Polyatomic_Ion_List.pdf`." if u["n"] == 1 else ".")), ""]
 C += ["## 05 Entrance Exam", "",
       "1. **Page: What to expect.** Format, date, what is provided (periodic table, polyatomic ion list, activity series and solubility sheet), the passing score (70%), no retakes.",
-      "2. **File: the reference sheet for assessments** (`U3-ref-Activity_Series_and_Solubility_Rules_Assessment.pdf`).",
+      "2. **Files: the two sheets students get** (`U1-ref-Polyatomic_Ion_List.pdf` and `U3-ref-Activity_Series_and_Solubility_Rules_Assessment.pdf`).",
       "3. **Quiz: Practice exam** (week 11, untimed, answers released after).",
       "4. **Assessment: Entrance exam** (week 12). Blueprint in `ENTRANCE-EXAM.md`.", "",
       "## Grading suggestions (yours to change)", "",

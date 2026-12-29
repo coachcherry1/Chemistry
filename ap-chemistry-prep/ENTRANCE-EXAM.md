@@ -14,7 +14,7 @@ One class period (about 55 minutes), 40 points, the four units weighted equally 
 
 | Unit | Multiple choice (6 items) | Short problem (4 points) |
 | --- | --- | --- |
-| 1 Nomenclature | Name an ionic compound with a Roman numeral; name one with a polyatomic ion; write a formula from a name; name a covalent compound; name or write an acid; spot the wrong name | Name four formulas and write four formulas (half a point each), a mix of ionic, transition metal, polyatomic, covalent and acid |
+| 1 Nomenclature | Name a compound with a Roman numeral from a picture of its ions; name one with a polyatomic ion; write a formula from a name; name a covalent compound; the acid an ion forms; find the mistake in a student's steps | Name four formulas and write four formulas (half a point each), a mix of ionic, transition metal, polyatomic, covalent and acid |
 | 2 Moles | Molar mass; grams to moles; moles to particles; liters at STP to moles; atoms of one element in a compound; significant figures | A three-step conversion (grams to liters of gas at STP, or particles to grams): setup 2 points, answer with units and sig figs 2 points |
 | 3 Reactions | Balance an equation; classify a reaction; single replacement yes or no; double replacement: which product is the solid; spot the unbalanced equation; products of a combustion | Given two reactants: say whether they react, write the products, balance, give the type and the states |
 | 4 Stoichiometry | A mole ratio; mole to mole; mass to mass; which reactant is limiting (from a finished BCA table); percent yield; read a BCA table | One BCA table from grams: table 2 points, limiting reactant 1 point, grams of product 1 point |
@@ -24,7 +24,7 @@ One class period (about 55 minutes), 40 points, the four units weighted equally 
 - A periodic table with atomic masses to the tenths place (the class values).
 - The activity series and solubility rules, **assessment version** (tables without the rules for using them): `schoology-upload/U3-ref-Activity_Series_and_Solubility_Rules_Assessment.pdf`.
 - Calculator.
-- The class's polyatomic ion list: the 20 ions, each with its name, formula and charge. The unit checkpoints and the practice exam should come with the same list. *One-page sheet, to make.*
+- The class's polyatomic ion list: the 20 ions, each with its name, formula and charge. The unit checkpoints and the practice exam come with the same list: `schoology-upload/U1-ref-Polyatomic_Ion_List.pdf` (Word copy in `../chemistry/nomenclature/reference-sheet/`).
 
 With the list on the desk, no question asks only for an ion's name or formula. The ions appear inside compounds, acids and equations.
 
@@ -32,19 +32,25 @@ With the list on the desk, no question asks only for an ion's name or formula. T
 
 - **70% or above (28 of 40 points) places a student in AP Chemistry.**
 - **No retakes.** The practice exam in week 11 has the same format, so students see where they stand before the exam counts.
-- A student who is absent needs a second version of the exam. The item bank below reserves 8 multiple-choice items a unit for the exam; two versions with no shared items need 12.
+- A student who is absent needs a second version of the exam. The item bank below holds one, with the same skills in the same order and no shared questions.
 - Still open: whether finishing the core simulations is also required.
 
 ## Item bank (for Schoology)
 
-Build question banks per unit so the unit checkpoints, the practice exam and the exam all draw different items:
+**The questions and answer keys are not in this repository, because it is public.** They are kept by the teachers as Word files. Unit 1 is drafted and waiting for review (December 29, 2026); Units 2 to 4 are to be written.
 
 | Bank | Multiple choice | Short problems |
 | --- | --- | --- |
-| Unit 1 to Unit 4 (each) | 20 | 3 |
+| Unit 1 to Unit 4 (each) | 24 | 3 |
 
-Items 1 to 12 of each unit's bank feed the checkpoint; the exam draws only from the reserve (items 13 to 20), so the checkpoint cannot leak it.
-That is 80 multiple choice and 12 short problems to write; I can draft all of them for your review, with an answer key, as the next step.
+| Items | Used for |
+| --- | --- |
+| 1 to 12 | The unit checkpoint, and again on the practice exam (6 of them, weeks later) |
+| 13 to 18, short problem | The entrance exam |
+| 19 to 24, short problem | The make-up exam |
+| Third short problem | The practice exam |
+
+The sample items below are public, so none of them is in the bank.
 
 ## Sample items (answers in italics)
 
@@ -88,7 +94,7 @@ That is 80 multiple choice and 12 short problems to write; I can draft all of th
 
 ## Building it in Schoology
 
-- Put the four banks in the Schoology question bank, one per unit; set the checkpoints to draw 10 to 12 random items from the first part of each bank.
-- The exam: Section A from the reserve items (6 random per unit), Section B as four manually graded items with a rubric (the point splits above).
+- Put the four banks in the Schoology question bank, one per unit; use items 1 to 12 for the checkpoint.
+- The exam: Section A from items 13 to 18 of each unit (19 to 24 for the make-up), Section B as four manually graded items with a rubric (the point splits above).
 - Release the practice exam's answers after it closes; keep the exam's closed.
 - Short problems with a BCA table are easiest to grade on paper or from a photo. If you would rather grade online, I can write the BCA items as fill-in tables (numeric answers in each cell).
