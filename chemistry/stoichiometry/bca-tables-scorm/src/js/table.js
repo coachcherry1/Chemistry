@@ -43,8 +43,9 @@ var Table = (function () {
     var l = items.filter(function (x) { return x.n > 0; }).map(function (x) { return x.n + ' ' + Chem.pretty(x.f); });
     return l.length ? l.join(', ') : 'nothing';
   }
-  function scaleText(P) { return P.part ? '' : 'Each particle drawn stands for ' + Bca.sf3(P.u) + ' mol.'; }
-  /* o: { after: items or null (a question mark), w, h, stack, key }. A count below 0 is drawn as empty outlines: particles that were never there. */
+  /* no "each particle is 0.250 mol" (the teacher): the AP exams give a key to the atoms and let the picture show relative amounts */
+  function scaleText(P, o) { return P.part || o.count ? '' : o.after === undefined ? 'The box shows relative amounts.' : 'The boxes show relative amounts.'; }
+  /* o: { after: items or null (a question mark), w, h, stack, key, count (the particles themselves are counted: no caption) }. A count below 0 is drawn as empty outlines: particles that were never there. */
   function boxes(P, o) {
     var w = o.w || 300, ht = o.h || 118;
     var L = svg('Before: ' + say(P.before)), after = o.after, neg = after && after.filter(function (x) { return x.n < 0; });
@@ -57,7 +58,7 @@ var Table = (function () {
     var els = Chem.elements(P.rx);
     return h('div', { class: 'bca-pics' + (o.stack ? ' stack' : '') }, [h('div', { class: 'bca-boxes' }, figs),
       neg && neg.length ? h('p', { class: 'ghost-note', text: 'Outlined: ' + neg.map(function (x) { return -x.n + ' ' + Chem.pretty(x.f); }).join(', ') + ' that you do not have.' }) : null,
-      h('div', { class: 'pic-foot' }, [o.key === false ? null : Particles.key(els), h('span', { class: 'muted', text: scaleText(P) })])]);
+      h('div', { class: 'pic-foot' }, [o.key === false ? null : Particles.key(els), h('span', { class: 'muted', text: scaleText(P, o) })])]);
   }
 
   /* ---------------------------------------------------------------- table */
@@ -92,7 +93,7 @@ var Table = (function () {
       var on = k <= last, vals = (o.bad && o.bad[s]) || P.t[s];
       body.push(rowOf(P, s, function (i) {
         var t = on ? vals[i] : '';
-        return s === 'R' && on && o.work && P.xs !== i ? h('span', null, [h('small', { text: P.t.B[i] + ' ÷ ' + P.coefs[i] + ' = ' }), t]) : t;
+        return s === 'R' && on && o.work ? h('span', null, [h('small', { text: P.t.B[i] + ' ÷ ' + P.coefs[i] + ' = ' }), t]) : t;
       }, (o.now === s ? 'now' : '') + (on ? '' : ' later')));
       if (s === 'R') body.push(limRow(P, h('b', { text: on && !(o.hideL) ? limitName(P, o.L != null ? o.L : P.lim) : '' }), (o.now === 'L' ? 'now' : '') + (on ? '' : ' later')));
     });
@@ -158,8 +159,8 @@ var Table = (function () {
     /* the boxes a row asks for */
     function asked(s) {
       return P.sp.map(function (f, i) { return i; }).filter(function (i) {
-        if (s === 'R') return i < 2 && P.xs !== i && !opts.limitOnly;
-        return !(P.xs === i && s !== 'C');
+        if (s === 'R') return i < 2 && !opts.limitOnly;
+        return true;
       });
     }
 
@@ -171,7 +172,7 @@ var Table = (function () {
         body.push(rowOf(P, s, function (i) {
           if (k > at) return null;
           if (k === at && ask.indexOf(i) >= 0) return field(s, i);
-          return s === 'R' && opts.help && P.xs !== i ? h('span', null, [h('small', { text: P.t.B[i] + ' ÷ ' + P.coefs[i] + ' = ' }), P.t.R[i]]) : P.t[s][i];
+          return s === 'R' && opts.help ? h('span', null, [h('small', { text: P.t.B[i] + ' ÷ ' + P.coefs[i] + ' = ' }), P.t.R[i]]) : P.t[s][i];
         }, k === at ? 'now' : k > at ? 'later' : k < S.indexOf(start) ? 'given' : 'done'));
         if (s === 'R') {
           var node = null;
@@ -258,13 +259,12 @@ var Table = (function () {
       if (s === 'R') {
         if (P.lim === 'both') return 'Right. Both allow ' + P.kt + ', so both run out together.';
         var l = Bca.show(P, P.lim);
-        return P.xs != null ? 'Right. ' + l + ' is limiting: there is plenty of ' + Bca.show(P, P.xs) + '.'
-          : 'Right. ' + l + ' is limiting: ' + P.kt + ' is the smaller' + (P.part ? ' number of runs.' : ' moles of reaction.');
+        return 'Right. ' + l + ' is limiting: ' + P.kt + ' is the smaller' + (P.part ? ' number of runs.' : ' moles of reaction.');
       }
       if (s === 'C') return 'Right. The changes follow the coefficients.';
       if (P.lim === 'both') return 'Right. Nothing is left over.';
       var e = Bca.other(P.lim);
-      return 'Right. ' + (P.xs != null ? 'Some ' + Bca.show(P, e) + ' is still there.' : P.t.A[e] + Bca.unit(P) + ' ' + Bca.show(P, e) + ' is left over.');
+      return 'Right. ' + P.t.A[e] + Bca.unit(P) + ' ' + Bca.show(P, e) + ' is left over.';
     }
     function advance(text, n) {
       var k = S.indexOf(work.s);

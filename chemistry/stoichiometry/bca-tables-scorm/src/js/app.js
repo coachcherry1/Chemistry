@@ -3,11 +3,11 @@
  * Parts 1 to 4 are the lesson (nothing graded): the reaction as particles, the
  * BCA table with moles of reaction, the limiting reactant, and mistakes and
  * recall. Part 5 is graded: four choice questions (select, then Submit answer)
- * and eight tables, three items each (moles of reaction with the limiting
+ * and four tables, three items each (moles of reaction with the limiting
  * reactant, the Change row, the After row), where the first Check of a row
  * counts.
  *
- * Score = items right the first time / 28, sent as cmi.core.score.raw (0 to
+ * Score = items right the first time / 16, sent as cmi.core.score.raw (0 to
  * 100) after every item, with one cmi.interactions record each. Retakes give
  * new questions and tables; the gradebook keeps the best.
  */
@@ -16,7 +16,7 @@ var App = (function () {
 
   /* Bump whenever the steps, the pools or a reaction change: a save from an
      older release is then discarded. */
-  var SCHEMA = 1;
+  var SCHEMA = 2;
   var h = UI.h;
 
   var PARTS = ['Particles', 'The BCA table', 'Limiting reactant', 'Check yourself', 'Graded', 'Results'];
@@ -32,11 +32,8 @@ var App = (function () {
     { id: 'moles', part: 2, kind: 'bca', o: 'moles', opts: { start: 'C', pics: 'live', help: true }, title: 'From particles to moles', words: true,
       lead: ['Moles of reaction: ', 'one mole of reaction is the equation run 6.02 × 10²³ times: 2 mol of H₂ with 1 mol of O₂. So "times it can run" becomes moles of reaction, found the same way: moles ÷ coefficient.'],
       text: 'Nobody counts single molecules, so the table is used in moles. The first rows are done. Fill in Change and After.' },
-    { id: 'plenty', part: 2, kind: 'bca', o: 'plenty', opts: { start: 'R', pics: 'both', help: true }, title: 'When there is plenty of one reactant', words: true,
-      lead: ['Excess: ', 'more than enough. Write xs. You do not know how much there is, so it cannot be the one that runs out.'],
-      text: 'Nitrogen and hydrogen make ammonia. Only the N₂ was measured.' },
     { id: 'limit', part: 3, kind: 'bca', o: 'limit', opts: { start: 'R', pics: 'both', help: true }, title: 'Which one is limiting?', words: true,
-      text: 'Now both amounts are given. Find the moles of reaction of each, pick the limiting reactant, and finish the table.' },
+      text: 'Nitrogen and hydrogen make ammonia. Find the moles of reaction of each reactant, pick the limiting one, and finish the table.' },
     { id: 'alone', part: 3, kind: 'bca', o: 'alone', opts: { start: 'B', pics: 'both', help: false }, title: 'The whole table on your own', words: true,
       text: 'Aluminum and oxygen make aluminum oxide. Fill in every row. Your answers can have any number of significant figures; if they are off, a short note says why. A calculator is fine.' },
     { id: 'twins', part: 3, kind: 'twins', title: 'Nearly the same', words: true,
@@ -295,7 +292,7 @@ var App = (function () {
     el.lms.className = 'lms ' + (connected ? 'on' : 'off');
     var params = new URLSearchParams(location.search), jump = params.get('step');
     if (jump != null) {
-      /* teacher links: ?step=<id or number>, &seed=<n>, &table=<1 to 8> (add &done). Nothing is saved or sent. */
+      /* teacher links: ?step=<id or number>, &seed=<n>, &table=<1 to 4> (add &done). Nothing is saved or sent. */
       preview = true;
       state = newState();
       if (params.get('seed')) state.seed = +params.get('seed');

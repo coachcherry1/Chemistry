@@ -1,6 +1,6 @@
 # BCA tables: plan for two SCORM packages (honors chemistry and the AP prep program)
 
-Status: **approved 29 December 2026 with the answers below. Package 1 is built (zip v1) and waits for the teacher's review; package 2 is not started.** Fills gaps G1 and G6 of
+Status: **approved 29 December 2026 with the answers below. Package 1 is built (zip v2, after the teacher's first review); package 2 is not started.** Fills gaps G1 and G6 of
 `ap-chemistry-prep/SIMULATIONS.md`.
 
 ## The teacher's answers (they win over anything below)
@@ -12,6 +12,13 @@ Status: **approved 29 December 2026 with the answers below. Package 1 is built (
    A number rounded so far that its value changes (2 for 1.67) is sent back to keep 3 figures, and is not counted as a miss.
 4. **No liters at STP.**
 
+**After trying package 1 (29 December 2026):**
+
+5. **No table where a reactant is only said to be in excess (xs).** Both amounts are always given. This holds for package 2 too.
+6. **4 graded tables, not 8.**
+7. **Finding the limiting reactant must not be enough to answer a graded question.** Three of the four choices have the right one; the rest of the table decides.
+8. **Pictures do not say how many moles a particle stands for** (the teacher asked whether the AP exams do; in the ones read they do not). A key to the atoms, and relative amounts.
+
 **Changed while building package 1:** Before is typed only in the lesson's "whole table on your own"; in the other tables it is filled in (copying two numbers is not the skill). The mole ratio is taught through
 moles of reaction, so the separate Change row step is gone. The case where both run out is a question in "Nearly the same".
 
@@ -22,7 +29,7 @@ Then compare that amount with what was really collected (percent yield).
 
 | # | Folder (in `chemistry/stoichiometry/`) | Activity | Time (estimate) |
 | --- | --- | --- | --- |
-| 1 | `bca-tables-scorm/` | BCA tables in moles, limiting and excess reactant, with particle pictures | about 30 min |
+| 1 | `bca-tables-scorm/` | BCA tables in moles, limiting and excess reactant, with particle pictures | about 25 min |
 | 2 | `bca-grams-yield-scorm/` | BCA tables starting from grams, theoretical yield, percent yield | about 35 min |
 
 Two packages, not one: together they are over an hour, and doing them on different days spaces the practice. One code base with a `config.js` switch,
@@ -31,7 +38,7 @@ as with the two mole conversion packages.
 ## Conventions
 
 - Rows are **Before, Change, After**, each column under its substance in the balanced equation. The table is always in **moles** (particles in the first steps only).
-- The Change row carries signs: minus for reactants, plus for products. A reactant there is plenty of is written **xs**.
+- The Change row carries signs: minus for reactants, plus for products.
 - Grams never go in the table. They are converted on the way in and on the way out, as separate steps.
 - Molar masses to the tenths place, 1.5% tolerance for other periodic tables. Significant figures: see answer 3.
 - Equations are given balanced. Every compound is named and has its formula.
@@ -53,23 +60,21 @@ drawn from the table: a student who fills in Change sees that many particles rea
 | 3. The same reaction as a table | The table filled in one row at a time beside its particles | Worked example, dual coding |
 | 4. Your turn | 6 H₂ and 2 O₂. The After box follows the Change row; particles that are not there are outlined | The same equation, the other one runs out |
 | 5. From particles to moles | A mole of reaction defined. 0.400 and 0.300 mol: Change and After | One new idea |
-| 6. Plenty of one reactant | N₂ given, H₂ xs | One new idea |
-| 7. Which one is limiting? | N₂ 2.50 and H₂ 6.00 mol; the rule for each row still beside it | Fading |
-| 8. The whole table on your own | Al 6.00 and O₂ 5.00 mol, every row typed, no rules shown | Fading; the significant figure notes start here |
-| 9. Nearly the same | CO 3.00 and 5.00 mol, each with 2.00 mol of O₂: which limits, what changed, and how much CO would use up both | Contrast, elaboration |
-| 10. Find the mistake | Three tables, one error each: find the row, say why, fix it | Error analysis, after correct examples |
-| 11. From memory | Put the five steps in order, then finish "the limiting reactant is the one with the smaller number of ..." | Retrieval before the graded part |
-| 12. Graded questions | 4 | Below |
-| 13. Graded tables | 8 | Below |
-| 14. Results | By skill, with which step to go back to | Calibration |
+| 6. Which one is limiting? | N₂ 2.50 and H₂ 6.00 mol; the rule for each row still beside it | Fading |
+| 7. The whole table on your own | Al 6.00 and O₂ 5.00 mol, every row typed, no rules shown | Fading; the significant figure notes start here |
+| 8. Nearly the same | CO 3.00 and 5.00 mol, each with 2.00 mol of O₂: which limits, what changed, and how much CO would use up both | Contrast, elaboration |
+| 9. Find the mistake | Three tables, one error each: find the row, say why, fix it | Error analysis, after correct examples |
+| 10. From memory | Put the five steps in order, then finish "the limiting reactant is the one with the smaller number of ..." | Retrieval before the graded part |
+| 11. Graded questions | 4 | Below |
+| 12. Graded tables | 4 | Below |
+| 13. Results | By skill, with which step to go back to | Calibration |
 
-**Graded:** 28 items. 4 choice questions (which box is After; which Change row fits two boxes; what is left over and how much; which is limiting and why) and 8 tables with 3 items each
+**Graded:** 16 items. 4 choice questions (which box is After; which Change row; what is left over; what to add so that both run out together) and 4 tables with 3 items each
 (moles of reaction with the limiting reactant, the Change row, the After row).
 
-- 1 table with one reactant in excess (xs), 6 with both amounts given, 1 where both run out together. The prompt never says which kind it is.
-- In at least 3 of the 6, the reactant with **more** moles runs out. The one listed first limits in half.
-- Two problems are near twins (same equation, one amount changed), at least two problems apart.
-- The picture fades: both boxes for tables 1 to 3, Before only for 4 and 5, none for 6 to 8. It comes back after a miss.
+- 3 tables where one reactant runs out, 1 where both run out together (never first). The prompt never says which kind it is.
+- In at least 2 of the 3, the reactant with **more** moles runs out. It is not always the one listed first.
+- The picture fades: both boxes for table 1, Before only for 2, none for 3 and 4. It comes back after a miss.
 
 ## Package 2: from grams, and percent yield
 
@@ -84,10 +89,10 @@ drawn from the table: a student who fills in Change sees that many particles rea
 | 7. Why under 100%? | Sort real causes (spilled, still reacting, side reaction) from things that are not; then what a result over 100% suggests (still wet) | Elaboration |
 | 8. Find the mistake | Three solutions, one error each | Error analysis |
 | 9. From memory | Order all the steps, grams to grams | Retrieval |
-| 10. Graded set | 8 mixed problems | See below |
+| 10. Graded set | Mixed problems | See below |
 | 11. Results | By skill | Calibration |
 
-**Graded:** 8 problems, one item per step, every type mixed: grams of product (3), grams of excess left (2), percent yield (2), and one with a reactant in excess (xs).
+**Graded** (first idea; the number to be agreed, since package 1 went from 8 to 4): one item per step, every type mixed: grams of product, grams of excess left, percent yield. Both amounts always given.
 Students choose what to do first; no prompt names the method. At least half have the reactant with more grams running out.
 
 ## Learning design
@@ -107,7 +112,7 @@ No opt out: a wrong answer is named, then put right before Next. Show me after t
 
 | Misconception | What answers it |
 | --- | --- |
-| The one with fewer moles (or grams) runs out | Steps 2, 4 and 9 of package 1, step 2 of package 2 |
+| The one with fewer moles (or grams) runs out | Steps 2, 4 and 8 of package 1, step 2 of package 2 |
 | Both reactants are always used up | Step 2 of package 1: one O₂ is still there |
 | The Change row is the same number all the way across | Steps 3 and 4; Find the mistake |
 | The coefficients go in the Before row | Find the mistake |

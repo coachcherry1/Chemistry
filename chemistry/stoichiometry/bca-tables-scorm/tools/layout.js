@@ -40,10 +40,10 @@ const shots = process.env.SHOTS;
     /* the graded tables with the longest formulas, and one of each kind */
     [1, 2, 3].forEach((seed) => {
       const l = Gen.set(seed).map((p, i) => ({ i: i + 1, n: p.sp.length * 100 + p.sp.join('').length, k: p.kind }));
-      const pick = [l.slice().sort((x, y) => y.n - x.n)[0], l[0], l.find((x) => x.k === 'xs')];
+      const pick = [l.slice().sort((x, y) => y.n - x.n)[0], l[0], l.find((x) => x.k === 'both')];
       pick.forEach((x) => v.push({ id: 'set', kind: 'bca', q: '&seed=' + seed + '&table=' + x.i, name: 'set-' + seed + '-' + x.i }));
     });
-    for (let q = 1; q < Gen.QUIZ; q++) v.push({ id: 'quiz', kind: 'quiz', q: '&seed=2', name: 'quiz-' + (q + 1), at: q });
+    [2, 3, 7].forEach((seed) => { for (let q = 0; q < Gen.QUIZ; q++) v.push({ id: 'quiz', kind: 'quiz', q: '&seed=' + seed, name: 'quiz-' + seed + '-' + (q + 1), at: q }); });
     return v;
   });
   await p0.close();

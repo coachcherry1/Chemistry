@@ -83,7 +83,7 @@ var Steps = (function () {
       }
       root.appendChild(panel(cb.title || 'Question ' + (i + 1) + ' of ' + questions.length, cb.ungraded ? 'not graded' : 'graded: your first Submit counts', [
         q.eq ? h('p', { class: 'pic-eq', text: q.eq }) : null,
-        q.fig ? Table.boxes(q.P, { after: q.fig === 'both' ? q.P.after : undefined, w: 420, h: 104, key: true }) : null,
+        q.fig ? Table.boxes(q.P, { w: 420, h: 104, key: true, count: !!q.draw }) : null,
         q.node ? q.node() : null,
         h('p', { class: 'prompt', text: q.stem }),
         h('div', { class: 'choices' + (q.pics ? ' pics' : ''), role: 'group', 'aria-label': 'Choices' }, buttons),

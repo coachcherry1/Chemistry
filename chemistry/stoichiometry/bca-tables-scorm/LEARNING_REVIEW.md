@@ -1,5 +1,19 @@
 # Learning review: BCA Tables
 
+## 2026-12-29, v2 (after the teacher tried v1 on a phone)
+
+**What the teacher found:** in the graded questions, finding the limiting reactant was enough to pick the answer; a table is not taught when a reactant is only said to be
+in excess; 8 graded tables are too many, 4 are enough. The teacher also asked whether the AP exams ever let one drawn particle stand for 0.250 mol.
+
+- **Wrong choices (check 2):** each question now needs the whole table. Three of four choices have the right limiting reactant; the wrong ones use up all of the excess reactant, make product from the
+  larger moles of reaction, or take moles away 1 to 1. "Which is limiting, and why?" could not be repaired this way (the reactant alone answered it), so it is now "what could you add so that both run out together?",
+  which carries on from the last question of "Nearly the same". How a number is written no longer gives an answer away (same decimal places; the right row is never the longest line).
+- **The xs step and the xs table are gone.** Both amounts are always given. "Excess reactant" stays as the word for the one left over.
+- **Pictures (check 3):** in the AP free-response questions of 2015 to 2026 and the practice exams read for this, pictures have a key to the atoms and show relative amounts. The nearest thing to a scale is a partial pressure of
+  1.00 atm for each particle; none in moles was found. The legend is gone: it was one more conversion on top of the table (check 1).
+- **Watch:** 4 tables give less practice and less mixing than 8. The near twins are now only in the lesson, and one miss costs more (1 of 16). A retake gives four new tables.
+- **Not graded any more:** saying why a reactant limits. It is still asked in "Nearly the same", "Find the mistake" and "From memory".
+
 ## 2026-12-29, v1 (first build, before any student has used it)
 
 ### 1. Written for a novice chemist

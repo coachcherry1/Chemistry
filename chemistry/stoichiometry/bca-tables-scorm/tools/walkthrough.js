@@ -111,10 +111,7 @@ const fakeLMS = () => {
   await finishTable(); await snap('second'); await next('moles');
 
   /* ---- moles: Before and moles of reaction are given */
-  expect((await row()).s === 'C' && /6.02/.test(await page.textContent('.word')), 'moles starts at Change'); await finishTable(); await next('plenty');
-  expect(await page.locator('input.cell').count() === 1, 'xs: only one box in moles of reaction');
-  await fill(flip); await check(); expect(/plenty/.test(await fb()), 'the excess reactant cannot limit: ' + await fb());
-  await finishTable(); await snap('plenty'); await next('limit');
+  expect((await row()).s === 'C' && /6.02/.test(await page.textContent('.word')), 'moles starts at Change'); await finishTable(); await snap('moles'); await next('limit');
   await fill((v, i) => (i === 1 ? '6.00' : v)); await check(); expect(/divide by its coefficient, 3/.test(await fb()), 'not divided: ' + await fb());
   await finishTable(); await snap('limit'); await next('alone');
 
@@ -162,15 +159,15 @@ const fakeLMS = () => {
     } else right++;
     items++;
     await page.click('.quiz .submit-answer'); expect(/^Right/.test(await fb()), 'q' + (k + 1) + ' right: ' + await fb());
-    expect((await score()).startsWith('Score: ' + right + ' / 28'), 'score after q' + (k + 1) + ': ' + await score());
+    expect((await score()).startsWith('Score: ' + right + ' / 16'), 'score after q' + (k + 1) + ': ' + await score());
     await page.click('.quiz-next');
   }
   expect(await id() === 'set', 'on to the tables');
 
   /* ---- graded tables */
-  for (let k = 0; k < 8; k++) {
+  for (let k = 0; k < 4; k++) {
     const pics = await page.locator('.pic-host .pbox').count();
-    expect(pics === (k < 3 ? 2 : k < 5 ? 1 : 0), 'table ' + (k + 1) + ': ' + pics + ' pictures');
+    expect(pics === (k < 1 ? 2 : k < 2 ? 1 : 0), 'table ' + (k + 1) + ': ' + pics + ' pictures');
     const kind = await page.evaluate((j) => App.problems()[j].kind, k);
     for (const s of ['R', 'C', 'A']) {
       items++;
@@ -188,26 +185,26 @@ const fakeLMS = () => {
       } else if (k === 1 && s === 'C') {                         /* three misses, then Show me */
         for (let m = 0; m < 3; m++) { expect(!(await page.isVisible('.show-me')), 'Show me too early'); await fill((v, i) => (i < 2 ? '-' : '+') + '77'); await check(); expect(!/undefined/.test(await fb()), 'feedback'); }
         await snap('miss'); await page.reload(); await page.click('.screen-box .primary'); await page.click('.show-me'); expect(/^Shown/.test(await fb()), 'Show me');
-      } else if (k === 5 && s === 'R') {                          /* no picture until a miss */
+      } else if (k === 2 && s === 'R') {                          /* no picture until a miss */
         await fill(flip); await check(); expect(await page.locator('.pic-host .pbox').count() === 1, 'the picture comes back after a miss'); await fill(); await check();
-      } else if (k === 6 && s === 'A') {
+      } else if (k === 3 && s === 'A') {
         await fill((v) => (parseFloat(v) ? String(parseFloat(v) + 5) : v)); await check(); await fill(); await check();
       } else {
         /* figures dropped: always counted */
         await fill((v) => (/^[+-]/.test(v) ? v[0] : '') + String(parseFloat(v.replace(/^[+-]/, '')))); await check(); right++;
       }
-      expect((await score()).startsWith('Score: ' + right + ' / 28'), 'table ' + (k + 1) + ' ' + s + ' (' + kind + '): ' + await score() + ', wanted ' + right + '; ' + await fb());
+      expect((await score()).startsWith('Score: ' + right + ' / 16'), 'table ' + (k + 1) + ' ' + s + ' (' + kind + '): ' + await score() + ', wanted ' + right + '; ' + await fb());
     }
     expect(await page.locator('.pic-host .pbox').count() === 2, 'both boxes at the end of table ' + (k + 1)); await snap('table' + (k + 1));
     await page.click('.bca-next');
   }
-  expect(await id() === 'results' && items === 28, 'results'); await snap('results');
+  expect(await id() === 'results' && items === 16, 'results'); await snap('results');
   let d = await lms();
-  const pct = Math.round(100 * right / 28);
+  const pct = Math.round(100 * right / 16);
   expect(d['cmi.core.score.raw'] === String(pct), 'score sent: ' + d['cmi.core.score.raw'] + ', wanted ' + pct);
   expect(d['cmi.core.lesson_status'] === 'completed', 'status ' + d['cmi.core.lesson_status']);
   const ids = Object.keys(d).filter((x) => /interactions\.\d+\.id$/.test(x)).map((x) => d[x]);
-  expect(ids.length === 28 && new Set(ids).size === 28, 'interactions: ' + ids.length);
+  expect(ids.length === 16 && new Set(ids).size === 16, 'interactions: ' + ids.length);
   expect(d.biggest < 3900, 'the save reaches ' + d.biggest + ' characters');
   expect(!Object.values(d).some((v) => /undefined|NaN/.test(String(v))), 'something undefined reached the LMS');
   await page.click('.review-tables summary'); expect(await page.isVisible('.review-tables .bca'), 'a table in the results');
@@ -228,8 +225,8 @@ const fakeLMS = () => {
   const plain = await browser.newPage(); const errs = []; plain.on('pageerror', (e) => errs.push(e.message));
   await plain.goto(URL); await plain.click('.screen-box .primary'); expect(/Standalone/.test(await plain.textContent('#lms')), 'standalone');
   expect(await plain.evaluate(() => !!localStorage.getItem('bca-tables-state')), 'standalone saves in the browser');
-  await plain.goto(URL + '?step=set&seed=3&table=8&done'); expect(await plain.locator('.bca.finished').count() === 1, 'the teacher link'); expect(!errs.length, 'standalone: ' + errs.join('; '));
+  await plain.goto(URL + '?step=set&seed=3&table=4&done'); expect(await plain.locator('.bca.finished').count() === 1, 'the teacher link'); expect(!errs.length, 'standalone: ' + errs.join('; '));
   await browser.close();
-  console.log(problems.length ? problems.length + ' PROBLEM(S)\n  ' + problems.join('\n  ') : 'Walkthrough passed: score ' + pct + '%, 28 interactions, largest save ' + d.biggest + ' characters.');
+  console.log(problems.length ? problems.length + ' PROBLEM(S)\n  ' + problems.join('\n  ') : 'Walkthrough passed: score ' + pct + '%, 16 interactions, largest save ' + d.biggest + ' characters.');
   process.exit(problems.length ? 1 : 0);
 })().catch((e) => { console.error('Walkthrough stopped: ' + e.message); process.exit(1); });

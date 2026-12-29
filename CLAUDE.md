@@ -37,7 +37,7 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `chemistry/reactions/balancing-reaction-types-scorm/` | Balancing and reaction types: the same workbench with six type buttons, every reaction balanced and classified by one Check, then "why is it not a ...?" for some (synthesis, decomposition, single and double replacement, combustion, neutralization), 4 questions and 10 reactions ending with nitroglycerin (about 35 min). Package 2 of 4, one code base with package 1 |
 | `chemistry/reactions/predicting-products-scorm/` | Predicting products: single replacement by the activity series (salts, acids, cold water, halogens; no state symbols), double replacement by the solubility rules (a solid, or no reaction; states asked); each problem worked step by step, the student choosing which table to open; three near-identical pairs; 4 questions and 10 problems (about 40 min). Package 3 of 4. `chemistry/reactions/reference-sheet/` has the printable PDFs of the same reference (a full sheet, and an assessment sheet without the rules for using the tables) |
 | `chemistry/reactions/net-ionic-equations-scorm/` | Net ionic equations: two solutions poured together in a beaker drawn to scale (Shannon radii), the solid sinking, H⁺ + OH⁻ becoming HOH, spectators moving; every problem from the unbalanced molecular equation in five steps (balance, states, complete ionic, strike the spectators, net ionic or no reaction); 4 questions and 8 problems ending with Ba(OH)₂ + H₂SO₄ (about 45 min). Package 4 of 4 |
-| `chemistry/stoichiometry/bca-tables-scorm/` | BCA tables (Before, Change, After) in moles: which reactant runs out, what is left over and how much forms. The limiting reactant by moles of reaction (moles ÷ coefficient); a box of particles before and after beside every table; reactions run once at a time, near twins, find the mistake; significant figures explained, never counted; 4 graded questions and 8 graded tables, the pictures fading out (about 30 min). Package 1 of 2; the plan is `chemistry/stoichiometry/PLAN.md` |
+| `chemistry/stoichiometry/bca-tables-scorm/` | BCA tables (Before, Change, After) in moles: which reactant runs out, what is left over and how much forms. The limiting reactant by moles of reaction (moles ÷ coefficient); a box of particles before and after beside every table; reactions run once at a time, near twins, find the mistake; significant figures explained, never counted; 4 graded questions that need the whole table and 4 graded tables, the pictures fading out (about 25 min). Package 1 of 2; the plan is `chemistry/stoichiometry/PLAN.md` |
 | `chemistry/nuclear/alpha-beta-decay-scorm/` | Alpha and beta decay: review of protons, neutrons and electrons; predict, then watch the nucleus give off ⁴₂He or ⁰₋₁β; nuclear equations on a builder with the tally under the arrow (worked, faded, alone); alpha or beta, missing pieces, counting the decays of a series; 15 graded questions: checkpoint 1, 4 questions and 7 equations (about 30 min). Package 1 of 2; the plan is `chemistry/nuclear/PLAN.md` |
 | `chemistry/nuclear/half-life-scorm/` | Half-life at whole half-lives, no equations: a sample decaying (dots, arrows and graph together), a half-life read off a graph, two curves on one graph; the teacher's arrows for amount left, amount at the start, time elapsed and the length of a half-life (grams, atoms or moles; answers in smaller units), fractions, percents and age, find the mistake, grams to atoms both ways, the daughter formed, with the decay equation; 10 graded problems, the worksheet's three-part problem last (about 35 min). Package 2 of 2 |
 
@@ -1300,22 +1300,27 @@ not the full page.
   **(package 2):** the shared four, `halflife.js` (model), `graph.js`, `arrows.js`, `calc.js` (one problem), `problems.js`,
   `steps.js`, `app.js`. Teacher links: `?step=<id or number>`, `?step=set&seed=<n>&problem=<n>` (add `&done`).
 
-## bca-tables-scorm (zip v1, SCHEMA 1; package 1 of the stoichiometry unit; waiting for the teacher's review)
+## bca-tables-scorm (zip v2, SCHEMA 2; package 1 of the stoichiometry unit)
 
 - **The plan and the teacher's answers** are in `chemistry/stoichiometry/PLAN.md` (the answers win). Package 2, `bca-grams-yield-scorm/` (from grams, percent yield), is
   planned, not built.
 - **The teacher's method (Dec 2026):** the limiting reactant is found by **moles of reaction = moles of the reactant ÷ its coefficient**; the smaller one limits. It is a row of
   the table between Before and Change ("Times it can run" while the table is in particles). Change = the smaller moles of reaction × each coefficient; After = Before + Change.
-  The table is always in moles, never grams. A reactant in plenty is **xs**. "Limiting reactant" and "excess reactant", never "reagent".
+  The table is always in moles, never grams. "Limiting reactant" and "excess reactant" (the one left over), never "reagent".
+- **Both amounts are always given (zip v2, the teacher):** BCA tables are not taught for a reactant that is only said to be in excess (xs). Never bring those back, in package 2 either.
+- **Finding the limiting reactant must not be enough to answer a graded question (zip v2, the teacher).** Three of the four choices have the right one, so the leftover and the product must be worked out; in a whole box or row,
+  each of those two is right in two choices and wrong in two. The right number is never the only one repeated, written with other decimal places, or in the longest line. `reasoning()` in the validator reads it back from the choices.
+- **No picture says how many moles a particle stands for (zip v2; the teacher asked if the AP exams do).** In the released and practice exams checked, a picture has a key to the atoms and shows relative amounts; the only scale
+  found was "each particle represents a partial pressure of 1.00 atm" (free response, 2025).
 - **Significant figures do not count, but are explained in as few words as possible** (the teacher): `Bca.judge` accepts a value within 1.2% whatever its figures and returns a
   one-line `note`; one rounded until its value changes (2 for 1.67) is `'round'`: sent back, not counted. The finished row shows the value written properly.
 - **No liters at STP** (the teacher).
-- 14 steps in 5 parts and results; 28 graded items: 4 questions and 8 tables × 3 rows (moles of reaction with the limiting reactant, Change, After). Before is typed only in step 8.
-  The set: one xs, one where both run out, six with one limiting reactant (the one with more moles in at least three), near twins two tables apart, the picture fading (`Gen.fade`).
+- 13 steps in 5 parts and results; 16 graded items: 4 questions (`q-after`, `q-change`, `q-left`, `q-add`) and **4 tables, the teacher's number,** × 3 rows (moles of reaction with the limiting reactant, Change, After). Before is typed only
+  in step 7. The set: four reactions, three with one limiting reactant (the one with more moles in at least two), one where both run out, the picture fading (`Gen.fade`).
 - **No lesson reaction is graded** (`Gen.LESSON`, `Gen.POOL`); 2 Al + 3 Cl₂ (`KEEP_OUT`) is on the AP prep entrance exam sample. No 1 to 1 reactants in the pool: there "fewer moles" would be right.
 - **Shared code:** `util.js`, `scorm.js`, `chem.js`, `reactions.js`, `particles.js` are the balancing packages' files (the validator fails if any differs).
 - **Files:** `bca.js` (model, judge, slips, notes), `problems.js` (lesson mixtures, the draw, questions), `table.js` (the table and its two boxes), `steps.js`, `app.js`.
-  Teacher links: `?step=<id or number>`, `?step=set&seed=<n>&table=<1 to 8>` (add `&done`), `?step=quiz&seed=<n>`. SCORM ids `BCATABLE_*`, save key `bca-tables-state`.
+  Teacher links: `?step=<id or number>`, `?step=set&seed=<n>&table=<1 to 4>` (add `&done`), `?step=quiz&seed=<n>`. SCORM ids `BCATABLE_*`, save key `bca-tables-state`.
 
 ## midterm-mc-review-scorm (zip v7, SCHEMA 6; AP retrieval practice, built from the teacher's midterm, practice only)
 
