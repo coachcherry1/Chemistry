@@ -4,7 +4,7 @@ Every link below was checked on December 1, 2026: the page loads, and each YouTu
 
 - **Reading:** OpenStax Chemistry 2e is a free online textbook (Chapter 2 formulas and nomenclature, 3 the mole, 4 reactions and stoichiometry). It is written for a college course, so use it as a reference page, not as required reading.
 - **Naming conventions differ.** Online videos often use Roman numerals for different metals than your class does (you count Sn and Pb as transition metals; Ag and Zn never take one), and some teach a polyatomic ion list that is longer than yours. Say so on the Schoology page.
-- **No online video matches your BCA tables exactly, and few BCA videos have 25,000 views.** Only one true BCA video clears the bar (Swartz Creek); the others are ICE-box or general limiting-reactant videos with the same idea. Check the notation against yours. This is the strongest reason to build G1.
+- **No online video matches your BCA tables exactly, and few BCA videos have 25,000 views.** Only one true BCA video clears the bar (Swartz Creek); the others are ICE-box or general limiting-reactant videos with the same idea. Check the notation against yours. The two BCA Tables simulations teach it your way.
 - **Gaps in this list:** no video yet for ion charges from the periodic table (1.1), and nothing for predicting synthesis, decomposition or combustion products (3.4). I would rather ask you for your favourites than guess.
 
 ## Unit 1: Nomenclature
@@ -22,7 +22,7 @@ Every link below was checked on December 1, 2026: the page loads, and each YouTu
 | 1.5 Covalent compounds and prefixes | [How to Name Covalent Compounds](https://www.youtube.com/watch?v=g6DVK-oaTvM) | The Science Classroom, 42k views | Video |
 | 1.6 Ionic or covalent? Choosing the rules | [The Easiest Way to Name Ionic & Covalent Compounds](https://www.youtube.com/watch?v=9XUsOLaz3zY) | Mr. Causey, 792k views | Video |
 | 1.7 Acids: binary acids and oxyacids | [How To Name Acids - The Fast & Easy Way!](https://www.youtube.com/watch?v=VhgpkmAaiAk) | The Organic Chemistry Tutor, 1.2M views | Video |
-| 1.8 Mixed naming of all four kinds | [Naming Ionic and Molecular Compounds | How to Pass Chem](https://www.youtube.com/watch?v=nijb6UMvZuE) | Melissa Maribel, 3.4M views | Video |
+| 1.8 Mixed naming of all four kinds | [Naming Ionic and Molecular Compounds \| How to Pass Chem](https://www.youtube.com/watch?v=nijb6UMvZuE) | Melissa Maribel, 3.4M views | Video |
 
 ## Unit 2: Moles
 
@@ -63,7 +63,7 @@ Every link below was checked on December 1, 2026: the page loads, and each YouTu
 | 4.4 BCA tables in moles | [Limiting Reactant BCA](https://www.youtube.com/watch?v=zTunuEO40ZU) | Swartz Creek Chemistry, 34k views | Video |
 | 4.4 BCA tables in moles | [Stoichiometry- Limiting Reagent (ICE Box)](https://www.youtube.com/watch?v=HQ4ZMWcGK1g) | kentchemistry.com, 28k views | Video |
 | 4.4 BCA tables in moles | [Using Visual BCA Tables to Teach Limiting Reactants](https://www.chemedx.org/blog/using-visual-bca-tables-teach-limiting-reactants) | ChemEd Xchange | Teacher article |
-| 4.5 BCA tables starting from grams | [Limiting Reactant Problems | Stoichiometry | 3.4 General Chemistry](https://www.youtube.com/watch?v=k0pd4KhxvyQ) | Chad's Prep, 50k views | Video |
+| 4.5 BCA tables starting from grams | [Limiting Reactant Problems \| Stoichiometry \| 3.4 General Chemistry](https://www.youtube.com/watch?v=k0pd4KhxvyQ) | Chad's Prep, 50k views | Video |
 | 4.5 BCA tables starting from grams | [4.4 Reaction Yields (limiting reactant and percent yield)](https://openstax.org/books/chemistry-2e/pages/4-4-reaction-yields) | OpenStax Chemistry 2e | Reading |
 | 4.6 Percent yield | [Limiting Reagent, Theoretical Yield, and Percent Yield](https://www.youtube.com/watch?v=P2TKgSiPj1U) | Ben's Chem Videos, 258k views | Video |
 | More options | [Stoichiometry: Limiting reagent (older Sal Khan lesson, not a BCA table)](https://www.youtube.com/watch?v=rESzyhPOJ7I) | Khan Academy, 1.8M views | Video |

@@ -38,8 +38,8 @@ from `sims.json` by `build.py`, so the zip names here always match the files in 
 | 3 | Activity series and solubility rules | Predicting Products, plus the printable reference sheets | Ready |
 | 4 Stoichiometry | Mole ratios; mole-to-mole, mass-to-mass, mass-to-mole | Stoichiometry Conversion Practice | Ready (basic) |
 | 4 | **Mole ratio chains with particles and liters of gas** | Nothing yet (the mole map stops at one substance) | **Gap G2** |
-| 4 | **BCA tables and limiting reactant** | Nothing yet (PhET sim for intuition only) | **Gap G1, top priority** |
-| 4 | **Percent yield** | Nothing yet | **Gap G6** |
+| 4 | BCA tables and limiting reactant | BCA Tables (in moles); BCA Tables from Grams and Percent Yield; the PhET sim first for intuition | Ready |
+| 4 | Percent yield | BCA Tables from Grams and Percent Yield | Ready |
 
 <!-- INVENTORY START -->
 ## Inventory: every package in `schoology-upload/`
@@ -98,6 +98,8 @@ from `sims.json` by `build.py`, so the zip names here always match the files in 
 | Level | Simulation | What students do | Min | Grading | Zip | Web version |
 | --- | --- | --- | --- | --- | --- | --- |
 | Core | Stoichiometry Conversion Practice | Mass-mass, mole-mole and mass-mole problems from a balanced equation (from the AP Unit 0 honors review). | est. 25 | Completion | `U4-01-stoichiometry-conversion-practice.zip` | [open](https://coachcherry1.github.io/Chemistry/to-merge/AP%20Chemistry/Unit%200%20-%20Honors%20Review/stoichiometry-conversion-practice/stoichiometry-conversion-practice.html) |
+| Core | BCA Tables: Which Reactant Runs Out? | Fill in Before, Change and After in moles beside a box of particles: the limiting reactant by moles of reaction, what is left over and how much forms. Four questions and four tables. | est. 25 | Score + completion | `U4-02-bca-tables.zip` | [open](https://coachcherry1.github.io/Chemistry/chemistry/stoichiometry/bca-tables-scorm/src/index.html) |
+| Core | BCA Tables from Grams and Percent Yield | Grams or liters of a gas at STP to moles, the BCA table, back to grams or liters, and percent yield; the mass check; find the mistake. Four graded problems. Best on a later day than BCA Tables. | est. 35 | Score + completion | `U4-03-bca-from-grams-percent-yield.zip` | [open](https://coachcherry1.github.io/Chemistry/chemistry/stoichiometry/bca-grams-yield-scorm/src/index.html) |
 
 <!-- INVENTORY END -->
 
@@ -114,20 +116,18 @@ are links only (not SCORM), so they report nothing to the gradebook; pair each w
 ## The gaps, in the order I would build them
 
 Each is a SCORM package in the house style (ungraded builds and predictions with specific feedback, graded checkpoints, runs as a web
-page, fits a Chromebook at 1366 x 520, offline). Sizes are rough: S is a few hours of work, M about a day, L two or more days.
+page, fits a Chromebook at 1366 x 520, offline). G1 (BCA tables) and G6 (percent yield) are built. Sizes are rough: S is a few hours of work, M about a day, L two or more days.
 
 | # | New package | What it does | Why | Size |
 | --- | --- | --- | --- | --- |
-| **G1** | **BCA tables: limiting reactant** (`chemistry/stoichiometry/`) | Students fill a Before / Change / After table. Part 1 in moles with a particle picture (the reactants box and products box from the balancing packages, so leftovers are visible); Part 2 from grams (convert to moles first, fill the table, answer in grams); the table checks the Change row against the coefficients and flags a negative After. Graded set of about 8 problems. | Your method, and nothing online matches it. The most important gap. | L |
-| **G2** | **Mole ratio chains** (extend the mole map to two substances) | Dimensional analysis chains that cross the ratio road between two substances: grams A to moles A to moles B to grams, particles or liters of B. Same tile-and-chain interface as Mole Conversions, so students already know it. | The existing Stoichiometry Conversion Practice has mass, mole and ratio only; no particles or liters at STP. | M |
 | **G3** | **Polyatomic ion drill** | Timed drill like the periodic table speed drill: name to formula to charge, level by level through the class list, a miss comes back a few questions later. | Students must memorize the list before the naming sims make sense; no tool teaches that. | S |
-| **G4** | **Writing equations from words** | "Solid sodium reacts with chlorine gas to form sodium chloride": build the skeleton equation from tiles (diatomic elements, charges balanced, states), then send it to the balancing workbench. | Your "writing reactions" objective; the balancing sims start from formulas. | M |
 | **G5** | **Predicting products for the other types** | Synthesis, decomposition and combustion: students build the products (metal + nonmetal gives a binary compound; a carbonate gives an oxide and CO2; a hydrocarbon gives CO2 and water), then balance. | Predicting Products only covers single and double replacement. | M |
-| **G6** | **Percent yield** (could be the last part of G1) | Theoretical yield from the BCA table, then percent yield from an actual yield; reasons a yield is below 100%. | Last topic of the unit. | S |
+| **G2** | **Mole ratio chains** (extend the mole map to two substances) | Dimensional analysis chains that cross the ratio road between two substances: grams A to moles A to moles B to grams, particles or liters of B. Same tile-and-chain interface as Mole Conversions, so students already know it. | The existing Stoichiometry Conversion Practice has mass, mole and ratio only; no particles or liters at STP. | M |
+| **G4** | **Writing equations from words** | "Solid sodium reacts with chlorine gas to form sodium chloride": build the skeleton equation from tiles (diatomic elements, charges balanced, states), then send it to the balancing workbench. | Your "writing reactions" objective; the balancing sims start from formulas. | M |
 | G7 | Unit review quizzes | A mixed review sim per unit (timed "boss level"), or just Schoology question banks. | Practice for the entrance exam. The question banks come with the exam work (see `ENTRANCE-EXAM.md`). | S each |
 
-**My suggestion:** build G1 first (with G6 inside it), then G3 and G5. G2 and G4 can wait one year if time is short, because the
-paper notes and the existing sims cover them; G1 cannot.
+**My suggestion:** build G3 next, then G5. G2 and G4 can wait one year if time is short, because the
+paper notes and the existing sims cover them.
 
 ## Other things I noticed
 

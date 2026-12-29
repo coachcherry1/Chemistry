@@ -4,7 +4,7 @@ Every SCORM package the plan uses, copied from the repository and renamed so the
 
 - `U0-` skills check (prerequisites), `U1-` to `U4-` the four units, an `S` after the unit number marks a **stretch** package (for students who finish early).
 - Upload each `.zip` to Schoology as a SCORM package, the way you did for the other units. The two `.pdf` files are handouts (the activity series and solubility rules), not SCORM.
-- Total size: about 1123 KB. Whenever a package is rebuilt in the repository, run `python3 ../build.py` to refresh this folder, then replace that item in Schoology.
+- Total size: about 1252 KB. Whenever a package is rebuilt in the repository, run `python3 ../build.py` to refresh this folder, then replace that item in Schoology.
 
 ## Upload checklist
 
@@ -64,7 +64,9 @@ Every SCORM package the plan uses, copied from the repository and renamed so the
 | Done | File | Title | Grading | Student min |
 | --- | --- | --- | --- | --- |
 | [ ] | `U4-01-stoichiometry-conversion-practice.zip` | Stoichiometry Conversion Practice | Completion | est. 25 |
+| [ ] | `U4-02-bca-tables.zip` | BCA Tables: Which Reactant Runs Out? | Score + completion | est. 25 |
+| [ ] | `U4-03-bca-from-grams-percent-yield.zip` | BCA Tables from Grams and Percent Yield | Score + completion | est. 35 |
 
 ### Still to build (not in this folder)
 
-G1 BCA tables, G2 mole ratio chains, G3 polyatomic ion drill, G4 writing equations from words, G5 predicting products for the other types, G6 percent yield. See `../SIMULATIONS.md`.
+G2 mole ratio chains, G3 polyatomic ion drill, G4 writing equations from words, G5 predicting products for the other types. See `../SIMULATIONS.md`.

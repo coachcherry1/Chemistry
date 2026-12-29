@@ -1,11 +1,9 @@
 {
  "gaps": {
-  "G1": "BCA tables: limiting reactant (new package)",
   "G2": "Mole ratio chains with particles and liters (new package)",
   "G3": "Polyatomic ion drill (new package)",
   "G4": "Writing equations from words (new package)",
-  "G5": "Predicting products for synthesis, decomposition and combustion (new package)",
-  "G6": "Percent yield (new package, or the last part of G1)"
+  "G5": "Predicting products for synthesis, decomposition and combustion (new package)"
  },
  "units": [
   {
@@ -396,7 +394,7 @@
       "chemedx_bca"
      ],
      "practice": [
-      "gap:G1"
+      "bca-tables"
      ],
      "note": "The ChemEd Xchange article is for you, not the students."
     },
@@ -409,7 +407,7 @@
       "os_4_4"
      ],
      "practice": [
-      "gap:G1"
+      "bca-yield"
      ]
     },
     {
@@ -421,7 +419,7 @@
       "os_4_4"
      ],
      "practice": [
-      "gap:G6"
+      "bca-yield"
      ]
     },
     {
@@ -504,7 +502,7 @@
    "week": 10,
    "dates": "Apr 5 to 9",
    "topics": "4.4 BCA in moles, 4.5 BCA from grams, 4.6 percent yield",
-   "do": "Videos. BCA sim (G1) and percent yield (G6) once built; paper BCA practice until then.",
+   "do": "Videos. BCA Tables (in moles), then on a later day BCA Tables from Grams and Percent Yield.",
    "milestone": "Unit 4 checkpoint"
   },
   {

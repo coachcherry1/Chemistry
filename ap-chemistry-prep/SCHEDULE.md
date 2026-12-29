@@ -24,7 +24,7 @@ Version 0.1. **Assumptions I made, please correct them:**
 | 7 | Mar 15 to 19 | 3.3 reaction types, 3.4 predicting products | Videos. Balancing and Reaction Types, Reaction Type Identification (G5 once built). | Can classify all five types |
 | 8 | Mar 22 to 26 | 3.5 activity series, 3.6 solubility rules | Videos. Predicting Products (single replacement part, then double replacement part). Print the reference sheet. | Unit 3 checkpoint |
 | 9 | Mar 29 to Apr 2 | Unit 4 Stoichiometry: 4.1 mole ratios, 4.2 mass-to-mass, 4.3 limiting reactant idea | Videos. Stoichiometry Conversion Practice. PhET Reactants, Products and Leftovers. | Can do a mass-to-mass problem |
-| 10 | Apr 5 to 9 | 4.4 BCA in moles, 4.5 BCA from grams, 4.6 percent yield | Videos. BCA sim (G1) and percent yield (G6) once built; paper BCA practice until then. | Unit 4 checkpoint |
+| 10 | Apr 5 to 9 | 4.4 BCA in moles, 4.5 BCA from grams, 4.6 percent yield | Videos. BCA Tables (in moles), then on a later day BCA Tables from Grams and Percent Yield. | Unit 4 checkpoint |
 | 11 | Apr 12 to 16 | Review and flex | Mixed review. Practice exam (untimed, answers released). Catch-up for anyone behind. | Practice exam done |
 | 12 | Apr 19 to 23 | Entrance exam | The exam (one class period). Results by Friday. | Placement decision |
 <!-- SCHEDULE END -->
@@ -36,7 +36,7 @@ Version 0.1. **Assumptions I made, please correct them:**
 | 1 Nomenclature | 3 | about 2.5 h (+ drill); 3.2 h if students do both the 30 and the 20-minute naming sims | about 40 min | about 65 min |
 | 2 Moles | 2 | about 1 h (+ skills check) | about 30 min | about 45 min |
 | 3 Reactions | 3 | about 2.5 h (+ two new sims) | about 40 min | about 90 min |
-| 4 Stoichiometry | 2 | about 1.5 h (+ BCA, yield) | about 40 min | about 80 min |
+| 4 Stoichiometry | 2 | about 1.5 h, and 15 min of PhET | about 40 min | about 70 min |
 
 Moles is light on purpose: it has the easiest pacing and gives students room to catch up on nomenclature memorization (the polyatomic ions).
 

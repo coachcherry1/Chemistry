@@ -55,9 +55,9 @@ A suggested layout so the course is quick to build. Suggested course name: **AP 
 2. **Topic 4.1: Mole ratios from a balanced equation.** video link: Stoichiometry Basic Introduction, Mole to Mole, Grams to Grams, Mole Ratio Practice Problems; reading link: 4.3 Reaction Stoichiometry; `U4-01-stoichiometry-conversion-practice.zip`
 3. **Topic 4.2: Mass-to-mass stoichiometry (and particles, liters).** video link: Stoichiometry Tutorial: Step by Step Video + review problems explained; `U4-01-stoichiometry-conversion-practice.zip`; **GAP G2** (to be built)
 4. **Topic 4.3: Limiting reactants: the idea (sandwiches first).** link link: Reactants, Products and Leftovers
-5. **Topic 4.4: BCA tables in moles.** video link: Limiting Reactant BCA; video link: Stoichiometry- Limiting Reagent (ICE Box); teacher only link: Using Visual BCA Tables to Teach Limiting Reactants; **GAP G1** (to be built)
-6. **Topic 4.5: BCA tables starting from grams.** video link: Limiting Reactant Problems | Stoichiometry | 3.4 General Chemistry; reading link: 4.4 Reaction Yields (limiting reactant and percent yield); **GAP G1** (to be built)
-7. **Topic 4.6: Percent yield.** video link: Limiting Reagent, Theoretical Yield, and Percent Yield; reading link: 4.4 Reaction Yields (limiting reactant and percent yield); **GAP G6** (to be built)
+5. **Topic 4.4: BCA tables in moles.** video link: Limiting Reactant BCA; video link: Stoichiometry- Limiting Reagent (ICE Box); teacher only link: Using Visual BCA Tables to Teach Limiting Reactants; `U4-02-bca-tables.zip`
+6. **Topic 4.5: BCA tables starting from grams.** video link: Limiting Reactant Problems | Stoichiometry | 3.4 General Chemistry; reading link: 4.4 Reaction Yields (limiting reactant and percent yield); `U4-03-bca-from-grams-percent-yield.zip`
+7. **Topic 4.6: Percent yield.** video link: Limiting Reagent, Theoretical Yield, and Percent Yield; reading link: 4.4 Reaction Yields (limiting reactant and percent yield); `U4-03-bca-from-grams-percent-yield.zip`
 8. **Topic 4.7: Mixed review and the practice entrance exam.** paper practice
 9. **Quiz: Unit 4 checkpoint.** Unit 4 checkpoint, scored; 10 to 12 questions from the unit bank.
 
@@ -71,5 +71,5 @@ A suggested layout so the course is quick to build. Suggested course name: **AP 
 ## Grading suggestions (yours to change)
 
 - Completion simulations: count as done/not done; do not put points on them.
-- Score-reporting simulations (Naming in 20 Minutes, Mole Conversions, the Reactions packages): the first-answer score goes to the gradebook (Naming gives half credit for a second try); retakes keep the best score. Consider counting them as practice only.
+- Score-reporting simulations (Naming in 20 Minutes, Mole Conversions, the Reactions packages, the two BCA Tables packages): the first-answer score goes to the gradebook (Naming gives half credit for a second try); retakes keep the best score. Consider counting them as practice only.
 - The scored items are the four unit checkpoints and the entrance exam.

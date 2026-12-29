@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Builds AP-Prep-Outline.docx (outline, schedule, simulations, resources, course map and exam in one landscape Word file).
-# Needs pandoc and python-docx. Runs build.py first so the generated pages are current.
+# Needs pandoc and python-docx. Runs build.py first so the generated pages are current
+# (all but OUTLINE.md: run python3 build.py --outline for that one).
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 python3 build.py >/dev/null

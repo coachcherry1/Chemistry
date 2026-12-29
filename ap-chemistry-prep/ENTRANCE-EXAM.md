@@ -68,8 +68,8 @@ That is 80 multiple choice and 12 short problems to write; I can draft all of th
 **Unit 3 Reactions**
 
 10. Balance and classify: C₃H₈ + O₂ → CO₂ + H₂O. *C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O; combustion*
-11. Zn + CuSO₄ → ? *ZnSO₄ + Cu; single replacement; zinc is above copper in the activity series, so it reacts*
-12. Cu + MgCl₂ → ? *No reaction: copper is below magnesium in the activity series*
+11. Zn + CuSO₄ → ? *ZnSO₄ + Cu; single replacement; zinc is before copper in the activity series, so it reacts*
+12. Cu + MgCl₂ → ? *No reaction: copper is after magnesium in the activity series*
 13. Pb(NO₃)₂(aq) + 2 KI(aq) → ? *PbI₂(s) + 2 KNO₃(aq); double replacement; lead(II) iodide is the solid (insoluble)*
 
 **Unit 4 Stoichiometry**

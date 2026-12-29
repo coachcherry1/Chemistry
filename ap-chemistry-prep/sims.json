@@ -370,5 +370,31 @@
   "src": "to-merge/AP Chemistry/Unit 0 - Honors Review/stoichiometry-conversion-practice-scorm.zip",
   "web": "to-merge/AP%20Chemistry/Unit%200%20-%20Honors%20Review/stoichiometry-conversion-practice/stoichiometry-conversion-practice.html",
   "slug": "stoichiometry-conversion-practice"
+ },
+ {
+  "key": "bca-tables",
+  "unit": 4,
+  "tier": "core",
+  "title": "BCA Tables: Which Reactant Runs Out?",
+  "what": "Fill in Before, Change and After in moles beside a box of particles: the limiting reactant by moles of reaction, what is left over and how much forms. Four questions and four tables.",
+  "min": 25,
+  "est": true,
+  "grade": "Score + completion",
+  "src": "chemistry/stoichiometry/bca-tables-scorm/dist/bca-tables-v2.zip",
+  "web": "chemistry/stoichiometry/bca-tables-scorm/src/index.html",
+  "slug": "bca-tables"
+ },
+ {
+  "key": "bca-yield",
+  "unit": 4,
+  "tier": "core",
+  "title": "BCA Tables from Grams and Percent Yield",
+  "what": "Grams or liters of a gas at STP to moles, the BCA table, back to grams or liters, and percent yield; the mass check; find the mistake. Four graded problems. Best on a later day than BCA Tables.",
+  "min": 35,
+  "est": true,
+  "grade": "Score + completion",
+  "src": "chemistry/stoichiometry/bca-grams-yield-scorm/dist/bca-grams-yield-v2.zip",
+  "web": "chemistry/stoichiometry/bca-grams-yield-scorm/src/index.html",
+  "slug": "bca-from-grams-percent-yield"
  }
 ]

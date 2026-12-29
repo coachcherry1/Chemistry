@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Builds the generated parts of the AP Chemistry prep folder from sims.json, resources.json and plan.json.
 
-    python3 build.py        (run from this folder or anywhere; needs only the Python standard library)
+    python3 build.py              (run from this folder or anywhere; needs only the Python standard library)
+    python3 build.py --outline    the same, and OUTLINE.md too
 
 It (1) copies every zip into schoology-upload/ with a numbered name, (2) writes schoology-upload/README.md and
-upload-manifest.csv, (3) writes OUTLINE.md, RESOURCES.md and SCHOOLOGY-COURSE-MAP.md, and (4) refreshes the inventory
-tables inside SIMULATIONS.md (between the INVENTORY markers). Re-run it after any zip in the repository is rebuilt.
-It stops with an error if a source zip is missing.
+upload-manifest.csv, (3) writes RESOURCES.md and SCHOOLOGY-COURSE-MAP.md, (4) refreshes the inventory tables inside
+SIMULATIONS.md (between the INVENTORY markers) and (5) writes OUTLINE-PROPOSED.md from proposal.json, a different
+schedule for the same units. Re-run it after any zip in the repository is rebuilt. It stops with an error if a source
+zip is missing. OUTLINE.md changes only when it is asked for, so a rebuild never edits the outline people are reading.
 """
 import csv, hashlib, json, os, shutil, sys
 
@@ -89,14 +91,14 @@ for u, title in [(0, "Skills check"), (1, "Unit 1: Nomenclature"), (2, "Unit 2: 
             lines.append("| [ ] | `%s` | %s | Handout | |" % (name, desc))
     lines.append("")
 lines += ["### Still to build (not in this folder)", "",
-          "G1 BCA tables, G2 mole ratio chains, G3 polyatomic ion drill, G4 writing equations from words, G5 predicting products for the other types, "
-          "G6 percent yield. See `../SIMULATIONS.md`.", ""]
+          "G2 mole ratio chains, G3 polyatomic ion drill, G4 writing equations from words, G5 predicting products for the other types. "
+          "See `../SIMULATIONS.md`.", ""]
 open(os.path.join(UP, "README.md"), "w").write("\n".join(lines))
 
 
 # ---------------------------------------------------------------- helpers for the plan documents
 def link(r):
-    return "[%s](%s)" % (r["title"], r["url"])
+    return "[%s](%s)" % (r["title"].replace("|", "\\|"), r["url"])   # a bare | would end the table cell
 
 
 def learn_cell(keys):
@@ -108,7 +110,7 @@ def learn_cell(keys):
     return "<br>".join(out) if out else "(none picked)"
 
 
-def practice_cell(keys):
+def practice_cell(keys, when=None):
     out = []
     for k in keys:
         if k.startswith("gap:"):
@@ -116,7 +118,8 @@ def practice_cell(keys):
             out.append("**GAP %s:** %s" % (g, plan["gaps"][g]))
         elif k in bykey:
             s = bykey[k]
-            out.append("%s%s (`%s`)" % ("(stretch) " if s["tier"] == "stretch" else ("(skills) " if s["tier"] == "skills" else ""), s["title"], s["file"]))
+            tag = "(stretch) " if s["tier"] == "stretch" else "(skills) " if s["tier"] == "skills" else (when or {}).get(k, "")
+            out.append("%s%s (`%s`)" % (tag, s["title"], s["file"]))
         elif k in res:
             out.append("%s (link, not SCORM)" % link(res[k]))
         else:
@@ -128,31 +131,82 @@ def unit_minutes(n):
     return sum(s["min"] for s in sims if s["unit"] == n and s["tier"] == "core")
 
 
-# ---------------------------------------------------------------- 2. OUTLINE.md
+# ---------------------------------------------------------------- 2. OUTLINE.md, and OUTLINE-PROPOSED.md
+def unit_section(u, when=None):
+    """one unit: big idea, targets, the topic table and the checkpoint. when: sim key -> a tag for its practice line"""
+    U = ["---", "", "## Unit %d: %s (%s)" % (u["n"], u["title"], u["weeks"]), "", "**Big idea.** " + u["big"], "", "**Students can:**", ""]
+    U += ["- " + t for t in u["targets"]] + [""]
+    U += ["| # | Topic | Level | Learn | Practice |", "| --- | --- | --- | --- | --- |"]
+    for t in u["topics"]:
+        note = (" <br>*" + t["note"] + "*") if t.get("note") else ""
+        U.append("| %s | %s%s | %s | %s | %s |" % (t["id"], t["title"], note, TIER[t["tier"]], learn_cell(t["learn"]), practice_cell(t["practice"], when)))
+    return U + ["", "**Unit checkpoint.** " + u["checkpoint"], ""]
+
+
+HOW_TO_READ = ("How to read the tables: **Learn** is what students watch or read first (the first link is my first pick, the others are alternatives; "
+               "preview a video before assigning it). **Practice** is the simulation, with its file name in `schoology-upload/`.")
 L = ["# AP Chemistry Prep for Rising Sophomores: the outline", "",
      "Version 0.1, a base outline for review. Four units, about 2.5 months (early February to the entrance exam in the second half of April), "
      "mostly self-paced. Each unit has a **core** path every student does and **stretch** items for students who finish early. "
      "The week-by-week pacing is in `SCHEDULE.md`; the exam is in `ENTRANCE-EXAM.md`.", "",
      "| Unit | Weeks | Core sim time | New sims still needed |", "| --- | --- | --- | --- |"]
-need = {1: "G3", 2: "none", 3: "G4, G5", 4: "G1, G2, G6"}
+need = {1: "G3", 2: "none", 3: "G4, G5", 4: "G2"}
 for u in plan["units"]:
     L.append("| %d. %s | %s | about %d min | %s |" % (u["n"], u["title"], u["weeks"], unit_minutes(u["n"]), need[u["n"]]))
 L += ["", "Sim time is only the simulations (some times are estimates, see `SIMULATIONS.md`). Add the videos (about 30 to 40 minutes a unit) "
       "and paper practice. Core items marked **GAP** need a simulation that does not exist yet; until it is built, use paper practice or the "
       "free PhET links in `SIMULATIONS.md`.", "",
-      "How to read the tables: **Learn** is what students watch or read first (the first link is my first pick, the others are alternatives; "
-      "preview a video before assigning it). **Practice** is the simulation, with its file name in `schoology-upload/`.", ""]
+      HOW_TO_READ, ""]
 for u in plan["units"]:
-    L += ["---", "", "## Unit %d: %s (%s)" % (u["n"], u["title"], u["weeks"]), "", "**Big idea.** " + u["big"], "", "**Students can:**", ""]
-    L += ["- " + t for t in u["targets"]] + [""]
-    if u["n"] == 2:
-        pass
-    L += ["| # | Topic | Level | Learn | Practice |", "| --- | --- | --- | --- | --- |"]
-    for t in u["topics"]:
-        note = (" <br>*" + t["note"] + "*") if t.get("note") else ""
-        L.append("| %s | %s%s | %s | %s | %s |" % (t["id"], t["title"], note, TIER[t["tier"]], learn_cell(t["learn"]), practice_cell(t["practice"])))
-    L += ["", "**Unit checkpoint.** " + u["checkpoint"], ""]
-open(os.path.join(HERE, "OUTLINE.md"), "w").write("\n".join(L))
+    L += unit_section(u)
+if "--outline" in sys.argv:
+    open(os.path.join(HERE, "OUTLINE.md"), "w").write("\n".join(L))
+
+# the proposed schedule: proposal.json holds only what differs from plan.json. Minutes are added up here, never typed
+prop = json.load(open(os.path.join(HERE, "proposal.json")))
+now = {u["n"]: u for u in plan["units"]}
+units = json.loads(json.dumps(plan["units"]))
+for u in units:
+    u["weeks"] = prop["weeks"][str(u["n"])]
+    for t_ in u["topics"]:
+        t_.update(prop["topics"].get(t_["id"], {}))
+
+
+def part(x):
+    """a sim in a week: its key, or [key, minutes, which part]"""
+    k, m, what = (x, bykey[x]["min"], "") if isinstance(x, str) else x
+    return k, m, "%s%s (%d min)" % (bykey[k]["title"], ", " + what if what else "", m)
+
+
+when, given, core_min = {}, {}, {u["n"]: 0 for u in units}
+for w in prop["schedule"]:
+    for x in w.get("core", []):
+        k, m, _ = part(x)
+        given[k] = given.get(k, 0) + m
+        core_min[bykey[k]["unit"]] += m
+    for x in w.get("review", []):
+        k, m, _ = part(x)
+        given[k] = given.get(k, 0) + m
+        when[k] = "(review, week %d) " % w["week"]
+for s in sims:
+    if s["tier"] == "core" and given.get(s["key"]) != s["min"]:
+        sys.exit("proposal.json: %s is %s of its %d minutes" % (s["key"], given.get(s["key"]), s["min"]))
+Q = ["# AP Chemistry Prep for Rising Sophomores: proposed outline", "",
+     "**A proposal, for discussion.** The current plan is `OUTLINE.md` with `SCHEDULE.md`. The units, topics, videos and simulations here are the same; the number of weeks for each unit is different.", "",
+     "## What changes", "", "| Unit | Now | Proposed | Core sims |", "| --- | --- | --- | --- |"]
+for u in units:
+    Q.append("| %d. %s | %s | **%s** | about %d min%s |" % (u["n"], u["title"], now[u["n"]]["weeks"], u["weeks"], core_min[u["n"]], prop["extra"].get(str(u["n"]), "")))
+Q += [""] + ["- " + x for x in prop["points"]] + ["", "## Week by week", "",
+      "| Week | Dates (2027) | Topics | Students do | Sims | Milestone |", "| --- | --- | --- | --- | --- | --- |"]
+for w in prop["schedule"]:
+    C_, R_ = [part(x) for x in w.get("core", [])], [part(x) for x in w.get("review", [])]
+    do = ([w["first"]] if w.get("first") else []) + [c[2] for c in C_] + (["**Review:** " + "; ".join(r[2] for r in R_)] if R_ else []) + ([w["also"]] if w.get("also") else [])
+    m = sum(x[1] for x in C_ + R_)
+    Q.append("| %d | %s | %s | %s | %s | %s |" % (w["week"], w["dates"], w["topics"], "<br>".join(do), "%d min" % m if m else "", w["milestone"]))
+Q += ["", "The minutes are for the simulations only, and some are estimates. Videos add about 10 to 20 minutes a week. **Review** is a simulation from an earlier unit, there to bring its topic back.", "", HOW_TO_READ, ""]
+for u in units:
+    Q += unit_section(u, when)
+open(os.path.join(HERE, "OUTLINE-PROPOSED.md"), "w").write("\n".join(Q))
 
 # ---------------------------------------------------------------- 3. RESOURCES.md
 R = ["# Videos, reading and simulations to link", "",
@@ -164,7 +218,7 @@ R = ["# Videos, reading and simulations to link", "",
      "- **Naming conventions differ.** Online videos often use Roman numerals for different metals than your class does (you count Sn and Pb as "
      "transition metals; Ag and Zn never take one), and some teach a polyatomic ion list that is longer than yours. Say so on the Schoology page.",
      "- **No online video matches your BCA tables exactly, and few BCA videos have 25,000 views.** Only one true BCA video clears the bar (Swartz Creek); "
-     "the others are ICE-box or general limiting-reactant videos with the same idea. Check the notation against yours. This is the strongest reason to build G1.",
+     "the others are ICE-box or general limiting-reactant videos with the same idea. Check the notation against yours. The two BCA Tables simulations teach it your way.",
      "- **Gaps in this list:** no video yet for ion charges from the periodic table (1.1), and nothing for predicting synthesis, decomposition "
      "or combustion products (3.4). I would rather ask you for your favourites than guess.", ""]
 for u in plan["units"]:
@@ -220,7 +274,7 @@ C += ["## 05 Entrance Exam", "",
       "4. **Assessment: Entrance exam** (week 12). Blueprint in `ENTRANCE-EXAM.md`.", "",
       "## Grading suggestions (yours to change)", "",
       "- Completion simulations: count as done/not done; do not put points on them.",
-      "- Score-reporting simulations (Naming in 20 Minutes, Mole Conversions, the Reactions packages): the first-answer score goes to the gradebook (Naming gives half credit for a second try); retakes keep the best score. "
+      "- Score-reporting simulations (Naming in 20 Minutes, Mole Conversions, the Reactions packages, the two BCA Tables packages): the first-answer score goes to the gradebook (Naming gives half credit for a second try); retakes keep the best score. "
       "Consider counting them as practice only.",
       "- The scored items are the four unit checkpoints and the entrance exam.", ""]
 open(os.path.join(HERE, "SCHOOLOGY-COURSE-MAP.md"), "w").write("\n".join(C))
