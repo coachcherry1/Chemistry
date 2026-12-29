@@ -3,7 +3,8 @@
 Base plan, version 0.1. Everything in the inventory tables below already exists in this repository. The inventory is generated
 from `sims.json` by `build.py`, so the zip names here always match the files in `schoology-upload/`.
 
-- **Core** = every student does it. **Skills check** = prerequisites, assign only to students who need them. **Stretch** =
+- **Core** = every student does it. **Skills check** = prerequisites, assign only to students who need them. **Extra practice** =
+  another sim on a core topic, for students who need more. **Stretch** =
   extra for students who finish early; nobody is held back by it, and the entrance exam does not need it.
 - **Minutes** are student time. "est." means I estimated it from the package (the README does not give a time); please correct
   these after you or a student run each one.
@@ -18,13 +19,13 @@ from `sims.json` by `build.py`, so the zip names here always match the files in 
 | --- | --- | --- | --- |
 | 1 Nomenclature | Ion charges from the periodic table | Ion Formation Practice | Ready |
 | 1 | Writing formulas by balancing charge | Ion Charge and Compound Ratio; Binary Ionic Compound Builder | Ready |
-| 1 | Naming binary ionic compounds | Binary Ionic Compound Builder; Naming Ionic Compounds (Level 1) | Ready |
-| 1 | Transition metals (Roman numerals; Sn and Pb as the class teaches them) | Transition Metal Compound Builder; Naming Ionic Compounds | Ready |
+| 1 | Naming binary ionic compounds | Binary Ionic Compound Builder; Naming in 20 Minutes, Part 1; extra: Naming Ionic Compounds (Level 1) | Ready |
+| 1 | Transition metals (Roman numerals; Sn and Pb as the class teaches them) | Transition Metal Compound Builder; Naming in 20 Minutes, Part 1; extra: Naming Ionic Compounds | Ready |
 | 1 | Polyatomic ions: memorizing the class list | Polyatomic Ions in Three Days | Ready |
-| 1 | Ionic compounds with polyatomic ions | Naming Ionic Compounds (Levels 2 and 3) | Ready |
-| 1 | Covalent compounds (prefixes) and deciding ionic vs covalent | Ionic or Covalent?; Naming in 20 Minutes, Part 1 | Ready |
-| 1 | Acids (binary and oxyacids) | Acids, Ionic and Covalent; Naming in 20 Minutes, Part 2 | Ready |
-| 1 | Mixed naming of all four kinds | Acids, Ionic and Covalent (Levels 2 and 3); Naming in 20 Minutes, Part 2 | Ready |
+| 1 | Ionic compounds with polyatomic ions | Naming in 20 Minutes, Part 1; extra: Naming Ionic Compounds (Levels 2 and 3) | Ready |
+| 1 | Covalent compounds (prefixes) and deciding ionic vs covalent | Naming in 20 Minutes, Part 1; extra: Ionic or Covalent? | Ready |
+| 1 | Acids (binary and oxyacids) | Naming in 20 Minutes, Part 2; extra: Acids, Ionic and Covalent | Ready |
+| 1 | Mixed naming of all four kinds | Naming in 20 Minutes, Part 2; extra: Acids, Ionic and Covalent (Levels 2 and 3) | Ready |
 | 2 Moles | Dimensional analysis, significant figures | DimAnalysis and sig fig sims (skills check) | Ready |
 | 2 | Molar mass of elements and compounds | Molar Mass of Compounds; typed molar masses inside Mole Conversions | Ready |
 | 2 | Particles and Avogadro's number | Single-element Mole Conversions; Mole Conversions | Ready |
@@ -61,12 +62,12 @@ from `sims.json` by `build.py`, so the zip names here always match the files in 
 | Core | Ion Charge and Compound Ratio Practice | Set each ion's charge, then the whole-number ratio for a neutral compound, with a live formula (for example Ga2Se3). | 10 | Completion | `U1-02-ion-charge-compound-ratio-practice.zip` | [open](https://coachcherry1.github.io/Chemistry/to-merge/Honors%20Chemistry/Electrons/ion-charge-compound-ratio-practice/ion-charge-compound-ratio-practice.html) |
 | Core | Binary Ionic Compound Builder | From a name, click the metal and nonmetal on the periodic table, set charges and counts, and write the formula. | 20 | Completion | `U1-03-binary-ionic-compound-builder.zip` | [open](https://coachcherry1.github.io/Chemistry/to-merge/Honors%20Chemistry/Bonding/Binary-Ionic-Compound-Builder/Binary-Ionic-Compound-Builder.html) |
 | Core | Transition Metal Compound Builder | The same builder for metals that need a Roman numeral (iron, copper, lead, manganese); counters the idea that every ionic compound needs one. | 20 | Completion | `U1-04-transition-metal-compound-builder.zip` | [open](https://coachcherry1.github.io/Chemistry/to-merge/Honors%20Chemistry/Bonding/Transition-Metal-Compound-Builder/Transition-Metal-Compound-Builder.html) |
-| Core | Naming Ionic Compounds | Names and formulas, with and without transition metals and with polyatomic ions; three levels from guided to typed. | est. 30 | Completion | `U1-05-ionic-naming.zip` | [open](https://coachcherry1.github.io/Chemistry/chemistry/nomenclature/ionic-naming-scorm/src/index.html) |
-| Core | Ionic or Covalent? | Choose the naming rules (ionic, ionic with a Roman numeral, or covalent with prefixes), then name and write formulas. | est. 30 | Completion | `U1-06-ionic-or-covalent.zip` | [open](https://coachcherry1.github.io/Chemistry/chemistry/nomenclature/ionic-covalent-scorm/src/index.html) |
-| Core | Acids, Ionic and Covalent | Binary acids and oxyacids (hydro-/-ic/-ous), then all four kinds of compound mixed together. | est. 30 | Completion | `U1-07-acids.zip` | [open](https://coachcherry1.github.io/Chemistry/chemistry/nomenclature/acids-scorm/src/index.html) |
+| Extra practice | Naming Ionic Compounds | Names and formulas, with and without transition metals and with polyatomic ions; three levels from guided to typed. | est. 30 | Completion | `U1-05-ionic-naming.zip` | [open](https://coachcherry1.github.io/Chemistry/chemistry/nomenclature/ionic-naming-scorm/src/index.html) |
+| Extra practice | Ionic or Covalent? | Choose the naming rules (ionic, ionic with a Roman numeral, or covalent with prefixes), then name and write formulas. | est. 30 | Completion | `U1-06-ionic-or-covalent.zip` | [open](https://coachcherry1.github.io/Chemistry/chemistry/nomenclature/ionic-covalent-scorm/src/index.html) |
+| Extra practice | Acids, Ionic and Covalent | Binary acids and oxyacids (hydro-/-ic/-ous), then all four kinds of compound mixed together. | est. 30 | Completion | `U1-07-acids.zip` | [open](https://coachcherry1.github.io/Chemistry/chemistry/nomenclature/acids-scorm/src/index.html) |
 | Core | Naming in 20 Minutes, Part 1: Ionic or Covalent? | Teaches each rule as it is needed (main group charges read from the periodic table), then mixed names and formulas: ionic, Roman numerals and covalent; find the mistake; a four-question exit check. | est. 20 | Score + completion | `U1-08-naming-20-min-part-1.zip` | [open](https://coachcherry1.github.io/Chemistry/ap-chemistry-prep/naming-prep-scorm/src/index.html) |
 | Core | Naming in 20 Minutes, Part 2: Acids | A warm-up from Part 1, binary acids and oxyacids taught by worked example, then all four kinds of compound mixed; find the mistake; a four-question exit check. | est. 20 | Score + completion | `U1-09-naming-20-min-part-2.zip` | [open](https://coachcherry1.github.io/Chemistry/ap-chemistry-prep/naming-prep-scorm/src/part-2.html) |
-| Core | Polyatomic Ions in Three Days | The class's 20 polyatomic ions by heart: learn (18 min), pull them back another day (8 min), then 20 typed graded questions (7 min). Start it before Naming Ionic Compounds. | est. 33 | Score + completion | `U1-10-polyatomic-ions.zip` | [open](https://coachcherry1.github.io/Chemistry/chemistry/nomenclature/polyatomic-ions-scorm/src/index.html) |
+| Core | Polyatomic Ions in Three Days | The class's 20 polyatomic ions by heart: learn (18 min), pull them back another day (8 min), then 20 typed graded questions (7 min). Start it before Naming in 20 Minutes. | est. 33 | Score + completion | `U1-10-polyatomic-ions.zip` | [open](https://coachcherry1.github.io/Chemistry/chemistry/nomenclature/polyatomic-ions-scorm/src/index.html) |
 | Stretch | Chemical Bonding Type Prediction | Predict ionic, covalent or metallic bonding from position on the periodic table and electronegativity. | est. 15 | Completion | `U1-S01-chemical-bonding-prediction.zip` | [open](https://coachcherry1.github.io/Chemistry/to-merge/Honors%20Chemistry/Bonding/chemical-bonding-prediction/chemical-bonding-prediction.html) |
 
 ### Unit 2: Moles

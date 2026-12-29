@@ -3,7 +3,7 @@
    simulation in the plan at Chromebook size, mark it Works or Needs fix, add a note, copy or download the report).
    The data is APREP, written by ap-chemistry-prep/build.py. Test notes are kept in this browser only (localStorage). */
 const AP=(()=>{
-const KEY='chem-ap-prep-tests-v1',TIER={core:'Core',skills:'Skills check',stretch:'Stretch'};
+const KEY='chem-ap-prep-tests-v1',TIER={core:'Core',skills:'Skills check',extra:'Extra practice',stretch:'Stretch'};
 let tests={},view='outline',showStretch=true;
 try{tests=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(tests))}catch(e){}};
@@ -22,7 +22,7 @@ function practice(keys){
 /* ---------- the three views ---------- */
 function outline(){
   const core=APREP.units.reduce((n,u)=>n+u.topics.filter(t=>t.tier!=='stretch').length,0);
-  let h=`<p class="apnote">Version 0.1, a base outline for review. Four units, about 12 weeks. <b>Core</b> is for every student; <b>stretch</b> rows (hatched) are for students who finish early.
+  let h=`<p class="apnote">Version 0.1, a base outline for review. Four units, about 12 weeks. <b>Core</b> is for every student; <b>extra practice</b> is for students who need more on a topic; <b>stretch</b> rows (hatched) are for students who finish early.
     Red <span class="chip2 gap">Not built yet</span> tags mark simulations still to be built. Links open in a new tab.</p>`;
   for(const u of APREP.units){
     const topics=u.topics.filter(t=>showStretch||t.tier!=='stretch');
@@ -60,7 +60,7 @@ function testview(){
   let h=`<p class="apnote noprint"><b>Preview</b> opens a simulation inside this page at Chromebook size (1366 x 650 or 1366 x 520, the size students will have). Preview and open run the simulation
     as a plain web page, so nothing is sent to a gradebook. Mark each one <b>Works</b> or <b>Needs fixing</b>, add a note, then <b>Copy report</b> and send it to me.</p>`+summary();
   for(const [u,name] of groups){const items=APREP.sims.filter(s=>s.unit===u);if(!items.length)continue;
-    h+=`<div class="apgroup">${name}</div>`+['core','skills','stretch'].flatMap(t=>items.filter(s=>s.tier===t)).map(testRow).join('')}
+    h+=`<div class="apgroup">${name}</div>`+['core','skills','extra','stretch'].flatMap(t=>items.filter(s=>s.tier===t)).map(testRow).join('')}
   return h}
 function paint(){
   $('#apbody').innerHTML=`<div class="apin">${view==='outline'?`<div class="noprint" style="margin:0 0 12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">

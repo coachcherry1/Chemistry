@@ -98,7 +98,7 @@
  {
   "key": "ionic-naming",
   "unit": 1,
-  "tier": "core",
+  "tier": "extra",
   "title": "Naming Ionic Compounds",
   "what": "Names and formulas, with and without transition metals and with polyatomic ions; three levels from guided to typed.",
   "min": 30,
@@ -111,7 +111,7 @@
  {
   "key": "ionic-covalent",
   "unit": 1,
-  "tier": "core",
+  "tier": "extra",
   "title": "Ionic or Covalent?",
   "what": "Choose the naming rules (ionic, ionic with a Roman numeral, or covalent with prefixes), then name and write formulas.",
   "min": 30,
@@ -124,7 +124,7 @@
  {
   "key": "acids",
   "unit": 1,
-  "tier": "core",
+  "tier": "extra",
   "title": "Acids, Ionic and Covalent",
   "what": "Binary acids and oxyacids (hydro-/-ic/-ous), then all four kinds of compound mixed together.",
   "min": 30,
@@ -165,7 +165,7 @@
   "unit": 1,
   "tier": "core",
   "title": "Polyatomic Ions in Three Days",
-  "what": "The class's 20 polyatomic ions by heart: learn (18 min), pull them back another day (8 min), then 20 typed graded questions (7 min). Start it before Naming Ionic Compounds.",
+  "what": "The class's 20 polyatomic ions by heart: learn (18 min), pull them back another day (8 min), then 20 typed graded questions (7 min). Start it before Naming in 20 Minutes.",
   "min": 33,
   "est": true,
   "grade": "Score + completion",

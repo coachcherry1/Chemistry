@@ -1,7 +1,7 @@
 # The entrance exam
 
-Version 0.1. A blueprint and sample questions so you can react to something concrete. **Nothing here is decided**; the places where I need your
-decision are marked **Decision**.
+Version 0.1. A blueprint and sample questions. **Decided (December 29, 2026):** students get the polyatomic ion list; 70% or above places a student; no retakes; the week of April 19,
+2027, tentatively. The rest is a proposal.
 
 ## Blueprint
 
@@ -24,18 +24,16 @@ One class period (about 55 minutes), 40 points, the four units weighted equally 
 - A periodic table with atomic masses to the tenths place (the class values).
 - The activity series and solubility rules, **assessment version** (tables without the rules for using them): `schoology-upload/U3-ref-Activity_Series_and_Solubility_Rules_Assessment.pdf`.
 - Calculator.
-- **Decision:** the polyatomic ion list. The sheets above follow your rule that students memorize the rules for using the tables; I assumed they also memorize the polyatomic ions. Say if the list should be provided.
+- The class's polyatomic ion list: the 20 ions, each with its name, formula and charge. The unit checkpoints and the practice exam should come with the same list. *One-page sheet, to make.*
 
-## Scoring and placement (options)
+With the list on the desk, no question asks only for an ion's name or formula. The ions appear inside compounds, acids and equations.
 
-| Option | How it works |
-| --- | --- |
-| A. One cut score | 70% (28 of 40) places a student in AP Chemistry. Simple and clear. |
-| B. Cut score plus a floor | 70% overall and at least 50% in each unit, so one very weak unit shows up. |
-| C. Bands | 80% or more: placed. 65 to 79%: conversation with you, maybe a retake or a summer review packet. Under 65%: not placed this year, with a plan. |
+## Scoring and placement
 
-**Decision:** which option, what the cut is, whether a retake is allowed and when, and whether finishing the core simulations is also required.
-I would set the cut after the practice exam shows how the group does.
+- **70% or above (28 of 40 points) places a student in AP Chemistry.**
+- **No retakes.** The practice exam in week 11 has the same format, so students see where they stand before the exam counts.
+- A student who is absent needs a second version of the exam. The item bank below reserves 8 multiple-choice items a unit for the exam; two versions with no shared items need 12.
+- Still open: whether finishing the core simulations is also required.
 
 ## Item bank (for Schoology)
 

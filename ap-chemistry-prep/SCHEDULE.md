@@ -1,6 +1,6 @@
 # Schedule and pacing
 
-Version 0.1. **Assumptions I made, please correct them:**
+Version 0.1. **The dates are tentative** (the teacher, December 29, 2026: start with these). The other points are my assumptions; please correct them.
 
 - The program starts **Monday, February 1, 2027** and the entrance exam is in **week 12, April 19 to 23**. That is 11 weeks of teaching plus
   an exam week, close to your 2.5 months. If you want the exam in mid-April, merge weeks 11 and 12 and drop the flex time.
@@ -16,8 +16,8 @@ Version 0.1. **Assumptions I made, please correct them:**
 | Week | Dates (2027) | Unit and topics | Students do (core) | Milestone |
 | --- | --- | --- | --- | --- |
 | 1 | Feb 1 to 5 | Unit 1 Nomenclature: 1.1 ions and charges, 1.2 binary ionic | Welcome page and pacing checklist. Videos 1.1 and 1.2. Ion Formation, Ion Charge and Compound Ratio, Binary Ionic Compound Builder. (Optional warm-up: Periodic Table Speed Drill.) | Can write the name and formula of a binary ionic compound |
-| 2 | Feb 8 to 12 | 1.3 transition metals, 1.4 polyatomic ions | Videos. Transition Metal Compound Builder, Naming Ionic Compounds (Levels 1 and 2). Polyatomic Ions in Three Days, a little on three separate days. | Polyatomic ion quiz (Friday; Day 3 of the sim) |
-| 3 | Feb 15 to 19 | 1.5 covalent, 1.6 ionic or covalent, 1.7 acids, 1.8 mixed | Videos. Ionic or Covalent?, Acids (all three levels). Short diagnostic to find who needs the Unit 2 skills check. | Unit 1 checkpoint |
+| 2 | Feb 8 to 12 | 1.3 transition metals, 1.4 polyatomic ions | Videos. Transition Metal Compound Builder. Polyatomic Ions in Three Days, a little on three separate days. | Polyatomic ion quiz (Friday; Day 3 of the sim) |
+| 3 | Feb 15 to 19 | 1.5 covalent, 1.6 ionic or covalent, 1.7 acids, 1.8 mixed | Videos. Naming in 20 Minutes, Part 1, then Part 2 on a later day. Short diagnostic to find who needs the Unit 2 skills check. | Unit 1 checkpoint |
 | 4 | Feb 22 to 26 | Unit 2 Moles: 2.0 skills check (as needed), 2.1 molar mass, 2.2 the mole, 2.3 grams, moles and particles | Videos. Molar Mass of Compounds, single-element Mole Conversions; Dimensional Analysis and sig fig sims for students who need them. | Can find the molar mass of any class compound |
 | 5 | Mar 1 to 5 | 2.4 liters at STP, 2.5 the mole map | Videos. Mole Conversions (the whole package, 12 mixed problems). | Unit 2 checkpoint |
 | 6 | Mar 8 to 12 | Unit 3 Reactions: 3.1 writing equations, 3.2 balancing | Videos. Balancing with Particle Diagrams, Equation Balancing Practice (G4 once built). | Can balance a 3 to 4 substance equation |
@@ -33,7 +33,7 @@ Version 0.1. **Assumptions I made, please correct them:**
 
 | Unit | Weeks | Core sim time | Videos | Per week |
 | --- | --- | --- | --- | --- |
-| 1 Nomenclature | 3 | about 3 h; 3.7 h if students do both the 30 and the 20-minute naming sims | about 40 min | about 75 min |
+| 1 Nomenclature | 3 | about 2.2 h; the three 30-minute naming sims are extra practice | about 40 min | about 60 min |
 | 2 Moles | 2 | about 1 h (+ skills check) | about 30 min | about 45 min |
 | 3 Reactions | 3 | about 2.5 h (+ two new sims) | about 40 min | about 90 min |
 | 4 Stoichiometry | 2 | about 1.5 h, and 15 min of PhET | about 40 min | about 70 min |

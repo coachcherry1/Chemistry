@@ -955,8 +955,9 @@ not the full page.
 - **The one package that lives here:** `naming-prep-scorm/` (zips v3, SCHEMA 2), "Naming in 20 Minutes": Part 1 ionic, Roman numerals and covalent; Part 2 acids, then all four
   mixed. One source, two zips (`part.js` says which part; on the web `src/part-2.html` opens Part 2). Made for students who have not watched the videos, so each rule is taught by a
   worked example at first use. Teacher's decisions: main group charges are never listed or stated, they are read from the group on the periodic table; it sends a score (full credit
-  first time, half after a retry, none if the answer is shown); no typing; Sn and Pb take a Roman numeral, Ag and Zn never do; no Hg 1+; no (aq). Whether it replaces the 30-minute
-  honors sims in Unit 1 is question 8 in the folder's README.
+  first time, half after a retry, none if the answer is shown); no typing; Sn and Pb take a Roman numeral, Ag and Zn never do; no Hg 1+; no (aq). It is what Unit 1 assigns; the three
+  30-minute honors naming sims are **extra practice** (tier `extra` in `sims.json`; the teacher, 29 Dec 2026).
+- **Entrance exam, decided (29 Dec 2026):** the polyatomic ion list is provided, 70% or above places a student, no retakes; February 1 start and the week of April 19, tentative.
 - **Gaps (simulations not built yet):** G5 predicting synthesis, decomposition and combustion products (next), G2 mole ratio chains, G4 writing equations from words
   (G1 BCA tables, G3 polyatomic ion drill and G6 percent yield are built). The packages' zips are never edited here, only copied.
 - Videos were checked by reading their titles and channels back from YouTube, not watched; the README of the folder lists the decisions waiting on the teacher.

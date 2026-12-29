@@ -21,25 +21,30 @@ the 2.5 months allow. **This is a base outline (version 0.1) for you to react to
 
 | Weeks | Unit | Core simulations ready now | Still to build |
 | --- | --- | --- | --- |
-| 1 to 3 | 1. Nomenclature (ionic, transition metals, polyatomic, covalent, acids) | 10 | none |
+| 1 to 3 | 1. Nomenclature (ionic, transition metals, polyatomic, covalent, acids) | 7, and 3 for extra practice | none |
 | 4 to 5 | 2. Moles (grams, particles, liters at STP) | 3 | none |
 | 6 to 8 | 3. Reactions (writing, balancing, types, predicting, activity series, solubility) | 5 | Writing equations from words (G4); predicting synthesis, decomposition and combustion (G5) |
 | 9 to 10 | 4. Stoichiometry (mole ratios, **BCA tables**, percent yield) | 3 | Mole ratio chains (G2) |
 | 11 | Review and the practice exam | | |
 | 12 | **Entrance exam** | | |
 
+## Decided (December 29, 2026)
+
+- **Dates, tentative:** start Monday, February 1, 2027; entrance exam the week of April 19.
+- **Entrance exam:** students get the polyatomic ion list. 70% or above places a student. No retakes.
+- **Naming:** students do the 20-minute versions (`naming-prep-scorm/`, Parts 1 and 2). The three 30-minute sims (Naming Ionic Compounds, Ionic or Covalent?, Acids) are extra practice.
+
 ## What I need from you
 
 These decide what I do next. Short answers are fine.
 
-1. **Dates and time.** Is Monday, February 1 the start, and is the exam week of April 19 right? About how much independent time a week should I plan for (I assumed 60 to 90 minutes)?
+1. **Time.** About how much independent time a week should I plan for (I assumed 60 to 90 minutes)?
 2. **Stretch or out?** I put net ionic equations, empirical and molecular formulas, hydrates, molarity and the two virtual labs in as **stretch only**, and left redox and solutions out. Right?
-3. **Which new sim next.** The BCA tables, percent yield and polyatomic ion packages are built. I recommend predicting the other reaction types (G5) next.
-4. **The exam.** Cut score and placement option (A, B or C in `ENTRANCE-EXAM.md`), retake rule, and whether the polyatomic ion list is provided.
+3. **Which new sim next.** I recommend predicting the other reaction types (G5).
+4. **Core simulations.** Must a student finish them to take the entrance exam?
 5. **Notes and paper practice.** Which of your existing packets and problem sets go with which topic? I have not linked any (they are in your School_Stuff repository, not this one).
 6. **Times.** Several simulation times are my estimates; tell me the real ones after you run them and I will fix the plan.
 7. **Unit gates.** Should a student have to finish a unit before the next opens, or is it open all along (see `SCHEDULE.md`)?
-8. **Naming: long or short versions?** Unit 1 now has both the 30-minute honors sims (Ionic or Covalent?, Acids) and the 20-minute versions made for this course (`naming-prep-scorm/`, Parts 1 and 2). They cover the same topics. I recommend assigning the 20-minute pair and keeping the long ones for students who need more practice; that would bring Unit 1 from about 190 to about 130 minutes. Nothing is removed until you say so, and the week 3 schedule still lists the long ones.
 
 ## How the folder is built
 
