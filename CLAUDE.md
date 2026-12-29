@@ -947,7 +947,8 @@ not the full page.
   `upload-manifest.csv` and `schoology-upload/`. Hand-written: `README.md`, `SCHEDULE.md`, `ENTRANCE-EXAM.md` and the gap text in `SIMULATIONS.md`.
   `make-docx.sh` (pandoc) builds `AP-Prep-Outline.docx`. `build.py` also writes `apprep-data.json` (units, schedule, resources, sims), which `tools/build_index.py` inlines into the root index as the **AP Prep** tab (`tools/apprep.js`, `tools/apprep.css`): Outline, Schedule, and Test simulations (preview at Chromebook size, mark Works or Needs fixing, notes kept in the browser, copy or download a report). **After any change to the prep folder run `build.py`, then `python3 tools/build_index.py`.** **After rebuilding any zip used there, run `python3 ap-chemistry-prep/build.py`** so `schoology-upload/` holds the newest one.
 - **`OUTLINE.md` is written only by `build.py --outline`** (a rebuild must not change the outline people are reading; it and `AP-Prep-Outline.docx` still list the two BCA packages and the polyatomic ion drill as not built, as of 29 Dec 2026).
-  **`OUTLINE-PROPOSED.md`** (from `proposal.json`, only what differs from `plan.json`) is the teacher's proposed schedule, naming 2 weeks, moles 3, reactions 2, stoichiometry 3. It is not the plan: never link it, and never move its weeks into
+  **`OUTLINE-PROPOSED.md`** (from `proposal.json`, only what differs from `plan.json`) is the teacher's proposed schedule, naming 2 weeks, moles 3, reactions 2, stoichiometry 3, with the topics cut to what AP needs (the teacher, 29 Dec 2026: the activity series,
+  the solubility rules and Predicting Products are out, not even optional; its "What AP needs" table was checked against the course description and the released free-response papers). It is not the plan: never link it, and never move its weeks into
   `plan.json`, `SCHEDULE.md`, the course map or the index page until the teacher says so.
 - **Teacher's course details used:** stoichiometry uses **BCA tables** for limiting reactants (no online source matches; the two `chemistry/stoichiometry/` packages, both core in Unit 4); nomenclature covers ionic, transition metals,
   polyatomic ions, covalent and acids; moles are atoms, particles, liters at STP and grams; reactions are writing, predicting, types, solubility rules and the activity series.
@@ -961,7 +962,7 @@ not the full page.
 - **The checkpoint and exam questions and their keys are never committed** (the repository is public): the teacher gets them as Word and PDF files, 24 multiple choice and 3 short problems a unit (1 to 12 checkpoint, 13 to 18 exam, 19 to 24 make-up, same skills in the
   same order). Units 1 to 3 are drafted (compounds a freshman would know, the teacher: S₄N₂ and P₄S₃ were too unfamiliar).
   **Unit 3 is balancing and the six honors types, products always given; no activity series or solubility rules** (the teacher, after a check of the exams). `ENTRANCE-EXAM.md` holds only the blueprint and public samples. The one-page ion list students get is `chemistry/nomenclature/reference-sheet/` (`python3 build.py`, from `ions.js`).
-- **Gaps (simulations not built yet):** G5 predicting synthesis, decomposition and combustion products (next), G2 mole ratio chains, G4 writing equations from words
+- **Gaps (simulations not built yet):** G4 writing equations from words (next), G2 mole ratio chains, G5 predicting synthesis, decomposition and combustion products (last; not in the proposal)
   (G1 BCA tables, G3 polyatomic ion drill and G6 percent yield are built). The packages' zips are never edited here, only copied.
 - Videos were checked by reading their titles and channels back from YouTube, not watched; the README of the folder lists the decisions waiting on the teacher.
 

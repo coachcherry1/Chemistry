@@ -1,20 +1,36 @@
 # AP Chemistry Prep for Rising Sophomores: proposed outline
 
-**A proposal, for discussion.** The current plan is `OUTLINE.md` with `SCHEDULE.md`. The units, topics, videos and simulations here are the same; the number of weeks for each unit is different.
+**A proposal, for discussion.** The current plan is `OUTLINE.md` with `SCHEDULE.md`. Two things are different here: the number of weeks for each unit, and the topics, which follow what AP Chemistry needs.
+
+## What AP needs
+
+Checked against the AP course description (Fall 2024) and the released free-response papers from 2015 to 2026 (11 years; there was none in 2020).
+
+| Unit | What AP expects | Topics here |
+| --- | --- | --- |
+| 1. Nomenclature | Turn a name into a formula and a formula into a name. The AP course has no naming topic, so students need this before they start. | All of Unit 1 |
+| 2. Moles | Moles, molar mass and particles (AP topic 1.1). Percent by mass and empirical formulas (AP topic 1.3; an empirical formula was asked for in 2023 and 2025). 22.4 L/mol is printed on the AP equations sheet. | 2.1 to 2.6 |
+| 3. Reactions | Write and balance equations (AP topic 4.2; asked every year, usually as a net ionic equation, which AP teaches). Match equations and particle pictures (AP topic 4.3). Know that a hydrocarbon burns to CO₂ and H₂O (AP topic 4.7). | 3.1 to 3.3 |
+| 4. Stoichiometry | Mole ratios and amounts of product (AP topic 4.5). The limiting reactant, compared in moles and not in grams (in the papers of 2016, 2018, 2024 and 2025). Percent yield (2015 and 2022). | 4.1 to 4.6 |
+
+- **Left out:** the activity series, the solubility rules, and predicting products from the type of reaction. The released free-response papers never name the activity series or the solubility rules. The AP course asks students to memorize only that sodium, potassium, ammonium and nitrate salts dissolve.
+- **Left for AP Chemistry to teach:** net ionic equations, those four soluble salts, oxidation numbers, and the AP way of sorting reactions (acid-base, redox or precipitation).
+- **Simulations taken out:** Predicting Products, Net Ionic Equations (it needs the solubility rules), Redox Reaction Identification, Chemical Bonding Type Prediction and the two virtual labs. The planned sim on predicting synthesis, decomposition and combustion (G5) is no longer needed.
 
 ## What changes
 
 | Unit | Now | Proposed | Core sims |
 | --- | --- | --- | --- |
 | 1. Nomenclature | Weeks 1 to 3 | **Weeks 1 and 2** | about 133 min |
-| 2. Moles | Weeks 4 and 5 | **Weeks 3 to 5** | about 60 min |
-| 3. Reactions | Weeks 6 to 8 | **Weeks 6 and 7** | about 105 min |
+| 2. Moles | Weeks 4 and 5 | **Weeks 3 to 5** | about 95 min |
+| 3. Reactions | Weeks 6 to 8 | **Weeks 6 and 7** | about 65 min |
 | 4. Stoichiometry | Weeks 9 and 10 | **Weeks 8 to 10** | about 85 min, and 15 min of PhET |
 
 - The four units still take 10 weeks, so the review week and the exam week stay where they are.
-- **Naming fits two weeks only with the short sims.** Naming in 20 Minutes (Parts 1 and 2) teaches it; the three 30-minute naming sims come back as review during Moles. Memorizing the polyatomic ions is the tight part, so Polyatomic Ions in Three Days starts at the end of week 1, its graded quiz is in week 2, and students take the quiz again in week 3.
-- **Moles has room.** Its sims take about an hour in three weeks. That leaves time for the skills check, the naming review and paper practice.
-- **Reactions is the tight unit.** Week 6 covers balancing and the reaction types; the second sims on those topics come back as review during Stoichiometry. Two topics still have no sim (writing equations from words, and predicting synthesis, decomposition and combustion), so they are on paper.
+- **Reactions is balancing and the six types.** Products are always given. That leaves time in both weeks for writing equations from words, a skill AP asks for every year. It has no sim yet (G4), so it is on paper.
+- **Percent composition and empirical formulas move from stretch to core,** in week 5 (35 min). The Unit 2 checkpoint and the entrance exam do not test them.
+- **Naming fits two weeks only with the short sims.** Naming in 20 Minutes (Parts 1 and 2) teaches it; the three 30-minute naming sims come back as review in weeks 3, 4 and 6, the last one as students start writing equations from names. Memorizing the polyatomic ions is the tight part, so Polyatomic Ions in Three Days starts at the end of week 1, its graded quiz is in week 2, and students take the quiz again in week 3.
+- **Moles has room.** Its sims take about an hour and a half in three weeks. That leaves time for the skills check, the naming review and paper practice.
 - **Stoichiometry has a week for each step:** mole ratios, then BCA tables in moles, then BCA tables from grams with percent yield.
 - Checkpoints are on Fridays: February 12, March 5, March 19 and April 9. The current Unit 3 checkpoint is on March 26, which is Good Friday.
 
@@ -26,11 +42,11 @@
 | 2 | Feb 8 to 12 | 1.4 polyatomic ions, 1.5 covalent, 1.6 ionic or covalent, 1.7 acids, 1.8 mixed | Videos.<br>Polyatomic Ions in Three Days, Days 2 and 3, the graded quiz (15 min)<br>Naming in 20 Minutes, Part 1: Ionic or Covalent? (20 min)<br>Naming in 20 Minutes, Part 2: Acids (20 min)<br>Short diagnostic to find who needs the Unit 2 skills check. | 55 min | Unit 1 checkpoint (Feb 12) |
 | 3 | Feb 15 to 19 | Unit 2 Moles: 2.0 skills check (as needed), 2.1 molar mass, 2.2 the mole | Videos.<br>Molar Mass of Compounds (20 min)<br>Mole Conversions: Grams, Moles and Atoms (one element) (15 min)<br>**Review:** Naming Ionic Compounds (30 min)<br>Polyatomic ion quiz again (a new try in the same sim). Dimensional Analysis and sig fig sims for students who need them. | 65 min | Can find the molar mass of any class compound |
 | 4 | Feb 22 to 26 | 2.3 grams, moles and particles, 2.4 liters at STP | Videos.<br>Mole Conversions: Dimensional Analysis, the mole map and the warm-ups (10 min)<br>**Review:** Ionic or Covalent? (30 min)<br>Paper practice: one- and two-step conversions. | 40 min | Can change grams, particles or liters to moles and back |
-| 5 | Mar 1 to 5 | 2.5 the mole map | Video.<br>Mole Conversions: Dimensional Analysis, the 12 graded problems (15 min)<br>**Review:** Acids, Ionic and Covalent (30 min)<br>Paper practice: three-step conversions. | 45 min | Unit 2 checkpoint (Mar 5) |
-| 6 | Mar 8 to 12 | Unit 3 Reactions: 3.1 writing equations, 3.2 balancing, 3.3 reaction types | Videos. Writing equations from words on paper (until G4 is built).<br>Balancing with Particle Diagrams (30 min)<br>Balancing and Reaction Types (35 min) | 65 min | Can balance an equation and name its type |
-| 7 | Mar 15 to 19 | 3.4 predicting products, 3.5 activity series, 3.6 solubility rules | Videos. Synthesis, decomposition and combustion products on paper (until G5 is built).<br>Predicting Products (40 min)<br>Print the reference sheet. | 40 min | Unit 3 checkpoint (Mar 19) |
+| 5 | Mar 1 to 5 | 2.5 the mole map, 2.6 percent composition and empirical formulas | Video.<br>Mole Conversions: Dimensional Analysis, the 12 graded problems (15 min)<br>Empirical and Molecular Formulas (35 min)<br>Paper practice: three-step conversions, percent by mass of an element. | 50 min | Unit 2 checkpoint (Mar 5) |
+| 6 | Mar 8 to 12 | Unit 3 Reactions: 3.1 writing equations, 3.2 balancing | Videos. Writing equations from words on paper (until G4 is built).<br>Balancing with Particle Diagrams (30 min)<br>**Review:** Acids, Ionic and Covalent (30 min) | 60 min | Can write and balance an equation from its description in words |
+| 7 | Mar 15 to 19 | 3.3 reaction types, 3.1 again | Videos.<br>Balancing and Reaction Types (35 min)<br>Paper practice: words to a balanced equation, a particle picture to its equation, and four equations to balance and classify. | 35 min | Unit 3 checkpoint (Mar 19) |
 | 8 | Mar 22 to 26 | Unit 4 Stoichiometry: 4.1 mole ratios, 4.2 mass-to-mass | Videos.<br>Stoichiometry Conversion Practice (25 min)<br>**Review:** Chemical Equation Balancing Practice (20 min)<br>Particles and liters through the mole ratio on paper (until G2 is built). | 45 min | Can do a mass-to-mass problem |
-| 9 | Mar 29 to Apr 2 | 4.3 limiting reactant idea, 4.4 BCA tables in moles | Videos. PhET Reactants, Products and Leftovers (15 min).<br>BCA Tables: Which Reactant Runs Out? (25 min)<br>**Review:** Reaction Type Identification (20 min) | 45 min | Can fill in a BCA table and name the limiting reactant |
+| 9 | Mar 29 to Apr 2 | 4.3 limiting reactant idea, 4.4 BCA tables in moles | Videos. PhET Reactants, Products and Leftovers (15 min).<br>BCA Tables: Which Reactant Runs Out? (25 min)<br>**Review:** Reaction Type Identification (20 min)<br>Paper practice: draw the particle picture after a reaction, with the reactant left over. | 45 min | Can fill in a BCA table and name the limiting reactant |
 | 10 | Apr 5 to 9 | 4.5 BCA tables from grams, 4.6 percent yield | Videos.<br>BCA Tables from Grams and Percent Yield (35 min)<br>Paper practice: full problems from grams. | 35 min | Unit 4 checkpoint (Apr 9) |
 | 11 | Apr 12 to 16 | Review and flex | Mixed review. Practice exam (untimed, answers released). Catch-up for anyone behind. |  | Practice exam done |
 | 12 | Apr 19 to 23 | Entrance exam | The exam (one class period). Results by Friday. |  | Placement decision |
@@ -62,9 +78,9 @@ How to read the tables: **Learn** is what students watch or read first (the firs
 | 1.3 | Transition metals and Roman numerals <br>*Naming Ionic Compounds (extra practice) opens with the transition metal decision.* | Core | Watch: [Naming Ionic Compounds with Transition Metals Introduction](https://www.youtube.com/watch?v=Rq0A-AHdB74), Tyler DeWitt, 2.5M views<br>Watch: [Naming Ionic Compounds with Transition Metals Practice Problems](https://www.youtube.com/watch?v=8KSWRy2MMyM), Tyler DeWitt, 990k views | Transition Metal Compound Builder (`U1-04-transition-metal-compound-builder.zip`)<br>(review, week 3) Naming Ionic Compounds (`U1-05-ionic-naming.zip`) |
 | 1.4 | Polyatomic ions: learn the class list, then use it <br>*Day 1 of Polyatomic Ions at the end of week 1, Days 2 and 3 in week 2. Naming in 20 Minutes, Part 1 uses the ions but does not teach them.* | Core | Watch: [How to Memorize The Polyatomic Ions - Formulas, Charges, Naming](https://www.youtube.com/watch?v=FXBEh7nd9KQ), The Organic Chemistry Tutor, 2.2M views | Polyatomic Ions in Three Days (`U1-10-polyatomic-ions.zip`)<br>Naming in 20 Minutes, Part 1: Ionic or Covalent? (`U1-08-naming-20-min-part-1.zip`)<br>(review, week 3) Naming Ionic Compounds (`U1-05-ionic-naming.zip`) |
 | 1.5 | Covalent compounds and prefixes | Core | Watch: [Naming Covalent Molecular Compounds](https://www.youtube.com/watch?v=DejkvR4pvRw), Tyler DeWitt, 2.1M views<br>Watch: [How to Name Covalent Compounds](https://www.youtube.com/watch?v=g6DVK-oaTvM), The Science Classroom, 42k views | Naming in 20 Minutes, Part 1: Ionic or Covalent? (`U1-08-naming-20-min-part-1.zip`)<br>(review, week 4) Ionic or Covalent? (`U1-06-ionic-or-covalent.zip`) |
-| 1.6 | Ionic or covalent? Choosing the rules <br>*Naming in 20 Minutes, Part 1 covers 1.2 to 1.6 in one sitting. The bonding prediction sim is optional.* | Core | Watch: [The Easiest Way to Name Ionic & Covalent Compounds](https://www.youtube.com/watch?v=9XUsOLaz3zY), Mr. Causey, 792k views | Naming in 20 Minutes, Part 1: Ionic or Covalent? (`U1-08-naming-20-min-part-1.zip`)<br>(review, week 4) Ionic or Covalent? (`U1-06-ionic-or-covalent.zip`)<br>(stretch) Chemical Bonding Type Prediction (`U1-S01-chemical-bonding-prediction.zip`) |
-| 1.7 | Acids: binary acids and oxyacids <br>*Naming in 20 Minutes, Part 2 covers 1.7 and 1.8 in one sitting; do Part 1 first.* | Core | Watch: [How To Name Acids - The Fast & Easy Way!](https://www.youtube.com/watch?v=VhgpkmAaiAk), The Organic Chemistry Tutor, 1.2M views | Naming in 20 Minutes, Part 2: Acids (`U1-09-naming-20-min-part-2.zip`)<br>(review, week 5) Acids, Ionic and Covalent (`U1-07-acids.zip`) |
-| 1.8 | Mixed naming of all four kinds <br>*Levels 2 and 3 of the Acids sim mix ionic, transition metal, covalent and acids.* | Core | Watch: [Naming Ionic and Molecular Compounds \| How to Pass Chem](https://www.youtube.com/watch?v=nijb6UMvZuE), Melissa Maribel, 3.4M views | Naming in 20 Minutes, Part 2: Acids (`U1-09-naming-20-min-part-2.zip`)<br>(review, week 5) Acids, Ionic and Covalent (`U1-07-acids.zip`) |
+| 1.6 | Ionic or covalent? Choosing the rules <br>*Naming in 20 Minutes, Part 1 covers 1.2 to 1.6 in one sitting.* | Core | Watch: [The Easiest Way to Name Ionic & Covalent Compounds](https://www.youtube.com/watch?v=9XUsOLaz3zY), Mr. Causey, 792k views | Naming in 20 Minutes, Part 1: Ionic or Covalent? (`U1-08-naming-20-min-part-1.zip`)<br>(review, week 4) Ionic or Covalent? (`U1-06-ionic-or-covalent.zip`) |
+| 1.7 | Acids: binary acids and oxyacids <br>*Naming in 20 Minutes, Part 2 covers 1.7 and 1.8 in one sitting; do Part 1 first.* | Core | Watch: [How To Name Acids - The Fast & Easy Way!](https://www.youtube.com/watch?v=VhgpkmAaiAk), The Organic Chemistry Tutor, 1.2M views | Naming in 20 Minutes, Part 2: Acids (`U1-09-naming-20-min-part-2.zip`)<br>(review, week 6) Acids, Ionic and Covalent (`U1-07-acids.zip`) |
+| 1.8 | Mixed naming of all four kinds <br>*Levels 2 and 3 of the Acids sim mix ionic, transition metal, covalent and acids.* | Core | Watch: [Naming Ionic and Molecular Compounds \| How to Pass Chem](https://www.youtube.com/watch?v=nijb6UMvZuE), Melissa Maribel, 3.4M views | Naming in 20 Minutes, Part 2: Acids (`U1-09-naming-20-min-part-2.zip`)<br>(review, week 6) Acids, Ionic and Covalent (`U1-07-acids.zip`) |
 
 **Unit checkpoint.** Unit 1 checkpoint (Schoology quiz, 12 items drawn from the Unit 1 question bank).
 
@@ -82,6 +98,7 @@ How to read the tables: **Learn** is what students watch or read first (the firs
 - Count the atoms of one element inside a compound with the ratio from the formula.
 - Plan a multi-step conversion with the mole map and cancel the units.
 - Report each answer to the right number of significant figures.
+- Find the percent by mass of an element, and the empirical formula from percents or grams.
 
 | # | Topic | Level | Learn | Practice |
 | --- | --- | --- | --- | --- |
@@ -91,7 +108,8 @@ How to read the tables: **Learn** is what students watch or read first (the firs
 | 2.3 | Grams, moles and particles | Core | Watch: [Converting Between Moles, Atoms, and Molecules](https://www.youtube.com/watch?v=HMAOrGpkTsQ), Tyler DeWitt, 2.5M views | Mole Conversions: Grams, Moles and Atoms (one element) (`U2-02-mole-conversions-single-element.zip`)<br>Mole Conversions: Dimensional Analysis (`U2-03-mole-conversions.zip`) |
 | 2.4 | Liters of a gas at STP <br>*The L-of-gas road of the mole map in Mole Conversions.* | Core | Watch: [Converting Between Moles and Liters of a Gas at STP](https://www.youtube.com/watch?v=Y8e7T09SKZ0), Tyler DeWitt, 943k views | Mole Conversions: Dimensional Analysis (`U2-03-mole-conversions.zip`) |
 | 2.5 | The mole map: multi-step conversions <br>*The 12 mixed problems are the unit's main graded practice.* | Core | Watch: [Convert from Moles to Grams, Liters, and Molecules](https://www.youtube.com/watch?v=1U6BnjlVaLk), Wayne Breslyn (Dr. B.), 63k views | Mole Conversions: Dimensional Analysis (`U2-03-mole-conversions.zip`) |
-| 2.6 | Stretch: percent composition, empirical formulas, hydrates, molarity <br>*AP Chemistry teaches these again; stretch only.* | Stretch | Read: [3.2 Determining Empirical and Molecular Formulas (stretch)](https://openstax.org/books/chemistry-2e/pages/3-2-determining-empirical-and-molecular-formulas), OpenStax Chemistry 2e | (stretch) Empirical and Molecular Formulas (`U2-S02-empirical-molecular-formula.zip`)<br>(stretch) Formula of a Hydrate (`U2-S03-hydrate-formula.zip`)<br>(stretch) Virtual Lab: Empirical Formula of MgO (`U2-S04-virtual-lab-mgo.zip`)<br>(stretch) Virtual Lab: Formula of a Hydrate (`U2-S05-virtual-lab-hydrate.zip`)<br>(stretch) Mole Conversions with Molarity (`U2-S01-mole-conversions-molarity.zip`) |
+| 2.6 | Percent composition and empirical formulas <br>*No video picked yet; the sim opens with a worked example. Percent by mass of an element is on paper.* | Core | Read: [3.2 Determining Empirical and Molecular Formulas](https://openstax.org/books/chemistry-2e/pages/3-2-determining-empirical-and-molecular-formulas), OpenStax Chemistry 2e | Empirical and Molecular Formulas (`U2-S02-empirical-molecular-formula.zip`) |
+| 2.7 | Stretch: hydrates, molarity <br>*For students who finish early.* | Stretch | (none picked) | (stretch) Formula of a Hydrate (`U2-S03-hydrate-formula.zip`)<br>(stretch) Mole Conversions with Molarity (`U2-S01-mole-conversions-molarity.zip`) |
 
 **Unit checkpoint.** Unit 2 checkpoint (Schoology quiz, 12 items: molar mass, three conversion types, a mole map chain).
 
@@ -99,26 +117,21 @@ How to read the tables: **Learn** is what students watch or read first (the firs
 
 ## Unit 3: Reactions (Weeks 6 and 7)
 
-**Big idea.** A chemical equation is a recipe that conserves atoms, and the type of reaction tells you what the products are.
+**Big idea.** A chemical equation conserves atoms: the coefficients balance it, and the way the atoms regroup gives its type.
 
 **Students can:**
 
-- Write a skeleton equation from a description in words (diatomic elements, ion charges).
+- Write a balanced equation from a description in words (diatomic elements, ion charges).
 - Balance an equation by changing coefficients only, keeping polyatomic ions together.
-- Classify a reaction: synthesis, decomposition, single replacement, double replacement, combustion (and neutralization).
-- Predict the products of each type.
-- Use the activity series to decide whether a single replacement happens.
-- Use the solubility rules to decide whether a double replacement forms a solid, and write the states.
+- Match a particle picture to its balanced equation.
+- Name the type of a reaction and give the reason: synthesis, decomposition, single replacement, double replacement, combustion or neutralization.
+- Recognize a combustion: a compound of C and H (or C, H and O) reacts with O₂ and makes CO₂ and H₂O.
 
 | # | Topic | Level | Learn | Practice |
 | --- | --- | --- | --- | --- |
 | 3.1 | Writing equations from words | Core | Read: [4.1 Writing and Balancing Chemical Equations](https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations), OpenStax Chemistry 2e | **GAP G4:** Writing equations from words (new package) |
 | 3.2 | Balancing equations and conservation of mass | Core | Watch: [How To Balance Chemical Equations](https://www.youtube.com/watch?v=iUARzSxcKzk), The Organic Chemistry Tutor, 1.1M views<br>Read: [4.1 Writing and Balancing Chemical Equations](https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations), OpenStax Chemistry 2e<br>Try: [Balancing Chemical Equations](https://phet.colorado.edu/en/simulations/balancing-chemical-equations), PhET Interactive Simulations, University of Colorado | Balancing with Particle Diagrams (`U3-01-balancing-particles.zip`)<br>(review, week 8) Chemical Equation Balancing Practice (`U3-02-equation-balancing-practice.zip`) |
-| 3.3 | The five reaction types | Core | Watch: [Types of Chemical Reactions](https://www.youtube.com/watch?v=M96tUDiZ5DQ), Teacher's Pet, 293k views<br>Watch: [Chemistry 6.4 Types of Chemical Reactions](https://www.youtube.com/watch?v=aAWcCQB75d0), IsaacsTEACH, 159k views | Balancing and Reaction Types (`U3-03-balancing-and-reaction-types.zip`)<br>(review, week 9) Reaction Type Identification (`U3-04-reaction-type-identification.zip`) |
-| 3.4 | Predicting products: synthesis, decomposition, combustion | Core | (none picked) | **GAP G5:** Predicting products for synthesis, decomposition and combustion (new package) |
-| 3.5 | The activity series and single replacement <br>*Print the reference sheet (Activity_Series_and_Solubility_Rules.pdf, in the upload folder).* | Core | Watch: [Predicting Products of Single Replacement Reactions](https://www.youtube.com/watch?v=s4OFBa7Uans), The Organic Chemistry Tutor, 74k views | Predicting Products (`U3-05-predicting-products.zip`) |
-| 3.6 | Solubility rules and double replacement <br>*Predicting Products does both halves; assign it twice (single first, double second) or once at the end.* | Core | Watch: [Solubility Rules and Predicting Reactions](https://www.youtube.com/watch?v=2XRGrBvQTU8), Mr. Causey, 83k views<br>Watch: [How to predict products for double replacement (precipitate) reactions](https://www.youtube.com/watch?v=kAXEhd6DhLM), Crash Chemistry Academy, 30k views | Predicting Products (`U3-05-predicting-products.zip`) |
-| 3.7 | Stretch: net ionic equations and redox <br>*AP Chemistry teaches net ionic equations again.* | Stretch | Read: [4.2 Classifying Chemical Reactions (precipitation, acid-base, redox: different categories from our five types)](https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions), OpenStax Chemistry 2e | (stretch) Net Ionic Equations (`U3-S01-net-ionic-equations.zip`)<br>(stretch) Redox Reaction Identification (`U3-S02-redox-identification.zip`) |
+| 3.3 | The six reaction types <br>*Products are always given. The types are the six of the honors course.* | Core | Watch: [Types of Chemical Reactions](https://www.youtube.com/watch?v=M96tUDiZ5DQ), Teacher's Pet, 293k views<br>Watch: [Chemistry 6.4 Types of Chemical Reactions](https://www.youtube.com/watch?v=aAWcCQB75d0), IsaacsTEACH, 159k views | Balancing and Reaction Types (`U3-03-balancing-and-reaction-types.zip`)<br>(review, week 9) Reaction Type Identification (`U3-04-reaction-type-identification.zip`) |
 
 **Unit checkpoint.** Unit 3 checkpoint (Schoology quiz, 12 items: balance, classify, conservation of mass, words to an equation).
 
@@ -135,6 +148,7 @@ How to read the tables: **Learn** is what students watch or read first (the firs
 - Build a BCA table (Before, Change, After) in moles.
 - Identify the limiting reactant, the excess reactant, and how much excess is left.
 - Calculate the amount of product formed, the theoretical yield and the percent yield.
+- Draw the particle picture after a reaction, with the reactant that is left over.
 
 | # | Topic | Level | Learn | Practice |
 | --- | --- | --- | --- | --- |

@@ -40,7 +40,7 @@ These decide what I do next. Short answers are fine.
 
 1. **Time.** About how much independent time a week should I plan for (I assumed 60 to 90 minutes)?
 2. **Stretch or out?** I put net ionic equations, empirical and molecular formulas, hydrates, molarity and the two virtual labs in as **stretch only**, and left redox and solutions out. Right?
-3. **Which new sim next.** I recommend predicting the other reaction types (G5).
+3. **Which new sim next.** I recommend writing equations from words (G4): the AP exam asks for an equation every year, and nothing here teaches it yet.
 4. **Core simulations.** Must a student finish them to take the entrance exam?
 5. **Notes and paper practice.** Which of your existing packets and problem sets go with which topic? I have not linked any (they are in your School_Stuff repository, not this one).
 6. **Times.** Several simulation times are my estimates; tell me the real ones after you run them and I will fix the plan.

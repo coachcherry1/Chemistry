@@ -169,9 +169,20 @@ prop = json.load(open(os.path.join(HERE, "proposal.json")))
 now = {u["n"]: u for u in plan["units"]}
 units = json.loads(json.dumps(plan["units"]))
 for u in units:
-    u["weeks"] = prop["weeks"][str(u["n"])]
+    k = str(u["n"])
+    more = prop["units"].get(k, {})
+    u["weeks"] = prop["weeks"][k]
+    u["big"] = more.get("big", u["big"])
+    u["targets"] = more.get("targets", u["targets"]) + more.get("add_targets", [])
+    u["topics"] = [t_ for t_ in u["topics"] if t_["id"] not in prop["drop_topics"]] + prop["add_topics"].get(k, [])
     for t_ in u["topics"]:
         t_.update(prop["topics"].get(t_["id"], {}))
+        if set(t_["practice"]) & set(prop["drop_sims"]):
+            sys.exit("proposal.json: topic %s uses a simulation that is taken out" % t_["id"])
+# a stretch simulation that is core here, and a link title that says "stretch": put back once the page is written
+kept = {k: bykey[k] for k in prop["core"]}, {k: res[k] for k in prop["link_titles"]}
+bykey.update({k: dict(bykey[k], tier="core") for k in prop["core"]})
+res.update({k: dict(res[k], title=v) for k, v in prop["link_titles"].items()})
 
 
 def part(x):
@@ -190,11 +201,17 @@ for w in prop["schedule"]:
         k, m, _ = part(x)
         given[k] = given.get(k, 0) + m
         when[k] = "(review, week %d) " % w["week"]
-for s in sims:
-    if s["tier"] == "core" and given.get(s["key"]) != s["min"]:
+for s in [bykey[x["key"]] for x in sims]:
+    if s["key"] in prop["drop_sims"]:
+        if s["key"] in given:
+            sys.exit("proposal.json: %s is taken out but still in a week" % s["key"])
+    elif s["tier"] == "core" and given.get(s["key"]) != s["min"]:
         sys.exit("proposal.json: %s is %s of its %d minutes" % (s["key"], given.get(s["key"]), s["min"]))
 Q = ["# AP Chemistry Prep for Rising Sophomores: proposed outline", "",
-     "**A proposal, for discussion.** The current plan is `OUTLINE.md` with `SCHEDULE.md`. The units, topics, videos and simulations here are the same; the number of weeks for each unit is different.", "",
+     "**A proposal, for discussion.** The current plan is `OUTLINE.md` with `SCHEDULE.md`. Two things are different here: the number of weeks for each unit, and the topics, which follow what AP Chemistry needs.", "",
+     "## What AP needs", "",
+     "Checked against the AP course description (Fall 2024) and the released free-response papers from 2015 to 2026 (11 years; there was none in 2020).", "",
+     "| Unit | What AP expects | Topics here |", "| --- | --- | --- |"] + ["| %s | %s | %s |" % tuple(x) for x in prop["ap"]] + [""] + ["- " + x for x in prop["out"]] + ["",
      "## What changes", "", "| Unit | Now | Proposed | Core sims |", "| --- | --- | --- | --- |"]
 for u in units:
     Q.append("| %d. %s | %s | **%s** | about %d min%s |" % (u["n"], u["title"], now[u["n"]]["weeks"], u["weeks"], core_min[u["n"]], prop["extra"].get(str(u["n"]), "")))
@@ -209,6 +226,8 @@ Q += ["", "The minutes are for the simulations only, and some are estimates. Vid
 for u in units:
     Q += unit_section(u, when)
 open(os.path.join(HERE, "OUTLINE-PROPOSED.md"), "w").write("\n".join(Q))
+bykey.update(kept[0])
+res.update(kept[1])
 
 # ---------------------------------------------------------------- 3. RESOURCES.md
 R = ["# Videos, reading and simulations to link", "",

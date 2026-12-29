@@ -122,13 +122,13 @@ page, fits a Chromebook at 1366 x 520, offline). G1 (BCA tables), G3 (polyatomic
 
 | # | New package | What it does | Why | Size |
 | --- | --- | --- | --- | --- |
-| **G5** | **Predicting products for the other types** | Synthesis, decomposition and combustion: students build the products (metal + nonmetal gives a binary compound; a carbonate gives an oxide and CO2; a hydrocarbon gives CO2 and water), then balance. | Predicting Products only covers single and double replacement. | M |
-| **G2** | **Mole ratio chains** (extend the mole map to two substances) | Dimensional analysis chains that cross the ratio road between two substances: grams A to moles A to moles B to grams, particles or liters of B. Same tile-and-chain interface as Mole Conversions, so students already know it. | The existing Stoichiometry Conversion Practice has mass, mole and ratio only; no particles or liters at STP. | M |
 | **G4** | **Writing equations from words** | "Solid sodium reacts with chlorine gas to form sodium chloride": build the skeleton equation from tiles (diatomic elements, charges balanced, states), then send it to the balancing workbench. | Your "writing reactions" objective; the balancing sims start from formulas. | M |
+| **G2** | **Mole ratio chains** (extend the mole map to two substances) | Dimensional analysis chains that cross the ratio road between two substances: grams A to moles A to moles B to grams, particles or liters of B. Same tile-and-chain interface as Mole Conversions, so students already know it. | The existing Stoichiometry Conversion Practice has mass, mole and ratio only; no particles or liters at STP. | M |
+| **G5** | **Predicting products for the other types** | Synthesis, decomposition and combustion: students build the products (metal + nonmetal gives a binary compound; a carbonate gives an oxide and CO2; a hydrocarbon gives CO2 and water), then balance. | Predicting Products only covers single and double replacement. | M |
 | G7 | Unit review quizzes | A mixed review sim per unit (timed "boss level"), or just Schoology question banks. | Practice for the entrance exam. The question banks come with the exam work (see `ENTRANCE-EXAM.md`). | S each |
 
-**My suggestion:** build G5 next. G2 and G4 can wait one year if time is short, because the
-paper notes and the existing sims cover them.
+**My suggestion:** build G4 next, because the AP exam asks for an equation every year. G2 can wait one year if time is short. G5 is last: the
+entrance exam always gives the products.
 
 ## Other things I noticed
 

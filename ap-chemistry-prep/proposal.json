@@ -1,33 +1,59 @@
 {
  "weeks": {"1": "Weeks 1 and 2", "2": "Weeks 3 to 5", "3": "Weeks 6 and 7", "4": "Weeks 8 to 10"},
  "extra": {"4": ", and 15 min of PhET"},
+ "drop_topics": ["3.4", "3.5", "3.6", "3.7"],
+ "drop_sims": ["predict"],
+ "core": ["empirical"],
+ "link_titles": {"os_3_2": "3.2 Determining Empirical and Molecular Formulas"},
+ "ap": [
+  ["1. Nomenclature", "Turn a name into a formula and a formula into a name. The AP course has no naming topic, so students need this before they start.", "All of Unit 1"],
+  ["2. Moles", "Moles, molar mass and particles (AP topic 1.1). Percent by mass and empirical formulas (AP topic 1.3; an empirical formula was asked for in 2023 and 2025). 22.4 L/mol is printed on the AP equations sheet.", "2.1 to 2.6"],
+  ["3. Reactions", "Write and balance equations (AP topic 4.2; asked every year, usually as a net ionic equation, which AP teaches). Match equations and particle pictures (AP topic 4.3). Know that a hydrocarbon burns to CO₂ and H₂O (AP topic 4.7).", "3.1 to 3.3"],
+  ["4. Stoichiometry", "Mole ratios and amounts of product (AP topic 4.5). The limiting reactant, compared in moles and not in grams (in the papers of 2016, 2018, 2024 and 2025). Percent yield (2015 and 2022).", "4.1 to 4.6"]
+ ],
+ "out": [
+  "**Left out:** the activity series, the solubility rules, and predicting products from the type of reaction. The released free-response papers never name the activity series or the solubility rules. The AP course asks students to memorize only that sodium, potassium, ammonium and nitrate salts dissolve.",
+  "**Left for AP Chemistry to teach:** net ionic equations, those four soluble salts, oxidation numbers, and the AP way of sorting reactions (acid-base, redox or precipitation).",
+  "**Simulations taken out:** Predicting Products, Net Ionic Equations (it needs the solubility rules), Redox Reaction Identification, Chemical Bonding Type Prediction and the two virtual labs. The planned sim on predicting synthesis, decomposition and combustion (G5) is no longer needed."
+ ],
  "points": [
   "The four units still take 10 weeks, so the review week and the exam week stay where they are.",
-  "**Naming fits two weeks only with the short sims.** Naming in 20 Minutes (Parts 1 and 2) teaches it; the three 30-minute naming sims come back as review during Moles. Memorizing the polyatomic ions is the tight part, so Polyatomic Ions in Three Days starts at the end of week 1, its graded quiz is in week 2, and students take the quiz again in week 3.",
-  "**Moles has room.** Its sims take about an hour in three weeks. That leaves time for the skills check, the naming review and paper practice.",
-  "**Reactions is the tight unit.** Week 6 covers balancing and the reaction types; the second sims on those topics come back as review during Stoichiometry. Two topics still have no sim (writing equations from words, and predicting synthesis, decomposition and combustion), so they are on paper.",
+  "**Reactions is balancing and the six types.** Products are always given. That leaves time in both weeks for writing equations from words, a skill AP asks for every year. It has no sim yet (G4), so it is on paper.",
+  "**Percent composition and empirical formulas move from stretch to core,** in week 5 (35 min). The Unit 2 checkpoint and the entrance exam do not test them.",
+  "**Naming fits two weeks only with the short sims.** Naming in 20 Minutes (Parts 1 and 2) teaches it; the three 30-minute naming sims come back as review in weeks 3, 4 and 6, the last one as students start writing equations from names. Memorizing the polyatomic ions is the tight part, so Polyatomic Ions in Three Days starts at the end of week 1, its graded quiz is in week 2, and students take the quiz again in week 3.",
+  "**Moles has room.** Its sims take about an hour and a half in three weeks. That leaves time for the skills check, the naming review and paper practice.",
   "**Stoichiometry has a week for each step:** mole ratios, then BCA tables in moles, then BCA tables from grams with percent yield.",
   "Checkpoints are on Fridays: February 12, March 5, March 19 and April 9. The current Unit 3 checkpoint is on March 26, which is Good Friday."
  ],
+ "units": {
+  "2": {"add_targets": ["Find the percent by mass of an element, and the empirical formula from percents or grams."]},
+  "3": {"big": "A chemical equation conserves atoms: the coefficients balance it, and the way the atoms regroup gives its type.", "targets": ["Write a balanced equation from a description in words (diatomic elements, ion charges).", "Balance an equation by changing coefficients only, keeping polyatomic ions together.", "Match a particle picture to its balanced equation.", "Name the type of a reaction and give the reason: synthesis, decomposition, single replacement, double replacement, combustion or neutralization.", "Recognize a combustion: a compound of C and H (or C, H and O) reacts with O₂ and makes CO₂ and H₂O."]},
+  "4": {"add_targets": ["Draw the particle picture after a reaction, with the reactant that is left over."]}
+ },
+ "add_topics": {
+  "2": [{"id": "2.7", "title": "Stretch: hydrates, molarity", "tier": "stretch", "learn": [], "practice": ["hydrate", "molarity"], "note": "For students who finish early."}]
+ },
  "topics": {
   "1.4": {"practice": ["poly-ions", "naming-prep-1", "ionic-naming"], "note": "Day 1 of Polyatomic Ions at the end of week 1, Days 2 and 3 in week 2. Naming in 20 Minutes, Part 1 uses the ions but does not teach them."},
   "1.5": {"practice": ["naming-prep-1", "ionic-covalent"]},
-  "1.6": {"practice": ["naming-prep-1", "ionic-covalent", "bond-predict"]},
+  "1.6": {"practice": ["naming-prep-1", "ionic-covalent"], "note": "Naming in 20 Minutes, Part 1 covers 1.2 to 1.6 in one sitting."},
   "1.7": {"practice": ["naming-prep-2", "acids"], "note": "Naming in 20 Minutes, Part 2 covers 1.7 and 1.8 in one sitting; do Part 1 first."},
   "1.8": {"practice": ["naming-prep-2", "acids"], "note": "Levels 2 and 3 of the Acids sim mix ionic, transition metal, covalent and acids."},
   "2.0": {"note": "Assign only to students who need it; a quick diagnostic in week 2 shows who."},
-  "4.7": {"note": "Week 11; see ENTRANCE-EXAM.md."}
+  "4.7": {"note": "Week 11; see ENTRANCE-EXAM.md."},
+  "2.6": {"title": "Percent composition and empirical formulas", "tier": "core", "practice": ["empirical"], "note": "No video picked yet; the sim opens with a worked example. Percent by mass of an element is on paper."},
+  "3.3": {"title": "The six reaction types", "note": "Products are always given. The types are the six of the honors course."}
  },
  "schedule": [
   {"week": 1, "dates": "Feb 1 to 5", "topics": "Unit 1 Nomenclature: 1.1 ions and charges, 1.2 binary ionic, 1.3 transition metals", "first": "Welcome page and pacing checklist. Videos.", "core": ["ion-formation", "ion-ratio", "binary-builder", "tm-builder", ["poly-ions", 18, "Day 1"]], "milestone": "Can write the name and formula of a binary ionic compound"},
   {"week": 2, "dates": "Feb 8 to 12", "topics": "1.4 polyatomic ions, 1.5 covalent, 1.6 ionic or covalent, 1.7 acids, 1.8 mixed", "first": "Videos.", "core": [["poly-ions", 15, "Days 2 and 3, the graded quiz"], "naming-prep-1", "naming-prep-2"], "also": "Short diagnostic to find who needs the Unit 2 skills check.", "milestone": "Unit 1 checkpoint (Feb 12)"},
   {"week": 3, "dates": "Feb 15 to 19", "topics": "Unit 2 Moles: 2.0 skills check (as needed), 2.1 molar mass, 2.2 the mole", "first": "Videos.", "core": ["molar-mass", "mole-single"], "review": ["ionic-naming"], "also": "Polyatomic ion quiz again (a new try in the same sim). Dimensional Analysis and sig fig sims for students who need them.", "milestone": "Can find the molar mass of any class compound"},
   {"week": 4, "dates": "Feb 22 to 26", "topics": "2.3 grams, moles and particles, 2.4 liters at STP", "first": "Videos.", "core": [["mole-conv", 10, "the mole map and the warm-ups"]], "review": ["ionic-covalent"], "also": "Paper practice: one- and two-step conversions.", "milestone": "Can change grams, particles or liters to moles and back"},
-  {"week": 5, "dates": "Mar 1 to 5", "topics": "2.5 the mole map", "first": "Video.", "core": [["mole-conv", 15, "the 12 graded problems"]], "review": ["acids"], "also": "Paper practice: three-step conversions.", "milestone": "Unit 2 checkpoint (Mar 5)"},
-  {"week": 6, "dates": "Mar 8 to 12", "topics": "Unit 3 Reactions: 3.1 writing equations, 3.2 balancing, 3.3 reaction types", "first": "Videos. Writing equations from words on paper (until G4 is built).", "core": ["balance-particles", "balance-types"], "milestone": "Can balance an equation and name its type"},
-  {"week": 7, "dates": "Mar 15 to 19", "topics": "3.4 predicting products, 3.5 activity series, 3.6 solubility rules", "first": "Videos. Synthesis, decomposition and combustion products on paper (until G5 is built).", "core": ["predict"], "also": "Print the reference sheet.", "milestone": "Unit 3 checkpoint (Mar 19)"},
+  {"week": 5, "dates": "Mar 1 to 5", "topics": "2.5 the mole map, 2.6 percent composition and empirical formulas", "first": "Video.", "core": [["mole-conv", 15, "the 12 graded problems"], "empirical"], "also": "Paper practice: three-step conversions, percent by mass of an element.", "milestone": "Unit 2 checkpoint (Mar 5)"},
+  {"week": 6, "dates": "Mar 8 to 12", "topics": "Unit 3 Reactions: 3.1 writing equations, 3.2 balancing", "first": "Videos. Writing equations from words on paper (until G4 is built).", "core": ["balance-particles"], "review": ["acids"], "milestone": "Can write and balance an equation from its description in words"},
+  {"week": 7, "dates": "Mar 15 to 19", "topics": "3.3 reaction types, 3.1 again", "first": "Videos.", "core": ["balance-types"], "also": "Paper practice: words to a balanced equation, a particle picture to its equation, and four equations to balance and classify.", "milestone": "Unit 3 checkpoint (Mar 19)"},
   {"week": 8, "dates": "Mar 22 to 26", "topics": "Unit 4 Stoichiometry: 4.1 mole ratios, 4.2 mass-to-mass", "first": "Videos.", "core": ["stoich-conv"], "review": ["balance-practice"], "also": "Particles and liters through the mole ratio on paper (until G2 is built).", "milestone": "Can do a mass-to-mass problem"},
-  {"week": 9, "dates": "Mar 29 to Apr 2", "topics": "4.3 limiting reactant idea, 4.4 BCA tables in moles", "first": "Videos. PhET Reactants, Products and Leftovers (15 min).", "core": ["bca-tables"], "review": ["type-id"], "milestone": "Can fill in a BCA table and name the limiting reactant"},
+  {"week": 9, "dates": "Mar 29 to Apr 2", "topics": "4.3 limiting reactant idea, 4.4 BCA tables in moles", "first": "Videos. PhET Reactants, Products and Leftovers (15 min).", "core": ["bca-tables"], "review": ["type-id"], "milestone": "Can fill in a BCA table and name the limiting reactant", "also": "Paper practice: draw the particle picture after a reaction, with the reactant left over."},
   {"week": 10, "dates": "Apr 5 to 9", "topics": "4.5 BCA tables from grams, 4.6 percent yield", "first": "Videos.", "core": ["bca-yield"], "also": "Paper practice: full problems from grams.", "milestone": "Unit 4 checkpoint (Apr 9)"},
   {"week": 11, "dates": "Apr 12 to 16", "topics": "Review and flex", "first": "Mixed review. Practice exam (untimed, answers released). Catch-up for anyone behind.", "milestone": "Practice exam done"},
   {"week": 12, "dates": "Apr 19 to 23", "topics": "Entrance exam", "first": "The exam (one class period). Results by Friday.", "milestone": "Placement decision"}
