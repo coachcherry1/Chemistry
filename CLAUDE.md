@@ -85,8 +85,9 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `science-bowl/high-school/science-bowl-practice-scorm/` | Science Bowl practice: pick a category, a clock (none, extra time, regional rules) and how to hear it, then answer toss-ups and bonuses read aloud; typed short answers judged like a moderator; feedback on the answer given, a clue, a second try, why and a picture; missed questions come back, on 60 ideas as a different question; a buzzer report with toss-ups and bonuses apart (sets of 10 or 20 from 1,500 DOE questions, 2018 to 2022, and 180 variations) |
 
 **Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, the addition-reactions packages, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages, BCA tables (both), polyatomic ions, the AP midterm review, AP electron configurations, NMR and IR + NMR contains em
-dashes (the Lewis, resonance and drawing-tool validators allow them). The mass spec, naming, acids and ionization energy packages still load a browser save inside an LMS when
-`cmi.suspend_data` is empty (fixed in IR, IR + mass spec, NMR, Newman, chairs, chirality, Lewis and resonance). Only Newman,
+dashes (the Lewis, resonance and drawing-tool validators allow them). **Saves:** inside an LMS no package reads or writes
+`localStorage`, except the drawing tool's library of the teacher's own drawings (the mass spec, naming, acids and ionization energy packages were the last, fixed 29 Dec 2026); `node tools/save_check.js` runs every
+package's `scorm.js` against a fake LMS, and a new validator should call its `check()`. Only Newman,
 chairs, chirality, SN1/SN2, arrow pushing, the addition-reactions packages, mole conversions, the formula packages, the two balancing packages, predicting products, net ionic equations, the two nuclear packages, BCA tables (both), polyatomic ions, the AP midterm review, AP electron configurations and IR + NMR have `tools/layout.js`. The acetone kinetics lab still grades a choice on the
 click, with no Submit answer button. Bring a package up to the rules when you next change it.
 

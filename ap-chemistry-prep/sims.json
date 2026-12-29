@@ -104,7 +104,7 @@
   "min": 30,
   "est": true,
   "grade": "Completion",
-  "src": "chemistry/nomenclature/ionic-naming-scorm/dist/ionic-naming-v2.zip",
+  "src": "chemistry/nomenclature/ionic-naming-scorm/dist/ionic-naming-v3.zip",
   "web": "chemistry/nomenclature/ionic-naming-scorm/src/index.html",
   "slug": "ionic-naming"
  },
@@ -117,7 +117,7 @@
   "min": 30,
   "est": true,
   "grade": "Completion",
-  "src": "chemistry/nomenclature/ionic-covalent-scorm/dist/ionic-covalent-v3.zip",
+  "src": "chemistry/nomenclature/ionic-covalent-scorm/dist/ionic-covalent-v4.zip",
   "web": "chemistry/nomenclature/ionic-covalent-scorm/src/index.html",
   "slug": "ionic-or-covalent"
  },
@@ -130,7 +130,7 @@
   "min": 30,
   "est": true,
   "grade": "Completion",
-  "src": "chemistry/nomenclature/acids-scorm/dist/acids-v3.zip",
+  "src": "chemistry/nomenclature/acids-scorm/dist/acids-v4.zip",
   "web": "chemistry/nomenclature/acids-scorm/src/index.html",
   "slug": "acids"
  },

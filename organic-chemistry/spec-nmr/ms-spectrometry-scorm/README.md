@@ -412,8 +412,9 @@ To report a percent instead, set `cmi.core.score.raw` alongside the status in
 `src/imsmanifest.xml`.
 
 Progress is saved to `cmi.suspend_data` when the activity opens and after every answer, so
-a student who closes the window mid-activity resumes where they left off. It also mirrors to
-`localStorage`, which is what makes resume work outside an LMS. The largest save this bank
+a student who closes the window mid-activity resumes where they left off. Inside the LMS that is
+the only save, so a newly posted copy or a reset attempt starts fresh; `localStorage` is used only
+on the web page, with no LMS. The largest save this bank
 can produce is about 430 characters, well inside SCORM 1.2's 4096-character limit.
 
 There is also a **Save progress** button next to *Next spectrum*. It saves nothing the
@@ -437,7 +438,7 @@ spectra forward and never sees your edits.
 ## Building and uploading
 
 ```bash
-./build.sh                     # → dist/ms-reading-fragments-v1.zip
+./build.sh                     # → dist/ms-reading-fragments-v2.zip
 ./build.sh ms-unit9-practice   # → dist/ms-unit9-practice.zip
 ```
 
@@ -448,7 +449,7 @@ package Schoology rejects.
 To upload:
 
 1. In your Schoology course, **Add Materials → Add File/Link/External Tool → Add File** and
-   upload `dist/ms-reading-fragments-v1.zip`, or use **Add Materials → Package** if your
+   upload `dist/ms-reading-fragments-v2.zip`, or use **Add Materials → Package** if your
    install shows it.
 2. Schoology detects the SCORM manifest and creates a SCORM item.
 3. Open the item's settings and enable the gradebook column if you want completion tracked.
@@ -578,7 +579,7 @@ ever became useful.
 No CDN, no web fonts, no network calls of any kind. A 40 KB zip that works offline inside a
 locked-down LMS iframe.
 
-A built `dist/ms-reading-fragments-v1.zip` is committed, so you can download and upload it
+A built `dist/ms-reading-fragments-v2.zip` is committed, so you can download and upload it
 without running the build.
 
 ## Accessibility

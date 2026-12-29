@@ -374,6 +374,9 @@ if (warn.length) {
   for (const w of warn) console.log('  ! ' + w);
 }
 
+/* inside the LMS, progress is kept only in cmi.suspend_data */
+require('../../../../tools/save_check.js').check(require('path').join(__dirname, '..', 'src')).forEach(function (b) { problems.push('saving: ' + b); });
+
 if (problems.length) {
   console.log('\nFAILED:');
   for (const p of problems) console.log('  x ' + p);

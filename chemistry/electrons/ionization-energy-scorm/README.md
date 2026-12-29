@@ -124,7 +124,8 @@ still see their own accuracy on the part and finish screens.
 
 Progress saves to `cmi.suspend_data` when the activity opens and after every answer, so a
 student who closes the window comes back to the same elements. A finished screen is not
-repeated. A save is under 400 characters, well inside the SCORM 1.2 limit of 4,096.
+repeated. A save is under 400 characters, well inside the SCORM 1.2 limit of 4,096. Inside Schoology that is the only save, so a newly
+posted copy or a reset attempt starts fresh. The browser keeps a run only on the web page, with no LMS.
 
 Bump `SCHEMA` in `src/js/game.js` whenever you change the parts, the draw or the element list,
 so an old save is discarded rather than resumed.
@@ -134,18 +135,18 @@ so an old save is discarded rather than resumed.
 ## Building and uploading
 
 ```bash
-./build.sh                    # → dist/ionization-energy-v1.zip
+./build.sh                    # → dist/ionization-energy-v2.zip
 ```
 
 `imsmanifest.xml` must sit at the root of the zip, which is why `build.sh` zips from inside `src/`.
 
 1. In Schoology: **Add Materials → Add File/Link/External Tool → Add File**, and upload
-   `dist/ionization-energy-v1.zip`. Or use **Add Materials → Package** if your install shows it.
+   `dist/ionization-energy-v2.zip`. Or use **Add Materials → Package** if your install shows it.
 2. Enable the gradebook column in the item's settings to track completion.
 3. Open it once with **Preview as Student**. The badge in the top right should read
    **Connected to the LMS**.
 
-A built `dist/ionization-energy-v1.zip` is committed, so you can upload it without running the build.
+A built `dist/ionization-energy-v2.zip` is committed, so you can upload it without running the build.
 
 ### Teacher preview
 

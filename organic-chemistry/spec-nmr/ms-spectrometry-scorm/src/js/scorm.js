@@ -79,25 +79,31 @@ var SCORM = (function () {
   var KEY = 'ms-rf-state';
 
   /* suspend_data is capped at 4096 characters in SCORM 1.2.
+
+     Inside the LMS, progress lives only in cmi.suspend_data, which belongs to
+     one learner's one attempt. localStorage belongs to the browser: using it
+     there would continue an old run in a newly posted copy, in a reset attempt
+     or for the next student on the same computer. It is used only when there
+     is no LMS.
+
      Returns where the save landed: 'lms', 'local' or 'none'. */
   function saveState(obj) {
     var json;
     try { json = JSON.stringify(obj); } catch (e) { return 'none'; }
     if (json.length > 4000) return 'none';
 
-    var local = false;
-    try { localStorage.setItem(KEY, json); local = true; } catch (e) { /* private mode */ }
-
-    if (connected && set('cmi.suspend_data', json)) {
+    if (connected) {
+      var ok = set('cmi.suspend_data', json);
       commit();
-      return 'lms';
+      return ok ? 'lms' : 'none';
     }
-    return local ? 'local' : 'none';
+    try { localStorage.setItem(KEY, json); return 'local'; } catch (e) { return 'none'; }
   }
 
   function loadState() {
-    var json = get('cmi.suspend_data');
-    if (!json) {
+    var json = '';
+    if (connected) json = get('cmi.suspend_data');
+    else {
       try { json = localStorage.getItem(KEY) || ''; } catch (e) { json = ''; }
     }
     if (!json) return null;

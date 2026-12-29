@@ -262,6 +262,9 @@ for (var seed = 1; seed <= RUNS; seed++) {
 
 /* ---------------------------------------------------------------- report */
 
+/* inside the LMS, progress is kept only in cmi.suspend_data */
+require('../../../../tools/save_check.js').check(require('path').join(__dirname, '..', 'src')).forEach(function (b) { failures.push('saving: ' + b); });
+
 if (failures.length) {
   console.error(failures.length + ' problem' + (failures.length === 1 ? '' : 's') + ':');
   failures.slice(0, 60).forEach(function (f) { console.error('  - ' + f); });

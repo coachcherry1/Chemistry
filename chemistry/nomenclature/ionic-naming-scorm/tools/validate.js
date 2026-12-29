@@ -210,6 +210,9 @@ for (let r = 0; r < RUNS; r++) {
 if (blocked) fail(blocked + ' of ' + RUNS + ' runs had three names or three formulas in a row');
 if (maxState > 4000) fail('saved state can reach ' + maxState + ' characters; SCORM 1.2 allows 4096');
 
+/* inside the LMS, progress is kept only in cmi.suspend_data */
+require('../../../../tools/save_check.js').check(path.join(__dirname, '..', 'src')).forEach((b) => fail('saving: ' + b));
+
 /* ------------------------------------------------------------- report */
 
 console.log('compounds in pool:     ' + all.length);

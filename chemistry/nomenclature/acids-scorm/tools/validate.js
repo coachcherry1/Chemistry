@@ -310,6 +310,9 @@ if (dirRuns) fail(dirRuns + ' level draws had three names or three formulas in a
 if (pairMisses) fail(pairMisses + ' level draws were missing a side-by-side look-alike pair');
 if (maxState > 4000) fail('saved state can reach ' + maxState + ' characters; SCORM 1.2 allows 4096');
 
+/* inside the LMS, progress is kept only in cmi.suspend_data */
+require('../../../../tools/save_check.js').check(path.join(__dirname, '..', 'src')).forEach((b) => fail('saving: ' + b));
+
 /* ------------------------------------------------------------- report */
 
 console.log('compounds in pool:     ' + ionic.length + ' ionic + ' + covalent.length + ' covalent + ' + acids.length + ' acids');
