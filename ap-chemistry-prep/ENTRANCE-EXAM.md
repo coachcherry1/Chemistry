@@ -24,6 +24,7 @@ One class period (about 55 minutes), 40 points, the four units weighted equally 
 - A periodic table with atomic masses to the tenths place (the class values).
 - The activity series and solubility rules, **assessment version** (tables without the rules for using them): `schoology-upload/U3-ref-Activity_Series_and_Solubility_Rules_Assessment.pdf`.
 - Calculator.
+- Two values printed on the exam: 1 mol = 6.02 × 10²³ particles, and 1 mol of a gas at STP = 22.4 L. The Unit 2 checkpoint gives them too.
 - The class's polyatomic ion list: the 20 ions, each with its name, formula and charge. The unit checkpoints and the practice exam come with the same list: `schoology-upload/U1-ref-Polyatomic_Ion_List.pdf` (Word copy in `../chemistry/nomenclature/reference-sheet/`).
 
 With the list on the desk, no question asks only for an ion's name or formula. The ions appear inside compounds, acids and equations.
@@ -31,13 +32,14 @@ With the list on the desk, no question asks only for an ion's name or formula. T
 ## Scoring and placement
 
 - **70% or above (28 of 40 points) places a student in AP Chemistry.**
+- In the moles short problem, an answer that follows correctly from a wrong setup still earns the 2 answer points.
 - **No retakes.** The practice exam in week 11 has the same format, so students see where they stand before the exam counts.
 - A student who is absent needs a second version of the exam. The item bank below holds one, with the same skills in the same order and no shared questions.
 - Still open: whether finishing the core simulations is also required.
 
 ## Item bank (for Schoology)
 
-**The questions and answer keys are not in this repository, because it is public.** They are kept by the teachers as Word files. Unit 1 is revised after the first review and Unit 2 is drafted and waiting for review (December 29, 2026); Units 3 and 4 are to be written.
+**The questions and answer keys are not in this repository, because it is public.** They are kept by the teachers as Word files. Units 1 and 2 are drafted, with the teacher's answers applied (December 29, 2026); Units 3 and 4 are to be written.
 
 | Bank | Multiple choice | Short problems |
 | --- | --- | --- |

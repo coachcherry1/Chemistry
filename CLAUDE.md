@@ -957,7 +957,7 @@ not the full page.
   worked example at first use. Teacher's decisions: main group charges are never listed or stated, they are read from the group on the periodic table; it sends a score (full credit
   first time, half after a retry, none if the answer is shown); no typing; Sn and Pb take a Roman numeral, Ag and Zn never do; no Hg 1+; no (aq). It is what Unit 1 assigns; the three
   30-minute honors naming sims are **extra practice** (tier `extra` in `sims.json`; the teacher, 29 Dec 2026).
-- **Entrance exam, decided (29 Dec 2026):** the polyatomic ion list is provided, 70% or above places a student, no retakes; February 1 start and the week of April 19, tentative.
+- **Entrance exam, decided (29 Dec 2026):** the polyatomic ion list, 6.02 × 10²³ and 22.4 L/mol are provided, 70% or above places a student, no retakes; February 1 start and the week of April 19, tentative.
 - **The checkpoint and exam questions and their keys are never committed** (the repository is public): the teacher gets them as Word and PDF files, 24 multiple choice and 3 short problems a unit (1 to 12 checkpoint, 13 to 18 exam, 19 to 24 make-up, same skills in the
   same order). Units 1 and 2 are drafted (compounds a freshman would know, the teacher: S₄N₂ and P₄S₃ were too unfamiliar). `ENTRANCE-EXAM.md` holds only the blueprint and public samples. The one-page ion list students get is `chemistry/nomenclature/reference-sheet/` (`python3 build.py`, from `ions.js`).
 - **Gaps (simulations not built yet):** G5 predicting synthesis, decomposition and combustion products (next), G2 mole ratio chains, G4 writing equations from words

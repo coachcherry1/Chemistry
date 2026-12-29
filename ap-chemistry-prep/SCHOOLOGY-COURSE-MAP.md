@@ -63,7 +63,7 @@ A suggested layout so the course is quick to build. Suggested course name: **AP 
 
 ## 05 Entrance Exam
 
-1. **Page: What to expect.** Format, date, what is provided (periodic table, polyatomic ion list, activity series and solubility sheet), the passing score (70%), no retakes.
+1. **Page: What to expect.** Format, date, what is provided (periodic table, polyatomic ion list, activity series and solubility sheet, 6.02 × 10²³ and 22.4 L/mol), the passing score (70%), no retakes.
 2. **Files: the two sheets students get** (`U1-ref-Polyatomic_Ion_List.pdf` and `U3-ref-Activity_Series_and_Solubility_Rules_Assessment.pdf`).
 3. **Quiz: Practice exam** (week 11, untimed, answers released after).
 4. **Assessment: Entrance exam** (week 12). Blueprint in `ENTRANCE-EXAM.md`.
