@@ -4,6 +4,7 @@
  *   Figs.mass(P, o)        before and after as two stacked bars of the same length
  *   Figs.yield(P, o)       the theoretical yield as the whole bar, the part collected filled in
  *   Figs.molar(f)          one particle of f with its atomic masses added up
+ *   Figs.gas(L, known)     1 mol of any gas at STP as a whole box, the liters in the question filled in
  *
  * Colours come from css/grams.css (light and dark). A label too long for its
  * piece of the bar goes underneath, with a line to it.
@@ -51,6 +52,11 @@ var Figs = (function () {
     [0, 1].forEach(function (i) { kids = kids.concat(bar(Bca.show(P, i), [seg(P, i, P.g[i])], i * 40, 30, scale).n); });
     return h('div', { class: 'fig' }, [svg(72, 'Starting masses: ' + P.g[0] + ' g of ' + Bca.show(P, 0) + ' and ' + P.g[1] + ' g of ' + Bca.show(P, 1), kids)]);
   }
+  /* a gas given or asked for in liters: its mass, so the bars can be read. "8.96 L of O₂ is 12.8 g. " */
+  function liters(P) {
+    var i = P.uo === 'L' ? P.want : P.o.inL;
+    return i == null ? '' : (P.uo === 'L' ? P.gt : P.q[i]) + ' L of ' + Bca.show(P, i) + ' is ' + (P.uo === 'L' ? P.ga[i] : P.g[i]) + ' g. ';
+  }
   function total(P) { return Gram.sf(P.v.B[0] * P.M[0] + P.v.B[1] * P.M[1], 3); }
   /* o.before: only the first bar */
   function mass(P, o) {
@@ -63,7 +69,7 @@ var Figs = (function () {
     if (!o.before) { var B = bar('After', after, A.h + 4, 28, (W - LEFT - 2) / sum(after)); kids = kids.concat(B.n); ht += 4 + B.h; }
     function words(l) { return l.map(function (x) { return x.t; }).join(', '); }
     return h('div', { class: 'fig mass' }, [svg(ht, 'Mass before: ' + words(before) + '. ' + (o.before ? '' : 'Mass after: ' + words(after) + '.'), kids),
-      o.before ? null : h('p', { class: 'fig-cap', text: 'Mass check: about ' + total(P) + ' g before and after. Nothing is lost.' })]);
+      o.before ? null : h('p', { class: 'fig-cap', text: liters(P) + 'Mass check: about ' + total(P) + ' g before and after. Nothing is lost.' })]);
   }
 
   /* o: { pct: number to show or null for a question mark, act, th: texts, f: product } */
@@ -91,5 +97,16 @@ var Figs = (function () {
     return h('figure', { class: 'pbox molar' }, [n]);
   }
 
-  return { amounts: amounts, mass: mass, yields: yields, yieldOf: yieldOf, molar: molar, total: total };
+  /* L: a line in liters, below 1 mol. known: show the 22.4 (not while it is being recalled) */
+  function gas(L, known) {
+    var v = Gram.val(Gram.toMol(L) ? L.from : L.to), w = 200, x = 2, y = 22, ht = 74, part = (w - 4) * v / Gram.STP, F = Chem.pretty(L.f), t = (Gram.toMol(L) ? L.from : L.to) + ' L';
+    return h('div', { class: 'fig gas' }, [svg(116, 'A box of 1 mol of gas at STP, ' + (known ? '22.4' : 'an unknown number of') + ' liters. ' + t + ' of ' + F + ' is ' + (known ? 'filled in: ' + Gram.sf(v / Gram.STP, 3) + ' of the box.' : 'part of it.'), [
+      s('text', { x: w / 2, y: 14, class: 'fig-t', 'text-anchor': 'middle', 'font-size': 13 }, ['1 mol of any gas: ' + (known ? '22.4' : '?') + ' L']),
+      s('rect', { x: x, y: y, width: w - 4, height: ht, class: 'seg whole' }),
+      s('rect', { x: x, y: y, width: part, height: ht, class: 'seg s0' }),
+      s('text', { x: x + part / 2, y: y + ht + 15, class: 'fig-t', 'text-anchor': part < 60 ? 'start' : 'middle', dx: part < 60 ? -part / 2 : 0 }, [t + ' ' + F])
+    ], w)]);
+  }
+
+  return { gas: gas, amounts: amounts, mass: mass, yields: yields, yieldOf: yieldOf, molar: molar, total: total };
 })();

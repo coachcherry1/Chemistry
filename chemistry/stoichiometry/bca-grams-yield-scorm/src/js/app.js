@@ -2,9 +2,10 @@
  *
  * Parts 1 to 4 are the lesson (nothing graded): a BCA table and two
  * conversions from memory, whole problems from grams, percent yield, and
- * mistakes and recall. Part 5 is graded: four problems from grams, an item for
- * each step (grams to moles, the three rows of the table, moles to grams, and
- * percent yield where it is asked), where the first Check counts.
+ * mistakes and recall. Part 5 is graded: four problems (a gas in liters at STP
+ * in two of them), an item for each step (to moles, the three rows of the table,
+ * back from moles, and percent yield where it is asked), where the first Check
+ * counts.
  *
  * Score = items right the first time / 22, sent as cmi.core.score.raw (0 to
  * 100) after every item, with one cmi.interactions record each. Retakes give
@@ -15,15 +16,15 @@ var App = (function () {
 
   /* Bump whenever the steps, the pools or a reaction change: a save from an
      older release is then discarded. */
-  var SCHEMA = 1;
+  var SCHEMA = 2;
   var h = UI.h;
 
   var PARTS = ['Warm-up', 'From grams', 'Percent yield', 'Check yourself', 'Graded', 'Results'];
   var STEPS = [
     { id: 'warm', part: 1, kind: 'bca', title: 'From memory: a BCA table',
       text: 'A table like the ones in the last activity, with nothing filled in but Before. Not graded.' },
-    { id: 'convert', part: 1, kind: 'convert', title: 'From memory: grams and moles',
-      text: 'Type the molar mass (to the tenths place) and the answer. Use any calculator and the periodic table button.' },
+    { id: 'convert', part: 1, kind: 'convert', title: 'From memory: grams, liters and moles',
+      text: 'Fill in the blanks, with molar masses to the tenths place. Use any calculator and the periodic table button.' },
     { id: 'predict', part: 2, kind: 'predict', title: 'Can you tell from the grams?', words: true,
       text: 'A balance reads grams, not moles. Nitrogen and hydrogen make ammonia.' },
     { id: 'worked', part: 2, kind: 'worked', title: 'Grams in, grams out', words: true,
@@ -31,9 +32,9 @@ var App = (function () {
     { id: 'check', part: 2, kind: 'check', title: 'The mass check', words: true,
       text: 'A quick way to catch a mistake in any problem from grams.' },
     { id: 'faded', part: 2, kind: 'work', o: 'faded', opts: { start: 'T', pics: 'both', help: true }, title: 'Your turn, with some help', words: true,
-      text: 'Magnesium burns to make magnesium oxide. The grams are already changed to moles. Fill in the table, then go back to grams.' },
+      text: 'Carbon monoxide burns to make carbon dioxide. The grams and the liters are already changed to moles. Fill in the table, then go back to liters.' },
     { id: 'alone', part: 2, kind: 'work', o: 'alone', opts: { start: 'G', pics: 'before' }, title: 'A whole problem on your own', words: true,
-      text: 'Copper and oxygen make copper(II) oxide. Read what the question asks for.' },
+      text: 'Copper and oxygen make copper(II) oxide. Read the units, and what the question asks for.' },
     { id: 'yields', part: 3, kind: 'yields', title: 'How much did you really get?', words: true,
       lead: ['Theoretical yield: ', 'the most product that could form, from the table. ', 'Actual yield: ', 'the product really collected and weighed. ', 'Percent yield: ', 'actual ÷ theoretical × 100.'] },
     { id: 'causes', part: 3, kind: 'causes', title: 'Why is it not 100%?', words: true,
@@ -43,7 +44,7 @@ var App = (function () {
     { id: 'recall', part: 4, kind: 'recall', title: 'From memory: the whole method',
       text: 'The key words are put away for this one.' },
     { id: 'set', part: 5, kind: 'set', title: 'Graded problems',
-      text: Gen.COUNT + ' problems. Your first Check of each step counts. Significant figures never cost you a point. Read what each question asks for, and have a calculator ready.' },
+      text: Gen.COUNT + ' problems. Your first Check of each step counts. Significant figures never cost you a point. Read the units and what each question asks for, and have a calculator ready.' },
     { id: 'results', part: 6, kind: 'results', title: 'Results', text: '' }
   ];
   var WORDS = [
@@ -51,6 +52,7 @@ var App = (function () {
     ['Excess reactant', 'the reactant that is left over.'],
     ['Moles of reaction', 'how much the reaction can run: moles ÷ coefficient.'],
     ['Molar mass', 'the grams in 1 mol of a substance.'],
+    ['Gas at STP', '0 °C and 1 atm. 1 mol of any gas takes up 22.4 L.'],
     ['Theoretical yield', 'the most product that could form, worked out from the table.'],
     ['Actual yield', 'the product really collected and weighed.'],
     ['Percent yield', 'actual yield ÷ theoretical yield × 100.']
@@ -219,11 +221,11 @@ var App = (function () {
     var list = problems(), right = rightItems(), pct = Math.round(100 * right / ITEMS), best = Math.round(state.best || 0);
     var ys = list.filter(function (p) { return p.ask === 'yield'; }).length;
     var SKILL = [
-      ['Grams to moles', rightStage('G'), Gen.COUNT, 'convert'],
+      ['Grams or liters to moles', rightStage('G'), Gen.COUNT, 'convert'],
       ['Moles of reaction and the limiting reactant', rightStage('R'), Gen.COUNT, 'predict'],
       ['The Change row', rightStage('C'), Gen.COUNT, 'warm'],
       ['The After row', rightStage('A'), Gen.COUNT, 'warm'],
-      ['Choosing the amount, and moles to grams', rightStage('M'), Gen.COUNT, 'worked'],
+      ['Choosing the amount, then grams or liters', rightStage('M'), Gen.COUNT, 'worked'],
       ['Percent yield', rightStage('Y'), ys, 'yields']
     ];
     var box = panel(state.att > 1 ? 'Attempt ' + state.att : 'Your score', null, [
@@ -238,7 +240,8 @@ var App = (function () {
     ]);
     var ideas = [
       'Grams cannot be compared. Change both reactants to moles first.',
-      'The table is always in moles. Go back to grams only at the end.',
+      'The table is always in moles. Go back to grams or liters only at the end.',
+      'At STP, 1 mol of any gas is 22.4 L. That is only for gases.',
       'A molar mass is for 1 mol. The coefficients are used in the table and nowhere else.',
       'Mass check: product and leftovers together weigh what you started with.',
       'Percent yield = actual ÷ theoretical × 100, both in grams of the same product.'
@@ -246,7 +249,7 @@ var App = (function () {
     el.stage.appendChild(h('div', { class: 'grid2' }, [box, panel('Big ideas', null, [h('ul', { class: 'keylist' }, ideas.map(function (t) { return h('li', { text: t }); }))])]));
     el.stage.appendChild(panel('Your problems, worked', '★ every step right on the first Check', [h('div', { class: 'review-tables' }, list.map(function (p, i) {
       var w = state.p[i] || {}, ok = clean(w, p);
-      return h('details', { class: ok ? 'right' : 'wrong' }, [h('summary', null, [(ok ? '★ ' : '✓ ') + (i + 1) + '. ' + Chem.equation(p.rx, p.coefs) + '  (' + (p.ask === 'yield' ? p.pt + '% yield' : p.gt + ' g ' + Bca.show(p, p.want) + (p.ask === 'left' ? ' left over' : '')) + ')']),
+      return h('details', { class: ok ? 'right' : 'wrong' }, [h('summary', null, [(ok ? '★ ' : '✓ ') + (i + 1) + '. ' + Chem.equation(p.rx, p.coefs) + '  (' + (p.ask === 'yield' ? p.pt + '% yield' : p.gt + ' ' + p.uo + ' ' + Bca.show(p, p.want) + (p.ask === 'left' ? ' left over' : '')) + ')']),
         h('p', { class: 'given-line', text: Gram.prompt(p) })].concat(solution(p)));
     }))]));
     var again = h('button', { type: 'button', class: 'primary', text: 'Start a new attempt' });
@@ -266,8 +269,8 @@ var App = (function () {
     var box = h('div', { class: 'screen-box', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'introTitle' }, [
       h('h2', { id: 'introTitle', text: document.title }),
       Figs.yieldOf(P, true),
-      h('p', { text: 'In a lab you weigh things in grams, but reactions run in moles. Here you take grams to moles, use a BCA table, come back to grams, and find out how much of the possible product you really got.' }),
-      h('p', { text: 'You need two things you already know: BCA tables in moles, and changing grams to moles. Have a calculator ready.' }),
+      h('p', { text: 'In a lab you weigh things in grams, but reactions run in moles. Here you take grams (or liters of a gas) to moles, use a BCA table, come back from moles, and find out how much of the possible product you really got.' }),
+      h('p', { text: 'You need two things you already know: BCA tables in moles, and changing grams and liters of a gas at STP to moles. Have a calculator ready.' }),
       h('p', { text: 'The lesson comes first and is not graded. Then ' + Gen.COUNT + ' graded problems. Your first Check of each step counts. About ' + CONFIG.minutes + ' minutes. Your progress is saved if you leave.' }),
       h('p', { class: 'screen-note', text: 'Works with a mouse, a touch screen or the keyboard (Tab between boxes, Enter to check, type − or + for a sign).' })
     ]);

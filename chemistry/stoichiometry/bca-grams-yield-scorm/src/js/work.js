@@ -3,10 +3,11 @@
  *   Work.create(host, P, work, opts)
  *   Work.line(L, work, key, o)       one line of dimensional analysis with its blanks
  *
- * Stages: G grams to moles (both reactants), T the BCA table (table.js, shared
- * with package 1), M the amount that answers the question, picked in the
- * finished table and changed to grams, Y percent yield. A stage appears when
- * the one before it is right; finished stages shrink to one line.
+ * Stages: G grams (or liters of a gas) to moles, both reactants, T the BCA
+ * table (table.js, shared with package 1), M the amount that answers the
+ * question, picked in the finished table and changed to grams or liters, Y
+ * percent yield. A stage appears when the one before it is right; finished
+ * stages shrink to one line.
  *
  * opts: start 'G' | 'T' | 'M' | 'Y' (the stages before it are given), only
  * (stop after the start stage), help (the rule is shown), pics (as in
@@ -23,37 +24,39 @@ var Work = (function () {
   'use strict';
   var h = UI.h;
   var NAMES = { G: 'Grams to moles', T: 'BCA table', M: 'Moles to grams', Y: 'Percent yield' };
-  var RULE = {
-    G: 'Divide by the molar mass, so the grams cancel.',
-    M: 'Multiply by the molar mass, so the moles cancel. The coefficient was already used in the table.',
-    Y: 'Actual yield ÷ theoretical yield × 100.'
-  };
+  /* a stage is named after the units of this problem */
+  function stageName(P, s) { return s === 'G' && P.o.inL != null ? 'Grams and liters to moles' : s === 'M' && P.uo === 'L' ? 'Moles to liters' : NAMES[s]; }
+  function rule(P, s) {
+    return s === 'G' ? 'Divide by the molar mass, so the grams cancel.' + (P.o.inL != null ? ' Divide liters of a gas at STP by 22.4 L.' : '')
+      : s === 'M' ? 'Multiply by ' + (P.uo === 'L' ? '22.4 L' : 'the molar mass') + ', so the moles cancel. The coefficient was already used in the table.'
+      : 'Actual yield ÷ theoretical yield × 100.';
+  }
 
   function math(tex) { var n = h('div', { class: 'eq' }); Tex.render(n, tex, true); return n; }
 
   /* ------------------------------------------------- a line with blanks */
 
-  /* L: as in Gram.lineG. o: { onType, onEnter, fixed (the molar mass is already known) } */
+  /* L: as in Gram.lineG. The first blank is the molar mass, or 22.4 for liters of a gas. o: { onType, onEnter, fixed (that number is already known) } */
   function line(L, t, key, o) {
-    var F = Chem.pretty(L.f), gm = L.dir === 'gm', u1 = gm ? 'g' : 'mol', u2 = gm ? 'mol' : 'g';
+    var F = Chem.pretty(L.f), gm = Gram.toMol(L), u = Gram.unitOf(L), u1 = gm ? u : 'mol', u2 = gm ? 'mol' : u, K = Gram.per(L);
     function blank(k, label, cls) {
       var inp = h('input', { type: 'text', class: 'cell ' + cls, inputmode: 'decimal', autocomplete: 'off', maxlength: '9', value: t[k + key] || '', 'aria-label': label });
       inp.addEventListener('input', function () { t[k + key] = inp.value.trim(); inp.classList.remove('ok', 'wrong'); o.onType(); });
       inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') o.onEnter(); });
       return inp;
     }
-    var mm = o.fixed ? null : blank('m', 'Molar mass of ' + F, 'mm'), out = blank('o', (gm ? 'Moles' : 'Grams') + ' of ' + F, 'out');
-    var known = h('b', { text: Mass.text(L.f) });
+    var mm = o.fixed ? null : blank('m', Gram.inL(L) ? 'Liters in 1 mol of ' + F + ' at STP' : 'Molar mass of ' + F, 'mm'), out = blank('o', (gm ? 'Moles' : u === 'L' ? 'Liters' : 'Grams') + ' of ' + F, 'out');
+    var known = h('b', { text: K });
     function unit(u, cut) { return h('span', { class: 'tok' + (cut ? ' cx' : ''), text: u + ' ' + F }); }
-    var mass = h('span', null, [mm || known, ' ', unit('g', gm)]), one = h('span', null, ['1 ', unit('mol', !gm)]);
-    var node = h('div', { class: 'da', 'data-f': L.f }, [
+    var mass = h('span', null, [mm || known, ' ', unit(u, gm)]), one = h('span', null, ['1 ', unit('mol', !gm)]);
+    var node = h('div', { class: 'da', 'data-f': L.f, 'data-u': u }, [
       h('span', { class: 'da-piece' }, [h('b', { text: L.from }), ' ', unit(u1, true)]),
       h('span', { class: 'da-piece' }, [h('span', { class: 'da-op', text: '×' }), h('span', { class: 'da-frac' }, [h('span', { class: 'da-num' }, [gm ? one : mass]), h('span', { class: 'da-den' }, [gm ? mass : one])])]),
       h('span', { class: 'da-piece' }, [h('span', { class: 'da-op', text: '=' }), out, ' ', unit(u2)])
     ]);
     return {
       node: node, mm: mm, out: out,
-      judge: function () { return Gram.judgeLine(L, mm ? mm.value : Mass.text(L.f), out.value); },
+      judge: function () { return Gram.judgeLine(L, mm ? mm.value : K, out.value); },
       mark: function (r) {
         [['mm', mm], ['out', out]].forEach(function (p) {
           if (!p[1]) return;
@@ -62,10 +65,11 @@ var Work = (function () {
           p[1].classList.toggle('wrong', bad); p[1].classList.toggle('ok', r.kind === 'right' || (r.kind === 'wrong' && !bad && p[0] === 'mm'));
         });
       },
-      typed: function () { return (mm ? mm.value + ' g/mol, ' : '') + out.value + ' ' + u2 + ' ' + F; },
-      want: Mass.text(L.f) + ' g/mol, ' + L.to + ' ' + u2 + ' ' + F
+      typed: function () { return (mm ? mm.value + ' ' + u + '/mol, ' : '') + out.value + ' ' + u2 + ' ' + F; },
+      want: wanted(L)
     };
   }
+  function wanted(L) { var u = Gram.unitOf(L); return Gram.per(L) + ' ' + u + '/mol, ' + L.to + ' ' + (Gram.toMol(L) ? 'mol' : u) + ' ' + Chem.pretty(L.f); }
 
   function tableBtn() { return h('button', { type: 'button', class: 'ghostbtn pt-btn', text: 'Periodic table', onclick: function (ev) { Ptable.toggle(ev.currentTarget); } }); }
 
@@ -101,7 +105,7 @@ var Work = (function () {
     /* ---- what is already worked out, one short line each */
     function doneLines() {
       var out = [];
-      function add(L) { out.push(h('span', { class: 'did' }, [h('b', { text: L.from }), ' ' + (L.dir === 'gm' ? 'g ' : 'mol ') + Chem.pretty(L.f) + ' = ', h('b', { text: L.to }), ' ' + (L.dir === 'gm' ? 'mol ' : 'g ') + Chem.pretty(L.f)])); }
+      function add(L) { out.push(h('span', { class: 'did' }, [h('b', { text: L.from }), ' ' + (Gram.toMol(L) ? Gram.unitOf(L) : 'mol') + ' ' + Chem.pretty(L.f) + ' = ', h('b', { text: L.to }), ' ' + (Gram.toMol(L) ? 'mol' : Gram.unitOf(L)) + ' ' + Chem.pretty(L.f)])); }
       if (past('G')) [0, 1].forEach(function (i) { add(Gram.lineG(P, i)); });
       if (past('M') && at('M') <= at(last)) add(Gram.lineM(P, 'A', P.want));
       if (past('Y')) out.push(h('span', { class: 'did' }, [P.act + ' ÷ ' + P.gt + ' × 100 = ', h('b', { text: P.pt + '%' })]));
@@ -169,16 +173,16 @@ var Work = (function () {
       if (work.s === 'T') { stageBox.appendChild(fb); return; }
       var ask, body = [], o = { onType: save, onEnter: check };
       if (work.s === 'G') {
-        ask = 'Change the grams of each reactant to moles.';
+        ask = 'Change the ' + (P.o.inL != null ? 'amount' : 'grams') + ' of each reactant to moles.';
         body = [h('p', { class: 'pic-eq left', text: Chem.equation(P.rx, P.coefs) })];
         parts = [0, 1].map(function (i) { return line(Gram.lineG(P, i), work.t, String(i), o); });
         body.push(h('div', { class: 'da-rows' }, parts.map(function (x) { return x.node; })));
       } else if (work.s === 'M') {
         ask = opts.help && P.ask === 'yield' ? 'Theoretical yield: tap the moles of ' + Bca.show(P, P.T) + ' that could form, then change them to grams.'
-          : P.ask === 'yield' ? 'Which amount in the table do you need next? Tap it, then change it to grams.' : 'Which amount in the table answers the question? Tap it, then change it to grams.';
+          : P.ask === 'yield' ? 'Which amount in the table do you need next? Tap it, then change it to grams.' : 'Which amount in the table answers the question? Tap it, then change it to ' + (P.uo === 'L' ? 'liters' : 'grams') + '.';
         if (work.k) {
           var i = +work.k.charAt(1);
-          parts = [line(Gram.lineM(P, work.k.charAt(0), i), work.t, 'x', { onType: save, onEnter: check, fixed: i < 2 })];
+          parts = [line(Gram.lineM(P, work.k.charAt(0), i), work.t, 'x', { onType: save, onEnter: check, fixed: Gram.known(P, i) })];
           body.push(h('div', { class: 'da-rows' }, [parts[0].node]));
         } else body.push(h('p', { class: 'muted pick-first', text: 'Tap a number in the Before, Change or After row.' }));
       } else {
@@ -196,7 +200,7 @@ var Work = (function () {
           opts.help || work.g.Y === 0 ? Figs.yieldOf(P, false) : null]));
       }
       var showBtn = h('button', { type: 'button', class: 'ghostbtn show-work', hidden: work.m < 3, text: 'Show me', onclick: showMe });
-      stageBox.appendChild(h('p', { class: 'todo' }, [h('b', { text: ask }), opts.help ? ' ' + RULE[work.s] : null]));
+      stageBox.appendChild(h('p', { class: 'todo' }, [h('b', { text: ask }), opts.help ? ' ' + rule(P, work.s) : null]));
       body.forEach(function (n) { stageBox.appendChild(n); });
       stageBox.appendChild(h('div', { class: 'btnrow' }, [h('button', { type: 'button', class: 'primary work-check', hidden: work.s === 'M' && !work.k, text: 'Check', onclick: check }), showBtn, work.s === 'Y' || (work.s === 'M' && !work.k) ? null : tableBtn()]));
       stageBox.appendChild(fb);
@@ -211,7 +215,7 @@ var Work = (function () {
       root.appendChild(h('div', { class: 'panel-head' }, [
         h('ol', { class: 'stages', 'aria-label': 'Steps' }, all.filter(function (s) { return at(s) <= at(last); }).map(function (s) {
           var now = !work.r && s === work.s;
-          return h('li', { class: now ? 'now' : past(s) ? 'did-s' : '', 'aria-current': now ? 'step' : null, text: (past(s) ? '✓ ' : '') + NAMES[s] });
+          return h('li', { class: now ? 'now' : past(s) ? 'did-s' : '', 'aria-current': now ? 'step' : null, text: (past(s) ? '✓ ' : '') + stageName(P, s) });
         })), opts.hint ? h('span', { class: 'hint', text: opts.hint }) : null]));
       root.appendChild(h('p', { class: 'given-line', text: Gram.prompt(P) }));
       var d = doneLines();
@@ -249,7 +253,7 @@ var Work = (function () {
       var res = parts.map(function (x) { return x.judge(); });
       if (res.some(function (r) { return r.kind === 'blank'; })) { note('Fill in every box with a number, then Check.', 'tip'); return; }
       var typed = parts.map(function (x) { return x.typed(); }).join('; ');
-      var L = work.s === 'M' ? Gram.lineM(P, 'A', P.want) : null, want = L ? Mass.text(L.f) + ' g/mol, ' + L.to + ' g ' + Chem.pretty(L.f) : parts.map(function (x) { return x.want; }).join('; ');
+      var L = work.s === 'M' ? Gram.lineM(P, 'A', P.want) : null, want = L ? wanted(L) : parts.map(function (x) { return x.want; }).join('; ');
       if (work.s === 'M') {
         var why = Gram.judgePick(P, work.k.charAt(0), +work.k.charAt(1));
         if (why) {
@@ -285,9 +289,9 @@ var Work = (function () {
       advance(good(), r.note);
     }
     function good() {
-      var w = Bca.show(P, P.want);
+      var w = Bca.show(P, P.want), amt = P.gt + ' ' + P.uo;
       if (work.s === 'G') return 'Right. Now the table can be used: it is always in moles.';
-      if (work.s === 'M') return P.ask === 'left' ? 'Right. ' + P.gt + ' g of ' + w + ' is left over.' : P.ask === 'yield' ? 'Right. ' + P.gt + ' g is the theoretical yield: the most ' + w + ' that could form.' : 'Right. ' + P.gt + ' g of ' + w + ' can form.';
+      if (work.s === 'M') return P.ask === 'left' ? 'Right. ' + P.gt + ' g of ' + w + ' is left over.' : P.ask === 'yield' ? 'Right. ' + P.gt + ' g is the theoretical yield: the most ' + w + ' that could form.' : 'Right. ' + amt + ' of ' + w + ' can form.';
       return 'Right. ' + P.act + ' g is ' + P.pt + '% of the ' + P.gt + ' g that could form.';
     }
     function advance(text, n) {
@@ -301,7 +305,7 @@ var Work = (function () {
       msg = null;
     }
     function showMe() {
-      var how = work.s === 'G' ? 'Each is grams ÷ molar mass.' : work.s === 'M' ? P.mol + ' mol × ' + Mass.text(P.sp[P.want]) + ' g/mol = ' + P.gt + ' g of ' + Bca.show(P, P.want) + '.' : P.act + ' ÷ ' + P.gt + ' × 100 = ' + P.pt + '%.';
+      var how = work.s === 'G' ? (P.o.inL != null ? 'Grams ÷ molar mass, and liters ÷ 22.4.' : 'Each is grams ÷ molar mass.') : work.s === 'M' ? P.mol + ' mol × ' + Gram.per(Gram.lineM(P, 'A', P.want)) + ' ' + P.uo + '/mol = ' + P.gt + ' ' + P.uo + ' of ' + Bca.show(P, P.want) + '.' : P.act + ' ÷ ' + P.gt + ' × 100 = ' + P.pt + '%.';
       advance('Shown for you. ' + how);
     }
 
@@ -315,5 +319,5 @@ var Work = (function () {
     if (l) window.scrollTo(0, Math.max(0, l.getBoundingClientRect().top + window.scrollY - 60));
   });
 
-  return { create: create, line: line, math: math, tableBtn: tableBtn, NAMES: NAMES, RULE: RULE, reveal: reveal };
+  return { create: create, line: line, math: math, tableBtn: tableBtn, NAMES: NAMES, stageName: stageName, rule: rule, reveal: reveal };
 })();

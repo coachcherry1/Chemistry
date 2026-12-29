@@ -1,5 +1,19 @@
 # Learning review: BCA Tables from Grams and Percent Yield
 
+## 2026-12-29, v2 (liters of a gas at STP added, at the teacher's request; not used by a class yet)
+
+**What changed:** a third line in the warm-up (4.48 L of N₂ to moles), a gas in liters in the two problems before the graded part, and in two of the four graded ones (one gives a gas in liters, one asks for
+liters of a gas product). Still 13 steps, 4 graded problems and 22 items.
+
+- **Novice:** 22.4 L is recalled on its own, with a box that is 1 mol of any gas and the 4.48 L filled in, before it is mixed with molar masses. STP is defined there (0 °C and 1 atm) and stays under Key words. The worked example, the
+  mass check, percent yield and the three wrong solutions stay in grams, so each still has one new idea.
+- **Interleaving:** gases come in grams as well as liters, so the unit has to be read each time. In the problem done alone, O₂ is given in liters and what is left of it is asked in grams: 22.4 going in, 32.0 coming out.
+- **Plan for error:** a molar mass used for liters, 22.4 used for grams, and 22.4 times a coefficient each have their own line of feedback.
+- **Dual coding:** the box of 1 mol; and where a gas is in liters, the bars at the end say what it weighs, so the mass check still works.
+- **Watch:** the stage names say "Grams and liters to moles" or "Moles to liters". They repeat the units in the question and do not say which number to use. If students still use 22.4 for a solid, a fourth wrong solution in
+  "Find the mistake" is the place for it.
+- **Fixed on the way:** an amount that rounded up to 100 was printed as 100.0.
+
 ## 2026-12-29, v1 (first build, before any student or the teacher has used it)
 
 Built with the teacher's answers on package 1: both amounts always given, 4 graded problems, the limiting reactant alone never enough, no moles-per-particle legend.

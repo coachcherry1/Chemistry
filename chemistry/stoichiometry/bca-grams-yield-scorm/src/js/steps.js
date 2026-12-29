@@ -1,6 +1,6 @@
 /* steps.js: the lesson steps, none of them graded.
  *
- *   Steps.convert   grams to moles, then moles to grams, one line each
+ *   Steps.convert   grams to moles, moles to grams, liters of a gas to moles, one line each
  *   Steps.predict   who runs out? a guess from the grams, then the particles
  *   Steps.worked    one whole problem from grams, a line at a time
  *   Steps.check     the mass check: why grams add up and moles do not
@@ -105,8 +105,10 @@ var Steps = (function () {
     var LS = Gen.LESSON.convert, root = h('div', { class: 'conv' });
     st.t = st.t || {}; st.k = st.k || 0;
     host.appendChild(root);
-    var ASK = ['How many moles are in ' + LS[0].from + ' g of water, ' + Chem.pretty(LS[0].f) + '?', 'What is the mass of ' + LS[1].from + ' mol of carbon dioxide, ' + Chem.pretty(LS[1].f) + '?'];
-    var WHY = ['Dividing by the molar mass cancels the grams.', 'Multiplying by the molar mass cancels the moles.'];
+    var ASK = ['How many moles are in ' + LS[0].from + ' g of water, ' + Chem.pretty(LS[0].f) + '?', 'What is the mass of ' + LS[1].from + ' mol of carbon dioxide, ' + Chem.pretty(LS[1].f) + '?',
+      'How many moles are in ' + LS[2].from + ' L of nitrogen gas, ' + Chem.pretty(LS[2].f) + ', at STP?'];
+    var WHY = ['Dividing by the molar mass cancels the grams.', 'Multiplying by the molar mass cancels the moles.',
+      'Dividing by 22.4 L cancels the liters. It is the same for every gas at STP, so no molar mass is needed.'];
     var n0 = '';
     function draw(focus) {
       root.innerHTML = '';
@@ -114,14 +116,16 @@ var Steps = (function () {
         if (k > st.k) return;
         var done = k < st.k, F = Chem.pretty(L.f);
         var body = [h('p', { class: 'prompt', text: ASK[k] })];
-        var pic = h('div', { class: 'conv-pic' }, [Figs.molar(L.f), h('p', { class: 'muted', text: 'One ' + F + '. Add up its atomic masses for the molar mass.' })]);
+        var pic = h('div', { class: 'conv-pic' }, Gram.inL(L) ? [Figs.gas(L, done), h('p', { class: 'muted', text: 'STP is 0 °C and 1 atm.' })]
+          : [Figs.molar(L.f), h('p', { class: 'muted', text: 'One ' + F + '. Add up its atomic masses for the molar mass.' })]);
         if (done) {
           body.push(Work.math(Gram.texLine(L)));
-          body.push(h('p', { class: 'fb show good' }, ['Right. ' + Mass.sum(L.f) + ' = ' + Mass.text(L.f) + '. ' + WHY[k], k === st.k - 1 && n0 ? h('span', { class: 'sf', text: n0 }) : null]));
+          body.push(h('p', { class: 'fb show good' }, ['Right. ' + (Gram.inL(L) ? '' : Mass.sum(L.f) + ' = ' + Mass.text(L.f) + '. ') + WHY[k], k === st.k - 1 && n0 ? h('span', { class: 'sf', text: n0 }) : null]));
         } else {
           var fb = h('p', { class: 'fb', role: 'status' });
           var go = function () {
             var r = ln.judge();
+            if (r.kind !== 'right') setTimeout(function () { Work.reveal(fb.parentNode, fb); }, 0);
             if (r.kind === 'blank') { fb.className = 'fb show tip'; fb.textContent = 'Fill in both boxes with a number, then Check.'; return; }
             if (r.kind === 'round') { fb.className = 'fb show tip'; fb.textContent = 'Rounded too far. Keep 3 significant figures.'; return; }
             if (r.kind === 'wrong') { ln.mark(r); fb.className = 'fb show bad'; fb.textContent = r.msg; return; }
@@ -137,7 +141,7 @@ var Steps = (function () {
       });
       if (focus) { var f = root.querySelector('input.cell'); if (f) f.focus({ preventScroll: true }); }
     }
-    function end() { cb.complete('Grams to moles: divide by the molar mass. Moles to grams: multiply by it. The coefficients are not used here.'); }
+    function end() { cb.complete('To moles: divide grams by the molar mass, and liters of a gas at STP by 22.4. Back from moles: multiply. The coefficients are not used here.'); }
     draw();
     if (st.k >= LS.length) end();
     return { done: st.k >= LS.length };
@@ -341,7 +345,7 @@ var Steps = (function () {
 
   /* ----------------------------------------------------------- from memory */
 
-  var ORDER = ['Change the grams of both reactants to moles', 'Write the moles in the Before row', 'Divide by the coefficients to find the limiting reactant', 'Fill in Change and After', 'Change the moles you need back to grams', 'Divide the actual yield by the theoretical yield, × 100'];
+  var ORDER = ['Change both reactants to moles', 'Write the moles in the Before row', 'Divide by the coefficients to find the limiting reactant', 'Fill in Change and After', 'Change the moles you need back to grams or liters', 'Divide the actual yield by the theoretical yield, × 100'];
   var RECALLQ = { id: 'recall', stem: 'Which number is the theoretical yield?',
     c: ['The grams of product the table says could form', 'The grams of product collected and weighed in the lab', 'The grams of both reactants added together'],
     f: ['', 'That is the actual yield. Theoretical means worked out, not weighed.', 'Some of that is often left over. Only the limiting reactant decides how much can form.'],

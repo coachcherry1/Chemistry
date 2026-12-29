@@ -37,8 +37,8 @@ const shots = process.env.SHOTS;
     const v = App.STEPS.filter((s) => s.kind !== 'set').map((s) => ({ id: s.id, kind: s.kind, q: '&seed=1', name: s.id }));
     /* the graded problems with the longest formulas and questions, and one of each kind */
     [1, 2, 3, 4].forEach((seed) => {
-      const l = Gen.set(seed).map((p, i) => ({ i: i + 1, n: p.sp.length * 100 + p.sp.join('').length + Gram.prompt(p).length, k: p.ask }));
-      const pick = [l.slice().sort((x, y) => y.n - x.n)[0]].concat(seed === 1 ? [l.find((x) => x.k === 'left'), l.find((x) => x.k === 'product')] : []);
+      const l = Gen.set(seed).map((p, i) => ({ i: i + 1, n: p.sp.length * 100 + p.sp.join('').length + Gram.prompt(p).length, k: p.ask, gas: p.o.inL != null }));
+      const pick = [l.slice().sort((x, y) => y.n - x.n)[0]].concat(seed === 1 ? [l.find((x) => x.k === 'left'), l.find((x) => x.k === 'product'), l.find((x) => x.gas)] : []);
       pick.forEach((x) => v.push({ id: 'set', kind: 'work', q: '&seed=' + seed + '&problem=' + x.i, name: 'set-' + seed + '-' + x.i }));
     });
     return v;
@@ -94,7 +94,7 @@ const shots = process.env.SHOTS;
       const all = document.querySelectorAll('.stage-box .da[data-f]'), P = App.ctl() ? App.ctl().P : null;
       const put = (e, v) => { if (!e) return; e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); };
       if (all.length) {
-        all.forEach((d, i) => { put(d.querySelector('.mm'), x ? '7.7' : Mass.text(d.getAttribute('data-f'))); put(d.querySelector('.out'), x ? '777' : (all.length > 1 ? Gram.lineG(P, i) : Gram.lineM(P, 'A', P.want)).to); });
+        all.forEach((d, i) => { put(d.querySelector('.mm'), x ? '7.7' : d.getAttribute('data-u') === 'L' ? '22.4' : Mass.text(d.getAttribute('data-f'))); put(d.querySelector('.out'), x ? '777' : (all.length > 1 ? Gram.lineG(P, i) : Gram.lineM(P, 'A', P.want)).to); });
       } else { put(document.querySelector('.y-p'), x ? '777' : P.act); put(document.querySelector('.y-q'), x ? '7.7' : P.gt); put(document.querySelector('.y-z'), x ? '77' : P.pt); }
       document.querySelector('.work-check').click();
     }, wrong);
@@ -122,6 +122,9 @@ const shots = process.env.SHOTS;
         await look(v, 'end', [Q, 'table.bca', '.stage-box .fig', '.work-next', '.stage-box .fb'], null);
       } else if (v.kind === 'convert') {
         await look(v, 'start', ['.conv .da', '.conv .molar', '.conv-check'], '.conv');
+        const C = await page.evaluate(() => Gen.LESSON.convert.map((l) => [Gram.per(l), l.to]));
+        for (let k = 0; k < 2; k++) { await page.fill('.conv .mm', C[k][0]); await page.fill('.conv .out', C[k][1]); await page.click('.conv-check'); }
+        await look(v, 'liters', ['.conv .gas', '.conv .da', '.conv-check'], '.conv .panel:last-child');
       } else if (v.kind === 'predict') {
         await page.click('.guess'); await page.locator('.runs').nth(1).click();
         await look(v, 'end', ['.fig', '.stage .pbox', '.runs', '.stage .fb.show'], '.stage .grid2');

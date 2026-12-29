@@ -1,6 +1,6 @@
 # BCA tables: plan for two SCORM packages (honors chemistry and the AP prep program)
 
-Status: **approved 29 December 2026 with the answers below. Both packages are built: package 1 is zip v2, after the teacher's first review; package 2 is zip v1, waiting for the teacher's review.** Fills gaps G1 and G6 of
+Status: **approved 29 December 2026 with the answers below. Both packages are built: package 1 is zip v2, after the teacher's first review; package 2 is zip v2 (liters at STP added), waiting for the teacher's review.** Fills gaps G1 and G6 of
 `ap-chemistry-prep/SIMULATIONS.md`.
 
 ## The teacher's answers (they win over anything below)
@@ -10,7 +10,7 @@ Status: **approved 29 December 2026 with the answers below. Both packages are bu
    It is a row of the table, between Before and Change. In the particle steps the same row reads "Times it can run". Change = the smaller moles of reaction × each coefficient.
 3. **Significant figures are not counted, but explained.** A right value with the wrong figures counts and gets one short line, for example "Sig figs: 1.67, not 1.6667. Dividing keeps 3, like 5.00."
    A number rounded so far that its value changes (2 for 1.67) is sent back to keep 3 figures, and is not counted as a miss.
-4. **No liters at STP.**
+4. **No liters at STP in package 1.** Package 2 has them: see answer 9.
 
 **After trying package 1 (29 December 2026):**
 
@@ -18,6 +18,10 @@ Status: **approved 29 December 2026 with the answers below. Both packages are bu
 6. **4 graded tables, not 8.**
 7. **Finding the limiting reactant must not be enough to answer a graded question.** Three of the four choices have the right one; the rest of the table decides.
 8. **Pictures do not say how many moles a particle stands for** (the teacher asked whether the AP exams do; in the ones read they do not). A key to the atoms, and relative amounts.
+
+**After package 2 was built (29 December 2026):**
+
+9. **Liters of a gas at STP (22.4 L/mol) go into package 2,** because the AP prep course includes them. This replaces answer 4 for package 2 only.
 
 **Changed while building package 1:** Before is typed only in the lesson's "whole table on your own"; in the other tables it is filled in (copying two numbers is not the skill). The mole ratio is taught through
 moles of reaction, so the separate Change row step is gone. The case where both run out is a question in "Nearly the same".
@@ -39,7 +43,7 @@ as with the two mole conversion packages.
 
 - Rows are **Before, Change, After**, each column under its substance in the balanced equation. The table is always in **moles** (particles in the first steps only).
 - The Change row carries signs: minus for reactants, plus for products.
-- Grams never go in the table. They are converted on the way in and on the way out, as separate steps.
+- Grams and liters never go in the table. They are converted on the way in and on the way out, as separate steps.
 - Molar masses to the tenths place, 1.5% tolerance for other periodic tables. Significant figures: see answer 3.
 - Equations are given balanced. Every compound is named and has its formula.
 
@@ -80,13 +84,13 @@ drawn from the table: a student who fills in Change sees that many particles rea
 
 | Step | What students do | Why it is there |
 | --- | --- | --- |
-| 1. A BCA table from memory | 2.00 mol CO and 1.50 mol O₂, every row but Before | Spaced retrieval of package 1 |
-| 2. Grams and moles from memory | 36.0 g of water to moles, 0.250 mol of CO₂ to grams, set up with the units cancelling | Retrieval of mole conversions |
+| 1. A BCA table from memory | 2.00 mol Mg and 1.50 mol O₂, every row but Before | Spaced retrieval of package 1 |
+| 2. Grams, liters and moles from memory | 36.0 g of water to moles, 0.250 mol of CO₂ to grams, 4.48 L of N₂ at STP to moles, set up with the units cancelling | Retrieval of mole conversions |
 | 3. Can you tell from the grams? | 14.0 g N₂ and 4.00 g H₂. Predict who runs out, then decide from the particles | Generation: N₂ does, although it has more grams |
 | 4. Grams in, grams out | That problem worked, a step at a time: 0.500 and 2.00 mol, table, 17.0 g NH₃, 1.0 g H₂ left | Worked example |
 | 5. The mass check | 14.0 + 4.00 = 17.0 + 1.0. Why do grams add up when moles do not? | Elaboration; a check students can use on a test |
-| 6. With some help | 24.3 g Mg and 20.0 g O₂, the moles given and the rules shown (40.3 g MgO) | Fading |
-| 7. On your own | 38.1 g Cu and 12.8 g O₂: how much is left over? | Fading; a different amount to pick |
+| 6. With some help | 28.0 g CO and 8.40 L O₂ at STP, the moles given and the rules shown (16.8 L CO₂) | Fading; liters in and out |
+| 7. On your own | 38.1 g Cu and 8.96 L O₂ at STP: how many grams are left over? | Fading; a different amount to pick; 22.4 going in, a molar mass coming out |
 | 8. How much did you really get? | A yield bar: the table's grams is the full bar, the grams collected fills part. 13.6 g of 17.0 g is 80.0%; then Al₂O₃, 75.0%, from the finished table | Dual coding of a ratio |
 | 9. Why is it not 100%? | Five things that happen in a lab: lowers it, no change, raises it | Elaboration |
 | 10. Find the mistake | Three solutions: grams in the table, a molar mass times 2, dividing by the starting mass. Find it, say why, do it right | Error analysis, after correct examples |
@@ -94,8 +98,8 @@ drawn from the table: a student who fills in Change sees that many particles rea
 | 12. Graded problems | 4 | Below |
 | 13. Results | By skill, every problem worked | Calibration |
 
-**Graded:** 4 problems, 22 items, one per step (grams to moles; moles of reaction with the limiting reactant; Change; After; moles to grams; percent yield where it is asked). One asks for grams of product, one for grams left over, two for
-the percent yield, never two of a kind in a row. In at least two the reactant with more grams runs out, and in at least two the one with more moles. No prompt names the method.
+**Graded:** 4 problems, 22 items, one per step (grams or liters to moles; moles of reaction with the limiting reactant; Change; After; moles to grams or liters; percent yield where it is asked). One asks for liters of a gas product at STP, one for
+grams left over, two for the percent yield, never two of a kind in a row. In one of the last three a gas is given in liters at STP; every other amount is in grams. In at least two the reactant with the larger number runs out, and in at least two the one with more moles. No prompt names the method.
 
 **Decided while building package 2** (the teacher's answers 5 to 8 followed; these are for the teacher's review): 4 graded problems, as in package 1; no separate choice questions, since a problem of five or six steps already asks for more than the limiting reactant;
 "Moles to grams" starts from the whole finished table, and the student picks the amount; numbers already worked out are not typed again.
@@ -129,7 +133,7 @@ the Royal Society of Chemistry's teaching resources. For BCA tables themselves w
 
 ## Left out
 
-Liters at STP, particles, molarity, balancing inside the problem, more than two reactants, ICE tables.
+Liters at STP in package 1, particles, molarity, balancing inside the problem, more than two reactants, ICE tables.
 
 ## Building it
 

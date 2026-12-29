@@ -1,14 +1,17 @@
 /* problems.js: the lesson's mixtures, and one student's four graded problems,
  * made from a seed.
  *
- * Every problem gives the grams of BOTH reactants (the teacher: no table when a
+ * Every problem gives the amounts of BOTH reactants (the teacher: no table when a
  * reactant is only said to be in excess). The four problems use four reactions:
- * one asks for grams of product, one for grams of the excess reactant left
- * over, and two for the percent yield, never side by side.
+ * one asks for liters of a gas product at STP, one for grams of the excess
+ * reactant left over, and two for the percent yield, never side by side. In one
+ * of the last three a gas is given in liters at STP; every other amount is in
+ * grams. So liters are changed to moles once and moles to liters once, and the
+ * unit has to be read each time.
  *
- * Neither shortcut works: in at least two of the four the reactant with MORE
- * grams runs out, in at least two the one with MORE moles does, and it is not
- * always the one written first.
+ * Neither shortcut works: in at least two of the four the reactant with the
+ * LARGER number in the question runs out, in at least two the one with MORE
+ * moles does, and it is not always the one written first.
  */
 var Gen = (function () {
   'use strict';
@@ -17,11 +20,11 @@ var Gen = (function () {
 
   /* The one list of what the lesson uses. No reaction here is ever graded. */
   var LESSON = {
-    warm: { rx: 'co2', n: [4, 3], u: 0.5 },
-    convert: [{ dir: 'gm', f: 'H2O', co: 1, from: '36.0', to: '2.00' }, { dir: 'mg', f: 'CO2', co: 1, from: '0.250', to: '11.0' }],
+    warm: { rx: 'mgo', n: [4, 3], u: 0.5 },
+    convert: [{ dir: 'gm', f: 'H2O', co: 1, from: '36.0', to: '2.00' }, { dir: 'mg', f: 'CO2', co: 1, from: '0.250', to: '11.0' }, { dir: 'Lm', f: 'N2', co: 1, from: '4.48', to: '0.200' }],
     worked: { rx: 'ammonia', n: [2, 8], u: 0.25, ask: 'product' },
-    faded: { rx: 'mgo', n: [8, 5], u: 0.125, ask: 'product' },
-    alone: { rx: 'cuo', n: [6, 4], u: 0.1, ask: 'left' },
+    faded: { rx: 'co2', n: [8, 3], u: 0.125, ask: 'product', inL: 1, outL: true },
+    alone: { rx: 'cuo', n: [6, 4], u: 0.1, ask: 'left', inL: 1 },
     yield: { rx: 'ammonia', n: [2, 8], u: 0.25, ask: 'yield', pct: 80 },
     faded2: { rx: 'al2o3', n: [8, 9], u: 0.1, ask: 'yield', pct: 75 },
     /* line: the first line that is wrong. fix: the stage the student does again */
@@ -55,6 +58,9 @@ var Gen = (function () {
   };
   var TARGET = {};
   Object.keys(POOL).forEach(function (k) { Object.keys(POOL[k]).forEach(function (id) { TARGET[id] = POOL[k][id]; }); });
+  /* where a gas can be in liters: the gas product, and the gas reactants (0, 1) */
+  var GASOUT = { methane: 2, ethene: 2, znhcl: 3, mghcl: 3, fe2o3co: 3 };
+  var GASIN = { nacl: [1], no2: [0, 1], so3: [0, 1], methane: [0, 1], cl2ki: [0], rust: [1], mg3n2: [1], li3n: [1], p4o10: [1], ethene: [0, 1], fe2o3co: [1] };
   var UNITS = [0.05, 0.1, 0.12, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5];
   var PCT = [62, 68, 71, 74, 78, 82, 86, 88, 91, 94];
 
@@ -66,53 +72,61 @@ var Gen = (function () {
   function good(P) {
     if (Math.abs(P.v.R[0] - P.v.R[1]) < 0.12 * Math.max(P.v.R[0], P.v.R[1])) return false;
     if (total(P.before) > 14 || total(P.after) > 14) return false;
-    if (!Gram.fair(P) || P.g.some(function (t) { return +t < 0.5 || +t > 150; })) return false;
-    if (Bca.figures(P.t.A[P.E]) < 2 || P.g.concat(P.ga).some(vague)) return false;
+    if (!Gram.fair(P) || P.g.concat(P.q).some(function (t) { return +t < 0.5 || +t > 150; })) return false;
+    if (Bca.figures(P.t.A[P.E]) < 2 || P.g.concat(P.q, P.ga, P.gt).some(vague)) return false;
+    /* 22.4 L as an amount would look like the number to use */
+    if (P.q.concat(P.uo === 'L' ? P.gt : []).indexOf('22.4') >= 0) return false;
     return P.sp.every(function (f, i) {
       return ['B', 'C', 'A'].every(function (s) { var v = P.v[s][i]; return exact(Math.abs(v)) && Math.abs(v - Gram.val(P.t[s][i])) < 1e-9; });
     });
   }
   var made = {};
-  /* every mixture of a reaction in which reactant lim (0 or 1) runs out */
-  function mixtures(id, lim) {
-    var key = id + lim;
+  /* every mixture of a reaction in which reactant lim (0 or 1) runs out. form: 'g' all in grams, '0' or '1' that reactant in liters, 'out' the gas product in liters */
+  function mixtures(id, lim, form) {
+    var key = id + lim + (form = form || 'g');
     if (made[key]) return made[key];
     var co = Chem.balance(Rx.get(id)), out = [];
     UNITS.forEach(function (u) {
       for (var k = 1; k <= 4; k++) for (var e = 1; e <= 5; e++) {
         var n = [co[0] * k, co[1] * k];
         n[1 - lim] += e;
-        var P = Gram.make({ rx: id, n: n, u: u, ask: 'product', T: TARGET[id] });
+        var P = Gram.make({ rx: id, n: n, u: u, ask: 'product', T: form === 'out' ? GASOUT[id] : TARGET[id], outL: form === 'out', inL: form === '0' || form === '1' ? +form : null });
         if (P.lim === lim && good(P)) out.push(P);
       }
     });
     return (made[key] = out);
   }
-  /* the shortcuts that would give the wrong reactant */
-  function moreGrams(P) { return +P.g[P.lim] > +P.g[P.E]; }
+  /* the shortcuts that would give the wrong reactant: the smaller number in the question, the fewer moles */
+  function larger(P) { return +P.q[P.lim] > +P.q[P.E]; }
   function moreMoles(P) { return P.v.B[P.lim] > P.v.B[P.E]; }
 
   function pick(l, rand) { return l[Math.floor(rand() * l.length)]; }
+  /* two percent yields are never side by side */
+  var ORDERS = [['left', 'yield', 'product', 'yield'], ['yield', 'left', 'yield', 'product'], ['yield', 'product', 'yield', 'left']];
   function trySet(rand) {
     var keys = function (k) { return Object.keys(POOL[k]); };
     var ids = [pick(keys('two'), rand), pick(keys('half'), rand), pick(keys('more'), rand)];
     ids.push(pick(Object.keys(TARGET).filter(function (id) { return ids.indexOf(id) < 0; }), rand));
     ids = UI.shuffle(ids, rand);
-    var asks = rand() < 0.5 ? ['product', 'yield', 'left', 'yield'] : ['left', 'yield', 'product', 'yield'];
+    var asks = ORDERS[Math.floor(rand() * ORDERS.length)], out = asks.indexOf('product');
+    if (GASOUT[ids[out]] == null) return null;
+    var could = [0, 1, 2, 3].filter(function (i) { return i !== out && GASIN[ids[i]]; });
+    if (!could.length) return null;
+    var gas = pick(could, rand);
     var lims = UI.shuffle([0, 1, rand() < 0.5 ? 0 : 1, rand() < 0.5 ? 0 : 1], rand);
     var pcts = UI.shuffle(PCT, rand);
     var P = [];
     for (var i = 0; i < COUNT; i++) {
-      var m = mixtures(ids[i], lims[i]);
+      var m = mixtures(ids[i], lims[i], i === out ? 'out' : i === gas ? String(pick(GASIN[ids[i]], rand)) : 'g');
       if (!m.length) return null;
       var o = pick(m, rand).o, q = Gram.make(o);
-      /* a starting mass can never pass for the theoretical yield */
-      if (asks[i] === 'yield' && [+q.g[0], +q.g[1], +q.g[0] + +q.g[1]].some(function (v) { return Math.abs(v - q.gt) < 0.04 * q.gt; })) return null;
-      q = Gram.make({ rx: o.rx, n: o.n, u: o.u, T: o.T, ask: asks[i], pct: pcts[i] });
+      /* a starting amount can never pass for the theoretical yield */
+      if (asks[i] === 'yield' && [+q.g[0], +q.g[1], +q.g[0] + +q.g[1], +q.q[0], +q.q[1]].some(function (v) { return Math.abs(v - q.gt) < 0.04 * q.gt; })) return null;
+      q = Gram.make({ rx: o.rx, n: o.n, u: o.u, T: o.T, ask: asks[i], pct: pcts[i], inL: o.inL, outL: o.outL });
       if (q.act && vague(q.act)) return null;
       P.push(q);
     }
-    if (P.filter(moreGrams).length < 2 || P.filter(moreMoles).length < 2 || P[0].sp.length > 3) return null;
+    if (P.filter(larger).length < 2 || P.filter(moreMoles).length < 2 || P[0].sp.length > 3) return null;
     return P;
   }
   var sets = {};
@@ -129,8 +143,8 @@ var Gen = (function () {
   function items(P) { return ['G', 'R', 'C', 'A', 'M'].concat(P.ask === 'yield' ? ['Y'] : []); }
   var ITEMS = 22;
 
-  return { COUNT: COUNT, ITEMS: ITEMS, LESSON: LESSON, KEEP_OUT: KEEP_OUT, POOL: POOL, TARGET: TARGET, PCT: PCT, mixtures: mixtures, set: set, fade: fade, items: items,
-           moreGrams: moreGrams, moreMoles: moreMoles };
+  return { COUNT: COUNT, ITEMS: ITEMS, LESSON: LESSON, KEEP_OUT: KEEP_OUT, POOL: POOL, TARGET: TARGET, GASIN: GASIN, GASOUT: GASOUT, PCT: PCT, mixtures: mixtures, set: set, fade: fade, items: items,
+           larger: larger, moreMoles: moreMoles };
 })();
 
 if (typeof module !== 'undefined') module.exports = Gen;

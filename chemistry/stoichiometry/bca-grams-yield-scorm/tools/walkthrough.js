@@ -74,7 +74,7 @@ const fakeLMS = () => {
   const flip = (v) => v; flip.lim = (r) => (r.lim === '0' ? '1' : '0');
 
   /* ---- the lines: grams to moles, moles to grams, percent yield. The answers come from the model of the problem on screen */
-  const facts = () => page.evaluate(() => { const P = App.ctl().P, w = App.ctl().work; return { id: P.id, ask: P.ask, want: P.want, lim: P.lim, coefs: P.coefs, sp: P.sp, mm: P.sp.map((f) => Mass.text(f)), g: P.g, B: P.t.B, A: P.t.A, act: P.act, gt: P.gt, pt: P.pt, s: w.r ? 'end' : w.s === 'T' ? w.tb.s : w.s, m: w.m, r: w.r, g1: w.g, first: Gen.items(P) }; });
+  const facts = () => page.evaluate(() => { const P = App.ctl().P, w = App.ctl().work; return { id: P.id, ask: P.ask, want: P.want, lim: P.lim, coefs: P.coefs, sp: P.sp, mm: P.sp.map((f, i) => (P.u[i] === 'L' || (P.uo === 'L' && i === P.want) ? '22.4' : Mass.text(f))), last: Gram.per(Gram.lineM(P, 'A', P.want)), known: Gram.known(P, P.want), uo: P.uo, g: P.q, B: P.t.B, A: P.t.A, act: P.act, gt: P.gt, pt: P.pt, s: w.r ? 'end' : w.s === 'T' ? w.tb.s : w.s, m: w.m, r: w.r, g1: w.g, first: Gen.items(P) }; });
   async function lines(rows) { for (let i = 0; i < rows.length; i++) { const d = page.locator('.stage-box .da').nth(i); if (await d.locator('.mm').count()) await d.locator('.mm').fill(rows[i][0]); await d.locator('.out').fill(rows[i][1]); } await page.click('.work-check'); }
   const pick = (k) => page.click('.pick[data-k="' + k + '"]');
   const yieldLine = async (a, b, c) => { await page.fill('.y-p', a); await page.fill('.y-q', b); await page.fill('.y-z', c); await page.click('.work-check'); };
@@ -83,7 +83,7 @@ const fakeLMS = () => {
     const f = await facts();
     if ('RCA'.includes(f.s)) { await fill(); await check(); }
     else if (f.s === 'G') await lines([0, 1].map((i) => [f.mm[i], f.B[i]]));
-    else if (f.s === 'M') { await pick('A' + f.want); await lines([[f.mm[f.want], f.gt]]); }
+    else if (f.s === 'M') { await pick('A' + f.want); await lines([[f.last, f.gt]]); }
     else if (f.s === 'Y') await yieldLine(f.act, f.gt, f.pt);
     return f.s;
   }
@@ -120,6 +120,9 @@ const fakeLMS = () => {
   await page.click('.pt-btn'); expect(await page.locator('.pt').count() > 0 || await page.isVisible('text=Periodic table'), 'the periodic table opens'); await snap('table'); await page.click('.pt-btn');
   await page.fill('.mm', '44.0'); await page.fill('.out', '0.00568'); await page.click('.conv-check'); await said(/divided/, 'divided instead');
   { const l = await page.evaluate(() => Gen.LESSON.convert[1]); await page.fill('.out', l.to); await page.click('.conv-check'); }
+  await page.fill('.mm', '28.0'); await page.fill('.out', '0.160'); await page.click('.conv-check'); await said(/molar mass of N₂, for grams/, 'the molar mass for liters'); await snap('convert-liters');
+  await page.fill('.mm', '22.4'); await page.fill('.out', '100'); await page.click('.conv-check'); await said(/multiplied\. Liters/, 'liters multiplied');
+  { const l = await page.evaluate(() => Gen.LESSON.convert[2]); await page.fill('.out', l.to); await page.click('.conv-check'); }
   await snap('convert'); await next('predict');
 
   /* ---- 3: which runs out? */
@@ -136,16 +139,16 @@ const fakeLMS = () => {
   await snap('check'); await next('faded');
 
   /* ---- 6: with help: table, then back to grams */
-  expect((await facts()).s === 'R' && await page.locator('.given-math .eq').count() === 2, 'the grams are changed already');
+  expect((await facts()).s === 'R' && await page.locator('.given-math .eq').count() === 2, 'the amounts are changed already');
   for (let k = 0; k < 3; k++) await right();
   expect((await facts()).s === 'M' && await page.isHidden('.work-check'), 'pick an amount first');
-  await pick('B0'); await page.fill('.stage-box .out', '24.3'); await page.click('.work-check'); await said(/\S{3}/, 'the wrong amount'); expect((await facts()).s === 'M', 'the wrong amount is sent back');
-  await pick('A2'); await page.fill('.mm', '80.6'); await page.fill('.out', '80.6'); await page.click('.work-check'); await said(/A molar mass is for 1 mol/, 'molar mass × coefficient'); await snap('faded-miss');
+  await pick('B0'); await page.fill('.stage-box .out', '28.0'); await page.click('.work-check'); await said(/\S{3}/, 'the wrong amount'); expect((await facts()).s === 'M', 'the wrong amount is sent back');
+  await pick('A2'); await page.fill('.mm', '44.0'); await page.fill('.out', '33.0'); await page.click('.work-check'); await said(/molar mass of CO₂, for grams/, 'grams when liters are asked'); await snap('faded-miss');
   await right(); await snap('faded'); await next('alone');
 
   /* ---- 7: a whole problem */
   expect((await facts()).s === 'G', 'starts from the grams');
-  { const f = await facts(); await lines([[f.mm[0], '0.6'], [f.mm[1], '0.4']]); expect(/^Sig figs: 0\.600, not 0\.6\./.test(await page.textContent('.did-row .sf')), 'the note on figures stays in view beside the table: ' + await page.textContent('.did-row')); await snap('alone-note'); }
+  { const f = await facts(); await lines([[f.mm[0], '0.6'], [f.mm[1], '0.400']]); expect(/^Sig figs: 0\.600, not 0\.6\./.test(await page.textContent('.did-row .sf')), 'the note on figures stays in view beside the table: ' + await page.textContent('.did-row')); await snap('alone-note'); }
   await again(); expect(await id() === 'alone' && (await facts()).s === 'R', 'a lesson problem survives a reload');
   await finish(); await snap('alone'); await next('yields');
 
@@ -214,7 +217,7 @@ const fakeLMS = () => {
         await said(/\S{3}/, at); expect((await facts()).s === 'M' && await page.locator('.pick.wrong').count() === 1, at + ': the wrong amount is marked'); await snap('set-pick'); await right();
       } else if (k === 3 && s === 'M') {                             /* Show me in this stage too, across a reload */
         await pick('A' + f.want);
-        for (let m = 0; m < 3; m++) { expect(!(await page.isVisible('.show-work')), 'Show me too early in M'); if (await page.locator('.mm').count()) await page.fill('.mm', f.mm[f.want]); await page.fill('.stage-box .out', '7.77'); await page.click('.work-check'); await fb(); }
+        for (let m = 0; m < 3; m++) { expect(!(await page.isVisible('.show-work')), 'Show me too early in M'); if (await page.locator('.mm').count()) await page.fill('.mm', f.last); await page.fill('.stage-box .out', '7.77'); await page.click('.work-check'); await fb(); }
         await again(); await page.click('.show-work');
       } else if (s === 'Y' && !yielded++) { expect(await page.locator('.stage-box .fig').count() === 0, 'no bar before a miss'); await upsideDown(f); await said(/Upside down/, at); expect(await page.locator('.stage-box .fig').count() === 1, 'the bar comes back after a miss'); await right(); }
       else { await right(); good++; }
@@ -251,7 +254,7 @@ const fakeLMS = () => {
     await fill(); await check(); await fill(); await check(); await fill(); await check();
     expect((await facts()).s === 'M' && await page.evaluate(() => document.activeElement.classList.contains('pick')), 'the focus is on the table when an amount has to be picked');
     await page.locator('.pick[data-k="A' + f.want + '"]').focus(); await key('Enter');
-    if (f.want >= 2) { await type(f.mm[f.want]); await key('Tab'); }
+    if (!f.known) { await type(f.last); await key('Tab'); }
     await type(f.gt); await key('Enter'); expect((await facts()).s !== 'M', 'moles to grams from the keyboard: ' + await fb());
   }
 
