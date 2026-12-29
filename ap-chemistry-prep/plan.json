@@ -1,7 +1,6 @@
 {
  "gaps": {
   "G2": "Mole ratio chains with particles and liters (new package)",
-  "G3": "Polyatomic ion drill (new package)",
   "G4": "Writing equations from words (new package)",
   "G5": "Predicting products for synthesis, decomposition and combustion (new package)"
  },
@@ -68,10 +67,10 @@
       "yt_oct_poly"
      ],
      "practice": [
-      "gap:G3",
+      "poly-ions",
       "ionic-naming"
      ],
-     "note": "Naming Ionic Compounds Levels 2 and 3 mix polyatomic ions in."
+     "note": "Do the three days of Polyatomic Ions first. Naming Ionic Compounds Levels 2 and 3 mix the ions in."
     },
     {
      "id": "1.5",
@@ -446,8 +445,8 @@
    "week": 2,
    "dates": "Feb 8 to 12",
    "topics": "1.3 transition metals, 1.4 polyatomic ions",
-   "do": "Videos. Transition Metal Compound Builder, Naming Ionic Compounds (Levels 1 and 2). Learn the class polyatomic list (drill G3 once built; flash cards until then).",
-   "milestone": "Polyatomic ion quiz (Friday)"
+   "do": "Videos. Transition Metal Compound Builder, Naming Ionic Compounds (Levels 1 and 2). Polyatomic Ions in Three Days, a little on three separate days.",
+   "milestone": "Polyatomic ion quiz (Friday; Day 3 of the sim)"
   },
   {
    "week": 3,

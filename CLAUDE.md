@@ -20,6 +20,7 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | `chemistry/nomenclature/ionic-naming-scorm/` | Naming ionic compounds and writing formulas |
 | `chemistry/nomenclature/ionic-covalent-scorm/` | Ionic or covalent? Choosing the naming rules |
 | `chemistry/nomenclature/acids-scorm/` | Binary acids and oxyacids, mixed with ionic and covalent |
+| `chemistry/nomenclature/polyatomic-ions-scorm/` | Polyatomic ions in three days: the class's 20 ions learned by heart: six -ates, six more by counting O, eight on their own, then all 20 mixed (day 1, about 18 min); all 20 again from memory and in everyday compounds (day 2, about 8 min); 20 typed graded questions (day 3, about 7 min); a refresher and a sprint for later. Comes before the naming activities |
 | `chemistry/bonding/lewis-structures-scorm/` | Lewis structures by the teacher's 5 rules (builder, B/Be exceptions, expanded octets, AI-answer warnings in `snark.js`) |
 | `chemistry/bonding/lewis-drawing-tool/` | Teacher's drawing tool, same 5-rule engine, reports no score |
 | `chemistry/bonding/vsepr-polarity-scorm/` | VSEPR: build by the 5 rules beside a 3D window, molecular geometry for 2 to 6 domains, polarity by radial symmetry |
@@ -83,10 +84,10 @@ for checking each AP activity against how the exam asks; it is not an activity a
 | --- | --- |
 | `science-bowl/high-school/science-bowl-practice-scorm/` | Science Bowl practice: pick a category, a clock (none, extra time, regional rules) and how to hear it, then answer toss-ups and bonuses read aloud; typed short answers judged like a moderator; feedback on the answer given, a clue, a second try, why and a picture; missed questions come back, on 60 ideas as a different question; a buzzer report with toss-ups and bonuses apart (sets of 10 or 20 from 1,500 DOE questions, 2018 to 2022, and 180 variations) |
 
-**Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, the addition-reactions packages, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages, BCA tables (both), the AP midterm review, AP electron configurations, NMR and IR + NMR contains em
+**Older packages predate some house rules.** Everything except Newman, chairs, chirality (both versions), arrow pushing, the addition-reactions packages, mole conversions (both), the formula packages (all three), the two balancing packages, predicting products, net ionic equations, the two nuclear packages, BCA tables (both), polyatomic ions, the AP midterm review, AP electron configurations, NMR and IR + NMR contains em
 dashes (the Lewis, resonance and drawing-tool validators allow them). The mass spec, naming, acids and ionization energy packages still load a browser save inside an LMS when
 `cmi.suspend_data` is empty (fixed in IR, IR + mass spec, NMR, Newman, chairs, chirality, Lewis and resonance). Only Newman,
-chairs, chirality, SN1/SN2, arrow pushing, the addition-reactions packages, mole conversions, the formula packages, the two balancing packages, predicting products, net ionic equations, the two nuclear packages, BCA tables (both), the AP midterm review, AP electron configurations and IR + NMR have `tools/layout.js`. The acetone kinetics lab still grades a choice on the
+chairs, chirality, SN1/SN2, arrow pushing, the addition-reactions packages, mole conversions, the formula packages, the two balancing packages, predicting products, net ionic equations, the two nuclear packages, BCA tables (both), polyatomic ions, the AP midterm review, AP electron configurations and IR + NMR have `tools/layout.js`. The acetone kinetics lab still grades a choice on the
 click, with no Submit answer button. Bring a package up to the rules when you next change it.
 
 ## House rules
@@ -944,7 +945,7 @@ not the full page.
   (units, topics, targets) feed `build.py`, which writes `RESOURCES.md`, `SCHOOLOGY-COURSE-MAP.md`, the inventory tables inside `SIMULATIONS.md`,
   `upload-manifest.csv` and `schoology-upload/`. Hand-written: `README.md`, `SCHEDULE.md`, `ENTRANCE-EXAM.md` and the gap text in `SIMULATIONS.md`.
   `make-docx.sh` (pandoc) builds `AP-Prep-Outline.docx`. `build.py` also writes `apprep-data.json` (units, schedule, resources, sims), which `tools/build_index.py` inlines into the root index as the **AP Prep** tab (`tools/apprep.js`, `tools/apprep.css`): Outline, Schedule, and Test simulations (preview at Chromebook size, mark Works or Needs fixing, notes kept in the browser, copy or download a report). **After any change to the prep folder run `build.py`, then `python3 tools/build_index.py`.** **After rebuilding any zip used there, run `python3 ap-chemistry-prep/build.py`** so `schoology-upload/` holds the newest one.
-- **`OUTLINE.md` is written only by `build.py --outline`** (a rebuild must not change the outline people are reading; it and `AP-Prep-Outline.docx` still list the two BCA packages as not built, as of 29 Dec 2026).
+- **`OUTLINE.md` is written only by `build.py --outline`** (a rebuild must not change the outline people are reading; it and `AP-Prep-Outline.docx` still list the two BCA packages and the polyatomic ion drill as not built, as of 29 Dec 2026).
   **`OUTLINE-PROPOSED.md`** (from `proposal.json`, only what differs from `plan.json`) is the teacher's proposed schedule, naming 2 weeks, moles 3, reactions 2, stoichiometry 3. It is not the plan: never link it, and never move its weeks into
   `plan.json`, `SCHEDULE.md`, the course map or the index page until the teacher says so.
 - **Teacher's course details used:** stoichiometry uses **BCA tables** for limiting reactants (no online source matches; the two `chemistry/stoichiometry/` packages, both core in Unit 4); nomenclature covers ionic, transition metals,
@@ -955,8 +956,8 @@ not the full page.
   worked example at first use. Teacher's decisions: main group charges are never listed or stated, they are read from the group on the periodic table; it sends a score (full credit
   first time, half after a retry, none if the answer is shown); no typing; Sn and Pb take a Roman numeral, Ag and Zn never do; no Hg 1+; no (aq). Whether it replaces the 30-minute
   honors sims in Unit 1 is question 8 in the folder's README.
-- **Gaps (simulations not built yet):** G3 polyatomic ion drill (next), G5 predicting synthesis, decomposition and combustion products, G2 mole ratio chains, G4 writing equations from words
-  (G1 BCA tables and G6 percent yield are built). The packages' zips are never edited here, only copied.
+- **Gaps (simulations not built yet):** G5 predicting synthesis, decomposition and combustion products (next), G2 mole ratio chains, G4 writing equations from words
+  (G1 BCA tables, G3 polyatomic ion drill and G6 percent yield are built). The packages' zips are never edited here, only copied.
 - Videos were checked by reading their titles and channels back from YouTube, not watched; the README of the folder lists the decisions waiting on the teacher.
 
 ## mole-conversions-scorm (zip v4, SCHEMA 2) and mole-conversions-molarity-scorm (zip v3, SCHEMA 2)
@@ -1342,6 +1343,20 @@ not the full page.
 - **Shared code:** `util.js`, `scorm.js`, `chem.js`, `reactions.js`, `particles.js`, `bca.js`, `table.js`, `styles.css` are package 1's; `elements.js`, `ptable.js`, `tex.js` are the formula packages' (the validator fails if any differs).
 - **Files:** `mass.js`, `grams.js` (model, judge, slips), `problems.js` (lesson, pool, the draw), `figs.js`, `work.js` (one whole problem, stage by stage), `steps.js`, `app.js`, `grams.css`. Teacher links:
   `?step=<id or number>`, `?step=set&seed=<n>&problem=<1 to 4>` (add `&done`). SCORM ids `BCAYIELD_*`, save key `bca-grams-yield-state`. The walkthrough and layout test run at the same time (about 15 s).
+
+## polyatomic-ions-scorm (zip v1, SCHEMA 1; waiting for the teacher's first review)
+
+- **Key objective:** from the name write the formula and charge, and from the formula write the name, for all 20 ions of the naming activities, from memory. The plan and the teacher's answers: `chemistry/nomenclature/PLAN-polyatomic-ions.md`.
+- **The teacher's answers (Dec 2026):** these 20 ions only; three days recommended on screen (`GATES` in `app.js`, asked once on the same day), nobody locked out, the results say how many days were used; **the right atoms with the wrong
+  charge are fully wrong;** no memory sentence (the validator fails on one).
+- **One package, three days, one score:** Day 1 `piece`, `ates`, `count`, `four`, `eight`, `mix`; Day 2 `cold` (the way harder on Day 1; a miss is asked both ways), `real`; Day 3 `quiz` (20 typed, one per ion, 10 each way, first answer counts,
+  misses once more at the end uncounted, a retake the other way round, best kept); `results`; `more` (10 questions and a sprint, ungraded).
+- **Nobody copies an answer in view:** after two misses the card takes the place of the box. Sent back, never counted: blank, no charge, capitals, zero for O, order, spelling (`back` in `judge.js`).
+- **In the graded quiz the feedback is `plain`:** no other ion named, no other formula shown (it would answer another question), and the other days are closed until it is finished. The validator checks every line.
+- **The piles (`sched.js`):** a missed cell comes back 3 or 4 questions later (`GAP`), look-alikes (`Ions.near`) never side by side, fillers from what is already known when a pile runs short. The validator plays 1,000 students.
+- **`Ions.LIST` order never changes** (saves hold places); a new ion goes at the end with `SCHEMA` raised. The validator compares the list with `ionic-naming-scorm/`.
+- **`scorm.js` is its own:** `cmi.core.exit` is always `suspend`, since the activity is opened on three days, and the old score is read back when a save is empty. `util.js` is the balancing packages' file.
+- Teacher links `?step=<id or number>&seed=<n>&stage=<n>&question=<1 to 20>`. SCORM ids `POLYIONS_*`, save key `polyatomic-ions-state`. The three tools take about 20 s together and can run at the same time.
 
 ## midterm-mc-review-scorm (zip v7, SCHEMA 6; AP retrieval practice, built from the teacher's midterm, practice only)
 

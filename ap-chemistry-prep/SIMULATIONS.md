@@ -20,7 +20,7 @@ from `sims.json` by `build.py`, so the zip names here always match the files in 
 | 1 | Writing formulas by balancing charge | Ion Charge and Compound Ratio; Binary Ionic Compound Builder | Ready |
 | 1 | Naming binary ionic compounds | Binary Ionic Compound Builder; Naming Ionic Compounds (Level 1) | Ready |
 | 1 | Transition metals (Roman numerals; Sn and Pb as the class teaches them) | Transition Metal Compound Builder; Naming Ionic Compounds | Ready |
-| 1 | **Polyatomic ions: memorizing the class list** | Used inside Naming Ionic Compounds, but there is **no drill to learn the ions** | **Gap G3** |
+| 1 | Polyatomic ions: memorizing the class list | Polyatomic Ions in Three Days | Ready |
 | 1 | Ionic compounds with polyatomic ions | Naming Ionic Compounds (Levels 2 and 3) | Ready |
 | 1 | Covalent compounds (prefixes) and deciding ionic vs covalent | Ionic or Covalent?; Naming in 20 Minutes, Part 1 | Ready |
 | 1 | Acids (binary and oxyacids) | Acids, Ionic and Covalent; Naming in 20 Minutes, Part 2 | Ready |
@@ -66,6 +66,7 @@ from `sims.json` by `build.py`, so the zip names here always match the files in 
 | Core | Acids, Ionic and Covalent | Binary acids and oxyacids (hydro-/-ic/-ous), then all four kinds of compound mixed together. | est. 30 | Completion | `U1-07-acids.zip` | [open](https://coachcherry1.github.io/Chemistry/chemistry/nomenclature/acids-scorm/src/index.html) |
 | Core | Naming in 20 Minutes, Part 1: Ionic or Covalent? | Teaches each rule as it is needed (main group charges read from the periodic table), then mixed names and formulas: ionic, Roman numerals and covalent; find the mistake; a four-question exit check. | est. 20 | Score + completion | `U1-08-naming-20-min-part-1.zip` | [open](https://coachcherry1.github.io/Chemistry/ap-chemistry-prep/naming-prep-scorm/src/index.html) |
 | Core | Naming in 20 Minutes, Part 2: Acids | A warm-up from Part 1, binary acids and oxyacids taught by worked example, then all four kinds of compound mixed; find the mistake; a four-question exit check. | est. 20 | Score + completion | `U1-09-naming-20-min-part-2.zip` | [open](https://coachcherry1.github.io/Chemistry/ap-chemistry-prep/naming-prep-scorm/src/part-2.html) |
+| Core | Polyatomic Ions in Three Days | The class's 20 polyatomic ions by heart: learn (18 min), pull them back another day (8 min), then 20 typed graded questions (7 min). Start it before Naming Ionic Compounds. | est. 33 | Score + completion | `U1-10-polyatomic-ions.zip` | [open](https://coachcherry1.github.io/Chemistry/chemistry/nomenclature/polyatomic-ions-scorm/src/index.html) |
 | Stretch | Chemical Bonding Type Prediction | Predict ionic, covalent or metallic bonding from position on the periodic table and electronegativity. | est. 15 | Completion | `U1-S01-chemical-bonding-prediction.zip` | [open](https://coachcherry1.github.io/Chemistry/to-merge/Honors%20Chemistry/Bonding/chemical-bonding-prediction/chemical-bonding-prediction.html) |
 
 ### Unit 2: Moles
@@ -116,17 +117,16 @@ are links only (not SCORM), so they report nothing to the gradebook; pair each w
 ## The gaps, in the order I would build them
 
 Each is a SCORM package in the house style (ungraded builds and predictions with specific feedback, graded checkpoints, runs as a web
-page, fits a Chromebook at 1366 x 520, offline). G1 (BCA tables) and G6 (percent yield) are built. Sizes are rough: S is a few hours of work, M about a day, L two or more days.
+page, fits a Chromebook at 1366 x 520, offline). G1 (BCA tables), G3 (polyatomic ion drill) and G6 (percent yield) are built. Sizes are rough: S is a few hours of work, M about a day, L two or more days.
 
 | # | New package | What it does | Why | Size |
 | --- | --- | --- | --- | --- |
-| **G3** | **Polyatomic ion drill** | Timed drill like the periodic table speed drill: name to formula to charge, level by level through the class list, a miss comes back a few questions later. | Students must memorize the list before the naming sims make sense; no tool teaches that. | S |
 | **G5** | **Predicting products for the other types** | Synthesis, decomposition and combustion: students build the products (metal + nonmetal gives a binary compound; a carbonate gives an oxide and CO2; a hydrocarbon gives CO2 and water), then balance. | Predicting Products only covers single and double replacement. | M |
 | **G2** | **Mole ratio chains** (extend the mole map to two substances) | Dimensional analysis chains that cross the ratio road between two substances: grams A to moles A to moles B to grams, particles or liters of B. Same tile-and-chain interface as Mole Conversions, so students already know it. | The existing Stoichiometry Conversion Practice has mass, mole and ratio only; no particles or liters at STP. | M |
 | **G4** | **Writing equations from words** | "Solid sodium reacts with chlorine gas to form sodium chloride": build the skeleton equation from tiles (diatomic elements, charges balanced, states), then send it to the balancing workbench. | Your "writing reactions" objective; the balancing sims start from formulas. | M |
 | G7 | Unit review quizzes | A mixed review sim per unit (timed "boss level"), or just Schoology question banks. | Practice for the entrance exam. The question banks come with the exam work (see `ENTRANCE-EXAM.md`). | S each |
 
-**My suggestion:** build G3 next, then G5. G2 and G4 can wait one year if time is short, because the
+**My suggestion:** build G5 next. G2 and G4 can wait one year if time is short, because the
 paper notes and the existing sims cover them.
 
 ## Other things I noticed

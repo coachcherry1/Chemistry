@@ -91,7 +91,7 @@ for u, title in [(0, "Skills check"), (1, "Unit 1: Nomenclature"), (2, "Unit 2: 
             lines.append("| [ ] | `%s` | %s | Handout | |" % (name, desc))
     lines.append("")
 lines += ["### Still to build (not in this folder)", "",
-          "G2 mole ratio chains, G3 polyatomic ion drill, G4 writing equations from words, G5 predicting products for the other types. "
+          "G2 mole ratio chains, G4 writing equations from words, G5 predicting products for the other types. "
           "See `../SIMULATIONS.md`.", ""]
 open(os.path.join(UP, "README.md"), "w").write("\n".join(lines))
 
@@ -150,7 +150,7 @@ L = ["# AP Chemistry Prep for Rising Sophomores: the outline", "",
      "mostly self-paced. Each unit has a **core** path every student does and **stretch** items for students who finish early. "
      "The week-by-week pacing is in `SCHEDULE.md`; the exam is in `ENTRANCE-EXAM.md`.", "",
      "| Unit | Weeks | Core sim time | New sims still needed |", "| --- | --- | --- | --- |"]
-need = {1: "G3", 2: "none", 3: "G4, G5", 4: "G2"}
+need = {1: "none", 2: "none", 3: "G4, G5", 4: "G2"}
 for u in plan["units"]:
     L.append("| %d. %s | %s | about %d min | %s |" % (u["n"], u["title"], u["weeks"], unit_minutes(u["n"]), need[u["n"]]))
 L += ["", "Sim time is only the simulations (some times are estimates, see `SIMULATIONS.md`). Add the videos (about 30 to 40 minutes a unit) "

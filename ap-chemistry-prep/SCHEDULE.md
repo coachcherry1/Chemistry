@@ -16,7 +16,7 @@ Version 0.1. **Assumptions I made, please correct them:**
 | Week | Dates (2027) | Unit and topics | Students do (core) | Milestone |
 | --- | --- | --- | --- | --- |
 | 1 | Feb 1 to 5 | Unit 1 Nomenclature: 1.1 ions and charges, 1.2 binary ionic | Welcome page and pacing checklist. Videos 1.1 and 1.2. Ion Formation, Ion Charge and Compound Ratio, Binary Ionic Compound Builder. (Optional warm-up: Periodic Table Speed Drill.) | Can write the name and formula of a binary ionic compound |
-| 2 | Feb 8 to 12 | 1.3 transition metals, 1.4 polyatomic ions | Videos. Transition Metal Compound Builder, Naming Ionic Compounds (Levels 1 and 2). Learn the class polyatomic list (drill G3 once built; flash cards until then). | Polyatomic ion quiz (Friday) |
+| 2 | Feb 8 to 12 | 1.3 transition metals, 1.4 polyatomic ions | Videos. Transition Metal Compound Builder, Naming Ionic Compounds (Levels 1 and 2). Polyatomic Ions in Three Days, a little on three separate days. | Polyatomic ion quiz (Friday; Day 3 of the sim) |
 | 3 | Feb 15 to 19 | 1.5 covalent, 1.6 ionic or covalent, 1.7 acids, 1.8 mixed | Videos. Ionic or Covalent?, Acids (all three levels). Short diagnostic to find who needs the Unit 2 skills check. | Unit 1 checkpoint |
 | 4 | Feb 22 to 26 | Unit 2 Moles: 2.0 skills check (as needed), 2.1 molar mass, 2.2 the mole, 2.3 grams, moles and particles | Videos. Molar Mass of Compounds, single-element Mole Conversions; Dimensional Analysis and sig fig sims for students who need them. | Can find the molar mass of any class compound |
 | 5 | Mar 1 to 5 | 2.4 liters at STP, 2.5 the mole map | Videos. Mole Conversions (the whole package, 12 mixed problems). | Unit 2 checkpoint |
@@ -33,7 +33,7 @@ Version 0.1. **Assumptions I made, please correct them:**
 
 | Unit | Weeks | Core sim time | Videos | Per week |
 | --- | --- | --- | --- | --- |
-| 1 Nomenclature | 3 | about 2.5 h (+ drill); 3.2 h if students do both the 30 and the 20-minute naming sims | about 40 min | about 65 min |
+| 1 Nomenclature | 3 | about 3 h; 3.7 h if students do both the 30 and the 20-minute naming sims | about 40 min | about 75 min |
 | 2 Moles | 2 | about 1 h (+ skills check) | about 30 min | about 45 min |
 | 3 Reactions | 3 | about 2.5 h (+ two new sims) | about 40 min | about 90 min |
 | 4 Stoichiometry | 2 | about 1.5 h, and 15 min of PhET | about 40 min | about 70 min |

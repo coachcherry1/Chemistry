@@ -161,6 +161,19 @@
   "slug": "naming-20-min-part-2"
  },
  {
+  "key": "poly-ions",
+  "unit": 1,
+  "tier": "core",
+  "title": "Polyatomic Ions in Three Days",
+  "what": "The class's 20 polyatomic ions by heart: learn (18 min), pull them back another day (8 min), then 20 typed graded questions (7 min). Start it before Naming Ionic Compounds.",
+  "min": 33,
+  "est": true,
+  "grade": "Score + completion",
+  "src": "chemistry/nomenclature/polyatomic-ions-scorm/dist/polyatomic-ions-v1.zip",
+  "web": "chemistry/nomenclature/polyatomic-ions-scorm/src/index.html",
+  "slug": "polyatomic-ions"
+ },
+ {
   "key": "bond-predict",
   "unit": 1,
   "tier": "stretch",

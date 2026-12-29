@@ -21,7 +21,7 @@ the 2.5 months allow. **This is a base outline (version 0.1) for you to react to
 
 | Weeks | Unit | Core simulations ready now | Still to build |
 | --- | --- | --- | --- |
-| 1 to 3 | 1. Nomenclature (ionic, transition metals, polyatomic, covalent, acids) | 9 | Polyatomic ion drill (G3) |
+| 1 to 3 | 1. Nomenclature (ionic, transition metals, polyatomic, covalent, acids) | 10 | none |
 | 4 to 5 | 2. Moles (grams, particles, liters at STP) | 3 | none |
 | 6 to 8 | 3. Reactions (writing, balancing, types, predicting, activity series, solubility) | 5 | Writing equations from words (G4); predicting synthesis, decomposition and combustion (G5) |
 | 9 to 10 | 4. Stoichiometry (mole ratios, **BCA tables**, percent yield) | 3 | Mole ratio chains (G2) |
@@ -34,7 +34,7 @@ These decide what I do next. Short answers are fine.
 
 1. **Dates and time.** Is Monday, February 1 the start, and is the exam week of April 19 right? About how much independent time a week should I plan for (I assumed 60 to 90 minutes)?
 2. **Stretch or out?** I put net ionic equations, empirical and molecular formulas, hydrates, molarity and the two virtual labs in as **stretch only**, and left redox and solutions out. Right?
-3. **Which new sim next.** The BCA tables and percent yield packages are built. I recommend the polyatomic ion drill (G3) next, then predicting the other reaction types (G5).
+3. **Which new sim next.** The BCA tables, percent yield and polyatomic ion packages are built. I recommend predicting the other reaction types (G5) next.
 4. **The exam.** Cut score and placement option (A, B or C in `ENTRANCE-EXAM.md`), retake rule, and whether the polyatomic ion list is provided.
 5. **Notes and paper practice.** Which of your existing packets and problem sets go with which topic? I have not linked any (they are in your School_Stuff repository, not this one).
 6. **Times.** Several simulation times are my estimates; tell me the real ones after you run them and I will fix the plan.

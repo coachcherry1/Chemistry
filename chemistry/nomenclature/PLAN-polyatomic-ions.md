@@ -1,6 +1,16 @@
 # Polyatomic ion drill: plan for one SCORM package (honors chemistry and the AP prep program)
 
-Status: **proposed 29 December 2026, waiting for the teacher's answers. Nothing is built.** Fills gap G3 of `ap-chemistry-prep/SIMULATIONS.md`.
+Status: **approved and built 29 December 2026** as `polyatomic-ions-scorm/` (zip v1). Fills gap G3 of `ap-chemistry-prep/SIMULATIONS.md`.
+
+**The teacher's answers (they win over anything below):**
+
+1. The 20 ions are right.
+2. Separate days are recommended, nobody is locked out, and the results show how many days were used.
+3. Right atoms with the wrong charge: fully wrong, no half credit.
+4. No memory sentence. The teacher does not teach one.
+
+**Changed while building:** during the graded quiz the feedback never names another ion or shows a formula, because it would answer another question of the same quiz; the other days are closed
+until the quiz is finished; an "I don't know" button shows the card and counts as a miss.
 
 **Key objective:** from the name, write the formula and charge, and from the formula, write the name, for all 20 ions, from memory.
 
@@ -8,7 +18,7 @@ Status: **proposed 29 December 2026, waiting for the teacher's answers. Nothing 
 - **Time (estimates):** Day 1 about 18 min, Day 2 about 8 min, Day 3 about 7 min.
 - **Where it goes:** before the naming sims, which use these ions but do not teach them.
 
-## Questions for the teacher, with what the plan assumes
+## The questions, as they were asked
 
 1. **Is the list these 20?** The plan uses the 20 of the naming sims. Hydrogen carbonate (HCO₃⁻) and oxalate (C₂O₄²⁻) are not in them; either can be added.
 2. **Three days, or can a student do it all in one sitting?** The plan recommends separate days and says so on screen, but does not lock anyone out. The results show how many days were used.
