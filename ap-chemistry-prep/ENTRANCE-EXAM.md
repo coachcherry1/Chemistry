@@ -15,7 +15,7 @@ One class period (about 55 minutes), 40 points, the four units weighted equally 
 | Unit | Multiple choice (6 items) | Short problem (4 points) |
 | --- | --- | --- |
 | 1 Nomenclature | Name a compound with a Roman numeral from a picture of its ions; name one with a polyatomic ion; write a formula from a name; name a covalent compound; the acid an ion forms; find the mistake in a student's steps | Name four formulas and write four formulas (half a point each), a mix of ionic, transition metal, polyatomic, covalent and acid |
-| 2 Moles | Molar mass; grams to moles; moles to particles; liters at STP to moles; atoms of one element in a compound; significant figures | A three-step conversion (grams to liters of gas at STP, or particles to grams): setup 2 points, answer with units and sig figs 2 points |
+| 2 Moles | Molar mass from a picture of a molecule; grams to moles; moles to particles; liters at STP to moles; atoms of one element in a compound; significant figures | A three-step conversion (grams or liters of gas at STP to atoms of one element): setup 2 points, answer with units and sig figs 2 points |
 | 3 Reactions | Balance an equation; classify a reaction; single replacement yes or no; double replacement: which product is the solid; spot the unbalanced equation; products of a combustion | Given two reactants: say whether they react, write the products, balance, give the type and the states |
 | 4 Stoichiometry | A mole ratio; mole to mole; mass to mass; which reactant is limiting (from a finished BCA table); percent yield; read a BCA table | One BCA table from grams: table 2 points, limiting reactant 1 point, grams of product 1 point |
 
@@ -37,7 +37,7 @@ With the list on the desk, no question asks only for an ion's name or formula. T
 
 ## Item bank (for Schoology)
 
-**The questions and answer keys are not in this repository, because it is public.** They are kept by the teachers as Word files. Unit 1 is drafted and waiting for review (December 29, 2026); Units 2 to 4 are to be written.
+**The questions and answer keys are not in this repository, because it is public.** They are kept by the teachers as Word files. Unit 1 is revised after the first review and Unit 2 is drafted and waiting for review (December 29, 2026); Units 3 and 4 are to be written.
 
 | Bank | Multiple choice | Short problems |
 | --- | --- | --- |
