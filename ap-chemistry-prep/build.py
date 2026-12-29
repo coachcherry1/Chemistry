@@ -34,7 +34,7 @@ REFS = [("U1-ref-Polyatomic_Ion_List.pdf", "chemistry/nomenclature/reference-she
         ("U3-ref-Activity_Series_and_Solubility_Rules.pdf", "chemistry/reactions/reference-sheet/Activity_Series_and_Solubility_Rules.pdf",
          "Full reference sheet: activity series and solubility rules, with the rules for using them (hand out while learning)."),
         ("U3-ref-Activity_Series_and_Solubility_Rules_Assessment.pdf", "chemistry/reactions/reference-sheet/Activity_Series_and_Solubility_Rules_Assessment.pdf",
-         "Same two tables without the rules for using them (for quizzes and the entrance exam).")]
+         "Same two tables without the rules for using them (for class quizzes; the entrance exam does not use it).")]
 
 
 def mins(s):
@@ -268,10 +268,10 @@ for u in plan["units"]:
             parts.append("**GAP %s** (to be built)" % g)
         C.append("%d. **Topic %s: %s.** %s" % (i, t["id"], t["title"], "; ".join(parts) if parts else "paper practice"))
         i += 1
-    C += ["%d. **Quiz: Unit %d checkpoint.** %s" % (i, u["n"], u["checkpoint"].split(" (")[0] + ", scored; questions 1 to 12 of the unit bank" + ("; students use `U1-ref-Polyatomic_Ion_List.pdf`." if u["n"] == 1 else ".")), ""]
+    C += ["%d. **Quiz: Unit %d checkpoint.** %s" % (i, u["n"], u["checkpoint"].split(" (")[0] + ", scored; questions 1 to 12 of the unit bank" + ("; students use `U1-ref-Polyatomic_Ion_List.pdf`." if u["n"] in (1, 3) else ".")), ""]
 C += ["## 05 Entrance Exam", "",
-      "1. **Page: What to expect.** Format, date, what is provided (periodic table, polyatomic ion list, activity series and solubility sheet, 6.02 × 10²³ and 22.4 L/mol), the passing score (70%), no retakes.",
-      "2. **Files: the two sheets students get** (`U1-ref-Polyatomic_Ion_List.pdf` and `U3-ref-Activity_Series_and_Solubility_Rules_Assessment.pdf`).",
+      "1. **Page: What to expect.** Format, date, what is provided (periodic table, polyatomic ion list, 6.02 × 10²³ and 22.4 L/mol), the passing score (70%), no retakes.",
+      "2. **File: the sheet students get** (`U1-ref-Polyatomic_Ion_List.pdf`).",
       "3. **Quiz: Practice exam** (week 11, untimed, answers released after).",
       "4. **Assessment: Entrance exam** (week 12). Blueprint in `ENTRANCE-EXAM.md`.", "",
       "## Grading suggestions (yours to change)", "",

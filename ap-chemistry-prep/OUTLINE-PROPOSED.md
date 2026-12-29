@@ -120,7 +120,7 @@ How to read the tables: **Learn** is what students watch or read first (the firs
 | 3.6 | Solubility rules and double replacement <br>*Predicting Products does both halves; assign it twice (single first, double second) or once at the end.* | Core | Watch: [Solubility Rules and Predicting Reactions](https://www.youtube.com/watch?v=2XRGrBvQTU8), Mr. Causey, 83k views<br>Watch: [How to predict products for double replacement (precipitate) reactions](https://www.youtube.com/watch?v=kAXEhd6DhLM), Crash Chemistry Academy, 30k views | Predicting Products (`U3-05-predicting-products.zip`) |
 | 3.7 | Stretch: net ionic equations and redox <br>*AP Chemistry teaches net ionic equations again.* | Stretch | Read: [4.2 Classifying Chemical Reactions (precipitation, acid-base, redox: different categories from our five types)](https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions), OpenStax Chemistry 2e | (stretch) Net Ionic Equations (`U3-S01-net-ionic-equations.zip`)<br>(stretch) Redox Reaction Identification (`U3-S02-redox-identification.zip`) |
 
-**Unit checkpoint.** Unit 3 checkpoint (Schoology quiz, 12 items: balance, classify, activity series, solubility, a predict-and-balance).
+**Unit checkpoint.** Unit 3 checkpoint (Schoology quiz, 12 items: balance, classify, conservation of mass, words to an equation).
 
 ---
 

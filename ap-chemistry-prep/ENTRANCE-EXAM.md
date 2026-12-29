@@ -16,13 +16,15 @@ One class period (about 55 minutes), 40 points, the four units weighted equally 
 | --- | --- | --- |
 | 1 Nomenclature | Name a compound with a Roman numeral from a picture of its ions; name one with a polyatomic ion; write a formula from a name; name a covalent compound; the acid an ion forms; find the mistake in a student's steps | Name four formulas and write four formulas (half a point each), a mix of ionic, transition metal, polyatomic, covalent and acid |
 | 2 Moles | Molar mass from a picture of a molecule; grams to moles; moles to particles; liters at STP to moles; atoms of one element in a compound; significant figures | A three-step conversion (grams or liters of gas at STP to atoms of one element): setup 2 points, answer with units and sig figs 2 points |
-| 3 Reactions | Balance an equation; classify a reaction; single replacement yes or no; double replacement: which product is the solid; spot the unbalanced equation; products of a combustion | Given two reactants: say whether they react, write the products, balance, give the type and the states |
+| 3 Reactions | Words to a balanced equation; one coefficient of an equation with polyatomic ions; balance and classify; the equation a particle picture shows; the type of a reaction, with the reason; find the mistake in a student's steps | Balance four equations and give the type of each (half a point for each equation, half a point for each type) |
 | 4 Stoichiometry | A mole ratio; mole to mole; mass to mass; which reactant is limiting (from a finished BCA table); percent yield; read a BCA table | One BCA table from grams: table 2 points, limiting reactant 1 point, grams of product 1 point |
+
+**Unit 3 is balancing and classifying** (decided December 29, 2026). The types are the six of the honors course: synthesis, decomposition, single replacement, double replacement, combustion and neutralization.
+Every question gives the products. No question needs the activity series or the solubility rules: the released AP free-response papers from 2015 to 2026 (there was none in 2020) never name either one, and nearly every year they ask for a balanced equation.
 
 ## What is provided
 
 - A periodic table with atomic masses to the tenths place (the class values).
-- The activity series and solubility rules, **assessment version** (tables without the rules for using them): `schoology-upload/U3-ref-Activity_Series_and_Solubility_Rules_Assessment.pdf`.
 - Calculator.
 - Two values printed on the exam: 1 mol = 6.02 × 10²³ particles, and 1 mol of a gas at STP = 22.4 L. The Unit 2 checkpoint gives them too.
 - The class's polyatomic ion list: the 20 ions, each with its name, formula and charge. The unit checkpoints and the practice exam come with the same list: `schoology-upload/U1-ref-Polyatomic_Ion_List.pdf` (Word copy in `../chemistry/nomenclature/reference-sheet/`).
@@ -39,7 +41,7 @@ With the list on the desk, no question asks only for an ion's name or formula. T
 
 ## Item bank (for Schoology)
 
-**The questions and answer keys are not in this repository, because it is public.** They are kept by the teachers as Word files. Units 1 and 2 are drafted, with the teacher's answers applied (December 29, 2026); Units 3 and 4 are to be written.
+**The questions and answer keys are not in this repository, because it is public.** They are kept by the teachers as Word files. Units 1 and 2 are drafted, with the teacher's answers applied (December 29, 2026). Unit 3 is drafted and waiting for the teacher's review. Unit 4 is to be written.
 
 | Bank | Multiple choice | Short problems |
 | --- | --- | --- |
@@ -74,9 +76,9 @@ The sample items below are public, so none of them is in the bank.
 **Unit 3 Reactions**
 
 10. Balance and classify: C₃H₈ + O₂ → CO₂ + H₂O. *C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O; combustion*
-11. Zn + CuSO₄ → ? *ZnSO₄ + Cu; single replacement; zinc is before copper in the activity series, so it reacts*
-12. Cu + MgCl₂ → ? *No reaction: copper is after magnesium in the activity series*
-13. Pb(NO₃)₂(aq) + 2 KI(aq) → ? *PbI₂(s) + 2 KNO₃(aq); double replacement; lead(II) iodide is the solid (insoluble)*
+11. Balance and classify: Zn + HBr → ZnBr₂ + H₂. *Zn + 2 HBr → ZnBr₂ + H₂; single replacement*
+12. Lead(II) nitrate reacts with potassium iodide to form lead(II) iodide and potassium nitrate. Write the balanced equation. *Pb(NO₃)₂ + 2 KI → PbI₂ + 2 KNO₃*
+13. Why is 2 Ni + O₂ → 2 NiO not a combustion? *A combustion needs a compound of C and H. Two reactants make one product here, so it is a synthesis.*
 
 **Unit 4 Stoichiometry**
 

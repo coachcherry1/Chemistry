@@ -959,7 +959,8 @@ not the full page.
   30-minute honors naming sims are **extra practice** (tier `extra` in `sims.json`; the teacher, 29 Dec 2026).
 - **Entrance exam, decided (29 Dec 2026):** the polyatomic ion list, 6.02 × 10²³ and 22.4 L/mol are provided, 70% or above places a student, no retakes; February 1 start and the week of April 19, tentative.
 - **The checkpoint and exam questions and their keys are never committed** (the repository is public): the teacher gets them as Word and PDF files, 24 multiple choice and 3 short problems a unit (1 to 12 checkpoint, 13 to 18 exam, 19 to 24 make-up, same skills in the
-  same order). Units 1 and 2 are drafted (compounds a freshman would know, the teacher: S₄N₂ and P₄S₃ were too unfamiliar). `ENTRANCE-EXAM.md` holds only the blueprint and public samples. The one-page ion list students get is `chemistry/nomenclature/reference-sheet/` (`python3 build.py`, from `ions.js`).
+  same order). Units 1 to 3 are drafted (compounds a freshman would know, the teacher: S₄N₂ and P₄S₃ were too unfamiliar).
+  **Unit 3 is balancing and the six honors types, products always given; no activity series or solubility rules** (the teacher, after a check of the exams). `ENTRANCE-EXAM.md` holds only the blueprint and public samples. The one-page ion list students get is `chemistry/nomenclature/reference-sheet/` (`python3 build.py`, from `ions.js`).
 - **Gaps (simulations not built yet):** G5 predicting synthesis, decomposition and combustion products (next), G2 mole ratio chains, G4 writing equations from words
   (G1 BCA tables, G3 polyatomic ion drill and G6 percent yield are built). The packages' zips are never edited here, only copied.
 - Videos were checked by reading their titles and channels back from YouTube, not watched; the README of the folder lists the decisions waiting on the teacher.

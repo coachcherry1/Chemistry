@@ -46,7 +46,7 @@ A suggested layout so the course is quick to build. Suggested course name: **AP 
 6. **Topic 3.5: The activity series and single replacement.** video link: Predicting Products of Single Replacement Reactions; `U3-05-predicting-products.zip`
 7. **Topic 3.6: Solubility rules and double replacement.** video link: Solubility Rules and Predicting Reactions; video link: How to predict products for double replacement (precipitate) reactions; `U3-05-predicting-products.zip`
 8. **Topic 3.7: Stretch: net ionic equations and redox.** reading link: 4.2 Classifying Chemical Reactions (precipitation, acid-base, redox: different categories from our five types); `U3-S01-net-ionic-equations.zip` (stretch, optional); `U3-S02-redox-identification.zip` (stretch, optional)
-9. **Quiz: Unit 3 checkpoint.** Unit 3 checkpoint, scored; questions 1 to 12 of the unit bank.
+9. **Quiz: Unit 3 checkpoint.** Unit 3 checkpoint, scored; questions 1 to 12 of the unit bank; students use `U1-ref-Polyatomic_Ion_List.pdf`.
 
 ## 04 Unit 4: Stoichiometry (Weeks 9 and 10)
 
@@ -63,8 +63,8 @@ A suggested layout so the course is quick to build. Suggested course name: **AP 
 
 ## 05 Entrance Exam
 
-1. **Page: What to expect.** Format, date, what is provided (periodic table, polyatomic ion list, activity series and solubility sheet, 6.02 × 10²³ and 22.4 L/mol), the passing score (70%), no retakes.
-2. **Files: the two sheets students get** (`U1-ref-Polyatomic_Ion_List.pdf` and `U3-ref-Activity_Series_and_Solubility_Rules_Assessment.pdf`).
+1. **Page: What to expect.** Format, date, what is provided (periodic table, polyatomic ion list, 6.02 × 10²³ and 22.4 L/mol), the passing score (70%), no retakes.
+2. **File: the sheet students get** (`U1-ref-Polyatomic_Ion_List.pdf`).
 3. **Quiz: Practice exam** (week 11, untimed, answers released after).
 4. **Assessment: Entrance exam** (week 12). Blueprint in `ENTRANCE-EXAM.md`.
 

@@ -59,7 +59,7 @@ Every SCORM package the plan uses, copied from the repository and renamed so the
 | [ ] | `U3-S01-net-ionic-equations.zip` | Net Ionic Equations (stretch) | Score + completion | 45 |
 | [ ] | `U3-S02-redox-identification.zip` | Redox Reaction Identification (stretch) | Completion | est. 20 |
 | [ ] | `U3-ref-Activity_Series_and_Solubility_Rules.pdf` | Full reference sheet: activity series and solubility rules, with the rules for using them (hand out while learning). | Handout | |
-| [ ] | `U3-ref-Activity_Series_and_Solubility_Rules_Assessment.pdf` | Same two tables without the rules for using them (for quizzes and the entrance exam). | Handout | |
+| [ ] | `U3-ref-Activity_Series_and_Solubility_Rules_Assessment.pdf` | Same two tables without the rules for using them (for class quizzes; the entrance exam does not use it). | Handout | |
 
 ### Unit 4: Stoichiometry
 
