@@ -46,7 +46,7 @@ With the list on the desk, no question asks only for an ion's name or formula. T
 
 ## Item bank (for Schoology)
 
-**The questions and answer keys are not in this repository, because it is public.** They are kept by the teachers as Word files. Units 1 and 2 are drafted, with the teacher's answers applied (December 29, 2026). Units 3 and 4 are drafted and waiting for the teacher's review.
+**The questions and answer keys are not in this repository, because it is public.** They are kept by the teachers as Word files. Units 1 and 2 are drafted, with the teacher's answers applied (December 29, 2026). Unit 3 is drafted and waiting for the teacher's review. Unit 4 is drafted and approved by the teacher.
 
 | Bank | Multiple choice | Short problems |
 | --- | --- | --- |
