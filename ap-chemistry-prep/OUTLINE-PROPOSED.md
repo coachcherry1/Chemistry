@@ -13,9 +13,9 @@ Checked against the AP course description (Fall 2024) and the released free-resp
 | 3. Reactions | Write and balance equations (AP topic 4.2; asked every year, usually as a net ionic equation, which AP teaches). Match equations and particle pictures (AP topic 4.3). Know that a hydrocarbon burns to CO₂ and H₂O (AP topic 4.7). | 3.1 to 3.3 |
 | 4. Stoichiometry | Mole ratios and amounts of product (AP topic 4.5). The limiting reactant, compared in moles and not in grams (in the papers of 2016, 2018, 2024 and 2025). Percent yield (2015 and 2022). | 4.1 to 4.6 |
 
-- **Left out:** the activity series, the solubility rules, and predicting products from the type of reaction. The released free-response papers never name the activity series or the solubility rules. The AP course asks students to memorize only that sodium, potassium, ammonium and nitrate salts dissolve.
-- **Left for AP Chemistry to teach:** net ionic equations, those four soluble salts, oxidation numbers, and the AP way of sorting reactions (acid-base, redox or precipitation).
-- **Simulations taken out:** Predicting Products, Net Ionic Equations (it needs the solubility rules), Redox Reaction Identification, Chemical Bonding Type Prediction and the two virtual labs. The planned sim on predicting synthesis, decomposition and combustion (G5) is no longer needed.
+- **Left out:** the honors reaction types (synthesis, decomposition, single and double replacement, combustion, neutralization), the activity series, the solubility rules, and predicting products from the type of reaction. The released free-response papers never ask for any of them. The AP course asks students to memorize only that sodium, potassium, ammonium and nitrate salts dissolve.
+- **Left for AP Chemistry to teach:** net ionic equations, those four soluble salts, oxidation numbers, and the three AP reaction types (acid-base, redox and precipitation; AP topic 4.7, asked in 2016).
+- **Simulations taken out:** Balancing and Reaction Types, Reaction Type Identification, Predicting Products, Net Ionic Equations (it needs the solubility rules), Redox Reaction Identification, Chemical Bonding Type Prediction and the two virtual labs. The planned sim on predicting synthesis, decomposition and combustion (G5) is no longer needed.
 
 ## What changes
 
@@ -23,11 +23,11 @@ Checked against the AP course description (Fall 2024) and the released free-resp
 | --- | --- | --- | --- |
 | 1. Nomenclature | Weeks 1 to 3 | **Weeks 1 and 2** | about 133 min |
 | 2. Moles | Weeks 4 and 5 | **Weeks 3 to 5** | about 95 min |
-| 3. Reactions | Weeks 6 to 8 | **Weeks 6 and 7** | about 65 min |
+| 3. Reactions | Weeks 6 to 8 | **Weeks 6 and 7** | about 50 min |
 | 4. Stoichiometry | Weeks 9 and 10 | **Weeks 8 to 10** | about 85 min, and 15 min of PhET |
 
 - The four units still take 10 weeks, so the review week and the exam week stay where they are.
-- **Reactions is balancing and the six types.** Products are always given. That leaves time in both weeks for writing equations from words, a skill AP asks for every year. It has no sim yet (G4), so it is on paper.
+- **Reactions is writing and balancing equations.** Students do not sort reactions into types. That leaves time in both weeks for writing equations from words, a skill AP asks for every year. It has no sim yet (G4), so it is on paper.
 - **Percent composition and empirical formulas move from stretch to core,** in week 5 (35 min). The Unit 2 checkpoint and the entrance exam do not test them.
 - **Naming fits two weeks only with the short sims.** Naming in 20 Minutes (Parts 1 and 2) teaches it; the three 30-minute naming sims come back as review in weeks 3, 4 and 6, the last one as students start writing equations from names. Memorizing the polyatomic ions is the tight part, so Polyatomic Ions in Three Days starts at the end of week 1, its graded quiz is in week 2, and students take the quiz again in week 3.
 - **Moles has room.** Its sims take about an hour and a half in three weeks. That leaves time for the skills check, the naming review and paper practice.
@@ -44,9 +44,9 @@ Checked against the AP course description (Fall 2024) and the released free-resp
 | 4 | Feb 22 to 26 | 2.3 grams, moles and particles, 2.4 liters at STP | Videos.<br>Mole Conversions: Dimensional Analysis, the mole map and the warm-ups (10 min)<br>**Review:** Ionic or Covalent? (30 min)<br>Paper practice: one- and two-step conversions. | 40 min | Can change grams, particles or liters to moles and back |
 | 5 | Mar 1 to 5 | 2.5 the mole map, 2.6 percent composition and empirical formulas | Video.<br>Mole Conversions: Dimensional Analysis, the 12 graded problems (15 min)<br>Empirical and Molecular Formulas (35 min)<br>Paper practice: three-step conversions, percent by mass of an element. | 50 min | Unit 2 checkpoint (Mar 5) |
 | 6 | Mar 8 to 12 | Unit 3 Reactions: 3.1 writing equations, 3.2 balancing | Videos. Writing equations from words on paper (until G4 is built).<br>Balancing with Particle Diagrams (30 min)<br>**Review:** Acids, Ionic and Covalent (30 min) | 60 min | Can write and balance an equation from its description in words |
-| 7 | Mar 15 to 19 | 3.3 reaction types, 3.1 again | Videos.<br>Balancing and Reaction Types (35 min)<br>Paper practice: words to a balanced equation, a particle picture to its equation, and four equations to balance and classify. | 35 min | Unit 3 checkpoint (Mar 19) |
-| 8 | Mar 22 to 26 | Unit 4 Stoichiometry: 4.1 mole ratios, 4.2 mass-to-mass | Videos.<br>Stoichiometry Conversion Practice (25 min)<br>**Review:** Chemical Equation Balancing Practice (20 min)<br>Particles and liters through the mole ratio on paper (until G2 is built). | 45 min | Can do a mass-to-mass problem |
-| 9 | Mar 29 to Apr 2 | 4.3 limiting reactant idea, 4.4 BCA tables in moles | Videos. PhET Reactants, Products and Leftovers (15 min).<br>BCA Tables: Which Reactant Runs Out? (25 min)<br>**Review:** Reaction Type Identification (20 min)<br>Paper practice: draw the particle picture after a reaction, with the reactant left over. | 45 min | Can fill in a BCA table and name the limiting reactant |
+| 7 | Mar 15 to 19 | 3.3 equations and particle pictures, 3.1 again | PhET Balancing Chemical Equations.<br>Chemical Equation Balancing Practice (20 min)<br>Paper practice: words to a balanced equation, a particle picture to its equation, and the box after a reaction. | 20 min | Unit 3 checkpoint (Mar 19) |
+| 8 | Mar 22 to 26 | Unit 4 Stoichiometry: 4.1 mole ratios, 4.2 mass-to-mass | Videos.<br>Stoichiometry Conversion Practice (25 min)<br>**Review:** the 12 mole conversion problems again (a new try has new problems), for students who need it. Particles and liters through the mole ratio on paper (until G2 is built). | 25 min | Can do a mass-to-mass problem |
+| 9 | Mar 29 to Apr 2 | 4.3 limiting reactant idea, 4.4 BCA tables in moles | Videos. PhET Reactants, Products and Leftovers (15 min).<br>BCA Tables: Which Reactant Runs Out? (25 min)<br>Paper practice: draw the particle picture after a reaction, with the reactant left over. **Review:** two equations to write from words. | 25 min | Can fill in a BCA table and name the limiting reactant |
 | 10 | Apr 5 to 9 | 4.5 BCA tables from grams, 4.6 percent yield | Videos.<br>BCA Tables from Grams and Percent Yield (35 min)<br>Paper practice: full problems from grams. | 35 min | Unit 4 checkpoint (Apr 9) |
 | 11 | Apr 12 to 16 | Review and flex | Mixed review. Practice exam (untimed, answers released). Catch-up for anyone behind. |  | Practice exam done |
 | 12 | Apr 19 to 23 | Entrance exam | The exam (one class period). Results by Friday. |  | Placement decision |
@@ -117,23 +117,23 @@ How to read the tables: **Learn** is what students watch or read first (the firs
 
 ## Unit 3: Reactions (Weeks 6 and 7)
 
-**Big idea.** A chemical equation conserves atoms: the coefficients balance it, and the way the atoms regroup gives its type.
+**Big idea.** A chemical equation conserves atoms: the same atoms are there before and after, in new combinations.
 
 **Students can:**
 
 - Write a balanced equation from a description in words (diatomic elements, ion charges).
 - Balance an equation by changing coefficients only, keeping polyatomic ions together.
-- Match a particle picture to its balanced equation.
-- Name the type of a reaction and give the reason: synthesis, decomposition, single replacement, double replacement, combustion or neutralization.
-- Recognize a combustion: a compound of C and H (or C, H and O) reacts with O₂ and makes CO₂ and H₂O.
+- Match a particle picture to its balanced equation, and draw the box after a reaction.
+- Find a missing formula in a balanced equation by counting atoms.
+- Write the equation for a compound of C and H (or C, H and O) burning in O₂: it makes CO₂ and H₂O.
 
 | # | Topic | Level | Learn | Practice |
 | --- | --- | --- | --- | --- |
 | 3.1 | Writing equations from words | Core | Read: [4.1 Writing and Balancing Chemical Equations](https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations), OpenStax Chemistry 2e | **GAP G4:** Writing equations from words (new package) |
-| 3.2 | Balancing equations and conservation of mass | Core | Watch: [How To Balance Chemical Equations](https://www.youtube.com/watch?v=iUARzSxcKzk), The Organic Chemistry Tutor, 1.1M views<br>Read: [4.1 Writing and Balancing Chemical Equations](https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations), OpenStax Chemistry 2e<br>Try: [Balancing Chemical Equations](https://phet.colorado.edu/en/simulations/balancing-chemical-equations), PhET Interactive Simulations, University of Colorado | Balancing with Particle Diagrams (`U3-01-balancing-particles.zip`)<br>(review, week 8) Chemical Equation Balancing Practice (`U3-02-equation-balancing-practice.zip`) |
-| 3.3 | The six reaction types <br>*Products are always given. The types are the six of the honors course.* | Core | Watch: [Types of Chemical Reactions](https://www.youtube.com/watch?v=M96tUDiZ5DQ), Teacher's Pet, 293k views<br>Watch: [Chemistry 6.4 Types of Chemical Reactions](https://www.youtube.com/watch?v=aAWcCQB75d0), IsaacsTEACH, 159k views | Balancing and Reaction Types (`U3-03-balancing-and-reaction-types.zip`)<br>(review, week 9) Reaction Type Identification (`U3-04-reaction-type-identification.zip`) |
+| 3.2 | Balancing equations and conservation of mass | Core | Watch: [How To Balance Chemical Equations](https://www.youtube.com/watch?v=iUARzSxcKzk), The Organic Chemistry Tutor, 1.1M views<br>Read: [4.1 Writing and Balancing Chemical Equations](https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations), OpenStax Chemistry 2e<br>Try: [Balancing Chemical Equations](https://phet.colorado.edu/en/simulations/balancing-chemical-equations), PhET Interactive Simulations, University of Colorado | Balancing with Particle Diagrams (`U3-01-balancing-particles.zip`)<br>Chemical Equation Balancing Practice (`U3-02-equation-balancing-practice.zip`) |
+| 3.3 | Equations and particle pictures <br>*The sim goes from the equation to the picture. The other way is on paper.* | Core | Try: [Balancing Chemical Equations](https://phet.colorado.edu/en/simulations/balancing-chemical-equations), PhET Interactive Simulations, University of Colorado | Balancing with Particle Diagrams (`U3-01-balancing-particles.zip`) |
 
-**Unit checkpoint.** Unit 3 checkpoint (Schoology quiz, 12 items: balance, classify, conservation of mass, words to an equation).
+**Unit checkpoint.** Unit 3 checkpoint (Schoology quiz, 12 items: words to an equation, balancing, particle pictures, conservation of atoms and mass).
 
 ---
 

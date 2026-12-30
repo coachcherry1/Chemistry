@@ -16,12 +16,16 @@ One class period (about 55 minutes), 40 points, the four units weighted equally 
 | --- | --- | --- |
 | 1 Nomenclature | Name a compound with a Roman numeral from a picture of its ions; name one with a polyatomic ion; write a formula from a name; name a covalent compound; the acid an ion forms; find the mistake in a student's steps | Name four formulas and write four formulas (half a point each), a mix of ionic, transition metal, polyatomic, covalent and acid |
 | 2 Moles | Molar mass from a picture of a molecule; grams to moles; moles to particles; liters at STP to moles; atoms of one element in a compound; significant figures | A three-step conversion (grams or liters of gas at STP to atoms of one element): setup 2 points, answer with units and sig figs 2 points |
-| 3 Reactions | Words to a balanced equation; one coefficient of an equation with polyatomic ions; balance and classify; the equation a particle picture shows; the type of a reaction, with the reason; find the mistake in a student's steps | Balance four equations and give the type of each (half a point for each equation, half a point for each type) |
+| 3 Reactions | Words to a balanced equation; one coefficient of an equation with polyatomic ions; which box shows the mixture after a reaction; the missing formula in a balanced equation; the equation a particle picture shows; find the mistake in a student's steps | Balance two equations and write two from words (1 point each; for the written ones, half for the formulas and half for the balancing) |
 | 4 Stoichiometry | A mole ratio; mole to mole; mass to mass; which reactant is limiting (from a finished BCA table); percent yield; read a BCA table | One BCA table from grams: table 2 points, limiting reactant 1 point, grams of product 1 point |
 
-**Unit 3 is balancing and classifying** (decided December 29, 2026). The types are the six of the honors course: synthesis, decomposition, single replacement, double replacement, combustion and neutralization.
-Every question gives the products. No question needs the activity series or the solubility rules: the released AP free-response papers from 2015 to 2026 (there was none in 2020) never name either one, and every year they ask for an equation, usually a net ionic one.
-No question asks whether an element reacting with O₂ is a combustion. The honors course says no (a combustion needs a compound of C and H), but AP calls any reaction with O₂ a combustion, so students would have to unlearn it.
+**Unit 3 is writing and balancing equations** (decided December 30, 2026). Every question gives the products. Three things are not on the exam, because the released AP free-response papers from 2015 to 2026 (there was none in 2020) never ask for them:
+
+- the honors reaction types (synthesis, decomposition, single and double replacement, combustion, neutralization). AP sorts reactions as acid-base, redox or precipitation, and teaches that itself.
+- the activity series.
+- the solubility rules.
+
+What those papers do ask for, every year, is an equation, usually a net ionic one.
 
 ## What is provided
 
@@ -76,10 +80,10 @@ The sample items below are public, so none of them is in the bank.
 
 **Unit 3 Reactions**
 
-10. Balance and classify: C₃H₈ + O₂ → CO₂ + H₂O. *C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O; combustion*
-11. Balance and classify: Zn + HBr → ZnBr₂ + H₂. *Zn + 2 HBr → ZnBr₂ + H₂; single replacement*
+10. Balance C₃H₈ + O₂ → CO₂ + H₂O. *C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O*
+11. The equation 2 X → 2 KCl + 3 O₂ is balanced. What is the formula of X? *The right side has 2 K, 2 Cl and 6 O for 2 X, so X is KClO₃.*
 12. Lead(II) nitrate reacts with potassium iodide to form lead(II) iodide and potassium nitrate. Write the balanced equation. *Pb(NO₃)₂ + 2 KI → PbI₂ + 2 KNO₃*
-13. Why is 2 CuCl + Cl₂ → 2 CuCl₂ not a single replacement? *A single replacement makes an element and a compound. Two reactants make one product here, so it is a synthesis.*
+13. A box holds 4 molecules of H₂ and 4 of Cl₂. All of it reacts: H₂ + Cl₂ → 2 HCl. Draw the box after the reaction. *8 molecules of HCl: the 8 H atoms and 8 Cl atoms are all still there.*
 
 **Unit 4 Stoichiometry**
 

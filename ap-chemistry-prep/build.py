@@ -173,6 +173,7 @@ for u in units:
     more = prop["units"].get(k, {})
     u["weeks"] = prop["weeks"][k]
     u["big"] = more.get("big", u["big"])
+    u["checkpoint"] = more.get("checkpoint", u["checkpoint"])
     u["targets"] = more.get("targets", u["targets"]) + more.get("add_targets", [])
     u["topics"] = [t_ for t_ in u["topics"] if t_["id"] not in prop["drop_topics"]] + prop["add_topics"].get(k, [])
     for t_ in u["topics"]:
