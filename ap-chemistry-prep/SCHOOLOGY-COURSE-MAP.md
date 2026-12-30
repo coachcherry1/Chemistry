@@ -39,7 +39,7 @@ A suggested layout so the course is quick to build. Suggested course name: **AP 
 
 1. **Page: Unit overview.** Big idea and the "students can" list from `OUTLINE.md`.
 
-2. **Topic 3.1: Writing equations from words.** reading link: 4.1 Writing and Balancing Chemical Equations; **GAP G4** (to be built)
+2. **Topic 3.1: Writing equations from words.** reading link: 4.1 Writing and Balancing Chemical Equations; `U3-06-writing-equations.zip`
 3. **Topic 3.2: Balancing equations and conservation of mass.** video link: How To Balance Chemical Equations; reading link: 4.1 Writing and Balancing Chemical Equations; link link: Balancing Chemical Equations; `U3-01-balancing-particles.zip`; `U3-02-equation-balancing-practice.zip`
 4. **Topic 3.3: The five reaction types.** video link: Types of Chemical Reactions; video link: Chemistry 6.4 Types of Chemical Reactions; `U3-03-balancing-and-reaction-types.zip`; `U3-04-reaction-type-identification.zip`
 5. **Topic 3.4: Predicting products: synthesis, decomposition, combustion.** **GAP G5** (to be built)

@@ -347,6 +347,19 @@
   "slug": "predicting-products"
  },
  {
+  "key": "write-eq",
+  "unit": 3,
+  "tier": "core",
+  "title": "Writing Equations from Words",
+  "what": "Read a sentence about a reaction, type the formulas on the right side of the arrow, then balance. Four graded equations, formulas and balancing scored apart. Do it after Balancing with Particle Diagrams.",
+  "min": 10,
+  "est": true,
+  "grade": "Score + completion",
+  "src": "chemistry/reactions/writing-equations-scorm/dist/writing-equations-v1.zip",
+  "web": "chemistry/reactions/writing-equations-scorm/src/index.html",
+  "slug": "writing-equations"
+ },
+ {
   "key": "net-ionic",
   "unit": 3,
   "tier": "stretch",

@@ -1,7 +1,6 @@
 {
  "gaps": {
   "G2": "Mole ratio chains with particles and liters (new package)",
-  "G4": "Writing equations from words (new package)",
   "G5": "Predicting products for synthesis, decomposition and combustion (new package)"
  },
  "units": [
@@ -256,8 +255,9 @@
       "os_4_1"
      ],
      "practice": [
-      "gap:G4"
-     ]
+      "write-eq"
+     ],
+     "note": "Do Balancing with Particle Diagrams (3.2) first: this sim uses balancing but does not teach it."
     },
     {
      "id": "3.2",
@@ -475,7 +475,7 @@
    "week": 6,
    "dates": "Mar 8 to 12",
    "topics": "Unit 3 Reactions: 3.1 writing equations, 3.2 balancing",
-   "do": "Videos. Balancing with Particle Diagrams, Equation Balancing Practice (G4 once built).",
+   "do": "Videos. Balancing with Particle Diagrams, Equation Balancing Practice, Writing Equations from Words.",
    "milestone": "Can balance a 3 to 4 substance equation"
   },
   {

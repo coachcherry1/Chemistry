@@ -1,6 +1,14 @@
 # Writing equations from words: plan for one SCORM package (AP prep program and honors chemistry)
 
-Status: **proposed 30 December 2026, nothing built.** Fills gap G4 of `ap-chemistry-prep/SIMULATIONS.md`.
+Status: **approved and built 30 December 2026** as `writing-equations-scorm/` (zip v1). Fills gap G4 of `ap-chemistry-prep/SIMULATIONS.md`.
+
+**The teacher's answers (they win over anything below):**
+
+1. Yes, students type the formulas.
+2. Yes, it comes after the balancing sim.
+
+**Changed while building:** the contrast in step 1 is magnesium bromide, not calcium bromide, because calcium bromide is one of the graded sentences. "Decomposes" is explained beside
+its sentences. Show me hides the answer again before the student writes. In exactly one of the four graded sentences what forms comes first.
 
 **Key objective:** read a sentence that describes a reaction and write its balanced equation.
 

@@ -20,7 +20,7 @@ Version 0.1. **The dates are tentative** (the teacher, December 29, 2026: start 
 | 3 | Feb 15 to 19 | 1.5 covalent, 1.6 ionic or covalent, 1.7 acids, 1.8 mixed | Videos. Naming in 20 Minutes, Part 1, then Part 2 on a later day. Short diagnostic to find who needs the Unit 2 skills check. | Unit 1 checkpoint |
 | 4 | Feb 22 to 26 | Unit 2 Moles: 2.0 skills check (as needed), 2.1 molar mass, 2.2 the mole, 2.3 grams, moles and particles | Videos. Molar Mass of Compounds, single-element Mole Conversions; Dimensional Analysis and sig fig sims for students who need them. | Can find the molar mass of any class compound |
 | 5 | Mar 1 to 5 | 2.4 liters at STP, 2.5 the mole map | Videos. Mole Conversions (the whole package, 12 mixed problems). | Unit 2 checkpoint |
-| 6 | Mar 8 to 12 | Unit 3 Reactions: 3.1 writing equations, 3.2 balancing | Videos. Balancing with Particle Diagrams, Equation Balancing Practice (G4 once built). | Can balance a 3 to 4 substance equation |
+| 6 | Mar 8 to 12 | Unit 3 Reactions: 3.1 writing equations, 3.2 balancing | Videos. Balancing with Particle Diagrams, Equation Balancing Practice, Writing Equations from Words. | Can balance a 3 to 4 substance equation |
 | 7 | Mar 15 to 19 | 3.3 reaction types, 3.4 predicting products | Videos. Balancing and Reaction Types, Reaction Type Identification (G5 once built). | Can classify all five types |
 | 8 | Mar 22 to 26 | 3.5 activity series, 3.6 solubility rules | Videos. Predicting Products (single replacement part, then double replacement part). Print the reference sheet. | Unit 3 checkpoint |
 | 9 | Mar 29 to Apr 2 | Unit 4 Stoichiometry: 4.1 mole ratios, 4.2 mass-to-mass, 4.3 limiting reactant idea | Videos. Stoichiometry Conversion Practice. PhET Reactants, Products and Leftovers. | Can do a mass-to-mass problem |
@@ -35,7 +35,7 @@ Version 0.1. **The dates are tentative** (the teacher, December 29, 2026: start 
 | --- | --- | --- | --- | --- |
 | 1 Nomenclature | 3 | about 2.2 h; the three 30-minute naming sims are extra practice | about 40 min | about 60 min |
 | 2 Moles | 2 | about 1 h (+ skills check) | about 30 min | about 45 min |
-| 3 Reactions | 3 | about 2.5 h (+ two new sims) | about 40 min | about 90 min |
+| 3 Reactions | 3 | about 2.6 h (+ one new sim, G5) | about 40 min | about 90 min |
 | 4 Stoichiometry | 2 | about 1.5 h, and 15 min of PhET | about 40 min | about 70 min |
 
 Moles is light on purpose: it has the easiest pacing and gives students room to catch up on nomenclature memorization (the polyatomic ions).

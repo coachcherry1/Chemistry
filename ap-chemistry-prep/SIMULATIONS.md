@@ -31,7 +31,7 @@ from `sims.json` by `build.py`, so the zip names here always match the files in 
 | 2 | Particles and Avogadro's number | Single-element Mole Conversions; Mole Conversions | Ready |
 | 2 | Liters of gas at STP (22.4 L/mol) | Mole Conversions (the L-of-gas road) | Ready |
 | 2 | Grams, moles, particles, liters in one chain (the mole map) | Mole Conversions (12 mixed problems) | Ready |
-| 3 Reactions | **Writing equations from words** (word equation to formulas, diatomics, states) | Nothing yet | **Gap G4** |
+| 3 Reactions | Writing equations from words (formulas typed, elements that come in pairs, then balancing) | Writing Equations from Words | Ready |
 | 3 | Balancing and conservation of mass | Balancing with Particle Diagrams; Equation Balancing Practice | Ready |
 | 3 | Reaction types (five types plus neutralization) | Balancing and Reaction Types; Reaction Type Identification | Ready |
 | 3 | Predicting products: single and double replacement | Predicting Products | Ready |
@@ -92,6 +92,7 @@ from `sims.json` by `build.py`, so the zip names here always match the files in 
 | Core | Balancing and Reaction Types | Balance and classify each reaction at once: synthesis, decomposition, single and double replacement, combustion, neutralization. | 35 | Score + completion | `U3-03-balancing-and-reaction-types.zip` | [open](https://coachcherry1.github.io/Chemistry/chemistry/reactions/balancing-reaction-types-scorm/src/index.html) |
 | Core | Reaction Type Identification | Classify reactions from a 100-reaction bank; 25 correct to finish. | est. 20 | Completion | `U3-04-reaction-type-identification.zip` | [open](https://coachcherry1.github.io/Chemistry/to-merge/Honors%20Chemistry/Reactions/reaction-type-identification/reaction-type-identification.html) |
 | Core | Predicting Products | Single replacement by the activity series; double replacement by the solubility rules (a solid forms, or no reaction). Reference drawn beside every problem. | 40 | Score + completion | `U3-05-predicting-products.zip` | [open](https://coachcherry1.github.io/Chemistry/chemistry/reactions/predicting-products-scorm/src/index.html) |
+| Core | Writing Equations from Words | Read a sentence about a reaction, type the formulas on the right side of the arrow, then balance. Four graded equations, formulas and balancing scored apart. Do it after Balancing with Particle Diagrams. | est. 10 | Score + completion | `U3-06-writing-equations.zip` | [open](https://coachcherry1.github.io/Chemistry/chemistry/reactions/writing-equations-scorm/src/index.html) |
 | Stretch | Net Ionic Equations | Two solutions poured together in a beaker drawn to scale; five steps from the unbalanced molecular equation. AP Unit 4 content; stretch only. | 45 | Score + completion | `U3-S01-net-ionic-equations.zip` | [open](https://coachcherry1.github.io/Chemistry/chemistry/reactions/net-ionic-equations-scorm/src/index.html) |
 | Stretch | Redox Reaction Identification | Decide whether a reaction is oxidation-reduction and what is oxidized and reduced. Stretch only. | est. 20 | Completion | `U3-S02-redox-identification.zip` | [open](https://coachcherry1.github.io/Chemistry/to-merge/Honors%20Chemistry/Reactions/redox-reaction-identification/redox-reaction-identification.html) |
 
@@ -118,17 +119,16 @@ are links only (not SCORM), so they report nothing to the gradebook; pair each w
 ## The gaps, in the order I would build them
 
 Each is a SCORM package in the house style (ungraded builds and predictions with specific feedback, graded checkpoints, runs as a web
-page, fits a Chromebook at 1366 x 520, offline). G1 (BCA tables), G3 (polyatomic ion drill) and G6 (percent yield) are built. Sizes are rough: S is a few hours of work, M about a day, L two or more days.
+page, fits a Chromebook at 1366 x 520, offline). G1 (BCA tables), G3 (polyatomic ion drill), G4 (writing equations from words) and G6 (percent yield) are built. Sizes are rough: S is a few hours of work, M about a day, L two or more days.
 
 | # | New package | What it does | Why | Size |
 | --- | --- | --- | --- | --- |
-| **G4** | **Writing equations from words** | "Solid sodium reacts with chlorine gas to form sodium chloride": build the skeleton equation from tiles (diatomic elements, charges balanced, states), then send it to the balancing workbench. | Your "writing reactions" objective; the balancing sims start from formulas. | M |
 | **G2** | **Mole ratio chains** (extend the mole map to two substances) | Dimensional analysis chains that cross the ratio road between two substances: grams A to moles A to moles B to grams, particles or liters of B. Same tile-and-chain interface as Mole Conversions, so students already know it. | The existing Stoichiometry Conversion Practice has mass, mole and ratio only; no particles or liters at STP. | M |
 | **G5** | **Predicting products for the other types** | Synthesis, decomposition and combustion: students build the products (metal + nonmetal gives a binary compound; a carbonate gives an oxide and CO2; a hydrocarbon gives CO2 and water), then balance. | Predicting Products only covers single and double replacement. | M |
 | G7 | Unit review quizzes | A mixed review sim per unit (timed "boss level"), or just Schoology question banks. | Practice for the entrance exam. The question banks come with the exam work (see `ENTRANCE-EXAM.md`). | S each |
 
-**My suggestion:** build G4 next, because the AP exam asks for an equation every year. G2 can wait one year if time is short. G5 is last: the
-entrance exam always gives the products.
+**My suggestion:** build G2 next, or wait a year if time is short: the paper notes cover it. G5 is last: the entrance exam always gives the
+products.
 
 ## Other things I noticed
 

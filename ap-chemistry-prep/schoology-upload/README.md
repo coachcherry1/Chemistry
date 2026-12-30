@@ -4,7 +4,7 @@ Every SCORM package the plan uses, copied from the repository and renamed so the
 
 - `U0-` skills check (prerequisites), `U1-` to `U4-` the four units, an `S` after the unit number marks a **stretch** package (for students who finish early). **Extra practice** is for students who need more on a topic.
 - Upload each `.zip` to Schoology as a SCORM package, the way you did for the other units. The three `.pdf` files are handouts (the polyatomic ion list, and the activity series and solubility rules), not SCORM.
-- Total size: about 1334 KB. Whenever a package is rebuilt in the repository, run `python3 ../build.py` to refresh this folder, then replace that item in Schoology.
+- Total size: about 1387 KB. Whenever a package is rebuilt in the repository, run `python3 ../build.py` to refresh this folder, then replace that item in Schoology.
 
 ## Upload checklist
 
@@ -56,6 +56,7 @@ Every SCORM package the plan uses, copied from the repository and renamed so the
 | [ ] | `U3-03-balancing-and-reaction-types.zip` | Balancing and Reaction Types | Score + completion | 35 |
 | [ ] | `U3-04-reaction-type-identification.zip` | Reaction Type Identification | Completion | est. 20 |
 | [ ] | `U3-05-predicting-products.zip` | Predicting Products | Score + completion | 40 |
+| [ ] | `U3-06-writing-equations.zip` | Writing Equations from Words | Score + completion | est. 10 |
 | [ ] | `U3-S01-net-ionic-equations.zip` | Net Ionic Equations (stretch) | Score + completion | 45 |
 | [ ] | `U3-S02-redox-identification.zip` | Redox Reaction Identification (stretch) | Completion | est. 20 |
 | [ ] | `U3-ref-Activity_Series_and_Solubility_Rules.pdf` | Full reference sheet: activity series and solubility rules, with the rules for using them (hand out while learning). | Handout | |
@@ -71,4 +72,4 @@ Every SCORM package the plan uses, copied from the repository and renamed so the
 
 ### Still to build (not in this folder)
 
-G2 mole ratio chains, G4 writing equations from words, G5 predicting products for the other types. See `../SIMULATIONS.md`.
+G2 mole ratio chains, G5 predicting products for the other types. See `../SIMULATIONS.md`.
