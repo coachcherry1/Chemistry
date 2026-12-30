@@ -20,7 +20,8 @@ One class period (about 55 minutes), 40 points, the four units weighted equally 
 | 4 Stoichiometry | A mole ratio; mole to mole; mass to mass; which reactant is limiting (from a finished BCA table); percent yield; read a BCA table | One BCA table from grams: table 2 points, limiting reactant 1 point, grams of product 1 point |
 
 **Unit 3 is balancing and classifying** (decided December 29, 2026). The types are the six of the honors course: synthesis, decomposition, single replacement, double replacement, combustion and neutralization.
-Every question gives the products. No question needs the activity series or the solubility rules: the released AP free-response papers from 2015 to 2026 (there was none in 2020) never name either one, and nearly every year they ask for a balanced equation.
+Every question gives the products. No question needs the activity series or the solubility rules: the released AP free-response papers from 2015 to 2026 (there was none in 2020) never name either one, and every year they ask for an equation, usually a net ionic one.
+No question asks whether an element reacting with O₂ is a combustion. The honors course says no (a combustion needs a compound of C and H), but AP calls any reaction with O₂ a combustion, so students would have to unlearn it.
 
 ## What is provided
 
@@ -78,7 +79,7 @@ The sample items below are public, so none of them is in the bank.
 10. Balance and classify: C₃H₈ + O₂ → CO₂ + H₂O. *C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O; combustion*
 11. Balance and classify: Zn + HBr → ZnBr₂ + H₂. *Zn + 2 HBr → ZnBr₂ + H₂; single replacement*
 12. Lead(II) nitrate reacts with potassium iodide to form lead(II) iodide and potassium nitrate. Write the balanced equation. *Pb(NO₃)₂ + 2 KI → PbI₂ + 2 KNO₃*
-13. Why is 2 Ni + O₂ → 2 NiO not a combustion? *A combustion needs a compound of C and H. Two reactants make one product here, so it is a synthesis.*
+13. Why is 2 CuCl + Cl₂ → 2 CuCl₂ not a single replacement? *A single replacement makes an element and a compound. Two reactants make one product here, so it is a synthesis.*
 
 **Unit 4 Stoichiometry**
 
