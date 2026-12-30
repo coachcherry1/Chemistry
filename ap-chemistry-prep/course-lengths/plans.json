@@ -1,0 +1,78 @@
+{
+ "about": "The 8 to 11 week plans. The 12 week plan is read from ../proposal.json, and so are weeks 1 and 2 of every plan. Simulations are keys of ../sims.json: a key, or [key, minutes, which part]. phet is PhET Reactants, Products and Leftovers.",
+ "plans": {
+  "11": {
+   "units": [2, 2, 2, 3], "review": 1, "exam": 1,
+   "gives_up": "One week of moles",
+   "change": "Moles takes 2 weeks and not 3. No topic and no simulation is dropped.",
+   "cost": "The third moles week was mostly room: naming review and paper practice. Now multi-step conversions and empirical formulas share a week.",
+   "keep": "To keep 3 weeks of moles instead, put the review and the exam in one week, as in the 8 week plan.",
+   "behind": "Empirical and Molecular Formulas first (no checkpoint or exam question needs it), then the naming review.",
+   "weeks": [
+    {"topics": "Unit 2 Moles: 2.0 skills check (as needed), 2.1 molar mass, 2.2 the mole, 2.3 grams, moles and particles", "core": ["molar-mass", "mole-single"], "review": ["ionic-naming"], "also": "Polyatomic ion quiz again.", "milestone": "Can find the molar mass of any class compound"},
+    {"topics": "2.4 liters at STP, 2.5 the mole map, 2.6 percent composition and empirical formulas", "core": ["mole-conv", "empirical"], "also": "Paper: two- and three-step conversions.", "milestone": "Unit 2 checkpoint"},
+    {"topics": "Unit 3 Reactions: 3.1 balancing", "core": ["balance-particles"], "review": ["ionic-covalent"], "milestone": "Can balance an equation with polyatomic ions in it"},
+    {"topics": "3.2 writing equations, 3.3 equations and particle pictures", "review": ["acids"], "core": ["write-eq", "balance-practice"], "also": "Paper: words to an equation, a picture to its equation, the box after a reaction.", "milestone": "Unit 3 checkpoint"},
+    {"topics": "Unit 4 Stoichiometry: 4.1 mole ratios, 4.2 mass-to-mass", "core": ["stoich-conv"], "also": "The 12 mole conversion problems again, for students who need them. Paper: liters through the mole ratio.", "milestone": "Can do a mass-to-mass problem"},
+    {"topics": "4.3 limiting reactant idea, 4.4 BCA tables in moles", "core": ["phet", "bca-tables"], "also": "Paper: the particle picture after a reaction. Writing Equations again (new sentences).", "milestone": "Can fill in a BCA table and name the limiting reactant"},
+    {"topics": "4.5 BCA tables from grams, 4.6 percent yield", "core": ["bca-yield"], "also": "Paper: full problems from grams.", "milestone": "Unit 4 checkpoint"},
+    "review", "exam"
+   ]
+  },
+  "10": {
+   "units": [2, 2, 1, 3], "review": 1, "exam": 1,
+   "gives_up": "Also one week of reactions",
+   "change": "Reactions takes 1 week and not 2. No topic and no simulation is dropped.",
+   "cost": "Students balance and write equations in the same week, with less paper practice before the Unit 3 checkpoint. Balancing comes back in week 7, and every stoichiometry problem starts from a balanced equation.",
+   "behind": "Empirical and Molecular Formulas first (no checkpoint or exam question needs it), then the naming review.",
+   "weeks": [
+    {"topics": "Unit 2 Moles: 2.0 skills check (as needed), 2.1 molar mass, 2.2 the mole, 2.3 grams, moles and particles", "core": ["molar-mass", "mole-single"], "review": ["ionic-naming"], "also": "Polyatomic ion quiz again.", "milestone": "Can find the molar mass of any class compound"},
+    {"topics": "2.4 liters at STP, 2.5 the mole map, 2.6 percent composition and empirical formulas", "core": ["mole-conv", "empirical"], "also": "Paper: two- and three-step conversions.", "milestone": "Unit 2 checkpoint"},
+    {"topics": "Unit 3 Reactions: 3.1 balancing, 3.2 writing equations, 3.3 equations and particle pictures", "core": ["balance-particles", "write-eq"], "review": ["acids"], "also": "Paper: a picture to its equation, the box after a reaction.", "milestone": "Unit 3 checkpoint"},
+    {"topics": "Unit 4 Stoichiometry: 4.1 mole ratios, 4.2 mass-to-mass", "core": ["stoich-conv"], "review": ["ionic-covalent"], "also": "Paper: liters through the mole ratio.", "milestone": "Can do a mass-to-mass problem"},
+    {"topics": "4.3 limiting reactant idea, 4.4 BCA tables in moles", "core": ["phet", "bca-tables", "balance-practice"], "also": "Paper: the particle picture after a reaction.", "milestone": "Can fill in a BCA table and name the limiting reactant"},
+    {"topics": "4.5 BCA tables from grams, 4.6 percent yield", "core": ["bca-yield"], "also": "Paper: full problems from grams. Writing Equations again (new sentences).", "milestone": "Unit 4 checkpoint"},
+    "review", "exam"
+   ]
+  },
+  "9": {
+   "units": [2, 2, 1, 2], "review": 1, "exam": 1,
+   "gives_up": "Also one week of stoichiometry",
+   "change": "Stoichiometry takes 2 weeks and not 3. No topic is dropped. Ionic or Covalent? becomes optional, in the review week.",
+   "cost": "Both BCA simulations fall in one week, so students go from a table in moles to grams and percent yield within days. This is the hardest unit, and AP keeps using it.",
+   "behind": "Empirical and Molecular Formulas first (no checkpoint or exam question needs it), then Chemical Equation Balancing Practice.",
+   "weeks": [
+    {"topics": "Unit 2 Moles: 2.0 skills check (as needed), 2.1 molar mass, 2.2 the mole, 2.3 grams, moles and particles", "core": ["molar-mass", "mole-single"], "review": ["ionic-naming"], "also": "Polyatomic ion quiz again.", "milestone": "Can find the molar mass of any class compound"},
+    {"topics": "2.4 liters at STP, 2.5 the mole map, 2.6 percent composition and empirical formulas", "core": ["mole-conv", "empirical"], "also": "Paper: two- and three-step conversions.", "milestone": "Unit 2 checkpoint"},
+    {"topics": "Unit 3 Reactions: 3.1 balancing, 3.2 writing equations, 3.3 equations and particle pictures", "core": ["balance-particles", "write-eq"], "review": ["acids"], "also": "Paper: a picture to its equation, the box after a reaction.", "milestone": "Unit 3 checkpoint"},
+    {"topics": "Unit 4 Stoichiometry: 4.1 mole ratios, 4.2 mass-to-mass, 4.3 limiting reactant idea", "core": ["stoich-conv", "phet", "balance-practice"], "also": "Paper: liters through the mole ratio.", "milestone": "Can do a mass-to-mass problem"},
+    {"topics": "4.4 BCA tables in moles, 4.5 BCA tables from grams, 4.6 percent yield", "core": ["bca-tables", "bca-yield"], "also": "Paper: the particle picture after a reaction, full problems from grams.", "milestone": "Unit 4 checkpoint"},
+    "review", "exam"
+   ],
+   "optional": ["ionic-covalent"]
+  },
+  "8": {
+   "units": [2, 2, 1, 2], "review": 0, "exam": 1,
+   "gives_up": "Also the review week",
+   "change": "The practice exam and the entrance exam share the last week. Percent composition and empirical formulas become optional.",
+   "cost": "There is no week to catch up. Students see their practice exam only a few days before the exam that counts, with no retakes, and one week after learning BCA tables from grams.",
+   "behind": "Chemical Equation Balancing Practice first, then the naming review. After that there is nothing left to cut.",
+   "weeks": [
+    {"topics": "Unit 2 Moles: 2.0 skills check (as needed), 2.1 molar mass, 2.2 the mole, 2.3 grams, moles and particles", "core": ["molar-mass", "mole-single"], "review": ["ionic-naming"], "also": "Polyatomic ion quiz again.", "milestone": "Can find the molar mass of any class compound"},
+    {"topics": "2.4 liters at STP, 2.5 the mole map", "core": ["mole-conv"], "review": ["ionic-covalent"], "also": "Paper: two- and three-step conversions.", "milestone": "Unit 2 checkpoint"},
+    {"topics": "Unit 3 Reactions: 3.1 balancing, 3.2 writing equations, 3.3 equations and particle pictures", "core": ["balance-particles", "write-eq"], "review": ["acids"], "also": "Paper: a picture to its equation, the box after a reaction.", "milestone": "Unit 3 checkpoint"},
+    {"topics": "Unit 4 Stoichiometry: 4.1 mole ratios, 4.2 mass-to-mass, 4.3 limiting reactant idea", "core": ["stoich-conv", "phet", "balance-practice"], "also": "Paper: liters through the mole ratio.", "milestone": "Can do a mass-to-mass problem"},
+    {"topics": "4.4 BCA tables in moles, 4.5 BCA tables from grams, 4.6 percent yield", "core": ["bca-tables", "bca-yield"], "also": "Paper: the particle picture after a reaction, full problems from grams.", "milestone": "Unit 4 checkpoint"},
+    "both"
+   ],
+   "optional": ["empirical"]
+  },
+  "12": {
+   "units": [2, 3, 2, 3], "review": 1, "exam": 1,
+   "gives_up": "Nothing",
+   "change": "This is the proposed outline: the most room for paper practice and for students who fall behind.",
+   "cost": "The longest stretch of self-paced work, and LIGHT light weeks (40 minutes of simulations or less) where students can lose momentum.",
+   "behind": "Empirical and Molecular Formulas first (no checkpoint or exam question needs it), then the naming review."
+  }
+ }
+}

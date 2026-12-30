@@ -952,6 +952,8 @@ not the full page.
   **`OUTLINE-PROPOSED.md`** (from `proposal.json`, only what differs from `plan.json`) is the teacher's proposed schedule, naming 2 weeks, moles 3, reactions 2, stoichiometry 3, with the topics cut to what AP needs (the teacher, 29 and 30 Dec 2026: the honors reaction types, the activity series,
   the solubility rules and Predicting Products are out, not even optional; its "What AP needs" table was checked against the course description and the released free-response papers). It is not the plan: never link it, and never move its weeks into
   `plan.json`, `SCHEDULE.md`, the course map or the index page until the teacher says so.
+- **`course-lengths/`** (the teacher asked, 30 Dec 2026): 8, 9, 10, 11 and 12 week plans and a page comparing them, for discussion, one page each (Markdown, Word, PDF). `build_plans.py` writes them from `plans.json`, `proposal.json` and `sims.json`
+  and stops if a core simulation is missing or out of order. Not the plan either: never link it or move its weeks into `plan.json` until the teacher chooses a length.
 - **Teacher's course details used:** stoichiometry uses **BCA tables** for limiting reactants (no online source matches; the two `chemistry/stoichiometry/` packages, both core in Unit 4); nomenclature covers ionic, transition metals,
   polyatomic ions, covalent and acids; moles are atoms, particles, liters at STP and grams; reactions are writing, predicting, types, solubility rules and the activity series.
   Net ionic equations, empirical and molecular formulas, hydrates, molarity and the virtual labs are **stretch** only.
