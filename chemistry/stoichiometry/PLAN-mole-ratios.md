@@ -1,6 +1,8 @@
 # Mole ratios: plan for one short SCORM package (AP prep program and honors chemistry)
 
-Status: **waiting for the teacher's approval** (30 December 2026). Nothing is built. Would fill gap G2 of `ap-chemistry-prep/SIMULATIONS.md`.
+Status: **approved and built** (30 December 2026, zip v1), waiting for the teacher's first review. Fills gap G2 of `ap-chemistry-prep/SIMULATIONS.md`.
+
+**The teacher's answer:** build it, but replace nothing yet. Stoichiometry Conversion Practice stays assigned, and the prep course, its schedule and both outlines are unchanged, until the teacher says so.
 
 **Key objective:** use the coefficients of a balanced equation to get from an amount of one substance to an amount of another.
 
@@ -82,4 +84,4 @@ Particles through the mole ratio, molarity, limiting reactants, percent yield, a
 
 - Reused: the conversion cards, chain and mole map of the mole conversion packages, the equations and particle pictures of the balancing packages, `scorm.js`. New: a map with two substances, a ratio card made from the coefficients, and the slips above.
 - House shell: best score kept, saves in the LMS, runs as a web page, fits a Chromebook, keyboard and touch, dark mode, reduced motion, no em dashes.
-- After approval: build, test, then the teacher's review. The prep course and the proposed outline change then: this sim becomes the core one in week 8, and "particles" comes out of the Unit 4 target and topic 4.2.
+- Next: the teacher's review. The prep course and the proposed outline change only when the teacher says so: this sim becomes the core one in week 8, and "particles" comes out of the Unit 4 target and topic 4.2.

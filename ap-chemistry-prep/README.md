@@ -24,7 +24,7 @@ the 2.5 months allow. **This is a base outline (version 0.1) for you to react to
 | 1 to 3 | 1. Nomenclature (ionic, transition metals, polyatomic, covalent, acids) | 7, and 3 for extra practice | none |
 | 4 to 5 | 2. Moles (grams, particles, liters at STP) | 3 | none |
 | 6 to 8 | 3. Reactions (writing, balancing, types, predicting, activity series, solubility) | 6 | Predicting synthesis, decomposition and combustion (G5) |
-| 9 to 10 | 4. Stoichiometry (mole ratios, **BCA tables**, percent yield) | 3 | Mole ratios (G2) |
+| 9 to 10 | 4. Stoichiometry (mole ratios, **BCA tables**, percent yield) | 3 | none (Mole Ratios, G2, is built but not in the course yet) |
 | 11 | Review and the practice exam | | |
 | 12 | **Entrance exam** | | |
 
@@ -40,7 +40,7 @@ These decide what I do next. Short answers are fine.
 
 1. **Time.** About how much independent time a week should I plan for (I assumed 60 to 90 minutes)?
 2. **Stretch or out?** I put net ionic equations, empirical and molecular formulas, hydrates, molarity and the two virtual labs in as **stretch only**, and left redox and solutions out. Right?
-3. **Which new sim next.** Mole ratios (G2), about 8 minutes: the plan is `chemistry/stoichiometry/PLAN-mole-ratios.md`, waiting for your approval.
+3. **Mole Ratios (G2),** about 8 minutes, is built: `chemistry/stoichiometry/mole-ratios-scorm/`. When you have tried it, should it take the place of Stoichiometry Conversion Practice (about 25 minutes), which would become extra practice?
 4. **Core simulations.** Must a student finish them to take the entrance exam?
 5. **Notes and paper practice.** Which of your existing packets and problem sets go with which topic? I have not linked any (they are in your School_Stuff repository, not this one).
 6. **Times.** Several simulation times are my estimates; tell me the real ones after you run them and I will fix the plan.
