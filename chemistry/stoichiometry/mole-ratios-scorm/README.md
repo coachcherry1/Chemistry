@@ -3,8 +3,8 @@
 SCORM 1.2 activity, about 8 minutes. A student uses the coefficients of a balanced equation to get from an amount of one substance to an amount of another.
 Made for the AP Chemistry prep course (Unit 4), after **Mole Conversions** and balancing, before **BCA Tables**. The approved plan is `../PLAN-mole-ratios.md`.
 
-- **Web page:** https://coachcherry1.github.io/Chemistry/chemistry/stoichiometry/mole-ratios-scorm/src/index.html (works once this is on `main`)
-- **For Schoology:** `dist/mole-ratios-v1.zip`
+- **Web page:** https://coachcherry1.github.io/Chemistry/chemistry/stoichiometry/mole-ratios-scorm/src/index.html
+- **For Schoology:** `dist/mole-ratios-v2.zip`
 
 ## What students do
 
@@ -18,6 +18,7 @@ Made for the AP Chemistry prep course (Unit 4), after **Mole Conversions** and b
 
 It works like the mole conversion activity: click or drag a card into the chain, flip it, and the units that cancel are struck through. Molar masses are printed on the cards,
 one card is not needed, and the student types both numbers of the mole ratio. A mole map with two substances lights up each road as its card is placed.
+Problem 4 has no map (the teacher): the student plans the route alone.
 
 ## Scoring
 

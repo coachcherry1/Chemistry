@@ -45,7 +45,7 @@ var Work = (function () {
     return el;
   }
 
-  /* o: { P, work, graded, prompt, lead (a line under it), save(), count(part, ok, code, typed), done(foot, fresh) } */
+  /* o: { P, work, graded, prompt, lead (a line under it), map (false: no mole map), save(), count(part, ok, code, typed), done(foot, fresh) } */
   function create(host, o) {
     var P = o.P, w = o.work, dead = false, focus = null;
     w.c = w.c || []; w.n = w.n || ['', '']; w.a = w.a || ''; w.m = w.m || 0;
@@ -54,9 +54,9 @@ var Work = (function () {
     var left = h('span', { class: 'pill', 'aria-live': 'polite' }), go = btn('Check', check, 'primary check'), foot = h('div', { class: 'btnrow after' });
     var row = h('div', { class: 'ansrow' }, [h('span', { class: 'sign', text: '=' }), ans, h('b', { class: 'units', text: Ratio.unit(P, P.target) }), go, h('span', { class: 'left' }, [h('span', { class: 'muted', text: 'Unit left:' }), left])]);
     var fb = h('div', { class: 'fb', role: 'status', 'aria-live': 'polite' }), hint = o.graded ? null : h('p', { class: 'muted trayhint', text: 'Click a card to add it. Flip it if its unit does not cancel. One card is not needed.' });
-    var map = MoleMap.create(P), shown = h('div', { class: 'answer-view' });
+    var map = o.map === false ? null : MoleMap.create(P), shown = h('div', { class: 'answer-view' });
     var main = h('div', { class: 'work-main' }, [equation(P), h('p', { class: 'prompt', text: o.prompt }), o.lead ? h('p', { class: 'lead-line', text: o.lead }) : null, shown, chainEl, h('div', { class: 'traybox' }, [hint, tray]), row, fb, foot]);
-    var root = h('section', { class: 'panel work', 'data-id': P.id }, [main, h('div', { class: 'work-side' }, [map.el])]);
+    var root = h('section', { class: 'panel work' + (map ? '' : ' nomap'), 'data-id': P.id }, [main, map ? h('div', { class: 'work-side' }, [map.el]) : null]);
     host.appendChild(root);
     ans.value = w.a;
     ans.addEventListener('input', function () { w.a = ans.value; ans.classList.remove('bad'); });
@@ -99,7 +99,7 @@ var Work = (function () {
       left.textContent = a.top.length === 1 && !a.bottom.length ? Ratio.unit(P, a.top[0]) : 'more than one left';
       left.className = 'pill' + (ok ? ' ok' : '');
       tray.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('used', w.c.some(function (t) { return t[0] === c.getAttribute('data-card'); })); });
-      map.update(w.c);
+      if (map) map.update(w.c);
       if (focus) {
         var f = focus, el = f[0] === 'blank' ? chainEl.querySelector('input.blank') : f[0] === 'chip' ? tray.querySelector('[data-card="' + f[1] + '"]') : chainEl.querySelectorAll(f[0])[f[1]];
         focus = null; if (el) el.focus({ preventScroll: true });
@@ -164,7 +164,7 @@ var Work = (function () {
       shown.appendChild(Tex.render(h('div', { class: 'eq' }), Ratio.tex(P), true));
       shown.appendChild(h('p', { class: 'muted', text: 'On a calculator: ' + Ratio.keys(P) + ' = ' + P.ans }));
       shown.appendChild(btn('Hide it, then do it yourself', function () { delete w.S; w.c = []; w.n = ['', '']; w.a = ''; ans.value = ''; w.m = 1; o.save(); shown.innerHTML = ''; root.classList.remove('is-shown'); draw(); var c = tray.querySelector('.chip'); if (c) c.focus({ preventScroll: true }); }, 'primary hide'));
-      map.update(P.path);
+      if (map) map.update(P.path);
     }
     function end(fresh) {
       root.classList.add('done'); draw();

@@ -1,6 +1,6 @@
 # Mole ratios: plan for one short SCORM package (AP prep program and honors chemistry)
 
-Status: **approved and built** (30 December 2026, zip v1), waiting for the teacher's first review. Fills gap G2 of `ap-chemistry-prep/SIMULATIONS.md`.
+Status: **approved and built** (30 December 2026; reviewed by the teacher, now zip v2). Fills gap G2 of `ap-chemistry-prep/SIMULATIONS.md`.
 
 **The teacher's answer:** build it, but replace nothing yet. Stoichiometry Conversion Practice stays assigned, and the prep course, its schedule and both outlines are unchanged, until the teacher says so.
 
@@ -36,7 +36,7 @@ Checked against the course description, the released free-response papers and sc
 | 4. Four graded problems | 4 min 30 s | Below | |
 | 5. Results | 15 s | Mole ratios and answers scored apart, every problem worked out | Students see which part to fix |
 
-**On screen in every problem:** the equation, the chain, and a small mole map with two substances. The road between moles of A and moles of B is the mole ratio.
+**On screen in every problem:** the equation, the chain, and a small mole map with two substances. The road between moles of A and moles of B is the mole ratio. (Changed after the teacher's review of zip v1, December 30, 2026: problem 4 has no map.)
 
 ## The four graded problems
 

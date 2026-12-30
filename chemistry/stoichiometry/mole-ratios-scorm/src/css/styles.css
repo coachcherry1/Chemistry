@@ -176,6 +176,7 @@ h3 { font-size: 0.74rem; margin: 0; text-transform: uppercase; letter-spacing: 0
 /* ------------------------------------------------------------- a problem */
 
 .work { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 14px; align-items: start; padding: 10px 14px 12px; }
+.work.nomap { grid-template-columns: minmax(0, 1fr); }
 .work-side { min-width: 0; }
 @media (max-width: 980px) { .work { grid-template-columns: minmax(0, 1fr); } .work-side { max-width: 360px; } }
 .equation { margin: 0; font-size: 1.32rem; font-weight: 600; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 9px; }

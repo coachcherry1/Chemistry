@@ -7,7 +7,8 @@
  *
  * With the page at its top, not scrolled: the question, the chain, the cards,
  * the answer box, the line after a miss and the mole map must be on screen
- * together, for every reaction of the pool. No step may scroll sideways, and
+ * together, for every reaction of the pool, as problem 1 (with the map) and, if
+ * it can come last, as problem 4 (which has none). No step may scroll sideways, and
  * nothing may stick out of its box.
  *
  * 1366x650 is a Chromebook's browser tab; 1366x520 and 1280x560 allow for the
@@ -81,14 +82,14 @@ const shots = process.env.SHOTS;
     await open('?step=fix'); await page.click('.pick[data-i="0"]'); await look('fix-miss', ['.chain', '.fb', '.molemap']); await page.click('.pick[data-i="1"]'); await look('fix', ALL.concat('.lead-line')); await page.click('.check'); await look('fix-back', ALL.concat('.fb')); await page.click('.check'); await page.click('.check'); await look('fix-offer', ALL.concat('.fb', '.show-me')); await page.click('.show-me'); await look('fix-shown', ['.answer-view', '.hide', '.molemap']);
     await page.click('.hide'); await work([['s0', 1], ['r', 1], ['m1', 0]], ['1', '2'], '17'); await look('fix-done', ['.chain', '.fb', '.molemap']);
     await open('?step=results&seed=4'); await look('results', ['.big-score', '.retake']);
-    for (const p of Gen.POOL) {
-      const P = Gen.problem(p, 0), at = '?step=set&problem=4&show=' + p.id;
-      await open(at); await look(p.id, ALL);
+    for (const [p, last] of Gen.POOL.map((p) => [p, false]).concat(Gen.POOL.filter((p) => p.k !== 'M').map((p) => [p, true]))) {
+      const P = Gen.problem(p, 0), at = '?step=set&problem=' + (last ? 4 : 1) + '&show=' + p.id, id = p.id + (last ? '-last' : ''), SEE = last ? ALL.filter((s) => s !== '.molemap') : ALL;
+      await open(at); await look(id, SEE); if (await page.locator('.molemap').count() !== (last ? 0 : 1)) out.push(id + ': the mole map belongs in every problem but the last');
       /* every card in the chain, the widest it gets, and what is said about it */
-      await work(P.tray.map((c) => [c, 0]), P.right, ''); await look(p.id + '-all', ALL.concat('.fb'));
+      await work(P.tray.map((c) => [c, 0]), P.right, ''); await look(id + '-all', SEE.concat('.fb'));
       /* two misses, so the longer line: a wrong ratio, then a wrong answer */
-      await work(P.path, [P.c[1], P.c[0]], '3.33'); await look(p.id + '-ratio', ALL.concat('.fb')); await work(P.path, P.right, '777'); await look(p.id + '-miss', ALL.concat('.fb'));
-      await open(at); await work(P.path, P.right, P.v.toFixed(4)); await look(p.id + '-done', ['.chain', '.fb', '.go-next', '.molemap']);
+      await work(P.path, [P.c[1], P.c[0]], '3.33'); await look(id + '-ratio', SEE.concat('.fb')); await work(P.path, P.right, '777'); await look(id + '-miss', SEE.concat('.fb'));
+      await open(at); await work(P.path, P.right, P.v.toFixed(4)); await look(id + '-done', ['.chain', '.fb', '.go-next'].concat(last ? [] : '.molemap'));
     }
     await page.close();
     return { w, hgt, out };

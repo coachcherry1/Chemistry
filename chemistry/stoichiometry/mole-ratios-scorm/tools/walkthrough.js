@@ -58,6 +58,8 @@ async function student(browser, name, withLMS, seed, phone) {
     async ratio(n) { for (let i = 0; i < 2; i++) await page.fill(`.blank[data-n="${i}"]`, String(n[i])); },
     async answer(a) { await page.fill('input.ans', String(a)); await page.click('.check'); },
     async good() { const p = await S.p(); await S.cards(p.path); await S.ratio(p.right); await S.answer(p.ans); expect(await page.locator('.go-next').count() === 1, name + ': the right work was refused for ' + p.id + ': ' + await S.fb()); return p; },
+    /* the mole map is beside every graded problem but the last */
+    async map(k) { expect(await page.locator('.molemap').count() === (k < 3 ? 1 : 0), name + ': the mole map in problem ' + (k + 1)); },
     async reload() { await page.reload(); await page.click('.screen-box .primary'); },
     async next(want) { expect(!(await page.isDisabled('#next')), name + ': Next is closed at the end of ' + await S.id()); await page.click('#nextTop'); expect(await S.id() === want, name + ': after Next: ' + await S.id() + ', wanted ' + want); },
     async lesson() {
@@ -101,12 +103,12 @@ async function careless(browser) {
   /* the graded four: 1 upside down but followed, 2 the answer wrong, 3 shown, 4 right with the longest note */
   const first = [];
   for (let k = 0; k < 4; k++) {
-    const p = await S.p(); first.push(p.id);
+    const p = await S.p(); first.push(p.id); await S.map(k);
     await page.click('.check'); expect(/Choose a card.*Not counted/.test(await fb()) && (await S.p()).w.r == null, 'nothing done is not counted');
     if (k === 2) {
       /* never gets the cards right, asks to be shown before any counted Check */
       await page.click(`.chip[data-card="${p.spare}"]`); for (let i = 0; i < 3; i++) await page.click('.check');
-      expect(/will not count/.test(await page.textContent('.show-me')) && (await S.p()).w.r == null, 'a warning before the answer is shown'); await page.click('.show-me'); await S.snap('graded-shown'); await S.reload(); await page.click('.hide');
+      expect(/will not count/.test(await page.textContent('.show-me')) && (await S.p()).w.r == null, 'a warning before the answer is shown'); await page.click('.show-me'); await S.map(k); await S.snap('graded-shown'); await S.reload(); await page.click('.hide');
       await S.good(); await page.click('.go-next'); continue;
     }
     await S.cards(p.path); await page.click('.check'); expect(/type both numbers/.test(await fb()) && (await S.p()).w.r == null, 'an empty ratio is not counted: ' + await fb());
@@ -121,7 +123,7 @@ async function careless(browser) {
     } else await S.ratio(p.right);
     if (await page.locator('.go-next').count() === 0) await S.answer(k === 3 ? p.v.toFixed(5) : p.ans);
     expect(await page.locator('.go-next').count() === 1, 'refused: ' + await fb()); if (k === 3) expect(/Sig figs/.test(await fb()), 'the note'); await S.snap('graded-right');
-    await S.reload(); expect(await page.locator('.go-next').count() === 1, 'the finished problem survives a reload'); await page.click('.go-next');
+    await S.reload(); await S.map(k); expect(await page.locator('.go-next').count() === 1, 'the finished problem survives a reload'); await page.click('.go-next');
   }
   expect(await id() === 'results', 'the results come after the fourth'); await S.snap('results');
   let d = await S.lms();
@@ -131,7 +133,10 @@ async function careless(browser) {
 
   /* a retake: new reactions, a worse score, the best is kept */
   await page.click('.retake'); const second = [];
-  for (let k = 0; k < 4; k++) { const p = await S.p(); second.push(p.id); await S.cards(p.path); if (k < 3) { await S.ratio([7, 5]); await S.answer(p.v * 3.3); } await S.ratio(p.right); await S.answer(p.ans); await page.click('.go-next'); }
+  for (let k = 0; k < 4; k++) { const p = await S.p(); second.push(p.id); await S.map(k);
+    /* problem 4, shown: the map does not come back */
+    if (k === 3) { await page.click(`.chip[data-card="${p.spare}"]`); for (let i = 0; i < 3; i++) await page.click('.check'); await page.click('.show-me'); await S.map(k); await S.snap('last-shown'); await page.click('.hide'); await S.map(k); }
+    await S.cards(p.path); if (k < 3) { await S.ratio([7, 5]); await S.answer(p.v * 3.3); } await S.ratio(p.right); await S.answer(p.ans); await page.click('.go-next'); }
   expect(!second.some((x) => first.includes(x)), 'four new reactions: ' + first + ' then ' + second);
   d = await S.lms(); expect(d['cmi.core.score.raw'] === '50' && /Best try: 50%/.test(await page.textContent('.stage')), 'the best score is kept'); await S.snap('results-2');
   for (let t = 0; t < 6; t++) { await page.click('.retake'); for (let k = 0; k < 4; k++) { await S.good(); await page.click('.go-next'); } }
@@ -157,7 +162,7 @@ async function ready(browser, phone) {
     await drag('.factor[data-i="1"] .bar', [700, 740]); expect((await S.p()).w.c.map((t) => t[0]).join() === 'r', 'dragged out again'); expect(await page.locator('.ghost').count() === 0, 'nothing left behind');
     await page.click('.rm');
   }
-  for (let k = 0; k < 4; k++) { await S.good(); await S.snap('right'); await page.click('.go-next'); }
+  for (let k = 0; k < 4; k++) { await S.map(k); await S.good(); await S.snap('right'); await page.click('.go-next'); }
   expect(/8 \/ 8/.test(await page.textContent('.big-score')) && /nothing was sent/.test(await page.textContent('.stage')), 'standalone: the score and what was not sent');
   await S.reload(); expect(await S.id() === 'results' && /8 \/ 8/.test(await page.textContent('.big-score')), 'standalone: kept in the browser'); await S.snap('results');
   await page.click('.tab >> nth=0'); expect(await S.id() === 'road' && await page.locator('.choice.right').count() === 1, 'a finished step can be read again');

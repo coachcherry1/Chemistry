@@ -1370,10 +1370,11 @@ not the full page.
 - **Files:** `mass.js`, `grams.js` (model, judge, slips), `problems.js` (lesson, pool, the draw), `figs.js`, `work.js` (one whole problem, stage by stage), `steps.js`, `app.js`, `grams.css`. Teacher links:
   `?step=<id or number>`, `?step=set&seed=<n>&problem=<1 to 4>` (add `&done`). SCORM ids `BCAYIELD_*`, save key `bca-grams-yield-state`. The walkthrough and layout test run at the same time (about 15 s).
 
-## mole-ratios-scorm (zip v1, SCHEMA 1; waiting for the teacher's first review)
+## mole-ratios-scorm (zip v2, SCHEMA 1)
 
 - **Key objective:** use the coefficients of a balanced equation to get from an amount of one substance to an amount of another. The approved plan: `chemistry/stoichiometry/PLAN-mole-ratios.md`. **8 minutes, "minimum time demanded" (the teacher):** anything added must be paid for.
 - 5 steps: `road`, `watch`, `fix`, `set` (4 graded problems, 8 items: the mole ratio and the answer of each), `results`. The whole lesson uses N₂ + 3 H₂ → 2 NH₃, which is never graded.
+- **Problem 4 has no mole map** (the teacher, zip v2), whichever reaction it is and even after Show me (`map` in `Work.create`); the walkthrough and layout test check it.
 - **One Check judges both items; the first counts.** An answer that follows from a wrong ratio counts. Sent back and not counted: cards that do not reach the unit, an empty box, a number rounded too far. Significant figures are explained in one line, never counted.
 - **Only one amount is given,** and the question says it reacts completely (never "in excess"). Never a 1 to 1 ratio. No particles through the ratio (the AP papers checked never ask for it), no molarity, no limiting reactant.
 - **The model (`ratio.js`):** units are tokens (`g0`, `mol1`), a tile is `[card, flipped]`, and `route()` follows the cards from the start and gives one next move; the validator follows that advice from every chain of up to four cards. Liters only for `GASES` (HCl is in water

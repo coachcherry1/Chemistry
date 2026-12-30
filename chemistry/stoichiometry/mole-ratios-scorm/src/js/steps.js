@@ -133,7 +133,8 @@ var Steps = (function () {
 
   /* ---------------------------------------------------------- the graded 4 */
 
-  /* q: { o: [[id, amount] x 4], w: [work x 4], k: the one on screen } */
+  /* q: { o: [[id, amount] x 4], w: [work x 4], k: the one on screen }.
+     The last problem has no mole map: the student plans the route alone (the teacher). */
   function set(host, q, x) {
     var strip = h('div', { class: 'pstrip', role: 'group', 'aria-label': 'Problems' }), slot = h('div');
     host.appendChild(h('div', { class: 'striprow' }, [strip, h('span', { class: 'muted', text: 'Build the conversions, type both numbers of the mole ratio, then the answer. One card is not needed. Your first Check counts.' })])); host.appendChild(slot);
@@ -141,7 +142,7 @@ var Steps = (function () {
       q.k = k; x.save(); paint();
       slot.innerHTML = '';
       var it = q.o[k], P = Gen.problem(Gen.byId[it[0]], it[1]);
-      Work.create(slot, { P: P, work: q.w[k], graded: true, prompt: Gen.prompt(P), save: x.save, count: function (part, ok, code, typed) { x.count(k, part, ok, code, typed); paint(); },
+      Work.create(slot, { P: P, work: q.w[k], graded: true, map: k < q.o.length - 1, prompt: Gen.prompt(P), save: x.save, count: function (part, ok, code, typed) { x.count(k, part, ok, code, typed); paint(); },
         done: function (foot) {
           var last = k === q.o.length - 1, b = button(last ? 'See your results' : 'Next problem', function () { if (last) { x.complete(); x.next(); } else open(k + 1); }, 'primary go-next');
           if (last) x.complete();
