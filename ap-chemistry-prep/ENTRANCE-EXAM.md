@@ -17,7 +17,7 @@ One class period (about 55 minutes), 40 points, the four units weighted equally 
 | 1 Nomenclature | Name a compound with a Roman numeral from a picture of its ions; name one with a polyatomic ion; write a formula from a name; name a covalent compound; the acid an ion forms; find the mistake in a student's steps | Name four formulas and write four formulas (half a point each), a mix of ionic, transition metal, polyatomic, covalent and acid |
 | 2 Moles | Molar mass from a picture of a molecule; grams to moles; moles to particles; liters at STP to moles; atoms of one element in a compound; significant figures | A three-step conversion (grams or liters of gas at STP to atoms of one element): setup 2 points, answer with units and sig figs 2 points |
 | 3 Reactions | Words to a balanced equation; one coefficient of an equation with polyatomic ions; which box shows the mixture after a reaction; the missing formula in a balanced equation; the equation a particle picture shows; find the mistake in a student's steps | Balance two equations and write two from words (1 point each; for the written ones, half for the formulas and half for the balancing) |
-| 4 Stoichiometry | A mole ratio; mole to mole; mass to mass; which reactant is limiting (from a finished BCA table); percent yield; read a BCA table | One BCA table from grams: table 2 points, limiting reactant 1 point, grams of product 1 point |
+| 4 Stoichiometry | Moles to moles; grams to grams; which box shows the mixture after a reaction with some reactant left over; the After row of a BCA table; the limiting reactant from grams, with the reason; percent yield | A BCA table from the grams of two reactants: table 2 points (Before; Change and After), limiting reactant with its moles of reaction 1 point, grams of product 1 point |
 
 **Unit 3 is writing and balancing equations** (decided December 30, 2026). Every question gives the products. Three things are not on the exam, because the released AP free-response papers from 2015 to 2026 (there was none in 2020) never ask for them:
 
@@ -39,14 +39,14 @@ With the list on the desk, no question asks only for an ion's name or formula. T
 ## Scoring and placement
 
 - **70% or above (28 of 40 points) places a student in AP Chemistry.**
-- In the moles short problem, an answer that follows correctly from a wrong setup still earns the 2 answer points.
+- In the moles short problem, an answer that follows correctly from a wrong setup still earns the 2 answer points. In the stoichiometry one, rows and answers that follow correctly from a wrong Before row still earn their points.
 - **No retakes.** The practice exam in week 11 has the same format, so students see where they stand before the exam counts.
 - A student who is absent needs a second version of the exam. The item bank below holds one, with the same skills in the same order and no shared questions.
 - Still open: whether finishing the core simulations is also required.
 
 ## Item bank (for Schoology)
 
-**The questions and answer keys are not in this repository, because it is public.** They are kept by the teachers as Word files. Units 1 and 2 are drafted, with the teacher's answers applied (December 29, 2026). Unit 3 is drafted and waiting for the teacher's review. Unit 4 is to be written.
+**The questions and answer keys are not in this repository, because it is public.** They are kept by the teachers as Word files. Units 1 and 2 are drafted, with the teacher's answers applied (December 29, 2026). Units 3 and 4 are drafted and waiting for the teacher's review.
 
 | Bank | Multiple choice | Short problems |
 | --- | --- | --- |
@@ -94,10 +94,11 @@ The sample items below are public, so none of them is in the bank.
 | | 2 Al | 3 Cl₂ | 2 AlCl₃ |
 | --- | --- | --- | --- |
 | Before | 3.0 | 6.0 | 0 |
+| Moles of reaction | 1.5 | 2.0 | |
 | Change | −3.0 | −4.5 | +3.0 |
 | After | 0 | 1.5 | 3.0 |
 
-   *Aluminum is limiting (it reaches 0); 1.5 mol of Cl₂ is left over; 3.0 mol of AlCl₃ forms.*
+   *Aluminum is limiting (fewer moles of reaction); 1.5 mol of Cl₂ is left over; 3.0 mol of AlCl₃ forms.*
 
 17. The theoretical yield of water in item 15 is 72 g. A student collects 60. g. What is the percent yield? *60. ÷ 72 × 100 = 83%*
 

@@ -160,4 +160,4 @@ How to read the tables: **Learn** is what students watch or read first (the firs
 | 4.6 | Percent yield | Core | Watch: [Limiting Reagent, Theoretical Yield, and Percent Yield](https://www.youtube.com/watch?v=P2TKgSiPj1U), Ben's Chem Videos, 258k views<br>Read: [4.4 Reaction Yields (limiting reactant and percent yield)](https://openstax.org/books/chemistry-2e/pages/4-4-reaction-yields), OpenStax Chemistry 2e | BCA Tables from Grams and Percent Yield (`U4-03-bca-from-grams-percent-yield.zip`) |
 | 4.7 | Mixed review and the practice entrance exam <br>*Week 11; see ENTRANCE-EXAM.md.* | Core | (none picked) | (paper practice) |
 
-**Unit checkpoint.** Unit 4 checkpoint (Schoology quiz, 10 items including one full BCA table).
+**Unit checkpoint.** Unit 4 checkpoint (Schoology quiz, 12 items: mole ratios, grams to grams, limiting reactant, BCA tables, percent yield).
