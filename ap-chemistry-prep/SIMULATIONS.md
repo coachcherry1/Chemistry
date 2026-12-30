@@ -37,8 +37,8 @@ from `sims.json` by `build.py`, so the zip names here always match the files in 
 | 3 | Predicting products: single and double replacement | Predicting Products | Ready |
 | 3 | **Predicting products: synthesis, decomposition, combustion** | Nothing yet (types are classified, products are not predicted) | **Gap G5** |
 | 3 | Activity series and solubility rules | Predicting Products, plus the printable reference sheets | Ready |
-| 4 Stoichiometry | Mole ratios; mole-to-mole, mass-to-mass, mass-to-mole | Stoichiometry Conversion Practice | Ready (basic) |
-| 4 | **Mole ratio chains with particles and liters of gas** | Nothing yet (the mole map stops at one substance) | **Gap G2** |
+| 4 Stoichiometry | Mole ratios; mole-to-mole, mass-to-mass, mass-to-mole, and liters at STP | Stoichiometry Conversion Practice | Ready (basic) |
+| 4 | **The mole ratio taught, with feedback on the slip** | Nothing yet (the mole map stops at one substance; the practice above only checks answers) | **Gap G2** |
 | 4 | BCA tables and limiting reactant | BCA Tables (in moles); BCA Tables from Grams and Percent Yield; the PhET sim first for intuition | Ready |
 | 4 | Percent yield | BCA Tables from Grams and Percent Yield | Ready |
 
@@ -123,7 +123,7 @@ page, fits a Chromebook at 1366 x 520, offline). G1 (BCA tables), G3 (polyatomic
 
 | # | New package | What it does | Why | Size |
 | --- | --- | --- | --- | --- |
-| **G2** | **Mole ratio chains** (extend the mole map to two substances) | Dimensional analysis chains that cross the ratio road between two substances: grams A to moles A to moles B to grams, particles or liters of B. Same tile-and-chain interface as Mole Conversions, so students already know it. | The existing Stoichiometry Conversion Practice has mass, mole and ratio only; no particles or liters at STP. | M |
+| **G2** | **Mole ratios** (extend the mole map to two substances) | About 8 minutes: one worked example, one to fix, four graded problems (moles, grams, liters at STP, and backward from the product). Same cards and chain as Mole Conversions. Plan waiting for the teacher: `chemistry/stoichiometry/PLAN-mole-ratios.md`. | The existing Stoichiometry Conversion Practice (about 25 min) checks answers but does not teach the ratio or name a mistake, and marks a right value wrong unless it has exactly 3 significant figures. Particles are left out: the AP papers checked never ask for them through a mole ratio. | S |
 | **G5** | **Predicting products for the other types** | Synthesis, decomposition and combustion: students build the products (metal + nonmetal gives a binary compound; a carbonate gives an oxide and CO2; a hydrocarbon gives CO2 and water), then balance. | Predicting Products only covers single and double replacement. | M |
 | G7 | Unit review quizzes | A mixed review sim per unit (timed "boss level"), or just Schoology question banks. | Practice for the entrance exam. The question banks come with the exam work (see `ENTRANCE-EXAM.md`). | S each |
 
